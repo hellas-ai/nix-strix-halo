@@ -746,8 +746,8 @@ let
   '';
 
   commonCmakeFlags = [
-    "-DCMAKE_C_COMPILER=${stdenv.cc}/bin/cc"
-    "-DCMAKE_CXX_COMPILER=${stdenv.cc}/bin/c++"
+    "-DCMAKE_C_COMPILER=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
+    "-DCMAKE_CXX_COMPILER=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++"
     "-DCMAKE_Fortran_COMPILER=${gfortran}/bin/gfortran"
     "-DTHEROCK_AMDGPU_DIST_BUNDLE_NAME=${distBundleName}"
     "-DLLVM_ENABLE_PCH=OFF"
@@ -1259,6 +1259,6 @@ stdenv.mkDerivation {
     homepage = "https://github.com/ROCm/TheRock";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ georgewhewell ];
-    platforms = [ "x86_64-linux" ];
+    platforms = lib.platforms.linux;
   };
 }

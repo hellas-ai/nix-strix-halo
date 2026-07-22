@@ -395,25 +395,29 @@
           pythonProvider ? "therock-wheels",
           cpu ? null,
           cudaSupport ? false,
+          crossSystem ? null,
         }:
-        import nixpkgs {
-          inherit system;
-          config = {
-            allowUnfree = true;
+        import nixpkgs (
+          {
+            localSystem = system;
+            config = {
+              allowUnfree = true;
+            }
+            // lib.optionalAttrs cudaSupport {
+              cudaSupport = true;
+              cudaCapabilities = [ "8.9" ];
+            };
+            overlays = mkOverlays {
+              inherit
+                rocmTarget
+                rocmProvider
+                pythonProvider
+                cpu
+                ;
+            };
           }
-          // lib.optionalAttrs cudaSupport {
-            cudaSupport = true;
-            cudaCapabilities = [ "8.9" ];
-          };
-          overlays = mkOverlays {
-            inherit
-              rocmTarget
-              rocmProvider
-              pythonProvider
-              cpu
-              ;
-          };
-        };
+          // lib.optionalAttrs (crossSystem != null) { inherit crossSystem; }
+        );
 
       defaultPkgsFor = system: pkgsFor { inherit system; };
       cudaPkgsFor =
@@ -560,6 +564,13 @@
           s = defaultRocmTarget.packageSuffix;
           aiTools = inputs.nix-ai-tools.packages.${system};
           cudaPkgs = cudaPkgsFor system;
+          v620Aarch64Pkgs = pkgsFor {
+            inherit system;
+            crossSystem = "aarch64-linux";
+            rocmTarget = therockTargetConfig.rocmTargetsBySuffix.gfx1030;
+            rocmProvider = "therock-source";
+            pythonProvider = "nixpkgs";
+          };
           packageRuntimeEnv = import ./lib/runtime-env.nix { inherit lib; };
           inherit (packageRuntimeEnv) wrapRuntimeEnv;
           jacclPackage = pkgs.callPackage ./pkgs/jaccl (
@@ -698,6 +709,11 @@
                 thunderbolt-ibverbs-linux-thunderbolt
                 ;
               inherit (cudaPkgs) llama-cpp-cuda llama-cpp-master-cuda;
+              moe-expert-microbench = pkgs.callPackage ./lib/bench/moe-expert-microbench { };
+              fabric-scatter-gather = pkgs.callPackage ./lib/bench/fabric-scatter-gather { };
+              fabric-scatter-gather-benchmark = pkgs.callPackage ./lib/bench/fabric-scatter-gather/benchmark.nix {
+                target = defaultRocmTarget;
+              };
               live-iso = self.nixosConfigurations.live-iso.config.system.build.isoImage;
               mlx = mlxRocm;
               mlx-lm = mlxLmRocm;
@@ -705,6 +721,8 @@
                 vllmPackage = vllmPairBenchEnv;
                 packageSuffix = s;
               };
+              v620-aarch64-therock-rocm = v620Aarch64Pkgs.therock-rocm;
+              v620-aarch64-therock-rocm-configure = v620Aarch64Pkgs.therock-rocm-from-source-gfx1030-configure;
             };
 
           darwinPackages =

@@ -230,6 +230,7 @@ let
         thirdPartySources = { };
         buildTargets = [ "artifact-amd-llvm" ];
         installMode = "prebuilt-stages";
+        ffmpeg = prev.ffmpeg-headless;
         inherit (therockFromSourceThirdPartyFetches) spirvHeadersSource;
       };
 
@@ -242,6 +243,7 @@ let
           profile = "full";
           therockSource = sourceTree;
           prebuiltStageTree = amdLlvm;
+          ffmpeg = prev.ffmpeg-headless;
           thirdPartySources = therockRocmThirdPartySources.archives;
           inherit projectTargetUnexcludes;
         }

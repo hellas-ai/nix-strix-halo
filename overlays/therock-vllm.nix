@@ -250,9 +250,11 @@ let
         version = vllmVersion;
         src = vllmSrcWithTag;
 
-        patches = builtins.filter (
-          patch: !(lib.hasSuffix "0006-drop-rocm-extra-reqs.patch" (toString patch))
-        ) (old.patches or [ ]);
+        patches =
+          builtins.filter (patch: !(lib.hasSuffix "0006-drop-rocm-extra-reqs.patch" (toString patch))) (
+            old.patches or [ ]
+          )
+          ++ [ ./patches/vllm-ray-rpc-fallback.patch ];
 
         postPatch = ''
           rm vllm/third_party/pynvml.py
