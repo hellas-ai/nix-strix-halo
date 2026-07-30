@@ -240,6 +240,88 @@ let
     {
       amdgpu-smu-exporter = prev.callPackage ../pkgs/amdgpu-smu-exporter { };
 
+      amduprof = prev.callPackage ../pkgs/amduprof { };
+      amduprof-power-profiler =
+        { kernel }:
+        prev.callPackage ../pkgs/amduprof/power-profiler.nix {
+          inherit kernel;
+          amduprof = final.amduprof;
+        };
+
+      # NPU telemetry exporter. Defaults to the pinned linuxHeaders (core
+      # metrics); the NixOS module overrides linuxHeaders with the host
+      # kernel's uapi to compile in the 7.x-only queries.
+      amd-npu-exporter = prev.callPackage ../pkgs/amd-npu-exporter { };
+
+      # nixpkgs builds libfabric without rdma-core, so it ships no `verbs`
+      # provider and aws-ofi-nccl over it can only reach TCP/sockets. Adding
+      # rdma-core builds the verbs provider so RCCL's OFI plugin uses RoCE on
+      # the ConnectX fabric. callPackage resolves libfabric from the fixpoint,
+      # so aws-ofi-nccl picks this up automatically.
+      # rdma-core in buildInputs makes infiniband/verbs.h + libibverbs
+      # discoverable; `--enable-verbs=yes` (not a path: nix splits headers into
+      # a separate .dev output, so no single prefix has both include/ and lib/).
+      libfabric = prev.libfabric.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ final.rdma-core ];
+        configureFlags = (old.configureFlags or [ ]) ++ [ "--enable-verbs=yes" ];
+      });
+
+      # nixpkgs configures aws-ofi-nccl for CUDA and the AWS/EFA platform,
+      # which makes the plugin try to initialize libcuda even when RCCL loads
+      # it. Build against the exact TheRock SDK used by torch/RCCL instead;
+      # mixing another ROCm's libamdhip64 here causes runtime symbol failures.
+      # The SDK also bundles RCCL's network-plugin headers under include/rccl.
+      aws-ofi-nccl =
+        let
+          rocmSdk = final."therock-rocm-${suffix}";
+        in
+        prev.aws-ofi-nccl.overrideAttrs (old:
+          let
+            oldEnv = old.env or { };
+          in
+          {
+            configureFlags =
+              lib.filter (
+                flag: flag != "--enable-platform-aws" && !(lib.hasPrefix "--with-cuda=" flag)
+              ) (old.configureFlags or [ ])
+              ++ [ "--with-rocm=${rocmSdk}" ];
+
+            # Keep every non-CUDA dependency from the nixpkgs derivation, but
+            # replace cuda_cudart and CUDA NCCL with TheRock's combined ROCm +
+            # RCCL runtime/development SDK. libuuid is util-linux's dev output.
+            buildInputs = [
+              final.numactl
+              final.libuuid
+              final.rdma-core-usb4
+              final.libfabric
+              final.hwloc
+              rocmSdk
+            ];
+
+            # The CUDA package also carries a hook that adds the host GPU
+            # driver search path to every ELF. ROCm resolves its userspace
+            # runtime from rocmSdk, so retain only the autotools hook here.
+            nativeBuildInputs = [ final.autoreconfHook ];
+
+            # TheRock intentionally has split lib/ and lib64/ trees. Upstream's
+            # ROCm probe prefers lib64 when it exists, although libamdhip64 and
+            # libhsa-runtime64 live in lib, so make their real location explicit.
+            env = oldEnv // {
+              CPPFLAGS = lib.concatStringsSep " " (
+                lib.filter (value: value != "") [
+                  (oldEnv.CPPFLAGS or "")
+                  "-I${rocmSdk}/include/rccl"
+                ]
+              );
+              LDFLAGS = lib.concatStringsSep " " (
+                lib.filter (value: value != "") [
+                  (oldEnv.LDFLAGS or "")
+                  "-L${rocmSdk}/lib"
+                ]
+              );
+            };
+          });
+
       ec-su-axb35 = ecPackages.kernelModule;
       ec-su-axb35-monitor = ecPackages.monitor;
       strix-halo-mes-firmware = prev.callPackage ../pkgs/strix-halo-mes-firmware.nix { };

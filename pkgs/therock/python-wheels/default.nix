@@ -14,6 +14,7 @@
   expat,
   libxcrypt,
   libdrm,
+  rdma-core,
   pciutils,
   ocl-icd,
   wheelSources,
@@ -33,6 +34,7 @@ let
     expat
     libxcrypt
     libdrm
+    rdma-core
     pciutils
     ocl-icd
   ];
