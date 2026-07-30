@@ -45,7 +45,8 @@
     };
 
     vllm-src = {
-      url = "github:vllm-project/vllm/v0.25.1";
+      # kimi-k3 branch: adds KimiK3ForConditionalGeneration (vllm/models/kimi_k3)
+      url = "github:vllm-project/vllm/658f2f56e557e8141f8726b4626c51496d78d914";
       flake = false;
     };
 
@@ -366,7 +367,7 @@
             inherit lib therockPythonConfig;
             target = rocmTarget;
             vllmSrc = inputs.vllm-src;
-            vllmVersion = "0.25.1";
+            vllmVersion = "0.26.0.dev0+kimik3";
             enabled = enableTherockVllm;
           })
           (import ./overlays/pkgs.nix {
@@ -526,8 +527,11 @@
         rpc-server = import ./modules/rpc-server.nix;
         benchmark-executor = import ./modules/benchmark-executor.nix;
         benchmark-runner = import ./modules/benchmark-runner.nix;
+        amduprof = import ./modules/amduprof.nix;
         ec-su-axb35 = import ./modules/ec-su-axb35.nix;
         fastflowlm = import ./modules/fastflowlm.nix;
+        grafana-dashboards = import ./modules/grafana-dashboards.nix;
+        npu-exporter = import ./modules/npu-exporter.nix;
         smu-exporter = import ./modules/smu-exporter.nix;
         ryzenadj = import ./modules/ryzenadj.nix;
         tuning = import ./modules/tuning.nix;
@@ -639,6 +643,7 @@
             "therock-amdsmi"
             "therock-python"
             "therock-python-wheels"
+            "therock-rccl-ibverbs"
             "therock-rocm"
             "therock-rocm-env"
             "tokenizers-cpp"
@@ -711,6 +716,7 @@
               inherit (cudaPkgs) llama-cpp-cuda llama-cpp-master-cuda;
               moe-expert-microbench = pkgs.callPackage ./lib/bench/moe-expert-microbench { };
               fabric-scatter-gather = pkgs.callPackage ./lib/bench/fabric-scatter-gather { };
+              moe-expert-server = pkgs.callPackage ./pkgs/moe-expert-server { };
               fabric-scatter-gather-benchmark = pkgs.callPackage ./lib/bench/fabric-scatter-gather/benchmark.nix {
                 target = defaultRocmTarget;
               };

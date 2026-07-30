@@ -5,6 +5,10 @@ change. Entries should be concrete, evidence-backed, and removed when fixed.
 
 ## Open
 
+- [ ] `nix flake check` warns that the custom `benchmarks` and
+  `hydraBenchmarkJobs` outputs are unknown. Either expose these through
+  conventional flake outputs or document and suppress the intentional custom
+  output warnings so a clean check is actually quiet.
 - [ ] `vllmPairBenchEnv` is a `symlinkJoin` of vLLM and Ray. It exposes both
   commands, but Ray 2.56 child agents lose vLLM's Python and native-library
   closure: dashboard/runtime agents fail to import `ray`, and workers later
