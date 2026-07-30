@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  fetchFromGitHub,
   autoPatchelfHook,
   cargo,
   gnumake,
@@ -181,43 +180,24 @@ assert lib.assertMsg (
 ) "sglang-rocm requires the TheRock torch wheel package with passthru.sitePackages";
 pythonPackages.buildPythonApplication rec {
   pname = "sglang-rocm-${packageSuffix}";
-  version = "0.5.17.dev0";
-  pyproject = true;
+  version = "0.5.14";
+  format = "wheel";
 
-  src = fetchFromGitHub {
-    owner = "sgl-project";
-    repo = "sglang";
-    # kimi-k3 branch: adds sglang/srt/models/kimi_k3.py
-    rev = "15fa94d2c6724999c299996fe40a5b276a559812";
-    hash = "sha256-R4DOQMWx/Zt5I6jBNTGLdocMG9lGoQQzV3SeF0h3aek=";
+  src = fetchurl {
+    url = "https://files.pythonhosted.org/packages/45/72/276c6252abfe5a0c893ab7b975253c73ae73f69d1fe7746e168bbefa2fcc/sglang-${version}-cp313-cp313-manylinux_2_34_x86_64.whl";
+    hash = "sha256-LSLmoX9sc1gK7yXSJPMWKh47yc1QQ7QCLYSXXF6WoM0=";
   };
-  sourceRoot = "${src.name}/python";
-
-  # The repo checkout has no git metadata for setuptools-scm.
-  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-  # Skip the PyO3 extensions under ../rust (grpc/multimodal/server _core
-  # modules); their runtime import sites are all guarded.
-  env.SGLANG_BUILD_RUST_EXTS = "none";
-
-  patches = [
-    ./patches/0001-rocm-hisparse-optional-sgl-kernel.patch
-    ./patches/0002-rocm-default-triton-and-xgrammar-fallback.patch
-  ];
 
   nativeBuildInputs = [
+    autoPatchelfHook
     makeWrapper
   ];
 
-  build-system = with pythonPackages; [
-    setuptools
-    setuptools-scm
-    # Required by pyproject's build-system, but SGLANG_BUILD_RUST_EXTS=none
-    # means no crate is compiled; drop the hook that expects cargo vendor env.
-    (setuptools-rust.overrideAttrs (_old: {
-      setupHook = null;
-    }))
-    wheel
+  buildInputs = [
+    stdenv.cc.cc.lib
   ];
+
+  dontUseNinjaBuild = true;
 
   dependencies = with pythonPackages; [
     aiohttp
@@ -241,7 +221,6 @@ pythonPackages.buildPythonApplication rec {
     modelscopeWithCompatibleSetuptools
     msgspec
     ninja
-    numba
     numpy
     nvidia-ml-py
     openai
@@ -276,20 +255,15 @@ pythonPackages.buildPythonApplication rec {
     uvloop
     watchfiles
     xgrammar_0_2_1
-    xxhash
-    zstandard
   ];
 
   pythonRemoveDeps = [
     "cuda-python"
-    "decord2"
     "flash-attn-4"
     "flashinfer-cubin"
     "flashinfer-python"
     "flashinfer_cubin"
     "flashinfer_python"
-    "helion"
-    "humming-kernels"
     "nvidia-cutlass-dsl"
     "nvidia-mathdx"
     "py-spy"
@@ -307,19 +281,22 @@ pythonPackages.buildPythonApplication rec {
     "blobfile"
     "kernels"
     "llguidance"
-    "numba"
     "openai"
     "openai-harmony"
     "outlines"
-    "soundfile"
     "timm"
     "torch"
-    "torchao"
     "torchaudio"
     "torchcodec"
     "transformers"
     "xgrammar"
   ];
+
+  postInstall = ''
+    for patch_file in ${./patches}/*.patch; do
+      patch -p1 -d "$out/${pythonSitePackages}" < "$patch_file"
+    done
+  '';
 
   postFixup = ''
     wrapPythonPrograms

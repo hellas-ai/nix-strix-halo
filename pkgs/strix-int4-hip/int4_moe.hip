@@ -201,7 +201,7 @@ __device__ __forceinline__ float output_scale(
  * final value is wave-reduced.  ROUTES reuses each streamed row for multiple
  * expert-sorted routing slots.
  */
-template <int WAVES, int ROUTES, int ILP, bool BF16>
+template <int WAVES, int ROUTES, int ILP, bool BF16, bool PREFETCH = true>
 __device__ __forceinline__ void w1_compute(
     const uint16_t *__restrict__ x,
     const int32_t *__restrict__ w1,
@@ -249,16 +249,24 @@ __device__ __forceinline__ void w1_compute(
     const int32_t *expert_zeros =
         zeros + size_t(expert) * ((2 * intermediate_size) / kPack) * groups;
 
-    uint4 gate_current = gate_vec[lane];
-    uint4 up_current = up_vec[lane];
-    float gate_scale_current =
-        output_scale<BF16>(expert_scales, row, groups, lane / 4, lane);
-    float up_scale_current = output_scale<BF16>(
-        expert_scales, intermediate_size + row, groups, lane / 4, lane);
-    int gate_zero_current =
-        output_zero(expert_zeros, row, groups, lane / 4, lane);
-    int up_zero_current = output_zero(
-        expert_zeros, intermediate_size + row, groups, lane / 4, lane);
+    uint4 gate_current = {};
+    uint4 up_current = {};
+    float gate_scale_current = 0.0f;
+    float up_scale_current = 0.0f;
+    int gate_zero_current = 0;
+    int up_zero_current = 0;
+    if constexpr (PREFETCH) {
+        gate_current = gate_vec[lane];
+        up_current = up_vec[lane];
+        gate_scale_current =
+            output_scale<BF16>(expert_scales, row, groups, lane / 4, lane);
+        up_scale_current = output_scale<BF16>(
+            expert_scales, intermediate_size + row, groups, lane / 4, lane);
+        gate_zero_current =
+            output_zero(expert_zeros, row, groups, lane / 4, lane);
+        up_zero_current = output_zero(
+            expert_zeros, intermediate_size + row, groups, lane / 4, lane);
+    }
     const int tiles = k / kValuesPerWaveTile;
 
 #pragma unroll 1
@@ -269,26 +277,34 @@ __device__ __forceinline__ void w1_compute(
         float up_scale_next = 0.0f;
         int gate_zero_next = 0;
         int up_zero_next = 0;
-
-        /*
-         * Explicit two-register software pipeline.  The next 128-bit weight
-         * vectors and metadata are requested before current activations and
-         * current packed words are consumed.
-         */
-        if (tile + 1 < tiles) {
-            const int next_group = (tile + 1) * 8 + lane / 4;
-            gate_next = gate_vec[(tile + 1) * kWave + lane];
-            up_next = up_vec[(tile + 1) * kWave + lane];
-            gate_scale_next = output_scale<BF16>(
-                expert_scales, row, groups, next_group, lane);
-            up_scale_next = output_scale<BF16>(
-                expert_scales, intermediate_size + row, groups, next_group,
-                lane);
-            gate_zero_next =
-                output_zero(expert_zeros, row, groups, next_group, lane);
-            up_zero_next = output_zero(
-                expert_zeros, intermediate_size + row, groups, next_group,
-                lane);
+        if constexpr (PREFETCH) {
+            if (tile + 1 < tiles) {
+                const int next_group = (tile + 1) * 8 + lane / 4;
+                gate_next = gate_vec[(tile + 1) * kWave + lane];
+                up_next = up_vec[(tile + 1) * kWave + lane];
+                gate_scale_next = output_scale<BF16>(
+                    expert_scales, row, groups, next_group, lane);
+                up_scale_next = output_scale<BF16>(
+                    expert_scales, intermediate_size + row, groups, next_group,
+                    lane);
+                gate_zero_next =
+                    output_zero(expert_zeros, row, groups, next_group, lane);
+                up_zero_next = output_zero(
+                    expert_zeros, intermediate_size + row, groups, next_group,
+                    lane);
+            }
+        } else {
+            const int group = tile * 8 + lane / 4;
+            gate_current = gate_vec[tile * kWave + lane];
+            up_current = up_vec[tile * kWave + lane];
+            gate_scale_current =
+                output_scale<BF16>(expert_scales, row, groups, group, lane);
+            up_scale_current = output_scale<BF16>(
+                expert_scales, intermediate_size + row, groups, group, lane);
+            gate_zero_current =
+                output_zero(expert_zeros, row, groups, group, lane);
+            up_zero_current = output_zero(
+                expert_zeros, intermediate_size + row, groups, group, lane);
         }
 
 #pragma unroll
@@ -324,12 +340,14 @@ __device__ __forceinline__ void w1_compute(
                 dot8<BF16>(up_current.w, a3, up_zero_current);
         }
 
-        gate_current = gate_next;
-        up_current = up_next;
-        gate_scale_current = gate_scale_next;
-        up_scale_current = up_scale_next;
-        gate_zero_current = gate_zero_next;
-        up_zero_current = up_zero_next;
+        if constexpr (PREFETCH) {
+            gate_current = gate_next;
+            up_current = up_next;
+            gate_scale_current = gate_scale_next;
+            up_scale_current = up_scale_next;
+            gate_zero_current = gate_zero_next;
+            up_zero_current = up_zero_next;
+        }
     }
 
 #pragma unroll
@@ -354,7 +372,7 @@ __device__ __forceinline__ void w1_compute(
     }
 }
 
-template <int WAVES, int ROUTES, int ILP, bool BF16>
+template <int WAVES, int ROUTES, int ILP, bool BF16, bool PREFETCH = true>
 __device__ __forceinline__ void w2_compute(
     const uint16_t *__restrict__ intermediate,
     const int32_t *__restrict__ w2,
@@ -399,11 +417,16 @@ __device__ __forceinline__ void w2_compute(
     const int32_t *expert_zeros =
         zeros + size_t(expert) * (k / kPack) * groups;
 
-    uint4 weight_current = weight_vec[lane];
-    float scale_current =
-        output_scale<BF16>(expert_scales, row, groups, lane / 4, lane);
-    int zero_current =
-        output_zero(expert_zeros, row, groups, lane / 4, lane);
+    uint4 weight_current = {};
+    float scale_current = 0.0f;
+    int zero_current = 0;
+    if constexpr (PREFETCH) {
+        weight_current = weight_vec[lane];
+        scale_current =
+            output_scale<BF16>(expert_scales, row, groups, lane / 4, lane);
+        zero_current =
+            output_zero(expert_zeros, row, groups, lane / 4, lane);
+    }
     const int tiles = intermediate_size / kValuesPerWaveTile;
 
 #pragma unroll 1
@@ -411,13 +434,22 @@ __device__ __forceinline__ void w2_compute(
         uint4 weight_next = {};
         float scale_next = 0.0f;
         int zero_next = 0;
-        if (tile + 1 < tiles) {
-            const int next_group = (tile + 1) * 8 + lane / 4;
-            weight_next = weight_vec[(tile + 1) * kWave + lane];
-            scale_next = output_scale<BF16>(
-                expert_scales, row, groups, next_group, lane);
-            zero_next =
-                output_zero(expert_zeros, row, groups, next_group, lane);
+        if constexpr (PREFETCH) {
+            if (tile + 1 < tiles) {
+                const int next_group = (tile + 1) * 8 + lane / 4;
+                weight_next = weight_vec[(tile + 1) * kWave + lane];
+                scale_next = output_scale<BF16>(
+                    expert_scales, row, groups, next_group, lane);
+                zero_next =
+                    output_zero(expert_zeros, row, groups, next_group, lane);
+            }
+        } else {
+            const int group = tile * 8 + lane / 4;
+            weight_current = weight_vec[tile * kWave + lane];
+            scale_current =
+                output_scale<BF16>(expert_scales, row, groups, group, lane);
+            zero_current =
+                output_zero(expert_zeros, row, groups, group, lane);
         }
 
 #pragma unroll
@@ -444,9 +476,11 @@ __device__ __forceinline__ void w2_compute(
                 dot8<BF16>(weight_current.w, a3, zero_current);
         }
 
-        weight_current = weight_next;
-        scale_current = scale_next;
-        zero_current = zero_next;
+        if constexpr (PREFETCH) {
+            weight_current = weight_next;
+            scale_current = scale_next;
+            zero_current = zero_next;
+        }
     }
 
 #pragma unroll
@@ -470,19 +504,21 @@ __device__ __forceinline__ void w2_compute(
 }
 
 /*
- * There are exactly two architecture entry points.  The projection selector
- * is launch-uniform and chooses W1 or W2; architecture selection never occurs
- * in device code.
+ * Architecture selection never occurs in device code. The gfx1030 path has a
+ * singleton entry plus isolated repeated-route companions; gfx1151 retains
+ * its single architecture entry. The projection selector is launch-uniform
+ * and chooses W1 or W2.
  *
  * gfx1030 / RDNA2:
  *   - 8 wave32 rows/block (256 threads)
- *   - 4 sorted routing slots reuse each streamed weight row
- *   - 4 independent FP32 dependency chains
+ *   - 1 routing slot per streamed weight row
+ *   - 2 independent FP32 dependency chains
  *
- * This favors many outstanding 512-byte contiguous wave transactions on the
- * 256-bit GDDR6 path, accepting the larger VGPR footprint.
+ * Decode normally selects each expert once.  Keeping one route per block
+ * avoids reserving accumulator arrays for three invalid routes and leaves
+ * enough VGPRs for more resident waves to cover GDDR6 latency.
  */
-__global__ __launch_bounds__(256, 1) void moe_int4_gemv_gfx1030(
+__global__ __launch_bounds__(256, 2) void moe_int4_gemv_gfx1030(
     const uint16_t *__restrict__ activation,
     const int32_t *__restrict__ weight,
     const uint16_t *__restrict__ scales,
@@ -501,24 +537,167 @@ __global__ __launch_bounds__(256, 1) void moe_int4_gemv_gfx1030(
     int storage_kind) {
     if (phase == kPhaseW1) {
         if (storage_kind == SI4_STORAGE_BF16) {
-            w1_compute<8, 4, 4, true>(
+            w1_compute<8, 1, 2, true, false>(
                 activation, weight, scales, zeros, slots, experts,
                 intermediate, k, intermediate_size, topk, num_blocks,
                 num_slots);
         } else {
-            w1_compute<8, 4, 4, false>(
+            w1_compute<8, 1, 2, false, false>(
                 activation, weight, scales, zeros, slots, experts,
                 intermediate, k, intermediate_size, topk, num_blocks,
                 num_slots);
         }
     } else {
         if (storage_kind == SI4_STORAGE_BF16) {
-            w2_compute<8, 4, 4, true>(
+            w2_compute<8, 1, 2, true, false>(
                 activation, weight, scales, zeros, route_weights, slots,
                 experts, out, k, intermediate_size, topk, num_blocks,
                 num_slots);
         } else {
-            w2_compute<8, 4, 4, false>(
+            w2_compute<8, 1, 2, false, false>(
+                activation, weight, scales, zeros, route_weights, slots,
+                experts, out, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        }
+    }
+}
+
+/*
+ * Repeated-expert companion for gfx1030. The host sends only paired routes
+ * here, so the singleton fast path above keeps its 113-VGPR footprint. One
+ * accumulator chain per route gives two independent chains without restoring
+ * the large four-route accumulator arrays.
+ */
+__global__ __launch_bounds__(256, 2) void moe_int4_gemv_gfx1030_reuse2(
+    const uint16_t *__restrict__ activation,
+    const int32_t *__restrict__ weight,
+    const uint16_t *__restrict__ scales,
+    const int32_t *__restrict__ zeros,
+    const float *__restrict__ route_weights,
+    const int32_t *__restrict__ slots,
+    const int32_t *__restrict__ experts,
+    uint16_t *__restrict__ intermediate,
+    float *__restrict__ out,
+    int k,
+    int intermediate_size,
+    int topk,
+    int num_blocks,
+    int num_slots,
+    int phase,
+    int storage_kind) {
+    if (phase == kPhaseW1) {
+        if (storage_kind == SI4_STORAGE_BF16) {
+            w1_compute<8, 2, 1, true, false>(
+                activation, weight, scales, zeros, slots, experts,
+                intermediate, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        } else {
+            w1_compute<8, 2, 1, false, false>(
+                activation, weight, scales, zeros, slots, experts,
+                intermediate, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        }
+    } else {
+        if (storage_kind == SI4_STORAGE_BF16) {
+            w2_compute<8, 2, 1, true, false>(
+                activation, weight, scales, zeros, route_weights, slots,
+                experts, out, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        } else {
+            w2_compute<8, 2, 1, false, false>(
+                activation, weight, scales, zeros, route_weights, slots,
+                experts, out, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        }
+    }
+}
+
+__global__ __launch_bounds__(256, 2) void moe_int4_gemv_gfx1030_reuse4(
+    const uint16_t *__restrict__ activation,
+    const int32_t *__restrict__ weight,
+    const uint16_t *__restrict__ scales,
+    const int32_t *__restrict__ zeros,
+    const float *__restrict__ route_weights,
+    const int32_t *__restrict__ slots,
+    const int32_t *__restrict__ experts,
+    uint16_t *__restrict__ intermediate,
+    float *__restrict__ out,
+    int k,
+    int intermediate_size,
+    int topk,
+    int num_blocks,
+    int num_slots,
+    int phase,
+    int storage_kind) {
+    if (phase == kPhaseW1) {
+        if (storage_kind == SI4_STORAGE_BF16) {
+            w1_compute<8, 4, 1, true, false>(
+                activation, weight, scales, zeros, slots, experts,
+                intermediate, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        } else {
+            w1_compute<8, 4, 1, false, false>(
+                activation, weight, scales, zeros, slots, experts,
+                intermediate, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        }
+    } else {
+        if (storage_kind == SI4_STORAGE_BF16) {
+            w2_compute<8, 4, 1, true, false>(
+                activation, weight, scales, zeros, route_weights, slots,
+                experts, out, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        } else {
+            w2_compute<8, 4, 1, false, false>(
+                activation, weight, scales, zeros, route_weights, slots,
+                experts, out, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        }
+    }
+}
+
+/*
+ * High-multiplicity companion. It is dispatched only for full groups of
+ * eight, or for 5-7 route tails once the batch has enough parallel blocks to
+ * tolerate its lower occupancy.
+ */
+__global__ __launch_bounds__(256, 1) void moe_int4_gemv_gfx1030_reuse8(
+    const uint16_t *__restrict__ activation,
+    const int32_t *__restrict__ weight,
+    const uint16_t *__restrict__ scales,
+    const int32_t *__restrict__ zeros,
+    const float *__restrict__ route_weights,
+    const int32_t *__restrict__ slots,
+    const int32_t *__restrict__ experts,
+    uint16_t *__restrict__ intermediate,
+    float *__restrict__ out,
+    int k,
+    int intermediate_size,
+    int topk,
+    int num_blocks,
+    int num_slots,
+    int phase,
+    int storage_kind) {
+    if (phase == kPhaseW1) {
+        if (storage_kind == SI4_STORAGE_BF16) {
+            w1_compute<8, 8, 1, true, false>(
+                activation, weight, scales, zeros, slots, experts,
+                intermediate, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        } else {
+            w1_compute<8, 8, 1, false, false>(
+                activation, weight, scales, zeros, slots, experts,
+                intermediate, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        }
+    } else {
+        if (storage_kind == SI4_STORAGE_BF16) {
+            w2_compute<8, 8, 1, true, false>(
+                activation, weight, scales, zeros, route_weights, slots,
+                experts, out, k, intermediate_size, topk, num_blocks,
+                num_slots);
+        } else {
+            w2_compute<8, 8, 1, false, false>(
                 activation, weight, scales, zeros, route_weights, slots,
                 experts, out, k, intermediate_size, topk, num_blocks,
                 num_slots);
@@ -596,6 +775,10 @@ struct si4_context {
     int m = 0;
     int num_slots = 0;
     int num_blocks = 0;
+    int num_single_blocks = 0;
+    int num_reuse2_blocks = 0;
+    int num_reuse4_blocks = 0;
+    int num_reuse8_blocks = 0;
     int active_experts = 0;
     int waves_per_block = 0;
     int routes_per_block = 0;
@@ -611,6 +794,12 @@ struct si4_context {
     float *route_weights = nullptr;
     int32_t *slots = nullptr;
     int32_t *expert_ids = nullptr;
+    int32_t *reuse2_slots = nullptr;
+    int32_t *reuse2_expert_ids = nullptr;
+    int32_t *reuse4_slots = nullptr;
+    int32_t *reuse4_expert_ids = nullptr;
+    int32_t *reuse8_slots = nullptr;
+    int32_t *reuse8_expert_ids = nullptr;
     uint16_t *intermediate_buffer = nullptr;
     float *out = nullptr;
     hipStream_t stream = nullptr;
@@ -626,19 +815,55 @@ int launch_impl(si4_context *ctx) {
         ctx->out, 0, size_t(ctx->m) * ctx->k * sizeof(float), ctx->stream));
 
     const dim3 block(kWave, ctx->waves_per_block);
-    const dim3 grid1(
+    const unsigned grid1_x =
         (ctx->intermediate + ctx->waves_per_block - 1) /
-            ctx->waves_per_block,
-        ctx->num_blocks);
+        ctx->waves_per_block;
     if (ctx->target == Target::gfx1030) {
-        hipLaunchKernelGGL(
-            moe_int4_gemv_gfx1030, grid1, block, 0, ctx->stream,
-            ctx->x, ctx->w1, ctx->w1_scale, ctx->w1_zero,
-            ctx->route_weights, ctx->slots, ctx->expert_ids,
-            ctx->intermediate_buffer, ctx->out, ctx->k, ctx->intermediate,
-            ctx->topk, ctx->num_blocks, ctx->num_slots, kPhaseW1,
-            ctx->storage_kind);
+        if (ctx->num_single_blocks > 0) {
+            const dim3 grid1(grid1_x, ctx->num_single_blocks);
+            hipLaunchKernelGGL(
+                moe_int4_gemv_gfx1030, grid1, block, 0, ctx->stream,
+                ctx->x, ctx->w1, ctx->w1_scale, ctx->w1_zero,
+                ctx->route_weights, ctx->slots, ctx->expert_ids,
+                ctx->intermediate_buffer, ctx->out, ctx->k, ctx->intermediate,
+                ctx->topk, ctx->num_single_blocks, ctx->num_slots, kPhaseW1,
+                ctx->storage_kind);
+        }
+        if (ctx->num_reuse2_blocks > 0) {
+            const dim3 grid1(grid1_x, ctx->num_reuse2_blocks);
+            hipLaunchKernelGGL(
+                moe_int4_gemv_gfx1030_reuse2, grid1, block, 0, ctx->stream,
+                ctx->x, ctx->w1, ctx->w1_scale, ctx->w1_zero,
+                ctx->route_weights, ctx->reuse2_slots,
+                ctx->reuse2_expert_ids, ctx->intermediate_buffer, ctx->out,
+                ctx->k, ctx->intermediate, ctx->topk,
+                ctx->num_reuse2_blocks, ctx->num_slots, kPhaseW1,
+                ctx->storage_kind);
+        }
+        if (ctx->num_reuse4_blocks > 0) {
+            const dim3 grid1(grid1_x, ctx->num_reuse4_blocks);
+            hipLaunchKernelGGL(
+                moe_int4_gemv_gfx1030_reuse4, grid1, block, 0, ctx->stream,
+                ctx->x, ctx->w1, ctx->w1_scale, ctx->w1_zero,
+                ctx->route_weights, ctx->reuse4_slots,
+                ctx->reuse4_expert_ids, ctx->intermediate_buffer, ctx->out,
+                ctx->k, ctx->intermediate, ctx->topk,
+                ctx->num_reuse4_blocks, ctx->num_slots, kPhaseW1,
+                ctx->storage_kind);
+        }
+        if (ctx->num_reuse8_blocks > 0) {
+            const dim3 grid1(grid1_x, ctx->num_reuse8_blocks);
+            hipLaunchKernelGGL(
+                moe_int4_gemv_gfx1030_reuse8, grid1, block, 0, ctx->stream,
+                ctx->x, ctx->w1, ctx->w1_scale, ctx->w1_zero,
+                ctx->route_weights, ctx->reuse8_slots,
+                ctx->reuse8_expert_ids, ctx->intermediate_buffer, ctx->out,
+                ctx->k, ctx->intermediate, ctx->topk,
+                ctx->num_reuse8_blocks, ctx->num_slots, kPhaseW1,
+                ctx->storage_kind);
+        }
     } else {
+        const dim3 grid1(grid1_x, ctx->num_blocks);
         hipLaunchKernelGGL(
             moe_int4_gemv_gfx1151, grid1, block, 0, ctx->stream,
             ctx->x, ctx->w1, ctx->w1_scale, ctx->w1_zero,
@@ -649,18 +874,54 @@ int launch_impl(si4_context *ctx) {
     }
     SI4_HIP_RETURN(hipGetLastError());
 
-    const dim3 grid2(
-        (ctx->k + ctx->waves_per_block - 1) / ctx->waves_per_block,
-        ctx->num_blocks);
+    const unsigned grid2_x =
+        (ctx->k + ctx->waves_per_block - 1) / ctx->waves_per_block;
     if (ctx->target == Target::gfx1030) {
-        hipLaunchKernelGGL(
-            moe_int4_gemv_gfx1030, grid2, block, 0, ctx->stream,
-            ctx->intermediate_buffer, ctx->w2, ctx->w2_scale, ctx->w2_zero,
-            ctx->route_weights, ctx->slots, ctx->expert_ids,
-            ctx->intermediate_buffer, ctx->out, ctx->k, ctx->intermediate,
-            ctx->topk, ctx->num_blocks, ctx->num_slots, kPhaseW2,
-            ctx->storage_kind);
+        if (ctx->num_single_blocks > 0) {
+            const dim3 grid2(grid2_x, ctx->num_single_blocks);
+            hipLaunchKernelGGL(
+                moe_int4_gemv_gfx1030, grid2, block, 0, ctx->stream,
+                ctx->intermediate_buffer, ctx->w2, ctx->w2_scale,
+                ctx->w2_zero, ctx->route_weights, ctx->slots,
+                ctx->expert_ids, ctx->intermediate_buffer, ctx->out, ctx->k,
+                ctx->intermediate, ctx->topk, ctx->num_single_blocks,
+                ctx->num_slots, kPhaseW2, ctx->storage_kind);
+        }
+        if (ctx->num_reuse2_blocks > 0) {
+            const dim3 grid2(grid2_x, ctx->num_reuse2_blocks);
+            hipLaunchKernelGGL(
+                moe_int4_gemv_gfx1030_reuse2, grid2, block, 0, ctx->stream,
+                ctx->intermediate_buffer, ctx->w2, ctx->w2_scale,
+                ctx->w2_zero, ctx->route_weights, ctx->reuse2_slots,
+                ctx->reuse2_expert_ids, ctx->intermediate_buffer, ctx->out,
+                ctx->k, ctx->intermediate, ctx->topk,
+                ctx->num_reuse2_blocks, ctx->num_slots, kPhaseW2,
+                ctx->storage_kind);
+        }
+        if (ctx->num_reuse4_blocks > 0) {
+            const dim3 grid2(grid2_x, ctx->num_reuse4_blocks);
+            hipLaunchKernelGGL(
+                moe_int4_gemv_gfx1030_reuse4, grid2, block, 0, ctx->stream,
+                ctx->intermediate_buffer, ctx->w2, ctx->w2_scale,
+                ctx->w2_zero, ctx->route_weights, ctx->reuse4_slots,
+                ctx->reuse4_expert_ids, ctx->intermediate_buffer, ctx->out,
+                ctx->k, ctx->intermediate, ctx->topk,
+                ctx->num_reuse4_blocks, ctx->num_slots, kPhaseW2,
+                ctx->storage_kind);
+        }
+        if (ctx->num_reuse8_blocks > 0) {
+            const dim3 grid2(grid2_x, ctx->num_reuse8_blocks);
+            hipLaunchKernelGGL(
+                moe_int4_gemv_gfx1030_reuse8, grid2, block, 0, ctx->stream,
+                ctx->intermediate_buffer, ctx->w2, ctx->w2_scale,
+                ctx->w2_zero, ctx->route_weights, ctx->reuse8_slots,
+                ctx->reuse8_expert_ids, ctx->intermediate_buffer, ctx->out,
+                ctx->k, ctx->intermediate, ctx->topk,
+                ctx->num_reuse8_blocks, ctx->num_slots, kPhaseW2,
+                ctx->storage_kind);
+        }
     } else {
+        const dim3 grid2(grid2_x, ctx->num_blocks);
         hipLaunchKernelGGL(
             moe_int4_gemv_gfx1151, grid2, block, 0, ctx->stream,
             ctx->intermediate_buffer, ctx->w2, ctx->w2_scale, ctx->w2_zero,
@@ -728,7 +989,7 @@ extern "C" SI4_EXPORT si4_context *si4_create(
     ctx->target = target;
     if (target == Target::gfx1030) {
         ctx->waves_per_block = 8;
-        ctx->routes_per_block = 4;
+        ctx->routes_per_block = 1;
     } else {
         ctx->waves_per_block = 4;
         ctx->routes_per_block = 2;
@@ -760,7 +1021,19 @@ extern "C" SI4_EXPORT si4_context *si4_create(
             device_alloc(&ctx->route_weights, max_slots) ||
             device_alloc(
                 &ctx->slots, max_blocks * ctx->routes_per_block) ||
-            device_alloc(&ctx->expert_ids, max_blocks) ||
+            device_alloc(&ctx->expert_ids, max_blocks)) {
+            return -1;
+        }
+        if (ctx->target == Target::gfx1030 &&
+            (device_alloc(&ctx->reuse2_slots, max_blocks * 2) ||
+             device_alloc(&ctx->reuse2_expert_ids, max_blocks) ||
+             device_alloc(&ctx->reuse4_slots, max_blocks * 4) ||
+             device_alloc(&ctx->reuse4_expert_ids, max_blocks) ||
+             device_alloc(&ctx->reuse8_slots, max_blocks * 8) ||
+             device_alloc(&ctx->reuse8_expert_ids, max_blocks))) {
+            return -1;
+        }
+        if (
             device_alloc(
                 &ctx->intermediate_buffer, max_slots * intermediate) ||
             device_alloc(&ctx->out, size_t(max_m) * k)) {
@@ -813,6 +1086,12 @@ extern "C" SI4_EXPORT void si4_destroy(si4_context *ctx) {
     safe_free(ctx->route_weights);
     safe_free(ctx->slots);
     safe_free(ctx->expert_ids);
+    safe_free(ctx->reuse2_slots);
+    safe_free(ctx->reuse2_expert_ids);
+    safe_free(ctx->reuse4_slots);
+    safe_free(ctx->reuse4_expert_ids);
+    safe_free(ctx->reuse8_slots);
+    safe_free(ctx->reuse8_expert_ids);
     safe_free(ctx->intermediate_buffer);
     safe_free(ctx->out);
     delete ctx;
@@ -849,21 +1128,76 @@ extern "C" SI4_EXPORT int si4_prepare(
 
     std::vector<int32_t> sorted_slots;
     std::vector<int32_t> block_experts;
+    std::vector<int32_t> reuse2_slots;
+    std::vector<int32_t> reuse2_experts;
+    std::vector<int32_t> reuse4_slots;
+    std::vector<int32_t> reuse4_experts;
+    std::vector<int32_t> reuse8_slots;
+    std::vector<int32_t> reuse8_experts;
     sorted_slots.reserve(
         size_t(num_slots) * ctx->routes_per_block);
+    reuse2_slots.reserve(size_t(num_slots) * 2);
+    reuse4_slots.reserve(size_t(num_slots) * 4);
+    reuse8_slots.reserve(size_t(num_slots) * 8);
     for (size_t begin = 0; begin < routes.size();) {
         size_t end = begin + 1;
         while (end < routes.size() &&
                routes[end].expert == routes[begin].expert) {
             ++end;
         }
-        for (size_t cursor = begin; cursor < end;
-             cursor += ctx->routes_per_block) {
-            block_experts.push_back(routes[begin].expert);
-            for (int i = 0; i < ctx->routes_per_block; ++i) {
-                const size_t index = cursor + i;
-                sorted_slots.push_back(
-                    index < end ? routes[index].slot : num_slots);
+        if (ctx->target == Target::gfx1030) {
+            size_t cursor = begin;
+            for (; cursor + 7 < end; cursor += 8) {
+                reuse8_experts.push_back(routes[begin].expert);
+                for (int i = 0; i < 8; ++i) {
+                    reuse8_slots.push_back(routes[cursor + i].slot);
+                }
+            }
+            size_t remaining = end - cursor;
+            if (remaining >= 5 && num_slots >= 128) {
+                reuse8_experts.push_back(routes[begin].expert);
+                for (int i = 0; i < 8; ++i) {
+                    reuse8_slots.push_back(
+                        size_t(i) < remaining
+                            ? routes[cursor + i].slot
+                            : num_slots);
+                }
+                cursor += remaining;
+                remaining = 0;
+            }
+            if (remaining >= 4) {
+                reuse4_experts.push_back(routes[begin].expert);
+                for (int i = 0; i < 4; ++i) {
+                    reuse4_slots.push_back(routes[cursor + i].slot);
+                }
+                cursor += 4;
+                remaining -= 4;
+            }
+            if (remaining == 3) {
+                reuse4_experts.push_back(routes[begin].expert);
+                for (int i = 0; i < 4; ++i) {
+                    reuse4_slots.push_back(
+                        size_t(i) < remaining
+                            ? routes[cursor + i].slot
+                            : num_slots);
+                }
+            } else if (remaining == 2) {
+                reuse2_experts.push_back(routes[begin].expert);
+                reuse2_slots.push_back(routes[cursor].slot);
+                reuse2_slots.push_back(routes[cursor + 1].slot);
+            } else if (remaining == 1) {
+                block_experts.push_back(routes[begin].expert);
+                sorted_slots.push_back(routes[cursor].slot);
+            }
+        } else {
+            for (size_t cursor = begin; cursor < end;
+                 cursor += ctx->routes_per_block) {
+                block_experts.push_back(routes[begin].expert);
+                for (int i = 0; i < ctx->routes_per_block; ++i) {
+                    const size_t index = cursor + i;
+                    sorted_slots.push_back(
+                        index < end ? routes[index].slot : num_slots);
+                }
             }
         }
         begin = end;
@@ -871,7 +1205,22 @@ extern "C" SI4_EXPORT int si4_prepare(
 
     ctx->m = m;
     ctx->num_slots = num_slots;
-    ctx->num_blocks = int(block_experts.size());
+    ctx->num_single_blocks = ctx->target == Target::gfx1030
+        ? int(block_experts.size())
+        : 0;
+    ctx->num_reuse2_blocks = ctx->target == Target::gfx1030
+        ? int(reuse2_experts.size())
+        : 0;
+    ctx->num_reuse4_blocks = ctx->target == Target::gfx1030
+        ? int(reuse4_experts.size())
+        : 0;
+    ctx->num_reuse8_blocks = ctx->target == Target::gfx1030
+        ? int(reuse8_experts.size())
+        : 0;
+    ctx->num_blocks =
+        int(
+            block_experts.size() + reuse2_experts.size() +
+            reuse4_experts.size() + reuse8_experts.size());
     ctx->active_experts =
         int(std::count(active.begin(), active.end(), true));
     SI4_HIP_RETURN(hipMemcpyAsync(
@@ -881,14 +1230,46 @@ extern "C" SI4_EXPORT int si4_prepare(
         ctx->route_weights, topk_weights,
         size_t(num_slots) * sizeof(float), hipMemcpyHostToDevice,
         ctx->stream));
-    SI4_HIP_RETURN(hipMemcpyAsync(
-        ctx->slots, sorted_slots.data(),
-        sorted_slots.size() * sizeof(int32_t), hipMemcpyHostToDevice,
-        ctx->stream));
-    SI4_HIP_RETURN(hipMemcpyAsync(
-        ctx->expert_ids, block_experts.data(),
-        block_experts.size() * sizeof(int32_t), hipMemcpyHostToDevice,
-        ctx->stream));
+    if (!sorted_slots.empty()) {
+        SI4_HIP_RETURN(hipMemcpyAsync(
+            ctx->slots, sorted_slots.data(),
+            sorted_slots.size() * sizeof(int32_t), hipMemcpyHostToDevice,
+            ctx->stream));
+        SI4_HIP_RETURN(hipMemcpyAsync(
+            ctx->expert_ids, block_experts.data(),
+            block_experts.size() * sizeof(int32_t), hipMemcpyHostToDevice,
+            ctx->stream));
+    }
+    if (!reuse2_slots.empty()) {
+        SI4_HIP_RETURN(hipMemcpyAsync(
+            ctx->reuse2_slots, reuse2_slots.data(),
+            reuse2_slots.size() * sizeof(int32_t), hipMemcpyHostToDevice,
+            ctx->stream));
+        SI4_HIP_RETURN(hipMemcpyAsync(
+            ctx->reuse2_expert_ids, reuse2_experts.data(),
+            reuse2_experts.size() * sizeof(int32_t), hipMemcpyHostToDevice,
+            ctx->stream));
+    }
+    if (!reuse4_slots.empty()) {
+        SI4_HIP_RETURN(hipMemcpyAsync(
+            ctx->reuse4_slots, reuse4_slots.data(),
+            reuse4_slots.size() * sizeof(int32_t), hipMemcpyHostToDevice,
+            ctx->stream));
+        SI4_HIP_RETURN(hipMemcpyAsync(
+            ctx->reuse4_expert_ids, reuse4_experts.data(),
+            reuse4_experts.size() * sizeof(int32_t), hipMemcpyHostToDevice,
+            ctx->stream));
+    }
+    if (!reuse8_slots.empty()) {
+        SI4_HIP_RETURN(hipMemcpyAsync(
+            ctx->reuse8_slots, reuse8_slots.data(),
+            reuse8_slots.size() * sizeof(int32_t), hipMemcpyHostToDevice,
+            ctx->stream));
+        SI4_HIP_RETURN(hipMemcpyAsync(
+            ctx->reuse8_expert_ids, reuse8_experts.data(),
+            reuse8_experts.size() * sizeof(int32_t), hipMemcpyHostToDevice,
+            ctx->stream));
+    }
     SI4_HIP_RETURN(hipStreamSynchronize(ctx->stream));
     return 0;
 }

@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  binutils,
   rocmUpdateScript,
   cmake,
   rocm-cmake,
@@ -23,18 +22,7 @@
   rdma-core,
   autoPatchelfHook,
   buildTests ? false,
-  gpuTargets ? (
-    let
-      localGpuTargets = clr.localGpuTargets or [ ];
-    in
-    if localGpuTargets == [ ] then
-      [
-        "gfx1030"
-        "gfx1151"
-      ]
-    else
-      localGpuTargets
-  ),
+  gpuTargets ? (clr.localGpuTargets or [ ]),
   # for passthru.tests
   rccl,
 }:
@@ -53,7 +41,7 @@ in
 # infiniband ib_peer_mem support isn't in the mainline kernel but is carried by some distros
 stdenv.mkDerivation (finalAttrs: {
   pname = "rccl${clr.gpuArchSuffix}";
-  version = "7.15.0";
+  version = "7.2.2";
 
   outputs = [
     "out"
@@ -64,18 +52,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./rccl-test-missing-iomanip.diff
-    ./rccl-direct-link-system-ibverbs.patch
   ];
 
   src = fetchFromGitHub {
     owner = "ROCm";
-    repo = "rocm-systems";
-    # TheRock 1de3171d00f6 pins this exact rocm-systems revision. It is
-    # also the revision embedded in the 7.15.0a20260719 RCCL binary.
-    rev = "8ceab8e581fbd0e191b1a0a56f9e59d8d1ca4e00";
-    hash = "sha256-M6jbvyL+R9yVZ3iezUx5w67oXWRHJBFgR+Bh/6TzF68=";
+    repo = "rccl";
+    rev = "rocm-${finalAttrs.version}";
+    hash = "sha256-A1IQYIDWqu3JLiPQ70G52s1/0ZweQxFlgMUH81qJWmU=";
   };
-  sourceRoot = "${finalAttrs.src.name}/projects/rccl";
 
   requiredSystemFeatures = [ "big-parallel" ]; # Very resource intensive LTO
 
@@ -87,7 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
     hipify
     python3
     pkg-config
-    binutils
     autoPatchelfHook # ASAN doesn't add rpath without this
   ];
 
@@ -99,10 +82,10 @@ stdenv.mkDerivation (finalAttrs: {
     rocprofiler
     rocprofiler-register
     mscclpp
-    # Keep both outputs explicit: the headers select rdma-core mode while
-    # the library becomes a DT_NEEDED dependency of librccl.so.
-    (lib.getDev rdma-core)
-    (lib.getLib rdma-core)
+    # libibverbs so RCCL builds the IB transport; without it, the
+    # `ibv_*` symbol set is absent from librccl.so and NCCL falls back
+    # to TCP sockets for all inter-rank traffic in multi-node runs.
+    rdma-core
   ]
   ++ lib.optionals buildTests [
     chrpath
@@ -181,25 +164,6 @@ stdenv.mkDerivation (finalAttrs: {
       # the latter so downstream code that follows the device-header
       # chain can resolve <nccl.h>.
       install -Dm644 $out/include/rccl/rccl.h $out/include/nccl.h
-
-      # RCCL can also compile a dlopen-based verbs shim. That mode makes
-      # `rdma-core` in buildInputs look effective while leaving no hard
-      # dependency, which is exactly the silent TCP-fallback failure this
-      # package is meant to prevent. Refuse such an output.
-      if ! readelf -d $out/lib/librccl.so.1 \
-        | grep -F 'Shared library: [libibverbs.so.1]' >/dev/null; then
-        echo "librccl.so.1 is not directly linked to libibverbs.so.1" >&2
-        exit 1
-      fi
-      if ! nm -D $out/lib/librccl.so.1 | grep -E ' U ibv_' >/dev/null; then
-        echo "librccl.so.1 has no dynamic ibv_* references" >&2
-        exit 1
-      fi
-      if ! strings $out/lib/librccl.so.1 \
-        | grep -F 'NCCL_IB_GID_INDEX' >/dev/null; then
-        echo "librccl.so.1 has no NCCL_IB_GID_INDEX parameter" >&2
-        exit 1
-      fi
     ''
     + lib.optionalString useAsan ''
       patchelf --add-needed ${clr}/llvm/lib/linux/libclang_rt.asan-${stdenv.hostPlatform.parsed.cpu.name}.so $out/lib/librccl.so
@@ -210,20 +174,17 @@ stdenv.mkDerivation (finalAttrs: {
       rmdir $out/bin
     '';
 
-  passthru = {
-    updateScript = rocmUpdateScript { inherit finalAttrs; };
-    inherit gpuTargets;
+  passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
 
-    # This package with sanitizers + manual integration test binaries built
-    # must be ran manually
-    tests.rccl = rccl.override {
-      buildTests = true;
-    };
+  # This package with sanitizers + manual integration test binaries built
+  # must be ran manually
+  passthru.tests.rccl = rccl.override {
+    buildTests = true;
   };
 
   meta = {
     description = "ROCm communication collectives library";
-    homepage = "https://github.com/ROCm/rocm-systems/tree/develop/projects/rccl";
+    homepage = "https://github.com/ROCm/rccl";
     license = with lib.licenses; [
       bsd2
       bsd3

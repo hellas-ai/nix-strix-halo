@@ -280,10 +280,6 @@ in
       inherit (therockFromSourceThirdPartyFetches) esmiIbLibrarySource;
     }
   );
-  # The unscoped RCCL defaults to the deployment pair (gfx1030 + gfx1151),
-  # uses the same locked TheRock source as the 7.15 Python wheels, and is
-  # directly linked to rdma-core by the RCCL package.
-  therock-rccl-ibverbs = final.therockRocmPackages.rccl;
 }
 // therockRocmSdkPerArch
 // therockPythonPerArch

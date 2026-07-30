@@ -254,12 +254,7 @@ let
           builtins.filter (patch: !(lib.hasSuffix "0006-drop-rocm-extra-reqs.patch" (toString patch))) (
             old.patches or [ ]
           )
-          ++ [ ./patches/vllm-ray-rpc-fallback.patch ]
-          ++ lib.optionals (lib.elem "gfx1030" vllmGpuTargets) [
-            ./patches/vllm-gfx1030-bf16-causal-conv1d-fp32.patch
-            ./patches/vllm-gfx1030-bf16-mrope-fp32.patch
-            ./patches/vllm-gfx1030-prefix-prefill-lds.patch
-          ];
+          ++ [ ./patches/vllm-ray-rpc-fallback.patch ];
 
         postPatch = ''
           rm vllm/third_party/pynvml.py
@@ -272,22 +267,30 @@ let
               "import vllm.third_party.pynvml as pynvml" \
               "import pynvml"
 
-          # Unpin the torch build requirement (e.g. "torch == 2.13.0"); the
-          # TheRock torch wheel provides the build-time torch.
-          sed -i -E 's/"torch == [0-9.]+"/"torch"/' pyproject.toml
+          substituteInPlace pyproject.toml \
+            --replace-fail '"torch == 2.11.0"' '"torch"'
 
           substituteInPlace CMakeLists.txt \
             --replace-fail \
               'set(PYTHON_SUPPORTED_VERSIONS' \
               'set(PYTHON_SUPPORTED_VERSIONS "${therockPythonConfig.pythonVersion}"'
 
-          # vLLM's Rust frontend is optional. Keep this local build on
+          # vLLM 0.25's Rust frontend is optional. Keep this local build on
           # the existing Python/C++/HIP surface until the Cargo deps are
           # vendored for Nix.
           substituteInPlace setup.py \
             --replace-fail \
               "rust_extensions=rust_extensions," \
               "rust_extensions=[],"
+
+          # Model inspection starts a fresh Python interpreter. Upstream
+          # replaces its entire environment with PYTHONPATH, which strips the
+          # TheRock wheel runtime's LD_LIBRARY_PATH and makes torch fail to
+          # load libstdc++ before an architecture can even be inspected.
+          substituteInPlace vllm/model_executor/models/registry.py \
+            --replace-fail \
+              "env={'PYTHONPATH': ':'.join(sys.path)}," \
+              "env={**os.environ, 'PYTHONPATH': ':'.join(sys.path)},"
 
         '';
 

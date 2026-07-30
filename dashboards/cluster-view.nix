@@ -206,9 +206,7 @@ dashboard {
           h = 2;
           panel = stat {
             title = "Cluster APU Power";
-            targets = [
-              (target "sum(amd_smu_power_watts{domain=\"apu\",instance=~\"${p}\"})" "APUs")
-            ];
+            targets = [ (target "sum(node_hwmon_power_average_watt{instance=~\"${p}\"})" "PPT") ];
             unit = "watt";
             decimals = 0;
           };
@@ -238,7 +236,7 @@ dashboard {
           y = 4;
           h = 2;
           panel = stat {
-            title = "Avg APU Activity";
+            title = "Avg GPU Activity";
             targets = [
               (target "avg(amd_smu_activity_percent{domain=\"gfx\",instance=~\"${p}\"})" "gfx")
             ];
@@ -249,77 +247,43 @@ dashboard {
       ];
     }
     {
-      title = "Cluster Health";
-      height = 4;
-      panels = [
-        (stat {
-          title = "Nodes Up";
-          targets = [ (target "count(up{job=\"node\",instance=~\"${p}\"} == 1)" "nodes") ];
-          decimals = 0;
-        })
-        (stat {
-          title = "NPUs Up";
-          targets = [ (target "sum(amd_npu_up{instance=~\"${p}\"})" "npus") ];
-          decimals = 0;
-          noValue = "none";
-        })
-        (stat {
-          title = "V620s Detected";
-          targets = [
-            (target "count(amd_gpu_info{device_id=\"0x73a1\",instance=~\"${p}\"})" "gpus")
-          ];
-          decimals = 0;
-          noValue = "none";
-        })
-        (stat {
-          title = "Memory Used";
-          targets = [
-            (target "100 * (1 - sum(node_memory_MemAvailable_bytes{instance=~\"${p}\"}) / sum(node_memory_MemTotal_bytes{instance=~\"${p}\"}))" "memory")
-          ];
-          unit = "percent";
-          decimals = 0;
-        })
-        (stat {
-          title = "Hottest Sensor";
-          targets = [ (target "max(node_hwmon_temp_celsius{instance=~\"${p}\"})" "temperature") ];
-          unit = "celsius";
-          decimals = 0;
-          thresholds = [
-            green
-            (warnAbove 80)
-            (critAbove 95)
-          ];
-        })
-      ];
-    }
-    {
-      title = "Compute";
+      title = "Utilization";
       panels = [
         (timeseries {
-          title = "CPU Utilization";
+          title = "CPU Frequency & Utilization";
+          description = "Per-node CPU utilization on the left axis, average core frequency on the right axis.";
           targets = [
-            (target "100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\",instance=~\"${p}\"}[$__rate_interval])))" "{{instance}}")
+            (target "100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\",instance=~\"${p}\"}[$__rate_interval])))" "{{instance}} util")
+            (target "avg by (instance) (node_cpu_scaling_frequency_hertz{instance=~\"${p}\"})" "{{instance}} freq")
           ];
           unit = "percent";
           min = 0;
-          max = 100;
-        })
-        (timeseries {
-          title = "Load Average (1m)";
-          targets = [ (target "node_load1{instance=~\"${p}\"}" "{{instance}}") ];
-          min = 0;
-        })
-        (timeseries {
-          title = "CPU Frequency";
-          targets = [
-            (target "avg by (instance) (node_cpu_scaling_frequency_hertz{instance=~\"${p}\"})" "{{instance}}")
+          overrides = [
+            {
+              matcher = {
+                id = "byRegexp";
+                options = " freq$";
+              };
+              properties = [
+                {
+                  id = "unit";
+                  value = "hertz";
+                }
+                {
+                  id = "custom.axisPlacement";
+                  value = "right";
+                }
+                {
+                  id = "custom.fillOpacity";
+                  value = 0;
+                }
+              ];
+            }
           ];
-          unit = "hertz";
-          min = 0;
         })
         (timeseries {
           title = "Memory Usage";
-          description = "Whole-system memory usage. The APU's unified GPU memory is part of system RAM; discrete V620 VRAM is shown separately.";
+          description = "System memory used. The GPU shares unified memory with the CPU (the GTT carve-out is part of system RAM), and neither the GPU nor the NPU exports a separate memory-usage metric, so this is the whole memory picture.";
           targets = [
             (target "100 * (1 - node_memory_MemAvailable_bytes{instance=~\"${p}\"} / node_memory_MemTotal_bytes{instance=~\"${p}\"})" "{{instance}} system")
           ];
@@ -330,41 +294,36 @@ dashboard {
       ];
     }
     {
-      title = "APU SMU";
+      title = "SMU";
       panels = [
         (timeseries {
           title = "Power";
-          description = "Strix Halo APU power domains from the v3.0 SMU metrics table. V620 board power is shown in its own row.";
+          description = "Package power (PPT, summed across GPUs) alongside the SMU power domains; the per-core cpu_core breakdown is filtered out.";
           targets = [
-            (target "amd_smu_power_watts{instance=~\"${p}\",domain=~\"socket|apu|gfx|cpu_cores|ipu\"}" "{{instance}} {{domain}}")
+            (target "sum by (instance) (node_hwmon_power_average_watt{instance=~\"${p}\"})" "{{instance}} PPT")
+            (target "amd_smu_power_watts{instance=~\"${p}\",domain=~\"socket|gfx|cpu_cores|ipu\"}" "{{instance}} {{domain}}")
           ];
           unit = "watt";
           min = 0;
         })
         (timeseries {
           title = "Thermals";
-          description = "CPU Tctl plus the Strix Halo SMU thermal domains. V620 edge, junction and memory temperatures are shown separately.";
+          description = "CPU Tctl and GPU edge from hwmon (max per node) plus the SMU thermal domains. The amdxdna driver exports no NPU temperature.";
           targets = [
-            (target "max by (instance, label) (node_hwmon_temp_celsius{instance=~\"${p}\"} * on (chip, sensor, instance) group_left (label) node_hwmon_sensor_label{instance=~\"${p}\",label=\"Tctl\"})" "{{instance}} {{label}}")
+            (target "max by (instance, label) (node_hwmon_temp_celsius{instance=~\"${p}\"} * on (chip, sensor, instance) group_left (label) node_hwmon_sensor_label{instance=~\"${p}\",label=~\"Tctl|edge\"})" "{{instance}} {{label}}")
             (target "amd_smu_temperature_celsius{instance=~\"${p}\"}" "{{instance}} {{domain}}")
           ];
           unit = "celsius";
         })
         (timeseries {
           title = "Clocks";
-          description = "Time-filtered Strix Halo APU clocks from the SMU table.";
+          description = "CPU core frequency, GPU sclk (max per node), and NPU MP-NPU/H clocks on one chart.";
           targets = [
-            (target "amd_smu_clock_hertz{instance=~\"${p}\",domain=~\"gfx|soc|fclk|memory\"}" "{{instance}} {{domain}}")
+            (target "avg by (instance) (node_cpu_scaling_frequency_hertz{instance=~\"${p}\"})" "{{instance}} cpu")
+            (target "max by (instance) (node_hwmon_freq_freq_mhz{sensor=\"sclk\",instance=~\"${p}\"}) * 1e6" "{{instance}} gfx")
+            (target "amd_npu_clock_hertz{instance=~\"${p}\"}" "{{instance}} npu {{domain}}")
           ];
           unit = "hertz";
-        })
-        (timeseries {
-          title = "DRAM Bandwidth";
-          targets = [
-            (target "amd_smu_dram_bandwidth_bytes_per_second{instance=~\"${p}\"}" "{{instance}} {{direction}}")
-          ];
-          unit = "Bps";
-          min = 0;
         })
         (timeseries {
           title = "Throttles";
@@ -378,76 +337,16 @@ dashboard {
       ];
     }
     {
-      title = "Radeon Pro V620";
-      panels = [
-        (timeseries {
-          title = "V620 Activity";
-          targets = [
-            (target "amd_gpu_busy_percent{device_id=\"0x73a1\",instance=~\"${p}\"}" "{{instance}} {{model}}")
-          ];
-          unit = "percent";
-          min = 0;
-          max = 100;
-        })
-        (timeseries {
-          title = "V620 VRAM Usage";
-          targets = [
-            (target "100 * amd_gpu_memory_bytes{device_id=\"0x73a1\",pool=\"vram\",state=\"used\",instance=~\"${p}\"} / ignoring(state) amd_gpu_memory_bytes{device_id=\"0x73a1\",pool=\"vram\",state=\"total\",instance=~\"${p}\"}" "{{instance}} {{model}}")
-          ];
-          unit = "percent";
-          min = 0;
-          max = 100;
-        })
-        (timeseries {
-          title = "V620 Power";
-          targets = [
-            (target "amd_gpu_power_watts{device_id=\"0x73a1\",instance=~\"${p}\"}" "{{instance}} {{sensor}}")
-          ];
-          unit = "watt";
-          min = 0;
-        })
-        (timeseries {
-          title = "V620 Thermals";
-          targets = [
-            (target "amd_gpu_temperature_celsius{device_id=\"0x73a1\",instance=~\"${p}\"}" "{{instance}} {{sensor}}")
-          ];
-          unit = "celsius";
-        })
-        (timeseries {
-          title = "V620 Clocks";
-          targets = [
-            (target "amd_gpu_clock_hertz{device_id=\"0x73a1\",instance=~\"${p}\"}" "{{instance}} {{domain}}")
-          ];
-          unit = "hertz";
-          min = 0;
-        })
-      ];
-    }
-    {
-      title = "NPU";
-      panels = [
-        (timeseries {
-          title = "NPU Clocks";
-          targets = [
-            (target "amd_npu_clock_hertz{instance=~\"${p}\"}" "{{instance}} {{domain}}")
-          ];
-          unit = "hertz";
-          min = 0;
-        })
-        (timeseries {
-          title = "NPU Occupancy";
-          targets = [
-            (target "amd_npu_hw_contexts{instance=~\"${p}\"}" "{{instance}} contexts")
-            (target "amd_npu_columns_in_use{instance=~\"${p}\"}" "{{instance}} columns")
-          ];
-          unit = "short";
-          min = 0;
-        })
-      ];
-    }
-    {
       title = "Fabric IO";
       panels = [
+        (timeseries {
+          title = "DRAM";
+          targets = [
+            (target "amd_smu_dram_bandwidth_bytes_per_second{instance=~\"${p}\"}" "{{instance}} {{direction}}")
+          ];
+          unit = "Bps";
+          min = 0;
+        })
         (timeseries {
           title = "NVMe";
           targets = [
