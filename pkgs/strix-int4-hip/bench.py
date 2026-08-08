@@ -253,53 +253,17 @@ def validate_weights(weights: Weights) -> None:
             raise ValueError(f"{name} must be C-contiguous")
 
 
-def make_case(
-    m: int,
-    storage: str,
-    seed: int = 2027,
-    routing: str = "unique",
-    zipf_alpha: float = 1.15,
-):
+def make_case(m: int, storage: str, seed: int = 2027):
     rng = np.random.default_rng(seed + m)
     x_float = rng.normal(0.0, 0.1, size=(m, K)).astype(np.float32)
     x = np.ascontiguousarray(encode_storage(x_float, storage))
+    # M=1,4,8 intentionally activate 8,32,64 unique experts respectively.
+    ids = np.arange(m * TOPK, dtype=np.int32).reshape(m, TOPK) % E
     logits = rng.normal(size=(m, TOPK)).astype(np.float32)
     logits -= logits.max(axis=1, keepdims=True)
     route = np.exp(logits).astype(np.float32)
     route /= route.sum(axis=1, keepdims=True)
-
-    if routing == "unique":
-        ids = np.arange(m * TOPK, dtype=np.int32).reshape(m, TOPK) % E
-    elif routing == "skewed":
-        # A deterministic heavy-tailed router. Each token still selects eight
-        # distinct experts, while popular experts repeat across tokens.
-        ranks = np.arange(1, E + 1, dtype=np.float64)
-        probability = ranks ** -zipf_alpha
-        probability /= probability.sum()
-        route_rng = np.random.default_rng(seed + 10000 + m)
-        ids = np.stack(
-            [
-                route_rng.choice(
-                    E,
-                    size=TOPK,
-                    replace=False,
-                    p=probability,
-                )
-                for _ in range(m)
-            ]
-        ).astype(np.int32)
-    else:
-        raise ValueError(f"unsupported routing mode: {routing}")
-
     return x, np.ascontiguousarray(ids), np.ascontiguousarray(route)
-
-
-def routing_stats(ids: np.ndarray) -> tuple[int, int, int]:
-    counts = np.bincount(ids.reshape(-1), minlength=E)
-    active = int(np.count_nonzero(counts))
-    duplicate_routes = int(ids.size - active)
-    max_routes = int(counts.max(initial=0))
-    return active, duplicate_routes, max_routes
 
 
 _SHIFTS = (np.arange(PACK, dtype=np.uint32) * 4)[None, None, :]
@@ -551,18 +515,6 @@ def main(argv: Iterable[str] | None = None) -> int:
         help="16-bit activation/scale storage; synthetic auto means bf16",
     )
     parser.add_argument("--m", type=parse_m_list, default=parse_m_list("1,4,8"))
-    parser.add_argument(
-        "--routing",
-        choices=("unique", "skewed"),
-        default="unique",
-        help="expert routing pattern: original unique IDs or Zipf-skewed repeats",
-    )
-    parser.add_argument(
-        "--zipf-alpha",
-        type=float,
-        default=1.15,
-        help="Zipf exponent for --routing skewed (larger means more collisions)",
-    )
     parser.add_argument("--warmup", type=int, default=8)
     parser.add_argument("--iterations", type=int, default=30)
     parser.add_argument("--seed", type=int, default=1234)
@@ -579,16 +531,8 @@ def main(argv: Iterable[str] | None = None) -> int:
         global E
         E = args.experts
 
-    if (
-        args.warmup < 0
-        or args.iterations <= 0
-        or args.verify_m <= 0
-        or args.zipf_alpha <= 0.0
-    ):
-        parser.error(
-            "warmup >= 0, iterations > 0, verify-m > 0, and "
-            "zipf-alpha > 0 are required"
-        )
+    if args.warmup < 0 or args.iterations <= 0 or args.verify_m <= 0:
+        parser.error("warmup >= 0, iterations > 0, and verify-m > 0 are required")
     if not args.library.is_file():
         parser.error(f"shared library not found: {args.library}; run build.sh first")
 
@@ -611,21 +555,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     reference = None
     verify_case = None
     if not args.skip_verify:
-        verify_case = make_case(
-            args.verify_m,
-            storage,
-            routing=args.routing,
-            zipf_alpha=args.zipf_alpha,
-        )
-        verify_active, verify_duplicates, verify_max_routes = routing_stats(
-            verify_case[1]
-        )
-        print(
-            f"verify routing={args.routing}: active={verify_active}/"
-            f"{args.verify_m * TOPK} duplicate_routes={verify_duplicates} "
-            f"max_routes_per_expert={verify_max_routes}",
-            flush=True,
-        )
+        verify_case = make_case(args.verify_m, storage)
         reference = moe_reference(weights, *verify_case)
 
     runner = HipMoe(args.library)
@@ -680,19 +610,13 @@ def main(argv: Iterable[str] | None = None) -> int:
             "this is the Triton/llama comparison column."
         )
         print(
-            " M  actE  dup maxR blocks       us    GB/s  stream GB/s"
-            "       tok/s  vs Triton155  vs llama334"
+            " M  actE blocks       us    GB/s  stream GB/s       tok/s"
+            "  vs Triton155  vs llama334"
         )
-        print("-" * 109)
+        print("-" * 94)
         results = {}
         for m in args.m:
-            case = make_case(
-                m,
-                storage,
-                routing=args.routing,
-                zipf_alpha=args.zipf_alpha,
-            )
-            case_active, duplicate_routes, max_routes = routing_stats(case[1])
+            case = make_case(m, storage)
             runner.prepare(*case)
             microseconds = runner.benchmark(args.warmup, args.iterations)
             seconds = microseconds * 1.0e-6
@@ -702,19 +626,12 @@ def main(argv: Iterable[str] | None = None) -> int:
             stream_gbps = blocks * stream_bytes / seconds / 1.0e9
             tok_s = m / seconds
             print(
-                f"{m:2d} {active:5d} {duplicate_routes:4d} "
-                f"{max_routes:4d} {blocks:6d} {microseconds:9.2f} "
+                f"{m:2d} {active:5d} {blocks:6d} {microseconds:9.2f} "
                 f"{gbps:7.2f} {stream_gbps:12.2f} {tok_s:11.1f} "
                 f"{gbps / TRITON_GBPS:12.3f}x {gbps / LLAMA_GBPS:11.3f}x"
             )
-            if active != case_active:
-                raise RuntimeError(
-                    f"host active experts {active} != routing count {case_active}"
-                )
             results[str(m)] = {
                 "active_experts": active,
-                "duplicate_routes": duplicate_routes,
-                "max_routes_per_expert": max_routes,
                 "expert_blocks": blocks,
                 "microseconds": microseconds,
                 "weight_GBps": gbps,
@@ -730,8 +647,6 @@ def main(argv: Iterable[str] | None = None) -> int:
                 "device": runner.device_name,
                 "gcn_arch": runner.device_arch,
                 "kernel": runner.kernel_name,
-                "routing": args.routing,
-                "zipf_alpha": args.zipf_alpha,
                 "storage": storage,
                 "source": source,
                 "results": results,

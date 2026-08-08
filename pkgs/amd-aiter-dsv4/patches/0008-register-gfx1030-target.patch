@@ -1,0 +1,25 @@
+diff --git a/aiter/jit/core.py b/aiter/jit/core.py
+--- a/aiter/jit/core.py
++++ b/aiter/jit/core.py
+@@ -434,6 +434,7 @@ def validate_and_update_archs():
+     # List of allowed architectures
+     allowed_archs = [
+         "native",
++        "gfx1030",
+         "gfx90a",
+         "gfx940",
+         "gfx941",
+diff --git a/aiter/jit/utils/build_targets.py b/aiter/jit/utils/build_targets.py
+--- a/aiter/jit/utils/build_targets.py
++++ b/aiter/jit/utils/build_targets.py
+@@ -28,2 +28,3 @@ GFX_MAP = {
+     18: "gfx1250",
++    19: "gfx1030",
+ }
+@@ -38,6 +39,7 @@ GFX_MAP = {
+ # Extend this table when adding support for new GPU targets.
+ GFX_CU_NUM_MAP = {
++    "gfx1030": 72,  # Radeon Pro V620 / Navi 21
+     "gfx942": 304,  # MI300X (SPX, full GPU); MI308X shares gfx942 — use CU_NUM override
+     "gfx950": 256,  # MI350
+     "gfx1250": 256,  # MI400 placeholder; set CU_NUM explicitly for the target SKU

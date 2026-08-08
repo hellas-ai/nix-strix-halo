@@ -1,0 +1,19 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 737268e..998c1cd 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -1102,6 +1102,14 @@ else()
+   target_link_libraries(rccl PRIVATE hip::device)
+ endif()
+ target_link_libraries(rccl PRIVATE   dl)
++# Use the system rdma-core ABI instead of RCCL's header-only/dlopen fallback.
++# A hard dependency makes missing verbs support visible at build and runtime
++# and lets Nix retain libibverbs in the closure used by torch.
++find_package(IBVerbs REQUIRED)
++target_compile_definitions(rccl PRIVATE NCCL_BUILD_RDMA_CORE=1)
++target_include_directories(rccl PRIVATE ${IBVERBS_INCLUDE_DIRS})
++target_link_libraries(rccl PRIVATE ${IBVERBS_LIBRARIES})
++
+ # Direct-link the HSA runtime. RCCL already depends on it transitively through the
+ # HIP runtime, so this is runtime-neutral. The linker records DT_NEEDED
+ # libhsa-runtime64.so.1 automatically (no SONAME string in source) and it resolves

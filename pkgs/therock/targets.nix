@@ -40,7 +40,6 @@ let
 
     gfx1151 = mkRocmTarget {
       packageSuffix = "gfx1151";
-      hsaOverride = "11.5.1";
       description = "gfx1151 ROCm target";
 
       # gfx90a is a composable_kernel build workaround; top-level TheRock target

@@ -1,0 +1,70 @@
+diff --git a/sglang/srt/model_loader/weight_utils.py b/sglang/srt/model_loader/weight_utils.py
+--- a/sglang/srt/model_loader/weight_utils.py
++++ b/sglang/srt/model_loader/weight_utils.py
+@@ -57,6 +57,7 @@ from sglang.srt.runtime_context import get_parallel
+ from sglang.srt.utils import (
+     BAR_FORMAT,
+     find_local_repo_dir,
++    get_bool_env_var,
+     is_cpu,
+     log_info_on_rank0,
+     print_warning_once,
+@@ -787,9 +788,13 @@ def _prefetch_checkpoint_file(file_path: str) -> None:
+-def _prefetch_checkpoint_file(file_path: str) -> None:
++def _prefetch_checkpoint_file(
++    file_path: str, block_size: Optional[int] = None
++) -> None:
+     """Prefetch a checkpoint file into the OS page cache.
+ 
+     Reads the file sequentially in 16 MB blocks so the kernel caches its pages
+     before workers load the same file via mmap.
+     """
++    if block_size is None:
++        block_size = _get_prefetch_block_size()
+     with open(file_path, "rb") as f:
+-        while f.read(_get_prefetch_block_size()):
++        while f.read(block_size):
+             pass
+@@ -1051,14 +1052,32 @@ def buffered_multi_thread_safetensors_weights_iterator(
+ ) -> Generator[Tuple[str, torch.Tensor], None, None]:
+     """Multi-threaded safetensor loader with bounded memory via a sliding window.
+ 
++    ``SGLANG_DSV4_BOUNDED_SHARD_PREFETCH=1`` warms each shard sequentially
++    in the same bounded worker that opens it, immediately before ``safe_open``.
+     At most (max_workers + 1) shard files are in-flight at any time:
+     max_workers loading concurrently + 1 prefetched and ready to yield.
+     Peak CPU RAM ≈ (max_workers + 2) × shard_file_size.
+     """
+-    if prefetch and not disable_mmap:
++    bounded_shard_prefetch = get_bool_env_var(
++        "SGLANG_DSV4_BOUNDED_SHARD_PREFETCH"
++    )
++    if bounded_shard_prefetch and disable_mmap:
++        raise ValueError(
++            "SGLANG_DSV4_BOUNDED_SHARD_PREFETCH requires mmap-safe "
++            "safetensors loading"
++        )
++
++    # The DSV4 mode replaces the generic all-checkpoint background gather.
++    # Its I/O stays inside this iterator's existing bounded worker window.
++    if prefetch and not disable_mmap and not bounded_shard_prefetch:
+         _prefetch_all_checkpoints(
+             sorted(hf_weights_files), num_threads=prefetch_num_threads
+         )
++    if bounded_shard_prefetch:
++        logger.info(
++            "Using DSV4 bounded per-shard checkpoint prefetch with %d workers",
++            max_workers,
++        )
+     enable_tqdm = (
+         not torch.distributed.is_initialized() or torch.distributed.get_rank() == 0
+     )
+@@ -1068,6 +1086,8 @@ def buffered_multi_thread_safetensors_weights_iterator(
+             with open(st_file, "rb") as f:
+                 result = safetensors.torch.load(f.read())
+         else:
++            if bounded_shard_prefetch:
++                _prefetch_checkpoint_file(st_file, block_size=16 * 1024 * 1024)
+             with safetensors.safe_open(st_file, framework="pt", device="cpu") as f:
+                 result = {k: f.get_tensor(k) for k in f.keys()}
+         return result

@@ -1,0 +1,148 @@
+diff --git a/sglang/srt/layers/mhc.py b/sglang/srt/layers/mhc.py
+--- a/sglang/srt/layers/mhc.py
++++ b/sglang/srt/layers/mhc.py
+@@ -4,6 +4,15 @@ import math
+ from typing import Tuple
+ 
+ import torch
++try:
++    import triton
++    import triton.language as tl
++
++    _triton_available = True
++except ImportError:
++    triton = None
++    tl = None
++    _triton_available = False
+ 
+ from sglang.jit_kernel.utils import is_arch_support_pdl
+ from sglang.srt.environ import envs
+@@ -176,6 +185,115 @@ def _hc_split_sinkhorn_torch(
+     return pre, post, comb
+ 
+ 
++if _triton_available:
++
++    @triton.jit
++    def _hc_split_sinkhorn_triton_kernel(
++        mixes_ptr,
++        hc_scale_ptr,
++        hc_base_ptr,
++        pre_ptr,
++        post_ptr,
++        comb_ptr,
++        HC: tl.constexpr,
++        SINKHORN_ITERS: tl.constexpr,
++        EPS: tl.constexpr,
++    ):
++        token_idx = tl.program_id(0)
++        mix_hc: tl.constexpr = HC * (2 + HC)
++        token_base = token_idx * mix_hc
++        hc_offsets = tl.arange(0, HC)
++
++        pre_logits = tl.load(mixes_ptr + token_base + hc_offsets).to(tl.float32)
++        pre_base = tl.load(hc_base_ptr + hc_offsets).to(tl.float32)
++        pre_scale = tl.load(hc_scale_ptr).to(tl.float32)
++        pre = tl.sigmoid(pre_logits * pre_scale + pre_base) + EPS
++        tl.store(pre_ptr + token_idx * HC + hc_offsets, pre)
++
++        post_logits = tl.load(
++            mixes_ptr + token_base + HC + hc_offsets
++        ).to(tl.float32)
++        post_base = tl.load(hc_base_ptr + HC + hc_offsets).to(tl.float32)
++        post_scale = tl.load(hc_scale_ptr + 1).to(tl.float32)
++        post = 2.0 * tl.sigmoid(post_logits * post_scale + post_base)
++        tl.store(post_ptr + token_idx * HC + hc_offsets, post)
++
++        comb_offsets = tl.arange(0, HC * HC)
++        comb_logits = tl.load(
++            mixes_ptr + token_base + 2 * HC + comb_offsets
++        ).to(tl.float32)
++        comb_base = tl.load(hc_base_ptr + 2 * HC + comb_offsets).to(tl.float32)
++        comb_scale = tl.load(hc_scale_ptr + 2).to(tl.float32)
++        matrix = tl.reshape(
++            comb_logits * comb_scale + comb_base, (HC, HC)
++        )
++
++        # Preserve the TileLang/HIP asymmetric first iteration exactly in
++        # fp32: stable row exp, eps after row division, then eps in the column
++        # divisor. All subsequent row and column divisors include eps.
++        row_max = tl.max(matrix, axis=1)
++        matrix = tl.exp(matrix - row_max[:, None])
++        row_sum = tl.sum(matrix, axis=1)
++        matrix = matrix / row_sum[:, None] + EPS
++        col_sum = tl.sum(matrix, axis=0)
++        matrix = matrix / (col_sum[None, :] + EPS)
++        for _ in range(SINKHORN_ITERS - 1):
++            row_sum = tl.sum(matrix, axis=1)
++            matrix = matrix / (row_sum[:, None] + EPS)
++            col_sum = tl.sum(matrix, axis=0)
++            matrix = matrix / (col_sum[None, :] + EPS)
++
++        tl.store(
++            comb_ptr + token_idx * HC * HC + comb_offsets,
++            tl.reshape(matrix, (HC * HC,)),
++        )
++else:
++    _hc_split_sinkhorn_triton_kernel = None
++
++
++def _can_use_hc_split_sinkhorn_triton(
++    mixes: torch.Tensor, hc_mult: int, sinkhorn_iters: int
++) -> bool:
++    return (
++        _triton_available
++        and mixes.is_cuda
++        and mixes.dtype == torch.float32
++        and hc_mult == 4
++        and sinkhorn_iters >= 1
++    )
++
++
++def _hc_split_sinkhorn_triton(
++    mixes: torch.Tensor,
++    hc_scale: torch.Tensor,
++    hc_base: torch.Tensor,
++    hc_mult: int,
++    sinkhorn_iters: int,
++    eps: float,
++):
++    b, s, _ = mixes.shape
++    pre = mixes.new_empty(b, s, hc_mult)
++    post = mixes.new_empty(b, s, hc_mult)
++    comb = mixes.new_empty(b, s, hc_mult, hc_mult)
++    num_tokens = b * s
++    if num_tokens == 0:
++        return pre, post, comb
++
++    _hc_split_sinkhorn_triton_kernel[(num_tokens,)](
++        mixes.contiguous(),
++        hc_scale.contiguous(),
++        hc_base.contiguous(),
++        pre,
++        post,
++        comb,
++        HC=hc_mult,
++        SINKHORN_ITERS=sinkhorn_iters,
++        EPS=eps,
++        num_warps=1,
++    )
++    return pre, post, comb
++
++
+ def hc_split_sinkhorn(
+     mixes: torch.Tensor,
+     hc_scale: torch.Tensor,
+@@ -186,6 +304,12 @@ def hc_split_sinkhorn(
+     eps: float = 1e-6,
+ ):
+     if not _tilelang_available:
++        if _can_use_hc_split_sinkhorn_triton(
++            mixes, hc_mult, sinkhorn_iters
++        ):
++            return _hc_split_sinkhorn_triton(
++                mixes, hc_scale, hc_base, hc_mult, sinkhorn_iters, eps
++            )
+         return _hc_split_sinkhorn_torch(
+             mixes, hc_scale, hc_base, hc_mult, sinkhorn_iters, eps
+         )

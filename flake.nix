@@ -45,7 +45,8 @@
     };
 
     vllm-src = {
-      url = "github:vllm-project/vllm/v0.25.1";
+      # kimi-k3 branch: adds KimiK3ForConditionalGeneration (vllm/models/kimi_k3)
+      url = "github:vllm-project/vllm/658f2f56e557e8141f8726b4626c51496d78d914";
       flake = false;
     };
 
@@ -366,7 +367,7 @@
             inherit lib therockPythonConfig;
             target = rocmTarget;
             vllmSrc = inputs.vllm-src;
-            vllmVersion = "0.25.1";
+            vllmVersion = "0.26.0.dev0+kimik3";
             enabled = enableTherockVllm;
           })
           (import ./overlays/pkgs.nix {
@@ -526,8 +527,11 @@
         rpc-server = import ./modules/rpc-server.nix;
         benchmark-executor = import ./modules/benchmark-executor.nix;
         benchmark-runner = import ./modules/benchmark-runner.nix;
+        amduprof = import ./modules/amduprof.nix;
         ec-su-axb35 = import ./modules/ec-su-axb35.nix;
         fastflowlm = import ./modules/fastflowlm.nix;
+        grafana-dashboards = import ./modules/grafana-dashboards.nix;
+        npu-exporter = import ./modules/npu-exporter.nix;
         smu-exporter = import ./modules/smu-exporter.nix;
         ryzenadj = import ./modules/ryzenadj.nix;
         tuning = import ./modules/tuning.nix;
@@ -625,6 +629,7 @@
             names: lib.filter (name: builtins.hasAttr name pkgs && lib.isDerivation pkgs.${name}) names;
 
           linuxLocalPackageNames = [
+            "amd-aiter-dsv4"
             "ds4-rocm"
             "ec-su-axb35"
             "ec-su-axb35-monitor"
@@ -635,10 +640,12 @@
             "llama-cpp-vulkan"
             "mlx-rocm"
             "sglang-rocm"
+            "sglang-rocm-dsv4"
             "strix-halo-mes-firmware"
             "therock-amdsmi"
             "therock-python"
             "therock-python-wheels"
+            "therock-rccl-ibverbs"
             "therock-rocm"
             "therock-rocm-env"
             "tokenizers-cpp"
@@ -711,6 +718,7 @@
               inherit (cudaPkgs) llama-cpp-cuda llama-cpp-master-cuda;
               moe-expert-microbench = pkgs.callPackage ./lib/bench/moe-expert-microbench { };
               fabric-scatter-gather = pkgs.callPackage ./lib/bench/fabric-scatter-gather { };
+              moe-expert-server = pkgs.callPackage ./pkgs/moe-expert-server { };
               fabric-scatter-gather-benchmark = pkgs.callPackage ./lib/bench/fabric-scatter-gather/benchmark.nix {
                 target = defaultRocmTarget;
               };
@@ -841,6 +849,8 @@
               ap self.packages.${system}.mlx-lm "mlx_lm.server"
                 "Run the MLX LM HTTP server on ROCm";
             sglang-rocm = ap pkgs.sglang-rocm "sglang" "Run SGLang with ROCm";
+            sglang-rocm-dsv4 =
+              ap pkgs.sglang-rocm-dsv4 "sglang" "Run SGLang 0.5.14 with the DeepSeek V4 gfx1151 fixes";
 
             live-iso-vm =
               let
@@ -954,6 +964,23 @@
                   legacy gfx1030 vllm-rocm: ${plain self.legacyPackages.${system}.gfx1030.vllm-rocm.drvPath}
                   default vllm-rocm: ${plain self.packages.${system}.vllm-rocm.drvPath}
                   EOF
+                '';
+
+            sglangGfx1151NativeArch =
+              let
+                sglang = self.legacyPackages.${system}.gfx1151.sglang-rocm-dsv4;
+              in
+              assert defaultRocmTarget.hsaOverride == null;
+              pkgs.runCommandLocal "ci-sglang-gfx1151-native-arch"
+                {
+                  meta.maintainers = with lib.maintainers; [ georgewhewell ];
+                }
+                ''
+                  if grep -Fq HSA_OVERRIDE_GFX_VERSION ${sglang}/bin/sglang; then
+                    echo "native gfx1151 SGLang wrapper must not override every visible GPU architecture" >&2
+                    exit 1
+                  fi
+                  touch "$out"
                 '';
 
             cudaHostDriverRuntime =
@@ -1072,6 +1099,7 @@
             ] "treefmt --tree-root . --walk filesystem --fail-on-change .";
             cuda-host-driver-runtime = cudaHostDriverRuntime;
             package-surface = packageSurface;
+            sglang-gfx1151-native-arch = sglangGfx1151NativeArch;
             vllm-pair-bench-dry-run =
               pkgs.runCommandLocal "ci-vllm-pair-bench-dry-run"
                 {

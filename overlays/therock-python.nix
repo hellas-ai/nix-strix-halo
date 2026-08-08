@@ -81,6 +81,12 @@ final: prev: {
               inherit (_pyfinal) torch;
             };
           };
+          amd-aiter-dsv4 = _pyfinal.callPackage ../pkgs/amd-aiter-dsv4 {
+            amd-aiter = pyprev.amd-aiter.override {
+              rocmPackages = therockRocmPackages;
+              inherit (_pyfinal) torch;
+            };
+          };
           timm = pyprev.timm.overridePythonAttrs (old: {
             nativeCheckInputs = (old.nativeCheckInputs or [ ]) ++ [
               final.openssl
