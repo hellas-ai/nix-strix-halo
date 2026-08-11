@@ -340,11 +340,16 @@ std::string result_json(const Args &args, const std::string &kernel_name,
                         const std::string &pressure_executable) {
   double max_abs = 0.0;
   std::size_t score_mismatches = 0;
+  std::size_t nonfinite_scores = 0;
   for (std::size_t i = 0; i < expected.size(); ++i) {
+    if (!std::isfinite(scores[i])) {
+      ++nonfinite_scores;
+      ++score_mismatches;
+      continue;
+    }
     const double diff = std::abs(static_cast<double>(scores[i]) - expected[i]);
     max_abs = std::max(max_abs, diff);
-    if (!std::isfinite(scores[i]) ||
-        diff > args.atol + args.rtol * std::abs(expected[i]))
+    if (diff > args.atol + args.rtol * std::abs(expected[i]))
       ++score_mismatches;
   }
   const auto got_top = top512(scores);
@@ -387,7 +392,9 @@ std::string result_json(const Args &args, const std::string &kernel_name,
       << "  \"correctness\": {\"score_passed\": "
       << (score_mismatches == 0 ? "true" : "false")
       << ", \"score_mismatches\": " << score_mismatches
-      << ", \"max_abs_error\": " << max_abs
+      << ", \"nonfinite_scores\": " << nonfinite_scores
+      << ", \"max_abs_error\": "
+      << (nonfinite_scores == 0 ? std::to_string(max_abs) : "null")
       << ", \"top512_set_matches\": " << (set_matches ? "true" : "false")
       << ", \"top512_ordered_mismatches\": " << ordered_mismatches << "},\n"
       << "  \"concurrent_gpu\": {\"measured\": "
