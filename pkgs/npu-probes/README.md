@@ -4,6 +4,143 @@ These are hardware probes for `strix-2`; neither result is claimed from the
 build host.  `reference/` is the working strix-fantasy prior art and is not
 modified.
 
+## Probe 3: DeepSeek-V4 C4 score offload rejection bound
+
+This probe answers the first expensive question before attempting the exact
+global top-512 graph: can the complete persistent-buffer NPU **score stage**
+beat the current Navi logits wall at all?  It is a real eight-column AIE2P
+kernel and a real C++ XRT host path.  It is not a kernel-only simulator.
+
+The boundary is deliberately strict:
+
+- `c4_capture_fixture.py` runs the current SGLang Navi Triton logits and exact
+  top-512 transform on one seeded, non-identity-page-table tensor set.  It
+  exports those same values in the AIE MMUL layout and records eager and CUDA
+  graph-replay timing.
+- `c4_score_bf16.py` compiles eight AIE workers.  Each scores 1,024 logical
+  C4 tokens using 8x8x8 BF16 MMUL, ReLU, all 64 FP32 head weights, and the
+  per-token cache scale.  The cache mirror is persistent across timed calls.
+- `c4_score_xrt.cpp` allocates all BOs once.  Every measured iteration performs
+  a mandatory HIP D2H copy directly into the mapped XRT metadata BO, XRT input
+  sync, kernel launch/wait, and output sync.  There is no host-copy fallback.
+  It reports those stages separately and checks scores plus the top-512 set
+  induced by them.
+- `c4_decide.py` verifies fixture hashes and fails closed.  A fast, correct,
+  concurrent result is only `PURSUE_TOPK_PROTOTYPE`, never `GO`, because the
+  top-512 itself, FP8-to-BF16 prepack, and persistent cache-mirror update are
+  not yet on the measured NPU path.
+
+Why BF16?  The retained compiler resolves `npu2` to the Strix Halo `aie2p`
+target.  A direct native-float8 compile fails at Peano's AIE API concepts:
+`float8` is not a valid AIE2P vector/MMUL element.  FP8 support in these headers
+is gated in the different `aie2ps` target.  Therefore the exact production FP8
+bytes must be converted for this AIE2P route.  An approximate int8 design is a
+different accuracy contract and this probe does not reject or approve it.
+
+Build the kernel and host runner from the repository root.  All outputs below
+are persistent repository-local artifacts; do not substitute `/tmp`:
+
+```zsh
+cd /mnt/Home/src/nix-strix-halo
+probe_build=$PWD/.npu-probe-build
+toolchain=$(nix build .#npu-toolchain --no-link --print-out-paths)
+
+"$toolchain/bin/python3" pkgs/npu-probes/c4_score_bf16.py \
+  --emit-dir "$probe_build"
+pkgs/npu-probes/build-c4-score-xrt.zsh "$probe_build"
+```
+
+Capture the identical GPU fixture and start the bounded companion pressure loop
+with the Python used by the current SGLang package.  The pressure loop replays
+the captured **same Navi logits plus current top-512 graph**; it is not a
+generic synthetic GEMM.  The optional root is the directory containing its
+`sglang/` package, not this Nix repository.  A unique run directory prevents a
+stale ready marker from admitting a later run:
+
+```zsh
+sglang_python=/absolute/path/to/sglang-python
+sglang_root=/absolute/path/to/sglang/python/root
+pressure_run=$probe_build/pressure-$(date +%s)-$$
+fixture_dir=$pressure_run/fixture
+ready_marker=$pressure_run/gpu-pressure-ready.json
+pressure_report=$pressure_run/gpu-pressure-result.json
+mkdir -p "$pressure_run"
+
+"$sglang_python" pkgs/npu-probes/c4_capture_fixture.py \
+  --output-dir "$fixture_dir" \
+  --sglang-python-root "$sglang_root" \
+  --warmup 10 --iterations 50 \
+  --pressure-seconds 60 \
+  --ready-marker "$ready_marker" \
+  --pressure-report "$pressure_report" \
+  >"$pressure_run/gpu-pressure.log" 2>&1 &
+pressure_pid=$!
+
+for attempt in {1..600}; do
+  [[ -s "$ready_marker" ]] && break
+  kill -0 "$pressure_pid" 2>/dev/null || {
+    print -u2 "GPU pressure process exited before readiness"
+    wait "$pressure_pid"
+    exit 1
+  }
+  sleep 0.2
+done
+[[ -s "$ready_marker" ]] || {
+  print -u2 "timed out waiting for GPU pressure readiness"
+  kill "$pressure_pid"
+  wait "$pressure_pid" || true
+  exit 1
+}
+```
+
+Run the XRT path while that bounded workload is alive.  `gpu_busy_path` must be
+the AMDGPU sysfs busy counter for the same physical GPU.  The runner validates
+the retained ready marker/PID pair, records `/proc` command and executable
+provenance, checks liveness before and after, and samples GPU busy immediately
+around every timed iteration; a live but idle process is not concurrent-load
+evidence.  Omit `--hip-lib` only when `libamdhip64.so` is already on the loader
+path:
+
+```zsh
+hip_lib=/absolute/path/to/libamdhip64.so
+gpu_busy_path=/sys/class/drm/cardX/device/gpu_busy_percent
+
+"$probe_build/c4_score_xrt" \
+  --xclbin "$probe_build/c4_score_bf16.xclbin" \
+  --insts "$probe_build/c4_score_bf16.insts.bin" \
+  --meta "$fixture_dir/meta.u16.bin" \
+  --cache-scale "$fixture_dir/cache-scale.u16.bin" \
+  --expected-scores "$fixture_dir/expected-scores.f32.bin" \
+  --expected-top512 "$fixture_dir/expected-top512-raw.u32.bin" \
+  --hip-lib "$hip_lib" --pressure-pid "$pressure_pid" \
+  --pressure-marker "$ready_marker" \
+  --gpu-busy-path "$gpu_busy_path" --min-gpu-busy-percent 20 \
+  --warmup 10 --iterations 50 \
+  --report "$probe_build/c4-npu-score.json"
+
+wait "$pressure_pid"
+test -s "$pressure_report"
+
+python3 pkgs/npu-probes/c4_decide.py \
+  --fixture "$fixture_dir/fixture.json" \
+  --npu-report "$probe_build/c4-npu-score.json" \
+  --max-ratio 0.8 \
+  --output "$probe_build/c4-decision.json"
+```
+
+The final JSON verdict is one of:
+
+- `NO_GO_BF16_EXACTNESS`: the compiled AIE path does not preserve the captured
+  score/top-512 contract;
+- `NO_GO_SCORE_LOWER_BOUND`: even the incomplete score-only lower bound misses
+  the configured concurrent wall-time gate;
+- `INCONCLUSIVE`: hardware, handoff, concurrency, or timing evidence is absent;
+- `PURSUE_TOPK_PROTOTYPE`: score passed, but the exact on-NPU top-512 and omitted
+  data-maintenance costs must still be implemented and measured.
+
+An error JSON, CPU-generated fixture, dead pressure PID, host memcpy, missing
+field, or missing hash can never produce the pursue verdict.
+
 ## Probe 1: RoCE RDMA directly into an XRT `host_only` BO
 
 `rdma_to_npu_bo.cpp` answers three ordered questions:
@@ -26,7 +163,9 @@ derives it from the supplied source/destination IPs.
 From this checkout on `strix-2` (and on `strix-1` for the writer binary):
 
 ```bash
-cd /tmp/wt-probes
+cd /mnt/Home/src/nix-strix-halo
+PROBE_ARTIFACTS="$PWD/.npu-probe-artifacts"
+mkdir -p "$PROBE_ARTIFACTS"
 
 XRT_ROOT="$(nix build --no-link --print-out-paths .#xrt-amdxdna)"
 RDMA_ROOT="$(nix build --no-link --print-out-paths '.#rdma-core-usb4^out')"
@@ -53,10 +192,12 @@ outputs; on a conventional distribution with system development headers, only
 First start the BO owner on `strix-2`:
 
 ```bash
-cd /tmp/wt-probes
+cd /mnt/Home/src/nix-strix-halo
+PROBE_ARTIFACTS="$PWD/.npu-probe-artifacts"
+mkdir -p "$PROBE_ARTIFACTS"
 pkgs/npu-probes/rdma_to_npu_bo server \
   --listen 192.168.25.102 --port 7471 --device 0 --bytes 67108864 \
-  | tee /tmp/rdma-npu-server.log
+  | tee "$PROBE_ARTIFACTS/rdma-npu-server.log"
 ```
 
 The server prints `listening=...` and waits.  Registration occurs only after a
@@ -68,10 +209,12 @@ the route.  Add `--source <strix-1-RoCE-IP>` if that host has an ambiguous
 route:
 
 ```bash
-cd /tmp/wt-probes
+cd /mnt/Home/src/nix-strix-halo
+PROBE_ARTIFACTS="$PWD/.npu-probe-artifacts"
+mkdir -p "$PROBE_ARTIFACTS"
 pkgs/npu-probes/rdma_to_npu_bo client \
   --connect 192.168.25.102 --port 7471 --iterations 16 \
-  | tee /tmp/rdma-npu-client.log
+  | tee "$PROBE_ARTIFACTS/rdma-npu-client.log"
 ```
 
 A single-host first milestone uses the same commands in two `strix-2`
@@ -137,7 +280,9 @@ the XRT/XDNA runtime.  The following is the complete setup, assuming the prior
 environment is at `~/strix-fantasy/npu-env`:
 
 ```bash
-cd /tmp/wt-probes
+cd /mnt/Home/src/nix-strix-halo
+PROBE_ARTIFACTS="$PWD/.npu-probe-artifacts"
+mkdir -p "$PROBE_ARTIFACTS"
 nix build .#mlir-aie-env
 
 MLIR_AIE_ENV="$(nix build --no-link --print-out-paths .#mlir-aie-env)"
@@ -171,10 +316,12 @@ placement or `/dev/accel/accel0` access.
 Run the complete sweep:
 
 ```bash
+PROBE_ARTIFACTS="$PWD/.npu-probe-artifacts"
+mkdir -p "$PROBE_ARTIFACTS"
 "$NPU_ENV/bin/python" pkgs/npu-probes/mtp_draft_w8a8.py \
   --shapes eh_proj,ffn_up,ffn_down --m-values 1,4,8,16 \
   --cols 8 --fifo-depth 1 --iters 5 \
-  | tee /tmp/mtp-draft-w8a8.csv
+  | tee "$PROBE_ARTIFACTS/mtp-draft-w8a8.csv"
 ```
 
 To make the usefulness comparison explicit, rerun with the measured main-model
@@ -182,10 +329,12 @@ GPU time per token, in microseconds:
 
 ```bash
 GPU_TOKEN_US=1000  # replace with the concurrent main-model measurement
+PROBE_ARTIFACTS="$PWD/.npu-probe-artifacts"
+mkdir -p "$PROBE_ARTIFACTS"
 "$NPU_ENV/bin/python" pkgs/npu-probes/mtp_draft_w8a8.py \
   --shapes eh_proj,ffn_up,ffn_down --m-values 1,4,8,16 \
   --cols 8 --fifo-depth 1 --iters 5 --gpu-token-us "$GPU_TOKEN_US" \
-  | tee /tmp/mtp-draft-w8a8-vs-gpu.csv
+  | tee "$PROBE_ARTIFACTS/mtp-draft-w8a8-vs-gpu.csv"
 ```
 
 The metadata lines confirm `W8A8_int8xint8_int32`, E8M0 weight scales, exact
