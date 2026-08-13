@@ -643,6 +643,7 @@
             "mlir-aie-env"
             "mlx-rocm"
             "sglang-rocm"
+            "sglang-rocm-h3"
             "sglang-rocm-dsv4"
             "strix-halo-mes-firmware"
             "therock-amdsmi"
@@ -853,6 +854,8 @@
               ap self.packages.${system}.mlx-lm "mlx_lm.server"
                 "Run the MLX LM HTTP server on ROCm";
             sglang-rocm = ap pkgs.sglang-rocm "sglang" "Run SGLang with ROCm";
+            sglang-rocm-h3 =
+              ap pkgs.sglang-rocm-h3 "sglang" "Run the MiniMax-H3 SGLang server with ROCm";
             sglang-rocm-dsv4 =
               ap pkgs.sglang-rocm-dsv4 "sglang" "Run SGLang 0.5.14 with the DeepSeek V4 gfx1151 fixes";
 
@@ -956,6 +959,14 @@
               assert !(self.legacyPackages.${system}.gfx1103 ? vllm-rocm);
               assert !(self.legacyPackages.${system}.gfx1030 ? ds4-rocm);
               assert self.legacyPackages.${system}.gfx1030 ? vllm-rocm;
+              assert self.legacyPackages.${system}.gfx1030 ? sglang-rocm-h3;
+              assert self.legacyPackages.${system}.gfx1151 ? sglang-rocm-h3;
+              assert
+                self.packages.${system}.sglang-rocm-h3.drvPath
+                == self.legacyPackages.${system}.gfx1151.sglang-rocm-h3.drvPath;
+              assert
+                self.legacyPackages.${system}.gfx1030.sglang-rocm-h3.drvPath
+                != self.legacyPackages.${system}.gfx1030.sglang-rocm-dsv4.drvPath;
               pkgs.runCommandLocal "ci-package-surface"
                 {
                   meta.maintainers = with lib.maintainers; [ georgewhewell ];
@@ -966,6 +977,8 @@
                   legacy gfx1151 llama-cpp-rocm: ${plain self.legacyPackages.${system}.gfx1151.llama-cpp-rocm.drvPath}
                   legacy gfx1103 llama-cpp-rocm: ${plain self.legacyPackages.${system}.gfx1103.llama-cpp-rocm.drvPath}
                   legacy gfx1030 vllm-rocm: ${plain self.legacyPackages.${system}.gfx1030.vllm-rocm.drvPath}
+                  legacy gfx1030 sglang-rocm-h3: ${plain self.legacyPackages.${system}.gfx1030.sglang-rocm-h3.drvPath}
+                  legacy gfx1151 sglang-rocm-h3: ${plain self.legacyPackages.${system}.gfx1151.sglang-rocm-h3.drvPath}
                   default vllm-rocm: ${plain self.packages.${system}.vllm-rocm.drvPath}
                   EOF
                 '';

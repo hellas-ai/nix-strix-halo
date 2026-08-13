@@ -17,9 +17,34 @@
   rocmSdk,
   packageSuffix ? "rocm",
   hsaOverrideGfxVersion ? null,
+  packageVariant ? null,
+  packageVersion ? "0.5.17.dev0",
+  packageCacheTag ? "sglang-${packageVersion}",
+  packageSrc ? null,
+  packagePatches ? null,
+  packageExtraDependencies ? [ ],
+  packagePostPatch ? "",
+  packageDoCheck ? true,
+  packageDoInstallCheck ? true,
 }:
 
 let
+  defaultSrc = fetchFromGitHub {
+    owner = "sgl-project";
+    repo = "sglang";
+    # kimi-k3 branch: adds sglang/srt/models/kimi_k3.py
+    rev = "15fa94d2c6724999c299996fe40a5b276a559812";
+    hash = "sha256-R4DOQMWx/Zt5I6jBNTGLdocMG9lGoQQzV3SeF0h3aek=";
+  };
+  resolvedSrc = if packageSrc == null then defaultSrc else packageSrc;
+  resolvedPatches =
+    if packagePatches == null then
+      [
+        ./patches/0001-rocm-hisparse-optional-sgl-kernel.patch
+        ./patches/0002-rocm-default-triton-and-xgrammar-fallback.patch
+      ]
+    else
+      packagePatches;
   pythonSitePackages = pythonPackages.python.sitePackages;
   pythonTag = builtins.replaceStrings [ "." ] [ "" ] pythonPackages.python.pythonVersion;
   rocmSitePackages = pythonPackages.torch.passthru.sitePackages or null;
@@ -180,17 +205,11 @@ assert lib.assertMsg (
   rocmSitePackages != null
 ) "sglang-rocm requires the TheRock torch wheel package with passthru.sitePackages";
 pythonPackages.buildPythonApplication rec {
-  pname = "sglang-rocm-${packageSuffix}";
-  version = "0.5.17.dev0";
+  pname = "sglang-rocm${lib.optionalString (packageVariant != null) "-${packageVariant}"}-${packageSuffix}";
+  version = packageVersion;
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "sgl-project";
-    repo = "sglang";
-    # kimi-k3 branch: adds sglang/srt/models/kimi_k3.py
-    rev = "15fa94d2c6724999c299996fe40a5b276a559812";
-    hash = "sha256-R4DOQMWx/Zt5I6jBNTGLdocMG9lGoQQzV3SeF0h3aek=";
-  };
+  src = resolvedSrc;
   sourceRoot = "${src.name}/python";
 
   # The repo checkout has no git metadata for setuptools-scm.
@@ -199,10 +218,8 @@ pythonPackages.buildPythonApplication rec {
   # modules); their runtime import sites are all guarded.
   env.SGLANG_BUILD_RUST_EXTS = "none";
 
-  patches = [
-    ./patches/0001-rocm-hisparse-optional-sgl-kernel.patch
-    ./patches/0002-rocm-default-triton-and-xgrammar-fallback.patch
-  ];
+  patches = resolvedPatches;
+  postPatch = packagePostPatch;
 
   nativeBuildInputs = [
     makeWrapper
@@ -219,7 +236,7 @@ pythonPackages.buildPythonApplication rec {
     wheel
   ];
 
-  dependencies = with pythonPackages; [
+  dependencies = (with pythonPackages; [
     aiohttp
     amd-aiter
     anthropic
@@ -278,7 +295,10 @@ pythonPackages.buildPythonApplication rec {
     xgrammar_0_2_1
     xxhash
     zstandard
-  ];
+  ]) ++ packageExtraDependencies;
+
+  doCheck = packageDoCheck;
+  doInstallCheck = packageDoInstallCheck;
 
   pythonRemoveDeps = [
     "cuda-python"
@@ -335,8 +355,8 @@ pythonPackages.buildPythonApplication rec {
       --set HIP_PATH ${lib.escapeShellArg rocmSdkForJit}
       --set CC ${lib.escapeShellArg "${stdenv.cc}/bin/cc"}
       --set CXX ${lib.escapeShellArg "${rocmSdkForJit}/bin/therock-hip-clang++"}
-      --run 'if [ -z "''${AITER_JIT_DIR:-}" ]; then export AITER_JIT_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/aiter/sglang-${version}-${packageSuffix}-py${pythonTag}/jit"; fi'
-      --run 'if [ -z "''${AITER_ROOT_DIR:-}" ]; then export AITER_ROOT_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/aiter/sglang-${version}-${packageSuffix}-py${pythonTag}/root"; fi'
+      --run 'if [ -z "''${AITER_JIT_DIR:-}" ]; then export AITER_JIT_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/aiter/${packageCacheTag}-${packageSuffix}-py${pythonTag}/jit"; fi'
+      --run 'if [ -z "''${AITER_ROOT_DIR:-}" ]; then export AITER_ROOT_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/aiter/${packageCacheTag}-${packageSuffix}-py${pythonTag}/root"; fi'
       --prefix PATH : ${
         lib.escapeShellArg (
           lib.makeBinPath [

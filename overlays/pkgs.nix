@@ -406,6 +406,10 @@ let
         inherit (rocmTarget) packageSuffix;
         hsaOverrideGfxVersion = rocmTarget.hsaOverride or null;
       };
+      sglang-rocm-h3 = prev.callPackage ../pkgs/sglang-h3 {
+        pythonPackages = final.${therockPythonConfig.packagesAttr};
+        sglangRocm = final.sglang-rocm;
+      };
       sglang-rocm-dsv4 = prev.callPackage ../pkgs/sglang-dsv4 {
         pythonPackages = final.${therockPythonConfig.packagesAttr};
         amdAiter = final.${therockPythonConfig.packagesAttr}.amd-aiter-dsv4;
