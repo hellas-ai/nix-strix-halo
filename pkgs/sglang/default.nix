@@ -23,6 +23,7 @@
   packageSrc ? null,
   packagePatches ? null,
   packageExtraDependencies ? [ ],
+  packageAiter ? pythonPackages.amd-aiter,
   packagePostPatch ? "",
   packageDoCheck ? true,
   packageDoInstallCheck ? true,
@@ -238,7 +239,7 @@ pythonPackages.buildPythonApplication rec {
 
   dependencies = (with pythonPackages; [
     aiohttp
-    amd-aiter
+  ]) ++ lib.optional (packageAiter != null) packageAiter ++ (with pythonPackages; [
     anthropic
     apache-tvm-ffi
     blobfile

@@ -43,6 +43,25 @@ let
         'from sglang.multimodal_gen.runtime.layers.quantization import QuantizationConfig' \
         'from sglang.multimodal_gen.runtime.layers.quantization.configs.base_config import QuantizationConfig'
 
+    # This import is used only for annotations, but importing a submodule still
+    # executes the SRT quantization package and probes GPU 0. Keep it type-only
+    # so `sglang serve --help` and H3 config discovery work without a live GPU.
+    substituteInPlace sglang/multimodal_gen/runtime/loader/transformer_load_utils.py \
+      --replace-fail \
+        'from typing import Callable, Optional' \
+        'from typing import TYPE_CHECKING, Any, Callable, Optional' \
+      --replace-fail \
+        'from sglang.srt.layers.quantization import QuantizationConfig' \
+        $'if TYPE_CHECKING:\n    from sglang.srt.layers.quantization.base_config import QuantizationConfig\nelse:\n    QuantizationConfig = Any'
+
+    # VLA is unrelated to H3 and pulls the full autoregressive manager stack
+    # while the diffusion registry is merely being imported. Preserve its
+    # public names lazily; registry discovery can then skip it independently.
+    substituteInPlace sglang/multimodal_gen/runtime/pipelines_core/stages/__init__.py \
+      --replace-fail \
+        $'from sglang.multimodal_gen.runtime.pipelines_core.stages.vla import (\n    VLAActionDenoisingStage,\n    VLAActionPostprocessStage,\n    VLAObservationPreprocessStage,\n    VLAPrefixEncodingStage,\n)' \
+        $'def __getattr__(name):\n    if name in {\n        "VLAActionDenoisingStage",\n        "VLAActionPostprocessStage",\n        "VLAObservationPreprocessStage",\n        "VLAPrefixEncodingStage",\n    }:\n        from sglang.multimodal_gen.runtime.pipelines_core.stages import vla\n        return getattr(vla, name)\n    raise AttributeError(name)'
+
     substituteInPlace sglang/srt/layers/quantization/__init__.py \
       --replace-fail 'import builtins' $'import builtins\nimport os' \
       --replace-fail \
@@ -67,7 +86,11 @@ in
     ./patches/0002-diffusion-cli-spawn.patch
     ./patches/0003-bounded-shard-prefetch.patch
     ./patches/0004-stream-identity-weights.patch
+    ./patches/0005-lazy-diffusion-quantization-imports.patch
   ];
+  # H3 selects native Torch SDPA. AITER is unsupported on gfx1030 and its
+  # mere presence makes Diffusers import it eagerly before backend selection.
+  packageAiter = null;
   packageExtraDependencies = diffusionDependencies;
   packagePostPatch = h3PostPatch;
   packageDoCheck = false;
