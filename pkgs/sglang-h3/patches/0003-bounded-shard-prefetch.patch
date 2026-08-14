@@ -57,17 +57,18 @@ diff --git a/sglang/multimodal_gen/runtime/loader/weight_utils.py b/sglang/multi
          for st_file in tqdm(
              hf_weights_files,
              desc="Loading safetensors checkpoint shards",
-@@ -273,6 +302,18 @@ def safetensors_weights_iterator(
+@@ -273,6 +302,19 @@ def safetensors_weights_iterator(
              disable=not enable_tqdm,
              bar_format=_BAR_FORMAT,
          ):
 +            if bounded_shard_prefetch:
-+                # H3's supported launcher is one node. Exactly one local rank
-+                # warms each shard; the CPU/Gloo barrier keeps the other ranks
-+                # from racing the backing store through mmap page faults.
++                # Exactly one rank per host warms each shard; the CPU/Gloo
++                # barrier keeps peers from racing the backing store through
++                # mmap page faults. Torchrun's local size is distinct from
++                # the global world size for the multi-node H3 profile.
 +                world = get_world_group() if world_group_is_initialized() else None
-+                rank = world.local_rank if world is not None else 0
-+                world_size = world.world_size if world is not None else 1
++                rank = int(os.environ.get("LOCAL_RANK", world.local_rank if world is not None else 0))
++                world_size = int(os.environ.get("LOCAL_WORLD_SIZE", world.world_size if world is not None else 1))
 +                shard_index = hf_weights_files.index(st_file)
 +                if rank == shard_index % world_size:
 +                    _prefetch_checkpoint_file(st_file)

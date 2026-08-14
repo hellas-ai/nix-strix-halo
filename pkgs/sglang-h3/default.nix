@@ -87,6 +87,7 @@ in
     ./patches/0003-bounded-shard-prefetch.patch
     ./patches/0004-stream-identity-weights.patch
     ./patches/0005-lazy-diffusion-quantization-imports.patch
+    ./patches/0006-external-multinode-ranks.patch
   ];
   # H3 selects native Torch SDPA. AITER is unsupported on gfx1030 and its
   # mere presence makes Diffusers import it eagerly before backend selection.
