@@ -233,7 +233,7 @@ new file mode 100644
 index 0000000..12bf553
 --- /dev/null
 +++ b/sglang/multimodal_gen/runtime/loader/minimax_h3_rank_weight_cache.py
-@@ -0,0 +1,631 @@
+@@ -0,0 +1,628 @@
 +# SPDX-License-Identifier: Apache-2.0
 +"""Opt-in, derived rank-local weight cache for MiniMax H3.
 +
@@ -656,10 +656,7 @@ index 0000000..12bf553
 +                        stride=template.stride(),
 +                    )
 +                else:
-+                    destination = (
-+                        target_device if template.is_meta else template.device
-+                    )
-+                    tensor = local.to(device=destination)
++                    tensor = local.to(device=target_device)
 +                actual_param = parameters.get(name)
 +                if actual_param is not None and parameter_factory is not None:
 +                    reconstructed[name] = parameter_factory(actual_param, tensor)
@@ -870,7 +867,7 @@ new file mode 100644
 index 0000000..c3f8e02
 --- /dev/null
 +++ b/sglang/multimodal_gen/test/unit/test_minimax_h3_rank_weight_cache.py
-@@ -0,0 +1,242 @@
+@@ -0,0 +1,255 @@
 +# SPDX-License-Identifier: Apache-2.0
 +"""MiniMax H3 derived rank-local weight cache contracts."""
 +
@@ -943,6 +940,19 @@ index 0000000..c3f8e02
 +    assert cache.restore(model, target_device=torch.device("cpu"), assign=False)
 +    for name, tensor in model.state_dict().items():
 +        torch.testing.assert_close(tensor, expected[name], rtol=0, atol=0)
++
++
++def test_restore_moves_ordinary_state_to_explicit_target_device(tmp_path: Path):
++    model = nn.Linear(4, 3)
++    cache = _cache(tmp_path)
++
++    assert cache.store(model)
++    assert cache.restore(
++        model,
++        target_device=torch.device("meta"),
++        assign=True,
++    )
++    assert {tensor.device.type for tensor in model.state_dict().values()} == {"meta"}
 +
 +
 +def test_manifest_mismatch_falls_back_without_touching_model(tmp_path: Path):
