@@ -233,7 +233,7 @@ new file mode 100644
 index 0000000..12bf553
 --- /dev/null
 +++ b/sglang/multimodal_gen/runtime/loader/minimax_h3_rank_weight_cache.py
-@@ -0,0 +1,628 @@
+@@ -0,0 +1,651 @@
 +# SPDX-License-Identifier: Apache-2.0
 +"""Opt-in, derived rank-local weight cache for MiniMax H3.
 +
@@ -303,6 +303,29 @@ index 0000000..12bf553
 +
 +def _truthy_environment(name: str) -> bool:
 +    return os.environ.get(name, "0").strip().lower() in {"1", "true"}
++
++
++def _supported_rank_launch() -> bool:
++    if _truthy_environment(_EXTERNAL_RANK_ENV):
++        return True
++    if not dist.is_initialized():
++        return False
++    try:
++        rank = int(os.environ["RANK"])
++        local_rank = int(os.environ["LOCAL_RANK"])
++        world_size = int(os.environ["WORLD_SIZE"])
++    except (KeyError, ValueError):
++        return False
++    # SGLang's ordinary single-host launcher assigns global rank == local GPU
++    # rank and initializes the workers through a loopback rendezvous. Accept
++    # that exact shape without pretending it is the external torchrun mode.
++    return (
++        os.environ.get("MASTER_ADDR", "").strip().lower()
++        in {"localhost", "127.0.0.1", "::1"}
++        and world_size > 1
++        and rank == local_rank == dist.get_rank()
++        and world_size == dist.get_world_size()
++    )
 +
 +
 +def _path_is_within(path: Path, root: Path) -> bool:
@@ -766,7 +789,7 @@ index 0000000..12bf553
 +    canonical_paths: Sequence[str | Path],
 +    dtype_policy: torch.dtype,
 +) -> MiniMaxH3RankWeightCache | None:
-+    if not _truthy_environment(_EXTERNAL_RANK_ENV):
++    if not _supported_rank_launch():
 +        return None
 +    if component not in _H3_MODEL_TYPES:
 +        return None
@@ -867,7 +890,7 @@ new file mode 100644
 index 0000000..c3f8e02
 --- /dev/null
 +++ b/sglang/multimodal_gen/test/unit/test_minimax_h3_rank_weight_cache.py
-@@ -0,0 +1,255 @@
+@@ -0,0 +1,330 @@
 +# SPDX-License-Identifier: Apache-2.0
 +"""MiniMax H3 derived rank-local weight cache contracts."""
 +
@@ -887,11 +910,14 @@ index 0000000..c3f8e02
 +
 +from sglang.multimodal_gen.runtime.loader.minimax_h3_rank_weight_cache import (
 +    MINIMAX_H3_RANK_WEIGHT_CACHE_ABI,
++    MINIMAX_H3_RANK_WEIGHT_CACHE_DIR_ENV,
 +    MINIMAX_H3_RANK_WEIGHT_CACHE_SCHEMA,
 +    MINIMAX_H3_RANK_WEIGHT_CACHE_STAGING_DIR_ENV,
 +    MiniMaxH3RankWeightCache,
 +    _canonical_identity,
 +    _configured_root,
++    _supported_rank_launch,
++    create_minimax_h3_rank_weight_cache,
 +)
 +
 +
@@ -1000,6 +1026,78 @@ index 0000000..c3f8e02
 +    weight.symlink_to(blob)
 +
 +    assert _canonical_identity([weight]) == (revision, "FL2VA/transformer")
++
++
++def _set_internal_rank_environment(monkeypatch, *, rank: int = 2) -> None:
++    monkeypatch.delenv("SGLANG_DIFFUSION_EXTERNAL_RANK", raising=False)
++    monkeypatch.setenv("MASTER_ADDR", "localhost")
++    monkeypatch.setenv("RANK", str(rank))
++    monkeypatch.setenv("LOCAL_RANK", str(rank))
++    monkeypatch.setenv("WORLD_SIZE", "4")
++    monkeypatch.setattr(dist, "is_initialized", lambda: True)
++    monkeypatch.setattr(dist, "get_rank", lambda: rank)
++    monkeypatch.setattr(dist, "get_world_size", lambda: 4)
++
++
++def test_internal_single_host_rank_launch_is_supported(monkeypatch):
++    _set_internal_rank_environment(monkeypatch)
++    assert _supported_rank_launch()
++
++
++def test_external_rank_launch_stays_supported(monkeypatch):
++    monkeypatch.setenv("SGLANG_DIFFUSION_EXTERNAL_RANK", "1")
++    monkeypatch.setattr(dist, "is_initialized", lambda: False)
++    assert _supported_rank_launch()
++
++
++@pytest.mark.parametrize(
++    ("name", "value"),
++    (
++        ("MASTER_ADDR", "strix-1"),
++        ("RANK", "1"),
++        ("LOCAL_RANK", "1"),
++        ("WORLD_SIZE", "8"),
++    ),
++)
++def test_internal_rank_launch_rejects_nonlocal_or_incoherent_environment(
++    monkeypatch, name: str, value: str
++):
++    _set_internal_rank_environment(monkeypatch)
++    monkeypatch.setenv(name, value)
++    assert not _supported_rank_launch()
++
++
++def test_internal_single_host_rank_can_create_h3_cache(monkeypatch, tmp_path: Path):
++    _set_internal_rank_environment(monkeypatch)
++    monkeypatch.setenv(
++        MINIMAX_H3_RANK_WEIGHT_CACHE_DIR_ENV,
++        "/models/.cache/hellas/h3-rank-shards",
++    )
++    revision = "c" * 40
++    component_path = tmp_path / "snapshots" / revision / "text_encoder"
++    component_path.mkdir(parents=True)
++    model_type = type(
++        "MiniMaxH3Qwen3VLEncoder",
++        (nn.Linear,),
++        {
++            "__module__": (
++                "sglang.multimodal_gen.runtime.models.encoders.minimax_h3_qwen3vl"
++            )
++        },
++    )
++    model = model_type(2, 2)
++
++    cache = create_minimax_h3_rank_weight_cache(
++        model,
++        component="text_encoder",
++        canonical_paths=[component_path],
++        dtype_policy=torch.bfloat16,
++    )
++
++    assert cache is not None
++    assert cache.rank == 2
++    assert cache.world_size == 4
++    assert cache.relative_dir.parts[-1] == "world-00004"
 +
 +
 +def _gloo_worker(rank: int, rendezvous: str, root: str, results) -> None:
