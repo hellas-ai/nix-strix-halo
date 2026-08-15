@@ -90,6 +90,7 @@ in
     ./patches/0006-external-multinode-ranks.patch
     ./patches/0007-minimax-h3-latent-checkpoints.patch
     ./patches/0008-minimax-h3-rank-weight-cache.patch
+    ./patches/0009-minimax-h3-rank0-vae.patch
   ];
   # H3 selects native Torch SDPA. AITER is unsupported on gfx1030 and its
   # mere presence makes Diffusers import it eagerly before backend selection.
