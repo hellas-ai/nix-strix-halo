@@ -101,6 +101,7 @@ in
     ./patches/0017-stream-ordinary-rank-cache-restore.patch
     ./patches/0018-serialize-local-rank-cache-io.patch
     ./patches/0019-minimax-h3-cpu-keyframe-encode.patch
+    ./patches/0020-minimax-h3-half-resolution.patch
   ];
   # H3 selects native Torch SDPA. AITER is unsupported on gfx1030 and its
   # mere presence makes Diffusers import it eagerly before backend selection.
