@@ -233,7 +233,7 @@ new file mode 100644
 index 0000000..12bf553
 --- /dev/null
 +++ b/sglang/multimodal_gen/runtime/loader/minimax_h3_rank_weight_cache.py
-@@ -0,0 +1,651 @@
+@@ -0,0 +1,671 @@
 +# SPDX-License-Identifier: Apache-2.0
 +"""Opt-in, derived rank-local weight cache for MiniMax H3.
 +
@@ -665,6 +665,7 @@ index 0000000..12bf553
 +            assert cache_path is not None
 +            local_tensors = self._load_local_tensors(cache_path, spec)
 +            reconstructed: dict[str, torch.Tensor] = {}
++            ordinary_parameter_names: list[str] = []
 +            parameters = dict(model.named_parameters())
 +            for name, template in current_state.items():
 +                local = local_tensors[name]
@@ -683,6 +684,8 @@ index 0000000..12bf553
 +                actual_param = parameters.get(name)
 +                if actual_param is not None and parameter_factory is not None:
 +                    reconstructed[name] = parameter_factory(actual_param, tensor)
++                    if not isinstance(template, DTensor):
++                        ordinary_parameter_names.append(name)
 +                else:
 +                    reconstructed[name] = tensor
 +            incompatible = model.load_state_dict(
@@ -692,6 +695,23 @@ index 0000000..12bf553
 +            )
 +            if incompatible.missing_keys or incompatible.unexpected_keys:
 +                raise ValueError(f"rank cache incompatible keys: {incompatible}")
++            # FSDP state-dict hooks may place root-level parameters that are not
++            # represented by DTensors back on the template device. These TP
++            # stragglers are not managed by FSDP, so bind the already validated
++            # rank-local tensors directly to their owning modules. Canonical
++            # loading likewise keeps them on the transformer compute device.
++            if assign and parameter_factory is not None:
++                for name in ordinary_parameter_names:
++                    module_name, separator, parameter_name = name.rpartition(".")
++                    module = model.get_submodule(module_name) if separator else model
++                    module._parameters[parameter_name] = reconstructed[name]
++                    restored = module._parameters[parameter_name]
++                    if restored is None or restored.device != target_device:
++                        raise RuntimeError(
++                            f"rank cache left unmanaged parameter {name!r} on "
++                            f"{None if restored is None else restored.device}, "
++                            f"expected {target_device}"
++                        )
 +            load_status = {"ok": True, "error": None}
 +        except Exception as exc:
 +            load_status = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}

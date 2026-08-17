@@ -91,6 +91,11 @@ in
     ./patches/0007-minimax-h3-latent-checkpoints.patch
     ./patches/0008-minimax-h3-rank-weight-cache.patch
     ./patches/0009-minimax-h3-rank0-vae.patch
+    ./patches/0010-minimax-h3-unmanaged-runtime-device.patch
+    ./patches/0011-minimax-h3-block-runtime-device.patch
+    ./patches/0012-minimax-h3-rocm-torch-kernel-fallback.patch
+    ./patches/0013-rocm-bounded-sdpa.patch
+    ./patches/0014-minimax-h3-cpu-logits-gather.patch
   ];
   # H3 selects native Torch SDPA. AITER is unsupported on gfx1030 and its
   # mere presence makes Diffusers import it eagerly before backend selection.
