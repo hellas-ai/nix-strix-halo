@@ -38,12 +38,13 @@ new file mode 100644
 index 0000000..5d1f9b0
 --- /dev/null
 +++ b/sglang/multimodal_gen/runtime/layers/attention/backends/triton_h3.py
-@@ -0,0 +1,150 @@
+@@ -0,0 +1,171 @@
 +# SPDX-License-Identifier: Apache-2.0
 +"""Bounded exact BF16 attention for H3 on gfx1030."""
 +
 +import functools
 +import os
++import time
 +
 +import torch
 +import triton
@@ -51,6 +52,7 @@ index 0000000..5d1f9b0
 +import triton.runtime.cache as triton_cache
 +
 +
++_trace_call = 0
 +_nix_cache_id = os.environ.get("SGLANG_NIX_TRITON_CACHE_ID")
 +if _nix_cache_id:
 +    # Nix already content-addresses the immutable Triton compiler closure.
@@ -165,9 +167,21 @@ index 0000000..5d1f9b0
 +    assert query.dtype == key.dtype == value.dtype == torch.bfloat16
 +    assert query.shape == key.shape == value.shape
 +    assert query.ndim == 4 and query.shape[-1] == 128
++    global _trace_call
++    _trace_call += 1
 +    batch, heads, sequence, head_dim = query.shape
 +    output = torch.empty_like(query)
 +    grid = (triton.cdiv(sequence, 64), batch * heads)
++    trace = os.environ.get("SGLANG_MINIMAX_H3_ATTENTION_TRACE") == "1"
++    if trace:
++        rank = os.environ.get("RANK", "?")
++        print(
++            f"[h3-attention] rank={rank} call={_trace_call} "
++            f"shape={tuple(query.shape)} grid={grid}",
++            flush=True,
++        )
++        torch.cuda.synchronize(query.device)
++        started = time.monotonic()
 +    _h3_attention_forward[grid](
 +        query,
 +        key,
@@ -188,4 +202,11 @@ index 0000000..5d1f9b0
 +        waves_per_eu=2,
 +        allow_flush_denorm=True,
 +    )
++    if trace:
++        torch.cuda.synchronize(query.device)
++        print(
++            f"[h3-attention] rank={rank} call={_trace_call} "
++            f"finished={time.monotonic() - started:.6f}s",
++            flush=True,
++        )
 +    return output
