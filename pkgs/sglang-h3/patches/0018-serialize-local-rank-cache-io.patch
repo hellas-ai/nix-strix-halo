@@ -2,10 +2,7 @@ diff --git a/sglang/multimodal_gen/runtime/loader/minimax_h3_rank_weight_cache.p
 index d84297d..719aa4f 100644
 --- a/sglang/multimodal_gen/runtime/loader/minimax_h3_rank_weight_cache.py
 +++ b/sglang/multimodal_gen/runtime/loader/minimax_h3_rank_weight_cache.py
-@@ -8,11 +8,13 @@ currently constructed model, and every failure falls back to canonical weights.
-
- from __future__ import annotations
-
+@@ -11,6 +11,7 @@
 +import fcntl
  import hashlib
  import json
@@ -13,14 +10,16 @@ index d84297d..719aa4f 100644
  import re
  import uuid
  from collections.abc import Callable, Mapping, Sequence
+@@ -17,3 +18,4 @@
 +from contextlib import contextmanager
  from dataclasses import dataclass
  from pathlib import Path
  from typing import Any
-@@ -323,6 +325,67 @@ class MiniMaxH3RankWeightCache:
+@@ -323,6 +325,70 @@ class MiniMaxH3RankWeightCache:
          dist.broadcast_object_list(values, src=0)
          return values[0]
-
+-
++
 +    def _serialize_local_rank_io(self) -> bool:
 +        return (
 +            self.world_size > 1
@@ -88,7 +87,7 @@ index d84297d..719aa4f 100644
      def _file_metadata(self, signature: str) -> dict[str, str]:
          return self.base_metadata | {
              "rank": str(self.rank),
-@@ -366,10 +429,10 @@ class MiniMaxH3RankWeightCache:
+@@ -366,9 +432,9 @@ class MiniMaxH3RankWeightCache:
          ):
              raise ValueError("completion manifest rank checksum is invalid")
 -        if _sha256_file(cache_path) != expected_sha256:
@@ -100,7 +99,7 @@ index d84297d..719aa4f 100644
              if checkpoint.metadata() != expected_metadata:
                  raise ValueError("rank cache safetensors metadata mismatch")
              if set(checkpoint.keys()) != set(spec):
-@@ -432,7 +495,7 @@ class MiniMaxH3RankWeightCache:
+@@ -432,6 +498,6 @@ class MiniMaxH3RankWeightCache:
              # whole-file CPU dict needlessly exhausts a 128 GiB host before
              # the already-sharded tensors reach their V620s.
 -            with safe_open(cache_path, framework="pt", device="cpu") as checkpoint:
