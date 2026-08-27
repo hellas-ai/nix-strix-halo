@@ -249,7 +249,8 @@ let
           ;;
         delete)
           require_instance
-          exec kerf delete "$instance"
+          kerf delete "$instance"
+          systemctl stop "multikernel-instance-$instance.service"
           ;;
         show)
           if [ -n "$instance" ]; then
@@ -259,7 +260,8 @@ let
           fi
           ;;
         reset-pool)
-          exec kerf init --cpus=none --memory=none
+          kerf init --cpus=none --memory=none
+          systemctl stop multikernel-pool.service
           ;;
         *)
           echo "usage: multikernelctl {prepare|start|console|stop|force-stop|unload|delete|show|reset-pool} [instance]" >&2

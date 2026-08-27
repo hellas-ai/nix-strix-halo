@@ -18,12 +18,21 @@ let
       name="$($bb sed -n 's/.*multikernel.demo.name=\([^ ]*\).*/\1/p' /proc/cmdline)"
       [ -n "$name" ] || name=spawn
 
+      online_cpus="$($bb cat /sys/devices/system/cpu/online)"
+      apic_ids="$($bb awk '
+        /^apicid[[:space:]]*:/ {
+          if (count++) printf ",";
+          printf "%s", $3;
+        }
+        END { print "" }
+      ' /proc/cpuinfo)"
+
       echo
       echo "=== NixOS multikernel spawn: $name ==="
       echo "kernel: $($bb uname -r)"
       echo "boot-id: $($bb cat /proc/sys/kernel/random/boot_id)"
       echo "pid: $$ (PID 1 is kerf-init)"
-      echo "cpus: $($bb sed -n 's/^Cpus_allowed_list:[[:space:]]*//p' /proc/self/status)"
+      echo "cpus: logical $online_cpus; physical APIC $apic_ids"
       echo "memory: $($bb awk '/MemTotal/ { print $2 " kB" }' /proc/meminfo)"
       echo "cmdline: $($bb cat /proc/cmdline)"
       echo "This kernel owns its scheduler, memory map, PID space and failure domain."

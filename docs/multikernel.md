@@ -81,7 +81,7 @@ $ sudo multikernelctl console blue
 ```
 
 Detach from a Kerf console with `Ctrl+]` followed by `.`. A spawn prints its
-kernel release, boot ID, CPU allowance, memory size, PID identity, and a
+kernel release, boot ID, online logical CPUs, physical APIC IDs, memory size, PID identity, and a
 heartbeat. The shell and applets are entirely inside the initramfs; no disk,
 NFS root, DAXFS image, or PCI device is required.
 
@@ -94,14 +94,16 @@ With both `blue` and `red` active, attach to `blue` and deliberately panic it:
 ```
 
 SSH to the host and the `red` console should remain alive. Record their boot
-IDs and heartbeats, then recover the CPUs from the dead spawn and respawn its
-already-loaded pristine kernel image:
+IDs and heartbeats. A panic normally returns the failed instance to `loaded`,
+so respawn its already-loaded pristine kernel image directly:
 
 ```console
-$ sudo multikernelctl force-stop blue
 $ sudo multikernelctl start blue
 $ sudo multikernelctl console blue
 ```
+
+If a wedged kernel remains `active` instead, use
+`sudo multikernelctl force-stop blue` before restarting it.
 
 This is a fault-isolation demonstration, not a hostile-guest security claim.
 Spawn kernels cooperate with the host and are not protected by a hypervisor or

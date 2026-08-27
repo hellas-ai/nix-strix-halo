@@ -1095,6 +1095,9 @@
                 plain = builtins.unsafeDiscardStringContext;
                 poolScript = plain multikernelEval.config.systemd.services.multikernel-pool.script;
                 instanceScript = plain multikernelEval.config.systemd.services.multikernel-instance-blue.script;
+                controller = lib.findFirst (
+                  package: lib.getName package == "multikernelctl"
+                ) null multikernelEval.config.environment.systemPackages;
               in
               pkgs.runCommandLocal "ci-multikernel-module"
                 {
@@ -1114,6 +1117,8 @@
                   grep -F -- "--id=1" instance.sh
                   grep -F -- "console=mktty0" instance.sh
                   grep -F -- "multikernel.demo.name=blue" instance.sh
+                  grep -F -- 'systemctl stop "multikernel-instance-$instance.service"' ${controller}/bin/multikernelctl
+                  grep -F -- 'systemctl stop multikernel-pool.service' ${controller}/bin/multikernelctl
                   touch "$out"
                 '';
 
@@ -1147,11 +1152,17 @@
                   meta.maintainers = with lib.maintainers; [ georgewhewell ];
                 }
                 ''
-                  zstd -dc ${pkgs.multikernel-demo-initrd}/initrd | cpio -it > "$out"
+                  mkdir unpack
+                  cd unpack
+                  zstd -dc ${pkgs.multikernel-demo-initrd}/initrd | cpio -id
+                  find . -printf '%P\n' | sort > "$out"
                   grep -qx init "$out"
                   grep -qx bin/sh "$out"
                   grep -qx bin/busybox "$out"
                   grep -qx bin/multikernel-demo "$out"
+                  demo=$(find nix/store -maxdepth 1 -type f -name '*-multikernel-demo')
+                  grep -Fq '/sys/devices/system/cpu/online' "$demo"
+                  grep -Fq 'physical APIC' "$demo"
                 '';
 
             multikernelKerf =
