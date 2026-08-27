@@ -376,7 +376,7 @@ in
     environment.systemPackages = [
       cfg.package
       multikernelctl
-      pkgs.device-tree-compiler
+      pkgs.dtc
     ];
 
     systemd.services = {
