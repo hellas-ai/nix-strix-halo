@@ -11,7 +11,7 @@ let
 in
 final: prev:
 let
-  hasTherockVllmInputs = enabled && prev.stdenv.isLinux;
+  hasTherockVllmInputs = enabled && prev.stdenv.hostPlatform.isLinux;
   sdkBase = final."therock-rocm-${s}";
   vllmGpuTargets = target.buildTargets;
   sdk = sdkBase // {
