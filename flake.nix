@@ -309,7 +309,7 @@
           thunderbolt-ibverbs-bench-tools = tbPkgs.bench-tools;
           thunderbolt-ibverbs-perftest = tbPkgs.perftest;
         }
-        // lib.optionalAttrs prev.stdenv.isLinux {
+        // lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
           inherit (tbPkgs)
             linux-thunderbolt
             linux-thunderbolt-dev
@@ -581,7 +581,7 @@
             {
               inherit (inputs) mlx-src;
             }
-            // lib.optionalAttrs pkgs.stdenv.isLinux {
+            // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
               rdma-core = pkgs.rdma-core-usb4;
             }
           );
@@ -601,13 +601,13 @@
                     ++ [
                       mlxPackage
                     ]
-                    ++ lib.optional pkgs.stdenv.isLinux pythonPackages.sentencepiece
+                    ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pythonPackages.sentencepiece
                   );
                   meta = (oldAttrs.meta or { }) // {
                     mainProgram = "mlx_lm";
                   };
                 }
-                // lib.optionalAttrs pkgs.stdenv.isLinux {
+                // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
                   doCheck = false;
                   doInstallCheck = false;
                   dontCheckRuntimeDeps = true;
@@ -775,8 +775,8 @@
         in
         genericPackages
         // spacemitK3Packages
-        // lib.optionalAttrs pkgs.stdenv.isLinux linuxPackages
-        // lib.optionalAttrs pkgs.stdenv.isDarwin darwinPackages
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux linuxPackages
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin darwinPackages
       );
 
       apps = perSystem (
@@ -915,8 +915,8 @@
             };
         in
         genericApps
-        // lib.optionalAttrs pkgs.stdenv.isLinux linuxApps
-        // lib.optionalAttrs pkgs.stdenv.isDarwin darwinApps
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux linuxApps
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin darwinApps
       );
 
       checks = perSystem (
@@ -1152,7 +1152,7 @@
             ++ [
               self.packages.${pkgs.stdenv.hostPlatform.system}.pi-wrap
             ]
-            ++ lib.optionals pkgs.stdenv.isLinux [
+            ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               (pkgs.python3.withPackages (
                 ps: with ps; [
                   numpy
