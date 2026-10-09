@@ -1,0 +1,59 @@
+{
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-production-path-recovery-v1",
+  "observation": "strix-3 rebooted after the earlier successful profiler restoration and lost its /run PATH repair. Original unit lacks awk, causing startup failure; other ranks waited in distributed initialization.",
+  "reboot_cause": "UNASSESSED; reboot timing alone does not identify its cause.",
+  "first_fixture_attempt": {
+    "run": "codex-checkpoint-numerics-v1",
+    "gpu_started": false,
+    "initial_gate_failed": "Connection refused",
+    "other_harness_issue": "Rejected pre-existing benign50-path.conf, corrected in wrapperv2"
+  },
+  "repair": {
+    "runtime": "Restored missing50-path.conf with PATH=/run/current-system/sw/bin on strix-3; preserved other ranks PATH drop-ins; restarted all ranks under cluster.lock.",
+    "source_repo": "/mnt/Home/src/nixos-config",
+    "source_commit": "e4bef95",
+    "source_change": "Add pkgs.gawk to glm53-serve.service.path",
+    "source_validation": "nix-instantiate --parse and git diff --check passed",
+    "new_persistent_image_deployed": false
+  },
+  "boots": [
+    {
+      "host": "strix-1",
+      "prior_profiler_restore_boot": "1394660d-c1b8-423c-b3a0-39ab4121805a",
+      "recovery_before_boot": "1394660d-c1b8-423c-b3a0-39ab4121805a",
+      "recovery_after_boot": "1394660d-c1b8-423c-b3a0-39ab4121805a",
+      "changed_since_prior_restore": false
+    },
+    {
+      "host": "strix-2",
+      "prior_profiler_restore_boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+      "recovery_before_boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+      "recovery_after_boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+      "changed_since_prior_restore": false
+    },
+    {
+      "host": "strix-3",
+      "prior_profiler_restore_boot": "ec14a8d1-8ecc-418b-b8e7-7511744c40fc",
+      "recovery_before_boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+      "recovery_after_boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+      "changed_since_prior_restore": true
+    },
+    {
+      "host": "strix-4",
+      "prior_profiler_restore_boot": "f8b09122-b08d-4425-97b6-b0ca962d0e2f",
+      "recovery_before_boot": "f8b09122-b08d-4425-97b6-b0ca962d0e2f",
+      "recovery_after_boot": "f8b09122-b08d-4425-97b6-b0ca962d0e2f",
+      "changed_since_prior_restore": false
+    }
+  ],
+  "recovery": {
+    "exact_chat42": true,
+    "authoritative_idle_gate": true,
+    "all_four_services_active": true,
+    "experimental99_overrides_absent": true,
+    "same_four_boots_during_recovery": true,
+    "result": "PASS: exact42, idle, same boots, services active, experimental overrides absent"
+  },
+  "performance_measured": false,
+  "roofline_attained": false
+}
