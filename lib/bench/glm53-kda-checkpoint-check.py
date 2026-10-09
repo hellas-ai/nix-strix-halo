@@ -218,6 +218,15 @@ def gpu_run(plan, output, atol, rtol):
     copy=method(plan,"srt/layers/attention/hybrid_linear_attn_backend.py","_track_mamba_state_extend",{})
     generator=torch.Generator(device="cpu").manual_seed(plan["seed"])
     device=torch.device("cuda:0")
+    # Only fixture tensors are loaded. These are this process's allocator
+    # statistics, not production allocations or the device's total use.
+    torch.cuda.reset_peak_memory_stats(device)
+    def memory_receipt():
+        return {"allocated_bytes":torch.cuda.memory_allocated(device),
+                "reserved_bytes":torch.cuda.memory_reserved(device),
+                "max_allocated_bytes":torch.cuda.max_memory_allocated(device),
+                "max_reserved_bytes":torch.cuda.max_memory_reserved(device)}
+    startup_memory=memory_receipt()
     def tensor_hash(value):
         raw=value.detach().cpu().contiguous().view(torch.uint8).numpy().tobytes()
         return {"sha256":hashlib.sha256(raw).hexdigest(),"shape":list(value.shape),"dtype":str(value.dtype)}
@@ -275,6 +284,8 @@ def gpu_run(plan, output, atol, rtol):
                   state_stride=ss.stride(),history_stride=cs.stride(),canaries="PASS")
     zero_s=torch.zeros((16,128,128),device=device);zero_c=torch.zeros((3,6144),device=device,dtype=torch.bfloat16)
     report={"status":"RUNNING","runtime":plan["runtime"],"seed":plan["seed"],"cases":[],
+            "memory":{"startup":startup_memory,"expected_peak_allocated_below_bytes":1<<30,
+                      "scope":"Only this fixture's Torch allocator; no model load; tensor-size estimate is not a measured peak until this run."},
             "weights":{name:tensor_hash(value) for name,value in (("conv_weights",weights),("A_log",alog),("dt_bias",bias))},
             "lower_bound":None,
             "reference":"Identical input bytes/weights and cloned initial state/history, with matching KDA fusion/bucket modes. No model logits are measured.",
@@ -338,12 +349,16 @@ def gpu_run(plan, output, atol, rtol):
                 if result[name]["different_bits"] or not result[name]["finite"]:
                     raise RuntimeError("Structural exact-copy/prefix requirement failed: "+name)
             report["cases"].append(result)
+            report["memory"]["current"]=memory_receipt()
+            if report["memory"]["current"]["max_allocated_bytes"] >= 1<<30:
+                raise RuntimeError("Fixture exceeded expected <1GiB peak Torch allocation")
             report["wall_seconds"]=time.monotonic()-started
             output.write_text(json.dumps(report,indent=2)+"\n")
     exact=all(r[key]["finite"] and not r[key]["different_bits"] for r in report["cases"] for key in ("state_vs_terminated_prefix","suffix_state","suffix_output"))
     exact=exact and all(r["finite"] and not r["different_bits"] for r in report["packed_first_seed"].values())
     report["status"]="EXACT_CHECKPOINT_COMPARISON" if exact else "NUMERICAL_DIFFERENCE_REQUIRES_REVIEW"
     report["structural_status"]="PASS"
+    report["memory"]["final"]=memory_receipt()
     report["wall_seconds"]=time.monotonic()-started
     output.write_text(json.dumps(report,indent=2)+"\n")
     return report
