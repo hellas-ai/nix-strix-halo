@@ -1,0 +1,144 @@
+{
+  "complete": false,
+  "kind": "native_HIP_profile_attempt",
+  "failure_phase": "attach",
+  "failure": "PTRACE_SEIZE EPERM; ROCATTACH_STATUS_ERROR_PTRACE_OPERATION_NOT_PERMITTED/status5",
+  "no_profiled_workload_started": true,
+  "no_kernel_trace_qualification": true,
+  "configuration_and_exact_four_scheduler_gates_passed": true,
+  "unprofiled_before_diagnostic_only": {
+    "1": {
+      "start_monotonic_ns": 1618595223222402,
+      "end_monotonic_ns": 1618598055365963,
+      "seconds": 2.832143561,
+      "tokens": 63,
+      "aggregate_decode_tok_s": 22.244635076957525
+    },
+    "4": {
+      "start_monotonic_ns": 1618600404717095,
+      "end_monotonic_ns": 1618605207320287,
+      "seconds": 4.802603192,
+      "tokens": 245,
+      "aggregate_decode_tok_s": 51.01400015893714
+    }
+  },
+  "owned_profiler_cleanup": {
+    "strix-3": [
+      {
+        "owner": {
+          "pid": 848193,
+          "state": "R",
+          "pgid": 848193,
+          "birth": 1903725,
+          "command": "/nix/store/a3xgmrkx7rihxps34mqlqd5rivyzx0q2-python3-3.14.7-env/bin/python3 /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/bin/rocprofv3 --attach 838104 --attach-children=false --attach-sync-output --kernel-trace --hip-runtime-trace --hip-graph-trace --output-format json --output-directory /mnt/Home/services/glm53-campaign/strix-3/prof/native-graph-b18fb0370e364972bbf4abece0b2a978/trace --log-level info "
+        },
+        "remaining": []
+      }
+    ],
+    "strix-4": [
+      {
+        "owner": {
+          "pid": 835545,
+          "state": "R",
+          "pgid": 835545,
+          "birth": 1852811,
+          "command": "/nix/store/a3xgmrkx7rihxps34mqlqd5rivyzx0q2-python3-3.14.7-env/bin/python3 /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/bin/rocprofv3 --attach 825623 --attach-children=false --attach-sync-output --kernel-trace --hip-runtime-trace --hip-graph-trace --output-format json --output-directory /mnt/Home/services/glm53-campaign/strix-4/prof/native-graph-b18fb0370e364972bbf4abece0b2a978/trace --log-level info "
+        },
+        "remaining": []
+      }
+    ],
+    "strix-2": [
+      {
+        "owner": {
+          "pid": 1245128,
+          "state": "R",
+          "pgid": 1245128,
+          "birth": 2822081,
+          "command": "/nix/store/a3xgmrkx7rihxps34mqlqd5rivyzx0q2-python3-3.14.7-env/bin/python3 /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/bin/rocprofv3 --attach 1235199 --attach-children=false --attach-sync-output --kernel-trace --hip-runtime-trace --hip-graph-trace --output-format json --output-directory /mnt/Home/services/glm53-campaign/strix-2/prof/native-graph-b18fb0370e364972bbf4abece0b2a978/trace --log-level info "
+        },
+        "remaining": []
+      }
+    ],
+    "strix-1": [
+      {
+        "owner": {
+          "pid": 801156,
+          "state": "R",
+          "pgid": 801156,
+          "birth": 1851075,
+          "command": "/nix/store/a3xgmrkx7rihxps34mqlqd5rivyzx0q2-python3-3.14.7-env/bin/python3 /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/bin/rocprofv3 --attach 791395 --attach-children=false --attach-sync-output --kernel-trace --hip-runtime-trace --hip-graph-trace --output-format json --output-directory /mnt/Home/services/glm53-campaign/strix-1/prof/native-graph-b18fb0370e364972bbf4abece0b2a978/trace --log-level info "
+        },
+        "remaining": []
+      }
+    ]
+  },
+  "attach_errors": {
+    "strix-3": {
+      "profiler_log_sha256": "f2e799d5919cdb9a9eec71ff4ef353cdc835bbb2d27fcbf4b771606be31f286d",
+      "error_excerpt": [
+        "E1009 20:52:47.609798  848193 ptrace_runner.cpp:260] [rocprofiler-sdk-rocattach] ptrace call failed. errno: 1 - Operation not permitted. params(PTRACE_SEIZE(16902), 838208, 0, 0)",
+        "RuntimeError: Calling attach in /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/lib/librocprofiler-sdk-rocattach.so returned non-zero status 5"
+      ]
+    },
+    "strix-4": {
+      "profiler_log_sha256": "a76ab3810addda8847a2149482e84271dd2f5708978b5c937949fbaed375ff2e",
+      "error_excerpt": [
+        "E1009 20:52:47.597927  835545 ptrace_runner.cpp:260] [rocprofiler-sdk-rocattach] ptrace call failed. errno: 1 - Operation not permitted. params(PTRACE_SEIZE(16902), 825721, 0, 0)",
+        "RuntimeError: Calling attach in /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/lib/librocprofiler-sdk-rocattach.so returned non-zero status 5"
+      ]
+    },
+    "strix-2": {
+      "profiler_log_sha256": "852100f868c67dc69ff7b1e425927c9909e2a82770398b54f212b6af782a6d61",
+      "error_excerpt": [
+        "E1009 20:52:47.509538 1245128 ptrace_runner.cpp:260] [rocprofiler-sdk-rocattach] ptrace call failed. errno: 1 - Operation not permitted. params(PTRACE_SEIZE(16902), 1235273, 0, 0)",
+        "RuntimeError: Calling attach in /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/lib/librocprofiler-sdk-rocattach.so returned non-zero status 5"
+      ]
+    },
+    "strix-1": {
+      "profiler_log_sha256": "3de49b5f07f7d1658f28edc2c5cfd65aa8c2b34899462447e7e4cdbcaab3fd44",
+      "error_excerpt": [
+        "E1009 20:52:47.504942  801156 ptrace_runner.cpp:260] [rocprofiler-sdk-rocattach] ptrace call failed. errno: 1 - Operation not permitted. params(PTRACE_SEIZE(16902), 791459, 0, 0)",
+        "RuntimeError: Calling attach in /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/lib/librocprofiler-sdk-rocattach.so returned non-zero status 5"
+      ]
+    }
+  },
+  "restoration": {
+    "chat_answer": "42",
+    "boots_unchanged": true,
+    "all_units_active_and_dropins_absent": true,
+    "exit_status": 1
+  },
+  "roofline_attained": false,
+  "runtime_revision": "36b25e8a",
+  "harness_revision": "68ca77e85c5dab62fd7bdadc65424964ddea4025",
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-native-graph-control-adaptive-v4",
+  "frozen_files": {
+    "parent-arm.py": "b1de953cd374f6cc22cf086edba3fd372fb042d23b09e7c978c97df15896a51a",
+    "expected-env.json": "c80096aed98af44a1d2b84ed98696123022e559d3335980674d2b0a3f75d5ec4",
+    "source-inventory.json": "ee961b7ddb7202d211048c637e1cc66f12e7aae99b347a1f1e9b6a7efd0dafc8",
+    "offline-cpu-check.txt": "f34c58670f9f8a553a0ada7c525d18902521a84e877c7db8e9da98ee1f99bc47",
+    "reference-arm.txt": "8e9ec5cbc9306b7dbba35a94ad7682245e33873105d3974c6c533e20130490c1",
+    "plan.json": "86cd74ae4e3c280df80b5e575f93e57056cc7aa6fe49c79b3c70c52440b7905a",
+    "arm.txt": "b0f40b7597193d6211caba9609f92c56dd645c3efe1a563119e0fc4b513a6887",
+    "harness-revision.txt": "71862fddb0736cb2cf13fce748f20b4d5103ac7943968c563fcdb498a2a78df0",
+    "revision.txt": "f3db356800086d1e3d02f3f078b447d4cd6552c7b1055171153b6e11414d1bd4",
+    "src/native_graph_serve.sh": "89efb0989ac3fc42be5634c8d000acc9a9c67f124985c9b612b87537a84c66c6",
+    "src/profile_native_remote.py": "8eae46d40d3f59b0b709a710a5e72127ececab86e0d62b4ed5896b80ac39fb35",
+    "src/graph_attach_control.py": "7c60a7fa20d3a4a44b92afbc91419dc35e6b464107cbd88c5e37b187d3a3a680",
+    "src/profile_native_capture.py": "b8c8c88dad2e856b536a9266b7066c643a0cd3c5722b0a8b58f8afaeeb071b9b",
+    "src/profile_capture.py": "5c76968cf1ea2796d4f6a9232e9d87b76031a1b1969a8610bd2c8725c5fb87ee",
+    "src/profile_graph_check.py": "985395cf46766ea53b478cb368a0da30a0337aded6379c39ad44192854ff3b9b",
+    "src/profile_union.py": "f4bb5b42de0982fe8259c229d1f04b1c2294241440ec13f0e5e3ae98599def9b",
+    "src/profile_native_cleanup.py": "f86fdc57b6ebb3cb071bf62c1b052ba987ddb1e87af607fd10b1a8eae4d24287",
+    "src/install_native_profile.py": "8fd68d85ca6a4788d5526b45f7d3cefe591e67ef7543d5f8585c48495bf398cd",
+    "src/prepare_native_profile.py": "343fe73c3aca30ed68b82bb8056fa22f970d0e97ae14a631ee88d125ea1c9704",
+    "src/profile_native_cpu_check.py": "62b018d5fb9bbdf9aad0e85a025ea29992808b479e9aae8eb581551dd71ab45d",
+    "src/qualified-arm-v3.sh": "b01a1b3c1d02a1c40c75aedc4603d51b3d77476ed830f39ae7a818cc1a471513",
+    "src/glm53-adaptive-cache-check.py": "82130999715f7ffbfd58a5ce5963444394e55a71ae502f6cec9ffa53c22a9613",
+    "src/__pycache__/profile_native_capture.cpython-314.pyc": "af081eef03f3a4d9fb89a7c9d94ea37058fc2ef3f33379758b4c4da8b4800695",
+    "src/__pycache__/profile_capture.cpython-314.pyc": "a8831eb988123d4e5591e0ccdffa6c21923e4504238657b0462ca816a7715126",
+    "src/__pycache__/profile_graph_check.cpython-314.pyc": "9004d905c8db2511aaff9d4c54a11420a188c8ec11b9718cb23ba9c1d415257d",
+    "src/__pycache__/profile_union.cpython-314.pyc": "d6131983ee5ef9f2124edd62be2932632ef0f336cb16f6d099db38708e357902",
+    "src/__pycache__/graph_attach_control.cpython-313.pyc": "41e62217650f879dc87cad92237d73ae4174f11db945e45fc09dbc471ab8d524"
+  }
+}
