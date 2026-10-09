@@ -27,6 +27,8 @@ The pinned CLR file is read as ELF bytes, without loading HIP. Its `0x188070` fu
 
 The repository and exact frozen entry each pass 28 CPU tests. These use real local owned CPU subprocesses for gate, timeout, successful-leader, escaped-child, and external recovery controls; other tests mock cluster operations. The actual parser accepts a synthetic protocol and rejects nine malformed cases. No bpftrace execution, SSH, API request, GPU initialization, service change, or live parent call occurred. [results/source-receipt.json](results/source-receipt.json) binds the source and logs.
 
+Root independently read the parent and its private transitive execution paths, verified all 46 frozen files and mapped-runtime binary pins, and reran the exact frozen 28-case suite and nine protocol rejection controls. The [root review receipt](../results/glm53-pm4-parent-v1-root-source-review-2026-10-10.json) qualifies source and CPU ownership checks only; no live PM4 model capture has run.
+
 Repeat the offline checks from the repository root:
 
 ```sh

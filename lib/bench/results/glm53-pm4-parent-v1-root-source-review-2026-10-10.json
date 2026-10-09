@@ -1,0 +1,59 @@
+{
+  "PM4": 1,
+  "actual_elf_function_symbols": {
+    "0x188070": [
+      "_ZN3hip18GraphExecSegmented3RunEPNS_6StreamE"
+    ],
+    "0x633110": [
+      "_ZN3amd3roc10VirtualGPU21DispatchGraphPm4BatchERKSt10shared_ptrINS_6device13GraphPm4BatchEEPNS_17AccumulateCommandEbb"
+    ]
+  },
+  "actual_runtime_binary_hashes_verified": true,
+  "bounds_seconds": {
+    "cleanup": 90,
+    "collect": 240,
+    "idle": 15,
+    "install": 180,
+    "ready": 600,
+    "remove": 360,
+    "snapshot_host": 12,
+    "start": 720
+  },
+  "cluster_actions_for_this_review": false,
+  "config_diff": {
+    "GLM_PM4_PROOF_SERVE": {
+      "old": "/nix/store/sgyfvhllfcc64r5bkwmpkr8qgr4nwzm1-glm53-serve/bin/glm53-serve",
+      "prospective": "/nix/store/db3l1zh8pdaja9plnlxbrchxa9pzyxhj-glm53-serve/bin/glm53-serve"
+    },
+    "GLM_RUNTIME": {
+      "old": "/nix/store/nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy-sglang-rocm-gfx1151-0.5.20",
+      "prospective": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20"
+    },
+    "GLM_SERVE_BIN": {
+      "old": "/run/glm53-pm4-model-proof/df01bda28e6a/pm4_graph_serve.sh",
+      "prospective": "/run/glm53-pm4-model-proof/bdae16c6ad9c/pm4_graph_serve.sh"
+    }
+  },
+  "exact_original_probe_parser_wrapper": true,
+  "files_verified": 46,
+  "frozen_manifest_sha256": "ded7e9417e9bace579e5650ae6a32e50d44393ffc7a698d013b593d771b527d8",
+  "live_executed": false,
+  "numerical_equivalence": "UNASSESSED",
+  "package_source_receipts_verified_by_frozen_CPU_suite": true,
+  "parent_sha256": "ed23058c29c21ec844d9aff3384cef149f5f16167cd3aca8a2d92367fc334940",
+  "performance_winner_deployment": "HOLD",
+  "reviewed_scope": "Retained CPU submission within model root; separate controls after all observers removed. No GPU kernel time, completion, utilization, fraction, critical DAG or numerical-equivalence proof.",
+  "root_cpu_tests": {
+    "original_protocol": {
+      "exit": 0,
+      "malformed_negative_controls": 9
+    },
+    "parent": {
+      "cases": 28,
+      "exit": 0,
+      "seconds": 22.842
+    }
+  },
+  "root_review": "All parent branches, owned-process helpers, private-source transforms, collector, installer, node controller, node-side redaction, exact BPF/parser and imported generation/remote commands read.",
+  "status": "PASS_SOURCE_CPU_ONLY"
+}
