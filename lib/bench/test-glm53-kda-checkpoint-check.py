@@ -5,7 +5,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import contextlib
+import io
 from pathlib import Path
+from unittest.mock import patch
 
 HELPER=Path(__file__).with_name("glm53-kda-checkpoint-check.py")
 spec=importlib.util.spec_from_file_location("checkpoint_fixture",HELPER)
@@ -57,6 +60,32 @@ class OfflineInvocation(unittest.TestCase):
                 self.assertEqual(result.returncode,2)
                 self.assertIn("Tolerances must be finite and nonnegative",result.stderr)
                 self.assertNotIn("No module named 'torch'",result.stderr)
+
+    def test_run_persists_integrity_failure_before_any_gpu_import(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/"gpu.json";plan=Path(tmp)/"plan.json"
+            plan.write_text(json.dumps({"remote_helper_sha256":"incorrect"}))
+            result=self.cli("run","--campaign-lock-held","--plan",str(plan),"--out",str(out))
+            self.assertNotEqual(result.returncode,0)
+            records=[json.loads(line) for line in (out.parent/"progress.jsonl").read_text().splitlines()]
+            self.assertEqual([(r["event"],r["stage"]) for r in records],
+                             [("START","runner"),("BEGIN","source-verification"),("ERROR","source-verification")])
+            self.assertEqual(json.loads((out.parent/"progress.json").read_text()),records[-1])
+            self.assertIn("Frozen helper checksum mismatch",records[-1]["error"])
+
+    def test_run_persists_blocked_import_stage_without_initializing_gpu(self):
+        import builtins
+        original=builtins.__import__
+        def blocked(name,*args,**kwargs):
+            if name=="torch":raise ImportError("CPU fake blocks torch import")
+            return original(name,*args,**kwargs)
+        with tempfile.TemporaryDirectory() as tmp,patch.object(fixture,"verify"),\
+             patch("builtins.__import__",side_effect=blocked),contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ImportError,"CPU fake blocks torch"):
+                fixture.gpu_run({},Path(tmp)/"gpu.json",0,0)
+            record=json.loads((Path(tmp)/"progress.json").read_text())
+            self.assertEqual((record["event"],record["stage"]),("ERROR","torch-import"))
+            self.assertFalse((Path(tmp)/"gpu.json").exists())
 
 
 if __name__=="__main__":unittest.main(verbosity=2)

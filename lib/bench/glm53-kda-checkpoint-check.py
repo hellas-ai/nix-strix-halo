@@ -11,15 +11,51 @@ import hashlib
 import importlib.util
 import json
 import math
+import os
 import shutil
 import sys
 import time
 from collections import namedtuple
+from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace as NS
 
 RUNTIME = "/nix/store/nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy-sglang-rocm-gfx1151-0.5.20"
 SOURCE_PLAN = Path("/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/checkpoint-numerics-plan.json")
+
+
+class Progress:
+    """Durable host-stage evidence; END means call returned, not GPU synchronization."""
+    def __init__(self, output):
+        self.directory = output.parent
+        self.started = time.monotonic()
+        self.sequence = 0
+        self.emit("START", "runner", pid=os.getpid(),
+                  timing_scope="Host stage position only; no kernel or model timing claim")
+
+    def emit(self, event, stage, **details):
+        self.sequence += 1
+        record = {"sequence": self.sequence, "event": event, "stage": stage,
+                  "host_elapsed_seconds": time.monotonic()-self.started, **details}
+        line = json.dumps(record, sort_keys=True)+"\n"
+        with (self.directory/"progress.jsonl").open("a") as stream:
+            stream.write(line);stream.flush();os.fsync(stream.fileno())
+        temporary = self.directory/"progress.json.tmp"
+        with temporary.open("w") as stream:
+            stream.write(line);stream.flush();os.fsync(stream.fileno())
+        temporary.replace(self.directory/"progress.json")
+        print("CHECKPOINT_PROGRESS "+line.rstrip(), flush=True)
+
+    @contextmanager
+    def stage(self, name, **details):
+        self.emit("BEGIN", name, **details)
+        try:
+            yield
+        except BaseException as error:
+            self.emit("ERROR", name, error_type=type(error).__name__, error=str(error), **details)
+            raise
+        else:
+            self.emit("END", name, **details)
 
 
 def digest(path):
@@ -205,22 +241,30 @@ def compare(torch, left, right, atol, rtol):
 
 
 def gpu_run(plan, output, atol, rtol):
-    verify(plan)
-    import torch
-    from sglang.kernels.ops.mamba.causal_conv1d_triton import causal_conv1d_fn
-    from sglang.srt.layers.attention.linear.kernels.kda_triton import TritonKDAKernel
-    import sglang
-    if Path(sglang.__file__).resolve().parent!=package(plan):
-        raise RuntimeError("Wrong installed runtime imported")
-    if not torch.cuda.is_available():
-        raise RuntimeError("Authorized runner has no HIP GPU")
-    kernel=TritonKDAKernel()
+    progress=Progress(output)
+    with progress.stage("source-verification"):
+        verify(plan)
+    with progress.stage("torch-import"):
+        import torch
+    with progress.stage("conv-import"):
+        from sglang.kernels.ops.mamba.causal_conv1d_triton import causal_conv1d_fn
+    with progress.stage("kda-import"):
+        from sglang.srt.layers.attention.linear.kernels.kda_triton import TritonKDAKernel
+        import sglang
+        if Path(sglang.__file__).resolve().parent!=package(plan):
+            raise RuntimeError("Wrong installed runtime imported")
+    with progress.stage("cuda-availability"):
+        if not torch.cuda.is_available():
+            raise RuntimeError("Authorized runner has no HIP GPU")
+    with progress.stage("kernel-constructor"):
+        kernel=TritonKDAKernel()
     copy=method(plan,"srt/layers/attention/hybrid_linear_attn_backend.py","_track_mamba_state_extend",{})
     generator=torch.Generator(device="cpu").manual_seed(plan["seed"])
     device=torch.device("cuda:0")
     # Only fixture tensors are loaded. These are this process's allocator
     # statistics, not production allocations or the device's total use.
-    torch.cuda.reset_peak_memory_stats(device)
+    with progress.stage("cuda-allocator-initialization"):
+        torch.cuda.reset_peak_memory_stats(device)
     def memory_receipt():
         return {"allocated_bytes":torch.cuda.memory_allocated(device),
                 "reserved_bytes":torch.cuda.memory_reserved(device),
@@ -247,31 +291,38 @@ def gpu_run(plan, output, atol, rtol):
         for i,(s,c) in enumerate(zip(states,histories,strict=True)):ss[i].copy_(s);cs[i].copy_(c)
         return ss,cs,backing_s,backing_c
     def evaluate(values,states,histories,prefixes,*,strided=False,tracking=False,override=None,
-                 adaptive=True,ceiling=1024,branches=None):
+                 adaptive=True,ceiling=1024,branches=None,label="evaluate"):
         lengths=[v[0].shape[0] for v in values];n=len(values)
+        progress.emit("BEGIN", "evaluate", label=label, prefixes=prefixes, lengths=lengths,
+                      strided=strided, tracking=tracking, override=override)
         ss,cs,backing_s,backing_c=pools(states,histories,strided)
         raw=torch.cat([v[0] for v in values],dim=0).contiguous()
         a=torch.cat([v[1] for v in values],dim=1).unflatten(-1,(16,128)).contiguous()
         b=torch.cat([v[2] for v in values],dim=1).contiguous()
         loc=torch.tensor([0,*list(_cumsum(lengths))],device=device,dtype=torch.int32)
         idx=torch.arange(n,device=device,dtype=torch.int32)
-        fb,meta,receipt=metadata(plan,torch,prefixes,lengths,track_rows={n-1} if tracking else set(),
-                                 adaptive=adaptive,ceiling=ceiling,branches=branches)
+        with progress.stage("metadata", label=label):
+            fb,meta,receipt=metadata(plan,torch,prefixes,lengths,track_rows={n-1} if tracking else set(),
+                                     adaptive=adaptive,ceiling=ceiling,branches=branches)
         for key,value in vars(meta).items():
             if isinstance(value,torch.Tensor):setattr(meta,key,value.to(device))
-        if tracking:
-            cs[meta.conv_states_mask_indices]=raw[meta.track_conv_indices]
-        conv=causal_conv1d_fn(raw.transpose(0,1),weights,None,conv_states=cs.transpose(-1,-2),
-                            query_start_loc=loc,seq_lens_cpu=lengths,cache_indices=idx,
-                            has_initial_state=torch.tensor([p>0 for p in prefixes],device=device),activation="silu",validate_data=True).transpose(0,1)
+        with progress.stage("conv-checkpoint-copy", label=label):
+            if tracking:
+                cs[meta.conv_states_mask_indices]=raw[meta.track_conv_indices]
+        with progress.stage("conv", label=label):
+            conv=causal_conv1d_fn(raw.transpose(0,1),weights,None,conv_states=cs.transpose(-1,-2),
+                                query_start_loc=loc,seq_lens_cpu=lengths,cache_indices=idx,
+                                has_initial_state=torch.tensor([p>0 for p in prefixes],device=device),activation="silu",validate_data=True).transpose(0,1)
         q,k,v=[x.unflatten(-1,(16,128)).unsqueeze(0) for x in conv.split(2048,dim=-1)]
         track=torch.full((n,16,128,128),float("nan"),device=device,dtype=torch.float32) if tracking and meta.track_ssm_h_src.numel() else None
         if override is not None:meta.track_chunk_idx[n-1]=override
-        out,h=kernel.extend(q,k,v,a,b,ssm_states=ss,cache_indices=idx,query_start_loc=loc,
-                           A_log=alog,dt_bias=bias,lower_bound=None,beta_is_raw=True,
-                           return_intermediate_states=True,track_state=track,
-                           track_chunk_idx=meta.track_chunk_idx if track is not None else None)
-        if tracking:copy(NS(),fb,h,ss,meta,h_track_buf=track)
+        with progress.stage("actual-kda-extend", label=label):
+            out,h=kernel.extend(q,k,v,a,b,ssm_states=ss,cache_indices=idx,query_start_loc=loc,
+                               A_log=alog,dt_bias=bias,lower_bound=None,beta_is_raw=True,
+                               return_intermediate_states=True,track_state=track,
+                               track_chunk_idx=meta.track_chunk_idx if track is not None else None)
+        with progress.stage("actual-ssm-checkpoint-copy", label=label):
+            if tracking:copy(NS(),fb,h,ss,meta,h_track_buf=track)
         # No active/cache index addresses the last n slots. Envelope neighbors
         # emulate other layers in a layer-strided real pool view.
         if not bool((ss[2*n:]==17).all() and (cs[2*n:]==19).all()):
@@ -280,6 +331,7 @@ def gpu_run(plan, output, atol, rtol):
             raise RuntimeError("Neighboring layer envelope canary changed")
         if tracking and n>1 and track is not None and not bool(torch.isnan(track[:n-1]).all()):
             raise RuntimeError("Untracked snapshot row canary changed")
+        progress.emit("END", "evaluate", label=label)
         return NS(ss=ss,cs=cs,track=track,conv=conv,out=out,receipt=receipt,
                   state_stride=ss.stride(),history_stride=cs.stride(),canaries="PASS")
     zero_s=torch.zeros((16,128,128),device=device);zero_c=torch.zeros((3,6144),device=device,dtype=torch.bfloat16)
@@ -291,16 +343,19 @@ def gpu_run(plan, output, atol, rtol):
             "reference":"Identical input bytes/weights and cloned initial state/history, with matching KDA fusion/bucket modes. No model logits are measured.",
             "tolerance_role":"Advisory only: numerical equivalence requires explicit review whenever bits differ."}
     started=time.monotonic()
+    output.write_text(json.dumps(report,indent=2)+"\n")
     for prefix,length,reference,tail_length in [(4096,3484,3072,413),(576,1024,448,253)]:
-        base=evaluate([inputs(prefix)],[zero_s],[zero_c],[0])
+        with progress.stage("base-evaluate", prefix=prefix):
+            base=evaluate([inputs(prefix)],[zero_s],[zero_c],[0],label=f"base-{prefix}")
         base_s=base.ss[0].clone();base_c=base.cs[0].clone();full_inputs=inputs(length);tail=inputs(tail_length)
         filler=inputs(448 if prefix==4096 else 640)
         # First packed448+576 seed: both packed and independent paths are fused.
         if prefix==576:
             slice_inputs_values=inputs(576)
-            packed_base=evaluate([inputs(448),slice_inputs_values],[zero_s,zero_s],[zero_c,zero_c],[0,0])
-            independent=evaluate([slice_inputs_values],[zero_s],[zero_c],[0])
-            report["packed_first_seed"]={"state":compare(torch,packed_base.ss[1],independent.ss[0],atol,rtol),"history":compare(torch,packed_base.cs[1],independent.cs[0],0,0)}
+            packed_base=evaluate([inputs(448),slice_inputs_values],[zero_s,zero_s],[zero_c,zero_c],[0,0],label="packed-first-seed")
+            independent=evaluate([slice_inputs_values],[zero_s],[zero_c],[0],label="independent-first-seed")
+            with progress.stage("compare-packed-first-seed"):
+                report["packed_first_seed"]={"state":compare(torch,packed_base.ss[1],independent.ss[0],atol,rtol),"history":compare(torch,packed_base.cs[1],independent.cs[0],0,0)}
         for strided,row1 in [(False,False),(True,False),(True,True)]:
             vals=[filler,full_inputs] if row1 else [full_inputs]
             refs=[filler,slice_inputs(full_inputs,reference)] if row1 else [slice_inputs(full_inputs,reference)]
@@ -312,8 +367,11 @@ def gpu_run(plan, output, atol, rtol):
             full_mode,ref_mode=mode(vals),mode(refs)
             if any(full_mode[k]!=ref_mode[k] for k in ("intra_fused","NT_BUCKET")):
                 raise RuntimeError("Numerical reference uses a different arithmetic mode")
-            full=evaluate(vals,seeds,hist,prefixes,strided=strided,tracking=True)
-            ref=evaluate(refs,seeds,hist,prefixes,strided=strided)
+            case_label=f"p{prefix}-strided{int(strided)}-row{row}"
+            progress.emit("BEGIN", "case", label=case_label)
+            full=evaluate(vals,seeds,hist,prefixes,strided=strided,tracking=True,label=case_label+"-full")
+            ref=evaluate(refs,seeds,hist,prefixes,strided=strided,label=case_label+"-reference")
+            progress.emit("BEGIN", "compare-checkpoint", label=case_label)
             result={"prefix":prefix,"length":length,"reference_length":reference,"strided":strided,"row":row,
                     "metadata":full.receipt,"state_stride":full.state_stride,"history_stride":full.history_stride,"canaries":full.canaries,
                     "arithmetic_modes":{"full":full_mode,"reference":ref_mode},
@@ -323,13 +381,15 @@ def gpu_run(plan, output, atol, rtol):
                     "state_vs_terminated_prefix":compare(torch,full.ss[destination],ref.ss[row],atol,rtol),
                     "history_vs_terminated_prefix":compare(torch,full.cs[destination],ref.cs[row],0,0),
                     "conv_common_prefix":compare(torch,full.conv[sum(v[0].shape[0] for v in vals[:row]):][:reference],ref.conv[sum(v[0].shape[0] for v in refs[:row]):][:reference],0,0)}
-            suffix=evaluate([tail],[full.ss[destination]],[full.cs[destination]],[prefix+reference],strided=strided)
-            suffix_ref=evaluate([tail],[ref.ss[row]],[ref.cs[row]],[prefix+reference],strided=strided)
-            result["suffix_state"]=compare(torch,suffix.ss[0],suffix_ref.ss[0],atol,rtol)
-            result["suffix_output"]=compare(torch,suffix.out,suffix_ref.out,atol,rtol)
+            progress.emit("END", "compare-checkpoint", label=case_label)
+            suffix=evaluate([tail],[full.ss[destination]],[full.cs[destination]],[prefix+reference],strided=strided,label=case_label+"-suffix")
+            suffix_ref=evaluate([tail],[ref.ss[row]],[ref.cs[row]],[prefix+reference],strided=strided,label=case_label+"-suffix-reference")
+            with progress.stage("compare-suffix", label=case_label):
+                result["suffix_state"]=compare(torch,suffix.ss[0],suffix_ref.ss[0],atol,rtol)
+                result["suffix_output"]=compare(torch,suffix.out,suffix_ref.out,atol,rtol)
             if prefix==576:
                 static=evaluate(vals,seeds,hist,prefixes,strided=strided,tracking=True,adaptive=False,
-                                ceiling=1024,branches=[None,1024] if row1 else [1024])
+                                ceiling=1024,branches=[None,1024] if row1 else [1024],label=case_label+"-static")
                 result["static_existing_branch_vs_adaptive"]={"metadata":static.receipt,
                     "state":compare(torch,static.ss[destination],full.ss[destination],0,0),
                     "history":compare(torch,static.cs[destination],full.cs[destination],0,0)}
@@ -339,7 +399,7 @@ def gpu_run(plan, output, atol, rtol):
                 result["negative_controls"]=[]
                 chunk=full.receipt["track_chunk_idx"][row]
                 for shift in (-1,1):
-                    wrong=evaluate(vals,seeds,hist,prefixes,strided=strided,tracking=True,override=chunk+shift)
+                    wrong=evaluate(vals,seeds,hist,prefixes,strided=strided,tracking=True,override=chunk+shift,label=case_label+f"-negative{shift}")
                     wrong_state=compare(torch,wrong.ss[destination],ref.ss[row],0,0)
                     wrong_history=compare(torch,full_inputs[0][reference-3+shift:reference+shift],ref.cs[row],0,0)
                     if not wrong_state["different_bits"] or not wrong_history["different_bits"]:
@@ -354,6 +414,7 @@ def gpu_run(plan, output, atol, rtol):
                 raise RuntimeError("Fixture exceeded expected <1GiB peak Torch allocation")
             report["wall_seconds"]=time.monotonic()-started
             output.write_text(json.dumps(report,indent=2)+"\n")
+            progress.emit("END", "case", label=case_label, completed_cases=len(report["cases"]))
     exact=all(r[key]["finite"] and not r[key]["different_bits"] for r in report["cases"] for key in ("state_vs_terminated_prefix","suffix_state","suffix_output"))
     exact=exact and all(r["finite"] and not r["different_bits"] for r in report["packed_first_seed"].values())
     report["status"]="EXACT_CHECKPOINT_COMPARISON" if exact else "NUMERICAL_DIFFERENCE_REQUIRES_REVIEW"
@@ -361,6 +422,7 @@ def gpu_run(plan, output, atol, rtol):
     report["memory"]["final"]=memory_receipt()
     report["wall_seconds"]=time.monotonic()-started
     output.write_text(json.dumps(report,indent=2)+"\n")
+    progress.emit("END", "runner", numerical_status=report["status"])
     return report
 
 
@@ -382,7 +444,8 @@ def main():
         (args.out/"plan.json").write_text(json.dumps(plan,indent=2)+"\n")
         manifest={"prepared":str(args.out),"runtime":RUNTIME,"helper_sha256":plan["remote_helper_sha256"],
                   "plan_sha256":digest(args.out/"plan.json"),"numerical_status":"GPU_NOT_RUN",
-                  "execution_bound":"Parent-owned process group, 120s timeout, TERM then KILL after10s; authorized cluster lock, idle gate and actual42 chat before release are external requirements."}
+                  "execution_bound":"Parent-owned process group: fixture600s, guardian630s, parent660s; TERM then KILL bounded cleanup. Authorized cluster lock, idle gate and actual42 chat before release are external requirements.",
+                  "progress":"progress.json + append-only progress.jsonl are fsynced at host stages; stage END does not imply GPU synchronization or give kernel/model timing."}
         (args.out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
         print(json.dumps(manifest));return
     plan=json.loads(args.plan.read_text())
