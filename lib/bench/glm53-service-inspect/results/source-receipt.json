@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "scope": "source-only read-only service state inspection, all four nodes",
+  "live_execution": false,
+  "tests": "9 pure CPU/source checks; no subprocesses/signals/API/bus/SSH/services",
+  "files": {
+    "README.md": "9b430dec16dac24de9f9c0889af48983c8abec091d4a9c594907a63c0d3635f1",
+    "inspect-service.py": "f8194c10fe3ae03d69f94fc775eecdc44282fdd5207755958231b25a5d2dfb9a",
+    "owned-process.py": "bd52ce852f4c08890b5f21f5069fcbc0f021d21cfa444c55d3ad2390cc89107e",
+    "owned-query.py": "0c7d4aa90fb29dcf7f0473e85b025382844fa41524576fba6f171ebcf168bbdf",
+    "test-inspect.py": "1efac099685e7719c6a06631c63baa9a08e3732ff87c6fc5365c662a61b8bdcd"
+  },
+  "source_pins": [
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/basic/unit-def.c",
+      "sha256": "a15d38f87f149583e3e4ab46f1ff1793ca059c5566151029f3651a2f01ec0392",
+      "anchors": {
+        "unit_active_state_table": 112,
+        "service_state_table": 229
+      }
+    }
+  ],
+  "ownership_origin": {
+    "source_collector_sha256": "07e04b213e012e836f48992c64d8f2ef420ad35199bbd3a01b15a9c78eff02cb",
+    "selected_ast_sha256": "b138e46c0a783155166826532ede89fbc58bf0472adbda85e73026fa7f45a6fb",
+    "common_ownership_sha256": "bd52ce852f4c08890b5f21f5069fcbc0f021d21cfa444c55d3ad2390cc89107e"
+  },
+  "same_boot_service_healthy_restart_cause": "not asserted by source/CPU qualification"
+}
