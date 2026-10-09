@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "accept_lengths": [
+        3
+      ],
+      "batch_size": 1,
+      "emitted_tokens": 3,
+      "nonidentity_accept_index": true,
+      "padding_emitted": false,
+      "verify_width": 4
+    },
+    {
+      "accept_lengths": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "batch_size": 4,
+      "emitted_tokens": 6,
+      "nonidentity_accept_index": true,
+      "padding_emitted": false,
+      "verify_width": 2
+    }
+  ],
+  "live_calls": false,
+  "model_numerical_pass": false,
+  "sampled_law_pass": false,
+  "scope": "Actual accepted-row logprob producer and scheduler consumer; CPU tensors only.",
+  "script_sha256": "c660ebf6c1cfb290b7e388eb54f7f6f50cf799f2b254aac9d21f94eeebfacc2a",
+  "source": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "source_sha256": {
+    "srt/layers/attention/linear/kda_backend.py": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+    "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+    "srt/layers/logprob_processor.py": "4857665d9286660bd6b5dd3b4c605ee638be0e6d7a0bbfeca7d2e16bda80aa75",
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/managers/scheduler_components/batch_result_processor.py": "ee4d4a595f769c7063e964b43a033dbe85db14c06ed1df909b2e59a304d65ba2",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+    "srt/speculative/eagle_utils.py": "576c21c75ca847c59afee6b62c2b7577f4fcca3f37948ed638bb8f97c659b13f",
+    "srt/speculative/eagle_worker_common.py": "c9ce9f0b0e1595c454fbefa74963f82fca147810c35f262fcdf6136d20b0c1f6"
+  },
+  "status": "PASS_CPU_REPORTING_MAPPING_ONLY"
+}
