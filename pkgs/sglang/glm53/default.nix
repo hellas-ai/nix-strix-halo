@@ -167,5 +167,7 @@ base.overrideAttrs (old: {
       "$out/bin/sglang-python" ${./tests/prefill-cadence-cpu.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${./tests/indexer-context-graphs-cpu.py}
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${../../../lib/bench/glm53-graph-timing-cpu.py} --runtime-root "$out"
   '';
 })
