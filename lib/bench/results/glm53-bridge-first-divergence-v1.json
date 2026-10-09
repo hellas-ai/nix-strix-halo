@@ -1,0 +1,5290 @@
+{
+  "all_four_rank_position_id_mode_row_mapping_agrees": true,
+  "bundle_sha256": "27a96f41aa1ebb6164424efaf82535850c86ea7bf132641ece27c8ab7e9a44b8",
+  "cause": "UNASSIGNED",
+  "comparisons": {
+    "full": {
+      "positive_positions": 18,
+      "rows": [
+        {
+          "A_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 1184,
+                "plain_top1_logprob_margin": 7.750000201747753,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 1184
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.004088362778791543,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 311,
+                "plain_top1_logprob_margin": 2.8750000782310963,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.004088362778791543,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 311
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0008664473556544428,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "plain_top1": 3270,
+                "plain_top1_logprob_margin": 1.4999999701976776,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0008664473556544428,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "trace_top1": 3270
+              }
+            ],
+            "first_nonzero_chosen_id_position": null,
+            "first_nonzero_full_vector_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_A": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 1184,
+                "plain_top1_logprob_margin": 7.750000201747753,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 1184
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.004088362778791543,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 311,
+                "plain_top1_logprob_margin": 2.8750000782310963,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.004088362778791543,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 311
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0008664473556544428,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "plain_top1": 3270,
+                "plain_top1_logprob_margin": 1.4999999701976776,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0008664473556544428,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "trace_top1": 3270
+              }
+            ],
+            "first_nonzero_chosen_id_position": null,
+            "first_nonzero_full_vector_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 1184,
+                "plain_top1_logprob_margin": 7.750000201747753,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 1184
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.004088362778791543,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 311,
+                "plain_top1_logprob_margin": 2.8750000782310963,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.004088362778791543,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 311
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0008664473556544428,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "plain_top1": 3270,
+                "plain_top1_logprob_margin": 1.4999999701976776,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0008664473556544428,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "trace_top1": 3270
+              }
+            ],
+            "first_nonzero_chosen_id_position": null,
+            "first_nonzero_full_vector_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 320,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 320,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 320,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 320,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 664,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 664,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 664,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 664,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 0,
+          "input_ids_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+          "label": "c1-greedy-code",
+          "output_ids_sha256": "2e5d6a6f76e979c74845b9c34344c1c1db0546e10cfb337fc3b5c058572b61f1",
+          "prompt_length": 3869
+        },
+        {
+          "A_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0015368994813508285,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1196,
+                "plain_top1_logprob_margin": 2.0000001192092896,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0015368994813508285,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1196
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.04578230309241893,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 6801,
+                "plain_top1_logprob_margin": 0.6249999403953552,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.04578230309241893,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 6801
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.020166224471093397,
+                  "cutoff_tie": false,
+                  "support": 3
+                },
+                "plain_top1": 369,
+                "plain_top1_logprob_margin": 0.9999999701976776,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.020166224471093397,
+                  "cutoff_tie": false,
+                  "support": 3
+                },
+                "trace_top1": 369
+              }
+            ],
+            "first_nonzero_chosen_id_position": null,
+            "first_nonzero_full_vector_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_A": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.9073486328125e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 5.55492122128315e-15,
+                "raw_kl_underflow": false,
+                "raw_tv": 3.6612016319560447e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 3.533001494138155e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005079842048783312,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 3.814697265625e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0015368994813508285,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1196,
+                "plain_top1_logprob_margin": 2.0000001192092896,
+                "position": 1,
+                "raw_kl_plain_to_trace": 4.950089104087112e-15,
+                "raw_kl_underflow": false,
+                "raw_tv": 1.9501176058842122e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 1.502589898599166e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.001536895171400654,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1196
+              },
+              {
+                "max_abs_logprob_delta": 3.814697265625e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.04578230309241893,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 6801,
+                "plain_top1_logprob_margin": 0.6249999403953552,
+                "position": 2,
+                "raw_kl_plain_to_trace": 5.940752314781321e-16,
+                "raw_kl_underflow": false,
+                "raw_tv": 1.3898777007985581e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 1.3535720544410879e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.045782303263375734,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 6801
+              },
+              {
+                "max_abs_logprob_delta": 3.814697265625e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.020166224471093397,
+                  "cutoff_tie": false,
+                  "support": 3
+                },
+                "plain_top1": 369,
+                "plain_top1_logprob_margin": 0.9999999701976776,
+                "position": 3,
+                "raw_kl_plain_to_trace": 3.335093113902093e-15,
+                "raw_kl_underflow": false,
+                "raw_tv": 3.3202080481812326e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 2.7596813563512956e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.02016623303451548,
+                  "cutoff_tie": false,
+                  "support": 3
+                },
+                "trace_top1": 369
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+            "max_abs_delta": 4.76837158203125e-07,
+            "position_deltas": [
+              4.76837158203125e-07,
+              2.682209014892578e-07,
+              -1.1920928955078125e-07,
+              2.9802322387695312e-08
+            ],
+            "positive_max_abs_delta": 2.682209014892578e-07,
+            "positive_mean_nll_delta": -5.960464477539063e-08
+          },
+          "NORMAL_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.9073486328125e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 5.55492122128315e-15,
+                "raw_kl_underflow": false,
+                "raw_tv": 3.6612016319560447e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 3.533001494138155e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005079842048783312,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 3.814697265625e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0015368994813508285,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1196,
+                "plain_top1_logprob_margin": 2.0000001192092896,
+                "position": 1,
+                "raw_kl_plain_to_trace": 4.950089104087112e-15,
+                "raw_kl_underflow": false,
+                "raw_tv": 1.9501176058842122e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 1.502589898599166e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.001536895171400654,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1196
+              },
+              {
+                "max_abs_logprob_delta": 3.814697265625e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.04578230309241893,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 6801,
+                "plain_top1_logprob_margin": 0.6249999403953552,
+                "position": 2,
+                "raw_kl_plain_to_trace": 5.940752314781321e-16,
+                "raw_kl_underflow": false,
+                "raw_tv": 1.3898777007985581e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 1.3535720544410879e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.045782303263375734,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 6801
+              },
+              {
+                "max_abs_logprob_delta": 3.814697265625e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.020166224471093397,
+                  "cutoff_tie": false,
+                  "support": 3
+                },
+                "plain_top1": 369,
+                "plain_top1_logprob_margin": 0.9999999701976776,
+                "position": 3,
+                "raw_kl_plain_to_trace": 3.335093113902093e-15,
+                "raw_kl_underflow": false,
+                "raw_tv": 3.3202080481812326e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 2.7596813563512956e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.02016623303451548,
+                  "cutoff_tie": false,
+                  "support": 3
+                },
+                "trace_top1": 369
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+            "max_abs_delta": 4.76837158203125e-07,
+            "position_deltas": [
+              4.76837158203125e-07,
+              2.682209014892578e-07,
+              -1.1920928955078125e-07,
+              2.9802322387695312e-08
+            ],
+            "positive_max_abs_delta": 2.682209014892578e-07,
+            "positive_mean_nll_delta": -5.960464477539063e-08
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 324,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 785
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 324,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 785
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 324,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 785
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 324,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 785
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 668,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 785
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 668,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 785
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 668,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 785
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 668,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 785
+              }
+            }
+          },
+          "group": 1,
+          "input_ids_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+          "label": "c1-sampled-code",
+          "output_ids_sha256": "a1ba7d3b553e40b9aa5619fc824a9012a144848a3c28072de88c4d5bf1ee0bf0",
+          "prompt_length": 3869
+        },
+        {
+          "A_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 1184,
+                "plain_top1_logprob_margin": 7.750000201747753,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 1184
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.004057950909527541,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 311,
+                "plain_top1_logprob_margin": 2.8750000298023224,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.004057950909527541,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 311
+              },
+              {
+                "max_abs_logprob_delta": 0.0,
+                "plain_boundary": {
+                  "cutoff_margin": 0.002102775345923291,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "plain_top1": 3270,
+                "plain_top1_logprob_margin": 1.6250000894069672,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.0,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0,
+                "raw_vectors_bitexact": true,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.002102775345923291,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "trace_top1": 3270
+              }
+            ],
+            "first_nonzero_chosen_id_position": null,
+            "first_nonzero_full_vector_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_A": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.9073486328125e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 5.55492122128315e-15,
+                "raw_kl_underflow": false,
+                "raw_tv": 3.6612016319560447e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 3.533001494138155e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005079842048783312,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 3.814697265625e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 1184,
+                "plain_top1_logprob_margin": 7.750000201747753,
+                "position": 1,
+                "raw_kl_plain_to_trace": 2.5452326273341886e-16,
+                "raw_kl_underflow": false,
+                "raw_tv": 4.071612186397803e-10,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.04873787776512817,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 1184
+              },
+              {
+                "max_abs_logprob_delta": 0.8911514282226562,
+                "plain_boundary": {
+                  "cutoff_margin": 0.004057950909527541,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 311,
+                "plain_top1_logprob_margin": 2.8750000298023224,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.00045417874103778145,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.006880022346543766,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.006683329454787942,
+                "trace_boundary": {
+                  "cutoff_margin": 0.010924516922661498,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 311
+              },
+              {
+                "max_abs_logprob_delta": 0.7421932220458984,
+                "plain_boundary": {
+                  "cutoff_margin": 0.002102775345923291,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "plain_top1": 3270,
+                "plain_top1_logprob_margin": 1.6250000894069672,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.0009482439273406126,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.008349088321150666,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.023982365940093633,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0028078574077856633,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "trace_top1": 3270
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+            "max_abs_delta": 0.0078046321868896484,
+            "position_deltas": [
+              2.980232238769531e-07,
+              1.4435499906539917e-08,
+              -0.007285520434379578,
+              -0.0078046321868896484
+            ],
+            "positive_max_abs_delta": 0.0078046321868896484,
+            "positive_mean_nll_delta": 0.005030046061923106
+          },
+          "NORMAL_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.9073486328125e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.005079838558806116,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 5.55492122128315e-15,
+                "raw_kl_underflow": false,
+                "raw_tv": 3.6612016319560447e-08,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 3.533001494138155e-08,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005079842048783312,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 3.814697265625e-06,
+                "plain_boundary": {
+                  "cutoff_margin": 0.048737877357966974,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 1184,
+                "plain_top1_logprob_margin": 7.750000201747753,
+                "position": 1,
+                "raw_kl_plain_to_trace": 2.5452326273341886e-16,
+                "raw_kl_underflow": false,
+                "raw_tv": 4.071612186397803e-10,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.04873787776512817,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 1184
+              },
+              {
+                "max_abs_logprob_delta": 0.8911514282226562,
+                "plain_boundary": {
+                  "cutoff_margin": 0.004057950909527541,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 311,
+                "plain_top1_logprob_margin": 2.8750000298023224,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.00045417874103778145,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.006880022346543766,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.006683329454787942,
+                "trace_boundary": {
+                  "cutoff_margin": 0.010924516922661498,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 311
+              },
+              {
+                "max_abs_logprob_delta": 0.7421932220458984,
+                "plain_boundary": {
+                  "cutoff_margin": 0.002102775345923291,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "plain_top1": 3270,
+                "plain_top1_logprob_margin": 1.6250000894069672,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.0009482439273406126,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.008349088321150666,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.023982365940093633,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0028078574077856633,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "trace_top1": 3270
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+            "max_abs_delta": 0.0078046321868896484,
+            "position_deltas": [
+              2.980232238769531e-07,
+              1.4435499906539917e-08,
+              -0.007285520434379578,
+              -0.0078046321868896484
+            ],
+            "positive_max_abs_delta": 0.0078046321868896484,
+            "positive_mean_nll_delta": 0.005030046061923106
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 328,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 328,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 328,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 328,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 672,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 672,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 672,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 672,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 2,
+          "input_ids_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+          "label": "c4-sampled-0",
+          "output_ids_sha256": "2e85847732f40ce2f57f039f6a13a8a218b842003b245bf963186cbaf204b08c",
+          "prompt_length": 3869
+        },
+        {
+          "A_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 2.3493309020996094,
+                "plain_boundary": {
+                  "cutoff_margin": 0.008741212665279496,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 2.750000089406967,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.0024763232056399034,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.019435983652253377,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.02588382559287567,
+                "trace_boundary": {
+                  "cutoff_margin": 0.000823121228896273,
+                  "cutoff_tie": true,
+                  "support": 6
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 0.9364223480224609,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0031065320439684907,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "plain_top1": 7286,
+                "plain_top1_logprob_margin": 2.500000089406967,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.012727969372923273,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.06251514042079066,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.06250377083608037,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0013560150447168295,
+                  "cutoff_tie": false,
+                  "support": 8
+                },
+                "trace_top1": 7286
+              },
+              {
+                "max_abs_logprob_delta": 0.8865032196044922,
+                "plain_boundary": {
+                  "cutoff_margin": 0.00014954055464699856,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "plain_top1": 304,
+                "plain_top1_logprob_margin": 0.9999999403953552,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.00858185883910199,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.03885971975698303,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.05862418881490197,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0006781764842953564,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "trace_top1": 304
+              },
+              {
+                "max_abs_logprob_delta": 1.4683513641357422,
+                "plain_boundary": {
+                  "cutoff_margin": 0.049128331353994636,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 54247,
+                "plain_top1_logprob_margin": 7.12500014185207,
+                "position": 3,
+                "raw_kl_plain_to_trace": 7.235996173066904e-05,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.00039886534270811155,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.04873013004656157,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 54247
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+            "max_abs_delta": 0.07704687118530273,
+            "position_deltas": [
+              -0.021203994750976562,
+              -0.07704687118530273,
+              0.04318544268608093,
+              -0.0003985663061030209
+            ],
+            "positive_max_abs_delta": 0.07704687118530273,
+            "positive_mean_nll_delta": 0.011419998268441608
+          },
+          "NORMAL_minus_A": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 2.3021163940429688,
+                "plain_boundary": {
+                  "cutoff_margin": 0.000823121228896273,
+                  "cutoff_tie": true,
+                  "support": 6
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 2.6249998807907104,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.005750618173593721,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.03630106122930105,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.051328093135574536,
+                "trace_boundary": {
+                  "cutoff_margin": 0.004831281739325566,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 1.307159423828125,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0013560150447168295,
+                  "cutoff_tie": false,
+                  "support": 8
+                },
+                "plain_top1": 7286,
+                "plain_top1_logprob_margin": 2.4999999403953552,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.012475739239328197,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.05367347635444654,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.06698329411568212,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0019133660576399203,
+                  "cutoff_tie": true,
+                  "support": 9
+                },
+                "trace_top1": 7286
+              },
+              {
+                "max_abs_logprob_delta": 1.4510173797607422,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0006781764842953564,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "plain_top1": 304,
+                "plain_top1_logprob_margin": 1.1250000298023224,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.0064649207247881426,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.029531380024598406,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.03554423026841355,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005092907335215391,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 304
+              },
+              {
+                "max_abs_logprob_delta": 1.4057579040527344,
+                "plain_boundary": {
+                  "cutoff_margin": 0.04873013004656157,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 54247,
+                "plain_top1_logprob_margin": 6.750000211410224,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.00013245905589931588,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0004917246551016507,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.049221611243479346,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 54247
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+            "max_abs_delta": 0.33336615562438965,
+            "position_deltas": [
+              0.33336615562438965,
+              0.3305962085723877,
+              0.01351708173751831,
+              0.0004918197519145906
+            ],
+            "positive_max_abs_delta": 0.3305962085723877,
+            "positive_mean_nll_delta": -0.11486837002060686
+          },
+          "NORMAL_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.4371604919433594,
+                "plain_boundary": {
+                  "cutoff_margin": 0.008741212665279496,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 2.750000089406967,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.009470482345688673,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.05191321668690468,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.05829795130985027,
+                "trace_boundary": {
+                  "cutoff_margin": 0.004831281739325566,
+                  "cutoff_tie": false,
+                  "support": 6
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 1.189584732055664,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0031065320439684907,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "plain_top1": 7286,
+                "plain_top1_logprob_margin": 2.500000089406967,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.023266226606601468,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.08721008764389056,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.0945568548918129,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0019133660576399203,
+                  "cutoff_tie": true,
+                  "support": 9
+                },
+                "trace_top1": 7286
+              },
+              {
+                "max_abs_logprob_delta": 0.85357666015625,
+                "plain_boundary": {
+                  "cutoff_margin": 0.00014954055464699856,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "plain_top1": 304,
+                "plain_top1_logprob_margin": 0.9999999403953552,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.006440986048846163,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.04676861077757566,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.052724706990438505,
+                "trace_boundary": {
+                  "cutoff_margin": 0.005092907335215391,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 304
+              },
+              {
+                "max_abs_logprob_delta": 1.078216552734375,
+                "plain_boundary": {
+                  "cutoff_margin": 0.049128331353994636,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 54247,
+                "plain_top1_logprob_margin": 7.12500014185207,
+                "position": 3,
+                "raw_kl_plain_to_trace": 7.684484972255768e-06,
+                "raw_kl_underflow": false,
+                "raw_tv": 9.990847132290325e-05,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.049221611243479346,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 54247
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+            "max_abs_delta": 0.3121621608734131,
+            "position_deltas": [
+              0.3121621608734131,
+              0.25354933738708496,
+              0.05670252442359924,
+              9.325344581156969e-05
+            ],
+            "positive_max_abs_delta": 0.25354933738708496,
+            "positive_mean_nll_delta": -0.10344837175216526
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 335,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 16127
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 335,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 16127
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 335,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 16127
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 335,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 16127
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 674,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 16127
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 674,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 16127
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 674,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 16127
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 674,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 16127
+              }
+            }
+          },
+          "group": 2,
+          "input_ids_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+          "label": "c4-sampled-1",
+          "output_ids_sha256": "a48ccf48cbc39ad119c5333a1d9bd6f02ef939eff36bd26921bf192ee9373259",
+          "prompt_length": 3788
+        },
+        {
+          "A_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.0907363891601562,
+                "plain_boundary": {
+                  "cutoff_margin": 0.006725493598054744,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "plain_top1": 785,
+                "plain_top1_logprob_margin": 0.125,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.015180162251850418,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.07024357377967892,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.06771557566057948,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0007689909018440133,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "trace_top1": 785
+              },
+              {
+                "max_abs_logprob_delta": 1.0008411407470703,
+                "plain_boundary": {
+                  "cutoff_margin": 0.04756506988364906,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 17045,
+                "plain_top1_logprob_margin": 1.125,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.005725900416063851,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.043572070053092646,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.043271798073037604,
+                "trace_boundary": {
+                  "cutoff_margin": 0.04735612360569186,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 17045
+              },
+              {
+                "max_abs_logprob_delta": 0.7186660766601562,
+                "plain_boundary": {
+                  "cutoff_margin": 0.02077464155331632,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "plain_top1": 16134,
+                "plain_top1_logprob_margin": 1.6249999701976776,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.007065270506726055,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.03136689390992862,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.030386094488079482,
+                "trace_boundary": {
+                  "cutoff_margin": 0.020419021460050812,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "trace_top1": 16134
+              },
+              {
+                "max_abs_logprob_delta": 0.9487457275390625,
+                "plain_boundary": {
+                  "cutoff_margin": 0.027106021470711394,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "plain_top1": 10334,
+                "plain_top1_logprob_margin": 0.375,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.011232969405669726,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.06804470654190163,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.06807245543808402,
+                "trace_boundary": {
+                  "cutoff_margin": 0.015505254446235295,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "trace_top1": 10334
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+            "max_abs_delta": 0.24227094650268555,
+            "position_deltas": [
+              -0.08113741874694824,
+              -0.19447195529937744,
+              -0.24227094650268555,
+              -0.09812819957733154
+            ],
+            "positive_max_abs_delta": 0.24227094650268555,
+            "positive_mean_nll_delta": 0.17829036712646484
+          },
+          "NORMAL_minus_A": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.3550481796264648,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0007689909018440133,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "plain_top1": 785,
+                "plain_top1_logprob_margin": 0.25,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.011072065929147718,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.05917538531175078,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.05899606007499908,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0025496028483364963,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "trace_top1": 1474
+              },
+              {
+                "max_abs_logprob_delta": 0.9611968994140625,
+                "plain_boundary": {
+                  "cutoff_margin": 0.04735612360569186,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 17045,
+                "plain_top1_logprob_margin": 1.3750000447034836,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.001482521654315571,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.019772084525943798,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.01938770014279889,
+                "trace_boundary": {
+                  "cutoff_margin": 0.04705423918248863,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 17045
+              },
+              {
+                "max_abs_logprob_delta": 0.6396102905273438,
+                "plain_boundary": {
+                  "cutoff_margin": 0.020419021460050812,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "plain_top1": 16134,
+                "plain_top1_logprob_margin": 1.8749999701976776,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.009059265090104171,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.04529524432203691,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.044469239526455165,
+                "trace_boundary": {
+                  "cutoff_margin": 0.019749600897828068,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "trace_top1": 16134
+              },
+              {
+                "max_abs_logprob_delta": 0.9049777984619141,
+                "plain_boundary": {
+                  "cutoff_margin": 0.015505254446235295,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "plain_top1": 10334,
+                "plain_top1_logprob_margin": 0.6250000596046448,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.004039181050845686,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.03244031299928152,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.032507234576228596,
+                "trace_boundary": {
+                  "cutoff_margin": 0.02149153924500924,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "trace_top1": 10334
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+            "max_abs_delta": 0.33687663078308105,
+            "position_deltas": [
+              0.11370217800140381,
+              -0.10130345821380615,
+              0.33687663078308105,
+              0.12236654758453369
+            ],
+            "positive_max_abs_delta": 0.33687663078308105,
+            "positive_mean_nll_delta": -0.11931324005126953
+          },
+          "NORMAL_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.2903766632080078,
+                "plain_boundary": {
+                  "cutoff_margin": 0.006725493598054744,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "plain_top1": 785,
+                "plain_top1_logprob_margin": 0.125,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.025888187313994646,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.09996652915851197,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.09800933954626502,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0025496028483364963,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "trace_top1": 1474
+              },
+              {
+                "max_abs_logprob_delta": 0.8741474151611328,
+                "plain_boundary": {
+                  "cutoff_margin": 0.04756506988364906,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 17045,
+                "plain_top1_logprob_margin": 1.125,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.012212452739540245,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.06264932869296157,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0626594982158365,
+                "trace_boundary": {
+                  "cutoff_margin": 0.04705423918248863,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 17045
+              },
+              {
+                "max_abs_logprob_delta": 0.7959613800048828,
+                "plain_boundary": {
+                  "cutoff_margin": 0.02077464155331632,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "plain_top1": 16134,
+                "plain_top1_logprob_margin": 1.6249999701976776,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.00172308880281401,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0237668464705887,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.022625004289330355,
+                "trace_boundary": {
+                  "cutoff_margin": 0.019749600897828068,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "trace_top1": 16134
+              },
+              {
+                "max_abs_logprob_delta": 0.7117366790771484,
+                "plain_boundary": {
+                  "cutoff_margin": 0.027106021470711394,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "plain_top1": 10334,
+                "plain_top1_logprob_margin": 0.375,
+                "position": 3,
+                "raw_kl_plain_to_trace": 0.013669540461439863,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.07257381624792124,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.07200176500248086,
+                "trace_boundary": {
+                  "cutoff_margin": 0.02149153924500924,
+                  "cutoff_tie": false,
+                  "support": 4
+                },
+                "trace_top1": 10334
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+            "max_abs_delta": 0.2957754135131836,
+            "position_deltas": [
+              0.032564759254455566,
+              -0.2957754135131836,
+              0.09460568428039551,
+              0.02423834800720215
+            ],
+            "positive_max_abs_delta": 0.2957754135131836,
+            "positive_mean_nll_delta": 0.05897712707519531
+          },
+          "cached_tokens": {
+            "A": 4096,
+            "B": 4096,
+            "NORMAL": 4096
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 331,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 1,
+                "seq_len": 4708,
+                "token_id": 1474
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 331,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 1,
+                "seq_len": 4708,
+                "token_id": 1474
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 331,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 1,
+                "seq_len": 4708,
+                "token_id": 1474
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 331,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 1,
+                "seq_len": 4708,
+                "token_id": 1474
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 679,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1474
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 679,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1474
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 679,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1474
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 679,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1474
+              }
+            }
+          },
+          "group": 2,
+          "input_ids_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+          "label": "c4-sampled-2",
+          "output_ids_sha256": "8d4b82a912ea46203e77e45dd022a850b10872f24562e232d9cf771a2f234baa",
+          "prompt_length": 4708
+        },
+        {
+          "A_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.3431625366210938,
+                "plain_boundary": {
+                  "cutoff_margin": 0.003276438068469112,
+                  "cutoff_tie": false,
+                  "support": 8
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 0.7499999403953552,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.012205273018911972,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.06006328933993743,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.06476951844168133,
+                "trace_boundary": {
+                  "cutoff_margin": 0.007829616720419708,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 1.030385971069336,
+                "plain_boundary": {
+                  "cutoff_margin": 0.041569659365176315,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 311,
+                "plain_top1_logprob_margin": 1.8749999105930328,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.0037814507474306512,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.028099890052381563,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.026273655139242805,
+                "trace_boundary": {
+                  "cutoff_margin": 0.043814430990028574,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 311
+              },
+              {
+                "max_abs_logprob_delta": 0.9059581756591797,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0027356737092021355,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 2884,
+                "plain_top1_logprob_margin": 1.5,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.02070308046032332,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.09635575032709046,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.09588364548397202,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0058618061217975415,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 2884
+              },
+              {
+                "max_abs_logprob_delta": 0.8437309265136719,
+                "plain_boundary": {
+                  "cutoff_margin": 0.02393508258919852,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 264,
+                "plain_top1_logprob_margin": 3.7499999441206455,
+                "position": 3,
+                "raw_kl_plain_to_trace": 1.1582924786571183e-05,
+                "raw_kl_underflow": false,
+                "raw_tv": 8.156671475308605e-05,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.023915852528648918,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 264
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+            "max_abs_delta": 0.21845829486846924,
+            "position_deltas": [
+              -0.1761695146560669,
+              0.03211410343647003,
+              0.21845829486846924,
+              -1.950375735759735e-05
+            ],
+            "positive_max_abs_delta": 0.21845829486846924,
+            "positive_mean_nll_delta": -0.08351763151586056
+          },
+          "NORMAL_minus_A": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 1.228902816772461,
+                "plain_boundary": {
+                  "cutoff_margin": 0.007829616720419708,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 1.0,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.025116065077604943,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.10633887486024268,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.10492453701375294,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0010107225014407417,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 0.9226417541503906,
+                "plain_boundary": {
+                  "cutoff_margin": 0.043814430990028574,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 311,
+                "plain_top1_logprob_margin": 2.124999985098839,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.0008255396708415118,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.013121231741074772,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.012512317269113067,
+                "trace_boundary": {
+                  "cutoff_margin": 0.04306836285158666,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 311
+              },
+              {
+                "max_abs_logprob_delta": 0.7099494934082031,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0058618061217975415,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 2884,
+                "plain_top1_logprob_margin": 1.1249999403953552,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.0060185737303938116,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.04726314049026888,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.045285309735778836,
+                "trace_boundary": {
+                  "cutoff_margin": 0.008342035401014192,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 2884
+              },
+              {
+                "max_abs_logprob_delta": 0.8440761566162109,
+                "plain_boundary": {
+                  "cutoff_margin": 0.023915852528648918,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 264,
+                "plain_top1_logprob_margin": 3.7499999906867743,
+                "position": 3,
+                "raw_kl_plain_to_trace": 7.753079845174291e-05,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0004765970479362832,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.02423373536442197,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 264
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+            "max_abs_delta": 0.16640162467956543,
+            "position_deltas": [
+              0.16640162467956543,
+              -0.014856711030006409,
+              -0.05369758605957031,
+              0.000326305627822876
+            ],
+            "positive_max_abs_delta": 0.05369758605957031,
+            "positive_mean_nll_delta": 0.022742663820584614
+          },
+          "NORMAL_minus_B": {
+            "all_position_full_vector_diagnostics": [
+              {
+                "max_abs_logprob_delta": 0.9531288146972656,
+                "plain_boundary": {
+                  "cutoff_margin": 0.003276438068469112,
+                  "cutoff_tie": false,
+                  "support": 8
+                },
+                "plain_top1": 1654,
+                "plain_top1_logprob_margin": 0.7499999403953552,
+                "position": 0,
+                "raw_kl_plain_to_trace": 0.018064168378046808,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0743324102774963,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": false,
+                "top_p_tv": 0.08089018760326076,
+                "trace_boundary": {
+                  "cutoff_margin": 0.0010107225014407417,
+                  "cutoff_tie": false,
+                  "support": 7
+                },
+                "trace_top1": 1654
+              },
+              {
+                "max_abs_logprob_delta": 0.8499298095703125,
+                "plain_boundary": {
+                  "cutoff_margin": 0.041569659365176315,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "plain_top1": 311,
+                "plain_top1_logprob_margin": 1.8749999105930328,
+                "position": 1,
+                "raw_kl_plain_to_trace": 0.0010849272144605533,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.015082446441140948,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.013761337870129738,
+                "trace_boundary": {
+                  "cutoff_margin": 0.04306836285158666,
+                  "cutoff_tie": false,
+                  "support": 2
+                },
+                "trace_top1": 311
+              },
+              {
+                "max_abs_logprob_delta": 0.8210086822509766,
+                "plain_boundary": {
+                  "cutoff_margin": 0.0027356737092021355,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "plain_top1": 2884,
+                "plain_top1_logprob_margin": 1.5,
+                "position": 2,
+                "raw_kl_plain_to_trace": 0.008455911160695401,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.058034237691354844,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0530436329349446,
+                "trace_boundary": {
+                  "cutoff_margin": 0.008342035401014192,
+                  "cutoff_tie": false,
+                  "support": 5
+                },
+                "trace_top1": 2884
+              },
+              {
+                "max_abs_logprob_delta": 0.9260883331298828,
+                "plain_boundary": {
+                  "cutoff_margin": 0.02393508258919852,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "plain_top1": 264,
+                "plain_top1_logprob_margin": 3.7499999441206455,
+                "position": 3,
+                "raw_kl_plain_to_trace": 8.218189216420596e-05,
+                "raw_kl_underflow": false,
+                "raw_tv": 0.0004839956792761025,
+                "raw_vectors_bitexact": false,
+                "top_p_support_equal": true,
+                "top_p_tv": 0.0,
+                "trace_boundary": {
+                  "cutoff_margin": 0.02423373536442197,
+                  "cutoff_tie": false,
+                  "support": 1
+                },
+                "trace_top1": 264
+              }
+            ],
+            "first_nonzero_chosen_id_position": 0,
+            "first_nonzero_full_vector_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+            "max_abs_delta": 0.16476070880889893,
+            "position_deltas": [
+              -0.009767889976501465,
+              0.017257392406463623,
+              0.16476070880889893,
+              0.0003068018704652786
+            ],
+            "positive_max_abs_delta": 0.16476070880889893,
+            "positive_mean_nll_delta": -0.06077496769527594
+          },
+          "cached_tokens": {
+            "A": 4096,
+            "B": 4096,
+            "NORMAL": 4096
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 330,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 0,
+                "seq_len": 4168,
+                "token_id": 23591
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 330,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 0,
+                "seq_len": 4168,
+                "token_id": 23591
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 330,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 0,
+                "seq_len": 4168,
+                "token_id": 23591
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 330,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 0,
+                "seq_len": 4168,
+                "token_id": 23591
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 675,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 23591
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 675,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 23591
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 675,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 23591
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 675,
+                "position": 0,
+                "raw_batch_size": 3,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 23591
+              }
+            }
+          },
+          "group": 2,
+          "input_ids_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+          "label": "c4-sampled-3",
+          "output_ids_sha256": "ad97ae7f00646d17c48a3d111a00bafa8aa627d078771cb653bb0b1cb676550c",
+          "prompt_length": 4168
+        }
+      ],
+      "unchanged_calibrated_limits": {
+        "abs_mean_nll": 0.0005,
+        "absolute_cap": 0.02,
+        "max_abs_logprob": 0.002,
+        "mean_cap": 0.005
+      }
+    },
+    "scores": {
+      "positive_positions": 310,
+      "rows": [
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 0,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 0,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 0,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 0,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 344,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 344,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 344,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 344,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 0,
+          "input_ids_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+          "label": "c1-greedy-code",
+          "output_ids_sha256": "b5264d7511b5de080ea5617bc1b4e3b486fa9e7395f94b4e6978d44e7b6f5412",
+          "prompt_length": 3869
+        },
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+            "max_abs_delta": 4.76837158203125e-07,
+            "position_deltas": [
+              2.980232238769531e-07,
+              1.4435499906539917e-08,
+              0.0,
+              -1.1920928955078125e-07,
+              9.12696123123169e-08,
+              1.1175870895385742e-07,
+              -1.1459633242338896e-08,
+              2.384185791015625e-07,
+              1.0803341865539551e-07,
+              0.0,
+              1.0826624929904938e-08,
+              2.384185791015625e-07,
+              1.1920928955078125e-07,
+              2.7939677238464355e-09,
+              -1.6916601452976465e-10,
+              2.6542693376541138e-08,
+              -2.9802322387695312e-08,
+              -5.960464477539063e-08,
+              -1.242806320078671e-07,
+              2.2351741790771484e-07,
+              0.0,
+              2.421438694000244e-07,
+              -1.4901161193847656e-07,
+              4.76837158203125e-07,
+              8.940696716308594e-08,
+              0.0,
+              -9.685754776000977e-08,
+              8.940696716308594e-08,
+              5.960464477539063e-08,
+              0.0,
+              1.4901161193847656e-07,
+              -2.384185791015625e-07
+            ],
+            "positive_max_abs_delta": 4.76837158203125e-07,
+            "positive_mean_nll_delta": -4.718781236724387e-08
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+            "max_abs_delta": 4.76837158203125e-07,
+            "position_deltas": [
+              2.980232238769531e-07,
+              1.4435499906539917e-08,
+              0.0,
+              -1.1920928955078125e-07,
+              9.12696123123169e-08,
+              1.1175870895385742e-07,
+              -1.1459633242338896e-08,
+              2.384185791015625e-07,
+              1.0803341865539551e-07,
+              0.0,
+              1.0826624929904938e-08,
+              2.384185791015625e-07,
+              1.1920928955078125e-07,
+              2.7939677238464355e-09,
+              -1.6916601452976465e-10,
+              2.6542693376541138e-08,
+              -2.9802322387695312e-08,
+              -5.960464477539063e-08,
+              -1.242806320078671e-07,
+              2.2351741790771484e-07,
+              0.0,
+              2.421438694000244e-07,
+              -1.4901161193847656e-07,
+              4.76837158203125e-07,
+              8.940696716308594e-08,
+              0.0,
+              -9.685754776000977e-08,
+              8.940696716308594e-08,
+              5.960464477539063e-08,
+              0.0,
+              1.4901161193847656e-07,
+              -2.384185791015625e-07
+            ],
+            "positive_max_abs_delta": 4.76837158203125e-07,
+            "positive_mean_nll_delta": -4.718781236724387e-08
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 32,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 32,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 32,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 32,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 376,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 376,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 376,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 376,
+                "position": 0,
+                "raw_batch_size": 1,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 1,
+          "input_ids_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+          "label": "c1-sampled-code",
+          "output_ids_sha256": "d721b9ec96cbac43bfa653632607780f86ec60993b31b5441c91b46a4027f293",
+          "prompt_length": 3869
+        },
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+            "max_abs_delta": 4.76837158203125e-07,
+            "position_deltas": [
+              4.76837158203125e-07,
+              -2.6263296604156494e-07,
+              -8.940696716308594e-08,
+              -8.940696716308594e-08,
+              2.086162567138672e-07,
+              -1.0440999176353216e-09,
+              3.5762786865234375e-07,
+              1.341104507446289e-07,
+              0.0,
+              1.019798219203949e-07,
+              1.4901161193847656e-08,
+              1.1920928955078125e-07,
+              1.0820804163813591e-07,
+              -5.960464477539063e-08,
+              2.086162567138672e-07,
+              3.5762786865234375e-07,
+              -1.1920928955078125e-07,
+              0.0,
+              0.0,
+              -2.88418959826231e-08,
+              -1.2051168596372008e-07,
+              -9.276845958083868e-11,
+              -4.274625098332763e-11,
+              2.3830216377973557e-07,
+              1.7881393432617188e-07,
+              3.203749656677246e-07,
+              2.384185791015625e-07,
+              -3.725290298461914e-09,
+              2.384185791015625e-07,
+              -9.872019290924072e-08,
+              1.4068791642785072e-07,
+              -2.8421709430404007e-12
+            ],
+            "positive_max_abs_delta": 3.5762786865234375e-07,
+            "positive_mean_nll_delta": -6.750550959799101e-08
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+            "max_abs_delta": 4.76837158203125e-07,
+            "position_deltas": [
+              4.76837158203125e-07,
+              -2.6263296604156494e-07,
+              -8.940696716308594e-08,
+              -8.940696716308594e-08,
+              2.086162567138672e-07,
+              -1.0440999176353216e-09,
+              3.5762786865234375e-07,
+              1.341104507446289e-07,
+              0.0,
+              1.019798219203949e-07,
+              1.4901161193847656e-08,
+              1.1920928955078125e-07,
+              1.0820804163813591e-07,
+              -5.960464477539063e-08,
+              2.086162567138672e-07,
+              3.5762786865234375e-07,
+              -1.1920928955078125e-07,
+              0.0,
+              0.0,
+              -2.88418959826231e-08,
+              -1.2051168596372008e-07,
+              -9.276845958083868e-11,
+              -4.274625098332763e-11,
+              2.3830216377973557e-07,
+              1.7881393432617188e-07,
+              3.203749656677246e-07,
+              2.384185791015625e-07,
+              -3.725290298461914e-09,
+              2.384185791015625e-07,
+              -9.872019290924072e-08,
+              1.4068791642785072e-07,
+              -2.8421709430404007e-12
+            ],
+            "positive_max_abs_delta": 3.5762786865234375e-07,
+            "positive_mean_nll_delta": -6.750550959799101e-08
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 64,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 23591
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 64,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 23591
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 64,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 23591
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 64,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 23591
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 408,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 23591
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 408,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 23591
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 408,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 23591
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 408,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 23591
+              }
+            }
+          },
+          "group": 2,
+          "input_ids_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+          "label": "c4-sampled-0",
+          "output_ids_sha256": "19e076adbf7bb46fc39425fdf9233dd5eb6dd1715199d3983d3b15d11b91a947",
+          "prompt_length": 3869
+        },
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+            "max_abs_delta": 0.6206260919570923,
+            "position_deltas": [
+              -0.0407685786485672,
+              -0.0019480014452710748,
+              0.02141956426203251,
+              -0.027094751596450806,
+              -0.2682332992553711,
+              -0.022894755005836487,
+              -0.018295660614967346,
+              0.019907981157302856,
+              -0.1515732854604721,
+              -0.005030556581914425,
+              0.012430593371391296,
+              -8.702019840711728e-06,
+              0.001844191923737526,
+              0.09050130844116211,
+              4.410660039866343e-06,
+              -5.841036909259856e-06,
+              -0.03275776654481888,
+              -1.0728790584835224e-06,
+              2.860990207409486e-06,
+              -0.0036343918181955814,
+              -0.03797546774148941,
+              -0.007330569438636303,
+              -0.0001213113428093493,
+              0.005986161530017853,
+              0.26816046237945557,
+              -0.0008320361375808716,
+              -0.017559878528118134,
+              0.2669045925140381,
+              0.006761074066162109,
+              0.02184055745601654,
+              0.6206260919570923,
+              -0.00042694807052612305
+            ],
+            "positive_max_abs_delta": 0.6206260919570923,
+            "positive_mean_nll_delta": -0.023892437264206114
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+            "max_abs_delta": 4.76837158203125e-07,
+            "position_deltas": [
+              1.6391277313232422e-07,
+              1.2316741049289703e-07,
+              -7.450580596923828e-09,
+              8.940696716308594e-08,
+              2.384185791015625e-07,
+              -1.1920928955078125e-07,
+              -2.9802322387695312e-08,
+              2.9802322387695312e-08,
+              5.960464477539063e-08,
+              -2.4493783712387085e-07,
+              3.725290298461914e-08,
+              -1.1677911970764399e-09,
+              2.2724270820617676e-07,
+              0.0,
+              -2.7284841053187847e-10,
+              1.1759766493923962e-07,
+              0.0,
+              -2.3646862246096134e-11,
+              -9.731593308970332e-11,
+              1.210719347000122e-07,
+              8.195638656616211e-08,
+              9.313225746154785e-09,
+              1.6880221664905548e-09,
+              -2.3469328880310059e-07,
+              2.384185791015625e-07,
+              4.470348358154297e-08,
+              -1.1175870895385742e-07,
+              0.0,
+              2.384185791015625e-07,
+              1.1920928955078125e-07,
+              4.76837158203125e-07,
+              2.384185791015625e-07
+            ],
+            "positive_max_abs_delta": 4.76837158203125e-07,
+            "positive_mean_nll_delta": -5.622950993711129e-08
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+            "max_abs_delta": 0.6206265687942505,
+            "position_deltas": [
+              -0.04076841473579407,
+              -0.0019478782778605819,
+              0.021419556811451912,
+              -0.027094662189483643,
+              -0.268233060836792,
+              -0.022894874215126038,
+              -0.018295690417289734,
+              0.019908010959625244,
+              -0.15157322585582733,
+              -0.005030801519751549,
+              0.012430630624294281,
+              -8.703187631908804e-06,
+              0.0018444191664457321,
+              0.09050130844116211,
+              4.410387191455811e-06,
+              -5.723439244320616e-06,
+              -0.03275776654481888,
+              -1.0729027053457685e-06,
+              2.8608928914763965e-06,
+              -0.0036342707462608814,
+              -0.037975385785102844,
+              -0.007330560125410557,
+              -0.00012130965478718281,
+              0.00598592683672905,
+              0.26816070079803467,
+              -0.00083199143409729,
+              -0.017559990286827087,
+              0.2669045925140381,
+              0.006761312484741211,
+              0.02184067666530609,
+              0.6206265687942505,
+              -0.0004267096519470215
+            ],
+            "positive_max_abs_delta": 0.6206265687942505,
+            "positive_mean_nll_delta": -0.02389249349371605
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 66,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 66,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 66,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 66,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 413,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 413,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 413,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 413,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 2,
+          "input_ids_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+          "label": "c4-sampled-1",
+          "output_ids_sha256": "b95467ce1efa3c3b193c84248e2f38766a840d2787089910dffb4103463e5d78",
+          "prompt_length": 3788
+        },
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+            "max_abs_delta": 0.6495179533958435,
+            "position_deltas": [
+              0.04292726516723633,
+              -1.6689100448274985e-06,
+              -0.003433704376220703,
+              -0.046525031328201294,
+              0.0032616769894957542,
+              -0.29032522439956665,
+              -0.00035717152059078217,
+              -0.012631163001060486,
+              8.344550224137492e-07,
+              -0.6495179533958435,
+              -0.0790647566318512,
+              -7.473115692846477e-05,
+              -3.576253220671788e-06,
+              0.5449865460395813,
+              0.3231036067008972,
+              0.33397555351257324,
+              -0.01217603124678135,
+              -0.09273970127105713,
+              1.1920883480343036e-07,
+              0.11836254596710205,
+              -0.13809746503829956,
+              -0.6345329284667969,
+              -0.2739877477288246,
+              -6.794713044655509e-06,
+              0.3974078297615051,
+              -0.1371924877166748,
+              0.004298120737075806,
+              0.014818578958511353,
+              0.5564954280853271,
+              0.008447192143648863,
+              -0.013178825378417969,
+              -0.11936074495315552
+            ],
+            "positive_max_abs_delta": 0.6495179533958435,
+            "positive_mean_nll_delta": 0.006388699191193742
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+            "max_abs_delta": 4.172325134277344e-07,
+            "position_deltas": [
+              2.384185791015625e-07,
+              -1.6189005691558123e-10,
+              3.2782554626464844e-07,
+              4.172325134277344e-07,
+              2.5797635316848755e-07,
+              2.384185791015625e-07,
+              1.1362135410308838e-07,
+              -1.2665987014770508e-07,
+              -1.227817847393453e-10,
+              -1.1920928955078125e-07,
+              2.086162567138672e-07,
+              1.4551915228366852e-08,
+              -7.821654435247183e-11,
+              -8.940696716308594e-08,
+              5.960464477539063e-08,
+              -2.384185791015625e-07,
+              2.2724270820617676e-07,
+              0.0,
+              -1.546140993013978e-11,
+              2.384185791015625e-07,
+              5.960464477539063e-08,
+              1.1920928955078125e-07,
+              -1.7881393432617188e-07,
+              -1.2223608791828156e-09,
+              -5.960464477539063e-08,
+              2.384185791015625e-07,
+              1.4901161193847656e-07,
+              -2.9802322387695312e-08,
+              -1.7881393432617188e-07,
+              9.033828973770142e-08,
+              -1.1920928955078125e-07,
+              2.980232238769531e-07
+            ],
+            "positive_max_abs_delta": 4.172325134277344e-07,
+            "positive_mean_nll_delta": -6.182498538926725e-08
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+            "max_abs_delta": 0.6495180726051331,
+            "position_deltas": [
+              0.04292750358581543,
+              -1.669071934884414e-06,
+              -0.0034333765506744385,
+              -0.046524614095687866,
+              0.0032619349658489227,
+              -0.29032498598098755,
+              -0.0003570578992366791,
+              -0.012631289660930634,
+              8.343322406290099e-07,
+              -0.6495180726051331,
+              -0.07906454801559448,
+              -7.47166050132364e-05,
+              -3.5763314372161403e-06,
+              0.5449864566326141,
+              0.323103666305542,
+              0.33397531509399414,
+              -0.012175804004073143,
+              -0.09273970127105713,
+              1.1919337339350022e-07,
+              0.11836278438568115,
+              -0.13809740543365479,
+              -0.6345328092575073,
+              -0.27398792654275894,
+              -6.795935405534692e-06,
+              0.39740777015686035,
+              -0.1371922492980957,
+              0.004298269748687744,
+              0.014818549156188965,
+              0.5564952492713928,
+              0.0084472824819386,
+              -0.01317894458770752,
+              -0.11936044692993164
+            ],
+            "positive_max_abs_delta": 0.6495180726051331,
+            "positive_mean_nll_delta": 0.006388637366208352
+          },
+          "cached_tokens": {
+            "A": 4096,
+            "B": 4096,
+            "NORMAL": 4096
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 69,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 840
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 69,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 840
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 69,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 840
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 69,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 840
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 410,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 840
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 410,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 840
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 410,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 840
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 410,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 840
+              }
+            }
+          },
+          "group": 2,
+          "input_ids_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+          "label": "c4-sampled-2",
+          "output_ids_sha256": "5f34c14aecd966b1a964f7e023dac2c5368f1cbd77f7d37205c64ddd0dddc27b",
+          "prompt_length": 4708
+        },
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+            "max_abs_delta": 0.5834318399429321,
+            "position_deltas": [
+              0.18069952726364136,
+              0.0005599958822131157,
+              0.0581088662147522,
+              0.03992319107055664,
+              0.0035820677876472473,
+              -0.010229960083961487,
+              0.15579915046691895,
+              0.11345255374908447,
+              0.28176164627075195,
+              -0.0029417965561151505,
+              -0.10617953538894653,
+              0.0005733370780944824,
+              -0.029761239886283875,
+              0.09391236305236816,
+              -0.0026099267415702343,
+              -1.7480924725532532e-05,
+              -0.031036395579576492,
+              -3.695430677908007e-06,
+              -0.01929408311843872,
+              -0.16401611268520355,
+              0.09858584403991699,
+              -0.0016161184757947922,
+              0.0003225156106054783,
+              0.13127407431602478,
+              0.09505477547645569,
+              -0.0038819899782538414,
+              0.0006952036637812853,
+              -0.055184006690979004,
+              0.5224628448486328,
+              0.00045625679194927216,
+              -0.5834318399429321,
+              0.1453033983707428
+            ],
+            "positive_max_abs_delta": 0.5834318399429321,
+            "positive_mean_nll_delta": -0.023600771071194744
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+            "max_abs_delta": 8.344650268554688e-07,
+            "position_deltas": [
+              2.384185791015625e-07,
+              -1.3969838619232178e-08,
+              2.086162567138672e-07,
+              4.76837158203125e-07,
+              -2.1327286958694458e-07,
+              -1.0803341865539551e-07,
+              5.960464477539063e-08,
+              1.7881393432617188e-07,
+              0.0,
+              1.2945383787155151e-07,
+              1.1920928955078125e-07,
+              8.568167686462402e-08,
+              -1.043081283569336e-07,
+              8.344650268554688e-07,
+              -1.1315569281578064e-07,
+              -2.421438694000244e-08,
+              1.1175870895385742e-07,
+              -2.9831426218152046e-10,
+              1.1920928955078125e-07,
+              0.0,
+              1.1920928955078125e-07,
+              -1.7695128917694092e-08,
+              -1.3690441846847534e-07,
+              1.7881393432617188e-07,
+              8.940696716308594e-08,
+              9.313225746154785e-09,
+              1.200241968035698e-07,
+              1.7881393432617188e-07,
+              4.76837158203125e-07,
+              1.203734427690506e-07,
+              5.960464477539062e-07,
+              4.172325134277344e-07
+            ],
+            "positive_max_abs_delta": 8.344650268554688e-07,
+            "positive_mean_nll_delta": -1.2573770119718486e-07
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+            "max_abs_delta": 0.5834312438964844,
+            "position_deltas": [
+              0.18069976568222046,
+              0.0005599819123744965,
+              0.05810907483100891,
+              0.039923667907714844,
+              0.0035818545147776604,
+              -0.010230068117380142,
+              0.15579921007156372,
+              0.1134527325630188,
+              0.28176164627075195,
+              -0.002941667102277279,
+              -0.10617941617965698,
+              0.000573422759771347,
+              -0.02976134419441223,
+              0.09391319751739502,
+              -0.00261003989726305,
+              -1.7505139112472534e-05,
+              -0.03103628382086754,
+              -3.6957289921701886e-06,
+              -0.01929396390914917,
+              -0.16401611268520355,
+              0.09858596324920654,
+              -0.0016161361709237099,
+              0.0003223787061870098,
+              0.1312742531299591,
+              0.09505486488342285,
+              -0.0038819806650280952,
+              0.0006953236879780889,
+              -0.05518382787704468,
+              0.522463321685791,
+              0.0004563771653920412,
+              -0.5834312438964844,
+              0.14530381560325623
+            ],
+            "positive_max_abs_delta": 0.5834312438964844,
+            "positive_mean_nll_delta": -0.023600896808895943
+          },
+          "cached_tokens": {
+            "A": 4096,
+            "B": 4096,
+            "NORMAL": 4096
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 70,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 70,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 70,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 70,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 414,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 414,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 414,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 414,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 2,
+          "input_ids_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+          "label": "c4-sampled-3",
+          "output_ids_sha256": "94fed482ab76ac431e053597f4ed869e55f3c603cda58245309c7cc960ccca5b",
+          "prompt_length": 4168
+        },
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 192,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 192,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 192,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 192,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 536,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 536,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 536,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 536,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3869,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 3,
+          "input_ids_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+          "label": "c4-greedy-0",
+          "output_ids_sha256": "d90b094c360089e5d507df65b798d2bfac7c0e687f0d5daddc728a05301eaa04",
+          "prompt_length": 3869
+        },
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+            "max_abs_delta": 0.7075303792953491,
+            "position_deltas": [
+              0.0407685786485672,
+              0.0019480014452710748,
+              -0.02141956426203251,
+              0.027094751596450806,
+              -0.10676658153533936,
+              -0.0024886582978069782,
+              -0.06829720735549927,
+              0.030981555581092834,
+              -0.7075303792953491,
+              0.1500244438648224,
+              0.0006269849836826324,
+              -0.006370309740304947,
+              4.779961091117002e-05,
+              0.0029423730447888374,
+              0.019087642431259155,
+              1.8116727005690336e-05,
+              3.4570211937534623e-06,
+              0.0049057044088840485,
+              -0.0004904596135020256,
+              9.536706784274429e-07,
+              0.11662864685058594,
+              0.11275222897529602,
+              0.0015867295442149043,
+              -1.9071012502536178e-06,
+              -0.01170138269662857,
+              -0.5928876996040344,
+              0.13124918937683105,
+              -0.012990996241569519,
+              -0.1252594292163849,
+              0.225931316614151,
+              -0.0808558464050293,
+              5.364046955946833e-06
+            ],
+            "positive_max_abs_delta": 0.7075303792953491,
+            "positive_mean_nll_delta": 0.029394360050666306
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+            "max_abs_delta": 0.7075303792953491,
+            "position_deltas": [
+              -0.0407685786485672,
+              -0.0019480014452710748,
+              0.02141956426203251,
+              -0.027094751596450806,
+              0.10676658153533936,
+              0.0024886582978069782,
+              0.06829720735549927,
+              -0.030981555581092834,
+              0.7075303792953491,
+              -0.1500244438648224,
+              -0.0006269849836826324,
+              0.006370309740304947,
+              -4.779961091117002e-05,
+              -0.0029423730447888374,
+              -0.019087642431259155,
+              -1.8116727005690336e-05,
+              -3.4570211937534623e-06,
+              -0.0049057044088840485,
+              0.0004904596135020256,
+              -9.536706784274429e-07,
+              -0.11662864685058594,
+              -0.11275222897529602,
+              -0.0015867295442149043,
+              1.9071012502536178e-06,
+              0.01170138269662857,
+              0.5928876996040344,
+              -0.13124918937683105,
+              0.012990996241569519,
+              0.1252594292163849,
+              -0.225931316614151,
+              0.0808558464050293,
+              -5.364046955946833e-06
+            ],
+            "positive_max_abs_delta": 0.7075303792953491,
+            "positive_mean_nll_delta": -0.029394360050666306
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "cached_tokens": {
+            "A": 3072,
+            "B": 3072,
+            "NORMAL": 3072
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 197,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 197,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 197,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 197,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 538,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 538,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 538,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 538,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 3788,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 3,
+          "input_ids_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+          "label": "c4-greedy-1",
+          "output_ids_sha256": "23224bd8870b85e4e258dc60fa0bc98ccb6544ec387cb60768b7c4ff45285e6a",
+          "prompt_length": 3788
+        },
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+            "max_abs_delta": 0.3636343479156494,
+            "position_deltas": [
+              0.08207273483276367,
+              -0.005036946386098862,
+              -0.00021103210747241974,
+              0.029858514666557312,
+              0.013853654265403748,
+              -0.041729412972927094,
+              -0.0017536445520818233,
+              0.3636343479156494,
+              -0.014951221644878387,
+              0.033379778265953064,
+              -3.4570393836474977e-06,
+              0.25574350357055664,
+              0.08104075491428375,
+              -1.7879647202789783e-06,
+              -1.549713488202542e-06,
+              0.060894668102264404,
+              0.06198835372924805,
+              -0.0331694595515728,
+              -4.6962479245848954e-05,
+              -6.5563599491724744e-06,
+              -0.03973948955535889,
+              -0.009785141795873642,
+              -0.012468911707401276,
+              -0.00015339371748268604,
+              0.09029066562652588,
+              -1.1563017324078828e-05,
+              -1.1920926112907182e-07,
+              -0.09877687692642212,
+              0.06442016363143921,
+              0.00031693093478679657,
+              0.07034057378768921,
+              0.01819998025894165
+            ],
+            "positive_max_abs_delta": 0.3636343479156494,
+            "positive_mean_nll_delta": -0.028584334289301832
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 1,
+            "first_prefix_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+            "max_abs_delta": 0.3636343479156494,
+            "position_deltas": [
+              -0.08207273483276367,
+              0.005036946386098862,
+              0.00021103210747241974,
+              -0.029858514666557312,
+              -0.013853654265403748,
+              0.041729412972927094,
+              0.0017536445520818233,
+              -0.3636343479156494,
+              0.014951221644878387,
+              -0.033379778265953064,
+              3.4570393836474977e-06,
+              -0.25574350357055664,
+              -0.08104075491428375,
+              1.7879647202789783e-06,
+              1.549713488202542e-06,
+              -0.060894668102264404,
+              -0.06198835372924805,
+              0.0331694595515728,
+              4.6962479245848954e-05,
+              6.5563599491724744e-06,
+              0.03973948955535889,
+              0.009785141795873642,
+              0.012468911707401276,
+              0.00015339371748268604,
+              -0.09029066562652588,
+              1.1563017324078828e-05,
+              1.1920926112907182e-07,
+              0.09877687692642212,
+              -0.06442016363143921,
+              -0.00031693093478679657,
+              -0.07034057378768921,
+              -0.01819998025894165
+            ],
+            "positive_max_abs_delta": 0.3636343479156494,
+            "positive_mean_nll_delta": 0.028584334289301832
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "cached_tokens": {
+            "A": 4096,
+            "B": 4096,
+            "NORMAL": 4096
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 194,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 194,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 194,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 194,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 541,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 541,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 541,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 541,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 0,
+                "seq_len": 4708,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 3,
+          "input_ids_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+          "label": "c4-greedy-2",
+          "output_ids_sha256": "86c96991e8526c48160a493b848ebf6baf7ab3ead8b1151533499c9b51da05cc",
+          "prompt_length": 4708
+        },
+        {
+          "A_minus_B": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+            "max_abs_delta": 0.18069952726364136,
+            "position_deltas": [
+              -0.18069952726364136,
+              -0.0005599958822131157,
+              -0.0581088662147522,
+              -0.03992317616939545,
+              -0.0010409426176920533,
+              0.00609935075044632,
+              -0.08420521020889282,
+              -2.1453102817758918e-05,
+              -0.050624847412109375,
+              -0.045025765895843506,
+              -0.09816265106201172,
+              0.034067995846271515,
+              5.361513467505574e-05,
+              -0.007259011268615723,
+              -0.003949284553527832,
+              -0.12268763780593872,
+              -0.16732677817344666,
+              0.03463638573884964,
+              0.0,
+              0.11052829027175903,
+              0.0007716837571933866,
+              0.004071639850735664,
+              0.10360835492610931,
+              0.005052842199802399,
+              -0.00015753298066556454,
+              -7.330457447096705e-05,
+              -0.027711689472198486,
+              -0.13220924139022827,
+              0.10616570711135864,
+              0.14725181460380554,
+              -0.008650898933410645,
+              0.03334605693817139
+            ],
+            "positive_max_abs_delta": 0.16732677817344666,
+            "positive_mean_nll_delta": 0.008453050019001708
+          },
+          "NORMAL_minus_A": {
+            "first_nonzero_chosen_id_position": 0,
+            "first_positive_position_exceeding_unchanged_max_limit": 2,
+            "first_prefix_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+            "max_abs_delta": 0.18069952726364136,
+            "position_deltas": [
+              0.18069952726364136,
+              0.0005599958822131157,
+              0.0581088662147522,
+              0.03992317616939545,
+              0.0010409426176920533,
+              -0.00609935075044632,
+              0.08420521020889282,
+              2.1453102817758918e-05,
+              0.050624847412109375,
+              0.045025765895843506,
+              0.09816265106201172,
+              -0.034067995846271515,
+              -5.361513467505574e-05,
+              0.007259011268615723,
+              0.003949284553527832,
+              0.12268763780593872,
+              0.16732677817344666,
+              -0.03463638573884964,
+              0.0,
+              -0.11052829027175903,
+              -0.0007716837571933866,
+              -0.004071639850735664,
+              -0.10360835492610931,
+              -0.005052842199802399,
+              0.00015753298066556454,
+              7.330457447096705e-05,
+              0.027711689472198486,
+              0.13220924139022827,
+              -0.10616570711135864,
+              -0.14725181460380554,
+              0.008650898933410645,
+              -0.03334605693817139
+            ],
+            "positive_max_abs_delta": 0.16732677817344666,
+            "positive_mean_nll_delta": -0.008453050019001708
+          },
+          "NORMAL_minus_B": {
+            "first_nonzero_chosen_id_position": null,
+            "first_positive_position_exceeding_unchanged_max_limit": null,
+            "first_prefix_sha256": null,
+            "max_abs_delta": 0.0,
+            "position_deltas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "positive_max_abs_delta": 0.0,
+            "positive_mean_nll_delta": -0.0
+          },
+          "cached_tokens": {
+            "A": 4096,
+            "B": 4096,
+            "NORMAL": 4096
+          },
+          "forced_position0": {
+            "A": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 198,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 198,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 198,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 198,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              }
+            },
+            "B": {
+              "strix-1": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 542,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-2": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 542,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-3": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 542,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              },
+              "strix-4": {
+                "forward_mode": "EXTEND",
+                "journal_record_ordinal": 542,
+                "position": 0,
+                "raw_batch_size": 2,
+                "row": 1,
+                "seq_len": 4168,
+                "token_id": 1654
+              }
+            }
+          },
+          "group": 3,
+          "input_ids_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+          "label": "c4-greedy-3",
+          "output_ids_sha256": "4930c702c0f51c1bf779aa989795e1c0a4c1b80f888b908608488b0e5a7097ef",
+          "prompt_length": 4168
+        }
+      ],
+      "unchanged_calibrated_limits": {
+        "abs_mean_nll": 0.0005,
+        "absolute_cap": 0.02,
+        "max_abs_logprob": 0.002,
+        "mean_cap": 0.005
+      }
+    }
+  },
+  "exclusive_fleet_assessed": false,
+  "forced_position0_chronology": {
+    "A-full": [
+      {
+        "group": 0,
+        "position0_journal_order": [
+          "c1-greedy-code"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 320,
+            "label": "c1-greedy-code",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "position0_journal_order": [
+          "c1-sampled-code"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 324,
+            "label": "c1-sampled-code",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 785
+          }
+        ]
+      },
+      {
+        "group": 2,
+        "position0_journal_order": [
+          "c4-sampled-0",
+          "c4-sampled-3",
+          "c4-sampled-2",
+          "c4-sampled-1"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 328,
+            "label": "c4-sampled-0",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 330,
+            "label": "c4-sampled-3",
+            "position": 0,
+            "raw_batch_size": 3,
+            "row": 0,
+            "seq_len": 4168,
+            "token_id": 23591
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 331,
+            "label": "c4-sampled-2",
+            "position": 0,
+            "raw_batch_size": 3,
+            "row": 1,
+            "seq_len": 4708,
+            "token_id": 1474
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 335,
+            "label": "c4-sampled-1",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3788,
+            "token_id": 16127
+          }
+        ]
+      }
+    ],
+    "A-scores": [
+      {
+        "group": 0,
+        "position0_journal_order": [
+          "c1-greedy-code"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 0,
+            "label": "c1-greedy-code",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "position0_journal_order": [
+          "c1-sampled-code"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 32,
+            "label": "c1-sampled-code",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          }
+        ]
+      },
+      {
+        "group": 2,
+        "position0_journal_order": [
+          "c4-sampled-0",
+          "c4-sampled-1",
+          "c4-sampled-2",
+          "c4-sampled-3"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 64,
+            "label": "c4-sampled-0",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 23591
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 66,
+            "label": "c4-sampled-1",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3788,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 69,
+            "label": "c4-sampled-2",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 4708,
+            "token_id": 840
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 70,
+            "label": "c4-sampled-3",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 1,
+            "seq_len": 4168,
+            "token_id": 1654
+          }
+        ]
+      },
+      {
+        "group": 3,
+        "position0_journal_order": [
+          "c4-greedy-0",
+          "c4-greedy-2",
+          "c4-greedy-1",
+          "c4-greedy-3"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 192,
+            "label": "c4-greedy-0",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 194,
+            "label": "c4-greedy-2",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 4708,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 197,
+            "label": "c4-greedy-1",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3788,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 198,
+            "label": "c4-greedy-3",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 1,
+            "seq_len": 4168,
+            "token_id": 1654
+          }
+        ]
+      }
+    ],
+    "B-full": [
+      {
+        "group": 0,
+        "position0_journal_order": [
+          "c1-greedy-code"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 664,
+            "label": "c1-greedy-code",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "position0_journal_order": [
+          "c1-sampled-code"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 668,
+            "label": "c1-sampled-code",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 785
+          }
+        ]
+      },
+      {
+        "group": 2,
+        "position0_journal_order": [
+          "c4-sampled-0",
+          "c4-sampled-1",
+          "c4-sampled-3",
+          "c4-sampled-2"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 672,
+            "label": "c4-sampled-0",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 674,
+            "label": "c4-sampled-1",
+            "position": 0,
+            "raw_batch_size": 3,
+            "row": 0,
+            "seq_len": 3788,
+            "token_id": 16127
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 675,
+            "label": "c4-sampled-3",
+            "position": 0,
+            "raw_batch_size": 3,
+            "row": 1,
+            "seq_len": 4168,
+            "token_id": 23591
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 679,
+            "label": "c4-sampled-2",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 4708,
+            "token_id": 1474
+          }
+        ]
+      }
+    ],
+    "B-scores": [
+      {
+        "group": 0,
+        "position0_journal_order": [
+          "c1-greedy-code"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 344,
+            "label": "c1-greedy-code",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          }
+        ]
+      },
+      {
+        "group": 1,
+        "position0_journal_order": [
+          "c1-sampled-code"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 376,
+            "label": "c1-sampled-code",
+            "position": 0,
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          }
+        ]
+      },
+      {
+        "group": 2,
+        "position0_journal_order": [
+          "c4-sampled-0",
+          "c4-sampled-2",
+          "c4-sampled-1",
+          "c4-sampled-3"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 408,
+            "label": "c4-sampled-0",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 23591
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 410,
+            "label": "c4-sampled-2",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 4708,
+            "token_id": 840
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 413,
+            "label": "c4-sampled-1",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3788,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 414,
+            "label": "c4-sampled-3",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 1,
+            "seq_len": 4168,
+            "token_id": 1654
+          }
+        ]
+      },
+      {
+        "group": 3,
+        "position0_journal_order": [
+          "c4-greedy-0",
+          "c4-greedy-1",
+          "c4-greedy-2",
+          "c4-greedy-3"
+        ],
+        "position0_rows": [
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 536,
+            "label": "c4-greedy-0",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3869,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 538,
+            "label": "c4-greedy-1",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3788,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 541,
+            "label": "c4-greedy-2",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 4708,
+            "token_id": 1654
+          },
+          {
+            "forward_mode": "EXTEND",
+            "journal_record_ordinal": 542,
+            "label": "c4-greedy-3",
+            "position": 0,
+            "raw_batch_size": 2,
+            "row": 1,
+            "seq_len": 4168,
+            "token_id": 1654
+          }
+        ]
+      }
+    ]
+  },
+  "forced_warm_receipts": {
+    "A-full": [
+      {
+        "input_ids_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+        "qualification": false,
+        "tokens": 1
+      }
+    ],
+    "A-scores": [
+      {
+        "input_ids_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+        "qualification": false,
+        "tokens": 1
+      }
+    ],
+    "B-full": [
+      {
+        "input_ids_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+        "qualification": false,
+        "tokens": 1
+      }
+    ],
+    "B-scores": [
+      {
+        "input_ids_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+        "qualification": false,
+        "tokens": 1
+      },
+      {
+        "input_ids_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+        "qualification": false,
+        "tokens": 1
+      }
+    ]
+  },
+  "inner_receipt_sha256": "25b8054f645680cb4a86e9183229a4c9ccedac1c0e724a222b0f19600be70ef6",
+  "input_sha256": {
+    "derived/A/full-requests.json": "43cfed822e31daf8769767a7818602d803060e260539e03b29280c0ad6a3e554",
+    "derived/A/scores-requests.json": "f4082088e93c19b7b37e24ef47158119dbc88e46251e579745bc78d17f045692",
+    "derived/B/full-requests.json": "2c12265a0ba8ef08fec8b67e89bed920d87f2315fc13e116915e00160cb3daab",
+    "derived/B/scores-requests.json": "d2fd98740592b8a7b93f8432098777540c78466e594734834f4f2764ab250aa8",
+    "derived/manifest.json": "1fea78ef6b4e4e6c57972de86cd3b343551491e44217ce3ae3b91663952f506c",
+    "plain-arm/strix-1-forced-journal.json": "c0da98c77b06a3a8672db232267aa47bdddab2a00201b00a94ea482f5d41425b",
+    "plain-arm/strix-1-journal-safe.json": "48a4e18a661c7a52bb2cfca5c8891a87eea701e86fb59d4185fe3d71607ae946",
+    "plain-arm/strix-2-forced-journal.json": "c9833528113969aed9e1d88a8f9ae02011e7ae7bd4505b9a96a72c4bff7f8e38",
+    "plain-arm/strix-2-journal-safe.json": "4fb35df93ebdbe08edcb675db0a947861f1b40a024022986026e86bdd54e44f6",
+    "plain-arm/strix-3-forced-journal.json": "62cbafe5a1e8ad051b0e008850fb76c1cb2a91cc7c73d136fa91b7df2fc83d6d",
+    "plain-arm/strix-3-journal-safe.json": "23156d938e2047e2e8dacf3189bdea54820a9742cc06ffc42ab152a8738484b8",
+    "plain-arm/strix-4-forced-journal.json": "bb1409d9ec8e56bb4d0d250a1cbb036c43513953acf2ef80ddbf96c141430b87",
+    "plain-arm/strix-4-journal-safe.json": "057faf9cbac5f5ac5ea8b5c86a857b590b5f1d35a2b16d33476a4cc7b161b2fa",
+    "plain/A/full.json": "b5b8b7f29b89e093c6564599095da6dcac0e3442ee24bb11d65874a640a5a9e5",
+    "plain/A/scores.json": "a570e38ab7e4b046c558afcca4ce6061cbbe6670a7359705acd84e068bfecec7",
+    "plain/B/full.json": "a8ab005ada2d34007747218a74143f8cadbae98fb8bbbcff08c1f0e15c6be41e",
+    "plain/B/scores.json": "ecd3510533675e79e6eab8218b8fba607e8d116190c4dede83a908d36b87fe43",
+    "plain/NORMAL/full.json": "4d137eafdb7efb8d0a85367a83235bbe96131a8882fdf18ac2e0195d4fdabb7f",
+    "plain/NORMAL/scores.json": "bc8cb5f756d5a777d6a2af6c4bea32f9e04548bd447957c0260d036fdf957854"
+  },
+  "limits": [
+    "Journal ordinal is record order, not a forward-boundary/timestamp or exact intermediate chunk length.",
+    "raw_batch_size counts requests; it does not record projection token M, peer chunks, prefix offsets or cache-state contents.",
+    "Forced warm receipts prove order and completion1 only; cached-token counts and geometry of those warms were not recorded.",
+    "Equal per-request cached_tokens proves equal lengths, not equal cache-state tensor bytes.",
+    "Raw/top-p full-vector comparisons at all positions are diagnostics; original numerical positions/caps remain unchanged.",
+    "Configuration and restoration passed; the numerical bridge remains failed."
+  ],
+  "live_calls": false,
+  "model_numerical_pass": false,
+  "outer_result_sha256": "92bdea2f49bf54e0fca636b2524e6887af8e5f80d4a18cba3270a4c5b67b072f",
+  "sampled_law_pass": false,
+  "script_sha256": "dc0cc2f6c7fa50b24da744afbcdd4aec297987bc8416ff632fea2a74e8707ba6",
+  "sealed_run_files_verified": 89,
+  "source_sha256": {
+    "srt/layers/quantization/fp8_utils.py": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/managers/schedule_batch.py": "1dcb045b54f6edbf656c0d940c2d5fba7379496d6fcb65bf66e912b8f9c34879",
+    "srt/managers/schedule_policy.py": "87a4fb78aa2149bbc33657af634ab4a1ae8b713a6abfdc2722d5e7fde8a94222",
+    "srt/managers/scheduler.py": "e9c4b436f08649a5e4254f7b4f9fed56cb1ecd277ead28cbce42a337c1ab87e8",
+    "srt/mem_cache/mamba_radix_cache.py": "1b0f5eafa71598f688154ec07d7eb168f9d556defa935f0f783f1622b590f0e3",
+    "srt/model_executor/model_runner.py": "60f0b1a1f85f76d2d1fb1ef5e6ae179f4a62c08da94e75f110b7bfc41a9eda54",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5"
+  },
+  "status": "SEALED_FAILED_BRIDGE_FIRST_DIVERGENCE_DIAGNOSTIC",
+  "thresholds_widened": false
+}
