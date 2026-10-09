@@ -57,8 +57,31 @@ absence of remaining descendants. V4 is `INVALIDATED_INTERRUPTED`; its final
 chat, idle and snapshot checks did not finish. A [fresh v5 recovery](../lib/bench/results/glm53-production-path-recovery-v5.json) subsequently
 passed exact chat42, strict final idle, unchanged boots on all four hosts,
 production service checks, preserved benign drop-ins, and all thirteen owned
-cleanup checks. Recovery establishes current production health and does not
-qualify any interrupted numerical or performance arm.
+cleanup checks. V5 establishes production health at its final idle check,
+22:31:29.978 UTC, and does not qualify any interrupted numerical or performance
+arm.
+
+A [fifth orderly strix-4 reboot](../lib/bench/results/glm53-fifth-strix4-reboot-observation.json)
+followed at 00:35:06.783 Zurich. The new boot's printk backlog arrived at
+00:35:43.629. Its requester remains unassigned. The bounded preceding window
+contains no panic or GPU-fault marker, which does not rule out a fault or missing
+delivery. No tool command fields were recorded in the selected Claude thread
+between 22:34:00 and 22:35:15 UTC; earlier background helpers remain unassessed.
+
+The first duplicate-DECODE attempt subsequently
+[failed preflight before any model arm ran](../lib/bench/results/glm53-preflight-refusal-readonly-snapshots.json).
+Saved read-only snapshots found strix-4's new boot with MainPID zero and no
+runtime PATH drop-in. A [fresh v6 recovery](../lib/bench/results/glm53-production-path-recovery-v6.json)
+passed exact chat42, strict idle at 22:55:26.578 UTC, unchanged four boot IDs,
+active production services, restored PATH, absent experimental overrides and
+all thirteen owned cleanup checks. Its zero before-PID fields are explicit
+sentinels; no unchanged-PID claim is made.
+
+The fresh duplicate control `codex-duplicate-decode-control-v2-repeat1` then
+passed its initial idle and production snapshots at 22:59 UTC. It is a numerical
+repeatability test in progress, independent of the unanswered request to pause
+the other Claude session. Any observed interruption invalidates the matched arm;
+the campaign lock alone does not prove fleet exclusivity.
 
 The recovered PATH is a runtime drop-in and disappears on reboot. The persistent
 NixOS service fix adds `pkgs.gawk` to the unit's `path` in
