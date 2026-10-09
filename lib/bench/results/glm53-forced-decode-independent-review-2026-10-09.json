@@ -1,0 +1,57 @@
+{
+  "status": "NO_BLOCKER_FOUND_FOR_FROZEN_PLAIN_TP4_PP1_MIXED_OFF_SCOPE",
+  "proposal_commit": "03b8e538864b98c193aaf817cf59c50cf47a2ae3",
+  "GPU_initialized": false,
+  "GPU_API_SSH_services_used": false,
+  "actual_decode_new_tensor_snapshot": "PASS",
+  "actual_filter_merge_row_correspondence": "PASS",
+  "actual_forward_sampling_copy_isolation": "PASS",
+  "host_output_ids_empty_position1": "PASS",
+  "actual_extend_initial_setup": [
+    {
+      "actual_extend_range_end": 1024,
+      "CPU_seq_len": [
+        1024
+      ],
+      "forced_position": null
+    },
+    {
+      "actual_extend_range_end": 2048,
+      "CPU_seq_len": [
+        2048
+      ],
+      "forced_position": null
+    },
+    {
+      "actual_extend_range_end": 3072,
+      "CPU_seq_len": [
+        3072
+      ],
+      "forced_position": null
+    },
+    {
+      "actual_extend_range_end": 3869,
+      "CPU_seq_len": [
+        3869
+      ],
+      "forced_position": 0
+    }
+  ],
+  "original_proposal_CPU_tests": "INDEPENDENTLY_REPRODUCED_PASS",
+  "source_hashes": {
+    "srt/managers/schedule_batch.py": "1dcb045b54f6edbf656c0d940c2d5fba7379496d6fcb65bf66e912b8f9c34879",
+    "srt/managers/scheduler.py": "e9c4b436f08649a5e4254f7b4f9fed56cb1ecd277ead28cbce42a337c1ab87e8",
+    "srt/model_executor/forward_batch_info.py": "6da11b9fda45d2589e409de77707562b744be60a6092e5dc05cfd2db7ab41f6d",
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+    "srt/layers/sampler.py": "7fbd8ee623b472d0b11a31854e123229fb984fd11ffdd87a7724c44a57178d92",
+    "srt/layers/logprob_processor.py": "4857665d9286660bd6b5dd3b4c605ee638be0e6d7a0bbfeca7d2e16bda80aa75",
+    "srt/sampling/sampling_batch_info.py": "67813f6b76a31768c8530904a0b58c987d21532751ba734c53099b0fee920b72",
+    "srt/model_executor/model_runner.py": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372"
+  },
+  "scope_limits": [
+    "Mixed chunks, speculative/draft/DLLM and grammar/penalty/bias/custom processors are intentionally unsupported.",
+    "TP logs and exact prescribed IDs must still be qualified live; CPU checks do not prove graph execution.",
+    "Capture follows ordinary NaN sanitation; raw means untempered/unmasked rather than an unsanitized model tensor.",
+    "F.log_softmax differs slightly from legacy nondeterministic log(softmax), and OutputLogprobProcessor preserves its existing lower clamp."
+  ]
+}

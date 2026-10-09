@@ -1,0 +1,21 @@
+{
+  "status": "PRODUCTION_RECOVERY_PENDING_NODE1_BOOT",
+  "observed_utc": "2026-10-09T21:16:03.065783+00:00",
+  "historical_plain_arm_restoration_utc": "2026-10-09T20:34:56Z",
+  "first_console": {
+    "sha256": "d6332f9768fca5cfbc1968227b1ffee0784d28703a64c23c4ec81fb924dfbf28",
+    "primary_ip": "192.168.23.136",
+    "mac": "84:47:09:68:82:b1",
+    "observed": "Initrd emergency after private RDMA netboot volume failed; root console locked"
+  },
+  "boot_kernel_evidence": "mlx5 firmware timeout at120s, followed by command-workqueue creation failure",
+  "later_console": {
+    "sha256": "0cd2ec2c264f8e9376bfdaa98d2e8d2ff6231ebc24753d7ea283b5661bb847fd",
+    "observed": "Independent new boot; fabric link active; private RDMA volume connected and mounted; copying system closure into fresh Nix store"
+  },
+  "root_guarded_reboot": "ABORTED_BEFORE_ANY_MUTATION; SSH preflight changed to timeout during independent boot",
+  "HID_reports_sent": 0,
+  "production_ready": false,
+  "GPU_or_PM4_cause": "UNASSIGNED",
+  "shared_guard_end_check": "Incomplete; new post-recovery check cannot retroactively attest the inaccessible interval"
+}
