@@ -1,0 +1,29 @@
+{
+  "status": "ROOT_SOURCE_REVIEW_OFFLINE_ONLY",
+  "review_time_utc": "2026-10-09T23:02:00Z",
+  "fp8": {
+    "integrated_commit": "70c9e84e",
+    "reviewed_probe_sha256": "f2508182742238ee1747208943e538236ed3254cac83a24534676dad2cef534b",
+    "offline_manifest_sha256": "d1563b35503182ad190062bb2415f138d90788944eae64b4b1db321dfa7a8c47",
+    "offline_files_independently_verified": 17,
+    "two_runtime_source_pins_verified": 12,
+    "native_gpu_equality": false,
+    "speedup_measured": false,
+    "model_quality_assessed": false
+  },
+  "nextn": {
+    "integrated_commit": "dc7054ba",
+    "reviewed_audit_script_sha256": "2a5b5cfb057f2465ce368e603cc17d4e8a3ee0929c4011b695afc1607fd555a3",
+    "installed_source_pins_independently_verified": 19,
+    "root_cpu_audit_sha256": "2ccc52f90954cb64031305c2e1f07e2a8fc41f8e01931f243907349d3c9711c8",
+    "root_cpu_audit_exact_agent_receipt_match": true,
+    "cpu_filter_commit_cases": 3,
+    "native_mtp_alias": "NEXTN to EAGLEWorkerV2 using Glm5NextForConditionalGenerationNextN",
+    "model_numerical_pass": false,
+    "sampled_law_pass": false
+  },
+  "live_actions_from_these_proposals": false,
+  "thresholds_widened": false,
+  "performance_winner_deployed": false,
+  "qualification": "Source/compiler/interpreter feasibility only. Live exactness, repeatability, normal bridge and candidate quality gates remain required."
+}
