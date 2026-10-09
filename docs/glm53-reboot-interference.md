@@ -56,3 +56,8 @@ passed exact chat42, strict final idle, unchanged boots on all four hosts,
 production service checks, preserved benign drop-ins, and all thirteen owned
 cleanup checks. Recovery establishes current production health and does not
 qualify any interrupted numerical or performance arm.
+
+The recovered PATH is a runtime drop-in and disappears on reboot. The persistent
+NixOS service fix adds `pkgs.gawk` to the unit's `path` in
+`nixos-config/machines/x86/strix-halo/glm53-serve.nix`, commit `e4bef95`.
+That configuration change is prepared and has not been deployed to the hosts.
