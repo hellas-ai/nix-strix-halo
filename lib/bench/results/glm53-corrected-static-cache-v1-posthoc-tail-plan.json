@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "analysis_kind": "POSTHOC_CORRECTED_STATIC_PLAN_HOST_METADATA_ONLY",
+  "status": "PASS",
+  "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-corrected-static-cache-v1",
+  "posthoc_directory": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/corrected-static-cache-v1-posthoc-tail-plan",
+  "original_frozen_depth_status": "FAIL",
+  "original_frozen_depth_failures": [
+    "strix-1:long-seed: required source geometry not observed at7580",
+    "strix-2:long-seed: required source geometry not observed at7580",
+    "strix-3:long-seed: required source geometry not observed at7580",
+    "strix-4:long-seed: required source geometry not observed at7580"
+  ],
+  "original_artifacts_modified": false,
+  "plan_delta": {
+    "old": {
+      "prefix": 7168,
+      "extend": 412,
+      "tracked_depth": 7168
+    },
+    "corrected": {
+      "prefix": 7168,
+      "extend": 412,
+      "tracked_depth": null,
+      "previously_donated_depth": 7168
+    }
+  },
+  "requests_rids_salts_ids_forced_probes_preserved": true,
+  "preceding7168_actual_donation_required": true,
+  "final412_no_new_state_required": true,
+  "all4TP_rank_metadata_match": true,
+  "analyzer_tests_passed": 8,
+  "parent_tests_passed": 7,
+  "analyzer_sha256": "801bdd9f150f896d6ae7e10e0d8c81a3fea1f3b2ca15a2605d2688aff8feb2b2",
+  "test_sha256": "37fca4f301489cb74de042ef766b57783fd79d49d5103a2cfa0b26807d98b586",
+  "prospective_parent_sha256": "3628db7f0eca233836d23861153715a3c1d86fd757cd03d76fed09a8999cf13c",
+  "prospective_bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/corrected-cache-tail-frozen-v5",
+  "prospective_manifest_sha256": "8d9dd7b8b43237288d3e2362e613ab0838120d18bae2772057e9b50fa50e6e95",
+  "posthoc_plan_sha256": "27ef8f3e0d6834723a921c3992dcdd57ed3fdea4d4ce3383e2e542f7836a4d9f",
+  "posthoc_report_sha256": "cd37a3e5153b72b0d0ddfc4e421648fd84f225fd55e16710dc4694fb6289f0cb",
+  "original_plan_sha256": "467d5c68df735d4aeda3bca9ad24c4d56fe00f16939c3b147b12f9a36059503e",
+  "original_report_sha256": "59add0c9f4d5adfae47fe1f91c852fd845e7a34213239b534def75ee8747a346",
+  "filtered_journal_sha256": {
+    "strix-3": "d83601c18e926cc6c6b9817133b1da2dd7ba36defdce7966642499075e92e88e",
+    "strix-4": "7a735b8dbacb98e7bdeaf88b7bd1aa34338b36f9a49a5f22abd637b3e23b69a8",
+    "strix-2": "b56608700ebe675010083ae6b5cb2ac6c7896a29353d69a3310831e55b57724f",
+    "strix-1": "2b045bd40caf406f5e2b5d3eb44a5c59c1503fd24c6431bc6ac10baee6fb3a2c"
+  },
+  "independent_review_sha256": "5934e939e305057d84089d6412a554771d4290cd4c3b0798862268415482fe4b",
+  "independent_review_script_sha256": "77598062cb55fa2d05ea921e6dae0f071b6a45dc7d34cc032d4d2624939ebaaf",
+  "numerical_receipt_sha256": "6bd8e0dc576cfdb7c97fd292c4a7f0c062045285f53e6a13ed19af202f7cba50",
+  "numerical_equivalence": "UNASSESSED",
+  "no_live_SSH_API_GPU_services": true,
+  "performance_claim": false,
+  "scope": "Actual logged host checkpoint donation/key metadata only, not GPU state values or snapshot/stream correctness",
+  "posthoc_failures": [],
+  "CLI_plan_and_analysis_with_frozen_v5": "PASS",
+  "frozen_v4_manifest_and_all_pinned_files_unchanged": true,
+  "original_saved_cache_artifact_hashes_unchanged": true,
+  "changed_prospective_bundle_sources": [
+    "src/parent-arm.py",
+    "src/glm53-cache-depth-check.py"
+  ]
+}

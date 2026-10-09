@@ -1,0 +1,53 @@
+{
+  "structural_cache_status": "PASS",
+  "numerical_equivalence_status": "UNASSESSED",
+  "duplicate_control_noise": {
+    "partial": {
+      "reference": "partial-fresh-a",
+      "max_abs_forced_logprob_delta": 0.0,
+      "same_greedy_next_token": true
+    },
+    "long": {
+      "reference": "long-fresh-a",
+      "max_abs_forced_logprob_delta": 0.0,
+      "same_greedy_next_token": true
+    }
+  },
+  "structural_failures": [],
+  "comparisons": {
+    "partial-fresh-b": {
+      "reference": "partial-fresh-a",
+      "max_abs_forced_logprob_delta": 0.0,
+      "same_greedy_next_token": true
+    },
+    "partial-cached-branch": {
+      "reference": "partial-fresh-a",
+      "max_abs_forced_logprob_delta": 1.2578954696655273,
+      "same_greedy_next_token": true
+    },
+    "long-fresh-b": {
+      "reference": "long-fresh-a",
+      "max_abs_forced_logprob_delta": 0.0,
+      "same_greedy_next_token": true
+    },
+    "long-cached-branch": {
+      "reference": "long-fresh-a",
+      "max_abs_forced_logprob_delta": 0.0,
+      "same_greedy_next_token": true
+    },
+    "append-cached": {
+      "reference": "append-fresh",
+      "max_abs_forced_logprob_delta": 0.0,
+      "same_greedy_next_token": true
+    }
+  },
+  "qualification": "Numerical deltas require review against fresh controls and same-configuration evidence. No precision-equality pass is inferred.",
+  "schema": 1,
+  "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-corrected-static-cache-v1",
+  "source_cache_invariant_sha256": "0c0c817e817acf9a0a6746924dcd2ccedbc73cb608e5b9858eea876ebdd89af9",
+  "source_cache_responses_sha256": "ce1e123ba222f786d113128e8dc2dc7f032dc8e7f026b1cc8dc966fc27f2ea17",
+  "measured_scope": "Same-final-ID sixteen finite forced next-token logprobs and greedy ID; host metadata proof separate; no full-vocabulary distribution",
+  "partial_seed_geometry": "All4TP tracked/effective/actualkey1024 for576\u21921600",
+  "numerical_equivalence": "UNASSESSED; partial cached-vs-fresh max1.2578954696655273 remains after0039",
+  "performance_claim": false
+}

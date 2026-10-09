@@ -33,10 +33,11 @@ def journals(directory,plan,wrong_partial=False):
                            mamba_branching_seqlen=None,kv=NS(mamba_last_track_seqlen=saved))
                     cache=NS(tree_core=NS(is_eagle=False),page_size=1024)
                     effective=saved or 0
-                    emitter.emit(cache,req,stage='before_mamba_prepare',finished=False,available_raw_token_count=prefix+length,
+                    finished=prefix+length==item['prompt_len']
+                    emitter.emit(cache,req,stage='before_mamba_prepare',finished=finished,available_raw_token_count=prefix+length,
                                  effective_cache_depth=effective,raw_key_token_count=effective)
                     stage='before_insert' if effective else 'skip_insert'
-                    emitter.emit(cache,req,stage=stage,finished=False,available_raw_token_count=prefix+length,
+                    emitter.emit(cache,req,stage=stage,finished=finished,available_raw_token_count=prefix+length,
                                  effective_cache_depth=effective,raw_key_token_count=effective,key_floor=effective//1024*1024)
         out=io.StringIO();depth.filter_stream(lines,out)
         path=directory/(host+'-journal.jsonl');path.write_text(out.getvalue());paths[host]=path
@@ -44,6 +45,55 @@ def journals(directory,plan,wrong_partial=False):
 
 
 class GeometryCPU(unittest.TestCase):
+    def test_static_plan_retains_requests_and_requires_both_old_state_and_no_new_tail_state(self):
+        original=json.loads(reference.read_text());plan=depth.static_plan(original)
+        self.assertEqual(plan['requests'],original['requests'])
+        self.assertEqual(plan['execution_groups'],original['execution_groups'])
+        self.assertEqual(original['configuration']['SGLANG_GLM53_ADAPTIVE_PREFILL'],'1')
+        self.assertEqual(plan['configuration']['cold_budget'],1024)
+        geometry=plan['expected_seed_geometry']['long-seed']
+        self.assertEqual([e['tracked_depth'] for e in geometry],[1024,2048,3072,4096,5120,6144,7168,None])
+        self.assertEqual(geometry[-1],{'prefix':7168,'extend':412,'tracked_depth':None,'previously_donated_depth':7168})
+        with tempfile.TemporaryDirectory() as tmp:
+            paths=journals(Path(tmp),plan);result=depth.analyze(plan,paths)
+            self.assertEqual(result['status'],'PASS',result['failures'])
+            # Remove the valid prior state on ALL ranks while retaining the
+            # final null tail and every request; cross-rank checks still agree.
+            for path in paths.values():
+                rows=[json.loads(line) for line in path.read_text().splitlines()]
+                rows=[r for r in rows if not (r['row']['extend_start']==6144 and r['row']['extend_end']==7168)]
+                path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+            result=depth.analyze(plan,paths);self.assertEqual(result['status'],'FAIL')
+            self.assertTrue(any('missing preceding aligned donation at7168' in x for x in result['failures']))
+
+    def test_unexpected_aligned_donation_in_null_tail_is_rejected_even_when_other_invariants_hold(self):
+        plan=depth.static_plan(json.loads(reference.read_text()))
+        with tempfile.TemporaryDirectory() as tmp:
+            paths=journals(Path(tmp),plan)
+            for path in paths.values():
+                rows=[json.loads(line) for line in path.read_text().splitlines()]
+                for record in rows:
+                    r=record['row']
+                    if r['extend_start']==7168 and r['extend_end']==7580:
+                        r.update(raw_tracked_depth=7168,effective_cache_depth=7168,key_floor=7168,raw_key_token_count=7168)
+                        if r['stage']=='skip_insert':r['stage']='before_insert'
+                path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+            result=depth.analyze(plan,paths)
+            self.assertEqual(result['status'],'FAIL')
+            self.assertEqual(len(result['failures']),4)
+            self.assertTrue(all('unexpected donation in null tail at7580' in x for x in result['failures']))
+
+    def test_missing_null_tail_is_rejected_despite_complete_previous_donations(self):
+        plan=depth.static_plan(json.loads(reference.read_text()))
+        with tempfile.TemporaryDirectory() as tmp:
+            paths=journals(Path(tmp),plan)
+            for path in paths.values():
+                rows=[json.loads(line) for line in path.read_text().splitlines()]
+                rows=[r for r in rows if not (r['row']['extend_start']==7168 and r['row']['extend_end']==7580)]
+                path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+            result=depth.analyze(plan,paths);self.assertEqual(result['status'],'FAIL')
+            self.assertTrue(all('required unique source geometry not observed at7580' in x for x in result['failures']))
+
     def test_installed_emitter_positive_four_rank_geometry(self):
         plan=json.loads(reference.read_text())
         with tempfile.TemporaryDirectory() as tmp:

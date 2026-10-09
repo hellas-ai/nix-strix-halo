@@ -2,6 +2,7 @@
 """Offline per-rank checkpoint geometry audit and source-whitelisted journal filter."""
 import argparse
 import collections
+import copy
 import hashlib
 import json
 import re
@@ -54,6 +55,23 @@ def filter_stream(lines,output):
         if record is not None:output.write(json.dumps(record,sort_keys=True)+"\n");output.flush()
 
 
+def static_plan(plan):
+    """Copy the exact request plan, distinguishing a new state from retained depth."""
+    result=copy.deepcopy(plan)
+    result['configuration'].update(SGLANG_GLM53_ADAPTIVE_PREFILL='0',cold_budget=1024,peer_budget=1024)
+    seed=next(r for r in result['requests'] if r['label']=='long-seed')
+    if seed['prompt_len']!=len(seed['payload']['input_ids']):raise ValueError('Invalid long seed length')
+    geometry=[]
+    for prefix in range(0,seed['prompt_len'],1024):
+        end=min(prefix+1024,seed['prompt_len'])
+        depth=end//1024*1024 if end//1024>prefix//1024 else None
+        case={'prefix':prefix,'extend':end-prefix,'tracked_depth':depth}
+        if depth is None and prefix>=1024:case['previously_donated_depth']=prefix//1024*1024
+        geometry.append(case)
+    result['expected_seed_geometry']['long-seed']=geometry
+    return result
+
+
 def analyze(plan,journals):
     labels={hashlib.sha256(r["payload"]["rid"].encode()).hexdigest():r["label"] for r in plan["requests"]}
     if len(labels)!=11 or set(journals)!=set(RANKS):raise ValueError("Require exact11 identities and four rank journals")
@@ -92,13 +110,28 @@ def analyze(plan,journals):
         for label in set(labels.values())-terminal:failures.append(f"{host}:{label}: no insert/skip observation")
         for label in set(labels.values())-seen:failures.append(f"{host}:{label}: no diagnostic observation")
         for label,expected in plan["expected_seed_geometry"].items():
-            checkpoints=[e for e in expected if e.get("tracked_depth") is not None]
-            for checkpoint in checkpoints:
+            for checkpoint in expected:
                 end=checkpoint["prefix"]+checkpoint["extend"]
-                found=any(r["label"]==label and r["stage"]=="before_insert" and r["extend_start"]==checkpoint["prefix"]
-                          and r["extend_end"]==end and r["effective_cache_depth"]==checkpoint["tracked_depth"]
-                          and r["key_floor"]==checkpoint["tracked_depth"] for r in rows)
-                if not found:failures.append(f"{host}:{label}: required source geometry not observed at{end}")
+                matching=[(index,r) for index,r in enumerate(rows) if r["label"]==label
+                          and r["stage"] in ("before_insert","skip_insert")
+                          and r["extend_start"]==checkpoint["prefix"] and r["extend_end"]==end]
+                if len(matching)!=1:
+                    failures.append(f"{host}:{label}: required unique source geometry not observed at{end}");continue
+                index,row=matching[0];depth=checkpoint['tracked_depth']
+                if depth is None:
+                    if row['raw_tracked_depth'] is not None or row['effective_cache_depth']!=0 or row['key_floor']!=0:
+                        failures.append(f"{host}:{label}: unexpected donation in null tail at{end}")
+                elif not (row['stage']=='before_insert' and row['raw_tracked_depth']==depth
+                          and row['effective_cache_depth']==depth and row['key_floor']==depth):
+                    failures.append(f"{host}:{label}: required source geometry not observed at{end}")
+                retained=checkpoint.get('previously_donated_depth')
+                if retained is not None:
+                    if type(retained) is not int or retained<=0 or retained%1024 or retained!=checkpoint['prefix']:
+                        raise ValueError('Invalid previously donated static depth')
+                    prior=any(p['label']==label and p['stage']=='before_insert' and p['extend_end']==retained
+                              and p['raw_tracked_depth']==retained==p['effective_cache_depth']==p['key_floor']
+                              for p in rows[:index])
+                    if not prior:failures.append(f"{host}:{label}: missing preceding aligned donation at{retained}")
         observations[host]=rows
         rank_signatures[host]=collections.Counter(signature({k:r[k] for k in FIELDS}) for r in rows)
     first=rank_signatures["strix-3"]
@@ -114,6 +147,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest="action",required=True)
     f=sub.add_parser("filter");f.add_argument("--since",type=int,required=True)
     a=sub.add_parser("analyze");a.add_argument("--plan",type=Path,required=True);a.add_argument("--journals",type=Path,required=True);a.add_argument("--out",type=Path,required=True)
+    p=sub.add_parser("plan-static");p.add_argument("--plan",type=Path,required=True);p.add_argument("--out",type=Path,required=True)
     args=parser.parse_args()
     if args.action=="filter":
         import sys
@@ -121,6 +155,9 @@ def main():
                                stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
         filter_stream(child.stdout,sys.stdout)
         raise SystemExit(child.wait())
+    if args.action=='plan-static':
+        args.out.write_text(json.dumps(static_plan(json.loads(args.plan.read_text())),indent=2)+'\n')
+        print(json.dumps({'plan':str(args.out),'scope':'Prospective static source geometry; requests preserved'}));return
     report=analyze(json.loads(args.plan.read_text()),{host:args.journals/(host+"-journal.jsonl") for host in RANKS})
     args.out.write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"status":report["status"],"failures":report["failures"]}))
