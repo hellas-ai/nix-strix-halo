@@ -92,12 +92,40 @@
          checkpoint_grid = mamba_checkpoint_grid(self.tree_cache.page_size)
 +        if glm53_adaptive_prefill.ENABLED:
 +            assert checkpoint_grid == glm53_adaptive_prefill.CACHE_GRID
-+            assert len(req.prefix_indices) % checkpoint_grid == 0
++            assert len(req.prefix_indices) % cache_chunk_size == 0
 +            assert req.extend_range.length <= glm53_adaptive_prefill.COLD_BUDGET
  
          def _force_track_h(i: int) -> int:
              # h is indexed relative to the extend start, so check that offset.
-@@ -2978,6 +2983,14 @@
+@@ -2920,6 +2925,14 @@
+             return i + 1
+ 
+         mask = req.extend_range.length >= checkpoint_grid
++        if glm53_adaptive_prefill.ENABLED:
++            # Tail packing can leave a physical-page-aligned continuation
++            # prefix inside a radix page. Save a real absolute 1K boundary,
++            # including when a short forward crosses the next boundary.
++            mask = (
++                (len(req.prefix_indices) + req.extend_range.length)
++                // checkpoint_grid * checkpoint_grid
++            ) > len(req.prefix_indices)
+         track_index = req.kv.mamba_ping_pong_track_buffer[
+             req.kv.mamba_next_track_idx
+         ].item()
+@@ -2940,6 +2953,12 @@
+                 len(req.prefix_indices)
+                 + (req.extend_range.length // checkpoint_grid) * checkpoint_grid
+             )
++
++            if glm53_adaptive_prefill.ENABLED:
++                mamba_track_seqlen_aligned = (
++                    (len(req.prefix_indices) + req.extend_range.length)
++                    // checkpoint_grid * checkpoint_grid
++                )
+ 
+             # A coarser checkpoint grid may not be a model-state boundary, so
+             # force retrieval from the intermediate h state in that case.
+@@ -2978,6 +2997,14 @@
                      # See _force_track_h() for more details.
                      mamba_track_seqlen = _force_track_h(req.mamba_branching_seqlen)
                      mamba_track_seqlen_aligned = req.mamba_branching_seqlen

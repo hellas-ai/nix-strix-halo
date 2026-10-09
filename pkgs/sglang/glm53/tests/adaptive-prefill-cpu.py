@@ -161,6 +161,8 @@ class AdaptivePrefill(unittest.TestCase):
             (0, 4096, 4096, 4096), (4096, 1024, 5120, 5120),
             (5120, 4096, 9216, 9216), (94208, 3484, 97280, 97281),
             (8192, 3136, 11264, 11265), (8192, 3100, 11264, 11292),
+            (576, 1024, 1024, 1025), (1600, 600, 2048, 2049),
+            (576, 448, 1024, 1024), (1600, 448, 2048, 2048),
         ]:
             req, result = self.checkpoint(prefix, length)
             self.assertTrue(result.track_mask)
@@ -174,6 +176,10 @@ class AdaptivePrefill(unittest.TestCase):
         req, result = self.checkpoint(8192, 4096, 10240)
         self.assertEqual(req.kv.mamba_last_track_seqlen, 10240)
         self.assertEqual(result.track_seqlen, 10241)
+        req, result = self.checkpoint(0, 576)
+        self.assertFalse(result.track_mask)
+        req, result = self.checkpoint(1536, 127)
+        self.assertFalse(result.track_mask)
 
     def test_checkpoint_rejects_unallocated_or_unaligned_geometry(self):
         for prefix, length, branch in [(1, 4096, None), (0, 4097, None), (0, 4096, 64)]:
@@ -181,25 +187,25 @@ class AdaptivePrefill(unittest.TestCase):
                 self.checkpoint(prefix, length, branch)
 
     def test_kda_and_conv_use_the_same_actual_depth_and_batch_row(self):
-        # Three rows: final 4K, interior tail, and an untracked short suffix.
-        fb = NS(extend_seq_lens=torch.tensor([4096, 3484, 314]),
-                extend_prefix_lens=torch.tensor([0, 94208, 114688]),
-                mamba_track_mask=torch.tensor([True, True, False]),
-                mamba_track_indices=torch.tensor([10, 11, 12]),
-                mamba_track_seqlens=torch.tensor([4096, 97281, -1]))
+        # Final4K, interior tail, untracked suffix, then a partial-prefix row.
+        fb = NS(extend_seq_lens=torch.tensor([4096, 3484, 314, 1024]),
+                extend_prefix_lens=torch.tensor([0, 94208, 114688, 576]),
+                mamba_track_mask=torch.tensor([True, True, False, True]),
+                mamba_track_indices=torch.tensor([10, 11, 12, 13]),
+                mamba_track_seqlens=torch.tensor([4096, 97281, -1, 1025]))
         aligned = method("model_executor/forward_batch_info.py", "mamba_track_aligned_lens", {"mamba_cache_chunk_size": lambda: 64})
         fb.mamba_track_aligned_lens = lambda: aligned(fb)
         backend = NS(mamba_chunk_size=64, device="cpu", conv_states_shape=(100, 3))
         ssm_fn = method("layers/attention/hybrid_linear_attn_backend.py", "_init_track_ssm_indices", {"torch": torch, "Mamba2AttnBackend": type("Other", (), {})})
-        indices = ssm_fn(backend, torch.tensor([1, 2, 3]), fb)
-        self.assertEqual(indices[0].tolist(), [-1, 48, -1])
-        self.assertEqual(indices[2].tolist(), [11])
-        self.assertEqual(indices[3].tolist(), [1])
+        indices = ssm_fn(backend, torch.tensor([1, 2, 3, 4]), fb)
+        self.assertEqual(indices[0].tolist(), [-1, 48, -1, 7])
+        self.assertEqual(indices[2].tolist(), [11, 13])
+        self.assertEqual(indices[3].tolist(), [1, 3])
         self.assertEqual(indices[4].tolist(), [1])
         self.assertEqual(indices[5].tolist(), [10])
         conv_fn = method("layers/attention/hybrid_linear_attn_backend.py", "_init_track_conv_indices", {"torch": torch})
-        conv = conv_fn(backend, torch.tensor([0, 4096, 7580, 7894]), fb)
-        self.assertEqual(conv.tolist(), [[4093, 4094, 4095], [7165, 7166, 7167]])
+        conv = conv_fn(backend, torch.tensor([0, 4096, 7580, 7894, 8918]), fb)
+        self.assertEqual(conv.tolist(), [[4093, 4094, 4095], [7165, 7166, 7167], [8339, 8340, 8341]])
         copy_fn = method("layers/attention/hybrid_linear_attn_backend.py", "_track_mamba_state_extend", {})
         states = torch.arange(20, dtype=torch.float32).view(20, 1)
         metadata = NS(has_mamba_track_mask=True, track_ssm_h_src=indices[1],
@@ -208,9 +214,10 @@ class AdaptivePrefill(unittest.TestCase):
                       track_ssm_recompute_dst=None)
         # Deliberately different low-precision h: explicit FP32 batch-row snapshot wins.
         copy_fn(backend, fb, torch.full((1, 200, 1), -7, dtype=torch.bfloat16), states,
-                metadata, h_track_buf=torch.tensor([[101.25], [202.5], [303.75]]))
+                metadata, h_track_buf=torch.tensor([[101.25], [202.5], [303.75], [404.25]]))
         self.assertEqual(states[10].item(), 1)
         self.assertEqual(states[11].item(), 202.5)
+        self.assertEqual(states[13].item(), 404.25)
 
     def test_actual_cache_donates_only_saved_depth_and_keeps_continuation_row(self):
         # Actual tail metadata: 4K prefix + 3484 rows, checkpoint at 7168.
