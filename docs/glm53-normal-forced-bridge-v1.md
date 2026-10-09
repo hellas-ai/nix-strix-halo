@@ -1,0 +1,81 @@
+# Prospective same-runtime ordinary versus forced DECODE bridge
+
+This separate protocol compares ordinary plain generation with two prescribed
+replays of its newly generated IDs. It uses the existing zm7/fz2 package and
+the restored duplicate-DECODE v2 control's unchanged numerical limits. It
+does not qualify NEXTN, a sampled law, performance, or fleet isolation.
+
+`SGLANG_GLM53_FORCE_DECODE_REFERENCE=1` remains enabled for every phase.
+Ordinary requests have **no custom parameter key**. A/B use prescribed IDs.
+The scope is ordinary-versus-forced requests on this same hook-enabled
+package, not switch0-to-switch1 behavior or equivalence to an older package.
+
+The launch settings remain static196608/.83, context131072, chunk1024,
+cadence1, max-running4, PM4=1, BF16 shadow minimum16, adaptive0, indexer0,
+0060 off and `disable_overlap_schedule=false` (overlap enabled). The
+source-derived WAR/sanitation/original-logprob presence, effective values and
+defaults must match the calibrated control, without injecting new values.
+
+The fixed original inputs, order and T1/.95 or greedy settings are inherited
+from the immutable v2 bundle. Collect all320 score outputs and24 full-vector
+outputs ordinarily. Seal **every** output ID before any forced replay, with
+distinct deterministic A/B request identities. No token, prompt, position or
+anchor is selected after collection.
+
+Strict idle and an acknowledged cache reset precede NORMAL, A and B. Each
+pass uses the same ordinary one-output unique-prefix warms and submission
+groups. Two300-second collection phases per pass, three30-second resets,
+a120-second seal and two60-second remote clock phases share a2130-second
+collection deadline. Startup720, configuration120 per readback,
+journals120, assessment300, removal360 and production chat600 retain their
+existing independent bounds. Failure always enters the inherited restore
+path, including actual42, final strict idle, unchanged four boot IDs and
+owned-child cleanup. The root must run through a reviewed outer health
+parent with independent four-node snapshots, benign drop-in equality and
+exact owner/cleanup filename bijections; the inner driver alone does not
+claim those extra gates.
+
+The numerical gate compares NORMAL versus A **and** NORMAL versus B at
+all310/18 positive output positions. Position0 is EXTEND and diagnostic.
+The already qualified duplicate control supplies max-absolute and absolute
+mean-NLL limits, currently .002/.0005. Floors .002/.0005, calibration
+formulas and caps .02/.005 are unchanged. New A/B differences must also fit
+the existing limits; they never recalibrate or widen them. Differences in
+all12 full-vocabulary diagnostic points at positions1/3 report raw/top-p TV,
+top1, cutoff margins and support overlap separately from the chosen-ID gate.
+All vectors must be aligned, finite and normalized before comparison.
+
+The ordinary **score phase** is bracketed by numeric monotonic marks from
+every node. Require sampled0038 target DECODE graph records with actual
+batch4 and4 live tokens on all four ranks within that bracket. This is
+aggregate phase coverage with no ordinary request/position attribution;
+there is no every-position C4 claim. The four-output full phase can have too
+few steps for the every32 timing sampler and is not assigned a normal C4
+coverage claim. Forced A/B retain exact688 unique positions/656 DECODE
+positions on each rank, exact ID/sequence/mode/PID alignment, and positive
+actual C4 DECODE records in every score group. Full forced C4 counts are
+reported separately. External activity remains allowed: source/settings,
+process identity, boots and restoration must stay unchanged, without an
+exclusive-fleet or tensor-immutability claim.
+
+Preparation operates only on local archives. It verifies the exact typed
+outerv2 source, restored inner/outer receipts and sealed55-file inventory,
+then independently re-executes the frozen coverage and numerical assessment
+and checks saved all-node boot/drop-in snapshots and cleanup bijections.
+It freezes private launch/rank guards and all inherited source pins into a
+new namespace. It leaves every prior fixture, anchor, failed arm, threshold
+and bundle unchanged.
+
+```sh
+python3 lib/bench/glm53-normal-forced-bridge-arm.py prepare \
+  --base-bundle "$G/codex/forced-reference-arm-v2" \
+  --control-run "$G/runs/codex-duplicate-decode-control-v2-repeat1" \
+  --control-checks "$G/runs/codex-duplicate-decode-control-v2-repeat1-root-checks" \
+  --control-outer "$G/codex/duplicate-decode-parent-extra-checks-v2.py" \
+  --out "$G/codex/normal-forced-bridge-arm-v1"
+```
+
+No arm runs during preparation. A restored numerical PASS only establishes
+this bridge on these exact generated traces and settings. NEXTN committed
+VERIFY equivalence and a finite two-output joint-law test remain later,
+separately reviewed dependencies.
