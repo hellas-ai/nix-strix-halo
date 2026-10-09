@@ -135,7 +135,7 @@
 +    return SampledGraphTiming(runner.device_module,
 +        every=int(os.environ.get("SGLANG_GLM53_GRAPH_TIMING_EVERY", "32")),
 +        slots=int(os.environ.get("SGLANG_GLM53_GRAPH_TIMING_SLOTS", "8")),
-+        rank=runner.model_runner.tp_rank,
++        rank=runner.model_runner.ps.tp_rank,
 +        worker="draft" if runner.model_runner.is_draft_worker else "target")
 --- a/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
 +++ b/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py

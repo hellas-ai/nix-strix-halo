@@ -2,7 +2,9 @@
 """CPU-only tests of the actual opt-in timing module shipped by patch0038."""
 import ast
 import argparse
+import copy
 import os
+import sys
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 
@@ -90,6 +92,95 @@ old = os.environ.pop("SGLANG_GLM53_GRAPH_TIMING", None)
 assert module.make_graph_timing(ForbiddenRunner()) is None
 if old is not None:
     os.environ["SGLANG_GLM53_GRAPH_TIMING"] = old
+
+
+def constructor_fields(path, class_name, fields, instance, namespace):
+    """Execute actual constructor assignments, omitting model/GPU initialization."""
+    tree = ast.parse(path.read_text())
+    cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
+    init = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == "__init__")
+    assignments = []
+    for field in fields:
+        matches = [node for node in init.body if isinstance(node, ast.Assign)
+            and any(ast.unparse(target) == "self." + field for target in node.targets)]
+        assert len(matches) == 1, (path, field)
+        assignments.append(copy.deepcopy(matches[0]))
+    fixture = ast.Module(body=assignments, type_ignores=[])
+    exec(compile(ast.fix_missing_locations(fixture), str(path), "exec"), dict(namespace, self=instance))
+
+
+# Exercise the enabled factory; the physical GPU probe tests event timestamps,
+# but its direct SampledGraphTiming construction cannot catch runner layout errors.
+backend_module_name = "sglang.srt.model_executor.runner_backend.full_cuda_graph_backend"
+saved_modules = {name: sys.modules.get(name) for name in ("torch", backend_module_name)}
+saved_env = {key: os.environ.get(key) for key in
+    ("SGLANG_GLM53_GRAPH_TIMING", "SGLANG_GLM53_GRAPH_TIMING_EVERY", "SGLANG_GLM53_GRAPH_TIMING_SLOTS")}
+class FullCudaGraphBackend:
+    pass
+fake_torch = ModuleType("torch")
+fake_torch.version = SimpleNamespace(hip="cpu-layout-fixture")
+fake_backend = ModuleType(backend_module_name)
+fake_backend.FullCudaGraphBackend = FullCudaGraphBackend
+factory_device = FakeDevice()
+fake_torch.get_device_module = lambda device: factory_device
+sys.modules["torch"] = fake_torch
+sys.modules[backend_module_name] = fake_backend
+os.environ.update(SGLANG_GLM53_GRAPH_TIMING="1", SGLANG_GLM53_GRAPH_TIMING_EVERY="2", SGLANG_GLM53_GRAPH_TIMING_SLOTS="1")
+try:
+    model_config = SimpleNamespace(hf_config=SimpleNamespace(model_type="glm5_next_text"))
+    for rank in range(4):
+        for draft in (False, True):
+            model_runner = SimpleNamespace()
+            graph_runner = SimpleNamespace()
+            if args.runtime_root is not None:
+                srt = directories[0].parents[1]
+                # ParallelState is a stdlib-only dataclass: use its real constructor.
+                parallel = ModuleType("actual_parallel_state")
+                sys.modules[parallel.__name__] = parallel
+                exec(compile((srt / "distributed/parallel_state_wrapper.py").read_text(),
+                    "actual_parallel_state", "exec"), parallel.__dict__)
+                ps = parallel.ParallelState.trivial(tp_rank=rank, tp_size=4)
+                constructor_fields(srt / "model_executor/model_runner.py", "ModelRunner",
+                    ("ps", "model_config", "is_draft_worker", "device"), model_runner,
+                    {"ps": ps, "model_config": model_config, "is_draft_worker": draft,
+                     "get_device": lambda: SimpleNamespace(device="cuda")})
+                constructor_fields(directories[0] / "base_runner.py", "BaseRunner",
+                    ("model_runner", "device", "device_module", "enable_pdmux"), graph_runner,
+                    {"model_runner": model_runner, "torch": fake_torch,
+                     "get_disagg": lambda: SimpleNamespace(enable_pdmux=False)})
+                constructor_fields(directories[0] / "decode_cuda_graph_runner.py", "DecodeCudaGraphRunner",
+                    ("enable_two_batch_overlap", "backend"), graph_runner,
+                    {"get_exec": lambda: SimpleNamespace(overlap=SimpleNamespace(enable_two_batch_overlap=False)),
+                     "resolve_decode_backend": lambda runner: FullCudaGraphBackend()})
+                config_tree = ast.parse((srt / "configs/model_config.py").read_text())
+                assert any(isinstance(node, ast.Assign) and any(ast.unparse(target) == "self.hf_config"
+                    for target in node.targets) for node in ast.walk(config_tree))
+                assert not hasattr(model_runner, "tp_rank"), "The actual constructor stores rank in ps"
+            else:
+                model_runner = SimpleNamespace(ps=SimpleNamespace(tp_rank=rank),
+                    model_config=model_config, is_draft_worker=draft)
+                graph_runner = SimpleNamespace(model_runner=model_runner, backend=FullCudaGraphBackend(),
+                    enable_two_batch_overlap=False, enable_pdmux=False, device_module=factory_device)
+            factory_timer = module.make_graph_timing(graph_runner)
+            assert factory_timer.rank == rank and factory_timer.worker == ("draft" if draft else "target")
+            assert factory_timer.every == 2 and len(factory_timer.ring) == 1
+    for field in ("enable_two_batch_overlap", "enable_pdmux"):
+        setattr(graph_runner, field, True)
+        assert module.make_graph_timing(graph_runner) is None
+        setattr(graph_runner, field, False)
+    print("0038 enabled factory: actual ModelRunner/ParallelState/BaseRunner/Decode constructors, TP0..3 target/draft: PASS")
+finally:
+    for name, value in saved_modules.items():
+        if value is None:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = value
+    sys.modules.pop("actual_parallel_state", None)
+    for key, value in saved_env.items():
+        if value is None:
+            os.environ.pop(key, None)
+        else:
+            os.environ[key] = value
 
 device = FakeDevice()
 rows = []
