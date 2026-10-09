@@ -1,0 +1,79 @@
+{
+  "CPU_graph_hook_receipt_sha256": "e26467efd504c3e81b7ef8c542807f5fbc877d9d56b7b81599ec98a9e37dc45f",
+  "GPU_or_live_calls": false,
+  "PM4_environment_is_backend_attestation": false,
+  "actual_retained_PM4_replay_attested": false,
+  "c1_c4_dispatch": {
+    "candidate_scope": "Only scale_a extraction in per-route vector GEMV; grouped down and bulk WMMA are distinct",
+    "down_grouped_min_rows": 1,
+    "eligibility_not_observed_GPU_dispatch": true,
+    "gate_up": "_gfx1151_fp8_moe_gemv",
+    "gate_up_grouped_min_rows": 24,
+    "gate_up_shape": [
+      1024,
+      4096
+    ]
+  },
+  "eager_component_event_scope": "HIP elapsed between markers around warmed eager host launches; may include enqueue/stream-idle gaps",
+  "fixture_files_verified": 17,
+  "fixture_manifest_sha256": "f2eaeac11cd8011fadcfbf0aeb8e40d8b24d719c76a4d52d7b7de79e827964a0",
+  "graph_event_is_cross_rank_DAG_path": false,
+  "graph_event_is_kernel_busy_time": false,
+  "graph_event_marker_source_lines": {
+    "graph_timing.begin": 1475,
+    "graph_timing.end": 1484,
+    "graph_timing.host_done": 1493,
+    "self.backend.replay": 1482,
+    "self.load_batch": 1454
+  },
+  "graph_event_scope": "launch-stream elapsed around full-backend replay including device dependencies; excludes pre-replay metadata/read-done and post-forward sampling",
+  "hardware_counters_allowed": false,
+  "new_package_required_for_existing_span_collection": false,
+  "policy_origin": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-duplicate-decode-control-v2-repeat1/plain-arm/expected-env.json",
+  "policy_origin_sha256": "71d79ff9fba3093479ca4b33ea1ae23acd08e5b449f4fdab240d43fe942a9506",
+  "policy_scope": "sealed duplicate control settings, not an assertion of current deployed fleet settings",
+  "runtime": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+  "runtime_package_live_loaded_here_verified": false,
+  "selected_nonsecret_policy": {
+    "GLM_PM4": "1",
+    "SGLANG_GLM53_BF16_SHADOW_MIN_M": "16",
+    "SGLANG_GLM53_FORCE_DECODE_REFERENCE": "1",
+    "SGLANG_GLM53_GRAPH_TIMING": "1",
+    "SGLANG_GLM53_MOE_GEMV_MAX_ROWS": "16",
+    "SGLANG_GLM53_MOE_GROUPED": "1",
+    "SGLANG_GLM53_WMMA_GEMV": "1",
+    "SGLANG_GLM53_WMMA_GEMV_MAX_ROWS": "32",
+    "SGLANG_GLM53_WMMA_GEMV_MIN_ROWS": "1"
+  },
+  "source_files": {
+    "kernels/ops/gemm/glm53_wmma_gemv.py": "baa815b16f91578f376214fccae196dadeff74d097ce5e7636d2b7c1d968fa33",
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+    "kernels/ops/moe/glm53_moe_grouped.py": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+    "kernels/ops/moe/glm53_moe_wmma.py": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7",
+    "kernels/ops/quantization/fp8_kernel.py": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+    "kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6",
+    "srt/distributed/glm53_compressed_ring.py": "9ee7c68fd4e201837c3eb00dd0323e7835762283b184bb4ab4e721c05e8339d1",
+    "srt/distributed/parallel_state.py": "e6841d98a48cce6e211527fdc3b905dcd00f5aaf6b35be8b73a7e7b5417bc7b0",
+    "srt/layers/quantization/fp8_utils.py": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+    "srt/model_executor/runner/glm53_graph_timing.py": "5aafc87462aa26e48bcb6d3ef18ca1557da9315ba70d9686e8fc9d5ee2ad9da1",
+    "srt/model_executor/runner_backend/full_cuda_graph_backend.py": "0dc52a9a581636a20f5070cbb81d921bc56e4fb3394a9a1cf601747271c6905b",
+    "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5"
+  },
+  "status": "SOURCE_FEASIBLE_LIVE_ATTRIBUTION_UNASSESSED",
+  "target_functions": {
+    "_gfx1151_fp8_moe_gemv": {
+      "AST_sha256": "a1df35c60fe9d7bf82a62f3fb2e98b10a9aae26d10be4b0dffb44b827cb8540f",
+      "file": "kernels/ops/moe/fused_moe_triton_kernels.py",
+      "line": 802,
+      "matches_sealed_original": true
+    },
+    "widen_e4m3fn_to_fp32": {
+      "AST_sha256": "f867f5d4bd5cf71d95d79f1f803b42e1e7d7a1d283c6c108001df16998598970",
+      "file": "kernels/ops/quantization/fp8_utils.py",
+      "line": 68,
+      "matches_sealed_original": true
+    }
+  }
+}
