@@ -1,0 +1,45 @@
+{
+  "status": "PASS_CPU_ONLY",
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/native-parent-frozen-v3",
+  "frozen_manifest_sha256": "0bc897d2b4fffa1779cfaf7e12d9026af1dc55a0b7364e5fbb70fb2b4d4f44b2",
+  "frozen_parent_sha256": "d662478eed1225454125ab118248c5fcac0014a9388747e151e8558197b29ac4",
+  "original_v10_plan_sha256": "fb7f51f3c05b098487b1aad86f68015308a4f45b812273480f3abf2150da543a",
+  "original_v10_inventory_sha256": "93d38f66e9aad7353f1249819e2b1d21b0a38dac6a3aeb079128b79aa689d032",
+  "private_source_inventory_sha256": "e2a8cfa5db802155a6aade64a668d4ab172e9d8c79ca37f6579f98765e9c9b65",
+  "package_source_proof_sha256": "ffae5e4c6e8482d2e7be52a1b644602d1c575b5075e9c02050e54c1d4afb612f",
+  "source_files_pinned": 30,
+  "parent_cpu": {
+    "tests": 15,
+    "exit": 0,
+    "log": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/native-parent-frozen-v3-parent-cpu.txt",
+    "sha256": "96951b0a7995539d1457155d53703e396f9dbf91f76717283bf75f93516dd360"
+  },
+  "native_cpu": {
+    "exit": 0,
+    "thread_exceptions": 0,
+    "log": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/native-parent-frozen-v3-native-cpu.txt",
+    "sha256": "40e32119ab0f92da8c39bd94cfb2db904b6bb7168835b3972a3ccbdf69305f50"
+  },
+  "controls": [
+    "Actual inherited exclusive util-linux flock accepted; no-FD/unheld/shared/foreign leases rejected",
+    "Gate receipt fsynced before exec; child output canary never persisted",
+    "Successful leader plus escaped setsid TERM-ignoring survivor killed and reaped before leader reap",
+    "Failed and timed-out child cleanup zeros",
+    "Partial installer/startup/capture failures and failed removal still attempt exact42/all4 snapshots/4-key idle",
+    "Actual private owner-log output hashed before write; native fixture mock adapted and drained",
+    "Actual plan-driven closure copy CLI exact4 hosts + runtime/serve/sdk before private installer",
+    "Actual installed0039/0060 source receipts and derivation patch bytes matched Git6071"
+  ],
+  "cluster_GPU_API_SSH_service_actions": false,
+  "quality_claim": false,
+  "model_graph_trace": "UNASSESSED",
+  "live_executed": false,
+  "prior_draft": {
+    "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/native-parent-frozen-v2",
+    "live_use": "REJECTED",
+    "reason": "Existing command-only native CPU fixture emitted reader-thread AttributeError despite main exit0; replaced by actual stdout/log mock and checked-reader error propagation in immutable v3"
+  },
+  "optional_cache_helper": null,
+  "arm_backend": "GLM_PM4=0; native HIP graphs + full SDK registration preload",
+  "attribution_limits": "No PM4-on winner utilization or critical-path attribution claim; only future PM4-off control trace and profiler-overhead comparison"
+}

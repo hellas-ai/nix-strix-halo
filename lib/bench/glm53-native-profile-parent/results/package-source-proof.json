@@ -1,0 +1,28 @@
+{
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "deriver": "/nix/store/iblsjymbf0qh8n1kndzxanzdbfvcxcsp-sglang-rocm-gfx1151-0.5.20.drv",
+  "derivation_file_sha256": "46daf10cef7c5b6dbad65e20c8f99ce001ace52097cf29d9a827ae1db2657ac8",
+  "revision": "6071e7c604d22975805d60211adf86c2616e3ee5",
+  "revision_link": "0039/0060 patch bytes match this Git revision and the output derivation; actual installed source hashes match CPU receipts",
+  "whole_build_git_revision_claim": false,
+  "patches": {
+    "0039-glm53-absolute-checkpoint-grid.patch": {
+      "runtime_derivation_patch": "/nix/store/iwnncr8qgalk1986jjki94pik6k48xl1-0039-glm53-absolute-checkpoint-grid.patch",
+      "sha256": "4c3eb02abeece9fa067abfa0403fb64b9661c9fc2a07f6354b57fb6a8dbe3dcb",
+      "git_path": "pkgs/sglang/glm53/patches/0039-glm53-absolute-checkpoint-grid.patch",
+      "revision": "6071e7c604d22975805d60211adf86c2616e3ee5"
+    },
+    "0060-glm53-cache-depth-diagnostic.patch": {
+      "runtime_derivation_patch": "/nix/store/ai2cm7nw75ab565zr7n0k9h18fs6942b-0060-glm53-cache-depth-diagnostic.patch",
+      "sha256": "71f92514318697b95b2480110e3356947c1c8e1220e5f9147e0bc52f1269f08e",
+      "git_path": "pkgs/sglang/glm53/patches/0060-glm53-cache-depth-diagnostic.patch",
+      "revision": "6071e7c604d22975805d60211adf86c2616e3ee5"
+    }
+  },
+  "package_cpu_receipts": {
+    "grid": "422bfc6097c0d49240a1b1e9daad65d65a918e039f1c03c5bb0f289fcd27d7d2",
+    "diagnostic": "aa372d609dd6135af028905325a59040d7d9cb71054a0502c6e71e655b809b78"
+  },
+  "GPU_initialized": false,
+  "live_model_correctness": "UNASSESSED"
+}

@@ -1,0 +1,21 @@
+{
+  "profile_native_capture.py": {
+    "original_sha256": "0fc3a5f4b623a2cadb14d63c34f2eac7eac63cb5962f4ac33d0059d1ad813afe",
+    "private_sha256": "3216362d3915269b105b45c13c213db32ca81569813532712855776256844b47",
+    "changes": [
+      "Hash remote-owner output before local persistence",
+      "Record cleanup error type only",
+      "Drain reader and fail on reader error"
+    ]
+  },
+  "profile_native_cpu_check.py": {
+    "original_sha256": "5a4687544d477fc3713dc3c0d46b4a4879357326a40f4834d35e2e6e4877b890",
+    "private_sha256": "b5054970e5348bce1204a76f4e53ddb065cdcc59f2d76c59320fc444b4580e22",
+    "changes": [
+      "Adapt existing command-only mock to a real stdout/log interface and assert private owner log canary excluded"
+    ]
+  },
+  "guards.py": "Selected actual reviewed guard functions; redact assertion/error message only",
+  "owned-process.py": "Selected actual numeric ownership methods; add subreaper + orphan reap excluding reserved leader + adopted-child discovery",
+  "caller_lock_attested": "Reviewed same-open-description proof plus rejection of shared leases"
+}
