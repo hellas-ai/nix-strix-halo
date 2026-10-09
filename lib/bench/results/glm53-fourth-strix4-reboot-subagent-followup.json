@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "NO_ELIGIBLE_RECENT_EXACT_THREAD_SUBAGENT_LOGS",
+  "observed_at_utc": "2026-10-09T22:42:23.306680+00:00",
+  "scope": {
+    "thread_id": "b810a791-be20-4183-8be0-e7e602e36774",
+    "subagent_directory": "/home/grw/.claude/projects/-home-grw/b810a791-be20-4183-8be0-e7e602e36774/subagents",
+    "modified_since_utc": "2026-10-09T22:17:00Z",
+    "tool_command_window_utc": [
+      "2026-10-09T22:17:00Z",
+      "2026-10-09T22:23:00Z"
+    ],
+    "metadata_only_for_ineligible_files": true,
+    "other_threads_read": false,
+    "log_content_bytes_read": 0
+  },
+  "original_fourth_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fourth-strix4-reboot-observation-sourcepins-v1.json",
+    "sha256": "08c4430e7b4e306b9b931ba5eb91c6f1dec34391c4d9a63d0fc8e325cb3904bc",
+    "unchanged": true
+  },
+  "discovery": {
+    "jsonl_file_count": 14,
+    "latest_mtime_utc": "2026-10-09T21:14:10.809459+00:00",
+    "eligible_recent_file_count": 0,
+    "window_tool_command_count": 0,
+    "qualified_explicit_reboot_matches": [],
+    "metadata_listing_sha256": "b8faa034c5a56080417733924e9d377308984cb24d016d54501c7c6d55cc550d",
+    "metadata_listing": [
+      {
+        "relative_path": "agent-a07d7bbfbb3aeab56.jsonl",
+        "size_bytes": 558422,
+        "mtime_utc": "2026-10-09T15:01:33.298007+00:00"
+      },
+      {
+        "relative_path": "agent-a1ceec72ca405d062.jsonl",
+        "size_bytes": 544721,
+        "mtime_utc": "2026-10-08T01:31:28.232591+00:00"
+      },
+      {
+        "relative_path": "agent-a1fce902046a2a0d9.jsonl",
+        "size_bytes": 1131503,
+        "mtime_utc": "2026-10-08T22:27:45.859617+00:00"
+      },
+      {
+        "relative_path": "agent-a23eb8966381a1cb2.jsonl",
+        "size_bytes": 621828,
+        "mtime_utc": "2026-10-08T21:30:33.323812+00:00"
+      },
+      {
+        "relative_path": "agent-a254b6661ed5a3efa.jsonl",
+        "size_bytes": 1364316,
+        "mtime_utc": "2026-10-08T21:36:08.655970+00:00"
+      },
+      {
+        "relative_path": "agent-a4b9281a5313a657c.jsonl",
+        "size_bytes": 900652,
+        "mtime_utc": "2026-10-08T01:35:37.657674+00:00"
+      },
+      {
+        "relative_path": "agent-a4c30565333d26ce3.jsonl",
+        "size_bytes": 1427975,
+        "mtime_utc": "2026-10-09T14:20:48.345606+00:00"
+      },
+      {
+        "relative_path": "agent-a4c9b643bd704941b.jsonl",
+        "size_bytes": 1012769,
+        "mtime_utc": "2026-10-08T20:16:22.141020+00:00"
+      },
+      {
+        "relative_path": "agent-a7b408fb8ee6330f4.jsonl",
+        "size_bytes": 659244,
+        "mtime_utc": "2026-10-08T01:30:07.431901+00:00"
+      },
+      {
+        "relative_path": "agent-a7d5d36240e6e2e7d.jsonl",
+        "size_bytes": 8487910,
+        "mtime_utc": "2026-10-09T21:14:10.809459+00:00"
+      },
+      {
+        "relative_path": "agent-a8259dee39d50ead8.jsonl",
+        "size_bytes": 921956,
+        "mtime_utc": "2026-10-09T10:56:09.661627+00:00"
+      },
+      {
+        "relative_path": "agent-a94cda6187de7e9e8.jsonl",
+        "size_bytes": 2694922,
+        "mtime_utc": "2026-10-09T00:04:15.420566+00:00"
+      },
+      {
+        "relative_path": "agent-ab84e86008f629f74.jsonl",
+        "size_bytes": 1166018,
+        "mtime_utc": "2026-10-09T15:10:58.853836+00:00"
+      },
+      {
+        "relative_path": "agent-ac2aac5026c825933.jsonl",
+        "size_bytes": 365534,
+        "mtime_utc": "2026-10-08T01:31:01.430693+00:00"
+      }
+    ]
+  },
+  "limits": [
+    "The modified-since gate excludes all fourteen existing subagent logs; their contents were not inspected.",
+    "This negative result does not exclude an earlier background helper, an unlogged command, or logs stored outside this exact thread directory.",
+    "The fourth reboot remains source-unassigned; no CPU/GPU cause is inferred.",
+    "Local read-only source metadata; no live calls, process controls, or messages to external parties."
+  ]
+}

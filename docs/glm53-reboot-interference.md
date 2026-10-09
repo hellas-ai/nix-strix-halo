@@ -47,6 +47,9 @@ during PATH recovery v4. Its requester remains unassigned. The only recorded
 recent tool command was later than the reboot record and did not match the
 reviewed control-token classifier; this does not exclude an earlier background
 request or a route that the classifier cannot recognize.
+The [same-thread subagent follow-up](../lib/bench/results/glm53-fourth-strix4-reboot-subagent-followup.json)
+found no recently modified logs in the specified window; it read only their
+metadata. That result also leaves earlier background helpers unassessed.
 
 Root [stopped and killed only its own birth-pinned v4 recovery helper](../lib/bench/results/glm53-production-path-recovery-v4-cancelled.json) after
 independently verifying its nine completed owned-process cleanup pairs and
