@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "status": "OFFLINE_CANDIDATE_NATIVE_QUALIFICATION_PENDING",
+  "candidate": "Direct activation-scale gather plus positive-zero addition in per-route expert gate/up GEMV",
+  "scope": {
+    "runtime_pins": [
+      "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+      "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20"
+    ],
+    "installed_sources_identical": true,
+    "applied_package_or_defaults_modified": false,
+    "gpu_api_ssh_service_actions": false,
+    "proposed_integration_only": {
+      "n": 1024,
+      "k": 4096,
+      "block_n": 2,
+      "kg": 16,
+      "num_warps": 4,
+      "num_stages": 1,
+      "default_enabled": false,
+      "reachable_rows_with_grouped_up_min24_and_cap32": [
+        1,
+        23
+      ]
+    },
+    "other_paths_modified": false
+  },
+  "installed_source_pins": [
+    {
+      "relative_path": "kernels/ops/moe/fused_moe_triton_kernels.py",
+      "both_runtime_sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "bytes": 66643
+    },
+    {
+      "relative_path": "kernels/ops/moe/glm53_moe_grouped.py",
+      "both_runtime_sha256": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+      "bytes": 14684
+    },
+    {
+      "relative_path": "kernels/ops/gemm/glm53_wmma_gemv.py",
+      "both_runtime_sha256": "baa815b16f91578f376214fccae196dadeff74d097ce5e7636d2b7c1d968fa33",
+      "bytes": 10806
+    },
+    {
+      "relative_path": "kernels/ops/quantization/fp8_kernel.py",
+      "both_runtime_sha256": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+      "bytes": 79693
+    },
+    {
+      "relative_path": "kernels/ops/quantization/fp8_utils.py",
+      "both_runtime_sha256": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6",
+      "bytes": 2527
+    },
+    {
+      "relative_path": "srt/layers/quantization/fp8.py",
+      "both_runtime_sha256": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+      "bytes": 129283
+    }
+  ],
+  "reviewed_applied_patch_source_pins": [
+    {
+      "name": "0003-glm53-fp8-moe-gemv.patch",
+      "sha256": "309b3384e6d38486740c92e167db08993ac0de1d3e6990b7ea4fca475d55c213",
+      "bytes": 4404
+    },
+    {
+      "name": "0004-glm53-fp8-moe-batch4.patch",
+      "sha256": "d812e51b01fbed0707062934bc5aae34edc4bd625316a27e832670f6f5415152",
+      "bytes": 1017
+    },
+    {
+      "name": "0012-glm53-moe-gemv-max-rows.patch",
+      "sha256": "7a16a15976f38e373e441a71a9ce91ddaf845f229fea58ef82eb28da0b7f715a",
+      "bytes": 945
+    },
+    {
+      "name": "0030-glm53-wmma-gemv-verify-rows.patch",
+      "sha256": "8405e937795cfa561fa37514d11aba061733540dddc8838308fe67dde4b33a77",
+      "bytes": 12333
+    },
+    {
+      "name": "0032-glm53-moe-grouped-verify.patch",
+      "sha256": "9db9c7b041304e8e90792071366f820be23bed655ac8479b93b1d719ef583002",
+      "bytes": 16914
+    },
+    {
+      "name": "0035-glm53-wmma-padded-weights.patch",
+      "sha256": "86e571b6578c1098ff1b1de928a94579eb058a0029c8c6b854850c546decf781",
+      "bytes": 5358
+    },
+    {
+      "name": "0037-glm53-wmma-fp8-nan-carry.patch",
+      "sha256": "3847ca5f043d5b3c4fe7b900fbc1d29c1553f0ffbfb499dbf909c024064d7a79",
+      "bytes": 2054
+    }
+  ],
+  "source_contract": {
+    "original_scale_extraction": "sum(where(groups == g, scales_a, 0))",
+    "candidate_scale_extraction": "sum(gather(scales_a, [g])) + positive_zero_when_KG_gt_1",
+    "unchanged": [
+      "FN decoding including subnormal/NaN/sign-zero logic",
+      "128-value FP32 dot product reduction",
+      "weight/activation scale values and per-token/group indexing",
+      "dot * (scale_a * scale_b) association",
+      "ascending K-group accumulation order",
+      "routing IDs and invalid/zero route behavior",
+      "BF16 output rounding",
+      "quantization/clamp policy",
+      "grouped/dense dispatch and generic fallbacks"
+    ],
+    "native_exactness_unproven": true
+  },
+  "historical_component_output_pins": [
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/vk-tune-moe2/out.txt",
+      "sha256": "be98958c1218e32bd4ccf3e12582d632a59a667826f3cf3abc9616581f85ca9a",
+      "bytes": 4139,
+      "idle_receipt_sha256": "626175dc0754662cf49f9e14ade6c5e37672ed1f65ee4a763f0e0a4cfa84d521",
+      "execution_time_source_inventory_sealed": false
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/vk-tune-dense/out.txt",
+      "sha256": "f8464e544d60a885fcef6139d13d0b75915b3b658b6af0560d0c2e9f7a863d86",
+      "bytes": 9058,
+      "idle_receipt_sha256": "626175dc0754662cf49f9e14ade6c5e37672ed1f65ee4a763f0e0a4cfa84d521",
+      "execution_time_source_inventory_sealed": false
+    }
+  ],
+  "historical_gate_up_medians_us": {
+    "rows": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "per_route": [
+      277.5,
+      449.9,
+      672.3,
+      1282.4
+    ],
+    "grouped": [
+      262.1,
+      471.5,
+      813.2,
+      1574.9
+    ]
+  },
+  "offline_artifacts": {
+    "probe_path": "lib/bench/experiments/glm53-fp8-scale-gather.py",
+    "probe_sha256": "f2508182742238ee1747208943e538236ed3254cac83a24534676dad2cef534b",
+    "plan_path": "docs/glm53-fp8-next-kernel-plan.md",
+    "plan_sha256": "7b195ff2efced580a67de105e4755f9a65a2bed698ba1d65f746a89376ce8250",
+    "artifact_root": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-gather-plan-v2",
+    "cpu_result_sha256": "214719a7d6be8976fd5e01d7bce12023f4a5399a008bfdbc6df71f16675d8dee",
+    "compile_result_sha256": "35aca1b7b039defe474c564566a73dc6c4f363604481cd1b91811f222e57dcba",
+    "generated_modules": [
+      {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-gather-plan-v2/compile/baseline.py",
+        "sha256": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e"
+      },
+      {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-gather-plan-v2/compile/candidate.py",
+        "sha256": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6"
+      }
+    ]
+  },
+  "cpu_result": {
+    "scale_case_count": 37,
+    "all_extraction_bits_exact_in_interpreter": true,
+    "scale_categories": [
+      "positive/negative zero",
+      "positive/negative FP32 subnormal",
+      "minimum normal",
+      "ordinary/extreme finite",
+      "positive/negative infinity",
+      "positive/negative quiet/signaling NaN"
+    ],
+    "kg_values": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "projection_case_count": 9,
+    "projection_cases": [
+      {
+        "k": 128,
+        "kg": 1,
+        "mul_route": false,
+        "skip_zero": false,
+        "scale_strides": [
+          2,
+          2
+        ],
+        "bf16_bits_exact": true,
+        "invalid_rows_zero": true,
+        "fp64_reference_finite": true,
+        "fp64_max_absolute_error": 0.007010882680252406,
+        "fp64_relative_l2_error": 0.0031743857138156672
+      },
+      {
+        "k": 128,
+        "kg": 1,
+        "mul_route": true,
+        "skip_zero": false,
+        "scale_strides": [
+          2,
+          2
+        ],
+        "bf16_bits_exact": true,
+        "invalid_rows_zero": true,
+        "fp64_reference_finite": true,
+        "fp64_max_absolute_error": 0.0030483875090956403,
+        "fp64_relative_l2_error": 0.0034261325929126904
+      },
+      {
+        "k": 128,
+        "kg": 1,
+        "mul_route": false,
+        "skip_zero": true,
+        "scale_strides": [
+          2,
+          2
+        ],
+        "bf16_bits_exact": true,
+        "invalid_rows_zero": true,
+        "fp64_reference_finite": true,
+        "fp64_max_absolute_error": 0.0037431385347532764,
+        "fp64_relative_l2_error": 0.0034726788297496404
+      },
+      {
+        "k": 512,
+        "kg": 4,
+        "mul_route": false,
+        "skip_zero": false,
+        "scale_strides": [
+          8,
+          2
+        ],
+        "bf16_bits_exact": true,
+        "invalid_rows_zero": true,
+        "fp64_reference_finite": true,
+        "fp64_max_absolute_error": 0.010949804488014081,
+        "fp64_relative_l2_error": 0.0035280871976772986
+      },
+      {
+        "k": 512,
+        "kg": 4,
+        "mul_route": true,
+        "skip_zero": false,
+        "scale_strides": [
+          8,
+          2
+        ],
+        "bf16_bits_exact": true,
+        "invalid_rows_zero": true,
+        "fp64_reference_finite": true,
+        "fp64_max_absolute_error": 0.003774497513351238,
+        "fp64_relative_l2_error": 0.003435801495612061
+      },
+      {
+        "k": 512,
+        "kg": 4,
+        "mul_route": false,
+        "skip_zero": true,
+        "scale_strides": [
+          8,
+          2
+        ],
+        "bf16_bits_exact": true,
+        "invalid_rows_zero": true,
+        "fp64_reference_finite": true,
+        "fp64_max_absolute_error": 0.00762151242729181,
+        "fp64_relative_l2_error": 0.0031647479835062837
+      },
+      {
+        "k": 4096,
+        "kg": 16,
+        "mul_route": false,
+        "skip_zero": false,
+        "scale_strides": [
+          64,
+          2
+        ],
+        "bf16_bits_exact": true,
+        "invalid_rows_zero": true,
+        "fp64_reference_finite": true,
+        "fp64_max_absolute_error": 0.015577410348503573,
+        "fp64_relative_l2_error": 0.003274526803895181
+      },
+      {
+        "k": 4096,
+        "kg": 16,
+        "mul_route": true,
+        "skip_zero": false,
+        "scale_strides": [
+          64,
+          2
+        ],
+        "bf16_bits_exact": true,
+        "invalid_rows_zero": true,
+        "fp64_reference_finite": true,
+        "fp64_max_absolute_error": 0.005700345589821243,
+        "fp64_relative_l2_error": 0.003306224809093689
+      },
+      {
+        "k": 4096,
+        "kg": 16,
+        "mul_route": false,
+        "skip_zero": true,
+        "scale_strides": [
+          64,
+          2
+        ],
+        "bf16_bits_exact": true,
+        "invalid_rows_zero": true,
+        "fp64_reference_finite": true,
+        "fp64_max_absolute_error": 0.014755702061158171,
+        "fp64_relative_l2_error": 0.003145093840281501
+      }
+    ],
+    "negative_control": {
+      "wrong_scale_index_rejected": true,
+      "different_scalar_positions": 16
+    },
+    "gpu_initialized": false
+  },
+  "explicit_target_compile": {
+    "target": "hip/gfx1151/wave32",
+    "gpu_initialized": false,
+    "kernels": [
+      {
+        "variant": "baseline",
+        "n": 1024,
+        "k": 4096,
+        "asm_sha256": "df601e5ef0d3f6126a8d2fb9e6ad1b3836513f7fdb5ca68d165d94b474f84a8a",
+        "valu": 1072,
+        "lds": 58,
+        "global_load": 50,
+        "scratch": 0,
+        "vgpr_count": 102,
+        "sgpr_count": 54,
+        "vgpr_spill_count": 0,
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "salu": 282,
+        "asm_relative_path": "compile/baseline-1024-4096.s"
+      },
+      {
+        "variant": "baseline",
+        "n": 4096,
+        "k": 512,
+        "asm_sha256": "23552408ea49d6a257e5f9b8a664b5bd6c5143a3c508ee5a727d6a29fe36c4d8",
+        "valu": 278,
+        "lds": 16,
+        "global_load": 14,
+        "scratch": 0,
+        "vgpr_count": 58,
+        "sgpr_count": 26,
+        "vgpr_spill_count": 0,
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "salu": 162,
+        "asm_relative_path": "compile/baseline-4096-512.s"
+      },
+      {
+        "variant": "candidate",
+        "n": 1024,
+        "k": 4096,
+        "asm_sha256": "5369960ed9b16828b6bfeeb34d4b57229e8896cc4b1d33be65e87f1757c7ca42",
+        "valu": 990,
+        "lds": 58,
+        "global_load": 50,
+        "scratch": 0,
+        "vgpr_count": 102,
+        "sgpr_count": 38,
+        "vgpr_spill_count": 0,
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "salu": 298,
+        "asm_relative_path": "compile/candidate-1024-4096.s"
+      },
+      {
+        "variant": "candidate",
+        "n": 4096,
+        "k": 512,
+        "asm_sha256": "f3393977df285d6774fef5f8004e8a29af96f766810ba44d476c909932ce98ef",
+        "valu": 265,
+        "lds": 16,
+        "global_load": 14,
+        "scratch": 0,
+        "vgpr_count": 58,
+        "sgpr_count": 26,
+        "vgpr_spill_count": 0,
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "salu": 165,
+        "asm_relative_path": "compile/candidate-4096-512.s"
+      }
+    ],
+    "gate_up_backedge_body_static_instructions": {
+      "baseline": {
+        "valu": 993,
+        "salu": 187,
+        "lds": 57,
+        "global_load": 33,
+        "buffer_load_u8": 16,
+        "buffer_load_b32": 1
+      },
+      "candidate": {
+        "valu": 927,
+        "salu": 202,
+        "lds": 57,
+        "global_load": 33,
+        "buffer_load_u8": 16,
+        "buffer_load_b32": 1
+      }
+    }
+  },
+  "minimum_missing_measurement": [
+    "Native same-input BF16/scale bit checks including exceptional values and wrong-index control",
+    "Warm/precompiled paired event timings for exact installed and candidate gate/up",
+    "Current-source dense/expert dispatch durations and counts to rank full-model opportunity"
+  ],
+  "qualification_not_inferred": [
+    "native numerical equality",
+    "GPU throughput gain",
+    "model quality or cache/replay correctness",
+    "largest remaining causal model bottleneck",
+    "LPDDR hardware ceiling"
+  ],
+  "limits": [
+    "Historical component outputs do not pin execution-time source bytes and are motivation only.",
+    "CPU interpreter equality and explicit-target ISA counts do not prove native generated-code equality.",
+    "Candidate removes VALU instructions but increases SALU instructions; loads, LDS and VGPR count remain unchanged.",
+    "Dense already uses direct scale loads; no new dense arithmetic or tiling change is proposed.",
+    "Legacy down-vector compile is a negative-scope reference only; actual grouped down is unchanged.",
+    "No historical AWQ timing, achieved205GB/s rate or logical byte count is used as a hardware roofline."
+  ]
+}
