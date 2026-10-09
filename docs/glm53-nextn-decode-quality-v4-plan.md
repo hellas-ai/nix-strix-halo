@@ -24,8 +24,13 @@ Use static total capacity196608, memory.83, context131072, chunk1024, cadence1,
 maximum4, PM4=1, shadow minimum M=16, adaptive0, indexer0, 0060off and
 `disable_overlap_schedule=false` (overlap enabled). Record the actual absence or
 values and pinned defaults of WAR, sanitation and original-logprob flags. The
-forced-reference switch is enabled only on plain reference stages. Ordinary
-requests contain no forced custom key; candidate stages have the switch off.
+forced-reference switch stays1 in ordinary plain, ordinary NEXTN and forced
+plain-reference stages. Ordinary requests contain no forced custom key or
+prescribed IDs. The installed-source CPU fixture constructs actual native
+sampling metadata without references and verifies the reference hook returns
+before its plain-only checks; target VERIFY returns before ordinary worker
+sampling. This establishes source feasibility, not flag0/flag1 numerical
+equivalence or equivalence to an older package. Those claims remain unassessed.
 The normal unforced path returns log(softmax) in the ordinary configuration,
 whereas the forced hook captures log-softmax. Both precede top-p filtering;
 small reporting arithmetic differences must remain within the original caps.
@@ -80,6 +85,13 @@ Raw/top-p TV, top1, support and cutoff metrics stay explicit diagnostics unless
 a separately reviewed vector policy is frozen before candidate collection.
 A chosen-ID numeric PASS alone is not distribution equivalence.
 
+The same-runtime normal/forced bridge collected on2026-10-10 failed these fixed
+limits, including forced A/B self-consistency on its newly generated IDs.
+Native NEXTN live qualification remains on hold pending a qualified bridge and
+an explanation or prospective resolution of that reference inconsistency. The
+earlier duplicate-DECODE control remains evidence about its original fixed IDs;
+it does not qualify the new bridge traces.
+
 Initial bounds: startup720s; reset30s each; each score/full collection300s;
 each configuration readback120s; filtered journal collection120s; assessment300s;
 removal360s and production chat600s. The bridge and final reference each comprise
@@ -120,9 +132,15 @@ rounds; C1width4 requires rejection and full3-accepted rounds. Natural sampled
 fixtures that do not exercise a required branch are **incomplete coverage**, not
 permission to substitute greedy or fabricated acceptance.
 
-The existing0038 marker proves sampled actual target C4/width2 inside a numeric
-remote-clock phase bracket; it does not associate every emitted position with a
-round. The separate EAGLE draft-decode graph runner has no0038 marker. Neither
+The existing0038 marker can establish sampled actual target C4/width2 inside a
+separate sampled remote-clock phase bracket; a whole-score bracket containing
+both greedy and sampled requests cannot establish that sampled attribution. A
+prospective coverage-only cohort uses the fixed four sampled prefixes, T1/.95
+and96 outputs per request, bounded120s. It does not alter the310/18 numerical
+positions or select them using acceptance results. Require all-four-rank
+TARGET_VERIFY markers with raw_batch_size4 and raw_num_tokens8; markers remain
+aggregate presence, not an association of every emitted position with a round.
+The separate EAGLE draft-decode graph runner has no0038 marker. Neither
 HTTP histograms nor sampled markers prove every draw's actual batch4, individual
 accepted-node/state-commit mapping, or continuation after each rejection.
 

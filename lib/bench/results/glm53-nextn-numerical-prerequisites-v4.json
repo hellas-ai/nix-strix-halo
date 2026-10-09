@@ -1,0 +1,103 @@
+{
+  "committed_logprob_feasibility": {
+    "cpu_cases": [
+      {
+        "accept_lengths": [
+          3
+        ],
+        "batch_size": 1,
+        "chosen_id_top3_full_vector_positions_equal": true,
+        "nonidentity_selected_rows": true,
+        "padded_rows_consumed": false,
+        "width": 4
+      },
+      {
+        "accept_lengths": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "batch_size": 4,
+        "chosen_id_top3_full_vector_positions_equal": true,
+        "nonidentity_selected_rows": true,
+        "padded_rows_consumed": false,
+        "width": 2
+      }
+    ],
+    "limits": "CPU row mapping only; no actual graph, per-position C4 attribution or state-tensor equality.",
+    "ordinary_position_reconstruction": "HTTP output indexj means the distribution at input_ids+output_ids[:j]. Index0 is EXTEND; later emitted indices are VERIFY in this source path.",
+    "raw_logprob_scope": "At T1, unfiltered target logsoftmax (after enabled sanitation), not q/residual/top-p logprob.",
+    "sampling_law_pass": false,
+    "timing_metadata_case": {
+      "attention_variant": "full",
+      "capture_size_unit": "requests",
+      "captured_key_size": 4,
+      "captured_num_tokens": 8,
+      "captured_tokens_per_request": 2,
+      "forward_mode": "TARGET_VERIFY",
+      "live_context_lengths": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "live_context_max": 13,
+      "lora_variant": "default",
+      "ragged_verify": false,
+      "raw_batch_size": 4,
+      "raw_num_tokens": 8,
+      "stream_index": 0
+    }
+  },
+  "legacy_test_sha256": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+  "live_calls": false,
+  "model_numerical_pass": false,
+  "native_checkpoint": {
+    "archive": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/roofline-audit/checkpoint-headers.json.zst",
+    "archive_sha256": "b12b9a105aedf2a4454ab8768fb7b69bea74b3cbec76254000ceb3da36562b08",
+    "scope": "Archived official target checkpoint metadata, one native MTP head; no external drafter.",
+    "text_config": {
+      "hidden_size": 4096,
+      "model_type": "glm5_next_text",
+      "num_hidden_layers": 45,
+      "num_nextn_predict_layers": 1,
+      "vocab_size": 154880
+    }
+  },
+  "reference_no_key_guard": {
+    "absent_refs_return_before_speculative_draft_checks": true,
+    "actual_native_sampling_info_constructed_without_refs": true,
+    "actual_verify_worker_returns_before_plain_sample": true,
+    "flag_off_equivalence_assessed": false,
+    "forced_key_on_native_request_rejected": true,
+    "global_flag": "1",
+    "old_package_equivalence_assessed": false,
+    "ordinary_custom_params": null
+  },
+  "sampled_law_pass": false,
+  "script_sha256": "a601cda3c3706ea35328977e0d1342973e9e72f537da14d0216b15510793be60",
+  "source": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "source_sha256": {
+    "srt/configs/model_config.py": "85c36b134e3e4a39bce382d9172aa4fe4819f02996d55cbdf779846da4cfb8c8",
+    "srt/layers/logprob_processor.py": "4857665d9286660bd6b5dd3b4c605ee638be0e6d7a0bbfeca7d2e16bda80aa75",
+    "srt/managers/scheduler_components/batch_result_processor.py": "ee4d4a595f769c7063e964b43a033dbe85db14c06ed1df909b2e59a304d65ba2",
+    "srt/managers/tokenizer_manager.py": "562a26cdc052ae7f98a194477e70e0277d41c1d08a18c81f5e0fd02ff48b75c5",
+    "srt/managers/tp_worker.py": "3fd8496b1d7b122bfc30edf9f31b9529e96903fc0da26b7217beb29054044f12",
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+    "srt/model_executor/runner/glm53_graph_timing.py": "5aafc87462aa26e48bcb6d3ef18ca1557da9315ba70d9686e8fc9d5ee2ad9da1",
+    "srt/models/deepseek_nextn.py": "56cf0d2267400050765fe6c870a2b89068bc7e032a24fd493d31da7ffc52d84f",
+    "srt/models/glm5_next_nextn.py": "ae00f0aa187d3f797a011e0691d9540e5a9ad84c350660670fc69ff78a40c153",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+    "srt/sampling/sampling_batch_info.py": "0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d",
+    "srt/speculative/adaptive_spec_params.py": "433229ac088abb2cc9195bd7b52869583db4fcb7788a0a0c3d789b53e36561db",
+    "srt/speculative/eagle_draft_cuda_graph_runner.py": "39bad2b8cf73c577d4c8ea2397253c19011a9070abaf45079422e8b77e921806",
+    "srt/speculative/eagle_utils.py": "576c21c75ca847c59afee6b62c2b7577f4fcca3f37948ed638bb8f97c659b13f",
+    "srt/speculative/eagle_worker_common.py": "c9ce9f0b0e1595c454fbefa74963f82fca147810c35f262fcdf6136d20b0c1f6",
+    "srt/speculative/eagle_worker_v2.py": "668a641e80d77b01317fb98c3d67d336eb5d0490342290fecaa07066b625c8fd",
+    "srt/speculative/spec_info.py": "70b5ad7da7caa65afd07e361dd936c6a13d6093a7eabf3a57e1ed534fbf92840",
+    "srt/speculative/spec_registry.py": "7a0c983c6f51b345cced1fa5848f0f30dd879509ecdce55c642fb4c2ead055cb",
+    "srt/speculative/spec_utils.py": "a1884b812ab9f508d92be0f272a90439afed340b2fcb50e7aad258986bb1adbf"
+  },
+  "status": "PASS_SOURCE_CPU_PREREQUISITES_ONLY"
+}
