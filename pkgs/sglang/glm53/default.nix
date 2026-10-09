@@ -58,6 +58,7 @@
 #   0036       SGLANG_GLM53_MHC_COMBINE_NORM=1 combines the four mHC residual streams in one kernel at 1..32 rows;
 #              fuses the following simple ROCm Triton RMSNorm, retaining the intermediate BF16 rounding
 #   0037       preserve both FP8 NaN codes in the opt-in dense/grouped WMMA conversion; every finite code unchanged
+#   0039       GLM prefill saves absolute radix checkpoints even with the adaptive budget disabled
 #   0040       opt-in MTP verify width per running-request count for NEXTN/EAGLE (SGLANG_GLM53_MTP_VERIFY_WIDTHS="4,4,2,2"):
 #              one static adaptive-spec runtime state per width (steps = width - 1, own draft/verify graphs), KV
 #              reservation and pools at the widest; the DSA k-pool tail accepts a narrower verify
@@ -123,6 +124,7 @@ let
       ./patches/0036-glm53-mhc-combine-norm.patch
       ./patches/0037-glm53-wmma-fp8-nan-carry.patch
       ./patches/0038-glm53-sampled-graph-timing.patch
+      ./patches/0039-glm53-absolute-checkpoint-grid.patch
       ./patches/0040-glm53-mtp-verify-widths.patch
       ./patches/0041-glm53-hip-spec-sampling.patch
       ./patches/0042-glm53-dflash-verify-widths.patch
@@ -161,6 +163,9 @@ base.overrideAttrs (old: {
       "$out/bin/sglang-python" ${../v41/tests/msar-dispatch-cpu.py} "$out"
     ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${./tests/adaptive-prefill-cpu.py} "$out"
+    ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${../../../lib/bench/glm53-checkpoint-grid-cpu.py} \
+      --runtime-root "$out" --expect-corrected
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
       "$out/bin/sglang-python" ${./tests/spec-sampling-cpu.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
