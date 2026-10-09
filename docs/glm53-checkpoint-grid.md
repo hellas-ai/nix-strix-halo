@@ -44,9 +44,9 @@ stays false. The 20 cache-path cases and additional boundary controls preserve
 other model types, test a valid branching override, and reject unsupported
 relative snapshot offsets and off-grid GLM branches.
 
-The patch depends on the source changes in 0020 and remains separate from the
-Nix patch list for parent review. Integrate it after 0020, then add the CPU check
-to package qualification with `--runtime-root "$out" --expect-corrected`.
+The patch depends on the source changes in 0020 and is wired into the runtime
+package after that patch. Package qualification runs the CPU check with
+`--runtime-root "$out" --expect-corrected`.
 GPU snapshot numerics and live per-request metadata remain separate checks.
 
 ## EAGLE/NEXTN constructor qualification

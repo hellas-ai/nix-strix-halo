@@ -1,9 +1,9 @@
 # Opt-in cache-depth geometry
 
 Patch 0060 adds a process-static diagnostic. It is OFF unless
-`SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC=1`. Add the patch separately to the GLM
-runtime patch list; it does not depend on 0039 and changes no cache policy or
-kernel arithmetic. This branch leaves it unwired for parent review.
+`SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC=1`. The GLM runtime package includes the
+patch and runs its CPU qualification during packaging. It does not depend on
+0039 and changes no cache policy or kernel arithmetic.
 
 Each Mamba preparation emits `GLM53_CACHE_DEPTH` before clone, allocation or
 donation. Unified finished/unfinished paths emit another record before the
