@@ -19,13 +19,19 @@ from sglang.kernels.ops.attention.dsa import glm53_sparse_mla as mla
 torch.set_num_threads(1)
 torch.manual_seed(23)
 
-# Every finite E4M3 byte, including signed zero and subnormals. The hardware path assumes finite quantised data.
+# All 256 E4M3 bytes: finite values exact, signed zero preserved, both NaNs propagate.
 codes = torch.arange(256, dtype=torch.uint8)
 finite = (codes & 127) != 127
 x = codes.view(torch.float8_e4m3fn)
-y = dense.widen(x).float() * 256
+y_half = dense.widen(x)
+y = y_half.float() * 256
 assert torch.equal(y[finite], x.float()[finite])
-print('All finite E4M3 codes widen exactly', flush=True)
+assert torch.equal(torch.isnan(y), ~finite)
+assert torch.equal(torch.signbit(y), torch.signbit(x.float()))
+reference_bits = ((codes.to(torch.int16) & 127) << 7) | ((codes.to(torch.int16) & 128) << 8)
+reference_bits = (reference_bits | torch.where(finite, 0, 0x4000)).to(torch.int16)
+assert torch.equal(y_half.view(torch.int16), reference_bits)
+print('All 256 E4M3 half-bit results exact, including signed zero and both NaNs', flush=True)
 
 # Check the GPU-built mapping separately from the projections, including duplicate slots and invalid ids.
 ids = torch.arange(256, dtype=torch.int32).reshape(32, 8) % 12
