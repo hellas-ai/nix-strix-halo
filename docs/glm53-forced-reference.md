@@ -33,6 +33,24 @@ The parent invokes the following only while it holds an inherited exclusive
 cluster lock on FD9. The driver verifies the lock, strict initial idle, private
 rank/arm/bootstrap sources and all frozen hashes before mutation:
 
+Root also reviewed a separate [outer parent](../lib/bench/glm53-forced-reference-parent.py).
+It acquires the actual exclusive lease and invokes the immutable driver in the
+same process. Its additional checks independently attempt all four final
+snapshots, compare complete benign drop-in path/hash lists and boot IDs, and
+require strict idle and zero owned cleanup. The driver alone checks production
+active/99 absence and boots but does not compare benign drop-ins. The
+[outer-parent review](../lib/bench/results/glm53-forced-reference-parent-extra-v1-root-review-2026-10-10.json)
+records all 35 reference and 23 helper pins, identical reviewed restoration code,
+and independent CPU lease/failure controls. No live reference has run.
+
+The root-owned entry is:
+
+```sh
+python3 -B lib/bench/glm53-forced-reference-parent.py
+```
+
+The lower-level driver entry, with FD9 already holding the lease, is:
+
 ```sh
 B=/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-reference-arm-v1
 G=/mnt/Home/src/nixos-config/artifacts/glm53-campaign
