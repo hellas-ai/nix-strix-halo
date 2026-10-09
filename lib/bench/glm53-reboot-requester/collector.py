@@ -53,29 +53,32 @@ def boot_id():
     return value
 
 
-def scalar(raw, signature):
+def scalar(raw, signature, property_reply=False):
     value = json.loads(raw)
     if set(value) != {'type', 'data'} or value['type'] != signature:
         raise ValueError('Unexpected typed bus response')
     data = value['data']
     maximum = U64 if signature == 't' else (1 << 32) - 1
-    if (not isinstance(data, list) or len(data) != 1 or
-            type(data[0]) is not int or not 0 <= data[0] <= maximum):
+    if not property_reply:
+        if not isinstance(data, list) or len(data) != 1:
+            raise ValueError('Unexpected call response arity')
+        data = data[0]
+    if type(data) is not int or not 0 <= data <= maximum:
         raise ValueError('Unexpected scalar bus response')
-    return data[0]
+    return data
 
 
 def match_rules():
     rules = []
     for member in ('Reboot', 'RebootWithFlags'):
-        rules.append(f"type='method_call',interface='{LOGIN}',member='{member}',path='/org/freedesktop/login1'")
+        rules.append(f"type='method_call',destination='org.freedesktop.login1',interface='{LOGIN}',member='{member}',path='/org/freedesktop/login1'")
     for kind in ('reboot', 'soft-reboot', 'kexec', 'halt', 'poweroff'):
-        rules.append(f"type='method_call',interface='{LOGIN}',member='ScheduleShutdown',path='/org/freedesktop/login1',arg0='{kind}'")
-    rules.append(f"type='method_call',interface='{MANAGER}',member='Reboot',path='/org/freedesktop/systemd1'")
+        rules.append(f"type='method_call',destination='org.freedesktop.login1',interface='{LOGIN}',member='ScheduleShutdown',path='/org/freedesktop/login1',arg0='{kind}'")
+    rules.append(f"type='method_call',destination='org.freedesktop.systemd1',interface='{MANAGER}',member='Reboot',path='/org/freedesktop/systemd1'")
     for member in ('StartUnit', 'StartUnitWithFlags', 'StartUnitReplace'):
         argument = 'arg1' if member == 'StartUnitReplace' else 'arg0'
         for unit in UNITS:
-            rules.append(f"type='method_call',interface='{MANAGER}',member='{member}',path='/org/freedesktop/systemd1',{argument}='{unit}'")
+            rules.append(f"type='method_call',destination='org.freedesktop.systemd1',interface='{MANAGER}',member='{member}',path='/org/freedesktop/systemd1',{argument}='{unit}'")
     return rules
 
 
@@ -93,7 +96,8 @@ def classify(raw):
         if not isinstance(data, list):
             return unknown(raw), None
         unit = None
-        if interface == LOGIN and path == '/org/freedesktop/login1':
+        if (interface == LOGIN and path == '/org/freedesktop/login1' and
+                row.get('destination') == 'org.freedesktop.login1'):
             if member == 'Reboot':
                 valid = signature == 'b' and len(data) == 1 and type(data[0]) is bool
             elif member == 'RebootWithFlags':
@@ -106,7 +110,8 @@ def classify(raw):
                     unit = data[0] + '.target'
             else:
                 valid = False
-        elif interface == MANAGER and path == '/org/freedesktop/systemd1':
+        elif (interface == MANAGER and path == '/org/freedesktop/systemd1' and
+                row.get('destination') == 'org.freedesktop.systemd1'):
             if member == 'Reboot':
                 valid = signature == '' and data == []
             elif member == 'StartUnit':
@@ -255,7 +260,7 @@ class Collector:
                      'bytes': size[0], 'child_exit': code})
             if code != 0 or size[0] > MAX_LINE:
                 raise ValueError('Typed query failed')
-            value = scalar(raw, signature)
+            value = scalar(raw, signature, property_reply=arguments[0] == 'get-property')
             return value
         finally:
             child.close()
@@ -320,6 +325,21 @@ def readiness_from_child(raw, ancillary, owner, process):
             return (pid == owner['pid'] and uid == os.geteuid() and gid == os.getegid() and
                     current is not None and current['birth'] == owner['birth'])
     return False
+
+
+def aggregate_cleanup(ownership):
+    known = ownership.diagnostic_known
+    if known:
+        anchor = min(known, key=known.get)
+        receipt = dict(ownership.cleanup(anchor, known, adopt=True))
+    else:
+        receipt = {'status': 'PASS', 'remaining_owned_descendants': []}
+    # The historical anchor may already be reaped; only individual child
+    # receipts can assert their WNOWAIT reservation through cleanup.
+    receipt.pop('leader_reserved_until_cleanup', None)
+    receipt['scope'] = 'aggregate prior birth identities and this controllers adopted children'
+    receipt['anchor_reservation_claim'] = 'NOT_ASSERTED'
+    return receipt
 
 
 def monitor(collector):
@@ -447,12 +467,7 @@ def main():
         for signum in (signal.SIGTERM, signal.SIGINT):
             signal.signal(signum, signal.SIG_IGN)
         try:
-            known = ownership.diagnostic_known
-            if known:
-                anchor = min(known, key=known.get)
-                cleanup = ownership.cleanup(anchor, known, adopt=True)
-            else:
-                cleanup = {'status': 'PASS', 'remaining_owned_descendants': []}
+            cleanup = aggregate_cleanup(ownership)
             durable(args.out / 'all-owned-cleanup.json', cleanup)
         except BaseException as error:
             result['status'] = 'FAIL'

@@ -11,6 +11,10 @@ UINT64_MAX is the special infinity/default value. The source configuration has
 a 15-second fleet default overridden by 60 seconds for these machines, but that
 does not attest the deployed configuration.
 
+The exact busctl source distinguishes property variants (`data` is a scalar)
+from method replies (`data` is an argument array). The parser enforces each
+operation's shape rather than accepting both representations interchangeably.
+
 The root reviewer can independently run that mode after approving the pinned
 binary and helper. A node invocation has this shape; substitute an approved
 absolute Python/helper path, node's actual busctl SHA256, hostname, and a new
@@ -68,6 +72,8 @@ The system-bus observation has explicit blind spots:
 - Local root manager clients can connect directly to `/run/systemd/private`.
   A system-bus monitor cannot see this. Ordinary systemctl reboot first tries
   login1, while force/fallback routes can use the private manager socket.
+- The narrow match rules use the approved well-known destinations. Calls sent
+  directly to a unique destination name are outside this observation scope.
 - PID1 SIGRTMIN+5 starts reboot.target; +15 selects immediate reboot. +3/+4/+6/+7
   and +13/+14/+16/+17 select halt/poweroff/kexec/soft-reboot variants. SIGINT can
   invoke the Ctrl-Alt-Del policy. These routes do not need a system-bus request.

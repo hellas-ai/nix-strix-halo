@@ -2,7 +2,7 @@
   "schema": 1,
   "scope": "source-only prospective requester/current watchdog CPU diagnostic",
   "executed_live_bus_SSH_GPU_tracing_install_services_API_signals": false,
-  "cpu_tests": "17 pure parser/identity/current inspection actual-method/source checks; no subprocesses or signals",
+  "cpu_tests": "20 pure parser/identity/current inspection actual-method/source checks; no subprocesses or signals",
   "source_pins": [
     {
       "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/busctl/busctl.c",
@@ -25,6 +25,18 @@
           "lines": [
             1323
           ]
+        },
+        {
+          "anchor": "bus_message_dump(reply, SD_BUS_MESSAGE_DUMP_SUBTREE_ONLY)",
+          "lines": [
+            1940
+          ]
+        },
+        {
+          "anchor": "bus_message_dump(reply, /* flags= */ 0)",
+          "lines": [
+            1859
+          ]
         }
       ]
     },
@@ -42,6 +54,30 @@
           "anchor": "SD_JSON_BUILD_PAIR_VARIANT(\"payload\", v)",
           "lines": [
             369
+          ]
+        },
+        {
+          "anchor": "static int json_transform_variant(",
+          "lines": [
+            46
+          ]
+        },
+        {
+          "anchor": "SD_JSON_BUILD_PAIR_VARIANT(\"data\", value)",
+          "lines": [
+            61
+          ]
+        },
+        {
+          "anchor": "static int json_transform_message(",
+          "lines": [
+            301
+          ]
+        },
+        {
+          "anchor": "SD_JSON_BUILD_PAIR_VARIANT(\"data\", v)",
+          "lines": [
+            316
           ]
         }
       ]
@@ -235,11 +271,14 @@
   },
   "files": {
     "BPF-PROPOSAL.md": "13725143b7a94dd646b83adf60019d47b960ef7697f1fee2d0f4e153d68956f5",
-    "README.md": "f2c211514b3578c2a01c382d7527f03e73dd558c0056b565efe1f4951122a7d0",
-    "collector.py": "93fcc6cd787875702c00be69332af45b861b7031c85d634e7c55260d86a44da3",
+    "README.md": "8e64828bd94b2ecbcab6be3876f731155a88dcbc68c2a8fd8a6c776631b94094",
+    "collector.py": "07e04b213e012e836f48992c64d8f2ef420ad35199bbd3a01b15a9c78eff02cb",
     "owned-process.py": "bd52ce852f4c08890b5f21f5069fcbc0f021d21cfa444c55d3ad2390cc89107e",
-    "test-collector.py": "90de2675265af3809a1f16cdb7a96d178d945fd6c775300b9b49ff3d92027dc1"
+    "test-collector.py": "17ea19c60071f7192b81f5acfa933b5abbb383ad1ef36c2a3e04c607c239940a",
+    "fixtures/busctl-261-json.json": "349c9bfef66f253bb0e6cebca319dbf112141cca5b9dfcd82c1b9c60c5dd1f9b"
   },
   "deployed_node_binary_BTF_tracepoint_permissions": "UNASSESSED",
-  "no_cause_or_hardware_watchdog_claim": true
+  "no_cause_or_hardware_watchdog_claim": true,
+  "supersedes_commit": "567375dc",
+  "superseded_preparation_retained": true
 }

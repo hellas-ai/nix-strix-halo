@@ -1,0 +1,15 @@
+{
+  "provenance": "Source-derived synthetic protocol fixtures, not captured bus traffic",
+  "property": {
+    "operation": "get-property",
+    "producer": "busctl.c:verb_get_property -> bus_message_dump(SD_BUS_MESSAGE_DUMP_SUBTREE_ONLY) -> bus-dump-json.c:json_transform_variant",
+    "reply": {"type": "t", "data": 60000000},
+    "expected": 60000000
+  },
+  "method": {
+    "operation": "call",
+    "producer": "busctl.c:verb_call -> bus_message_dump(flags=0) -> bus-dump-json.c:json_transform_message",
+    "reply": {"type": "u", "data": [42]},
+    "expected": 42
+  }
+}

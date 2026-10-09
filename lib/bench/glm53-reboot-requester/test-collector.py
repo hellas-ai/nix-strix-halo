@@ -7,6 +7,7 @@ import os
 import socket
 import struct
 import tempfile
+from types import SimpleNamespace
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -18,6 +19,7 @@ c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
 
 def message(interface=c.LOGIN, member='RebootWithFlags', payload=None):
     return {'type': 'method_call', 'sender': ':1.42', 'interface': interface,
+            'destination': 'org.freedesktop.login1' if interface == c.LOGIN else 'org.freedesktop.systemd1',
             'member': member,
             'path': '/org/freedesktop/login1' if interface == c.LOGIN else '/org/freedesktop/systemd1',
             'timestamp-realtime': 1234567,
@@ -63,6 +65,7 @@ class FilterTests(unittest.TestCase):
         variants = [message(c.MANAGER, 'StartUnit', {'type': 'ss', 'data': ['SECRET.service', 'replace']}),
                     message(member='Reboot', payload={'type': 'b', 'data': [1]}),
                     dict(message(), path='/wrong'), dict(message(), sender='SECRET'),
+                    dict(message(), destination='org.example.SECRET'),
                     dict(message(), **{'timestamp-realtime': True}),
                     dict(message(), type='method_return')]
         for row in variants:
@@ -87,6 +90,16 @@ class FilterTests(unittest.TestCase):
         for raw in (b'{"type":"u","data":[1]}', b'{"type":"t","data":[1,2]}'):
             with self.assertRaises(ValueError):
                 c.scalar(raw, 't')
+
+    def test_property_subtree_scalar_is_distinct_from_method_array(self):
+        self.assertEqual(c.scalar(b'{"type":"t","data":60000000}', 't', property_reply=True), 60000000)
+        self.assertEqual(c.scalar(b'{"type":"u","data":[42]}', 'u'), 42)
+        for raw in (b'{"type":"t","data":[60000000]}', b'{"type":"t","data":true}',
+                    b'{"type":"t","data":-1}', b'{"type":"t","data":"SECRET"}'):
+            with self.assertRaises(ValueError):
+                c.scalar(raw, 't', property_reply=True)
+        with self.assertRaises(ValueError):
+            c.scalar(b'{"type":"u","data":42}', 'u')
 
     def test_rules_restrict_to_calls_and_known_units(self):
         rules = c.match_rules()
@@ -135,6 +148,29 @@ class IdentityTests(unittest.TestCase):
 
 
 class SourceAndInspectionTests(unittest.TestCase):
+    def test_actual_query_method_selects_source_derived_reply_shape(self):
+        fixtures = json.loads((HERE / 'fixtures/busctl-261-json.json').read_text())
+        for name, arguments, signature in [('property', ['get-property', 'fixed'], 't'),
+                                            ('method', ['call', 'fixed'], 'u')]:
+            raw = json.dumps(fixtures[name]['reply']).encode()
+            closed = []
+            class FakeOwned:
+                def __init__(self, argv, env, out, name, ownership, stdout):
+                    self.threads = []
+                    stdout(raw)
+                def peek(self):
+                    return 0
+                def close(self):
+                    closed.append(True)
+            with tempfile.TemporaryDirectory() as out:
+                args = SimpleNamespace(busctl=Path('/pinned/busctl'), out=Path(out))
+                collector = c.Collector(args, None)
+                with patch.object(c, 'Owned', FakeOwned):
+                    self.assertEqual(collector.call(arguments, signature), fixtures[name]['expected'])
+                self.assertEqual(closed, [True])
+                saved = json.loads((Path(out) / 'query-1-response.json').read_text())
+                self.assertNotIn('data', saved)
+
     def test_current_watchdog_actual_method_typed_values_and_boot(self):
         with tempfile.TemporaryDirectory() as out:
             args = type('Args', (), {'busctl': Path('/pinned/busctl'), 'out': Path(out)})()
@@ -179,6 +215,18 @@ class SourceAndInspectionTests(unittest.TestCase):
 
     def test_source_copy_ownership_reuse(self):
         self.assertEqual(c.digest((HERE / 'owned-process.py').read_bytes()), 'bd52ce852f4c08890b5f21f5069fcbc0f021d21cfa444c55d3ad2390cc89107e')
+
+    def test_aggregate_receipt_does_not_claim_reaped_anchor_reserved(self):
+        calls = []
+        def cleanup(anchor, known, adopt):
+            calls.append((anchor, dict(known), adopt))
+            return {'status': 'PASS', 'remaining_owned_descendants': [], 'leader_reserved_until_cleanup': True}
+        ownership = SimpleNamespace(diagnostic_known={123: 500, 456: 600}, cleanup=cleanup)
+        receipt = c.aggregate_cleanup(ownership)
+        self.assertEqual(calls, [(123, {123: 500, 456: 600}, True)])
+        self.assertNotIn('leader_reserved_until_cleanup', receipt)
+        self.assertEqual(receipt['anchor_reservation_claim'], 'NOT_ASSERTED')
+        self.assertEqual(receipt['remaining_owned_descendants'], [])
 
 
 if __name__ == '__main__':
