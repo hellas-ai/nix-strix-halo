@@ -1,0 +1,125 @@
+{
+  "schema": "GLM53_FP8_CAPTURED_EVENT_PREPARATION_V1",
+  "status": "FROZEN_SOURCE_AND_35_CPU_TESTS_PASS_GPU_NOT_RUN",
+  "source_only": true,
+  "live_actions": false,
+  "frozen_bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-graph-fixture-v1",
+  "manifest_sha256": "f591d8e106b7140fd80303577a67ed4f157b56500d267412e98d4c0902c4f628",
+  "frozen_source_receipt_files": 17,
+  "inventory": {
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+    "cpu.json": "8b7c5d99c1dd9b5a578e10b67c102de329665a649129df53a3718b53a4e25a93",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "parent-arm.py": "57d9fd062d6c8812bf3090e26f0379b76a57d92745e581b743434babd29b5b26",
+    "pinned-torch-order-test-source.py": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799",
+    "plan.json": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+    "qualification-cpu.json": "448451dd5a92d7657b04203b7321130887a583e8bf3f78cfa13f6647ed6b1f6b",
+    "remote-guardian.py": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+    "remote-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "source-reuse-audit.py": "8d110bfec5e8055f8ed24d037af3d47a4ec81ba61f4302764bb16a725dcbd91e",
+    "source-review.json": "25aeaf56f56e0f5b8d1e3cd3ebd19bf1cccd9dcc90cb487242d053f5f1d7b39d",
+    "test-graph.py": "9449bc6f085f28d18a64a5740c1a5347b006ec32593d2f44cd560d6073dda1f5",
+    "test-native.py": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf",
+    "test-parent-guardian.py": "2400e611b992274e444c7017578c65f69c2df3b04b5eac1accc44b2a897e81ec",
+    "test-results.json": "8d5aa8df78a5ce06dda7cf4c57199de588d480c1ca555f8188c4e18872aa1819"
+  },
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "origin_manifest_sha256": "06812b6437367cab7dafc5d6a4494746167b57ae2b54cf3121848b7d11ccf554",
+  "unchanged_numerical_sources": {
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+    "pinned-torch-order-test-source.py": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799"
+  },
+  "unchanged_ownership_functions": {
+    "parent-arm.py:BoundedLog": "a93735943407966016985a8604e8aceeed89b070aac61465e18187c9b188182d",
+    "parent-arm.py:BoundedWriter": "8f8203e33715cb14f0d86359ad807aa740b9f91ad9c25e212a68c66e25e652d7",
+    "parent-arm.py:local_ownership": "72df72ff820099fdf904ce71050583d4925ec2d5c57702ca4528cb679ed5ace4",
+    "parent-arm.py:run_owned": "d081aecaad64adb8420e738b3f5a0acea8a7fbaa751f8af6c1e1fbd414885dde",
+    "parent-arm.py:run": "6535d7f64c0fcaa2407c6f7a7dc00b3810eb63e8cc8dc081f4347a57906f24fc",
+    "parent-arm.py:lock_attested": "3fd5229d8917196c6e25cd97d2fa820275fff69ddb560fd699c34e4f9ea6d57d",
+    "parent-arm.py:idle": "056e9a152239b8ad15acdcd38e878f7dee129f39bb012f88f346f531f482648e",
+    "parent-arm.py:wait_idle": "963526c38268a8203f2cb5425d8162c5ab140aa2b1005e136744b31d7d9e53f9",
+    "parent-arm.py:snapshot": "8cc6ba6ae6deffa211eb4d57f2397c5592627ad7dd4cc49bc171c974e3b1918c",
+    "parent-arm.py:chat42": "1a2b9d95c8803bc8eb18a7bc230d4a34edba1afd6889beac9c12c723c673184f",
+    "remote-guardian.py:process": "e7daeeb6e2fa1408f115c40b332fc35b405c92597492e38cca4aeb9f48d783d2",
+    "remote-guardian.py:enable_subreaper": "80a84fe2181a51d29726256413d0a45776a2c4921f2fce490b5ef1394333b1a4",
+    "remote-guardian.py:scan": "435d475cfad29b903f5a7780d45914b4af3c00a59e5827d14b96957eb513e756",
+    "remote-guardian.py:signal_exact": "2f7f2881cb1057aced02e939a53ac24a04ba27a37f80be5c22d7b2217c87ab46",
+    "remote-guardian.py:cleanup": "6a37fd300a2094f628bc6193a3b053ce9457b18575dda1293cf67811f07f8c81",
+    "remote-guardian.py:launch": "272a84b396937c906586253fac97d624cada0dcaac54343bee03e8c81d7ffc63",
+    "remote-guardian.py:stop_owned": "aa5c7a489946245dfaa880f4d0989157ac42be09b66f3b61dc7ead81ab63c2f3",
+    "remote-guardian.py:main": "889e63e083006bb1a5b84be4243ad6c5db6c1358553e2fad5103f4647d90af09"
+  },
+  "tests": {
+    "test-graph.py": 11,
+    "test-native.py": 7,
+    "test-parent-guardian.py": 17
+  },
+  "qualifications": {
+    "schema": "GLM53_FP8_CAPTURED_EVENT_CPU_QUALIFICATION_V1",
+    "status": "CPU_SOURCE_AND_35_TESTS_PASS",
+    "GPU_status": "NOT_RUN",
+    "live_actions": false,
+    "origin_manifest_sha256": "06812b6437367cab7dafc5d6a4494746167b57ae2b54cf3121848b7d11ccf554",
+    "CPU_source_sha256": "8b7c5d99c1dd9b5a578e10b67c102de329665a649129df53a3718b53a4e25a93",
+    "test_results_sha256": "8d5aa8df78a5ce06dda7cf4c57199de588d480c1ca555f8188c4e18872aa1819",
+    "source_review_sha256": "25aeaf56f56e0f5b8d1e3cd3ebd19bf1cccd9dcc90cb487242d053f5f1d7b39d",
+    "numerical_helper_sha256": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "numerical_cases_unchanged": 47,
+    "tests": {
+      "test-graph.py": 11,
+      "test-native.py": 7,
+      "test-parent-guardian.py": 17
+    },
+    "actual_captured_timestamp_support": "UNMEASURED",
+    "actual_memory_bytes": "UNMEASURED",
+    "bounds": {
+      "fixture_seconds": 600,
+      "guardian_seconds": 630,
+      "parent_seconds": 660,
+      "max_allocated_bytes_exclusive": 1073741824,
+      "max_reserved_bytes_exclusive": 1073741824
+    },
+    "numerical_gates": [
+      "Exact finite/non-NaN BF16/FP32 bits and matching NaN positions, payload changes reported",
+      "37 scale-edge cases,8 projections,2 changed-input/scale graph replays",
+      "Wrong scale-index rejection and output canaries"
+    ],
+    "graph_gates": [
+      "Actual retained event handles and two explicit EventRecord nodes",
+      "Exact linear zero/one/four kernel chains; extra/missing/disconnected/cyclic nodes reject",
+      "External timing events initialized before capture and retained with graph",
+      "Completed replay/query/elapsed before any next replay overwrites events",
+      "Output sentinel must be overwritten with exact result",
+      "Unsupported API, stale or nonfinite/nonpositive work intervals reject with capped local reason"
+    ],
+    "wrapper_gates": [
+      "Preexisting EX lease required; SH/unheld/foreign-holder reject without upgrade",
+      "Exact manifest source inventory; exclude unsealed generated caches",
+      "Explicit remote PYTHONDONTWRITEBYTECODE=1",
+      "Strict7-key authoritative idle gates",
+      "Same4 positive PID/birth/boot/dropin maps and exact untrimmed42",
+      "Durable preexec owner receipts, subreaper, WNOWAIT leader reservation, zero escaped descendants",
+      "Independent final health/identity/idle checks even failed fixture"
+    ],
+    "scope": [
+      "Raw captured event-node elapsed and empty/four-launch controls without subtraction",
+      "Graph/event/device scheduling remains included; not isolated kernel busy time",
+      "Synthetic64-expert routes, fixed M1/2/4/8 and N1024/K4096/topk8",
+      "No full model throughput/quality or physical roofline claim",
+      "Other external CLI and hardware/reboot activity remains allowed"
+    ]
+  },
+  "parent_ready_command": "PYTHONDONTWRITEBYTECODE=1 flock -n /mnt/Home/src/nixos-config/artifacts/glm53-campaign/cluster.lock python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-graph-fixture-v1/parent-arm.py --campaign-lock-held --label codex-fp8-scale-graph-v1",
+  "root_only_execution": true,
+  "actual_captured_event_support": "UNMEASURED",
+  "actual_fixture_memory": "UNMEASURED",
+  "full_model_quality": "UNASSESSED",
+  "roofline": "UNASSESSED",
+  "old_v5_preserved": true,
+  "scope": "Per-route gate/up component only; raw captured external-event intervals retain graph/event/device scheduling overhead. Empty/four controls are never subtracted."
+}

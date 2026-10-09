@@ -1,0 +1,21 @@
+# FP8 scale-gather captured-event control
+
+The separate v1 fixture is prepared and frozen with 35 CPU tests passing. It has not run on GPU. Its 17 sealed source/receipt files and manifest live at `/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-graph-fixture-v1`. The manifest SHA256 is `f591d8e106b7140fd80303577a67ed4f157b56500d267412e98d4c0902c4f628`. [The preparation receipt](../lib/bench/results/glm53-fp8-scale-graph-fixture-v1-preparation.json) pins the complete inventory and source reuse.
+
+The [native v5 run](glm53-fp8-scale-native-fixture.md) found routing-dependent eager-launch intervals. Those intervals can contain host enqueue gaps. This control captures explicit `external=True` start and end events around the component launches. The pinned Torch/HIP sources support that API; actual GPU support remains conditional. Before replay, the fixture queries the actual HIP graph and requires two EventRecord nodes with the retained event handles, zero/one/four kernel nodes, and exactly the linear start→kernels→end dependencies. Missing or extra nodes, disconnected chains, wrong handles and unsupported API statuses reject the timing lane.
+
+Every replay completes and passes both event queries before its elapsed time is read. No subsequent replay can overwrite those event timestamps before the read. Events are initialized before capture and retained alongside the explicitly instantiated graph. A separate check replaces each captured job's output with NaNs and requires replay to overwrite it with the exact expected result. Stale prior-window timestamps, nonfinite values, nonpositive work intervals and an absent zero/one/four workload response also reject support. Rejection records a bounded, locally constructed reason; generic exception contents are omitted from that field.
+
+The original v5 numerical helper, plan, baseline and candidate bytes are unchanged. Its 47 comparisons still require exact non-NaN BF16/FP32 bits and identical NaN positions; NaN payload differences are reported. This preserves 37 scale-edge cases, eight projections and two graph replays with changed inputs/scales, plus wrong-index rejection and canaries. No arithmetic flags, installed package patches, launch defaults or numerical tolerances change.
+
+The timing geometry remains M=1/2/4/8, N=1024, K=4096, top-k=8 and 64 synthetic experts. Each routing/cache group records 16 alternating AB/BA pairs, four AA pairs and four empty-event controls. Empty-event and four-launch measurements remain raw; there is no automatic subtraction. Captured elapsed still includes graph/event/device scheduling and is not isolated kernel busy time. The 256MiB pressure lane does not establish a physical DRAM boundary. This fixture makes no full-model quality, serving-throughput, official288-expert route-frequency or roofline claim.
+
+The parent retains the reviewed preexisting EX-lock proof, seven-key authoritative idle gates, four service PID/birth/boot/drop-in identities, independent final checks and exact untrimmed `42` health response. It verifies the exact manifest inventory, stages only sealed files, and ignores unsealed generated caches. The detached guardian explicitly sets `PYTHONDONTWRITEBYTECODE=1` before fixture exec, preserves the fsynced preexec ownership gate, adopts escaped children, reserves the leader through cleanup and requires zero owned descendants. The fixture/guardian/SSH deadlines remain 600/630/660 seconds; measured Torch allocated and reserved peaks must each remain below 1GiB. Other CLI and hardware activity is allowed, so paired noise and identity checks remain necessary.
+
+Only the root agent may run the prepared command after the current model arm restores production, with a fresh label/output directory:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 flock -n /mnt/Home/src/nixos-config/artifacts/glm53-campaign/cluster.lock python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-graph-fixture-v1/parent-arm.py --campaign-lock-held --label codex-fp8-scale-graph-v1
+```
+
+Exit3 means captured-event support rejected and requires reviewing `gpu.json`; it is not a timing PASS. Empty controls and paired control noise must accompany any later component comparison. Prior frozen bundles and completed native v5 evidence remain unchanged.
