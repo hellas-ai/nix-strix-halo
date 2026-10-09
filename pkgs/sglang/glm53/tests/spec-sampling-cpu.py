@@ -76,6 +76,12 @@ reference = torch.zeros_like(p).scatter_(1, order.long(), weights / weights.sum(
 torch.testing.assert_close(p, reference)
 assert torch.all(p[8:].amax(-1) == 1)
 
+sys.modules["sglang.srt.speculative.eagle_utils"] = SimpleNamespace(_glm53_hip_chain_target_probs=target)
+dflash = functions("srt/speculative/dflash_utils.py", ["build_dflash_verify_target_probs"],
+                   {"torch": torch, "Any": object, "Optional": Optional, "is_hip": lambda: True})
+torch.testing.assert_close(dflash["build_dflash_verify_target_probs"](
+    next_token_logits=logits, sampling_info=si, draft_token_num=width, bs=3), p.view(3, width, -1))
+
 # Run the actual Triton kernel on CPU. Analytically integrate its first output
 # over every draft choice and accept/reject branch; the result must be p.
 file = root / "kernels/ops/speculative/reject_sampling.py"

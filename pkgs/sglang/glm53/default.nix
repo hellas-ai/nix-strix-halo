@@ -43,6 +43,8 @@
 #              attention backend and graph set (KV reservation stays at the block)
 #   0043       graph sampling metadata stays on the graph device; sampled NEXTN proposals agree across HIP TP
 #              ranks before each forward, including the first proposal after prefill
+#   0044       DFlash HIP proposals agree before target verification; HIP target sampling matches the ordinary
+#              sampler's filters, with exact point-mass chain sampling for DFlash drafters without a selector
 let
   basePatches =
     let
@@ -73,6 +75,7 @@ let
       ./patches/0041-glm53-hip-spec-sampling.patch
       ./patches/0042-glm53-dflash-verify-widths.patch
       ./patches/0043-glm53-sampled-draft-graph-tp.patch
+      ./patches/0044-glm53-dflash-hip-sampling-tp.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
