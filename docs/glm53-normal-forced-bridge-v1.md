@@ -1,4 +1,22 @@
-# Prospective same-runtime ordinary versus forced DECODE bridge
+# Same-runtime ordinary versus forced DECODE bridge v1
+
+The completed `codex-normal-forced-bridge-v1` run failed its unchanged numerical
+limits. Production restoration finished at 23:35:42.325 UTC on October 9, 2026,
+with all independent final health checks passing. The
+[restored failure archive](../lib/bench/results/glm53-normal-forced-bridge-restored-failure-v1.json)
+binds 89 sealed files, 59 frozen source files, exact inner/outer receipt hashes,
+all 18 inner and eight outer zero-descendant cleanup pairs, unchanged four boots
+and benign drop-ins, and root's fresh assessment recomputation.
+
+Ordinary versus forced score differences reached .707530/.649518 for A/B;
+the forced A/B difference itself reached .707530. Full-trace chosen-ID maxima
+were .336877/.295775, with forced A/B .242271. These exceed the fixed .002 limit;
+the .0005 mean-NLL limit and original .02/.005 caps were not widened. Both C1
+score requests and the first request in each C4 group replayed exactly; the
+other three C4 requests first differed at EXTEND position0. The numerical
+failure therefore does not isolate an ordinary-request effect. Its cause is
+unassigned, and NEXTN live qualification remains on hold. The earlier exact
+duplicate-DECODE control retains its narrower qualification on its original IDs.
 
 This separate protocol compares ordinary plain generation with two prescribed
 replays of its newly generated IDs. It uses the existing zm7/fz2 package and
