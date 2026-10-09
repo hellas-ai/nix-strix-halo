@@ -64,3 +64,18 @@ state and the same four boot IDs, and checks every owned process cleanup.
 Failure to restore is a separate failing receipt. The frozen source must also
 match after the arm. The package and driver CPU checks passed without HTTP,
 GPU, SSH or service operations; the live reference has not run.
+
+The local numerical-position audit is reproducible with:
+
+```sh
+python3 -B lib/bench/glm53-numerical-reference-audit.py --out /tmp/glm53-reference-audit.json
+```
+
+[Its receipt](../lib/bench/results/glm53-numerical-reference-audit-2026-10-09.json)
+binds the extra numeric-control parent reviewed source, all frozen inventories,
+the original trace/replay hashes, 36 finite normalized full vectors, and actual
+installed-source cold/warm position checks on both runtime pins. The original
+numeric control remains INCONCLUSIVE. A numerical-control PASS calibrates the
+own-generation suffix replay only; common-original and full-vector TV/support
+results are diagnostics. `mean_nll_delta` is NLL of the first trace minus NLL of
+the second reference. No result in this audit establishes a sampling-law PASS.

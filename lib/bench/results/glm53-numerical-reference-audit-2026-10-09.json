@@ -1,0 +1,150 @@
+{
+  "archived_replay_sha256": {
+    "full-self-replay.json": "b89097b520985c2b47a711bf45b9dea85567da79f5a6e34096659ae1886a8181",
+    "score-self-replay.json": "865063396b2bf38f726b3c725eac365ace263a193e2e950f65a43382064f769d"
+  },
+  "audit_script_sha256": "d61f12656806b02065ec068e94f68ee97a18505addeac3108f36f343ac402984",
+  "bundles": {
+    "forced-reference-arm-v1": {
+      "manifest_sha256": "f2ab4b1c3d4d09686a0d72bcebe55932b3295a7f3879f79455f9c06f29720165",
+      "verified_files": 35
+    },
+    "numeric-control-pm4-off-v2": {
+      "manifest_sha256": "42caa9c243ee643472ec85ba9eb1b5976a06f918e9eda9de4bff5febf9bd289b",
+      "verified_files": 32
+    },
+    "numeric-control-shadow-off-v2": {
+      "manifest_sha256": "e8b54c39dc212652731fdd910956eebd1b2e5227218dbd0b8b5970adac228b6f",
+      "verified_files": 32
+    }
+  },
+  "candidate_quality_pass_claimed": false,
+  "control_policy": {
+    "absolute_cap": 0.02,
+    "absolute_floor": 0.002,
+    "common_original": "Uses the same archived output IDs across configurations. Historical-generation versus current-prefill is diagnostic; comparing old and new common-prefix prefill probes separately avoids changed generated IDs.",
+    "forced_reference": "Every original output ID is prescribed after raw logsoftmax, with all-rank EXTEND0/DECODE position evidence. Structural coverage is not a numeric or sampled-law PASS.",
+    "full_tv_support": "Diagnostic and independently reviewed; outside PASS_NUMERIC_CONTROL.",
+    "max_abs_self_mean_nll_for_noninconclusive": 0.002495,
+    "max_self_control_error_for_noninconclusive": 0.009995,
+    "mean_cap": 0.005,
+    "mean_floor": 0.0005,
+    "own_generation_control": "Calibrates own generated trace versus its serial suffix replay; output IDs may differ between unseeded arms.",
+    "thresholds_widened": false
+  },
+  "extra_parent_review": {
+    "conclusion": "No source launch blocker: same-process exclusive lease covers driver and extra snapshots; every host attempted; boot and full benign drop-in path/hash equality; remotely active service/99 absence; strict final idle and owned cleanup required.",
+    "numerical_pass_claimed": false,
+    "reviewed_source_sha256": "f75f8cf81c270f2f4207815e23b2d701dab09216b94b2edde0063182fa8acaa4",
+    "runtime_verification_performed": false,
+    "snapshot_support": {
+      "manifest_sha256": "436ab874c9bb2bb7f436fd51d0d3e372759bc3396357fc21e30e2bfcad5b2fb0",
+      "verified_files": 23
+    }
+  },
+  "fixture_manifest_sha256": "dcff3266df023376e21904e548bc2533e2080c02adc30c60174617a415ee00e4",
+  "http_gpu_ssh_services_used": false,
+  "installed_source_positions": {
+    "forced_runtime": {
+      "cache_boundary_cases": {
+        "full": 12,
+        "scores": 20
+      },
+      "source_sha256": {
+        "srt/layers/logits_processor.py": "f6fa7a79bf9be1ac4bcb8591939341b8418dfd7612ba2e042becf8c8b411fb9c",
+        "srt/layers/quantization/fp8_utils.py": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+        "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+        "srt/managers/schedule_batch.py": "1dcb045b54f6edbf656c0d940c2d5fba7379496d6fcb65bf66e912b8f9c34879",
+        "srt/managers/scheduler_components/logprob_result_processor.py": "19343a61d949399d89f65bae2b92b713fdd94ec38a810b0973039a649cea036f"
+      },
+      "status": "PASS_INSTALLED_SOURCE_POSITION_CHECKS"
+    },
+    "numeric_runtime": {
+      "cache_boundary_cases": {
+        "full": 12,
+        "scores": 20
+      },
+      "source_sha256": {
+        "srt/layers/logits_processor.py": "f6fa7a79bf9be1ac4bcb8591939341b8418dfd7612ba2e042becf8c8b411fb9c",
+        "srt/layers/quantization/fp8_utils.py": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+        "srt/layers/sampler.py": "7fbd8ee623b472d0b11a31854e123229fb984fd11ffdd87a7724c44a57178d92",
+        "srt/managers/schedule_batch.py": "1dcb045b54f6edbf656c0d940c2d5fba7379496d6fcb65bf66e912b8f9c34879",
+        "srt/managers/scheduler_components/logprob_result_processor.py": "19343a61d949399d89f65bae2b92b713fdd94ec38a810b0973039a649cea036f"
+      },
+      "status": "PASS_INSTALLED_SOURCE_POSITION_CHECKS"
+    }
+  },
+  "interpretation": [
+    "Correct trace SHA, response token/null alignment and point-prefix construction exclude a client off-by-one mapping in these fixtures; installed pure-source cold/warm boundary cases reproduce that mapping.",
+    "Close original/forced decode at exact IDs with larger forced/suffix-prefill error supports a geometry/arithmetic explanation. Correct CPU positions alone do not prove GPU state contents.",
+    "Dense BF16 shadow minimum16 changes qualifying noncaptured prefill arithmetic while decode remains FP8; PM4-off retains this branch, so shadow-off is a separate prospective control.",
+    "If exact-ID forced decode differs materially from historical decode, investigate pinned-runtime changes, cache/state or arithmetic before attributing the discrepancy to reference positions.",
+    "Full-vector C4 submission is not actual C4 proof; forced driver reports full C4 counts separately and requires actual C4 only in the two score groups."
+  ],
+  "original": {
+    "full": {
+      "decode_scores": 18,
+      "exact_outputs": 24,
+      "finite_aligned_vectors": 36,
+      "full_points": 12,
+      "full_vector_metrics_are_diagnostic": true,
+      "groups": [
+        1,
+        1,
+        4
+      ],
+      "historical_control": {
+        "status": "INCONCLUSIVE_CONTROL",
+        "thresholds": {
+          "abs_mean_nll": 0.1643461146691152,
+          "absolute_cap": 0.02,
+          "max_abs_logprob": 4.227068887481689,
+          "mean_cap": 0.005
+        }
+      },
+      "historical_full_raw_tv_max": 0.169980830956682,
+      "historical_numeric": {
+        "max_abs_delta": 2.1135294437408447,
+        "mean_nll_delta": -0.08216805733455759,
+        "prefill_max_abs_delta": 0.14838004112243652,
+        "rms_delta": 0.5430579673053075
+      },
+      "max_normalization_error": 1.181789892612528e-06,
+      "trace_sha256": "fb1c7edefaf4f1a2202993165257d3986dad64657422905564cfdf537848e3ac"
+    },
+    "scores": {
+      "decode_scores": 310,
+      "exact_outputs": 320,
+      "finite_aligned_vectors": 0,
+      "full_points": 0,
+      "full_vector_metrics_are_diagnostic": true,
+      "groups": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "historical_control": {
+        "status": "INCONCLUSIVE_CONTROL",
+        "thresholds": {
+          "abs_mean_nll": 0.047081008349368986,
+          "absolute_cap": 0.02,
+          "max_abs_logprob": 2.128155694732666,
+          "mean_cap": 0.005
+        }
+      },
+      "historical_full_raw_tv_max": null,
+      "historical_numeric": {
+        "max_abs_delta": 1.064072847366333,
+        "mean_nll_delta": -0.02353550417468449,
+        "prefill_max_abs_delta": 0.549964427947998,
+        "rms_delta": 0.15967627634380352
+      },
+      "max_normalization_error": 0,
+      "trace_sha256": "4383ba7aa80b5ed4bc96bb9d5867cfdbf905d8c144b82e73b479386663a4c1ab"
+    }
+  },
+  "replay_source_sha256": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a",
+  "sampling_distribution_tested": false,
+  "status": "PASS_LOCAL_SOURCE_AND_ARCHIVE_AUDIT"
+}
