@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_LOCAL_SAVED_EVIDENCE_RECOVERY_V6_PASS",
+  "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-production-path-recovery-v6",
+  "source_sha256": "6ec86fa36ae210e38174f5684b0dacfbea20911b45eb20d9e2f6501dff7f8377",
+  "source_copy_matches": true,
+  "source_change_from_v5": "Only LABEL changed to v6; independently byte-compared after that substitution.",
+  "frozen_sources": {
+    "directory": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/corrected-cache-frozen-v4",
+    "manifest_sha256": "3ed952455b5ea3c38d55319c2ecc749345e3c4c6c67ac80b519453b5dea248cf",
+    "verified_entries": 15,
+    "files": {
+      "base-env.json": "7680405a119bef225f5905f794c52e997520840c981c8df08d61e688676dee63",
+      "cache-plan-original.json": "3a2c4d46ba3c0791dcdadbfc167d41bd24c1befeb0f169ff7aa28612c23c24a2",
+      "package-grid-cpu.json": "422bfc6097c0d49240a1b1e9daad65d65a918e039f1c03c5bb0f289fcd27d7d2",
+      "package-diagnostic-cpu.json": "aa372d609dd6135af028905325a59040d7d9cb71054a0502c6e71e655b809b78",
+      "src/parent-arm.py": "6490e76374fc883b9e176351bbc775f21a4e860e0faada57f6ffb7b8b6c27416",
+      "src/checkpoint-support.py": "c8b17d407f0741dbf9c201a4d04ca690dda2518461817d285309f297b2772beb",
+      "src/owned-process.py": "4b62cd7dabd86e6a2d3f3a330e76ddc194482d1ae6e849e29fc8976b3b83829f",
+      "src/cache-configuration.py": "fb6672374ee96e22e6012da52ab9d05e9531c3a853700746ad187503058d28a5",
+      "src/glm53-session-check.py": "ef8b7476d70c7e9fb42a9d363bd733a1f7a7bc743ec0100041207437182f3925",
+      "src/glm53-api-check.py": "a8bbacd654559f83c9770c305cb38ab17bfbeee0c25e94d7df43801a622ea0ef",
+      "src/glm53-adaptive-cache-check.py": "82130999715f7ffbfd58a5ce5963444394e55a71ae502f6cec9ffa53c22a9613",
+      "src/glm53-cache-depth-check.py": "01f681fc871be484bb890d4ea9a8c2b29681e0b766d5eba7d8aefe47f6fedc0f",
+      "src/glm_arm.sh": "c4e5a4d66e2c551d3fb97afdc36fe3c59999e99c3eb40474aefd4ba6b643963f",
+      "src/glm_rank.sh": "22759ae97f0d4b26273454a6f05ea8de9f446e60e8f5e38f8b5141080cf2ca30",
+      "src/pm4-bootstrap/sitecustomize.py": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28"
+    }
+  },
+  "plan": {
+    "purpose": "Restore production PATH after reboots",
+    "manifest_sha256": "3ed952455b5ea3c38d55319c2ecc749345e3c4c6c67ac80b519453b5dea248cf",
+    "caller_lock": {
+      "inherited_fd": 3,
+      "device": 41,
+      "inode": 114051952,
+      "separate_open_blocked": true,
+      "same_open_description_exclusive": true
+    },
+    "path_content_sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a",
+    "before_pid_birth_fields": "Sentinel zero; no live PID attestation before recovery",
+    "performance_claim": false,
+    "quality_claim": false
+  },
+  "saved_result": {
+    "status": "PASS",
+    "failures": [],
+    "owned_cleanup_zero": true,
+    "checks": {
+      "exact42": true,
+      "final_idle": true,
+      "same_four_boots": true,
+      "active_no99_and_path_hashes": true
+    },
+    "exact42_same_boots_active_no99_and_final_idle": true,
+    "production_path_repaired": true,
+    "performance_claim": false,
+    "quality_claim": false
+  },
+  "before": {
+    "strix-1": {
+      "pid": 0,
+      "birth": 0,
+      "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ]
+    },
+    "strix-2": {
+      "pid": 0,
+      "birth": 0,
+      "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ]
+    },
+    "strix-3": {
+      "pid": 0,
+      "birth": 0,
+      "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ]
+    },
+    "strix-4": {
+      "pid": 0,
+      "birth": 0,
+      "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+      "dropins": []
+    }
+  },
+  "after": {
+    "strix-1": {
+      "pid": 108182,
+      "birth": 272146,
+      "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ]
+    },
+    "strix-2": {
+      "pid": 1870898,
+      "birth": 4257482,
+      "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ]
+    },
+    "strix-3": {
+      "pid": 537770,
+      "birth": 1213377,
+      "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ]
+    },
+    "strix-4": {
+      "pid": 38304,
+      "birth": 98767,
+      "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ]
+    }
+  },
+  "snapshot_row_association_verified": true,
+  "identity_scope": "Before PID/birth0 are intentional sentinels, not live PID preservation. After four positive unit identities and same boot IDs are proven by saved source-backed snapshots.",
+  "dropin_sha256_all_four": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a",
+  "other_dropins_preserved": true,
+  "no99_overrides_all_four": true,
+  "exact_chat": {
+    "content": "42",
+    "finish_reason": "stop",
+    "sha256": "be31306ee97bda67dfe07efab43941bc72d1e84dbcf700b69aceb70cc82c2b46"
+  },
+  "strict_final_idle": {
+    "file": "idle-after-chat.json",
+    "sha256": "0e503ef5e0e16d93323ff59d5ad981368658e68f06182a1e0938b70b7d9574d4",
+    "timestamp_UTC": "2026-10-09T22:55:26.578203+00:00",
+    "load_counters": [
+      {
+        "num_running_reqs": 0,
+        "num_waiting_reqs": 0,
+        "num_waiting_uncached_tokens": 0,
+        "num_used_tokens": 0,
+        "num_total_tokens": 0,
+        "num_active_tokens": 0,
+        "num_prealloc_ready_tokens": 0
+      }
+    ],
+    "all_strict_zero": true
+  },
+  "idle_samples": [
+    {
+      "file": "idle-after-chat-sample-01.json",
+      "sha256": "428d08cef90dd8c17543c236541d39c67831ff7feb0cf83d76f79cc6eefa31c2",
+      "timestamp_UTC": "2026-10-09T22:55:25.972949+00:00",
+      "load_counters": [
+        {
+          "num_running_reqs": 2,
+          "num_waiting_reqs": 0,
+          "num_waiting_uncached_tokens": 0,
+          "num_used_tokens": 128,
+          "num_total_tokens": 128,
+          "num_active_tokens": 128,
+          "num_prealloc_ready_tokens": 0
+        }
+      ],
+      "all_strict_zero": false
+    },
+    {
+      "file": "idle-after-chat-sample-02.json",
+      "sha256": "38545dd2798b41ead49387c4812fbf955f04495f7d8499c553bcdcf8947f8553",
+      "timestamp_UTC": "2026-10-09T22:55:26.323846+00:00",
+      "load_counters": [
+        {
+          "num_running_reqs": 2,
+          "num_waiting_reqs": 0,
+          "num_waiting_uncached_tokens": 0,
+          "num_used_tokens": 128,
+          "num_total_tokens": 128,
+          "num_active_tokens": 128,
+          "num_prealloc_ready_tokens": 0
+        }
+      ],
+      "all_strict_zero": false
+    },
+    {
+      "file": "idle-after-chat-sample-03.json",
+      "sha256": "0e503ef5e0e16d93323ff59d5ad981368658e68f06182a1e0938b70b7d9574d4",
+      "timestamp_UTC": "2026-10-09T22:55:26.578203+00:00",
+      "load_counters": [
+        {
+          "num_running_reqs": 0,
+          "num_waiting_reqs": 0,
+          "num_waiting_uncached_tokens": 0,
+          "num_used_tokens": 0,
+          "num_total_tokens": 0,
+          "num_active_tokens": 0,
+          "num_prealloc_ready_tokens": 0
+        }
+      ],
+      "all_strict_zero": true
+    }
+  ],
+  "owned_cleanup_pairs": [
+    {
+      "operation": "after-strix-1.jsonl",
+      "owner_sha256": "cfdc30ff96c905b8fb3b9405da61b3c3c6affd2e450770da5f323905385dc49b",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2189680,
+      "birth": 163316481,
+      "pgid": 2189680,
+      "session": 2189680,
+      "argv_sha256": "7db17ed1b9014ae33ec238fc01c1024d8e959d2d1b2f6aeb3db3a4307d791497",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "after-strix-2.jsonl",
+      "owner_sha256": "ec80407db725df4c20862799dca4f3c035d36779e525b3a6a8940e6524e833c2",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2189714,
+      "birth": 163316516,
+      "pgid": 2189714,
+      "session": 2189714,
+      "argv_sha256": "db6bf4e8c7dd8f6afef2af286925a7f66def82d82620bcfc6169385ca86b63d6",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "after-strix-3.jsonl",
+      "owner_sha256": "9528d64ae1936424f2fbdec02d112cb402a212c21dee5410cf57d706afe9e6a6",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2189717,
+      "birth": 163316548,
+      "pgid": 2189717,
+      "session": 2189717,
+      "argv_sha256": "aba35f34ca74b10cc3cb3687d63673923aef56093d7b39cb74bd331b1118d4ba",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "after-strix-4.jsonl",
+      "owner_sha256": "eb466bed3284d3c75b43e91b6c898e47662c7cdd19a84b83709ce3bc0e12f720",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2190117,
+      "birth": 163316581,
+      "pgid": 2190117,
+      "session": 2190117,
+      "argv_sha256": "3e2aff12e2ed756123f41af4cb5d855d3be5845916a232eb7689227377e1db67",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "before-strix-1.jsonl",
+      "owner_sha256": "4c751d02bb1320a88bf9ab1016b34b7c4b52812d0ede7bba6faa1ce7c6e71a92",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2168362,
+      "birth": 163295634,
+      "pgid": 2168362,
+      "session": 2168362,
+      "argv_sha256": "68eceebc9016f6faa1dd8998832c5841d1a2e4a166ecf153f296bba7a1244a0d",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "before-strix-2.jsonl",
+      "owner_sha256": "e6608029b127941bec55705d96c43e696f010470032a0d163fb3ff6e25234839",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2168376,
+      "birth": 163295665,
+      "pgid": 2168376,
+      "session": 2168376,
+      "argv_sha256": "71235f080f0affd09d292a69dae531a79e0be206ec1d0e4113ca5ac41fc5b428",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "before-strix-3.jsonl",
+      "owner_sha256": "36d79c8684faa64cfcfd18bdb60b3c98504969583127bac73d190731c9175940",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2168390,
+      "birth": 163295696,
+      "pgid": 2168390,
+      "session": 2168390,
+      "argv_sha256": "66caf7d0e774343543a551717766bdd54b2058105780018f41ea6e9d0e275008",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "before-strix-4.jsonl",
+      "owner_sha256": "23790bb16fde31d2a3fcef871208f84f7834659db03c15c96c86c25c53c7b8cb",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2168466,
+      "birth": 163295727,
+      "pgid": 2168466,
+      "session": 2168466,
+      "argv_sha256": "bc495a1eaed1b80652dcb264af8ecd4ce98961b1f4fe0c25a4f0a5376e74fab3",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "restart.jsonl",
+      "owner_sha256": "234d7697715c37d44fed0361476f2042f46c38c66fe812152fceefaf801d73ad",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2168679,
+      "birth": 163295928,
+      "pgid": 2168679,
+      "session": 2168679,
+      "argv_sha256": "db4a1800ef989f83fb7d816c16ea07fe7b19780fb5c016ef7e5e120b407dd7d0",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "strix-1-path.jsonl",
+      "owner_sha256": "8afb0c6d36c01164bf850a9eec81dbc895940b99664173f4402b28cd350bb90d",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2168480,
+      "birth": 163295758,
+      "pgid": 2168480,
+      "session": 2168480,
+      "argv_sha256": "d6e7f7a54c3bc34d6fc4d572070cacc777aa1bc2e2c05ced8500aa9f3904a3b2",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "strix-2-path.jsonl",
+      "owner_sha256": "658e621bdac0752d1748ebd62b9caf64241cba8a2e5a95e3bff82cc137e25bb0",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2168497,
+      "birth": 163295798,
+      "pgid": 2168497,
+      "session": 2168497,
+      "argv_sha256": "0d87376f02fd5f619014290e92af26b6c49034577f6dc04dce6d2495793cc46e",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "strix-3-path.jsonl",
+      "owner_sha256": "8335f05782e893db4e1e9aaf95d381561f8dd764ee5196dfaa4b00fbe4c1aeb9",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2168572,
+      "birth": 163295838,
+      "pgid": 2168572,
+      "session": 2168572,
+      "argv_sha256": "36ce05e860c2c2daad328351b73d094d3ca1359ee1effd39cf71a9ce491ec7c9",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    },
+    {
+      "operation": "strix-4-path.jsonl",
+      "owner_sha256": "9fa6472550436c608614df2019092c8a756561d57f9bc9b122aa10757a391843",
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "pid": 2168599,
+      "birth": 163295886,
+      "pgid": 2168599,
+      "session": 2168599,
+      "argv_sha256": "b94ddae88a5c07cfd46d0d2fec69bd6313095449be1453da28540399a5bfb276",
+      "cleanup_status": "PASS",
+      "remaining_owned_descendants": [],
+      "leader_reserved_until_cleanup": true
+    }
+  ],
+  "verified_cleanup_count": 13,
+  "bounds_seconds": {
+    "snapshot": 12,
+    "path_repair": 15,
+    "restart": 360,
+    "readiness": 600,
+    "each_readiness_chat_max": 25,
+    "strict_idle_wait": 15
+  },
+  "historical_v5": {
+    "receipt_path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/results/glm53-production-path-recovery-v5.json",
+    "sha256": "17587f2d4ba3edd45fe76b67131fb0719ace5d913a8d2a16f93b7b60218c4441",
+    "preserved": true,
+    "strix4_boot_changed_before_v6": true
+  },
+  "inventory": {
+    "after-strix-1.jsonl": "9c3b214fa2b705911636e74b9fed824bacac8a9d3d8758cf213b9909cd8ee5e4",
+    "after-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "after-strix-1.jsonl.owner.json": "cfdc30ff96c905b8fb3b9405da61b3c3c6affd2e450770da5f323905385dc49b",
+    "after-strix-2.jsonl": "8ec3e08c892edfbcf99c0ba5afbbac6d6b34f741e70dc6b3b33a789f54b6d0b9",
+    "after-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "after-strix-2.jsonl.owner.json": "ec80407db725df4c20862799dca4f3c035d36779e525b3a6a8940e6524e833c2",
+    "after-strix-3.jsonl": "f0efac4b48b15032e4c541239db68e04b631ce5eaea7c41bbf437b4ec6a1a415",
+    "after-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "after-strix-3.jsonl.owner.json": "9528d64ae1936424f2fbdec02d112cb402a212c21dee5410cf57d706afe9e6a6",
+    "after-strix-4.jsonl": "d4e244fbd31957e0749866e6e1a634cf4fd4a52a00cba95ab3b975ab081ba944",
+    "after-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "after-strix-4.jsonl.owner.json": "eb466bed3284d3c75b43e91b6c898e47662c7cdd19a84b83709ce3bc0e12f720",
+    "after.json": "30436a1110a8b9abc43f2b1d8ac33c8214c87d8d8ef6f2f1399a5a404da17ea4",
+    "before-strix-1.jsonl": "4db54e4628825644e070d6857c2763b27f88a7d5efcf2d28c6873f8ba39790ba",
+    "before-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "before-strix-1.jsonl.owner.json": "4c751d02bb1320a88bf9ab1016b34b7c4b52812d0ede7bba6faa1ce7c6e71a92",
+    "before-strix-2.jsonl": "4d4272e06abfe025fad3885416ff08a14a78ec981260b11b42499fd5e1e0c6a7",
+    "before-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "before-strix-2.jsonl.owner.json": "e6608029b127941bec55705d96c43e696f010470032a0d163fb3ff6e25234839",
+    "before-strix-3.jsonl": "b40e715cb3fe259f33b400cd34d20ecb767a43bf78ded0f9405eff07db3cc58f",
+    "before-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "before-strix-3.jsonl.owner.json": "36d79c8684faa64cfcfd18bdb60b3c98504969583127bac73d190731c9175940",
+    "before-strix-4.jsonl": "dd61496c5e3e4e7d07c6ad1486fe0f1d4c0ae6c5c2213ca5297c9004225f0857",
+    "before-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "before-strix-4.jsonl.owner.json": "23790bb16fde31d2a3fcef871208f84f7834659db03c15c96c86c25c53c7b8cb",
+    "before.json": "231572c83651a7f62c4de76573703f97e1595710e558461103f06dfb62235a6b",
+    "idle-after-chat-sample-01.json": "428d08cef90dd8c17543c236541d39c67831ff7feb0cf83d76f79cc6eefa31c2",
+    "idle-after-chat-sample-02.json": "38545dd2798b41ead49387c4812fbf955f04495f7d8499c553bcdcf8947f8553",
+    "idle-after-chat-sample-03.json": "0e503ef5e0e16d93323ff59d5ad981368658e68f06182a1e0938b70b7d9574d4",
+    "idle-after-chat.json": "0e503ef5e0e16d93323ff59d5ad981368658e68f06182a1e0938b70b7d9574d4",
+    "idle-after-chat.samples.jsonl": "8ddc5245bdb1b8a573d88dad35eaf5477914cea39fec785729e069509cbca35c",
+    "parent.py": "6ec86fa36ae210e38174f5684b0dacfbea20911b45eb20d9e2f6501dff7f8377",
+    "plan.json": "ecade59d170ec40f606a8c292205a6ead65987469929f5e86e11f2ebf7b71ec9",
+    "production-chat.json": "be31306ee97bda67dfe07efab43941bc72d1e84dbcf700b69aceb70cc82c2b46",
+    "restart.jsonl": "336c3a8c5bfaf3a3451b930c942b2411a826e795ede27d3972c65a779da506e7",
+    "restart.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "restart.jsonl.owner.json": "234d7697715c37d44fed0361476f2042f46c38c66fe812152fceefaf801d73ad",
+    "result.json": "c58d14aef178a22795324b219bf36b4d5b221020b2b26fd814b9a4414d2f6b16",
+    "strix-1-path.jsonl": "325bd2cf8c22612d924bc41efcb94bbb1991eb9595471e90877bec876dd3aac4",
+    "strix-1-path.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "strix-1-path.jsonl.owner.json": "8afb0c6d36c01164bf850a9eec81dbc895940b99664173f4402b28cd350bb90d",
+    "strix-2-path.jsonl": "325bd2cf8c22612d924bc41efcb94bbb1991eb9595471e90877bec876dd3aac4",
+    "strix-2-path.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "strix-2-path.jsonl.owner.json": "658e621bdac0752d1748ebd62b9caf64241cba8a2e5a95e3bff82cc137e25bb0",
+    "strix-3-path.jsonl": "325bd2cf8c22612d924bc41efcb94bbb1991eb9595471e90877bec876dd3aac4",
+    "strix-3-path.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "strix-3-path.jsonl.owner.json": "8335f05782e893db4e1e9aaf95d381561f8dd764ee5196dfaa4b00fbe4c1aeb9",
+    "strix-4-path.jsonl": "325bd2cf8c22612d924bc41efcb94bbb1991eb9595471e90877bec876dd3aac4",
+    "strix-4-path.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "strix-4-path.jsonl.owner.json": "9fa6472550436c608614df2019092c8a756561d57f9bc9b122aa10757a391843"
+  },
+  "no_numeric_or_performance_claim": true,
+  "review_live_operations": false
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "status": "FIFTH_ORDERLY_REBOOT_ARCHIVED_REQUESTER_UNASSIGNED",
+  "observation_sha256": "fdd38c2a194848b4ba80a7281abed137144a0c6e5d07cc08ea5d461147a650ef",
+  "observation": {
+    "schema_version": 1,
+    "status": "FIFTH_ORDERLY_REBOOT_OBSERVED_SOURCE_UNASSIGNED",
+    "observed_at_utc": "2026-10-09T22:52:37.113151+00:00",
+    "collector_window_start_utc": "2026-10-09T22:31:00Z",
+    "hosts": [
+      {
+        "host": "strix-1",
+        "path": "/var/log/netconsole/strix-1.log",
+        "read_prefix_sha256": "e6ebec418e6b7757a6d0b2addd7f044fa672af47a75b4d6522eba5ab06bacf7c",
+        "read_byte_count": 24037444,
+        "size_before": 24037444,
+        "size_after": 24037444,
+        "unchanged_during_read": true,
+        "latest_received_utc": "2026-10-09T22:33:29.304000+00:00",
+        "received_rows_in_window": 38,
+        "excluded_command_line_total": 537,
+        "lifecycle_markers": [],
+        "pre_first_sync_error_marker_counts": {
+          "panic_oops_lockup_oom": 0,
+          "gpu_fault_or_reset": 0
+        },
+        "pre_first_sync_rows": 0
+      },
+      {
+        "host": "strix-4",
+        "path": "/var/log/netconsole/strix-4.log",
+        "read_prefix_sha256": "01ea9d403289e333939824f1d8612bee692b2f6c75a9b23d202aace1bb8130d7",
+        "read_byte_count": 54684336,
+        "size_before": 54684336,
+        "size_after": 54684336,
+        "unchanged_during_read": true,
+        "latest_received_utc": "2026-10-09T22:52:30.468000+00:00",
+        "received_rows_in_window": 6478,
+        "excluded_command_line_total": 283,
+        "lifecycle_markers": [
+          {
+            "line": 817229,
+            "collector_utc": "2026-10-09T22:35:06.205000+00:00",
+            "category": "shutdown_sync",
+            "fixed_kernel_message": "systemd-shutdown[1]: Syncing filesystems and block devices.",
+            "kernel_sequence": 2147,
+            "kernel_uptime_microseconds": 718310438
+          },
+          {
+            "line": 817230,
+            "collector_utc": "2026-10-09T22:35:06.205000+00:00",
+            "category": "shutdown_SIGTERM",
+            "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGTERM to remaining processes...",
+            "kernel_sequence": 2148,
+            "kernel_uptime_microseconds": 718311246
+          },
+          {
+            "line": 817232,
+            "collector_utc": "2026-10-09T22:35:06.228000+00:00",
+            "category": "shutdown_SIGKILL",
+            "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGKILL to remaining processes...",
+            "kernel_sequence": 2150,
+            "kernel_uptime_microseconds": 718333606
+          },
+          {
+            "line": 817249,
+            "collector_utc": "2026-10-09T22:35:06.577000+00:00",
+            "category": "shutdown_exitrd",
+            "fixed_kernel_message": "systemd-shutdown[1]: Entering exitrd...",
+            "kernel_sequence": 2167,
+            "kernel_uptime_microseconds": 718682957
+          },
+          {
+            "line": 817252,
+            "collector_utc": "2026-10-09T22:35:06.581000+00:00",
+            "category": "shutdown_sync",
+            "fixed_kernel_message": "systemd-shutdown[1]: Syncing filesystems and block devices.",
+            "kernel_sequence": 2170,
+            "kernel_uptime_microseconds": 718687074
+          },
+          {
+            "line": 817253,
+            "collector_utc": "2026-10-09T22:35:06.582000+00:00",
+            "category": "shutdown_SIGTERM",
+            "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGTERM to remaining processes...",
+            "kernel_sequence": 2171,
+            "kernel_uptime_microseconds": 718687571
+          },
+          {
+            "line": 817254,
+            "collector_utc": "2026-10-09T22:35:06.587000+00:00",
+            "category": "shutdown_SIGKILL",
+            "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGKILL to remaining processes...",
+            "kernel_sequence": 2172,
+            "kernel_uptime_microseconds": 718692679
+          },
+          {
+            "line": 817289,
+            "collector_utc": "2026-10-09T22:35:06.782000+00:00",
+            "category": "shutdown_sync",
+            "fixed_kernel_message": "systemd-shutdown[1]: Syncing filesystems and block devices.",
+            "kernel_sequence": 2207,
+            "kernel_uptime_microseconds": 718888231
+          },
+          {
+            "line": 817290,
+            "collector_utc": "2026-10-09T22:35:06.783000+00:00",
+            "category": "explicit_reboot",
+            "fixed_kernel_message": "shutdown[1]: Rebooting.",
+            "kernel_sequence": 2208,
+            "kernel_uptime_microseconds": 718888566
+          },
+          {
+            "line": 817309,
+            "collector_utc": "2026-10-09T22:35:43.629000+00:00",
+            "category": "linux_boot",
+            "fixed_kernel_message": "Linux version; new boot printk record",
+            "kernel_sequence": 0,
+            "kernel_uptime_microseconds": 0
+          },
+          {
+            "line": 819953,
+            "collector_utc": "2026-10-09T22:35:43.647000+00:00",
+            "category": "kfd_boot",
+            "fixed_kernel_message": "kfd kfd: added device 1002:1586",
+            "kernel_sequence": 1284,
+            "kernel_uptime_microseconds": 4575819
+          }
+        ],
+        "pre_first_sync_error_marker_counts": {
+          "panic_oops_lockup_oom": 0,
+          "gpu_fault_or_reset": 0
+        },
+        "pre_first_sync_rows": 685
+      }
+    ],
+    "root_reported_live_snapshot_not_independently_live_verified": {
+      "time_utc": "2026-10-09T22:51:11Z",
+      "host": "strix-4",
+      "previous_recovery_v5_boot": "08a7b3fe (root abbreviated identifier)",
+      "current_boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+      "unit_mainpid": 0,
+      "unit_birth": 0,
+      "dropins_empty": true
+    },
+    "previous_bounded_observation": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/duplicate-v2-idle-refusal-source-observation-v1.json",
+      "sha256": "a599da1f8f829451f5e177ec1856f482aa392cb28954d614a46658cf12741425",
+      "unchanged": true,
+      "window_scope": "Its22:40 cutoff did not cover the newly observed22:35 lifecycle."
+    },
+    "exact_thread_source_scope": {
+      "receipt_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/duplicate-v2-idle-refusal-source-observation-v1.json",
+      "command_window_start_utc": "2026-10-09T22:31:00Z",
+      "read_prefix_sha256": "8424aa7495e8ba2eeb90504b62786c46860efe542ca8da482fcf5934fc520f2c",
+      "read_byte_count": 21011855,
+      "command_field_count": 3,
+      "explicit_control_token_candidate_count": 0,
+      "first_command_timestamp_utc": "2026-10-09T22:35:32.453Z",
+      "first_command_after_explicit_reboot_seconds": 25.67
+    },
+    "cause": null,
+    "limits": [
+      "Orderly shutdown/reboot and subsequent new boot records are directly observed; the initiating actor/request is not.",
+      "The exact-thread command fields inspected since22:31 contain no explicit service/reboot controls; this does not exclude earlier queued/background helpers or indirect scripts.",
+      "Root live boot/PID/dropin information is root-reported, not independently live verified by this agent.",
+      "Collector timestamps and kernel uptime/sequence are distinct; Linux sequence0/uptime0 is received as a new-boot backlog.",
+      "No CPU/GPU cause, experiment causality, process controls, SSH/API/GPU/service action, or foreign conversation content is claimed or persisted."
+    ]
+  },
+  "saved_identity_snapshot_confirms_new_boot": true,
+  "identity_result_sha256": "76cac7168aa53f0e42990b615dc322b037763483ae33ce61a3d36bcf48634e13",
+  "no_exact_thread_tool_command_fields_in_2234_to_223515_window": true,
+  "metadata_evidence_sha256": "a599da1f8f829451f5e177ec1856f482aa392cb28954d614a46658cf12741425",
+  "limits": [
+    "No requester or CPU/GPU/model-setting cause assigned.",
+    "Identity snapshot is saved root evidence; no independent live node checks.",
+    "Empty fixed-window tool metadata does not assess earlier background helpers or other request routes.",
+    "Original fifth and preflight observations preserved unchanged."
+  ]
+}

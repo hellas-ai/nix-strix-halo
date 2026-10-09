@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "status": "PREFLIGHT_REFUSAL_NO_EXPERIMENTAL_ARM_RUN_SAVED_IDENTITY_REVIEW",
+  "observation_sha256": "a599da1f8f829451f5e177ec1856f482aa392cb28954d614a46658cf12741425",
+  "observation": {
+    "schema_version": 1,
+    "status": "INITIAL_IDLE_REFUSAL_CAUSE_UNASSIGNED",
+    "observed_at_utc": "2026-10-09T22:48:49.928896+00:00",
+    "root_reported_context_not_independently_live_verified": {
+      "time_utc": "2026-10-09T22:46:43Z",
+      "event": "Initial idle GET to strix-3:31041 returned ConnectionRefusedError111; no experiment/model change started."
+    },
+    "netconsole_window_start_utc": "2026-10-09T22:40:00Z",
+    "thread_command_window_start_utc": "2026-10-09T22:31:00Z",
+    "hosts": [
+      {
+        "host": "strix-1",
+        "source_path": "/var/log/netconsole/strix-1.log",
+        "read_prefix_sha256": "e6ebec418e6b7757a6d0b2addd7f044fa672af47a75b4d6522eba5ab06bacf7c",
+        "read_byte_count": 24037444,
+        "size_before": 24037444,
+        "size_after": 24037444,
+        "unchanged_during_read": true,
+        "eligible_received_rows": 0,
+        "latest_received_utc": "2026-10-09T22:33:29.304000+00:00",
+        "excluded_command_line_total": 537,
+        "lifecycle_markers": [],
+        "error_marker_counts_in_window": {
+          "panic_oops_lockup_oom": 0,
+          "gpu_fault_or_reset": 0
+        }
+      },
+      {
+        "host": "strix-4",
+        "source_path": "/var/log/netconsole/strix-4.log",
+        "read_prefix_sha256": "6755ead57416f9cac067788a3367c1259bf00f247c6a1f0466b2cc7ca16fdcc2",
+        "read_byte_count": 54644454,
+        "size_before": 54644454,
+        "size_after": 54644454,
+        "unchanged_during_read": true,
+        "eligible_received_rows": 1449,
+        "latest_received_utc": "2026-10-09T22:48:41.953000+00:00",
+        "excluded_command_line_total": 283,
+        "lifecycle_markers": [],
+        "error_marker_counts_in_window": {
+          "panic_oops_lockup_oom": 0,
+          "gpu_fault_or_reset": 0
+        }
+      }
+    ],
+    "exact_thread_tool_command_fields": {
+      "source_path": "/home/grw/.claude/projects/-home-grw/b810a791-be20-4183-8be0-e7e602e36774.jsonl",
+      "read_prefix_sha256": "8424aa7495e8ba2eeb90504b62786c46860efe542ca8da482fcf5934fc520f2c",
+      "read_byte_count": 21011855,
+      "size_before": 21011855,
+      "size_after": 21011855,
+      "unchanged_during_read": true,
+      "command_field_count": 3,
+      "control_token_candidate_count": 0,
+      "command_metadata": [
+        {
+          "line": 9305,
+          "timestamp_utc": "2026-10-09T22:35:32.453Z",
+          "command_sha256": "a84dec7a864de752a0e676055c3bf2d000afc7903252401c3dfab2d675fc5a03",
+          "command_bytes": 4464,
+          "literal_host_classes": [
+            "strix-1",
+            "strix-3",
+            "strix-4"
+          ],
+          "control_token_candidates": []
+        },
+        {
+          "line": 9320,
+          "timestamp_utc": "2026-10-09T22:36:32.437Z",
+          "command_sha256": "be7d3423aa0168877cd48e32c5fd837e88fdd8edf32194e367fc44406cd8c097",
+          "command_bytes": 958,
+          "literal_host_classes": [
+            "strix-4"
+          ],
+          "control_token_candidates": []
+        },
+        {
+          "line": 9336,
+          "timestamp_utc": "2026-10-09T22:40:14.383Z",
+          "command_sha256": "074f2c3d5d8229b07af906bd0085fe4189471cd86b8bbe995e52111cc97899a1",
+          "command_bytes": 2606,
+          "literal_host_classes": [
+            "strix-4"
+          ],
+          "control_token_candidates": []
+        }
+      ]
+    },
+    "cause": null,
+    "limits": [
+      "No lifecycle markers are received in the requested strix1/4 window. The absence does not prove node health or rule out missing netconsole delivery.",
+      "Only this exact main thread and command input fields were inspected; no conversation prose, tool results, raw commands, or credentials are persisted.",
+      "Zero explicit control-token candidates does not exclude indirect scripts, queued helpers, other actors, or a rank0-only service event.",
+      "Collector timestamps are converted from the recorded timezone to UTC; they do not establish the time of every underlying kernel event.",
+      "Read-only local evidence; no SSH/API/GPU/services/process controls. Earlier receipts are unchanged."
+    ]
+  },
+  "preflight_inventory": {
+    "source.json": "b8ee4f0a60cca330529f6f4e3f6d9e860162eb335300ac5da4d8ab90055adc3d"
+  },
+  "source_metadata": {
+    "parent_sha256": "e1eed524a37ed900e662b78decdd0dac591277dde5f12559d34c3603f2cc4bad",
+    "base_parent_sha256": "d9288a31e473afd3c958113c72ecd62cf0a73dab98b1bd6e3253c3e41672a55f",
+    "output_label": "codex-duplicate-decode-control-v2",
+    "lease_mode": "self-acquired-exclusive",
+    "safe_manifest_sha256": "436ab874c9bb2bb7f436fd51d0d3e372759bc3396357fc21e30e2bfcad5b2fb0",
+    "duplicate_bundle_sha256": "aafd88434015ab17d9d640f21abdb83f62c6a14eecb305330ef24e0c09dcc1f8"
+  },
+  "experimental_run_directory_exists": false,
+  "saved_initial_idle_failure": "Root-reported ConnectionRefusedError111; only source.json persists from preflight. No model arm was created.",
+  "identity_snapshot": {
+    "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-fleet-identity-read-after-refusal-v2",
+    "source_sha256": "043784e593cf4bb78ed685811781872c7a69da1d3a0ccd1c3de75054bb916c0d",
+    "saved_result": {
+      "nodes": {
+        "strix-1": {
+          "pid": 67053,
+          "birth": 173169,
+          "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+          "dropins": [
+            {
+              "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+              "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+            }
+          ]
+        },
+        "strix-2": {
+          "pid": 1830058,
+          "birth": 4159078,
+          "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+          "dropins": [
+            {
+              "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+              "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+            }
+          ]
+        },
+        "strix-3": {
+          "pid": 498135,
+          "birth": 1120910,
+          "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+          "dropins": [
+            {
+              "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+              "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+            }
+          ]
+        },
+        "strix-4": {
+          "pid": 0,
+          "birth": 0,
+          "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+          "dropins": []
+        }
+      },
+      "failures": [],
+      "owned_cleanup_zero": true,
+      "all_four_identity_reads_completed": true,
+      "service_changes": false,
+      "active_unit_health_assessed": false,
+      "API_or_GPU_requests": false,
+      "performance_or_quality_claim": false
+    },
+    "cleanup_pairs": [
+      {
+        "operation": "strix-1.jsonl",
+        "owner_sha256": "c9f5ae97617c0bc1c37b794b4f8bb944d4fb6fccaacaf5356d61ace4ef79af56",
+        "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+        "pid": 2161964,
+        "birth": 163289103,
+        "pgid": 2161964,
+        "session": 2161964,
+        "argv_sha256": "9e09a95c6300968f1a54cd8fcd618751fa553dcaf3c28376c8bf0e05b5b68b0b",
+        "cleanup_status": "PASS",
+        "remaining_owned_descendants": [],
+        "leader_reserved_until_cleanup": true
+      },
+      {
+        "operation": "strix-2.jsonl",
+        "owner_sha256": "b3a2b1ad59abb0ced7bf230aee47788780efe2af32cf861f70df0d3bbcd947b1",
+        "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+        "pid": 2162031,
+        "birth": 163289136,
+        "pgid": 2162031,
+        "session": 2162031,
+        "argv_sha256": "462b16f62ce0e9b5074e0d5ccb124316e3fa1e46ce631e058903de8720287270",
+        "cleanup_status": "PASS",
+        "remaining_owned_descendants": [],
+        "leader_reserved_until_cleanup": true
+      },
+      {
+        "operation": "strix-3.jsonl",
+        "owner_sha256": "cfef0223b9200bd9e2f4fdfb15d182cde2f7834c6bbae491a24b420c527c9266",
+        "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+        "pid": 2162046,
+        "birth": 163289169,
+        "pgid": 2162046,
+        "session": 2162046,
+        "argv_sha256": "94df153896af8ea25db80701e84ababb3c9d3fda5886b9b8f4cc7c0e21fe1da3",
+        "cleanup_status": "PASS",
+        "remaining_owned_descendants": [],
+        "leader_reserved_until_cleanup": true
+      },
+      {
+        "operation": "strix-4.jsonl",
+        "owner_sha256": "0433b367b793e3e6fd9f89239b0544eb9dcd9d8c9143d436f05c589a9c9b95b1",
+        "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+        "pid": 2162069,
+        "birth": 163289202,
+        "pgid": 2162069,
+        "session": 2162069,
+        "argv_sha256": "522d41fc38c89da03dffe3cba2d3c41f19d07c242f5c6fe2d9341abf6da5384a",
+        "cleanup_status": "PASS",
+        "remaining_owned_descendants": [],
+        "leader_reserved_until_cleanup": true
+      }
+    ],
+    "inventory": {
+      "parent.py": "043784e593cf4bb78ed685811781872c7a69da1d3a0ccd1c3de75054bb916c0d",
+      "plan.json": "f6aa7ff7889f83db69e833c57b08d8d4636a7f164383ef13fb156c1f0b942d8d",
+      "result.json": "76cac7168aa53f0e42990b615dc322b037763483ae33ce61a3d36bcf48634e13",
+      "strix-1.jsonl": "eecf59541c41e19aec769dee178483d96c8a58373a47b9bb4990e86365734faf",
+      "strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "strix-1.jsonl.owner.json": "c9f5ae97617c0bc1c37b794b4f8bb944d4fb6fccaacaf5356d61ace4ef79af56",
+      "strix-2.jsonl": "44333a8027d7f54616f9a559604dca657500d974d728203d85bc3c0b1c1862e6",
+      "strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "strix-2.jsonl.owner.json": "b3a2b1ad59abb0ced7bf230aee47788780efe2af32cf861f70df0d3bbcd947b1",
+      "strix-3.jsonl": "175b286847343865c2426be792bb52a13f25a6481567bcdb54bbbe2eedc61564",
+      "strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "strix-3.jsonl.owner.json": "cfef0223b9200bd9e2f4fdfb15d182cde2f7834c6bbae491a24b420c527c9266",
+      "strix-4.jsonl": "dd61496c5e3e4e7d07c6ad1486fe0f1d4c0ae6c5c2213ca5297c9004225f0857",
+      "strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "strix-4.jsonl.owner.json": "0433b367b793e3e6fd9f89239b0544eb9dcd9d8c9143d436f05c589a9c9b95b1"
+    }
+  },
+  "active_snapshot": {
+    "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-fleet-read-after-preflight-refusal-v1",
+    "source_sha256": "53c0fc7f9192af925ef5cb86aa59bf7f5f8f27887129c7693edc28d418ca5e41",
+    "saved_result": {
+      "nodes": {
+        "strix-1": {
+          "pid": 67053,
+          "birth": 173169,
+          "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+          "dropins": [
+            {
+              "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+              "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+            }
+          ]
+        },
+        "strix-2": {
+          "pid": 1830058,
+          "birth": 4159078,
+          "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+          "dropins": [
+            {
+              "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+              "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+            }
+          ]
+        },
+        "strix-3": {
+          "pid": 498135,
+          "birth": 1120910,
+          "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+          "dropins": [
+            {
+              "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+              "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+            }
+          ]
+        }
+      },
+      "failures": [
+        {
+          "host": "strix-4",
+          "error_type": "CalledProcessError"
+        }
+      ],
+      "owned_cleanup_zero": true,
+      "all_four_active_no99_snapshot_pass": false,
+      "service_changes": false,
+      "API_or_GPU_requests": false,
+      "performance_or_quality_claim": false
+    },
+    "cleanup_pairs": [
+      {
+        "operation": "strix-1.jsonl",
+        "owner_sha256": "be4d0e958330633f477ea2580fe2084ffa647b17eb4920cf4539f31232ad519b",
+        "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+        "pid": 2143503,
+        "birth": 163274122,
+        "pgid": 2143503,
+        "session": 2143503,
+        "argv_sha256": "7db17ed1b9014ae33ec238fc01c1024d8e959d2d1b2f6aeb3db3a4307d791497",
+        "cleanup_status": "PASS",
+        "remaining_owned_descendants": [],
+        "leader_reserved_until_cleanup": true
+      },
+      {
+        "operation": "strix-2.jsonl",
+        "owner_sha256": "247b587483c3fd2c8c7515880b3a451dff68a3f69daf387fe96dbe19e15350f6",
+        "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+        "pid": 2143524,
+        "birth": 163274154,
+        "pgid": 2143524,
+        "session": 2143524,
+        "argv_sha256": "db6bf4e8c7dd8f6afef2af286925a7f66def82d82620bcfc6169385ca86b63d6",
+        "cleanup_status": "PASS",
+        "remaining_owned_descendants": [],
+        "leader_reserved_until_cleanup": true
+      },
+      {
+        "operation": "strix-3.jsonl",
+        "owner_sha256": "6d28b1405c0566554010e4bf1e7c9fb42aa2801aac045e47e0abb51713e8b5ee",
+        "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+        "pid": 2143621,
+        "birth": 163274256,
+        "pgid": 2143621,
+        "session": 2143621,
+        "argv_sha256": "aba35f34ca74b10cc3cb3687d63673923aef56093d7b39cb74bd331b1118d4ba",
+        "cleanup_status": "PASS",
+        "remaining_owned_descendants": [],
+        "leader_reserved_until_cleanup": true
+      },
+      {
+        "operation": "strix-4.jsonl",
+        "owner_sha256": "449c17bdeca37bfe0dfc023d0a1970a3efb384a2cd92694fd87d983926abd3e0",
+        "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+        "pid": 2143643,
+        "birth": 163274308,
+        "pgid": 2143643,
+        "session": 2143643,
+        "argv_sha256": "3e2aff12e2ed756123f41af4cb5d855d3be5845916a232eb7689227377e1db67",
+        "cleanup_status": "PASS",
+        "remaining_owned_descendants": [],
+        "leader_reserved_until_cleanup": true
+      }
+    ],
+    "inventory": {
+      "parent.py": "53c0fc7f9192af925ef5cb86aa59bf7f5f8f27887129c7693edc28d418ca5e41",
+      "plan.json": "115a186017badf4c31d81e101aa3a5f41c03199880904405bc058e38bbb08ceb",
+      "result.json": "10d18fd9d234c8fbb74f28a16c485d96e7d97a20ae30bb508c615ec31d624fd8",
+      "strix-1.jsonl": "eecf59541c41e19aec769dee178483d96c8a58373a47b9bb4990e86365734faf",
+      "strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "strix-1.jsonl.owner.json": "be4d0e958330633f477ea2580fe2084ffa647b17eb4920cf4539f31232ad519b",
+      "strix-2.jsonl": "44333a8027d7f54616f9a559604dca657500d974d728203d85bc3c0b1c1862e6",
+      "strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "strix-2.jsonl.owner.json": "247b587483c3fd2c8c7515880b3a451dff68a3f69daf387fe96dbe19e15350f6",
+      "strix-3.jsonl": "175b286847343865c2426be792bb52a13f25a6481567bcdb54bbbe2eedc61564",
+      "strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "strix-3.jsonl.owner.json": "6d28b1405c0566554010e4bf1e7c9fb42aa2801aac045e47e0abb51713e8b5ee",
+      "strix-4.jsonl": "dc700be38d1bb1e7e254bd9d2a7b3fcaa85880e2657f10e47b048dd2b565559f",
+      "strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "strix-4.jsonl.owner.json": "449c17bdeca37bfe0dfc023d0a1970a3efb384a2cd92694fd87d983926abd3e0"
+    }
+  },
+  "scope": "Saved read-only identity snapshot completed four nodes; PID0 is current recorded MainPID0, not a recovery sentinel. Earlier strict-active snapshot failed strix4; no whole-fleet active-health PASS inferred.",
+  "review_live_operations": false,
+  "no_numeric_or_performance_claim": true,
+  "subsequent_recovery_receipt": "glm53-production-path-recovery-v6.json"
+}
