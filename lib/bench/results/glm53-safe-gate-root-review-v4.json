@@ -1,0 +1,14 @@
+{
+  "status": "ROOT_SOURCE_REVIEW_PASS_GPU_NOT_RUN",
+  "reviewed_utc": "2026-10-09T21:36:08.068024+00:00",
+  "manifest_sha256": "e4201d9f5f2f9c82f388568797045c4c672dba397cb4af3b35da34ef7d4b7399",
+  "files_verified": 23,
+  "parameter_files_byte_identical": 15,
+  "guardian_byte_identical": true,
+  "helper_change": "Explicit torch.cuda.init before integer allocator reset; no other helper source change",
+  "plan_changed_keys": [
+    "remote_helper_sha256"
+  ],
+  "required_live_checks": "Stable production all4 PID/birth/boot/dropins, exact42 and strict idle, zero owned descendants; inspect every numerical finite flag",
+  "numerical_equivalence": "UNASSESSED"
+}

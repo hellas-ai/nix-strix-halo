@@ -75,6 +75,19 @@ python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-con
 python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-shadow-off-v2/src/lib/bench/glm53-numeric-control-arm.py run --bundle /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-shadow-off-v2 --out /mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-plain-shadow-off-control-v2 --lock-fd 9
 ```
 
+The root [outer parent](../lib/bench/glm53-numeric-control-parent.py) also
+hash-checks these immutable bundles and the reviewed snapshot helpers. It owns
+the exclusive lock, invokes the frozen driver in the same process, and then
+attempts every node snapshot independently. Boot IDs and the complete benign
+drop-in path/hash lists must match; every service must be active with99absent,
+strict idle must pass, and the extra owned cleanup receipts must be zero.
+Service PIDs may change during the authorized restart. Its commands are:
+
+```sh
+python3 -B lib/bench/glm53-numeric-control-parent.py --variant pm4-off
+python3 -B lib/bench/glm53-numeric-control-parent.py --variant shadow-off
+```
+
 No live run was made by the preparing agent. The parent first confirms all
 nodes are healthy, production is idle and its exclusive lease is held.
 
