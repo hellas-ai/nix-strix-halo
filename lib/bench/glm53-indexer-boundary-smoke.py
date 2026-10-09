@@ -39,6 +39,28 @@ def http_json(url, body=None, timeout=15):
         return json.load(response)
 
 
+def server_snapshot(info):
+    # Keep the session harness's configuration whitelist. Never persist the
+    # flat resolved argument object, launch command, credentials or headers.
+    fields = ('model_path', 'context_length', 'max_running_requests', 'max_total_tokens',
+              'max_total_num_tokens', 'chunked_prefill_size', 'mem_fraction_static',
+              'tp_size', 'nnodes', 'speculative_algorithm', 'speculative_num_steps',
+              'speculative_num_draft_tokens', 'speculative_use_rejection_sampling',
+              'speculative_draft_model_path', 'disable_overlap_schedule',
+              'enable_mixed_chunk', 'prefill_decode_interval', 'version', 'startup_time')
+    result = {key: info.get(key) for key in fields}
+    result['launch_prefill_decode_interval'] = info.get('prefill_decode_interval')
+    states = info.get('internal_states')
+    if not isinstance(states, list) or not states:
+        raise RuntimeError('Scheduler configuration readback unavailable')
+    intervals = [state.get('prefill_decode_interval') for state in states]
+    if any(type(value) is not int or value < 0 for value in intervals) or len(set(intervals)) != 1:
+        raise RuntimeError(f'Scheduler cadence readbacks disagree: {intervals}')
+    result['prefill_decode_interval'] = intervals[0]
+    result['scheduler_memory_usage'] = [state.get('memory_usage') for state in states]
+    return result
+
+
 def exact_ids(seed, length):
     assert seed and all(type(token) is int and token >= 0 for token in seed)
     assert type(length) is int and length > 0
@@ -88,7 +110,7 @@ def generate(args, case, seed):
 def sample_loads(args, stop, output):
     while not stop.is_set():
         try:
-            output.append({'at': time.time(), 'loads': http_json(args.url + '/loads?include=core', timeout=5)['loads']})
+            output.append({'at': time.time(), 'loads': http_json(args.url + '/v1/loads?include=core', timeout=5)['loads']})
         except Exception as exc:
             output.append({'at': time.time(), 'error': str(exc)})
         stop.wait(args.poll_seconds)
@@ -110,8 +132,8 @@ def run(args):
     assert info.get('speculative_algorithm') is None, 'Plain model required for 0051 qualification'
     assert info['max_running_requests'] >= 2
     assert max(c['prompt_tokens'] + c['output_tokens'] for phase in phases for c in phase) <= info['context_length']
-    report['server_before'] = info
-    loads = http_json(args.url + '/loads?include=core')['loads']
+    report['server_before'] = server_snapshot(info)
+    loads = http_json(args.url + '/v1/loads?include=core')['loads']
     assert loads and all(all(type(row.get(k)) is int and row[k] == 0
         for k in ('num_running_reqs', 'num_waiting_reqs', 'num_waiting_uncached_tokens', 'num_active_tokens')) for row in loads), loads
     if args.fixture_ids:
@@ -121,11 +143,11 @@ def run(args):
         report['tokenizer_fixture'] = {'path': str(args.fixture_ids), 'seed_count': len(seed)}
     else:
         text = args.prompt_file.read_text() if args.prompt_file else SEED_TEXT
-        tokenized = http_json(args.url + '/tokenize', {'model': args.model,
+        tokenized = http_json(args.url + '/v1/tokenize', {'model': args.model,
             'prompt': text, 'add_special_tokens': False})
         seed = tokenized['tokens']
         assert tokenized['count'] == len(seed)
-        report['tokenizer_fixture'] = {'source': 'server /tokenize',
+        report['tokenizer_fixture'] = {'source': 'server /v1/tokenize',
             'seed_text': text, 'seed_ids': seed, 'seed_count': len(seed)}
     exact_ids(seed, 1)
     args.out.parent.mkdir(parents=True, exist_ok=True)
