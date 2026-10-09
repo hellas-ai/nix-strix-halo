@@ -53,6 +53,8 @@
 #   0034       SGLANG_GLM53_MOE_SKIP_ZERO_ROUTES=1 skips unused expert slots, including HIP graph padding
 #   0035       SGLANG_GLM53_WMMA_PAD_WEIGHTS=1 caches unchanged FP8 weights with 256-byte row padding for K=4096;
 #              avoids the 4 KiB row-stride slowdown and refreshes copies in place when weights change
+#   0036       SGLANG_GLM53_MHC_COMBINE_NORM=1 combines the four mHC residual streams in one kernel at 1..32 rows;
+#              fuses the following simple ROCm Triton RMSNorm, retaining the intermediate BF16 rounding
 #   0040       opt-in MTP verify width per running-request count for NEXTN/EAGLE (SGLANG_GLM53_MTP_VERIFY_WIDTHS="4,4,2,2"):
 #              one static adaptive-spec runtime state per width (steps = width - 1, own draft/verify graphs), KV
 #              reservation and pools at the widest; the DSA k-pool tail accepts a narrower verify
@@ -111,6 +113,7 @@ let
       ./patches/0033-glm53-sparse-mla-rdna.patch
       ./patches/0034-glm53-moe-skip-zero-routes.patch
       ./patches/0035-glm53-wmma-padded-weights.patch
+      ./patches/0036-glm53-mhc-combine-norm.patch
       ./patches/0040-glm53-mtp-verify-widths.patch
       ./patches/0041-glm53-hip-spec-sampling.patch
       ./patches/0042-glm53-dflash-verify-widths.patch
