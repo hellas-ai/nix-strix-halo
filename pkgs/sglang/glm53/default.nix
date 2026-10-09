@@ -153,6 +153,10 @@ base.overrideAttrs (old: {
       -Wl,-rpath,${mscclpp-rocm}/lib -Wl,-rpath,${rocmSdk}/lib -Wl,-rpath,${numactl}/lib -Wl,-rpath,${rdma-core}/lib
   '';
   postFixup = (old.postFixup or "") + ''
+    ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 \
+      PYTHONDONTWRITEBYTECODE=1 SGLANG_GLM53_ADAPTIVE_PREFILL=0 \
+      "$out/bin/sglang-python" ${../../../lib/bench/test-glm53-chunked-admission.py} \
+      --source "$out/${sitePackages}/sglang"
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${../v41/tests/msar-dispatch-cpu.py} "$out"
     ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \

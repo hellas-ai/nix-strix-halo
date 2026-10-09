@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import importlib.util
 from contextlib import nullcontext
 from enum import IntEnum
 from pathlib import Path
@@ -117,6 +118,15 @@ def main():
                  'PrefillStats': NS(from_adder=lambda *a, **kw: None),
                  'TorchMemorySaverAdapter': NS(create=lambda **kw: NS(region=lambda *a: nullcontext())),
                  'GPU_MEMORY_TYPE_KV_CACHE': 'kv'}
+    # 0020 calls this pure policy even when disabled. Load the installed module
+    # rather than replacing batch_budget with a fixture or silently omitting it.
+    adaptive_path = args.source / 'srt/arg_groups/glm53_adaptive_prefill.py'
+    if adaptive_path.exists():
+        spec = importlib.util.spec_from_file_location('installed_glm53_adaptive_prefill', adaptive_path)
+        adaptive = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adaptive)
+        assert not adaptive.ENABLED, 'Admission control fixture requires SGLANG_GLM53_ADAPTIVE_PREFILL=0'
+        namespace['glm53_adaptive_prefill'] = adaptive
     pool_methods = methods(args.source / 'srt/mem_cache/memory_pool.py', 'ReqToTokenPool',
                            ['__init__', 'available_size', 'alloc', 'alloc_rows', 'free_rows', 'free'], namespace)
     Pool = type('Pool', (), {**pool_methods, '_on_alloc_rows': None})
