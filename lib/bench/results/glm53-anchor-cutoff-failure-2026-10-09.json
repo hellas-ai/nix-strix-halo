@@ -1,0 +1,261 @@
+{
+  "audit_source_sha256": "0c7fff67c42ae44c63972c17579269e7bac1e73e0fca1b83a46307bc93dedcea",
+  "conclusion": "Anchor00 fails only second_cutoff_not_tied in both C1 and C4; the selection is preserved.",
+  "inputs": {
+    "bundle": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/quality-arm-v3/bundle.json",
+      "sha256": "be21445110acaeafa64241ac994606d053e37b19d663d7388a250f5cf5eadabc"
+    },
+    "confirmation_ids": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nextn-quality-v1/selection/confirm-ids.json",
+      "sha256": "8d1c679a4a2836fb6213659da4cd083f8a1adb5d2a01e6aeeb3d302aa16ccde3"
+    },
+    "confirmation_trace": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nextn-quality-v1/plain/anchor-confirm.json",
+      "sha256": "97fa2e477340b2d14f38a22f979fc04ce5ca56750b3e6c4c2ca3368a2df4fbbe"
+    },
+    "law_helper": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/quality-arm-v3/src/lib/bench/glm53-quality-fixtures.py",
+      "sha256": "ffa34369d601a5aca56326858f5c4ad63816bde8da1ca21cf2b5400ac0a8df08"
+    },
+    "plan": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/quality-arm-v3/plan/plan.json",
+      "sha256": "1e2ff26c61340c49053a26f4a63055b5141f526cb853dc8ff0e9dca059f61f81"
+    },
+    "probability_helper": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/quality-arm-v3/src/lib/bench/glm53-generated-prefix-check.py",
+      "sha256": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a"
+    },
+    "protocol": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/quality-arm-v3/protocol.json",
+      "sha256": "0ac745427685aae2d7d192a99b50795ccc520d411f565226b4a2d2fc9b689162"
+    },
+    "receipt": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nextn-quality-v1/plain-receipt.json",
+      "sha256": "7fe273be025a2c3d90b4a920010deb3cbce2e06c21435eaf4800db8ddb706c70"
+    },
+    "selection": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nextn-quality-v1/selection/selection.json",
+      "sha256": "a0624030aa702620ac19fc2583d55e38f52ead40d8a3a1ffaeb51ec006900378"
+    }
+  },
+  "precision": "Frozen helper reconstructs probabilities in Python float64; this audit reproduces its declared gate, not GPU cutoff membership.",
+  "rows": [
+    {
+      "checks": {
+        "first_anchor_mass_one": true,
+        "first_cutoff_margin_gt_0_0005": true,
+        "first_support_one": true,
+        "second_cutoff_margin_gt_0_00001": true,
+        "second_cutoff_not_tied": false,
+        "second_top1_lt_0_8": true,
+        "stable_anchor": true
+      },
+      "failed_requirements": [
+        "second_cutoff_not_tied"
+      ],
+      "first_boundary": {
+        "cutoff_margin": 0.0018884714143960757,
+        "cutoff_tie": false,
+        "support": 1
+      },
+      "input_ids_sha256": "641ba5c0def80a86ec6cc4f38ce4b2b68458ec38949581349f900df142720b37",
+      "label": "c1-anchor-00",
+      "output_ids": [
+        310,
+        11324
+      ],
+      "second_boundary": {
+        "cutoff_margin": 2.9320876920757577e-05,
+        "cutoff_tie": true,
+        "support": 331
+      },
+      "second_boundary_token_pair": [
+        {
+          "raw_logprob": -9.203483581542969,
+          "raw_probability": 0.00010068796040259681,
+          "token_id": 3483
+        },
+        {
+          "raw_logprob": -9.203483581542969,
+          "raw_probability": 0.00010068796040259681,
+          "token_id": 8176
+        }
+      ],
+      "second_top1_probability": 0.20397325658498006
+    },
+    {
+      "checks": {
+        "first_anchor_mass_one": true,
+        "first_cutoff_margin_gt_0_0005": true,
+        "first_support_one": true,
+        "second_cutoff_margin_gt_0_00001": true,
+        "second_cutoff_not_tied": false,
+        "second_top1_lt_0_8": true,
+        "stable_anchor": true
+      },
+      "failed_requirements": [
+        "second_cutoff_not_tied"
+      ],
+      "first_boundary": {
+        "cutoff_margin": 0.0018884714143960757,
+        "cutoff_tie": false,
+        "support": 1
+      },
+      "input_ids_sha256": "641ba5c0def80a86ec6cc4f38ce4b2b68458ec38949581349f900df142720b37",
+      "label": "c4-anchor-00",
+      "output_ids": [
+        310,
+        28706
+      ],
+      "second_boundary": {
+        "cutoff_margin": 2.9320876920757577e-05,
+        "cutoff_tie": true,
+        "support": 331
+      },
+      "second_boundary_token_pair": [
+        {
+          "raw_logprob": -9.203483581542969,
+          "raw_probability": 0.00010068796040259681,
+          "token_id": 3483
+        },
+        {
+          "raw_logprob": -9.203483581542969,
+          "raw_probability": 0.00010068796040259681,
+          "token_id": 8176
+        }
+      ],
+      "second_top1_probability": 0.20397325658498006
+    },
+    {
+      "checks": {
+        "first_anchor_mass_one": true,
+        "first_cutoff_margin_gt_0_0005": true,
+        "first_support_one": true,
+        "second_cutoff_margin_gt_0_00001": true,
+        "second_cutoff_not_tied": true,
+        "second_top1_lt_0_8": true,
+        "stable_anchor": true
+      },
+      "failed_requirements": [],
+      "first_boundary": {
+        "cutoff_margin": 0.04995137768778446,
+        "cutoff_tie": false,
+        "support": 1
+      },
+      "input_ids_sha256": "67a9d0aae26a8b6469ddceb3c6dc8691cc235b7920618ee2ef1e9f8c3077d18d",
+      "label": "c4-anchor-04",
+      "output_ids": [
+        310,
+        1184
+      ],
+      "second_boundary": {
+        "cutoff_margin": 0.000883831827464765,
+        "cutoff_tie": false,
+        "support": 8
+      },
+      "second_boundary_token_pair": [
+        {
+          "raw_logprob": -4.853456974029541,
+          "raw_probability": 0.007801353877119806,
+          "token_id": 421
+        },
+        {
+          "raw_logprob": -5.103456974029541,
+          "raw_probability": 0.006075700508518044,
+          "token_id": 1494
+        }
+      ],
+      "second_top1_probability": 0.42080124102394817
+    },
+    {
+      "checks": {
+        "first_anchor_mass_one": true,
+        "first_cutoff_margin_gt_0_0005": true,
+        "first_support_one": true,
+        "second_cutoff_margin_gt_0_00001": true,
+        "second_cutoff_not_tied": true,
+        "second_top1_lt_0_8": true,
+        "stable_anchor": true
+      },
+      "failed_requirements": [],
+      "first_boundary": {
+        "cutoff_margin": 0.0499834942485623,
+        "cutoff_tie": false,
+        "support": 1
+      },
+      "input_ids_sha256": "e8ef8503cdb0b78b93806682309d63a3782ffc520262447271760770bd7f6a0e",
+      "label": "c4-anchor-05",
+      "output_ids": [
+        310,
+        656
+      ],
+      "second_boundary": {
+        "cutoff_margin": 0.0039975890278216575,
+        "cutoff_tie": false,
+        "support": 5
+      },
+      "second_boundary_token_pair": [
+        {
+          "raw_logprob": -4.663275241851807,
+          "raw_probability": 0.009435498805406796,
+          "token_id": 2060
+        },
+        {
+          "raw_logprob": -4.850774765014648,
+          "raw_probability": 0.007822306984204361,
+          "token_id": 357
+        }
+      ],
+      "second_top1_probability": 0.37057826482501177
+    },
+    {
+      "checks": {
+        "first_anchor_mass_one": true,
+        "first_cutoff_margin_gt_0_0005": true,
+        "first_support_one": true,
+        "second_cutoff_margin_gt_0_00001": true,
+        "second_cutoff_not_tied": true,
+        "second_top1_lt_0_8": true,
+        "stable_anchor": true
+      },
+      "failed_requirements": [],
+      "first_boundary": {
+        "cutoff_margin": 0.048687378033690276,
+        "cutoff_tie": false,
+        "support": 1
+      },
+      "input_ids_sha256": "212872fa02ed987c8133bd47e6707ff78b8c08c89b84e1aadcc68fd833c28261",
+      "label": "c4-anchor-09",
+      "output_ids": [
+        262,
+        707
+      ],
+      "second_boundary": {
+        "cutoff_margin": 0.019493437960189874,
+        "cutoff_tie": false,
+        "support": 3
+      },
+      "second_boundary_token_pair": [
+        {
+          "raw_logprob": -2.0953803062438965,
+          "raw_probability": 0.12302334680124163,
+          "token_id": 3190
+        },
+        {
+          "raw_logprob": -5.720380783081055,
+          "raw_probability": 0.003278459580258783,
+          "token_id": 6193
+        }
+      ],
+      "second_top1_probability": 0.568701516861813
+    }
+  ],
+  "selected_labels": [
+    "anchor-00",
+    "anchor-04",
+    "anchor-05",
+    "anchor-09"
+  ],
+  "status": "ARCHIVED_EXISTING_FAILURE_NO_SELECTION_CHANGE"
+}

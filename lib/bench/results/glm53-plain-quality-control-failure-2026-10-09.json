@@ -1,0 +1,212 @@
+{
+  "status": "FAILED_ANCHOR_CONFIRMATION_AND_INCONCLUSIVE_REFERENCE_CONTROL",
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nextn-quality-v1",
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "serve": "/nix/store/db3l1zh8pdaja9plnlxbrchxa9pzyxhj-glm53-serve",
+  "package_revision": "6071e7c6",
+  "completed_phases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "failed_phase": 8,
+  "candidate_loaded": false,
+  "sampling_draws_started": false,
+  "anchor_freeze_completed": false,
+  "nextn_qualified": false,
+  "deployment_qualified": false,
+  "anchor_failure": {
+    "label": "anchor-00",
+    "observed_in": [
+      "C1",
+      "C4"
+    ],
+    "first_top_p_support": 1,
+    "second_top1_probability": 0.2039732566,
+    "second_cutoff_margin": 2.93208769e-05,
+    "second_top_p_support": 331,
+    "second_cutoff_tie": true,
+    "concentration_gate_passed": true,
+    "cutoff_margin_gate_passed": true,
+    "failure": "Predeclared cutoff_tie must be false",
+    "frozen_selection": [
+      "anchor-00",
+      "anchor-04",
+      "anchor-05",
+      "anchor-09"
+    ],
+    "replacement_within_frozen_plan_allowed": false,
+    "audit_receipt": "glm53-anchor-cutoff-failure-2026-10-09.json",
+    "audit_sha256": "bd608135d4ba47270983f7d0efd3920d3d9f06fe39b3d370b07c3d1ad7e504c2"
+  },
+  "score_control": {
+    "rows": [
+      {
+        "label": "c1-greedy-code",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 0.6304623484611511,
+        "mean_nll_delta": -0.03161922467452791,
+        "prefill_token_delta": -0.21588337421417236
+      },
+      {
+        "label": "c1-sampled-code",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 1.064072847366333,
+        "mean_nll_delta": -0.06751655886475946,
+        "prefill_token_delta": -0.21588295698165894
+      },
+      {
+        "label": "c4-sampled-0",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 0.6983461380004883,
+        "mean_nll_delta": -0.04992915862348285,
+        "prefill_token_delta": 0.10731768608093262
+      },
+      {
+        "label": "c4-sampled-1",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 0.5464086532592773,
+        "mean_nll_delta": 0.03003520232493517,
+        "prefill_token_delta": -0.549964427947998
+      },
+      {
+        "label": "c4-sampled-2",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 0.47331690788269043,
+        "mean_nll_delta": 0.024509084409074025,
+        "prefill_token_delta": 0.2130594253540039
+      },
+      {
+        "label": "c4-sampled-3",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 0.2699538469314575,
+        "mean_nll_delta": -0.015819841261374326,
+        "prefill_token_delta": -0.03127574920654297
+      },
+      {
+        "label": "c4-greedy-0",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 0.6443010568618774,
+        "mean_nll_delta": -0.04226065844162008,
+        "prefill_token_delta": -0.017682671546936035
+      },
+      {
+        "label": "c4-greedy-1",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 0.6351868510246277,
+        "mean_nll_delta": -0.07765461141321618,
+        "prefill_token_delta": 0.043190330266952515
+      },
+      {
+        "label": "c4-greedy-2",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 0.6146636009216309,
+        "mean_nll_delta": -0.022931093249740703,
+        "prefill_token_delta": -0.10242414474487305
+      },
+      {
+        "label": "c4-greedy-3",
+        "tokens_after_prefill": 31,
+        "max_abs_delta": 0.2307465672492981,
+        "mean_nll_delta": 0.01783181804786739,
+        "prefill_token_delta": 0.14667397737503052
+      }
+    ],
+    "tokens_after_prefill": 310,
+    "max_abs_delta": 1.064072847366333,
+    "mean_nll_delta": -0.02353550417468449,
+    "rms_delta": 0.15967627634380352,
+    "prefill_max_abs_delta": 0.549964427947998,
+    "comparison": "plain generated decode versus plain cached-suffix prefill on the exact committed output IDs",
+    "predeclared_max_abs_cap": 0.02,
+    "predeclared_abs_mean_nll_cap": 0.005,
+    "qualification": "INCONCLUSIVE_CONTROL; do not widen tolerances"
+  },
+  "full_vector_control": {
+    "points": 12,
+    "vocab_size": 154880,
+    "positions": [
+      1,
+      3
+    ],
+    "raw_tv_max": 0.169980830956682,
+    "raw_tv_mean": 0.03219047372191738,
+    "top_p_tv_max": 0.16855605191512477,
+    "top1_equal_all": true,
+    "exact_prefix_hashes_and_cached_counts_validated": true,
+    "point_prefill_vs_suffix_prefill_chosen_lp_max": 0.6347643136978149,
+    "sampled_law_equivalence": false
+  },
+  "cause": "UNASSIGNED",
+  "source_confounds": {
+    "bf16_shadow": {
+      "setting": 16,
+      "larger_prefill": "BF16 F.linear runs before activation FP8 quantization",
+      "small_decode": "Per-token group FP8 activation quantization",
+      "source_file": "layers/quantization/fp8_utils.py",
+      "source_sha256": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+      "source_lines": [
+        1300,
+        1332,
+        1336
+      ],
+      "observed_discrepancy_attributed": false
+    },
+    "PM4_and_cache_ordering": "Matched controls and source audits pending; no demonstrated defect"
+  },
+  "restoration_at_stage_end": {
+    "exact42": true,
+    "same_four_boots": true,
+    "experimental_override_absent_all_four_verified_by_driver": true,
+    "final_idle_verified_by_driver": true,
+    "completed_utc": "2026-10-09 20:34:56"
+  },
+  "source_identity": {
+    "bundle_sha256": "be21445110acaeafa64241ac994606d053e37b19d663d7388a250f5cf5eadabc",
+    "all_four_shared_guard_begin_matches": true,
+    "post_stage_end_matches": "Two nodes PASS, two unavailable in attempt1; incomplete, never treated as PASS",
+    "shared_guard_gap": "Frozen arm points to shared campaign rank script; driver begin check plus root independent begin check; end check still incomplete"
+  },
+  "post_restoration_cluster_state": {
+    "observed_utc": "2026-10-09 20:37:23",
+    "strix-1": "SSH timeout on both interfaces",
+    "strix-4": "SSH refused on both interfaces",
+    "strix-2_and_3": "SSH available",
+    "cause": "UNASSESSED",
+    "new_live_arms_started": false
+  },
+  "frozen_evidence_sha256": {
+    "runs/codex-nextn-quality-v1/plain-receipt.json": "7fe273be025a2c3d90b4a920010deb3cbce2e06c21435eaf4800db8ddb706c70",
+    "runs/codex-nextn-quality-v1/plain-arm/configuration.json": "c235b702cb1ce3f0905873385c025669f21d314c54c8df5b25dda70dbb87522b",
+    "runs/codex-nextn-quality-v1/plain-arm/expected-env.json": "5dc83597a932f602371726b700ba845317e39b1bfda5595f4fa0b4b6c7d1d94a",
+    "runs/codex-nextn-quality-v1/plain-arm/boots-before.json": "e4449404578b2bd4e5640d50fb39f9bc9621fd709bbcf0dd9ba0cbd96e5e1f4a",
+    "runs/codex-nextn-quality-v1/plain-arm/boots-after.json": "e4449404578b2bd4e5640d50fb39f9bc9621fd709bbcf0dd9ba0cbd96e5e1f4a",
+    "runs/codex-nextn-quality-v1/plain-arm/production-chat.json": "dea7320c6d036fed00c25214a6dea3394737567e5c57698982a59baed3ad4055",
+    "runs/codex-nextn-quality-v1/plain-arm/interim-score-control.json": "2ca752bea8fb8fae02773594c0efbb696a4ddd14677cf16b484e61d7318d38dd",
+    "runs/codex-nextn-quality-v1/plain-arm/shared-inputs-begin.json": "df7eedad9b52c475560402540fe3c90d89a8fc6331218a00d726459f26481f30",
+    "runs/codex-nextn-quality-v1/plain-arm/shared-inputs-end-attempt1.json": "31844d0d8ef1f6b7617f1c18e6a0a622a36c277ae83e0e7692745c63e7ec6a1b",
+    "runs/codex-nextn-quality-v1/selection/selection.json": "a0624030aa702620ac19fc2583d55e38f52ead40d8a3a1ffaeb51ec006900378",
+    "runs/codex-nextn-quality-v1/selection/confirm-ids.json": "8d1c679a4a2836fb6213659da4cd083f8a1adb5d2a01e6aeeb3d302aa16ccde3",
+    "prefill/codex/plain-self-replay-point-audit.json": "6021829c01dd5b9694afb16ae353b12f354cbb57ed545f58bfb9246b6db3165d",
+    "codex/quality-arm-v3/bundle.json": "be21445110acaeafa64241ac994606d053e37b19d663d7388a250f5cf5eadabc",
+    "runs/codex-nextn-quality-v1/plain/scores.json": "4383ba7aa80b5ed4bc96bb9d5867cfdbf905d8c144b82e73b479386663a4c1ab",
+    "runs/codex-nextn-quality-v1/plain/full.json": "fb1c7edefaf4f1a2202993165257d3986dad64657422905564cfdf537848e3ac",
+    "runs/codex-nextn-quality-v1/plain/score-self-replay.json": "865063396b2bf38f726b3c725eac365ace263a193e2e950f65a43382064f769d",
+    "runs/codex-nextn-quality-v1/plain/full-self-replay.json": "b89097b520985c2b47a711bf45b9dea85567da79f5a6e34096659ae1886a8181",
+    "runs/codex-nextn-quality-v1/plain/anchor-screen.json": "db8bc95ef25d7b3629bb71b683c7e0b8f2bd94d933a02b119f6b5af5b13ef65c",
+    "runs/codex-nextn-quality-v1/plain/anchor-confirm.json": "97fa2e477340b2d14f38a22f979fc04ce5ca56750b3e6c4c2ca3368a2df4fbbe"
+  },
+  "required_followup": [
+    "Finish post-stage shared-input verification when reachable",
+    "Corrected static cache depth metadata audit",
+    "Prospective PM4=0 control using exact frozen scoring fixture",
+    "Separate BF16_SHADOW_MIN_M=0 control using exact frozen scoring fixture",
+    "Default-OFF forced plain DECODE reference preserving raw scores",
+    "New prospective anchor plan after valid reference control"
+  ],
+  "physical_roofline_attained": false
+}

@@ -1,0 +1,155 @@
+{
+  "status": "CPU_SOURCE_AUDIT_PASS",
+  "actual_model_retention": "UNPROVEN",
+  "gpu_numerical_correctness": "UNASSESSED",
+  "causal_claim": null,
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "clr_base": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source",
+  "clr_patch": {
+    "path": "/nix/store/wkinlq2wv56xy1drz7xvm1mi3a7azjxb-clr-pm4-graph-split.patch",
+    "sha256": "bca6fda799bdcb818cdff9d28792d28b201e154e70fac0d492ca46911644f901"
+  },
+  "clr_library": {
+    "path": "/nix/store/gf68zwwwdsp8yd7fcrg3rdz4yg42j6p3-clr-sdk10-pm4-split-7.15.26333-pm4-7dda3ac-kpack/lib/libamdhip64.so.7",
+    "sha256": "fdaa1f1eb9ef33128f587fe5cba98668f355653a493a691ab228d58eb9ab1df9"
+  },
+  "source_evidence": [
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/pm4-state-ordering-audit/source/hipamd/src/hip_graph_internal.cpp",
+      "sha256": "860bd571b8c320380226b3aee06d177be95ed9f5b575dfc934d4aa972bcfc37a",
+      "line": 2772,
+      "anchor": "hipError_t GraphExecSegmented::EnqueueSegment("
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/pm4-state-ordering-audit/source/hipamd/src/hip_graph_internal.cpp",
+      "sha256": "860bd571b8c320380226b3aee06d177be95ed9f5b575dfc934d4aa972bcfc37a",
+      "line": 3030,
+      "anchor": "if (sdma_follows && !packetBatch.dispatchPackets.empty())"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/pm4-state-ordering-audit/source/hipamd/src/hip_graph_internal.cpp",
+      "sha256": "860bd571b8c320380226b3aee06d177be95ed9f5b575dfc934d4aa972bcfc37a",
+      "line": 2477,
+      "anchor": "void GraphExecSegmented::RebuildAQLPacketBatch("
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/pm4-state-ordering-audit/source/rocclr/device/rocm/rocvirtual.cpp",
+      "sha256": "c91a134b0a9259f252770d7521b63bb62f7945cdf4790d926fb684e89442b91c",
+      "line": 1605,
+      "anchor": "bool Materialize(hsa_queue_t* queue,"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/pm4-state-ordering-audit/source/rocclr/device/rocm/rocvirtual.cpp",
+      "sha256": "c91a134b0a9259f252770d7521b63bb62f7945cdf4790d926fb684e89442b91c",
+      "line": 1743,
+      "anchor": "bool VirtualGPU::DispatchGraphPm4Batch("
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/pm4-state-ordering-audit/source/rocclr/device/rocm/rocvirtual.cpp",
+      "sha256": "c91a134b0a9259f252770d7521b63bb62f7945cdf4790d926fb684e89442b91c",
+      "line": 1826,
+      "anchor": "bool VirtualGPU::dispatchAqlPacketBatchFlat("
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/pm4-state-ordering-audit/source/rocclr/device/rocm/rocvirtual.cpp",
+      "sha256": "c91a134b0a9259f252770d7521b63bb62f7945cdf4790d926fb684e89442b91c",
+      "line": 2368,
+      "anchor": "bool VirtualGPU::releaseGpuMemoryFence("
+    },
+    {
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/clr/rocclr/device/rocm/rocblit.cpp",
+      "sha256": "8c430943ca9bcee4cfc4a129ba2290be06efe95bed1e604c4795eff531430ed7",
+      "line": 618,
+      "anchor": "bool DmaBlitManager::hsaCopy("
+    },
+    {
+      "path": "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1/share/pm4-provenance/amd_graph_command_encoder.h",
+      "sha256": "f1179881e05cfe98cae555a4e554fc11141f599c0fc7cddaff794a73fe5ec0c9",
+      "line": 199,
+      "anchor": "void DependencyRmwSameAgent()"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/attention/hybrid_linear_attn_backend.py",
+      "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+      "line": 867,
+      "anchor": "    def _track_mamba_state_decode("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/attention/hybrid_linear_attn_backend.py",
+      "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+      "line": 911,
+      "anchor": "    def _track_mamba_state_extend("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/attention/linear/kda_backend.py",
+      "sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+      "line": 548,
+      "anchor": "    def forward_decode("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/attention/linear/kda_backend.py",
+      "sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+      "line": 798,
+      "anchor": "    def forward_extend("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/mamba/mamba_state_scatter_triton.py",
+      "sha256": "e814dc1e68071c7c089734cc99eac0d1c00f8d00041d352f862e9dd2bd5775c5",
+      "line": 801,
+      "anchor": "def track_mamba_states_all_layers_kernel("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/attention/fla/chunk_delta_h.py",
+      "sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+      "line": 139,
+      "anchor": "        p_track_base = track_state +"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/attention/linear/kda_backend.py",
+      "sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+      "line": 852,
+      "anchor": "            mamba_cache_params.conv[0]["
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/mem_cache/unified_cache/components/mamba.py",
+      "sha256": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+      "line": 607,
+      "anchor": "                self.cache.req_to_token_pool.mamba_pool.copy_from("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/mem_cache/memory_pool.py",
+      "sha256": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+      "line": 1020,
+      "anchor": "    def copy_from("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py",
+      "sha256": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+      "line": 1482,
+      "anchor": "            output = self.backend.replay("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/attention/hybrid_linear_attn_backend.py",
+      "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+      "line": 700,
+      "anchor": "            track_buf.copy_(self._translate_mamba_indices(mamba_track_indices[:bs]))"
+    }
+  ],
+  "cpu_cases": [
+    "native system-release/clean handoff",
+    "retained plus AQL suffix compensation",
+    "AQL prefix plus retained plus suffix compensation",
+    "retained-only conservative barrier",
+    "actual Python track method: last-layer/all-layer/per-layer/no-mask"
+  ],
+  "limits": [
+    "CPU mocks verify source control flow, not cache hardware semantics.",
+    "No graph dump proving actual retained ranges or SDMA nodes from the failing model is available.",
+    "BPF bool1 submission cannot qualify state values, kernel completion, or ordering on the GPU."
+  ],
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/pm4-state-ordering-audit",
+  "report_sha256": "1b1f9e5aabadd19e1c015b5928d9cfc6f8203b3a33a119331104e1c218b8d255",
+  "analysis_sha256": "69f92892bbb63a176306d524216df6e4ff56f92952cd021735753343c01f4c6d",
+  "source_hashes_independently_verified": true,
+  "root_cluster_actions": false
+}
