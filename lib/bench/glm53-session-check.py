@@ -47,6 +47,28 @@ def server_busy(loads):
                                for key in keys) for load in loads)
 
 
+def server_snapshot(info):
+    fields = ("model_path", "context_length", "max_running_requests", "max_total_tokens",
+              "max_total_num_tokens", "chunked_prefill_size", "mem_fraction_static",
+              "tp_size", "nnodes", "speculative_algorithm", "speculative_num_steps",
+              "speculative_num_draft_tokens", "speculative_use_rejection_sampling",
+              "speculative_draft_model_path", "disable_overlap_schedule",
+              "enable_mixed_chunk", "prefill_decode_interval", "version", "startup_time")
+    result = {key: info.get(key) for key in fields}
+    # The frontend keeps its launch config. Runtime overrides live in the
+    # scheduler processes, exposed separately by /server_info.
+    result["launch_prefill_decode_interval"] = info.get("prefill_decode_interval")
+    states = info.get("internal_states")
+    if not isinstance(states, list) or not states:
+        raise RuntimeError("Scheduler configuration readback unavailable")
+    intervals = [state.get("prefill_decode_interval") for state in states]
+    if any(type(value) is not int or value < 0 for value in intervals) or len(set(intervals)) != 1:
+        raise RuntimeError(f"Scheduler cadence readbacks disagree: {intervals}")
+    result["prefill_decode_interval"] = intervals[0]
+    result["scheduler_memory_usage"] = [state.get("memory_usage") for state in states]
+    return result
+
+
 def observed_lines(response, events, progress, started):
     for line in response:
         if line.startswith(b"data:") and line[5:].strip() != b"[DONE]":
@@ -205,13 +227,7 @@ def main():
     if server_busy(loads):
         raise SystemExit("Server is busy or its running-request count is unavailable")
     info = get_json(base.removesuffix("/v1") + "/server_info")
-    fields = ("model_path", "context_length", "max_running_requests", "max_total_tokens",
-              "chunked_prefill_size", "mem_fraction_static", "tp_size", "nnodes",
-              "speculative_algorithm", "speculative_num_steps", "speculative_num_draft_tokens",
-              "speculative_use_rejection_sampling", "speculative_draft_model_path",
-              "disable_overlap_schedule", "enable_mixed_chunk", "prefill_decode_interval",
-              "version", "startup_time")
-    server = {key: info.get(key) for key in fields}
+    server = server_snapshot(info)
     report = {"config": vars(args).copy(), "server": server,
               "rows": [], "metrics": [], "initial_loads": initial_loads, "errors": []}
     report["config"].update(prompt_file=str(args.prompt_file), report=str(args.report))

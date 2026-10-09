@@ -26,6 +26,21 @@ def stream(*events, done=True):
 
 
 class SessionMeasurements(unittest.TestCase):
+    def test_runtime_cadence_and_resolved_pool_are_reported(self):
+        info = {"prefill_decode_interval": 1, "max_total_tokens": 196608,
+                "max_total_num_tokens": 131072, "internal_states": [
+                    {"prefill_decode_interval": 4, "memory_usage": {"token_capacity": 131072}}
+                ]}
+        snapshot = bench.server_snapshot(info)
+        self.assertEqual(snapshot["launch_prefill_decode_interval"], 1)
+        self.assertEqual(snapshot["prefill_decode_interval"], 4)
+        self.assertEqual(snapshot["max_total_tokens"], 196608)
+        self.assertEqual(snapshot["max_total_num_tokens"], 131072)
+        for states in ([], [{"prefill_decode_interval": True}],
+                       [{"prefill_decode_interval": 1}, {"prefill_decode_interval": 4}]):
+            with self.assertRaises(RuntimeError):
+                bench.server_snapshot({**info, "internal_states": states})
+
     def test_chunked_prefill_with_no_running_batch_is_busy(self):
         load = {"num_running_reqs": 0, "num_waiting_reqs": 0,
                 "num_waiting_uncached_tokens": 0, "num_active_tokens": 0}
