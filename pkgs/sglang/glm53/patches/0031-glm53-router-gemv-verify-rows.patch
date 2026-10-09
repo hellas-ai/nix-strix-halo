@@ -1,0 +1,109 @@
+--- a/sglang/kernels/ops/gemm/glm53_router_gemv.py
++++ b/sglang/kernels/ops/gemm/glm53_router_gemv.py
+@@ -5,7 +5,11 @@
+ workgroups for N=288). With SGLANG_GLM53_ROUTER_GEMV=1 the gate reads a BF16 copy of the weight (exact: the
+ checkpoint is BF16) and returns FP32 logits from this kernel: ~27 us with the weight out of cache, as in decode
+ (lib/bench/glm53-router-gemv-check.py), for 1-8 rows. FP32 accumulation, no split-K atomics, bitwise reproducible.
++SGLANG_GLM53_ROUTER_GEMV_MAX_ROWS (0031, at most 32) extends it to MTP/DFlash verify batches: 9..32 rows run bf16 WMMA
++dots (exact products, FP32 accumulation) over K splits whose partials are summed in a fixed order, instead of the
++row-by-row vector loop, whose cost grows with the row count.
+ """
++import functools
+ import os
+ 
+ import torch
+@@ -18,8 +22,21 @@
+ DEFAULT_CONFIG = (1, 2048, 8)
+ 
+ 
++WMMA_LIMIT_ROWS = 32
++# (N, K) -> (BLOCK_N, K splits, BLOCK_K, num_warps, num_stages) for 9..32 rows: cold-cache sweep on gfx1151
++# (lib/bench/glm53-router-gemv-check.py).
++WMMA_CONFIGS = {(288, 4096): (32, 16, 256, 2, 1)}
++WMMA_DEFAULT_CONFIG = (32, 16, 256, 2, 1)
++
++
+ def router_enabled() -> bool:
+     return os.environ.get("SGLANG_GLM53_ROUTER_GEMV", "0") == "1"
++
++
++@functools.lru_cache(maxsize=None)
++def max_rows() -> int:
++    v = int(os.environ.get("SGLANG_GLM53_ROUTER_GEMV_MAX_ROWS", str(MAX_ROWS)) or MAX_ROWS)
++    return max(1, min(WMMA_LIMIT_ROWS, v))
+ 
+ 
+ @triton.jit
+@@ -49,9 +66,61 @@
+              mask=(rows[:, None] < M) & n_mask[None, :])
+ 
+ 
++@triton.jit
++def _router_wmma_partial(X, W, P, M, N, stride_xm, stride_wn, K_SPLIT: tl.constexpr,
++                         BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr):
++    pid_n = tl.program_id(0)
++    pid_k = tl.program_id(1)
++    offs_m = tl.arange(0, BLOCK_M)
++    offs_n = pid_n * BLOCK_N + tl.arange(0, BLOCK_N)
++    m_mask = offs_m < M
++    n_mask = offs_n < N
++    acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)
++    for k0 in range(pid_k * K_SPLIT, (pid_k + 1) * K_SPLIT, BLOCK_K):
++        offs_k = k0 + tl.arange(0, BLOCK_K)
++        x = tl.load(X + offs_m[:, None] * stride_xm + offs_k[None, :], mask=m_mask[:, None], other=0.0)
++        w = tl.load(W + offs_n[:, None] * stride_wn + offs_k[None, :], mask=n_mask[:, None], other=0.0)
++        acc = tl.dot(x, tl.trans(w), acc, out_dtype=tl.float32)
++    tl.store(P + pid_k * BLOCK_M * N + offs_m[:, None] * N + offs_n[None, :], acc,
++             mask=m_mask[:, None] & n_mask[None, :])
++
++
++@triton.jit
++def _router_sum_partials(P, Y, M, N, stride_ym, SPLITS: tl.constexpr, BLOCK_M: tl.constexpr, BLOCK: tl.constexpr):
++    pid = tl.program_id(0)
++    offs = pid * BLOCK + tl.arange(0, BLOCK)
++    live = offs < M * N
++    acc = tl.zeros((BLOCK,), tl.float32)
++    for s in tl.static_range(SPLITS):
++        acc += tl.load(P + s * BLOCK_M * N + offs, mask=live, other=0.0)
++    tl.store(Y + (offs // N) * stride_ym + offs % N, acc.to(Y.dtype.element_ty), mask=live)
++
++
++def wmma_gemv(x: torch.Tensor, weight: torch.Tensor, out_dtype: torch.dtype, config=None) -> torch.Tensor:
++    m, k = x.shape
++    n = weight.shape[0]
++    if x.stride(1) != 1:
++        x = x.contiguous()
++    block_n, splits, block_k, num_warps, num_stages = config or WMMA_CONFIGS.get((n, k), WMMA_DEFAULT_CONFIG)
++    if k % (splits * block_k):
++        raise ValueError("glm53 router WMMA GEMV: K must be a multiple of splits x BLOCK_K")
++    block_m = 16 if m <= 16 else 32
++    partial = torch.empty((splits, block_m, n), device=x.device, dtype=torch.float32)
++    _router_wmma_partial[(triton.cdiv(n, block_n), splits)](
++        x, weight, partial, m, n, x.stride(0), weight.stride(0), k // splits, block_m, block_n, block_k,
++        num_warps=num_warps, num_stages=num_stages)
++    y = torch.empty((m, n), device=x.device, dtype=out_dtype)
++    block = 1024
++    _router_sum_partials[(triton.cdiv(m * n, block),)](partial, y, m, n, y.stride(0), splits, block_m, block,
++                                                       num_warps=4)
++    return y
++
++
+ def skinny_gemv(x: torch.Tensor, weight: torch.Tensor, out_dtype: torch.dtype) -> torch.Tensor:
+     m, k = x.shape
+     n = weight.shape[0]
++    if m > MAX_ROWS:
++        return wmma_gemv(x, weight, out_dtype)
+     if x.stride(1) != 1:
+         x = x.contiguous()
+     y = torch.empty((m, n), device=x.device, dtype=out_dtype)
+--- a/sglang/srt/models/deepseek_v2.py
++++ b/sglang/srt/models/deepseek_v2.py
+@@ -528,7 +528,7 @@
+                 _GLM53_ROUTER_GEMV is not None
+                 and hidden_states.dim() == 2
+                 and hidden_states.dtype == torch.bfloat16
+-                and 1 <= hidden_states.shape[0] <= _GLM53_ROUTER_GEMV.MAX_ROWS
++                and 1 <= hidden_states.shape[0] <= _GLM53_ROUTER_GEMV.max_rows()
+             ):
+                 # GLM-5.3 campaign (0014): the checkpoint stores the router in BF16, so a BF16 copy of the FP32
+                 # parameter is exact and halves the bytes; made outside graph capture (warm-up), never inside it.

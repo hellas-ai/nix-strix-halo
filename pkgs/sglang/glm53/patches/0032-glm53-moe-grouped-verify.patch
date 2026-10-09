@@ -1,0 +1,334 @@
+--- /dev/null
++++ b/sglang/kernels/ops/moe/glm53_moe_grouped.py
+@@ -0,0 +1,267 @@
++"""Expert-grouped WMMA GEMV for GLM-5.3-Flash's routed experts at speculative-verify row counts on gfx1151.
++
++A verify step runs M = running requests x verify width token rows (2..32) through the MoE: S = 8M (token, expert)
++slots over 288 experts, ~105 distinct experts at M=16 and ~171 at M=32. The TP4 expert GEMV (0003/0004/0012) runs one
++program column per slot, so an expert chosen by several rows is streamed from DRAM once per row; beyond its row cap the
++generic fused_moe kernel converts every FP8 tile on the vector ALUs (prefill tiles). Here one program owns one expert x
++BLOCK_N output columns: it finds the slots routed to its expert (the first slot of each expert leads, the others exit),
++builds the expert-to-slot map once, gathers their rows into 16-row tiles and streams the expert's weight slice once, with one fp16 WMMA dot per KSUB-wide
++slice (the 0011 dense kernel's arithmetic: E4M3FN -> fp16 is an exact bit move, value * 2**-8, folded into the block
++scales). Each output row gets the same arithmetic whatever else shares its expert or the call (fixed-order split-K, no atomics):
++deterministic and independent of the row count. Not bitwise with the per-slot GEMV (fp32 vector dot products).
++
++    gate_up: C[s, n] = sum_b as[s // 8, b] * ws[e, n // 128, b] * sum_{k in b} a[s // 8, k] * w[e, n, k]
++    down:    C[s, n] = route[s] * (same with a[s], as[s])
++
++SGLANG_GLM53_MOE_GROUPED=1 (0032) enables it for SGLANG_GLM53_MOE_GROUPED_MIN_ROWS (default 1) up to
++SGLANG_GLM53_MOE_GEMV_MAX_ROWS rows (0012's cap, at most 32 here). Per-shape lower bounds are
++SGLANG_GLM53_MOE_GROUPED_UP_MIN_ROWS (default 24) and SGLANG_GLM53_MOE_GROUPED_DOWN_MIN_ROWS (default 1).
++Uniform-routing measurements favour the per-slot gate_up below 24 rows; grouped down is faster even at one row.
++Verify workloads with correlated routing can opt into grouped gate_up earlier after measurement.
++"""
++import functools
++import os
++
++import torch
++import triton
++import triton.language as tl
++
++_INTERPRET = os.environ.get("TRITON_INTERPRET", "0") == "1"
++
++E = 288
++SHAPES = {(1024, 4096), (4096, 512)}  # (N, K): gate_up, down (TP4)
++LIMIT_ROWS = 32
++S_PAD = 8 * LIMIT_ROWS  # maximum route-list length (one compile for every row count)
++# (N, K) -> (BLOCK_N, KSUB, warps, stages, K splits). Cold-cache sweep on gfx1151 (lib/bench/glm53-moe-grouped-check.py).
++POLICY = {(1024, 4096): (32, 64, 4, 1, 1), (4096, 512): (64, 64, 4, 1, 1)}
++DEFAULT_POLICY = (64, 64, 4, 1, 1)
++
++
++@functools.lru_cache(maxsize=None)
++def enabled() -> bool:
++    return os.environ.get("SGLANG_GLM53_MOE_GROUPED", "0") == "1"
++
++
++@functools.lru_cache(maxsize=None)
++def min_rows() -> int:
++    return max(1, int(os.environ.get("SGLANG_GLM53_MOE_GROUPED_MIN_ROWS", "1") or "1"))
++
++
++@functools.lru_cache(maxsize=None)
++def shape_min_rows(n: int, k: int) -> int:
++    down = (n, k) == (4096, 512)
++    name = "SGLANG_GLM53_MOE_GROUPED_DOWN_MIN_ROWS" if down else "SGLANG_GLM53_MOE_GROUPED_UP_MIN_ROWS"
++    default = "1" if down else "24"
++    return max(min_rows(), int(os.environ.get(name, default) or default))
++
++
++def serves(rows: int, max_rows: int, n: int, k: int) -> bool:
++    return enabled() and shape_min_rows(n, k) <= rows <= min(max_rows, LIMIT_ROWS)
++
++
++@triton.jit
++def _pin(x):
++    # Opaque identity (no instruction), the 0016 prefill kernel's trick: Triton cannot sink the FP8->FP16 conversion
++    # below it into the WMMA operand layout, where RDNA3 holds every operand twice (both half-waves) in every warp, so
++    # each byte is converted once, in the coalesced load layout (~4x fewer VALU ops per WMMA on gfx1151). The software
++    # pipeliner cannot predicate inline asm, so pinned kernels run with num_stages=1.
++    return tl.inline_asm_elementwise(asm="", constraints="=v,0", args=[x], dtype=x.dtype, is_pure=False, pack=1)
++
++
++@triton.jit
++def _e4m3_to_f16_scaled(code_i8):
++    # Sign-extend, shift the exponent/mantissa into place and drop the duplicated sign bit: the same fp16 bits as
++    # ((code & 0x7F) << 7) | ((code & 0x80) << 8) for every byte, in three integer ops.
++    return ((code_i8.to(tl.int16) << 7) & -16512).to(tl.float16, bitcast=True)
++
++
++@triton.jit
++def _route_groups(Ids, Counts, Slots, S, NUM_EXPERTS: tl.constexpr, S_PAD: tl.constexpr):
++    # Build each expert's slot list once. The GEMV's hundreds of N tiles and K splits previously repeated the
++    # full slot scan, cumsum and 16xS_PAD row-selection reduction before loading a single byte of weight.
++    owner = tl.program_id(0)
++    sl = tl.arange(0, S_PAD)
++    live = sl < S
++    ids = tl.load(Ids + sl, mask=live, other=-1)
++    e = tl.load(Ids + owner)
++    gid = tl.where((ids >= 0) & (ids < NUM_EXPERTS), ids, -1)
++    me = tl.where((e >= 0) & (e < NUM_EXPERTS), e, -1)
++    match = (gid == me) & live
++    first = tl.min(tl.where(match, sl, S_PAD), axis=0)
++    leader = first == owner
++    cnt = tl.sum(match.to(tl.int32), axis=0)
++    tl.store(Counts + owner, tl.where(leader, cnt, 0))
++    if leader:
++        rank = tl.cumsum(match.to(tl.int32), axis=0) - 1
++        tl.store(Slots + owner * S_PAD + rank, sl, mask=match)
++
++
++def route_groups(ids, num_experts):
++    s = ids.numel()
++    counts = torch.empty(s, device=ids.device, dtype=torch.int32)
++    slots = torch.empty((s, S_PAD), device=ids.device, dtype=torch.int32)
++    _route_groups[(s,)](ids, counts, slots, s, num_experts, S_PAD, num_warps=4)
++    return counts, slots
++
++
++@triton.jit
++def _grouped_fp8_moe_gemv(A, B, C, AS, BS, Ids, Route, Counts, Slots, S, AS_M, AS_K,
++                          N: tl.constexpr, K: tl.constexpr, NUM_EXPERTS: tl.constexpr, TOP_K: tl.constexpr,
++                          MUL_ROUTE: tl.constexpr, S_PAD: tl.constexpr, BLOCK_M: tl.constexpr,
++                          BLOCK_N: tl.constexpr, KSUB: tl.constexpr, A_F16: tl.constexpr,
++                          PIN: tl.constexpr, SPLITS: tl.constexpr):
++    pid_n = tl.program_id(0)
++    slot = tl.program_id(1)
++    split = tl.program_id(2)
++    cnt = tl.load(Counts + slot)
++    if cnt == 0:
++        return
++    e = tl.load(Ids + slot)
++    valid_e = (e >= 0) & (e < NUM_EXPERTS)
++    me = tl.where(valid_e, e, -1)
++    offs_n = pid_n * BLOCK_N + tl.arange(0, BLOCK_N)
++    offs_k = tl.arange(0, KSUB)
++    r = tl.arange(0, BLOCK_M)
++    KB: tl.constexpr = K // 128
++    KB_S: tl.constexpr = KB // SPLITS  # 128-wide K blocks per split
++    GROUPS: tl.constexpr = 128 // KSUB
++    w_base = B + me.to(tl.int64) * N * K
++    ws_base = BS + me.to(tl.int64) * (N // 128) * KB
++    for t in range(0, cnt, BLOCK_M):
++        rvalid = (t + r) < cnt
++        rslot = tl.load(Slots + slot * S_PAD + t + r, mask=rvalid, other=0)
++        arow = rslot // TOP_K
++        acc = tl.zeros((BLOCK_M, BLOCK_N), tl.float32)
++        if valid_e:
++            for it in range(KB_S):
++                # Rotate the K walk per output block so programs spread over DRAM channels.
++                b = split * KB_S + (it + pid_n) % KB_S
++                part = tl.zeros((BLOCK_M, BLOCK_N), tl.float32)
++                for j in tl.static_range(GROUPS):
++                    kk = b * 128 + j * KSUB
++                    x = tl.load(A + arow[:, None] * K + kk + offs_k[None, :], mask=rvalid[:, None], other=0)
++                    if not A_F16:
++                        x = _e4m3_to_f16_scaled(x)
++                        if PIN:
++                            x = _pin(x)
++                    w = _e4m3_to_f16_scaled(tl.load(w_base + offs_n[:, None] * K + kk + offs_k[None, :]))
++                    if PIN:
++                        w = _pin(w)
++                    part += tl.dot(x, tl.trans(w), out_dtype=tl.float32)
++                sx = tl.load(AS + arow * AS_M + b * AS_K, mask=rvalid, other=0.0)
++                sw = tl.load(ws_base + (offs_n // 128) * KB + b)
++                acc += part * (sx[:, None] * 65536.0) * sw[None, :]
++            if MUL_ROUTE and SPLITS == 1:
++                acc *= tl.load(Route + rslot, mask=rvalid, other=0.0)[:, None]
++        if SPLITS == 1:
++            tl.store(C + rslot[:, None] * N + offs_n[None, :], acc.to(C.dtype.element_ty), mask=rvalid[:, None])
++        else:
++            # FP32 partial of this K split; _sum_splits adds the splits in a fixed order.
++            tl.store(C + (split * S + rslot[:, None]) * N + offs_n[None, :], acc, mask=rvalid[:, None])
++
++
++@triton.jit
++def _sum_splits(P, C, Route, S, N: tl.constexpr, SPLITS: tl.constexpr, MUL_ROUTE: tl.constexpr, BLOCK: tl.constexpr):
++    offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
++    live = offs < S * N
++    acc = tl.zeros((BLOCK,), tl.float32)
++    for sp in tl.static_range(SPLITS):
++        acc += tl.load(P + sp * S * N + offs, mask=live, other=0.0)
++    if MUL_ROUTE:
++        acc *= tl.load(Route + offs // N, mask=live, other=0.0)
++    tl.store(C + offs, acc.to(C.dtype.element_ty), mask=live)
++
++
++def grouped_gemv(a, a_scale, w, w_scale, c, topk_ids, topk_weights, mul_routed_weight, top_k, config=None, groups=None):
++    """a [S/top_k, K] E4M3FN (or its fp16 widen, value * 2**-8), a_scale [S/top_k, K/128] f32, w [E, N, K] E4M3FN, w_scale [E, N/128, K/128] f32,
++    topk_ids [M, 8] int32 (S = M * 8 slots), c: S rows of N BF16 (route-major) -> c."""
++    num_e, n, k = w.shape
++    s = topk_ids.numel()
++    if s > S_PAD:
++        raise ValueError("glm53 grouped MoE GEMV serves at most 32 rows")
++    block_n, ksub, warps, stages, splits = config or POLICY.get((n, k), DEFAULT_POLICY)
++    if (k // 128) % splits:
++        raise ValueError("glm53 grouped MoE GEMV: K splits must divide the 128-wide K blocks")
++    counts, slots = groups if groups is not None else route_groups(topk_ids, num_e)
++    a_f16 = a.dtype == torch.float16
++    out = c if splits == 1 else torch.empty((splits, s, n), dtype=torch.float32, device=c.device)
++    _grouped_fp8_moe_gemv[(n // block_n, s, splits)](
++        a if a_f16 else a.view(torch.int8), w.view(torch.int8), out, a_scale, w_scale, topk_ids, topk_weights, counts, slots, s,
++        a_scale.stride(0), a_scale.stride(1), n, k, num_e, top_k, mul_routed_weight,
++        S_PAD, 16, block_n, ksub, a_f16, stages == 1 and not _INTERPRET, splits, num_warps=warps, num_stages=stages)
++    if splits > 1:
++        _sum_splits[(triton.cdiv(s * n, 1024),)](out, c, topk_weights, s, n, splits, mul_routed_weight, 1024,
++                                                 num_warps=4)
++    return c
++
++
++@triton.jit
++def _widen_e4m3fn_to_fp32(x):
++    # The 0001 decode GEMV's exact E4M3FN -> FP32 widening (subnormals included).
++    bits = x.to(tl.uint8, bitcast=True).to(tl.uint32)
++    magnitude = bits & 0x7F
++    normal = (magnitude << 20) + 0x3C000000
++    subnormal = ((magnitude & 7).to(tl.float32) * 0.001953125).to(tl.uint32, bitcast=True)
++    value = tl.where(magnitude < 8, subnormal, normal)
++    value = tl.where(magnitude == 0x7F, 0x7FC00000, value).to(tl.uint32)
++    value = value | ((bits & 0x80) << 24)
++    return value.to(tl.float32, bitcast=True)
++
++
++@triton.jit
++def _grouped_fp8_moe_vec(A, B, C, AS, BS, Ids, Route, S, AS_M, AS_K,
++                         N: tl.constexpr, K: tl.constexpr, NUM_EXPERTS: tl.constexpr, TOP_K: tl.constexpr,
++                         MUL_ROUTE: tl.constexpr, S_PAD: tl.constexpr, BLOCK_N: tl.constexpr, KG: tl.constexpr):
++    # The per-slot expert GEMV (0003) body, but the first slot of each expert runs it for every slot of that expert in
++    # turn, so the BLOCK_N x K weight rows come from DRAM once and from cache for the other slots.
++    rows = tl.program_id(0) * BLOCK_N + tl.arange(0, BLOCK_N)
++    slot = tl.program_id(1)
++    sl = tl.arange(0, S_PAD)
++    live = sl < S
++    ids = tl.load(Ids + sl, mask=live, other=-1)
++    e = tl.load(Ids + slot)
++    valid_e = (e >= 0) & (e < NUM_EXPERTS)
++    gid = tl.where((ids >= 0) & (ids < NUM_EXPERTS), ids, -1)
++    me = tl.where(valid_e, e, -1)
++    match = (gid == me) & live
++    first = tl.min(tl.where(match, sl, S_PAD), axis=0)
++    if first != slot:
++        return
++    cnt = tl.sum(match.to(tl.int32), axis=0)
++    rank = tl.cumsum(match.to(tl.int32), axis=0) - 1
++    offsets = tl.arange(0, KG * 128)
++    groups = tl.arange(0, KG)
++    w_base = B + me.to(tl.int64) * N * K
++    ws_base = BS + me.to(tl.int64) * (N // 128) * (K // 128)
++    for i in range(cnt):
++        rs = tl.sum(tl.where(match & (rank == i), sl, 0), axis=0)
++        a_row = rs // TOP_K
++        acc = tl.zeros((BLOCK_N,), tl.float32)
++        if valid_e:
++            for start in range(0, K // 128, KG):
++                k = start * 128 + offsets
++                a = _widen_e4m3fn_to_fp32(tl.load(A + a_row * K + k)).reshape(KG, 128)
++                b = _widen_e4m3fn_to_fp32(tl.load(w_base + rows[:, None] * K + k[None, :])).reshape(BLOCK_N, KG, 128)
++                dots = tl.sum(a[None, :, :] * b, axis=2)
++                scales_a = tl.load(AS + a_row * AS_M + (start + groups) * AS_K)
++                scales_b = tl.load(ws_base + (rows // 128)[:, None] * (K // 128) + start + groups[None, :])
++                for g in tl.static_range(KG):
++                    dot = tl.gather(dots, tl.full((BLOCK_N, 1), g, tl.int32), axis=1).reshape(BLOCK_N)
++                    scale_a = tl.sum(tl.where(groups == g, scales_a, 0), axis=0)
++                    scale_b = tl.gather(scales_b, tl.full((BLOCK_N, 1), g, tl.int32), axis=1).reshape(BLOCK_N)
++                    acc += dot * (scale_a * scale_b)
++            if MUL_ROUTE:
++                acc *= tl.load(Route + rs)
++        tl.store(C + rs * N + rows, acc.to(C.dtype.element_ty))
++
++
++def grouped_vec(a, a_scale, w, w_scale, c, topk_ids, topk_weights, mul_routed_weight, top_k, block_n=2, warps=4):
++    """Same contract as grouped_gemv (FP8 a only), with the per-slot GEMV's fp32 vector arithmetic."""
++    num_e, n, k = w.shape
++    s = topk_ids.numel()
++    groups = k // 128
++    kg = min(16, groups & -groups)
++    _grouped_fp8_moe_vec[(n // block_n, s)](
++        a, w, c, a_scale, w_scale, topk_ids, topk_weights, s, a_scale.stride(0), a_scale.stride(1), n, k, num_e,
++        top_k, mul_routed_weight, S_PAD, block_n, kg, num_warps=warps, num_stages=1)
++    return c
+--- a/sglang/kernels/ops/moe/fused_moe_triton_kernels.py
++++ b/sglang/kernels/ops/moe/fused_moe_triton_kernels.py
+@@ -10,6 +10,9 @@
+ # Rows (tokens) served by the TP4 FP8 expert GEMV: one program column per (token, expert) pair, so the cost grows
+ # with rows, while the generic fused_moe kernel is ~0.9 s for a 12-token step on gfx1151. Default 4 (unchanged).
+ _GLM53_MOE_GEMV_MAX_ROWS = int(_os.environ.get("SGLANG_GLM53_MOE_GEMV_MAX_ROWS", "4"))
++# sglang-glm53-rocm 0032: expert-grouped WMMA GEMV for verify-sized batches (SGLANG_GLM53_MOE_GROUPED=1): rows
++# SGLANG_GLM53_MOE_GROUPED_MIN_ROWS..SGLANG_GLM53_MOE_GEMV_MAX_ROWS (at most 32) stream each chosen expert once.
++from sglang.kernels.ops.moe import glm53_moe_grouped as _glm53_moe_grouped
+ import triton
+ import triton.language as tl
+ 
+@@ -962,6 +965,51 @@
+         and use_fp8_w8a8
+         and A.dtype == B.dtype == torch.float8_e4m3fn
+         and block_shape == [128, 128]
++        and tuple(B.shape[1:]) in _glm53_moe_grouped.SHAPES
++        and topk_ids.ndim == 2
++        and topk_ids.shape[1] == 8
++        and _glm53_moe_grouped.serves(topk_ids.shape[0], _GLM53_MOE_GEMV_MAX_ROWS, B.shape[1], B.shape[2])
++        and top_k in (1, 8)
++        and A.shape[0] * top_k == topk_ids.numel()
++        and C.numel() == topk_ids.numel() * B.shape[1]
++        and C.dtype == torch.bfloat16
++        and compute_type == tl.bfloat16
++        and A.is_contiguous()
++        and B.is_contiguous()
++        and C.is_contiguous()
++        and B_scale.is_contiguous()
++        and B_scale.dtype == torch.float32
++        and A_scale.dtype == torch.float32
++        and topk_ids.is_contiguous()
++        and topk_weights.is_contiguous()
++        and bias is None
++        and B_zp is None
++        and not any(
++            (
++                no_combine,
++                a_use_tma,
++                b_use_tma,
++                c_sorted,
++                fuse_sum_all_reduce,
++                fuse_add_to_output,
++                mask_output,
++                lora_preserve_base,
++                fuse_swiglu,
++                swap_ab,
++            )
++        )
++    ):
++        # sglang-glm53-rocm 0032: one program per (expert, column block) for all the rows routed to that expert.
++        _glm53_moe_grouped.grouped_gemv(
++            A, A_scale, B, B_scale, C, topk_ids, topk_weights, mul_routed_weight, top_k
++        )
++        return
++
++    if (
++        _gfx1151_fp8_widen.value
++        and use_fp8_w8a8
++        and A.dtype == B.dtype == torch.float8_e4m3fn
++        and block_shape == [128, 128]
+         and B.shape[0] == 288
+         and tuple(B.shape[1:]) in {(1024, 4096), (4096, 512)}
+         and topk_ids.ndim == 2

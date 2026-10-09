@@ -37,6 +37,17 @@
 #              of squares in one pass and hc_combine for the layer input, instead of ~10 eager FP32 torch kernels
 #   0018       opt-in prefill tail merge (SGLANG_PREFILL_TAIL_MERGE_ROWS=rows): merge a small prompt tail with its last
 #              full chunk, subject to KV budget checks (default off)
+#   0030       SGLANG_GLM53_WMMA_GEMV_MAX_ROWS (default 8, at most 32): 0011's WMMA GEMV for MTP/DFlash verify batches
+#              (beyond 8 rows the generic Triton block-FP8 matmul ran ~1 ms per dense projection), tiled per shape
+#              SGLANG_GLM53_WMMA_GEMV_TUNED=1 enables the measured tiling and load-layout FP8 conversions
+#   0031       SGLANG_GLM53_ROUTER_GEMV_MAX_ROWS (default 8, at most 32): router logits for 9..32 rows as bf16 WMMA dots
+#              with FP32 accumulation and fixed-order split-K, instead of F.linear in FP32 through hipBLASLt
+#   0032       opt-in expert-grouped WMMA GEMV for the routed experts (SGLANG_GLM53_MOE_GROUPED=1): verify batches of
+#              SGLANG_GLM53_MOE_GROUPED_MIN_ROWS..SGLANG_GLM53_MOE_GEMV_MAX_ROWS rows stream each chosen expert once
+#              with separate lower bounds for gate_up (SGLANG_GLM53_MOE_GROUPED_UP_MIN_ROWS, default 24) and
+#              down (SGLANG_GLM53_MOE_GROUPED_DOWN_MIN_ROWS, default 1), preserving the faster per-slot gate_up
+#   0033       opt-in sparse MLA (DSA attention) for 1..32 query tokens that does not spill on RDNA3.5
+#              (SGLANG_GLM53_SPARSE_MLA_RDNA=1): decode, MTP/DFlash verify and draft steps
 #   0040       opt-in MTP verify width per running-request count for NEXTN/EAGLE (SGLANG_GLM53_MTP_VERIFY_WIDTHS="4,4,2,2"):
 #              one static adaptive-spec runtime state per width (steps = width - 1, own draft/verify graphs), KV
 #              reservation and pools at the widest; the DSA k-pool tail accepts a narrower verify
@@ -83,6 +94,10 @@ let
       ./patches/0016-glm53-moe-wmma-prefill.patch
       ./patches/0017-glm53-mhc-prefill.patch
       ./patches/0018-glm53-prefill-tail-merge.patch
+      ./patches/0030-glm53-wmma-gemv-verify-rows.patch
+      ./patches/0031-glm53-router-gemv-verify-rows.patch
+      ./patches/0032-glm53-moe-grouped-verify.patch
+      ./patches/0033-glm53-sparse-mla-rdna.patch
       ./patches/0040-glm53-mtp-verify-widths.patch
       ./patches/0041-glm53-hip-spec-sampling.patch
       ./patches/0042-glm53-dflash-verify-widths.patch
