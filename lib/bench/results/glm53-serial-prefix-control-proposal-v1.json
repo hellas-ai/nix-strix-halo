@@ -1,0 +1,234 @@
+{
+  "c4_qualified": false,
+  "current_hook_feasibility": {
+    "actual_cpu_cases": [
+      "intermediate EXTEND omitted",
+      "prompt-end EXTEND position0 recorded",
+      "positive DECODE position1 recorded",
+      "overlap lookahead omitted"
+    ],
+    "all_prefill_chunks_attested": false,
+    "checkpoint_depth_attested": false,
+    "peer_input_hashes_attested": false,
+    "state_slots_attested": false,
+    "token_M_attested": false
+  },
+  "failed_bridge_bundle_sha256": "27a96f41aa1ebb6164424efaf82535850c86ea7bf132641ece27c8ab7e9a44b8",
+  "failed_bridge_inner_sha256": "25b8054f645680cb4a86e9183229a4c9ccedac1c0e724a222b0f19600be70ef6",
+  "failed_bridge_outer_sha256": "92bdea2f49bf54e0fca636b2524e6887af8e5f80d4a18cba3270a4c5b67b072f",
+  "full_vector_points_per_comparison": 6,
+  "full_vector_positions": [
+    1,
+    3
+  ],
+  "geometry_gate": "Every warm/measured EXTEND chunk must have one peer, identical origin/chunk hashes, prefix/extend/seq lengths, live and executed M, padding/dispatch and checkpoint plan across NORMAL/A/B. Snapshot actual state mapping and match lifecycle roles, not identical numeric slot labels.",
+  "historical_controls_reclassified": false,
+  "live_calls": false,
+  "measurement_deadline_seconds": 600,
+  "minimal_trace_source_points": {
+    "cpu_geometry_capture_point": "ScheduleBatch.prepare_for_extend, after allocation, before deferred COW/clear metadata is consumed.",
+    "executed_shape_capture_point": "ModelRunner._forward_raw, after eager padding and before deferred COW/clear and prefill dispatch.",
+    "forward_batch_fields_and_lines": {
+      "extend_num_tokens": 522,
+      "extend_prefix_lens_cpu": 526,
+      "extend_seq_lens_cpu": 527,
+      "mamba_clear_indices": 440,
+      "mamba_cow_dst_indices": 439,
+      "mamba_cow_src_indices": 438,
+      "mamba_track_indices": 432,
+      "mamba_track_seqlens": 436,
+      "req_pool_indices": 410,
+      "seq_lens_cpu": 478
+    },
+    "mapping_transport": "Readonly small device metadata through the existing result D2H/copy_done path; no synchronous device item/tolist or state copy.",
+    "req_kv_fields_and_lines": {
+      "cache_protected_len": 885,
+      "mamba_cow_src_index": 904,
+      "mamba_last_track_seqlen": 902,
+      "mamba_needs_clear": 906,
+      "mamba_ping_pong_track_buffer": 898,
+      "mamba_pool_idx": 897,
+      "req_pool_idx": 882
+    },
+    "slot_allocator_storage": "torch.arange on allocator.device; deployed GPU allocator has no authoritative CPU slot list."
+  },
+  "model_numerical_pass": false,
+  "normal_input_trace_sha256": {
+    "full": "4d137eafdb7efb8d0a85367a83235bbe96131a8882fdf18ac2e0195d4fdabb7f",
+    "scores": "bc8cb5f756d5a777d6a2af6c4bea32f9e04548bd447957c0260d036fdf957854"
+  },
+  "normal_outputs_per_corpus": {
+    "full": 12,
+    "scores": 96
+  },
+  "other_caps_seconds": {
+    "assessment": 180,
+    "configuration_each": 120,
+    "journals": 120,
+    "production_chat": 600,
+    "removal": 360,
+    "startup": 720
+  },
+  "phase_caps_seconds": {
+    "four_warms": 60,
+    "reset": 30,
+    "serial_corpus": 180
+  },
+  "phase_order": [
+    "reset-scores-NORMAL",
+    "scores-NORMAL-warms",
+    "scores-NORMAL-serial",
+    "seal-scores-IDs",
+    "reset-scores-A",
+    "scores-A-prescribed-warms",
+    "scores-A-serial",
+    "reset-scores-B",
+    "scores-B-prescribed-warms",
+    "scores-B-serial",
+    "reset-full-NORMAL",
+    "full-NORMAL-warms",
+    "full-NORMAL-serial",
+    "seal-full-IDs",
+    "reset-full-A",
+    "full-A-prescribed-warms",
+    "full-A-serial",
+    "reset-full-B",
+    "full-B-prescribed-warms",
+    "full-B-serial"
+  ],
+  "position0_scope": "Diagnostic and prefill geometry, not positive DECODE gate.",
+  "positive_numeric_positions_per_comparison": {
+    "full": 9,
+    "scores": 93
+  },
+  "prefixes": [
+    {
+      "budgets": {
+        "full": 4,
+        "scores": 32
+      },
+      "historical_cached_tokens": 3072,
+      "input_ids_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+      "label": "c4-sampled-1",
+      "prompt_tokens": 3788,
+      "sampling": {
+        "frequency_penalty": 0.0,
+        "ignore_eos": true,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "temperature": 1,
+        "top_k": -1,
+        "top_p": 0.95
+      }
+    },
+    {
+      "budgets": {
+        "full": 4,
+        "scores": 32
+      },
+      "historical_cached_tokens": 4096,
+      "input_ids_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+      "label": "c4-sampled-2",
+      "prompt_tokens": 4708,
+      "sampling": {
+        "frequency_penalty": 0.0,
+        "ignore_eos": true,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "temperature": 1,
+        "top_k": -1,
+        "top_p": 0.95
+      }
+    },
+    {
+      "budgets": {
+        "full": 4,
+        "scores": 32
+      },
+      "historical_cached_tokens": 4096,
+      "input_ids_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+      "label": "c4-sampled-3",
+      "prompt_tokens": 4168,
+      "sampling": {
+        "frequency_penalty": 0.0,
+        "ignore_eos": true,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repetition_penalty": 1.0,
+        "temperature": 1,
+        "top_k": -1,
+        "top_p": 0.95
+      }
+    }
+  ],
+  "reference_flag": "1 throughout; ordinary NORMAL bodies have no forced key/prescribed IDs.",
+  "root_owns_live_execution": true,
+  "sampling_law_pass": false,
+  "script_sha256": "647d5f5e96a41d9248e334f4a0a6fa67daea84d517f0f56912ac13c5e48b1922",
+  "source": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "source_sha256": {
+    "srt/layers/quantization/fp8_utils.py": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/managers/schedule_batch.py": "1dcb045b54f6edbf656c0d940c2d5fba7379496d6fcb65bf66e912b8f9c34879",
+    "srt/managers/scheduler.py": "e9c4b436f08649a5e4254f7b4f9fed56cb1ecd277ead28cbce42a337c1ab87e8",
+    "srt/managers/scheduler_components/batch_result_processor.py": "ee4d4a595f769c7063e964b43a033dbe85db14c06ed1df909b2e59a304d65ba2",
+    "srt/managers/tp_worker.py": "3fd8496b1d7b122bfc30edf9f31b9529e96903fc0da26b7217beb29054044f12",
+    "srt/mem_cache/allocator/mamba.py": "610d6b3b8452741812efb549cca2903aed8f6e4e585f5b34fa23b935116c0e01",
+    "srt/mem_cache/mamba_radix_cache.py": "1b0f5eafa71598f688154ec07d7eb168f9d556defa935f0f783f1622b590f0e3",
+    "srt/mem_cache/memory_pool.py": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+    "srt/model_executor/forward_batch_info.py": "6da11b9fda45d2589e409de77707562b744be60a6092e5dc05cfd2db7ab41f6d",
+    "srt/model_executor/model_runner.py": "60f0b1a1f85f76d2d1fb1ef5e6ae179f4a62c08da94e75f110b7bfc41a9eda54",
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+    "srt/model_executor/runner/glm53_graph_timing.py": "5aafc87462aa26e48bcb6d3ef18ca1557da9315ba70d9686e8fc9d5ee2ad9da1",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5"
+  },
+  "status": "SOURCE_ONLY_PROSPECTIVE_SERIAL_PREFIX_CONTROL",
+  "thresholds_widened": false,
+  "trace_proposal": {
+    "default_off_flag": "SGLANG_GLM53_PREFILL_GEOMETRY_TRACE=0",
+    "implemented": false,
+    "new_runtime_required_for_geometry_claim": true,
+    "runtime_build_or_deployment_authorized": false,
+    "scope": "Plain GLM only, predetermined RID namespace, all peer rows for a marked forward; sampling and forced hook unchanged.",
+    "state_bytes_equal_attested": false
+  },
+  "unchanged_limits": {
+    "full": {
+      "abs_mean_nll": 0.0005,
+      "absolute_cap": 0.02,
+      "max_abs_logprob": 0.002,
+      "mean_cap": 0.005
+    },
+    "scores": {
+      "abs_mean_nll": 0.0005,
+      "absolute_cap": 0.02,
+      "max_abs_logprob": 0.002,
+      "mean_cap": 0.005
+    }
+  },
+  "warm_inputs": [
+    {
+      "input_ids_sha256": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+      "label": "c4-sampled-0",
+      "prompt_tokens": 3869
+    },
+    {
+      "input_ids_sha256": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+      "label": "c4-sampled-1",
+      "prompt_tokens": 3788
+    },
+    {
+      "input_ids_sha256": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+      "label": "c4-sampled-2",
+      "prompt_tokens": 4708
+    },
+    {
+      "input_ids_sha256": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+      "label": "c4-sampled-3",
+      "prompt_tokens": 4168
+    }
+  ],
+  "warm_policy": "For each corpus, NORMAL collects four ordinary one-output warms and seals every warm ID. After independent idle resets, A/B replay these exact warm IDs using0061 before measured prefixes. Warm logs/IDs/cache/chunks remain separate prep evidence."
+}
