@@ -102,3 +102,12 @@ comparisons use common generated prefixes across configurations and are
 reported independently; their differences are not relabeled candidate quality.
 
 The unrun v1 bundles remain immutable. Version2 adds only the final scheduler identity and tracked-configuration guard; the six numeric phases, input IDs and one-setting experimental differences stay unchanged.
+
+Root executed PM4-off v2 on 2026-10-09. All six numerical phases completed
+and the scheduler identity/configuration readbacks matched, but strix-4
+rebooted during production restoration. The run ended `FAIL_RESTORATION` with
+`restored=false`; its numerical results are unqualified diagnostics. The
+[failed-arm receipt](../lib/bench/results/glm53-pm4-off-restoration-failure-2026-10-09.json)
+preserves own-control INCONCLUSIVE results and the restoration evidence.
+Independent later recovery cannot retroqualify this arm. A repeat needs a new
+run directory and the full unchanged gates.

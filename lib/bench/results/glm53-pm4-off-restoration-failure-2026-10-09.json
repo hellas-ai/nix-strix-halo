@@ -1,0 +1,245 @@
+{
+  "status": "INVALID_ARM_RESTORATION_FAILED",
+  "recorded_utc": "2026-10-09T21:52:52.600370+00:00",
+  "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-plain-pm4-off-control-v2",
+  "root_extra_checks": {
+    "same_four_boots_and_benign_dropins": false,
+    "final_active_99_absent": false,
+    "strict_idle": false,
+    "extra_owned_cleanup_zero": true,
+    "failures": [
+      {
+        "host": "strix-4",
+        "error_type": "CalledProcessError"
+      },
+      {
+        "phase": "idle-after",
+        "error_type": "RuntimeError"
+      }
+    ],
+    "numeric_driver_exit": 1,
+    "scope": "Additional production checks; no numerical PASS"
+  },
+  "restoration_failure": {
+    "errors": [
+      {
+        "step": "chat42",
+        "type": "RuntimeError"
+      },
+      {
+        "step": "idle-after-chat",
+        "type": "URLError"
+      },
+      {
+        "step": "production-and-boots",
+        "type": "CalledProcessError"
+      }
+    ]
+  },
+  "all_six_numeric_phases_completed": true,
+  "scheduler_pid_birth_tracked_config_before_after_identical": true,
+  "strix4_previous_boot": "e90c5ef9-c964-4df7-b605-d04a7891b1ea",
+  "strix4_new_boot": "d8b092fc-1cfb-45cd-ad9c-5447cd6ab194",
+  "reboot_evidence": "Orderly systemd shutdown at23:43 Zurich, followed by fresh kernel and successful RDMA root XFS mount; requester UNASSIGNED. Current journal has only new boot; central old-boot relay ends23:42:53 before shutdown.",
+  "source_independent_recovery": "Same reviewed production PATH repair prepared as v3; separate lease/run. Does not retroqualify this arm.",
+  "own_numeric_results_unqualified_diagnostic_only": {
+    "scores": {
+      "status": "INCONCLUSIVE_CONTROL",
+      "candidate": {
+        "max_abs_delta": 0.9155123233795166,
+        "mean_nll_delta": -0.0072686472134938455,
+        "prefill_max_abs_delta": 0.3971347212791443,
+        "rms_delta": 0.13006426311253863,
+        "rows": [
+          {
+            "label": "c1-greedy-code",
+            "max_abs_delta": 0.38003015518188477,
+            "mean_nll_delta": -0.022093951680603602,
+            "prefill_token_delta": 0.3971347212791443,
+            "tokens_after_prefill": 31
+          },
+          {
+            "label": "c1-sampled-code",
+            "max_abs_delta": 0.4328587055206299,
+            "mean_nll_delta": 0.04224258728927379,
+            "prefill_token_delta": 0.022134780883789062,
+            "tokens_after_prefill": 31
+          },
+          {
+            "label": "c4-sampled-0",
+            "max_abs_delta": 0.3710583448410034,
+            "mean_nll_delta": 0.029135058465579924,
+            "prefill_token_delta": -0.16238152980804443,
+            "tokens_after_prefill": 31
+          },
+          {
+            "label": "c4-sampled-1",
+            "max_abs_delta": 0.7097268104553223,
+            "mean_nll_delta": -0.03879044091093332,
+            "prefill_token_delta": 0.02204255759716034,
+            "tokens_after_prefill": 31
+          },
+          {
+            "label": "c4-sampled-2",
+            "max_abs_delta": 0.4989759922027588,
+            "mean_nll_delta": -0.02067483947616214,
+            "prefill_token_delta": -0.06145358085632324,
+            "tokens_after_prefill": 31
+          },
+          {
+            "label": "c4-sampled-3",
+            "max_abs_delta": 0.9155123233795166,
+            "mean_nll_delta": -0.0007041052996364963,
+            "prefill_token_delta": -0.043807029724121094,
+            "tokens_after_prefill": 31
+          },
+          {
+            "label": "c4-greedy-0",
+            "max_abs_delta": 0.37295228242874146,
+            "mean_nll_delta": -0.027386453262968114,
+            "prefill_token_delta": 0.08761823177337646,
+            "tokens_after_prefill": 31
+          },
+          {
+            "label": "c4-greedy-1",
+            "max_abs_delta": 0.28961169719696045,
+            "mean_nll_delta": -0.011113189296008474,
+            "prefill_token_delta": 0.022042393684387207,
+            "tokens_after_prefill": 31
+          },
+          {
+            "label": "c4-greedy-2",
+            "max_abs_delta": 0.5412697792053223,
+            "mean_nll_delta": 0.023712235374160267,
+            "prefill_token_delta": 0.06354629993438721,
+            "tokens_after_prefill": 31
+          },
+          {
+            "label": "c4-greedy-3",
+            "max_abs_delta": 0.32290834188461304,
+            "mean_nll_delta": -0.047013373337640295,
+            "prefill_token_delta": 0.08119261264801025,
+            "tokens_after_prefill": 31
+          }
+        ],
+        "tokens_after_prefill": 310
+      },
+      "thresholds": {
+        "abs_mean_nll": 0.01454729442698769,
+        "absolute_cap": 0.02,
+        "max_abs_logprob": 1.8310346467590333,
+        "mean_cap": 0.005
+      },
+      "rawTVmax": null
+    },
+    "full": {
+      "status": "INCONCLUSIVE_CONTROL",
+      "candidate": {
+        "max_abs_delta": 0.08038711547851562,
+        "mean_nll_delta": 0.013653748743106715,
+        "prefill_max_abs_delta": 0.4626964330673218,
+        "rms_delta": 0.03826737462158021,
+        "rows": [
+          {
+            "label": "c1-greedy-code",
+            "max_abs_delta": 0.08038711547851562,
+            "mean_nll_delta": 0.03041193288906167,
+            "prefill_token_delta": 0.27221250534057617,
+            "tokens_after_prefill": 3
+          },
+          {
+            "label": "c1-sampled-code",
+            "max_abs_delta": 0.044612765312194824,
+            "mean_nll_delta": -0.011254698853008449,
+            "prefill_token_delta": 0.27221280336380005,
+            "tokens_after_prefill": 3
+          },
+          {
+            "label": "c4-sampled-0",
+            "max_abs_delta": 0.07452645897865295,
+            "mean_nll_delta": 0.02676159640153249,
+            "prefill_token_delta": 0.4626964330673218,
+            "tokens_after_prefill": 3
+          },
+          {
+            "label": "c4-sampled-1",
+            "max_abs_delta": 0.06184472143650055,
+            "mean_nll_delta": 0.034581581208234034,
+            "prefill_token_delta": -0.014424145221710205,
+            "tokens_after_prefill": 3
+          },
+          {
+            "label": "c4-sampled-2",
+            "max_abs_delta": 0.05000002682209015,
+            "mean_nll_delta": -0.01637943632279833,
+            "prefill_token_delta": -0.3788818120956421,
+            "tokens_after_prefill": 3
+          },
+          {
+            "label": "c4-sampled-3",
+            "max_abs_delta": 0.06237998604774475,
+            "mean_nll_delta": 0.017801517135618877,
+            "prefill_token_delta": 0.07337892055511475,
+            "tokens_after_prefill": 3
+          }
+        ],
+        "tokens_after_prefill": 18
+      },
+      "thresholds": {
+        "abs_mean_nll": 0.02731749748621343,
+        "absolute_cap": 0.02,
+        "max_abs_logprob": 0.16078423095703126,
+        "mean_cap": 0.005
+      },
+      "rawTVmax": 0.1576155149163019
+    }
+  },
+  "artifacts_sha256": {
+    "scores-numeric-control.json": "027af70feaf725d57282635606346079f1a605775ef81cd0a49ce942422988c0",
+    "full-numeric-control.json": "fb29a55ea917bab24090e8061baac37303732e097d75125a31aab579ce3fb54a",
+    "baseline-scores-comparison.json": "e1d627c03929697b449b683c48320d42809b718f52a874cbc8d2130ba3fb1de2",
+    "baseline-full-comparison.json": "202d58bb2ec5494e374403c5860461eee1cc28c1e015a614c4c2f6eb93cda0e9",
+    "numeric-result.json": "dd05817d6ea55d59ebbfbe0d9e301e28505226fa06c5d2baab4c26bd33beddff",
+    "numeric-control-receipt.json": "be2b36e0eaf23605a2e6017eb24a2ea091509ba438929fb81fd1052ebe8e8006",
+    "plain/scores.json": "6bc8cc4ef29732317f75559f0be7961548a6b36a0463cadbbbb4cd2db73551c5",
+    "plain/full.json": "def22141a6f02515f309bbd265e1a18490f815ed476671126a236251f3258d1a",
+    "plain/score-self-replay.json": "815cb34c0e399ecc9d357fc9f020f6195a0e1f584420f679eb9255de08bbd32c",
+    "plain/full-self-replay.json": "ad4028737a35a72eb3562b80eaebee87f01471f38924d3710d59a2ee29fb622d",
+    "plain/baseline-scores-replay.json": "86a38069f426867cd3439b2f6a62c4795f0533431059375ca3f81ee4e73fffba",
+    "plain/baseline-full-replay.json": "021dc6343a2c42d178f0d6afa1e34e393b848ae8bdc27e54fb2b966c725ce1ec",
+    "plain-arm/invocation.json": "e65e35e0b66bf2bfe4c6c6a8fa554a13bf2f187fe045f9495ed945f710f2281a",
+    "plain-arm/boots-before.json": "ec8120f51a4e24e74828c6a6efeec0c508a03653f82ed0b2e334c9466fe95bec",
+    "plain-arm/configuration.json": "7d7a802c3e14c68718283451adbbf65853c3d9b1144da8ab6c3dc2296a87ff09",
+    "plain-arm/configuration-after.json": "7d7a802c3e14c68718283451adbbf65853c3d9b1144da8ab6c3dc2296a87ff09",
+    "plain-arm/strix-3-journal-safe.json": "5a92cf66fd8ce9a0c9f753adb0764754584712fa03649b3ef943498cf7f753af",
+    "plain-arm/strix-4-journal-safe.json": "aceded9f473c1bdb1c7815606aecf0a8aaeac38e9b7973466272ff0b1ea09f5e",
+    "plain-arm/strix-2-journal-safe.json": "d3e5c805c202a4e08b7c5892ce0d0e135bbd3008d421ce7654dc2264572160a3",
+    "plain-arm/strix-1-journal-safe.json": "3c9550d34272c113f9d7417a12b9e039c1b0b630503b0234fdb96d892de047f3",
+    "plain-arm/restore-failure.json": "723d98931628881c935dec16e46ae6176e05fec684c939dfe325632204a75d8b"
+  },
+  "extra_checks_artifacts_sha256": {
+    "source.json": "71b8462c2c3a094da85bac6da9fd8d0f5694fa130d3e9438a4a380f8a6e047ca",
+    "idle-before.json": "6105f78842050d2b299dcc3d4613d999e4d281193b12b2d0bb25ef541da6b9d4",
+    "before-strix-1.log.owner.json": "456e0723ae105ff164024d23faa5cacc5ab62eb0ecca5c13ccf91a8aab8820d1",
+    "before-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "before-strix-2.log.owner.json": "4fb298085cc1a13f2f01ebf1831e47d710ca51a3f7b122f8a923e03789335da8",
+    "before-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "before-strix-3.log.owner.json": "d0c269c540fbb33f18e1b9a034824b8c65aae59e28670989b3d4478cc7d23a55",
+    "before-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "before-strix-4.log.owner.json": "ad3721e1d46909e8159422911113a8f37fbeb5560af19236b10178d5fdf3ab64",
+    "before-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "before.json": "5696e5addc7624c648d0e6f2f7edfdfd600f4b22ebf7b634381ba7b0295e9224",
+    "after-strix-1.log.owner.json": "4fdd50a68ee952ea340d26e3d0673815e0a03d75236d65678c6601176751899c",
+    "after-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "after-strix-2.log.owner.json": "bd6c7a7a1fd69d09080e6440731670f7a7833c7191a2da736dca47868af00594",
+    "after-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "after-strix-3.log.owner.json": "e4d379d0e8f03e8cb6b2417f69baf7951e237f90d570c05c0ee0d3f948a83705",
+    "after-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "after-strix-4.log.owner.json": "8099c76b4f7c2c635a386dbd4bcd15cc6a001477f4807fe3b4e6cecd82d95918",
+    "after-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "after.json": "e458dadcb027ccff161579724059fa42ff024e378c6b3bf6e400a1925e4c1bca",
+    "result.json": "5c72180bc528e06ba4d52b2c01a949a809261cf1679713b71c19ff6ea2b9fe01"
+  },
+  "quality_pass": false,
+  "causal_or_performance_claim": false
+}
