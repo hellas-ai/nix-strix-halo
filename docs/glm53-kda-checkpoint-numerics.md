@@ -36,6 +36,11 @@ unchanged four service PID/birth/boot records, exact production response 42,
 and zero owned descendants after cleanup. Host-stage elapsed diagnostics
 include compilation and validation, and supply no kernel/model speed result.
 
+The fixture passed `lower_bound=None` and used synthetic convolution and gate
+parameters. GLM's trained configuration uses `lower_bound=-5.0`, which selects
+the safe-gate chunk path and generic recurrent decode. This run does not
+qualify those paths or compare extend with decode.
+
 The signed runtime was `nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy`, before 0039. This
 qualifies the adaptive interior KDA/conv snapshot on the tested inputs and
 layouts. It does not establish full-model warm/cold distribution equivalence,

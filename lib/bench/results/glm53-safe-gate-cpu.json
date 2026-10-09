@@ -1,0 +1,57 @@
+{
+  "status": "OFFLINE_SOURCE_REFERENCE_AND_OWNERSHIP_PASS_GPU_NOT_RUN",
+  "GPU_initialized": false,
+  "API_SSH_services_used": false,
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "CPU_source_check_sha256": "4e420abbdc843e096e113759f806b954eab99d83e2d7217fd0d226e1841c4bb3",
+  "checks": [
+    {
+      "name": "helper",
+      "exit": 0,
+      "tests": 7,
+      "log_sha256": "bae90df0950d5f8b07beb66a63f62e099260c6b255a2ad8ab2d8f5a5ce96fec1",
+      "host_seconds": 0.5274931830354035
+    },
+    {
+      "name": "guardian",
+      "exit": 0,
+      "tests": 11,
+      "log_sha256": "17d5499978b6d745c8c3c099d2ff18a2a52a3c74443c91c32935679d6c114df5",
+      "host_seconds": 3.3503147359006107
+    }
+  ],
+  "same_arithmetic_checkpoint_status": "GPU_NOT_RUN",
+  "generic_decode_extend_equivalence": "UNASSESSED_DIFFERENT_ARITHMETIC_ERRORS_ONLY",
+  "trained_selected_bytes": 172224,
+  "trained_layer_ids": [
+    0,
+    22,
+    44
+  ],
+  "TP_rank": 0,
+  "TP_size": 4,
+  "lower_bound": -5.0,
+  "expected_gpu_peak_Torch_allocated_below_bytes": 1073741824,
+  "GPU_actual_memory": "NOT_MEASURED_BEFORE_AUTHORIZED_RUN",
+  "limits": [
+    "No model loaded. Fixed synthetic activations with trained parameter bytes.",
+    "Torch allocator bound excludes HIP context and production allocations.",
+    "Different arithmetic-path numerical reports do not receive an arbitrary tolerance PASS."
+  ],
+  "frozen_bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/safe-gate-fixture-v2",
+  "frozen_hashes": {
+    "manifest_sha256": "79f0a2b12485e631502a407309cc7520d0f7d5edafc0be2b9e35599f085086f3",
+    "helper_sha256": "7a6e1d4125d9ebc1bfe221dad2c254c4b28df509731c8a6ec54dfdc0502b667d",
+    "plan_sha256": "71a8e4f6f24e7f11364a2fbdc174c6f718b52a464b73869823f27aefd4ff524e",
+    "parent_sha256": "2c54e4224fc221e00e5fbbbd4491afb8cb69483b317442aae89ce7738fee9a11",
+    "guardian_sha256": "273f7b0d60bc3777a0de1d318d04e52142d457053d2e0abe53fa825099ff5ec3",
+    "CPU_receipt_sha256": "14c0057ee04abbeefbde6dc2bbd38309d3b95183a02c2322d2d283ac4690406c"
+  },
+  "independent_source_review": {
+    "sha256": "e91abaf9dd7fe202047b33af5329bac441146e35e3a243c58e6f564ceaf69926",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/safe-gate-source-review.json",
+    "status": "NO_SOURCE_CONTRACT_BLOCKER",
+    "scope": "Source review only; no reviewer kernel execution",
+    "interpretation": "Inspect every different-arithmetic finite flag/error; checkpoint-exact status does not qualify generic/extend equivalence."
+  }
+}

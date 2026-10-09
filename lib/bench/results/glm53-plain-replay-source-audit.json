@@ -1,0 +1,890 @@
+{
+  "status": "SOURCE_AND_LOCAL_EVIDENCE_AUDITED_CAUSE_UNASSIGNED",
+  "gpu_initialized": false,
+  "api_ssh_services_used": false,
+  "input_files": {
+    "runs/codex-nextn-quality-v1/plain/scores.json": "4383ba7aa80b5ed4bc96bb9d5867cfdbf905d8c144b82e73b479386663a4c1ab",
+    "runs/codex-nextn-quality-v1/plain/score-self-replay.json": "865063396b2bf38f726b3c725eac365ace263a193e2e950f65a43382064f769d",
+    "runs/codex-nextn-quality-v1/plain/full.json": "fb1c7edefaf4f1a2202993165257d3986dad64657422905564cfdf537848e3ac",
+    "runs/codex-nextn-quality-v1/plain/full-self-replay.json": "b89097b520985c2b47a711bf45b9dea85567da79f5a6e34096659ae1886a8181",
+    "runs/codex-nextn-quality-v1/plain-arm/expected-env.json": "5dc83597a932f602371726b700ba845317e39b1bfda5595f4fa0b4b6c7d1d94a",
+    "codex/quality-arm-v3/src/lib/bench/glm53-generated-prefix-check.py": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a"
+  },
+  "actual_shadow_gate_cpu_proof": [
+    {
+      "rows": 1,
+      "eligible_BF16_uncaptured": false
+    },
+    {
+      "rows": 4,
+      "eligible_BF16_uncaptured": false
+    },
+    {
+      "rows": 5,
+      "eligible_BF16_uncaptured": false
+    },
+    {
+      "rows": 16,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 33,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 72,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 76,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 612,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 616,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 716,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 720,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 797,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 798,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 801,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 829,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 1024,
+      "eligible_BF16_uncaptured": true
+    }
+  ],
+  "request_geometry": [
+    {
+      "trace": "scores",
+      "label": "c1-greedy-code",
+      "prompt_len": 3869,
+      "generated": 32,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "1038b9b9ec5c7334821e75d4f791e3ef1ff0b0da6cf5ede3ff8a91eaa7e46373",
+      "replay_exact_ids_sha256": "e90a26eacd2bccd54f457911bf4a563fd8e5e5fca9e1712c76729ec39fcc80dc",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 829,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c1-sampled-code",
+      "prompt_len": 3869,
+      "generated": 32,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "4b90c0e05ee2f78654166e8dfd6a15964bd578ca9d868e38cf6fa3adb1b28683",
+      "replay_exact_ids_sha256": "249d30d27f9a165cbbff2896970ee535bd3ec85b84834f72fc638fd77e0bdb68",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 829,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-sampled-0",
+      "prompt_len": 3869,
+      "generated": 32,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "dff74d08c4f03c93c9c4386cf1baa1f4097fcd5afe8d80366e1ad43dbc533460",
+      "replay_exact_ids_sha256": "f4810aeb1830947abf2c639100b09bfb86d10dec5fc645e3256741bea5e3fcc0",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 829,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-sampled-1",
+      "prompt_len": 3788,
+      "generated": 32,
+      "prompt_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+      "output_ids_sha256": "91ecb96c0620c974b3dd824859d398bb13c79f486714b5640eeba05efe35fcc1",
+      "replay_exact_ids_sha256": "6a96c1557a4946c5e02c4ce11aae4443f0480390834715de0104ded889156fb1",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 716,
+      "remaining_replay_prefill": 748,
+      "source_generation_start": -1,
+      "source_replay_start": 3787,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 12,
+      "per_request_KDA_chunks_replay": 12,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-sampled-2",
+      "prompt_len": 4708,
+      "generated": 32,
+      "prompt_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+      "output_ids_sha256": "4b70ead67d5ad3526031638e5a3882c8991c72c7049b813ac6026eaf8efd337a",
+      "replay_exact_ids_sha256": "c2b3271521177d9efa40c03d877ab5c6849c14a794e28d189a19ad886a5830ec",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 612,
+      "remaining_replay_prefill": 644,
+      "source_generation_start": -1,
+      "source_replay_start": 4707,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 10,
+      "per_request_KDA_chunks_replay": 11,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-sampled-3",
+      "prompt_len": 4168,
+      "generated": 32,
+      "prompt_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+      "output_ids_sha256": "5764fe2f9d8ed16d0b740c3d84c25b4a7fdcb743b0b1340ba49907d05c931e23",
+      "replay_exact_ids_sha256": "b4a968bafbfb6c316a71fc075412b2698a57ea06feda0669b9fdcdb06b4a2a15",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 72,
+      "remaining_replay_prefill": 104,
+      "source_generation_start": -1,
+      "source_replay_start": 4167,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 2,
+      "per_request_KDA_chunks_replay": 2,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-greedy-0",
+      "prompt_len": 3869,
+      "generated": 32,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "0cb7ebeb9aafa44f7182dfb06212ec9d6d55bed0e1fc0d737be232acb4ec41c8",
+      "replay_exact_ids_sha256": "0e9dfa972bb89fbcb9e852019978de49882a3566857b6ac335e492e1d97bf707",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 829,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-greedy-1",
+      "prompt_len": 3788,
+      "generated": 32,
+      "prompt_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+      "output_ids_sha256": "e2108152008ac67b6c51c74255ef645cf268e0869316e8c495a439587caed958",
+      "replay_exact_ids_sha256": "59ca5fe34bca2ff375d0aa77c810255764b8d2cd4c8b7ecce0eae26c0ca993c5",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 716,
+      "remaining_replay_prefill": 748,
+      "source_generation_start": -1,
+      "source_replay_start": 3787,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 12,
+      "per_request_KDA_chunks_replay": 12,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-greedy-2",
+      "prompt_len": 4708,
+      "generated": 32,
+      "prompt_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+      "output_ids_sha256": "4da7417d457965cbd2d65ce2857dc0aec1c1995dd7303acdebbec4f6028c2027",
+      "replay_exact_ids_sha256": "467c065acbb0e714e70cc720255f43fa39a1292abab80a6debd6dea61f074e21",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 612,
+      "remaining_replay_prefill": 644,
+      "source_generation_start": -1,
+      "source_replay_start": 4707,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 10,
+      "per_request_KDA_chunks_replay": 11,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-greedy-3",
+      "prompt_len": 4168,
+      "generated": 32,
+      "prompt_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+      "output_ids_sha256": "bb97b2761a9b204137d940c2d33803070e77a758eabae675bc9975f85a164255",
+      "replay_exact_ids_sha256": "48f9d043e16ac2ad521af935da1242a006d5492b2e027c90b75fe9655ce14e55",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 72,
+      "remaining_replay_prefill": 104,
+      "source_generation_start": -1,
+      "source_replay_start": 4167,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 2,
+      "per_request_KDA_chunks_replay": 2,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c1-greedy-code",
+      "prompt_len": 3869,
+      "generated": 4,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "67ffe1879f765cda2c848f0083223de5d1bd1a496bfc4f6d5b9315dbe6ff44fe",
+      "replay_exact_ids_sha256": "3ecb1ed4390bbfca265b71dc66d52b570b3de9bde45f99cf88b2a6ef9e66b655",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 801,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c1-sampled-code",
+      "prompt_len": 3869,
+      "generated": 4,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "da32373fc290ee70b242379bee23769d9f52468e0df8c8f773a6a08d9ec7872a",
+      "replay_exact_ids_sha256": "49918a5464572c95e9a4af40fd02f5d942646e0a78e8a9a21f266f4d8faf6393",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 801,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c4-sampled-0",
+      "prompt_len": 3869,
+      "generated": 4,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "c055ed91532eaf10e818f1f286a5cb2d826adbdf0adeac03f11ee0eaa32d74aa",
+      "replay_exact_ids_sha256": "57b3d45d5084358cd0efb2d22e3f4762a574186236376ee20ca7220c16ad2f90",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 801,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c4-sampled-1",
+      "prompt_len": 3788,
+      "generated": 4,
+      "prompt_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+      "output_ids_sha256": "ecfbe1052c777e7ec330d433d277c5417a871002ed8a34e807094f79f0abe78a",
+      "replay_exact_ids_sha256": "13279e5a9191248b5180e3e036e5cb3888e018bea0c3e434b6e5f966722275fa",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 716,
+      "remaining_replay_prefill": 720,
+      "source_generation_start": -1,
+      "source_replay_start": 3787,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 12,
+      "per_request_KDA_chunks_replay": 12,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c4-sampled-2",
+      "prompt_len": 4708,
+      "generated": 4,
+      "prompt_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+      "output_ids_sha256": "5dcd4bca964a4dff6cc6b88cf81947bf6cc768d85a84ac7813b1c7525f0f6c43",
+      "replay_exact_ids_sha256": "86fe72c34898aa21637dfaf874adf7bd162aa53d7b09815961291742501132d0",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 612,
+      "remaining_replay_prefill": 616,
+      "source_generation_start": -1,
+      "source_replay_start": 4707,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 10,
+      "per_request_KDA_chunks_replay": 10,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c4-sampled-3",
+      "prompt_len": 4168,
+      "generated": 4,
+      "prompt_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+      "output_ids_sha256": "29b060ee34da3ed5ec507e4e08a05b809d3463003dce969cf9059e5a545294fb",
+      "replay_exact_ids_sha256": "07b4a002562ee88ac6cee868033d3b33662f91e2ace90da3317e76e8cb0a92c3",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 72,
+      "remaining_replay_prefill": 76,
+      "source_generation_start": -1,
+      "source_replay_start": 4167,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 2,
+      "per_request_KDA_chunks_replay": 2,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    }
+  ],
+  "recomputed_raw_lp_metrics": {
+    "scores": {
+      "later_tokens": 310,
+      "max_abs_lp": 1.064072847366333,
+      "mean_nll_delta": -0.02353550417468449,
+      "rms_lp": 0.15967627634380352,
+      "first_prefill_max_abs_lp": 0.549964427947998,
+      "generation_running_peak": 4,
+      "replay_running_peak": 1
+    },
+    "full": {
+      "later_tokens": 18,
+      "max_abs_lp": 2.1135294437408447,
+      "mean_nll_delta": -0.08216805733455759,
+      "rms_lp": 0.5430579673053075,
+      "first_prefill_max_abs_lp": 0.14838004112243652,
+      "generation_running_peak": 4,
+      "replay_running_peak": 1
+    }
+  },
+  "independent_full_points": [
+    {
+      "label": "c1-greedy-code",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "8fd2e5331828c2d1b1f320a0c7d1c96a701792372161ddc69a8e99f8a0213f42",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.0000002761031248,
+      "raw_mass_point": 0.9999999171211077,
+      "raw_tv_independent_float64": 0.0012750486483332343,
+      "generation_top1": 1184,
+      "point_top1": 1184,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 798,
+      "point_vs_suffix_forced_lp": -0.001676859799772501
+    },
+    {
+      "label": "c1-sampled-code",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "52c1d89cf14c756c0402b6daef51422f2e070b22b9e67200f263f6d76a886cd1",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.000000372481001,
+      "raw_mass_point": 1.0000005571125308,
+      "raw_tv_independent_float64": 0.04724827284516196,
+      "generation_top1": 1196,
+      "point_top1": 1196,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 798,
+      "point_vs_suffix_forced_lp": 0.01853308081626892
+    },
+    {
+      "label": "c4-sampled-0",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "792baf893a0673f2b6e862dbce4cb965efca37a69966395a3a1a6ea85a805086",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 0.9999999400820259,
+      "raw_mass_point": 1.0000001342325358,
+      "raw_tv_independent_float64": 0.010344344354564959,
+      "generation_top1": 311,
+      "point_top1": 311,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 798,
+      "point_vs_suffix_forced_lp": -0.005985293537378311
+    },
+    {
+      "label": "c4-sampled-1",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "475d7f162a775f9145c344b82ba03935c6e3be67753abc25c8865a3fa0f43d8f",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.000000081111353,
+      "raw_mass_point": 1.0000000575889427,
+      "raw_tv_independent_float64": 0.001328322091978277,
+      "generation_top1": 1184,
+      "point_top1": 1184,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 717,
+      "point_vs_suffix_forced_lp": -0.0008319673361256719
+    },
+    {
+      "label": "c4-sampled-2",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "c5247f0c29bd13baf259d92f90a8377e1949edb3f78ad32fae823f19b186950c",
+      "recorded_cached_tokens": 4096,
+      "raw_mass_generation": 0.9999999851766199,
+      "raw_mass_point": 1.0000000044020845,
+      "raw_tv_independent_float64": 0.004491705488313144,
+      "generation_top1": 1184,
+      "point_top1": 1184,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 613,
+      "point_vs_suffix_forced_lp": 0.0031891539692878723
+    },
+    {
+      "label": "c4-sampled-3",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "e24b6a2cb835a87504300887998ea38f8e8ed6296b6da9bd139893d6e8807539",
+      "recorded_cached_tokens": 4096,
+      "raw_mass_generation": 0.9999999751071627,
+      "raw_mass_point": 1.000000237724609,
+      "raw_tv_independent_float64": 0.00045413178185204326,
+      "generation_top1": 1184,
+      "point_top1": 1184,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 73,
+      "point_vs_suffix_forced_lp": -5.548697663471103e-05
+    },
+    {
+      "label": "c1-greedy-code",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "84c11fd83b486940016906e8c622f4c6325c4dda038053a07de7e1340a55fec9",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 0.9999999596443162,
+      "raw_mass_point": 1.0000000401254843,
+      "raw_tv_independent_float64": 0.0661426367168784,
+      "generation_top1": 3270,
+      "point_top1": 3270,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 800,
+      "point_vs_suffix_forced_lp": -0.010453641414642334
+    },
+    {
+      "label": "c1-sampled-code",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "29e12bdb6686bd5e8997d99d90f328c59846eb43669a1b79fc79db390e0ae9b6",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.0000000194294547,
+      "raw_mass_point": 0.999999883839531,
+      "raw_tv_independent_float64": 0.005617948411969952,
+      "generation_top1": 264,
+      "point_top1": 264,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 800,
+      "point_vs_suffix_forced_lp": -0.016869576647877693
+    },
+    {
+      "label": "c4-sampled-0",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "7146fa29800f20b09fe0904fb0857f1f9882e4bed79cf3e4e0edd3a85ba92852",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.000000274919183,
+      "raw_mass_point": 0.99999985460283,
+      "raw_tv_independent_float64": 0.003439410549182581,
+      "generation_top1": 264,
+      "point_top1": 264,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 800,
+      "point_vs_suffix_forced_lp": 0.012328006327152252
+    },
+    {
+      "label": "c4-sampled-1",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "4ad0dfbfacd3d0e513f54a43e8d6f84d4e9501700dcc439e5b4dba6793c78d9b",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.0000004132961773,
+      "raw_mass_point": 1.0000009821922535,
+      "raw_tv_independent_float64": 0.169980830956682,
+      "generation_top1": 3405,
+      "point_top1": 3405,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 719,
+      "point_vs_suffix_forced_lp": 0.23247236013412476
+    },
+    {
+      "label": "c4-sampled-2",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "7f9c2f98c712d384a5343e8ea283006cfec2108f196067775f9429349f6433fa",
+      "recorded_cached_tokens": 4096,
+      "raw_mass_generation": 0.999999882472584,
+      "raw_mass_point": 0.9999998402752521,
+      "raw_tv_independent_float64": 0.012661001794789335,
+      "generation_top1": 10334,
+      "point_top1": 10334,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 615,
+      "point_vs_suffix_forced_lp": -0.6347643136978149
+    },
+    {
+      "label": "c4-sampled-3",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "53274d76b99fad2c7b9df33456b0390242b32b380b9711dee73e3836b88382f8",
+      "recorded_cached_tokens": 4096,
+      "raw_mass_generation": 1.0000004112523877,
+      "raw_mass_point": 1.0000004569192398,
+      "raw_tv_independent_float64": 0.06330203102330267,
+      "generation_top1": 44794,
+      "point_top1": 44794,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 75,
+      "point_vs_suffix_forced_lp": -0.31350547075271606
+    }
+  ],
+  "war_source_conditions": {
+    "ROCm_is_cuda": false,
+    "flag_default": false,
+    "live_flag_value": "NOT_ARCHIVED_IN_ENV_WHITELIST",
+    "known_happens_before": [
+      "schedule writes already submitted -> forward_stream.wait_stream(schedule_stream) -> current forward",
+      "forward_stream clear/CoW -> current extend reads its temporal/conv pool",
+      "a result forward/copy -> its copy_done.synchronize -> that result cache donation/release"
+    ],
+    "conditional_missing_edge": "If global WAR flag is absent/false on HIP, overlap launches current forward then processes previous result; previous copy_done does not fence current shared mapping reads. Subsequent schedule-stream mapping writes are not explicitly ordered after current shared reads by _apply_war_barrier.",
+    "scope": "No observed race. CoW/temporal-state writes have separate forward-stream protection; global WAR covers scheduler-shared mappings. Need actual stream trace or controlled overlap/WAR test, preserving fixed C1 shapes, before assigning cause."
+  },
+  "limitations": [
+    "Shadow mode changes dense activation and dequant-weight arithmetic; actual eligible projection calls are inferred from source and shape, not counted.",
+    "Both serial point/suffix prefills exceed shadow cutoff and keep the same per-sequence KDA fused mode, so cutoff alone cannot explain their discrepancy.",
+    "Different LMhead pruning geometry M1/M5/M33 is a source-established confound, not a measured cause.",
+    "Direct checkpoint fixture used lower_bound=None and fixed synthetic QKV; it does not qualify trained safe-gate=-5 generic recurrent decode, upstream projections, full-model routing, scheduler overlap or PM4 ordering.",
+    "Generation C4 submission and running peak4 do not prove four simultaneous prefill rows; static1K compute budget can split or pack requests.",
+    "Cached token counts do not prove byte-identical checkpoint handles/states; diagnostic0060 was OFF in this quality run."
+  ],
+  "proposed_controls": [
+    "Root-owned PM4=1 shadow0 on exact frozen IDs, separate from PM4=0 shadow16.",
+    "Root-owned forced plain DECODE reference at exact committed IDs, raw logsoftmax before forcing.",
+    "If needed later, fixed-C1 overlap/WAR control after capturing actual WAR flag and stream dependencies.",
+    "Safe-gate trained-parameter direct extend/decode/reference fixture described separately, no live run queued."
+  ],
+  "full_audit_sha256": "70ce80f70fbb7aead00794a21ec70edfc3005fc1776c11a4ad3ded26a2bfa39a",
+  "source_inventory": {
+    "srt/managers/scheduler.py": {
+      "sha256": "e9c4b436f08649a5e4254f7b4f9fed56cb1ecd277ead28cbce42a337c1ab87e8",
+      "line_citations": [
+        {
+          "start": 486,
+          "end": 488
+        },
+        {
+          "start": 1925,
+          "end": 1955
+        },
+        {
+          "start": 2003,
+          "end": 2061
+        },
+        {
+          "start": 4358,
+          "end": 4371
+        },
+        {
+          "start": 4421,
+          "end": 4444
+        }
+      ]
+    },
+    "srt/managers/scheduler_components/batch_result_processor.py": {
+      "sha256": "ee4d4a595f769c7063e964b43a033dbe85db14c06ed1df909b2e59a304d65ba2",
+      "line_citations": [
+        {
+          "start": 258,
+          "end": 268
+        },
+        {
+          "start": 371,
+          "end": 384
+        },
+        {
+          "start": 925,
+          "end": 931
+        }
+      ]
+    },
+    "srt/managers/utils.py": {
+      "sha256": "4d4de1f3ad96e44150deb62467d9fc9aaedd3d0b20ce940319fac25a4e50a0ec",
+      "line_citations": [
+        {
+          "start": 184,
+          "end": 197
+        }
+      ]
+    },
+    "srt/utils/common.py": {
+      "sha256": "52eedc9338c5d2565434d265858b5d47bcc67156d38353a5b218e91df7620e45",
+      "line_citations": [
+        {
+          "start": 155,
+          "end": 158
+        }
+      ]
+    },
+    "srt/environ.py": {
+      "sha256": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8",
+      "line_citations": [
+        {
+          "start": 640,
+          "end": 644
+        }
+      ]
+    },
+    "srt/mem_cache/unified_cache/components/mamba.py": {
+      "sha256": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+      "line_citations": [
+        {
+          "start": 187,
+          "end": 219
+        },
+        {
+          "start": 552,
+          "end": 576
+        },
+        {
+          "start": 595,
+          "end": 616
+        }
+      ]
+    },
+    "srt/mem_cache/memory_pool.py": {
+      "sha256": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+      "line_citations": [
+        {
+          "start": 1020,
+          "end": 1063
+        },
+        {
+          "start": 1428,
+          "end": 1480
+        },
+        {
+          "start": 1616,
+          "end": 1650
+        }
+      ]
+    },
+    "srt/layers/attention/hybrid_linear_attn_backend.py": {
+      "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+      "line_citations": [
+        {
+          "start": 304,
+          "end": 322
+        },
+        {
+          "start": 654,
+          "end": 680
+        },
+        {
+          "start": 911,
+          "end": 951
+        }
+      ]
+    },
+    "srt/model_executor/model_runner.py": {
+      "sha256": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372",
+      "line_citations": [
+        {
+          "start": 1722,
+          "end": 1771
+        },
+        {
+          "start": 1820,
+          "end": 1827
+        }
+      ]
+    },
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": {
+      "sha256": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+      "line_citations": [
+        {
+          "start": 523,
+          "end": 542
+        },
+        {
+          "start": 1171,
+          "end": 1179
+        },
+        {
+          "start": 1448,
+          "end": 1490
+        }
+      ]
+    },
+    "srt/layers/quantization/fp8_utils.py": {
+      "sha256": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+      "line_citations": [
+        {
+          "start": 1274,
+          "end": 1340
+        }
+      ]
+    },
+    "srt/layers/logits_processor.py": {
+      "sha256": "f6fa7a79bf9be1ac4bcb8591939341b8418dfd7612ba2e042becf8c8b411fb9c",
+      "line_citations": [
+        {
+          "start": 631,
+          "end": 652
+        },
+        {
+          "start": 669,
+          "end": 719
+        }
+      ]
+    },
+    "srt/models/glm5_next.py": {
+      "sha256": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+      "line_citations": [
+        {
+          "start": 494,
+          "end": 508
+        }
+      ]
+    },
+    "srt/layers/attention/linear/kda_backend.py": {
+      "sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+      "line_citations": [
+        {
+          "start": 742,
+          "end": 789
+        },
+        {
+          "start": 907,
+          "end": 936
+        }
+      ]
+    },
+    "srt/layers/attention/linear/kernels/kda_triton.py": {
+      "sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+      "line_citations": [
+        {
+          "start": 136,
+          "end": 164
+        },
+        {
+          "start": 255,
+          "end": 271
+        }
+      ]
+    },
+    "kernels/ops/attention/fla/kda.py": {
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+      "line_citations": [
+        {
+          "start": 999,
+          "end": 1013
+        },
+        {
+          "start": 1139,
+          "end": 1170
+        },
+        {
+          "start": 1222,
+          "end": 1230
+        }
+      ]
+    }
+  },
+  "trained_parameter_source_audit_sha256": "b8bc0046ce814c82cab8f72c26755d456832963266fe95163abeae0aac0cc6f8",
+  "cause_assessment": "UNASSIGNED; projection mode and source-conditional ordering evidence do not prove observed numerical causes."
+}
