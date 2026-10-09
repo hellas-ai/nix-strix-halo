@@ -35,9 +35,12 @@ command. That lease did not isolate the experiment from this other session.
 The shadow-off and PM4-off arms remain invalid. No hardware utilization,
 arithmetic comparison or performance winner is qualified by those runs.
 Root requested approval to pause the separate Claude session, PID 2567550,
-birth tick 141549878, and its local descendants. No signals have been sent to
-that external Claude session, and this task has issued no host reboot, reset or
-HID reports. Production PATH recovery uses a separate
+birth tick 141549878, and its local descendants. The user answered **Leave it
+running**. No signals have been sent to that external Claude session, and this
+task has issued no host reboot, reset or HID reports. The user also confirmed
+hardware or reboot activity since an earlier recovery; that answer supplies no
+exact event time or requester for the fourth and fifth reboots. Production PATH
+recovery uses a separate
 reviewed parent after the failed arm releases its lease; it does not validate
 historical failed arms.
 
@@ -79,8 +82,8 @@ sentinels; no unchanged-PID claim is made.
 
 The fresh duplicate control `codex-duplicate-decode-control-v2-repeat1` then
 passed its initial idle and production snapshots at 22:59 UTC. It is a numerical
-repeatability test in progress, independent of the unanswered request to pause
-the other Claude session. Any observed interruption invalidates the matched arm;
+repeatability test in progress while the separate Claude session remains
+running at the user's direction. Any observed interruption invalidates the matched arm;
 the campaign lock alone does not prove fleet exclusivity.
 
 The recovered PATH is a runtime drop-in and disappears on reboot. The persistent
