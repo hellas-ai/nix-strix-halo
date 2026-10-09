@@ -1,0 +1,46 @@
+{
+  "baseline_full_vector_raw_tv_max": 0.169980830956682,
+  "caps": {
+    "absolute": 0.02,
+    "mean": 0.005,
+    "thresholds_widened": false
+  },
+  "causality_inferred": false,
+  "cpu_negative_checks": [
+    "wrong trace SHA",
+    "unknown/duplicate labels",
+    "wrong prefix or chosen-ID count",
+    "wrong/repeated/missing point positions",
+    "NaN/Inf",
+    "unnormalized vector",
+    "chosen-ID/vector mismatch",
+    "receipt fingerprint mismatch",
+    "changed archive",
+    "output inside archive",
+    "existing output overwrite"
+  ],
+  "http_gpu_ssh_services_used": false,
+  "missing_arm_states": {
+    "pm4-off": "UNAVAILABLE",
+    "shadow-off": "UNAVAILABLE"
+  },
+  "one_and_two_arm_synthetic_checks": "PASS; own output IDs deliberately differ from common original IDs",
+  "real_baseline_comparison_sha256": "b34273bcf733e82f33ffb5540cece251ad8be0b684947db0ca7c1766e0e04b8e",
+  "real_baseline_inputs_sha256": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nextn-quality-v1/plain/full-self-replay.json": "b89097b520985c2b47a711bf45b9dea85567da79f5a6e34096659ae1886a8181",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nextn-quality-v1/plain/full.json": "fb1c7edefaf4f1a2202993165257d3986dad64657422905564cfdf537848e3ac",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nextn-quality-v1/plain/score-self-replay.json": "865063396b2bf38f726b3c725eac365ace263a193e2e950f65a43382064f769d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nextn-quality-v1/plain/scores.json": "4383ba7aa80b5ed4bc96bb9d5867cfdbf905d8c144b82e73b479386663a4c1ab"
+  },
+  "real_baseline_statuses": {
+    "full": "INCONCLUSIVE_CONTROL",
+    "scores": "INCONCLUSIVE_CONTROL"
+  },
+  "sampling_distribution_tested": false,
+  "source_sha256": {
+    "docs/glm53-numeric-control-comparison.md": "ad2d9017c6cd6e1aa62531dab8036febe27d924d54ea2a1af7cabaee0dc5f3c5",
+    "lib/bench/glm53-numeric-control-compare.py": "ae30d68bfaeb8f6e585b507b472681c41704f26291496a7750e1fa272cf25232",
+    "lib/bench/test-glm53-numeric-control-compare.py": "dc88dd8fc0e78068a6f71274a6077df9fdd64322a804af4fed649bff27dd4de4"
+  },
+  "status": "PASS_LOCAL_COMPARATOR_CPU_CHECKS"
+}
