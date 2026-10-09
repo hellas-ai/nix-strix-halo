@@ -1,0 +1,38 @@
+{
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-checkpoint-numerics-v2",
+  "status": "TIMEOUT_WITHOUT_NUMERICAL_QUALIFICATION",
+  "fixture_exit": 1,
+  "fixture_elapsed_seconds": 120.15507149699988,
+  "error": {
+    "error": "TimeoutError",
+    "message": "Fixture exceeded120s deadline",
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/glm53-checkpoint-codex-checkpoint-numerics-v2-5eb9145c/remote-guardian.py\", line 145, in guard\n    if time.monotonic()>=deadline:raise TimeoutError('Fixture exceeded120s deadline')\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: Fixture exceeded120s deadline\n"
+  },
+  "gpu_comparisons_written": 0,
+  "gpu_json_present": false,
+  "gpu_first_stalled_stage": "UNASSESSED: v4 did not report per-stage progress",
+  "allocation_peak": "UNASSESSED: no GPU comparison receipt",
+  "cleanup": {
+    "status": "PASS",
+    "remaining_owned_descendants": [],
+    "leader_reserved_until_cleanup": true
+  },
+  "production_final_checks": {
+    "unchanged_four_pid_birth_boots": true,
+    "exact_chat42": true,
+    "owned_cleanup_zero": true
+  },
+  "parent_failures": [
+    {
+      "phase": "idle-after-chat",
+      "error": "AssertionError('Server busy or invalid authoritative loads')"
+    }
+  ],
+  "post_chat_idle_failure_cause": "UNASSESSED: failed load counters were not saved, so lag or new requests cannot be distinguished.",
+  "source_plan_sha256": "8126fdf3c8ab8b66a659e9ad14e58d6563f69c0a63aa8a6317756fa1a99ab334",
+  "helper_sha256": "65ae0d167f6100da9ad739fefee38352623fd1d6d98eb6095cd84e84826ab154",
+  "runtime_revision": "36b25e8a",
+  "memory_comparison_qualified": false,
+  "roofline_attained": false,
+  "service_changed_by_fixture": false
+}
