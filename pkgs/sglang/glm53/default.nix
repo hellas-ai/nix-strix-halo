@@ -78,6 +78,7 @@
 #   0047       the same live-row flag also masks padding inside NEXTN's specialized MTP draft graph
 #   0048       variable-width acceptance uses the sum of actual verify widths, including width switches
 #   0049       HIP deterministic topk1 proposals also agree across TP before every draft/target forward
+#   0051       opt-in plain decode graph for <=16K GLM pooled indexer contexts; full graph remains the fallback
 let
   basePatches =
     let
@@ -127,6 +128,7 @@ let
       ./patches/0048-glm53-actual-width-metrics.patch
       ./patches/0049-glm53-point-mass-draft-tp.patch
       ./patches/0050-glm53-runtime-prefill-cadence.patch
+      ./patches/0051-glm53-indexer-context-graphs.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
@@ -153,5 +155,7 @@ base.overrideAttrs (old: {
       "$out/bin/sglang-python" ${./tests/spec-width-metrics-cpu.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${./tests/prefill-cadence-cpu.py}
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${./tests/indexer-context-graphs-cpu.py}
   '';
 })
