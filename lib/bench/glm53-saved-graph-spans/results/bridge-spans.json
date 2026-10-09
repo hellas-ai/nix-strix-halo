@@ -1,0 +1,618 @@
+{
+  "PM4_environment_is_backend_attestation": false,
+  "actual_retained_PM4_replay_attested": false,
+  "bundle_files_verified": 59,
+  "bundle_sha256": "27a96f41aa1ebb6164424efaf82535850c86ea7bf132641ece27c8ab7e9a44b8",
+  "bundle_source_inventory": {
+    "base-v1-bundle.json": "f2ab4b1c3d4d09686a0d72bcebe55932b3295a7f3879f79455f9c06f29720165",
+    "base-v2-bundle.json": "aafd88434015ab17d9d640f21abdb83f62c6a14eecb305330ef24e0c09dcc1f8",
+    "baseline/full.json": "fb1c7edefaf4f1a2202993165257d3986dad64657422905564cfdf537848e3ac",
+    "baseline/scores.json": "4383ba7aa80b5ed4bc96bb9d5867cfdbf905d8c144b82e73b479386663a4c1ab",
+    "bridge-dependency.json": "55f500243a64ef1128f0882db2c72893681180e61746d5ac527bf3a58156e2b8",
+    "bridge-driver-cpu.log": "cfc2ffe66ef56c358c1690ad653b189ed5e4d82016629a9f206035d69ed5301c",
+    "bridge-independent-control-guard.json": "a6ffc5f3929078c970826ac90c52727a0ed98d592974d0f02e19b271f5dad930",
+    "cache-reset-source.json": "f94e2d656879766417e51e4234a5364ffba25f9bfe75c9d815a0f0aa6bacddf1",
+    "driver-cpu.log": "81c0e6b210a00feede271781943b56abb3c0feb33b65314e3a43f697c2fa26ea",
+    "duplicate-driver-cpu.log": "eccdba6b046d81ba5e66d3e3e12565ef548016fb64d82d45a358fb04a37b6d1c",
+    "duplicate-prepare-context.json": "e6e88b3cd66819df31ac82acbafef9adf6289c50de58da35bd4b33a795aaa095",
+    "expected-env.json": "9686ec7d6c6da9ff77625d62f8f153bcad45bb5a5cd3fc0ff263d7420050ee7c",
+    "fixtures/full-requests.json": "9de0a83b62c998d92f66020c8b774c65cc2fc7cb206e0db5310f580b1ae4dea1",
+    "fixtures/manifest.json": "dcff3266df023376e21904e548bc2533e2080c02adc30c60174617a415ee00e4",
+    "fixtures/scores-requests.json": "abca3d0641914914fe31a64d20100d661fb8cc073691108eb18c8cbe709ecbf0",
+    "fixtures/src/lib/bench/glm53-forced-decode-fixtures.py": "67215c261a9cfb32cf9d03e5a0050d5b5e1385809b85cb44d6ecf58145e0bb83",
+    "fixtures/src/pkgs/sglang/glm53/patches/0061-glm53-forced-decode-reference.patch": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
+    "fixtures/src/pkgs/sglang/glm53/tests/test-forced-decode-reference.py": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+    "guards/CLUSTER_NOTES.md": "cfb0d950a5f3d795f110a1a16f4a16916e540524153618bf587d8c942cf261fa",
+    "guards/glm_arm.sh": "84cef1b51deb198f06caabb6dd189d3207de2312847a05d33b14ee8ee4d04238",
+    "guards/glm_rank.sh": "117978949a886efa85adc25e3ddee8143db9feb58d57fca4c995d4e19027019c",
+    "installed-source-cpu.log": "bfff820bcc050d86d5730b912d6a4b3a4bc7bf1253206465740c057459732e60",
+    "installed-source-pass-A.log": "bfff820bcc050d86d5730b912d6a4b3a4bc7bf1253206465740c057459732e60",
+    "installed-source-pass-B.log": "bfff820bcc050d86d5730b912d6a4b3a4bc7bf1253206465740c057459732e60",
+    "launcher-provenance.json": "568360e2b41ac905554e54574fc4f45c3e6c0c0863012e30725221298a525347",
+    "nix-source/bootstrap_source": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28",
+    "nix-source/launcher": "3a3d38a6cae69f0cea0040960884e307d24a7c9f5b26359b30a0d92de429e1f9",
+    "nix-source/node": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94",
+    "normal/full-ids.json": "60e1c753d0321ca175ef840e741c464b21dcf409fb8a735d4d8574c99f3ec6ce",
+    "normal/scores-ids.json": "58702b4312a390a0980d13928cfd4d588f40da0ac4ab2d721cd64132a29083dd",
+    "passes/A/full-requests.json": "2447e42d925101f37590521a418f5b98e4994dbbc1dc506407a0452e8a77886c",
+    "passes/A/manifest.json": "9f062a5ed57ce8cf552525df09cfac2fbcbb49d7de0d1e90bd003c85110e73c1",
+    "passes/A/scores-requests.json": "f496c20363b508456b788f300f62d071d4d608e8330da306b8aa8ddef3b6a3bd",
+    "passes/B/full-requests.json": "1bf80f120040d5bb41295d5d8aae9975e943afd62dec2ddf089175db53fc5413",
+    "passes/B/manifest.json": "5949f91819f3876007bc6e9dd0ceed1f9143e037ef432fa64bfbed82392ce3dd",
+    "passes/B/scores-requests.json": "f54ac9235bdc85c81aca5a3780fa241545cf96302d685a7ec2b828ae4c2af947",
+    "prepare-context.json": "9b687b25d2134291a2f70a3ed1d4a2c92bf0502e14a76b7791f0006ad53b8ea2",
+    "reference-source.json": "4839b4bb652ea6865d1bcbf4d3653c2bb5718033c726da120fb446939e2d6471",
+    "src/docs/glm53-duplicate-decode-control-v2.md": "da684600627eb694bb56a6b425f2adf90aa05179af30fe81d3d3face159ce76b",
+    "src/docs/glm53-normal-forced-bridge-v1.md": "f35bf8d46043c1e271e41546d03d237b77a467f1e6783c0729e8aac8ac36304f",
+    "src/lib/bench/glm53-forced-reference-arm-v2.py": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+    "src/lib/bench/glm53-forced-reference-arm.py": "b5fbcfc2171c3366dbdd74f23f67f79d421d411f83e681c67e477fd4bc255b8d",
+    "src/lib/bench/glm53-generated-prefix-check.py": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a",
+    "src/lib/bench/glm53-indexer-boundary-smoke.py": "5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef",
+    "src/lib/bench/glm53-normal-forced-bridge-arm.py": "106e2024bc25cce277f156e91bc3f5a42427ba994c3dc80e4a7119f9fd8da5e2",
+    "src/lib/bench/glm53-numeric-control-arm.py": "c425ae73f7d7ace735ed71707db4ac923d85009dc00c2cb476774ef7cad11382",
+    "src/lib/bench/glm53-quality-arm.py": "2e3e18967151a820e8088d6e9f88ea3d5a65b9d0fa187790ce02bd4c24d4c59d",
+    "src/lib/bench/glm53-quality-fixtures.py": "ffa34369d601a5aca56326858f5c4ad63816bde8da1ca21cf2b5400ac0a8df08",
+    "src/lib/bench/results/glm53-quality-protocol-2026-10-09.json": "0ac745427685aae2d7d192a99b50795ccc520d411f565226b4a2d2fc9b689162",
+    "src/lib/bench/test-glm53-forced-reference-arm-v2.py": "a4f01f56a2aa172347ef18b59c6116a45fa87d9ee64ce2096abea9b4e32172d7",
+    "src/lib/bench/test-glm53-forced-reference-arm.py": "8dc67481279b90d2824f63ee39ee607141e7a108ee4e5ef3d41fac0352fb00f7",
+    "src/lib/bench/test-glm53-generated-prefix-check.py": "9239fac3ecc8434083d8397e36e89abee13b479cce9ecc5bbdd068405064ec7a",
+    "src/lib/bench/test-glm53-normal-forced-bridge-arm.py": "f36cfda8b4af889c324b55fc426969c33702df12c401621a77109e672d1e1228",
+    "src/lib/bench/test-glm53-numeric-control-arm.py": "5b7bf69520c00875383565c73e14364f45009ade6e8de4d214889159fc2fc641",
+    "src/lib/bench/test-glm53-quality-arm.py": "3c9e0f5adea8cf9f0e0d0ec296fe0fe2dea8bb21837f37cd79fdd0f53027388b",
+    "src/lib/bench/test-glm53-quality-fixtures.py": "ae812fa069dd347305b475f579b577cf3135c72aa52d29d9fccdfe4f42a3d7c8",
+    "src/pkgs/sglang/glm53/tests/spec-graph-http-smoke.py": "5023660f3a1b381466a041b7cf0a1390bca23b69c1ee9d43003f711a4e0644ee",
+    "support/owned-process.py": "4b62cd7dabd86e6a2d3f3a330e76ddc194482d1ae6e849e29fc8976b3b83829f",
+    "support/parent-arm.py": "6490e76374fc883b9e176351bbc775f21a4e860e0faada57f6ffb7b8b6c27416"
+  },
+  "event_ring_slots": 8,
+  "external_source_library_pins": {
+    "cache-reset-source.json:srt/entrypoints/http_server.py": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/http_server.py",
+      "sha256": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7"
+    },
+    "cache-reset-source.json:srt/managers/scheduler.py": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py",
+      "sha256": "e9c4b436f08649a5e4254f7b4f9fed56cb1ecd277ead28cbce42a337c1ab87e8"
+    },
+    "launcher-provenance.json:bootstrap_source": {
+      "path": "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap/sitecustomize.py",
+      "sha256": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28"
+    },
+    "launcher-provenance.json:launcher": {
+      "path": "/nix/store/fz2x8xncsh9gd9mfsld4j8mfil5p8ff1-glm53-serve/bin/glm53-serve",
+      "sha256": "3a3d38a6cae69f0cea0040960884e307d24a7c9f5b26359b30a0d92de429e1f9"
+    },
+    "launcher-provenance.json:node": {
+      "path": "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh",
+      "sha256": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+    },
+    "launcher-provenance.json:pm4_clr": {
+      "path": "/nix/store/gf68zwwwdsp8yd7fcrg3rdz4yg42j6p3-clr-sdk10-pm4-split-7.15.26333-pm4-7dda3ac-kpack/lib/libamdhip64.so.7",
+      "sha256": "fdaa1f1eb9ef33128f587fe5cba98668f355653a493a691ab228d58eb9ab1df9"
+    },
+    "launcher-provenance.json:pm4_rocr": {
+      "path": "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1/lib/libhsa-runtime64.so.1",
+      "sha256": "cc1fbfe9110e1ccff42daf9e1ecdff70383464926057f8b4e90dce11e4d1f3a3"
+    },
+    "launcher-provenance.json:war_environment": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/environ.py",
+      "sha256": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8"
+    },
+    "launcher-provenance.json:war_platform": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/utils/common.py",
+      "sha256": "52eedc9338c5d2565434d265858b5d47bcc67156d38353a5b218e91df7620e45"
+    },
+    "launcher-provenance.json:war_scheduler": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py",
+      "sha256": "e9c4b436f08649a5e4254f7b4f9fed56cb1ecd277ead28cbce42a337c1ab87e8"
+    },
+    "reference-source.json:srt/environ.py": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/environ.py",
+      "sha256": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8"
+    },
+    "reference-source.json:srt/layers/sampler.py": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/sampler.py",
+      "sha256": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e"
+    },
+    "reference-source.json:srt/sampling/glm53_forced_decode_reference.py": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/glm53_forced_decode_reference.py",
+      "sha256": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5"
+    },
+    "reference-source.json:srt/utils/async_probe.py": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/utils/async_probe.py",
+      "sha256": "2039885b9b4958b2a9fad89106138751615a7906df22a67ea11277be1b133c95"
+    },
+    "reference-source.json:srt/utils/common.py": {
+      "path": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/utils/common.py",
+      "sha256": "52eedc9338c5d2565434d265858b5d47bcc67156d38353a5b218e91df7620e45"
+    }
+  },
+  "graph_source_pins": {
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+    "srt/model_executor/runner/glm53_graph_timing.py": "5aafc87462aa26e48bcb6d3ef18ca1557da9315ba70d9686e8fc9d5ee2ad9da1",
+    "srt/model_executor/runner_backend/full_cuda_graph_backend.py": "0dc52a9a581636a20f5070cbb81d921bc56e4fb3394a9a1cf601747271c6905b"
+  },
+  "independent_live_operations": false,
+  "kernel_busy_time_or_roofline_claimed": false,
+  "kernel_subgroup_attribution": false,
+  "normal_performance_measurement": false,
+  "numerical_bridge_status": "FAIL_NORMAL_FORCED_BRIDGE",
+  "per_rank": {
+    "strix-1": {
+      "all_matching_saved_samples": 14,
+      "capture_attention_variant_counts": {
+        "sparse": 2
+      },
+      "captured_requests": 4,
+      "captured_tokens_per_request": 1,
+      "collection_delay_steps": {
+        "max": 2,
+        "mean": 2.0,
+        "median": 2.0,
+        "min": 2,
+        "n": 2,
+        "p05": 2.0,
+        "p95": 2.0,
+        "quantile_method": "linear interpolation at (n-1)*q"
+      },
+      "excluded_in_bracket_non_c4_decode": 2,
+      "identity": {
+        "birth": 464658,
+        "mapping_receipt_sha256": "1df1cae9c544905cadeeb65c933b9a7a0b07b3feebda2e66a4f656a7328ccb0d",
+        "pid": 190381,
+        "rank": 3,
+        "reference_settings_sha256": "f93c9446b1b8519a0c03a18907f10de92bced55689b77374b24f521edf819291"
+      },
+      "in_bracket_matching_saved_samples": 4,
+      "live_context_max": {
+        "max": 4723,
+        "mean": 4722.0,
+        "median": 4722.0,
+        "min": 4721,
+        "n": 2,
+        "p05": 4721.1,
+        "p95": 4722.9,
+        "quantile_method": "linear interpolation at (n-1)*q"
+      },
+      "milliseconds": {
+        "graph_gpu_elapsed_ms": {
+          "max": 74.66984558105469,
+          "mean": 74.64686584472656,
+          "median": 74.64686584472656,
+          "min": 74.62388610839844,
+          "n": 2,
+          "p05": 74.62618408203124,
+          "p95": 74.66754760742188,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        },
+        "host_graph_submit_ms": {
+          "max": 0.085867,
+          "mean": 0.0783035,
+          "median": 0.0783035,
+          "min": 0.07074,
+          "n": 2,
+          "p05": 0.07149635,
+          "p95": 0.08511065,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        },
+        "host_runner_submit_ms": {
+          "max": 1.358871,
+          "mean": 1.3267924999999998,
+          "median": 1.3267924999999998,
+          "min": 1.294714,
+          "n": 2,
+          "p05": 1.2979218499999998,
+          "p95": 1.35566315,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        }
+      },
+      "observed_cumulative_busy_ring_drops": {
+        "first_by_sample": 0,
+        "last_by_sample": 0,
+        "max": 0,
+        "min": 0
+      },
+      "outside_bracket_matching_samples": 10,
+      "phase_host_monotonic_ns": {
+        "after": 4874490073222,
+        "before": 4825803814913
+      },
+      "raw_batch_size": 4,
+      "raw_num_tokens": 4,
+      "sampled_step_range": [
+        96,
+        128
+      ],
+      "samples": 2,
+      "saved_samples_other_pid_rank_worker": 0,
+      "selected_records_sha256": "1500143f76e653133bb7dc7aca8d9bc0dd1696c721ac20b3bc927a75c6d2a72f",
+      "selected_sample_step_gaps": {
+        "32": 1
+      },
+      "selection": "Inclusive node-local NORMAL-score bracket on host_submit_end_monotonic_ns; target DECODE raw_bs4/token4"
+    },
+    "strix-2": {
+      "all_matching_saved_samples": 14,
+      "capture_attention_variant_counts": {
+        "sparse": 2
+      },
+      "captured_requests": 4,
+      "captured_tokens_per_request": 1,
+      "collection_delay_steps": {
+        "max": 2,
+        "mean": 2.0,
+        "median": 2.0,
+        "min": 2,
+        "n": 2,
+        "p05": 2.0,
+        "p95": 2.0,
+        "quantile_method": "linear interpolation at (n-1)*q"
+      },
+      "excluded_in_bracket_non_c4_decode": 2,
+      "identity": {
+        "birth": 4450010,
+        "mapping_receipt_sha256": "1df1cae9c544905cadeeb65c933b9a7a0b07b3feebda2e66a4f656a7328ccb0d",
+        "pid": 1952496,
+        "rank": 2,
+        "reference_settings_sha256": "f93c9446b1b8519a0c03a18907f10de92bced55689b77374b24f521edf819291"
+      },
+      "in_bracket_matching_saved_samples": 4,
+      "live_context_max": {
+        "max": 4723,
+        "mean": 4722.0,
+        "median": 4722.0,
+        "min": 4721,
+        "n": 2,
+        "p05": 4721.1,
+        "p95": 4722.9,
+        "quantile_method": "linear interpolation at (n-1)*q"
+      },
+      "milliseconds": {
+        "graph_gpu_elapsed_ms": {
+          "max": 74.7048110961914,
+          "mean": 74.66842269897461,
+          "median": 74.66842269897461,
+          "min": 74.63203430175781,
+          "n": 2,
+          "p05": 74.63567314147949,
+          "p95": 74.70117225646973,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        },
+        "host_graph_submit_ms": {
+          "max": 0.025266,
+          "mean": 0.022927,
+          "median": 0.022927,
+          "min": 0.020588,
+          "n": 2,
+          "p05": 0.020821899999999997,
+          "p95": 0.0250321,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        },
+        "host_runner_submit_ms": {
+          "max": 0.440933,
+          "mean": 0.4369605,
+          "median": 0.4369605,
+          "min": 0.432988,
+          "n": 2,
+          "p05": 0.43338525,
+          "p95": 0.44053575,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        }
+      },
+      "observed_cumulative_busy_ring_drops": {
+        "first_by_sample": 0,
+        "last_by_sample": 0,
+        "max": 0,
+        "min": 0
+      },
+      "outside_bracket_matching_samples": 10,
+      "phase_host_monotonic_ns": {
+        "after": 44727852363025,
+        "before": 44679165241379
+      },
+      "raw_batch_size": 4,
+      "raw_num_tokens": 4,
+      "sampled_step_range": [
+        96,
+        128
+      ],
+      "samples": 2,
+      "saved_samples_other_pid_rank_worker": 0,
+      "selected_records_sha256": "99e8fbb73e10ad2ea39b266acb94f68c4267ce0db2e32a2888a855bdebfac1f3",
+      "selected_sample_step_gaps": {
+        "32": 1
+      },
+      "selection": "Inclusive node-local NORMAL-score bracket on host_submit_end_monotonic_ns; target DECODE raw_bs4/token4"
+    },
+    "strix-3": {
+      "all_matching_saved_samples": 14,
+      "capture_attention_variant_counts": {
+        "sparse": 2
+      },
+      "captured_requests": 4,
+      "captured_tokens_per_request": 1,
+      "collection_delay_steps": {
+        "max": 2,
+        "mean": 2.0,
+        "median": 2.0,
+        "min": 2,
+        "n": 2,
+        "p05": 2.0,
+        "p95": 2.0,
+        "quantile_method": "linear interpolation at (n-1)*q"
+      },
+      "excluded_in_bracket_non_c4_decode": 2,
+      "identity": {
+        "birth": 1406211,
+        "mapping_receipt_sha256": "1df1cae9c544905cadeeb65c933b9a7a0b07b3feebda2e66a4f656a7328ccb0d",
+        "pid": 623407,
+        "rank": 0,
+        "reference_settings_sha256": "f93c9446b1b8519a0c03a18907f10de92bced55689b77374b24f521edf819291"
+      },
+      "in_bracket_matching_saved_samples": 4,
+      "live_context_max": {
+        "max": 4723,
+        "mean": 4722.0,
+        "median": 4722.0,
+        "min": 4721,
+        "n": 2,
+        "p05": 4721.1,
+        "p95": 4722.9,
+        "quantile_method": "linear interpolation at (n-1)*q"
+      },
+      "milliseconds": {
+        "graph_gpu_elapsed_ms": {
+          "max": 74.75434112548828,
+          "mean": 74.66304779052734,
+          "median": 74.66304779052734,
+          "min": 74.5717544555664,
+          "n": 2,
+          "p05": 74.5808837890625,
+          "p95": 74.74521179199219,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        },
+        "host_graph_submit_ms": {
+          "max": 0.049048,
+          "mean": 0.0415885,
+          "median": 0.0415885,
+          "min": 0.034129,
+          "n": 2,
+          "p05": 0.03487495,
+          "p95": 0.04830205,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        },
+        "host_runner_submit_ms": {
+          "max": 0.666738,
+          "mean": 0.658768,
+          "median": 0.658768,
+          "min": 0.650798,
+          "n": 2,
+          "p05": 0.651595,
+          "p95": 0.665941,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        }
+      },
+      "observed_cumulative_busy_ring_drops": {
+        "first_by_sample": 0,
+        "last_by_sample": 0,
+        "max": 0,
+        "min": 0
+      },
+      "outside_bracket_matching_samples": 10,
+      "phase_host_monotonic_ns": {
+        "after": 14286790369452,
+        "before": 14238106759045
+      },
+      "raw_batch_size": 4,
+      "raw_num_tokens": 4,
+      "sampled_step_range": [
+        96,
+        128
+      ],
+      "samples": 2,
+      "saved_samples_other_pid_rank_worker": 0,
+      "selected_records_sha256": "7dea9ac90a73a8a1ebc965c455548547010184d3a9f35718cdf283d35bc2bd0f",
+      "selected_sample_step_gaps": {
+        "32": 1
+      },
+      "selection": "Inclusive node-local NORMAL-score bracket on host_submit_end_monotonic_ns; target DECODE raw_bs4/token4"
+    },
+    "strix-4": {
+      "all_matching_saved_samples": 14,
+      "capture_attention_variant_counts": {
+        "sparse": 2
+      },
+      "captured_requests": 4,
+      "captured_tokens_per_request": 1,
+      "collection_delay_steps": {
+        "max": 2,
+        "mean": 2.0,
+        "median": 2.0,
+        "min": 2,
+        "n": 2,
+        "p05": 2.0,
+        "p95": 2.0,
+        "quantile_method": "linear interpolation at (n-1)*q"
+      },
+      "excluded_in_bracket_non_c4_decode": 2,
+      "identity": {
+        "birth": 291613,
+        "mapping_receipt_sha256": "1df1cae9c544905cadeeb65c933b9a7a0b07b3feebda2e66a4f656a7328ccb0d",
+        "pid": 123215,
+        "rank": 1,
+        "reference_settings_sha256": "f93c9446b1b8519a0c03a18907f10de92bced55689b77374b24f521edf819291"
+      },
+      "in_bracket_matching_saved_samples": 4,
+      "live_context_max": {
+        "max": 4723,
+        "mean": 4722.0,
+        "median": 4722.0,
+        "min": 4721,
+        "n": 2,
+        "p05": 4721.1,
+        "p95": 4722.9,
+        "quantile_method": "linear interpolation at (n-1)*q"
+      },
+      "milliseconds": {
+        "graph_gpu_elapsed_ms": {
+          "max": 74.71411895751953,
+          "mean": 74.66198348999023,
+          "median": 74.66198348999023,
+          "min": 74.60984802246094,
+          "n": 2,
+          "p05": 74.61506156921386,
+          "p95": 74.7089054107666,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        },
+        "host_graph_submit_ms": {
+          "max": 0.033169,
+          "mean": 0.032819,
+          "median": 0.032819,
+          "min": 0.032469,
+          "n": 2,
+          "p05": 0.032504,
+          "p95": 0.033134,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        },
+        "host_runner_submit_ms": {
+          "max": 0.65874,
+          "mean": 0.658725,
+          "median": 0.658725,
+          "min": 0.65871,
+          "n": 2,
+          "p05": 0.6587115,
+          "p95": 0.6587385,
+          "quantile_method": "linear interpolation at (n-1)*q"
+        }
+      },
+      "observed_cumulative_busy_ring_drops": {
+        "first_by_sample": 0,
+        "last_by_sample": 0,
+        "max": 0,
+        "min": 0
+      },
+      "outside_bracket_matching_samples": 10,
+      "phase_host_monotonic_ns": {
+        "after": 3140701663716,
+        "before": 3092016983951
+      },
+      "raw_batch_size": 4,
+      "raw_num_tokens": 4,
+      "sampled_step_range": [
+        96,
+        128
+      ],
+      "samples": 2,
+      "saved_samples_other_pid_rank_worker": 0,
+      "selected_records_sha256": "9e68946ca5679fbb046c7d5e334b1be81f0dad9225b4cfe09be62c1755c658df",
+      "selected_sample_step_gaps": {
+        "32": 1
+      },
+      "selection": "Inclusive node-local NORMAL-score bracket on host_submit_end_monotonic_ns; target DECODE raw_bs4/token4"
+    }
+  },
+  "quality_pass_claimed": false,
+  "restoration": {
+    "inner_cleanup_pairs": 18,
+    "inner_receipt_sha256": "25b8054f645680cb4a86e9183229a4c9ccedac1c0e724a222b0f19600be70ef6",
+    "outer_cleanup_pairs": 8,
+    "outer_result_sha256": "92bdea2f49bf54e0fca636b2524e6887af8e5f80d4a18cba3270a4c5b67b072f",
+    "outer_source_sha256": "8f560aa6bbdf4ecf439a4b7f27a34d2aadbdec3be584f66684fbdfed6b15dc2b",
+    "same_four_boots": {
+      "strix-1": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+      "strix-2": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+      "strix-3": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+      "strix-4": "d08497ff-a91c-4b6c-ba04-428299a0b674"
+    }
+  },
+  "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-normal-forced-bridge-v1",
+  "runtime": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+  "sampling_limits": [
+    "Cadence applies to all runner executes, not each request or score group.",
+    "Cumulative drop counts are observed at later polls, not exact phase-boundary counters.",
+    "No final ring drain is present; a sampled replay can complete without a saved record.",
+    "The bracket locates host submission end, not GPU start/end or individual output positions.",
+    "Timing PID is the hook-emitted field, matched to stable configuration; this journal collector does not retain trusted journal _PID.",
+    "Includes score-phase warmups and runtime dependencies; no subgroup/request attribution."
+  ],
+  "saved_input_sha256": {
+    "plain-arm/normal-score-clock-after.json": "f25511db769954f78e84671be5a21a72df11bb47b835beab0409b11d1bd19df3",
+    "plain-arm/normal-score-clock-before.json": "95e4e913490441553c72b5fd102f2787a181beb5382f5114244073ddf0b4aeb0",
+    "plain-arm/strix-1-journal-safe.json": "48a4e18a661c7a52bb2cfca5c8891a87eea701e86fb59d4185fe3d71607ae946",
+    "plain-arm/strix-2-journal-safe.json": "4fb35df93ebdbe08edcb675db0a947861f1b40a024022986026e86bdd54e44f6",
+    "plain-arm/strix-3-journal-safe.json": "23156d938e2047e2e8dacf3189bdea54820a9742cc06ffc42ab152a8738484b8",
+    "plain-arm/strix-4-journal-safe.json": "057faf9cbac5f5ac5ea8b5c86a857b590b5f1d35a2b16d33476a4cc7b161b2fa"
+  },
+  "scope": "Same hook-enabled normal/forced diagnostic workload. Normal-score samples are ordinary requests; prescribed A/B spans are excluded.",
+  "settings": {
+    "configuration_after_sha256": "a846af347618489897828a6a59acdd5d68d7fba8be00f085b8d9a31a06a96c21",
+    "configuration_sha256": "a846af347618489897828a6a59acdd5d68d7fba8be00f085b8d9a31a06a96c21",
+    "expected_nonsecret_settings": {
+      "GLM_CONTEXT_LENGTH": "131072",
+      "GLM_CUDA_GRAPH": "1",
+      "GLM_EXTRA_ARGS": "--prefill-decode-interval 1 --cuda-graph-bs-decode 1 2 3 4",
+      "GLM_MAX_REQUESTS": "4",
+      "GLM_MAX_TOTAL_TOKENS": "196608",
+      "GLM_MEMORY_FRACTION": "0.83",
+      "GLM_PM4": "1",
+      "GLM_PREFILL_CHUNK": "1024",
+      "GLM_RADIX_CACHE": "1",
+      "GLM_RUNTIME": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+      "GLM_SERVE_BIN": "/nix/store/fz2x8xncsh9gd9mfsld4j8mfil5p8ff1-glm53-serve/bin/glm53-serve",
+      "GLM_UNIT": "glm53-serve",
+      "NCCL_MAX_NCHANNELS": "4",
+      "NCCL_MIN_NCHANNELS": "4",
+      "SGLANG_DSV41_MSAR": "1",
+      "SGLANG_DSV41_MSAR_PROXY_CPU": "auto",
+      "SGLANG_GLM53_ADAPTIVE_PREFILL": "0",
+      "SGLANG_GLM53_BF16_SHADOW_MIN_M": "16",
+      "SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC": "0",
+      "SGLANG_GLM53_FORCE_DECODE_REFERENCE": "1",
+      "SGLANG_GLM53_FUSED_QKVBFG": "1",
+      "SGLANG_GLM53_GRAPH_TIMING": "1",
+      "SGLANG_GLM53_GRAPH_TIMING_EVERY": "32",
+      "SGLANG_GLM53_GRAPH_TIMING_SLOTS": "8",
+      "SGLANG_GLM53_HIP_PARALLEL_SPEC_SAMPLING": "0",
+      "SGLANG_GLM53_HIP_SPEC_SAMPLING": "1",
+      "SGLANG_GLM53_INDEXER_16K_GRAPH": "0",
+      "SGLANG_GLM53_KDA_NOSYNC": "1",
+      "SGLANG_GLM53_LIVE_ROWS": "1",
+      "SGLANG_GLM53_MHC_COMBINE_NORM": "1",
+      "SGLANG_GLM53_MHC_PREFILL": "1",
+      "SGLANG_GLM53_MHC_SINGLE_PART": "1",
+      "SGLANG_GLM53_MOE_GEMV_MAX_ROWS": "16",
+      "SGLANG_GLM53_MOE_GROUPED": "1",
+      "SGLANG_GLM53_MOE_SKIP_ZERO_ROUTES": "1",
+      "SGLANG_GLM53_MOE_WMMA": "1",
+      "SGLANG_GLM53_MTP_VERIFY_WIDTHS": "4,4,2,2",
+      "SGLANG_GLM53_ROUTER_GEMV": "1",
+      "SGLANG_GLM53_ROUTER_GEMV_MAX_ROWS": "32",
+      "SGLANG_GLM53_SPARSE_MLA_RDNA": "1",
+      "SGLANG_GLM53_WMMA_GEMV": "1",
+      "SGLANG_GLM53_WMMA_GEMV_MAX_ROWS": "32",
+      "SGLANG_GLM53_WMMA_GEMV_MIN_ROWS": "1",
+      "SGLANG_GLM53_WMMA_GEMV_TUNED": "1",
+      "SGLANG_GLM53_WMMA_PAD_WEIGHTS": "1",
+      "SGLANG_ROCM_TRITON_RMSNORM": "1",
+      "SPT_NOENV": "1"
+    },
+    "matched_environment_and_library_mapping_only": true,
+    "resolved_server_settings": {
+      "chunked_prefill_size": 1024,
+      "context_length": 131072,
+      "disable_overlap_schedule": false,
+      "enable_mixed_chunk": false,
+      "max_running_requests": 4,
+      "max_total_num_tokens": 196608,
+      "mem_fraction_static": 0.83,
+      "nnodes": 4,
+      "prefill_decode_interval": 1,
+      "speculative_algorithm": null,
+      "tp_size": 4
+    },
+    "tensor_or_loaded_python_byte_identity_proven": false
+  },
+  "status": "EXTRACTED_RESTORED_DIAGNOSTIC_GRAPH_SPANS",
+  "times_summed_across_ranks": false,
+  "timing_every_steps": 32
+}
