@@ -2,7 +2,13 @@
 
 `lib/bench/glm53-duplicate-decode-parent-v2.py` is a separate source revision.
 The frozen outer v1, its consumed default checks namespace, and its idle endpoint
-failure remain unchanged. This revision has not been frozen or run on the fleet.
+failure remain unchanged. Root reviewed and froze v2 separately as
+`codex/duplicate-decode-parent-extra-checks-v2.py`, SHA256
+`07cd2da9e38b05849519ce7ba7412c6206196dbb8b620f16ca45c2dc249237fd`.
+The fresh `codex-duplicate-decode-control-v2-repeat1` run started on October 9
+at 22:59:49 UTC after production recovery v6 passed. Its initial strict idle and
+all-four production snapshots passed. The numerical arm is in progress; no
+control result or restored-arm qualification is available yet.
 
 If the initial strict idle check or all-four initial snapshots fail, v2 writes
 `result.json` in the fresh checks namespace with `FAIL_PREFLIGHT`, the phase and
