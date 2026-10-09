@@ -20,6 +20,31 @@ EXTRA = ('srt/managers/schedule_policy.py', 'srt/managers/scheduler.py', 'srt/ru
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def fresh_output(path):
+    """Reject writes to frozen inputs and symlink traversal before any mutation."""
+    requested = Path(path).absolute()
+    if any(p.is_symlink() for p in (requested, *requested.parents)):
+        raise ValueError('Audit output must not use a symlink')
+    if requested.exists():
+        raise FileExistsError('Audit output must be fresh')
+    resolved = requested.resolve()
+    if any(resolved.is_relative_to(root.resolve()) for root in (R, F)):
+        raise ValueError('Audit output is inside a protected input tree')
+    return resolved
+
+
+def create_output(path, value):
+    path = fresh_output(path)
+    encoded = json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + '\n'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # O_CREAT|O_EXCL also refuses a last-component symlink/racing file. Recheck
+    # ancestors after mkdir so existing symlinks cannot be traversed silently.
+    path = fresh_output(path)
+    with path.open('x') as file:
+        file.write(encoded)
+    return path
+
+
 def actual_admission():
     tree = ast.parse((R / EXTRA[0]).read_text())
     classes = [n for n in tree.body if isinstance(n, ast.ClassDef)
@@ -120,6 +145,7 @@ def selector_receipt():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__); p.add_argument('--out', type=Path, required=True); a = p.parse_args()
+    output = fresh_output(a.out)
     assert sha(F / 'manifest.json') == F_SHA
     manifest = json.loads((F / 'manifest.json').read_bytes())
     for name, digest in manifest['files'].items(): assert sha(F / name) == digest
@@ -128,6 +154,9 @@ def main():
     assert all(matches.values()) and len(matches) == 20
     files = {name: sha(R / name) for name in (*plan['source_inventory'], *EXTRA)}
     receipts = {'status': 'SOURCE_ONLY_SYNTHETIC_PARTITION_PROPOSAL', 'safe_v4_manifest_sha256': F_SHA,
+        'auditor_source_sha256': sha(Path(__file__)),
+        'output_policy': {'fresh_exclusive_creation': True, 'symlinks_rejected': True,
+                          'protected_input_trees': [str(R.resolve()), str(F.resolve())]},
         'safe_v4_files_verified': len(manifest['files']), 'all_20_safe_v4_source_pins_match_current_zm7': matches,
         'runtime_source_root': str(R), 'current_source_pins': files, 'admission_CPU': admission_receipt(),
         'reference_CPU': reference_receipt(), 'selector_CPU': selector_receipt(),
@@ -136,8 +165,7 @@ def main():
         'state_dtype': 'FP32', 'QKV_and_output_dtype': 'BF16', 'safe_lower_bound': -5.,
         'deployed_page_or_track_interval_attested': False, 'kernel_or_model_cause_assigned': False,
         'live_or_GPU_execution': False, 'frozen_existing_fixture_mutated': False}
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(json.dumps(receipts, indent=2, sort_keys=True, allow_nan=False) + '\n')
+    output = create_output(output, receipts)
     print(json.dumps({'status': receipts['status'], 'report_sha256': sha(a.out),
                       'actual_admission_cases': 10, 'actual_selector_cases': 18,
                       'FP64_oracle_partition_cases': 4}))

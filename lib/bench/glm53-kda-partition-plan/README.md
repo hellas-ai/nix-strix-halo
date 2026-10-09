@@ -165,3 +165,13 @@ selector cases with declared fake shapes, and four FP64 oracle
 partition-carry cases using AST-extracted methods/assignments. It imports no torch,
 serving module, GPU, network, subprocess or service helper. CPU oracle
 equality qualifies its scheduling/axis reference only, not GPU equality.
+
+`--out` requires a fresh path, rejects symlinks (including ancestors) and
+resolved paths in the installed source or frozen safe-v4 fixture, and creates
+the result exclusively. Six CPU negative/creation checks cover existing
+files, both protected trees, final/parent symlinks and repeat creation.
+`guarded-source-receipt.json` is the current receipt. The older
+`source-receipt.json` preserves the superseded pre-guard preparation; it is
+not evidence of the corrected output contract. To reproduce, use a fresh
+temporary output and compare its contents/hash, rather than writing over a
+committed receipt.
