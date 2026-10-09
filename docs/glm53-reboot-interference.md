@@ -1,7 +1,7 @@
 # Fleet reboot interference
 
 Another active Claude thread issued explicit remote `systemctl reboot`
-commands during three root-owned model runs. Independent local transcript
+commands around three root-owned model runs. Independent local transcript
 inspection and netconsole records match all five affected host/command pairs:
 
 | Command time in Zurich | Hosts | Claude transcript line |
@@ -11,7 +11,11 @@ inspection and netconsole records match all five affected host/command pairs:
 | 2026-10-10 00:05:37.804 | strix-1, strix-4 | 9195 |
 
 Each host logs orderly reboot 5.567–6.824 seconds after its corresponding
-command. The [attribution receipt](../lib/bench/results/glm53-reboot-external-command-attribution-2026-10-10.json)
+command. The original quality arm had already failed its numerical control and
+restored production before the first command; that reboot interrupted subsequent
+fleet checks. The other two commands occurred during later arms. External
+reboots do not explain the earlier numerical discrepancies.
+The [attribution receipt](../lib/bench/results/glm53-reboot-external-command-attribution-2026-10-10.json)
 binds the transcript prefix, command hashes, fixed control-token classification,
 and birth-pinned current Claude identity. It retains no raw commands or foreign
 conversation text. The former child-shell identity is root-reported; that shell
@@ -26,12 +30,28 @@ The source default watchdog is 15 seconds with a local Strix override of
 60 seconds; the deployed setting was not assessed. These observations establish
 external reboot interference without assigning a GPU or watchdog fault.
 
-The model arm's exclusive campaign lease remained held during the latest reboot
+The model arm's exclusive campaign lease remained held during the third reboot
 command. That lease did not isolate the experiment from this other session.
 The shadow-off and PM4-off arms remain invalid. No hardware utilization,
 arithmetic comparison or performance winner is qualified by those runs.
 Root requested approval to pause the separate Claude session, PID 2567550,
-birth tick 141549878, and its local descendants. No signals, reboot, reset or
-HID reports were issued by this task. Production PATH recovery uses a separate
+birth tick 141549878, and its local descendants. No signals have been sent to
+that external Claude session, and this task has issued no host reboot, reset or
+HID reports. Production PATH recovery uses a separate
 reviewed parent after the failed arm releases its lease; it does not validate
 historical failed arms.
+
+A fourth orderly reboot affected strix-4 at 00:22:37.982 Zurich on October 10
+during PATH recovery v4. Its requester remains unassigned. The only recorded
+recent tool command was later than the reboot record and did not match the
+reviewed control-token classifier; this does not exclude an earlier background
+request or a route that the classifier cannot recognize.
+
+Root stopped and killed only its own birth-pinned v4 recovery helper after
+independently verifying its nine completed owned-process cleanup pairs and
+absence of remaining descendants. V4 is `INVALIDATED_INTERRUPTED`; its final
+chat, idle and snapshot checks did not finish. A fresh v5 recovery subsequently
+passed exact chat42, strict final idle, unchanged boots on all four hosts,
+production service checks, preserved benign drop-ins, and all thirteen owned
+cleanup checks. Recovery establishes current production health and does not
+qualify any interrupted numerical or performance arm.

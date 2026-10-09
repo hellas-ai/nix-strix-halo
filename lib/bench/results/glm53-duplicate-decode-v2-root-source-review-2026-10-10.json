@@ -1,0 +1,41 @@
+{
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-reference-arm-v2",
+  "bundle_sha256": "aafd88434015ab17d9d640f21abdb83f62c6a14eecb305330ef24e0c09dcc1f8",
+  "candidate_quality_tested": false,
+  "driver_sha256": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+  "frozen_files_verified": 50,
+  "historical_failed_arms_qualified": false,
+  "live_actions": false,
+  "normal_unforced_hook_preservation_assessed": false,
+  "outer_all_four_health_wrapper_required": true,
+  "outer_cleanup_ledger_bijection_requested": true,
+  "root_cpu_test": {
+    "entrypoint": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-reference-arm-v2/src/lib/bench/test-glm53-forced-reference-arm-v2.py",
+    "exit_code": 0,
+    "status": "PASS",
+    "tool_session_id": 14499
+  },
+  "sampling_distribution_tested": false,
+  "source_review": [
+    "Full v2 driver and CPU test read",
+    "All50 manifest pins and installed-source/provenance pins independently verified",
+    "Repo driver/test/frozen preparation docs match corresponding frozen bytes",
+    "Actual temporary EX/SH/unheld/wrong-file leases tested; SH refused without upgrade",
+    "Inherited restoration finally body and journal/privacy functions AST-identical to v1",
+    "Exact original IDs and sampling/group/warm order preserved in A/B; distinct request hashes",
+    "Idle cache reset uses pinned deployed route and requires success; no reset called by review",
+    "Mandatory all-rank688-position/656-DECODE coverage and actual C4 in each pass/score group",
+    "Finite aligned normalized154880-vectors; positive310/18 calibration; unchanged.02/.005 caps"
+  ],
+  "status": "REVIEWED_SOURCE_CPU_NOT_LIVE",
+  "threshold_policy": {
+    "absolute_cap": 0.02,
+    "absolute_floor": 0.002,
+    "full_vector_metrics": "Diagnostic only; no vector/sampled-law PASS.",
+    "max_formula": "max(.002, 2*control_max_abs + 1e-5)",
+    "mean_cap": 0.005,
+    "mean_floor": 0.0005,
+    "mean_formula": "max(.0005, 2*abs(control_mean_nll) + 1e-5)",
+    "thresholds_widened": false
+  }
+}
