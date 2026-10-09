@@ -70,3 +70,13 @@ submission groups do not prove actual C4 minibatch geometry. No comparison in
 this tool establishes a causal claim, forced-reference numerical PASS or
 sampled-law PASS. Large same-prefix differences require source/state/arithmetic
 investigation before NEXTN qualification can proceed.
+
+PM4-off v2 completed its six numeric phases but its final receipt is
+`FAIL_RESTORATION`, `restored=false`. The comparator refused that entire arm;
+the refusal and numeric/outer-parent/source fingerprints are bound in
+[the invalidation receipt](../lib/bench/results/glm53-pm4-off-v2-invalidation-2026-10-09.json).
+The two own-control INCONCLUSIVE summaries are retained only as unqualified
+diagnostics. The common-original data are not admitted as an accepted-arm
+comparison, and no causal or sampled-law conclusion follows. The refusal can
+be reproduced locally using `glm53-numeric-control-invalidation.py` with the
+sealed run, root-checks directory and a fresh output path outside those archives.
