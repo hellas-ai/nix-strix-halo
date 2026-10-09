@@ -37,6 +37,8 @@
 #              of squares in one pass and hc_combine for the layer input, instead of ~10 eager FP32 torch kernels
 #   0018       opt-in prefill tail merge (SGLANG_PREFILL_TAIL_MERGE_ROWS=rows): merge a small prompt tail with its last
 #              full chunk, subject to KV budget checks (default off)
+#   0019       opt-in one-part mHC projection (SGLANG_GLM53_MHC_SINGLE_PART=1): verify finite BF16-exact weights once,
+#              omit their two zero parts, and retain the generic three-part fallback
 #   0030       SGLANG_GLM53_WMMA_GEMV_MAX_ROWS (default 8, at most 32): 0011's WMMA GEMV for MTP/DFlash verify batches
 #              (beyond 8 rows the generic Triton block-FP8 matmul ran ~1 ms per dense projection), tiled per shape
 #              SGLANG_GLM53_WMMA_GEMV_TUNED=1 enables the measured tiling and load-layout FP8 conversions
@@ -102,6 +104,7 @@ let
       ./patches/0016-glm53-moe-wmma-prefill.patch
       ./patches/0017-glm53-mhc-prefill.patch
       ./patches/0018-glm53-prefill-tail-merge.patch
+      ./patches/0019-glm53-mhc-single-bf16-part.patch
       ./patches/0030-glm53-wmma-gemv-verify-rows.patch
       ./patches/0031-glm53-router-gemv-verify-rows.patch
       ./patches/0032-glm53-moe-grouped-verify.patch
