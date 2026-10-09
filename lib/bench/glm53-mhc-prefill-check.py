@@ -72,9 +72,17 @@ for s in [int(a) for a in sys.argv[1:]] or [64, 1024, 2048]:
         os.environ["SGLANG_GLM53_MHC_TILES"] = tiles
         try:
             t = timed(lambda: run(res, True))
+            post_t, comb_t, li_t = run(res, True)
+            dp = (post_t - post0).abs().max().item()
+            dc = (comb_t - comb0).abs().max().item()
+            dl = ((li_t.float() - li0.float()).abs() / li0.float().abs().amax(-1, keepdim=True)).max().item()
+            good = dp < 1e-4 and dc < 1e-4 and dl < 2 ** -7
+            ok &= good
         except Exception as e:  # noqa: BLE001 - tilings that do not compile are reported
             print(f"           tiles {tiles}: {type(e).__name__}")
             continue
-        print(f"           tiles {tiles}: {t:6.3f} ms")
+        print(f"           tiles {tiles}: {t:6.3f} ms; max |d post| {dp:.2e} |d comb| {dc:.2e}; "
+              f"layer input max {dl:.1e} of row max {'ok' if good else 'FAIL'}")
     os.environ.pop("SGLANG_GLM53_MHC_TILES", None)
 print("PASS" if ok else "FAIL")
+sys.exit(0 if ok else 1)

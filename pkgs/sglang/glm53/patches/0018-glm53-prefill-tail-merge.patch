@@ -1,0 +1,80 @@
+--- a/sglang/srt/managers/schedule_policy.py
++++ b/sglang/srt/managers/schedule_policy.py
+@@ -124,6 +124,38 @@
+     PREFILL_TILE_BUDGET_MODE = "compact"
+ 
+ 
++def _read_tail_merge_rows() -> int:
++    """SGLANG_PREFILL_TAIL_MERGE_ROWS: 0 (default) keeps every chunk at the chunk size."""
++    value = os.environ.get("SGLANG_PREFILL_TAIL_MERGE_ROWS", "").strip()
++    if not value:
++        return 0
++    rows = int(value)
++    if rows < 0:
++        raise ValueError(f"SGLANG_PREFILL_TAIL_MERGE_ROWS must be >= 0, got {rows}")
++    return rows
++
++
++# sglang-glm53-rocm 0018 (the DS4 v41 0083 tail merge, ported): a prompt that ends a few rows past a chunk boundary
++# pays a whole extra forward for them, and an eager prefill forward on gfx1151 has a large fixed cost (every layer
++# streams its routed-expert and dense weights once, ~92 TP all-reduces). With this set, the rows past the last full
++# chunk ride with it when there are at most this many: one forward of up to chunk + rows instead of two.
++TAIL_MERGE_ROWS = _read_tail_merge_rows()
++
++
++def tail_merge_fits(
++    rows: int, limit: int, merge_rows: int, budget: Optional[int], first_in_batch: bool
++) -> bool:
++    """Whether the `rows - limit` rows after this chunk should join it: only the first request of a batch, only with
++    an uncapped chunk (limit == the whole remaining chunk budget), so a batch never exceeds chunk + merge_rows."""
++    return (
++        merge_rows > 0
++        and first_in_batch
++        and budget is not None
++        and limit == budget
++        and 0 < rows - limit <= merge_rows
++    )
++
++
+ def _ceil_div(value: int, divisor: int) -> int:
+     return -(-value // divisor)
+ 
+@@ -927,6 +959,16 @@
+             return self._mamba_slot_cost
+         return 0
+ 
++    def _merge_tail(self, req: Req, rows: int, limit: int) -> bool:
++        """Whether the rows past this chunk join it (SGLANG_PREFILL_TAIL_MERGE_ROWS)."""
++        if self.is_hybrid_swa or self.dllm_config is not None:
++            return False
++        if not tail_merge_fits(rows, limit, TAIL_MERGE_ROWS, self.rem_chunk_tokens, not self.can_run_list):
++            return False
++        # The merged forward's KV must fit as well; otherwise chunk as usual.
++        need = self.ceil_paged_tokens(rows) + self.page_size
++        return need <= min(self.rem_total_tokens, self.cur_rem_tokens)
++
+     def ceil_paged_tokens(self, tokens: int) -> int:
+         return -(-tokens // self.page_size) * self.page_size
+ 
+@@ -1165,6 +1207,8 @@
+         cand_extend_input_len = len(req.full_untruncated_fill_ids) - len(
+             req.prefix_indices
+         )
++        if self.dllm_config is None and self._merge_tail(req, cand_extend_input_len, _rem_tokens):
++            _rem_tokens = cand_extend_input_len
+         truncated = cand_extend_input_len > _rem_tokens
+         new_len = min(cand_extend_input_len, _rem_tokens)
+         req.set_extend_range(len(req.prefix_indices), len(req.prefix_indices) + new_len)
+@@ -1507,7 +1551,11 @@
+             if extend_len <= 0:
+                 return AddReqResult.OTHER
+             max_new_tokens = 0
+-        elif chunk_tokens_limit is not None and chunk_fit_tokens > chunk_tokens_limit:
++        elif (
++            chunk_tokens_limit is not None
++            and chunk_fit_tokens > chunk_tokens_limit
++            and not self._merge_tail(req, chunk_fit_tokens, chunk_tokens_limit)
++        ):
+             if self.exact_chunk_fill:
+                 # Take the remainder verbatim so the batch hits exactly
+                 # chunked_prefill_size. `chunk_fit_tokens > chunk_tokens_limit`

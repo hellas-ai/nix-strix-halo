@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/sglang/kernels/ops/moe/glm53_moe_wmma.py
-@@ -0,0 +1,241 @@
+@@ -0,0 +1,244 @@
 +"""Block-FP8 MoE GEMM for GLM-5.3-Flash prefill on gfx1151 (sglang-glm53-rocm patch 0016).
 +
 +gfx1151 (RDNA3.5) has WMMA for FP16/BF16 but no FP8 matrix instructions. SGLang's fused_moe_kernel widens both FP8
@@ -14,13 +14,13 @@
 +    expression), written as FP16 holding the exact e4m3 value (every e4m3 value is an FP16 value), so the inner loop
 +    loads A without converting it;
 +  * weights: e4m3 byte b -> FP16 bits (sext(b) << 7) & 0xbf80, which is exactly value * 2^-8 for normals and
-+    subnormals (NaN unsupported: checkpoint weights are finite); the 2^8 is folded into the block scale. An opaque
++    subnormals, with both NaN encodings preserved; the 2^8 is folded into the block scale. An opaque
 +    identity asm pins the conversion to the coalesced load layout so it runs once per element before the LDS store;
 +  * K is consumed in 64- or 128-wide sub-blocks (WMMA operands stay in registers, no spills), and each 128x128
 +    block's partial sum is scaled by a_scale * b_scale with fused_moe_kernel's expression and WMMA chain order.
-+Products of FP16 operands are exact in the FP32 accumulator and every output row is computed from the same values in
-+the same order as fused_moe_kernel, so outputs are bitwise identical except for a few ppm of values one BF16 ulp apart
-+(e4m3 subnormal weights become FP16 subnormals here). Routing (moe_align_block_size) and the rest of the MoE runner
++Individual products are exact, including subnormal weights (glm53-moe-wmma-special-check.py exhausts every finite
++operand pair on the GPU). Accumulation/rounding can move a few ppm of outputs by one BF16 ulp; the kernel is not a
++bitwise replacement for fused_moe_kernel. Routing (moe_align_block_size) and the rest of the MoE runner
 +are unchanged; fused_moe.py makes the alignment block BLOCK_M when this path is on.
 +
 +    SGLANG_GLM53_MOE_WMMA=1              enable (default off)
@@ -91,6 +91,9 @@
 +    # bit 14 (cleared) and exponent/mantissa on bits 13..7: FP16 with value e4m3 * 2^-8, exact incl. subnormals.
 +    s = u.to(tl.int8, bitcast=True).to(tl.int16)
 +    h = (s << 7) & -16512  # 0xbf80
++    # e4m3fn reserves +/-0x7f for NaN. Preserve them instead of converting them to finite +/-480.
++    # The finite construction gives +/-0x3f80 for those bytes; setting bit 14 makes it a signed quiet FP16 NaN.
++    h = (h | tl.where((u & 0x7f) == 0x7f, 0x4000, 0)).to(tl.int16)
 +    return h.to(tl.float16, bitcast=True)
 +
 +

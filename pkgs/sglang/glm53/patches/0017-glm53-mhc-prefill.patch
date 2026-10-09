@@ -1,6 +1,6 @@
 --- a/sglang/kernels/ops/layernorm/mhc.py
 +++ b/sglang/kernels/ops/layernorm/mhc.py
-@@ -1873,6 +1873,88 @@
+@@ -1873,6 +1873,94 @@
      return out
  
  
@@ -51,9 +51,15 @@
 +
 +def _glm53_mhc_weight_split(w: torch.Tensor):
 +    """FP32 [N, K] -> three BF16 [N, K] with hi + mid + lo == w, cached per weight (~2.4 MB for [24, 16384])."""
++    import weakref
++
 +    key = (w.data_ptr(), tuple(w.shape), w._version)
-+    parts = _GLM53_MHC_W_SPLITS.get(key)
-+    if parts is None:
++    cached = _GLM53_MHC_W_SPLITS.get(key)
++    # Allocator addresses and tensor versions can repeat after a temporary weight is freed. Verify the live source
++    # object as well; retaining only a weak reference lets transient weights be reclaimed normally.
++    if cached is not None and cached[0]() is w:
++        return cached[1]
++    else:
 +        if len(_GLM53_MHC_W_SPLITS) >= 512:  # transient weights (e.g. hc_fn * hc_norm_weight) must not pile up
 +            _GLM53_MHC_W_SPLITS.clear()
 +        rest = w.float()
@@ -62,7 +68,7 @@
 +            p = rest.to(torch.bfloat16).contiguous()
 +            rest = rest - p.float()
 +            parts.append(p)
-+        _GLM53_MHC_W_SPLITS[key] = parts
++        _GLM53_MHC_W_SPLITS[key] = (weakref.ref(w), parts)
 +    return parts
 +
 +

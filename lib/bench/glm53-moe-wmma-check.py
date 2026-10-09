@@ -14,6 +14,7 @@ WMMA chain and epilogue). Run on a free node GPU with the GLM runtime's sglang-p
 """
 import argparse
 import importlib.util
+import inspect
 import json
 import os
 import statistics as st
@@ -23,12 +24,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--module", help="glm53_moe_wmma.py to test (default: the runtime's sglang.kernels.ops.moe)")
 ap.add_argument("--interpret", action="store_true")
 ap.add_argument("--m", default="32,256,1024,2048")
-ap.add_argument("--bm", default="32,64")
-ap.add_argument("--bn", default="128")
+ap.add_argument("--bm", default="0", help="comma list of BLOCK_M (routing alignment); 0 = the module's AUTO_BLOCK_M")
+ap.add_argument("--bn", default="0", help="comma list; 0 = the module's AUTO_TILES")
 ap.add_argument("--warps", default="0", help="comma list; 0 = the module's default")
 ap.add_argument("--stages", default="1", help="comma list of software-pipelining stages")
 ap.add_argument("--group-m", default="8", help="comma list of GROUP_SIZE_M")
-ap.add_argument("--bk", default="32", help="comma list of K sub-block widths (32, 64, 128)")
+ap.add_argument("--bk", default="0", help="comma list of K sub-block widths (32, 64, 128; 0 = auto)")
+ap.add_argument("--prefetch", default="0", help="comma list: 0 plain loop, 1 manual double buffering")
 ap.add_argument("--down-only", action="store_true")
 ap.add_argument("--up-only", action="store_true")
 ap.add_argument("--no-ref", action="store_true", help="skip the shipped kernel (timing sweeps)")
@@ -114,8 +116,10 @@ def interpret_check():
         q_ref = torch.clamp(x.float().view(m, -1, 128) * (1.0 / s_ref)[..., None], -448, 448).to(fp8).float()
         ok &= torch.equal(a_s, s_ref) and torch.equal(a16.float().to(fp8).float(), a16.float())
         all_e4m3 = torch.arange(256, dtype=torch.uint8).view(fp8)
-        all_e4m3 = all_e4m3[~torch.isnan(all_e4m3.float())]
-        ok &= torch.equal(mw.widen(all_e4m3).float(), all_e4m3.float())  # exact widening of every finite e4m3 value
+        widened = mw.widen(all_e4m3)
+        finite = ~torch.isnan(all_e4m3.float())
+        ok &= torch.equal(widened[finite].view(torch.int16), all_e4m3.to(torch.float16)[finite].view(torch.int16))
+        ok &= torch.equal(torch.isnan(widened), torch.isnan(all_e4m3.float()))
         ok &= torch.equal(mw.widen(q_ref.view(m, k).to(fp8)).float(), q_ref.view(m, k))
         ids, topk_w = route(m, e, topk, "skewed", dev)
         for top_k, mul in ((topk, False), (1, True)):
@@ -197,28 +201,34 @@ def gpu_check():
                     f"({wbytes / t_ref / 1e6:4.0f} GB/s, {flops / t_ref / 1e9:5.1f} TFLOP/s) cfg BM{cfg['BLOCK_SIZE_M']}/BN{cfg['BLOCK_SIZE_N']}")
             print(line)
             q8, q8_s = per_token_group_quant_fp8(x, 128)
-            for bm in [int(v) for v in args.bm.split(",")]:
-                for bn, warps, stages, gm, bk in [(int(b), int(v), int(g), int(q), int(kk)) for b in args.bn.split(",")
-                                                  for v in args.warps.split(",") for g in args.stages.split(",")
-                                                  for q in args.group_m.split(",") for kk in args.bk.split(",")]:
+            for bm in [int(v) or mw.block_m(m) for v in args.bm.split(",")]:
+                for bn, warps, stages, gm, bk, pf in [
+                        (int(b), int(v), int(g), int(q), int(kk), int(f)) for b in args.bn.split(",")
+                        for v in args.warps.split(",") for g in args.stages.split(",")
+                        for q in args.group_m.split(",") for kk in args.bk.split(",") for f in args.prefetch.split(",")]:
                     st2, e2, n2 = moe_align_block_size(ids, bm, E)
                     c = torch.empty_like(c_ref)
 
                     def run_new():
                         a16, a_s = mw.quant_widen(x)
+                        kwargs = {"num_tokens": m}
+                        if "prefetch" in inspect.signature(mw.moe_gemm).parameters:
+                            kwargs["prefetch"] = pf
+                        elif pf:
+                            raise ValueError("this module has no prefetch implementation")
                         mw.moe_gemm(a16, a_s, w, w_s, c, topk_w, st2, e2, n2, mul, top_k, ids.numel(), bm, bn, warps,
-                                    stages, gm, bk)
+                                    stages, gm, bk, **kwargs)
 
                     try:
                         t = timed(run_new, args.reps)
                     except Exception as e:  # noqa: BLE001 - configs that do not compile are reported and skipped
-                        print(f"            new BM{bm:3d}/BN{bn:3d}/W{warps}/S{stages}/G{gm}/K{bk}: {type(e).__name__}")
+                        print(f"            new BM{bm:3d}/BN{bn:3d}/W{warps}/S{stages}/G{gm}/K{bk}/P{pf}: {type(e).__name__}")
                         continue
                     a16, a_s = mw.quant_widen(x)
                     same_q = torch.equal(a_s, q8_s) and torch.equal(a16, q8.to(torch.float16))
                     diff = (c.float() - c_ref.float()).abs()
                     ndiff = int((c.view(torch.int16) != c_ref.view(torch.int16)).sum())
-                    print(f"            new BM{bm:3d}/BN{bn:3d}/W{warps}/S{stages}/G{gm}/K{bk}: {t:7.2f} ms ({wbytes / t / 1e6:4.0f} GB/s, "
+                    print(f"            new BM{bm:3d}/BN{bn:3d}/W{warps}/S{stages}/G{gm}/K{bk}/P{pf}: {t:7.2f} ms ({wbytes / t / 1e6:4.0f} GB/s, "
                           f"{flops / t / 1e9:5.1f} TFLOP/s) x{t_ref / t:4.2f}; activations identical {same_q}; "
                           f"outputs differing {ndiff}/{c.numel()} (max |d| {diff.max().item():.3g})")
             sys.stdout.flush()
