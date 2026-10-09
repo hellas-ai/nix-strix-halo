@@ -1,0 +1,129 @@
+{
+  "complete": false,
+  "failure_phase": "owned_profiler_registration",
+  "all_four_attach_handshakes_succeeded": true,
+  "primary_error": "Rank0 process cmdline briefly empty during exec; immediate command assertion preceded owner registration/cleanup manifest.",
+  "rank0_child_identity": {
+    "pid": 934483,
+    "birth": 2089137,
+    "pgid": 934483
+  },
+  "rank0_child_later_readonly_verified_absent": true,
+  "other_rank_profiler_exit": "Collector cleanup after rank0 attached receipt absent; no independent SDK failure evidenced.",
+  "no_profiled_C1_C4_workload_started": true,
+  "no_kernel_trace_qualification": true,
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-native-graph-control-adaptive-v5",
+  "cleanup": {
+    "strix-3": [],
+    "strix-4": [
+      {
+        "owner": {
+          "pid": 921532,
+          "state": "R",
+          "pgid": 921532,
+          "birth": 2038223,
+          "command": "/nix/store/a3xgmrkx7rihxps34mqlqd5rivyzx0q2-python3-3.14.7-env/bin/python3 /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/bin/rocprofv3 --attach 911724 --attach-children=false --attach-sync-output --kernel-trace --hip-runtime-trace --hip-graph-trace --output-format json --output-directory /mnt/Home/services/glm53-campaign/strix-4/prof/native-graph-14da3f2becea40879c297652e00d5fb4/trace --log-level info "
+        },
+        "remaining": []
+      }
+    ],
+    "strix-2": [
+      {
+        "owner": {
+          "pid": 1328424,
+          "state": "R",
+          "pgid": 1328424,
+          "birth": 3007492,
+          "command": "/nix/store/a3xgmrkx7rihxps34mqlqd5rivyzx0q2-python3-3.14.7-env/bin/python3 /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/bin/rocprofv3 --attach 1318750 --attach-children=false --attach-sync-output --kernel-trace --hip-runtime-trace --hip-graph-trace --output-format json --output-directory /mnt/Home/services/glm53-campaign/strix-2/prof/native-graph-14da3f2becea40879c297652e00d5fb4/trace --log-level info "
+        },
+        "remaining": []
+      }
+    ],
+    "strix-1": [
+      {
+        "owner": {
+          "pid": 884334,
+          "state": "R",
+          "pgid": 884334,
+          "birth": 2036486,
+          "command": "/nix/store/a3xgmrkx7rihxps34mqlqd5rivyzx0q2-python3-3.14.7-env/bin/python3 /nix/store/7n00gmbv7lg48sqh304rqcqzqzsr6wfm-therock-rocm-from-source-gfx1151-full-10.0/bin/rocprofv3 --attach 874734 --attach-children=false --attach-sync-output --kernel-trace --hip-runtime-trace --hip-graph-trace --output-format json --output-directory /mnt/Home/services/glm53-campaign/strix-1/prof/native-graph-14da3f2becea40879c297652e00d5fb4/trace --log-level info "
+        },
+        "remaining": []
+      }
+    ]
+  },
+  "root_privileges": {
+    "strix-1": {
+      "effective_uid": 0,
+      "effective_capabilities_hex": "1ffffffffff",
+      "CAP_SYS_PTRACE": true,
+      "yama_ptrace_scope": 1,
+      "no_new_privileges": 0,
+      "seccomp_mode": 0
+    },
+    "strix-2": {
+      "effective_uid": 0,
+      "effective_capabilities_hex": "1ffffffffff",
+      "CAP_SYS_PTRACE": true,
+      "yama_ptrace_scope": 1,
+      "no_new_privileges": 0,
+      "seccomp_mode": 0
+    },
+    "strix-3": {
+      "effective_uid": 0,
+      "effective_capabilities_hex": "1ffffffffff",
+      "CAP_SYS_PTRACE": true,
+      "yama_ptrace_scope": 1,
+      "no_new_privileges": 0,
+      "seccomp_mode": 0
+    },
+    "strix-4": {
+      "effective_uid": 0,
+      "effective_capabilities_hex": "1ffffffffff",
+      "CAP_SYS_PTRACE": true,
+      "yama_ptrace_scope": 1,
+      "no_new_privileges": 0,
+      "seccomp_mode": 0
+    }
+  },
+  "frozen_sha256": {
+    "parent-arm.py": "b1de953cd374f6cc22cf086edba3fd372fb042d23b09e7c978c97df15896a51a",
+    "expected-env.json": "c80096aed98af44a1d2b84ed98696123022e559d3335980674d2b0a3f75d5ec4",
+    "source-inventory.json": "610e18b7b7011f4aa69c54ba93646405cc2f8f4a5c6421deaf41980cb2a86d71",
+    "offline-cpu-check.txt": "f34c58670f9f8a553a0ada7c525d18902521a84e877c7db8e9da98ee1f99bc47",
+    "reference-arm.txt": "8e9ec5cbc9306b7dbba35a94ad7682245e33873105d3974c6c533e20130490c1",
+    "plan.json": "76687041efc70e4d7e1a05cce5f05a372ccc56930b57175890ccb1515886f140",
+    "arm.txt": "b0f40b7597193d6211caba9609f92c56dd645c3efe1a563119e0fc4b513a6887",
+    "harness-revision.txt": "9f530d9679909899478b09609eb6163a450b963559fa3e9d1041abbce372ffd4",
+    "revision.txt": "f3db356800086d1e3d02f3f078b447d4cd6552c7b1055171153b6e11414d1bd4",
+    "src/native_graph_serve.sh": "89efb0989ac3fc42be5634c8d000acc9a9c67f124985c9b612b87537a84c66c6",
+    "src/profile_native_remote.py": "44d461923619ee59069a3511370cf20d598055594ca94389d271677074c9ff94",
+    "src/graph_attach_control.py": "7c60a7fa20d3a4a44b92afbc91419dc35e6b464107cbd88c5e37b187d3a3a680",
+    "src/profile_native_capture.py": "170cd257103dd1da13414d2bc0d993267f38daf69915a105413965da44818358",
+    "src/profile_capture.py": "5c76968cf1ea2796d4f6a9232e9d87b76031a1b1969a8610bd2c8725c5fb87ee",
+    "src/profile_graph_check.py": "985395cf46766ea53b478cb368a0da30a0337aded6379c39ad44192854ff3b9b",
+    "src/profile_union.py": "f4bb5b42de0982fe8259c229d1f04b1c2294241440ec13f0e5e3ae98599def9b",
+    "src/profile_native_cleanup.py": "b2601afa882d028963903939ddf49885ff5711690f1f6c3efc12a1e77c750af6",
+    "src/install_native_profile.py": "8af5cfa4f80ed85f0decf713dfcc142f700de7089980ab88a3043816273d8e5a",
+    "src/prepare_native_profile.py": "017955a95091047426114ea5c56eb9ed2dee1c073df0a4c817cdc3710bdeeee8",
+    "src/profile_native_cpu_check.py": "9715216e5b5465510945e25cae0dd42ee328797147f2313802246c8d08b0a6d8",
+    "src/qualified-arm-v3.sh": "b01a1b3c1d02a1c40c75aedc4603d51b3d77476ed830f39ae7a818cc1a471513",
+    "src/__pycache__/profile_native_capture.cpython-314.pyc": "9c75a9a827ab60dbfaab5cdb307bb73212dc828b77f0579b1f2b9f8abf2d6c50",
+    "src/__pycache__/profile_capture.cpython-314.pyc": "17be90dc4bc28cda758c9f83dad840fa98dd79aa2c172ba21f2fb4762d14135c",
+    "src/__pycache__/profile_graph_check.cpython-314.pyc": "1341e22f0e10098ee3c04ba3611fa829551f11652ec56f012a2847f3131a5389",
+    "src/__pycache__/profile_native_remote.cpython-314.pyc": "a8d56031562ae657af32962164ffb42f89ce09306bc66b0afe826066c41e31ca",
+    "src/__pycache__/graph_attach_control.cpython-314.pyc": "6ce2d3de51fcd100d61faf3c62e136e68dae3fedfad691b7b8c5a43e5f92276f",
+    "src/__pycache__/profile_union.cpython-314.pyc": "d4f71de70aba2bb174d9192bf1b9b79539557a1fc9183e485b9a4bbc37e56bf8",
+    "src/__pycache__/graph_attach_control.cpython-313.pyc": "052bb523546840b72e9737dbea8b8a9d995eb928090e1e7befa8596791543bf0"
+  },
+  "runtime_revision": "36b25e8a",
+  "harness_revision": "9a00a55aa7bc18041536da56b10d3551eb906437",
+  "restoration_status": "PASS",
+  "roofline_attained": false,
+  "restoration": {
+    "exact_chat42": true,
+    "unchanged4boots": true,
+    "all_services_active_and_overrides_absent": true,
+    "exit_status": 1
+  }
+}
