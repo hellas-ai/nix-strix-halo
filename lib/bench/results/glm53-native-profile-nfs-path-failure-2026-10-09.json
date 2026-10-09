@@ -1,0 +1,45 @@
+{
+  "status": "FAILED_BEFORE_ATTACH_RESTORED",
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-native-graph-control-adaptive-v7",
+  "all_four_primary_failure": "os.chown of NFS-backed task tmp directory to scheduler UID1000/GID100 failed EPERM.",
+  "actual_filesystem": "NFS4 /mnt/Home from192.168.23.8:/home",
+  "server_export_options": [
+    "all_squash",
+    "anonuid=1000",
+    "anongid=1000"
+  ],
+  "observed_NFS_tmp_identity": {
+    "uid": 1000,
+    "gid": 1000,
+    "mode": "0700"
+  },
+  "observed_local_run_tmp_identity": {
+    "uid": 1000,
+    "gid": 100,
+    "mode": "0700"
+  },
+  "startup_local_path_writer_preflight_passed_all_four": true,
+  "profiler_process_started": false,
+  "profiled_model_requests_started": false,
+  "qualified_kernel_graph_trace": false,
+  "pre_attach_controls_completed": [
+    "C1",
+    "C4"
+  ],
+  "owned_observer_processes_created": 0,
+  "restoration": {
+    "exact_chat42": true,
+    "unchanged_four_boots": true,
+    "active_services_overrides_absent": true
+  },
+  "frozen_evidence_sha256": {
+    "capture/capture.json": "7f51f5ff3a457b592e6fe1f6357a8107295a5976e899c54b423256954be00680",
+    "source-inventory.json": "e5a6350a98e89b8c3bed2b1e9ef1e4c2330a1580e397152f17036b7ac893ac99",
+    "installed-helper-hashes.json": "de733dc68ea9e54006de7c27c5dbb0cc474e917c2c7f5890b3b1e05d74bf5933",
+    "boots-before.txt": "906a084fc6b547fe160ba3e5be3cbd6a888e3e93de74da1275ad2a836b3c2663",
+    "boots-after.txt": "906a084fc6b547fe160ba3e5be3cbd6a888e3e93de74da1275ad2a836b3c2663",
+    "production-chat.json": "888b61eb8059b148eaa0628ac256b15ead949ca7adc2529dfb1b36dbd975953b"
+  },
+  "required_followup": "Use exclusive task-local /run tmp/trace directories and preflight both before any service restart; preserve NFS control manifests.",
+  "roofline_attained": false
+}
