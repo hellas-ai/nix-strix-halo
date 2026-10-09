@@ -323,3 +323,61 @@ target distributions, and detect coarse sampled-law errors at five fixed prefixe
 It cannot establish full-model exact equality, long-context/dynamic-arrival
 behavior, functional coding reliability, physical DRAM traffic, or roofline
 performance. All of those conclusions require their respective live evidence.
+# Restoring parent arm driver
+
+`lib/bench/glm53-quality-arm.py prepare` snapshots the protocol, exact-ID
+manifests, helper sources and campaign guards. It checks the launcher's runtime
+pin and runs CPU guard/fixture checks plus the pinned installed-source logprob
+tests. This command performs no HTTP, SSH, GPU or service operations. Give it a
+fresh `--out` bundle directory, explicit `--runtime`, `--serve`, and the frozen
+`--plan` directory. Review the printed bundle SHA before live use.
+
+The parent runs `plain`, `nextn`, then `replay` as separate stages. Every stage
+requires the caller's already-held exclusive campaign flock, waits for idle,
+checks the four scheduler environments and resolved configuration, then restores
+production inside that lease. Exact chat `42`, a final strict idle poll, absent runtime drop-ins, active
+production services and unchanged boot IDs are required for a restored receipt.
+Partial startup, quality failures, timeouts, SIGINT and SIGTERM enter the same
+restoration path. Local child process groups are cleaned before their leaders
+are reaped, including descendants left by a successful command.
+
+For example, after preparing and reviewing the bundle, run this in a dedicated
+parent shell; the inherited FD is verified against the real cluster lock:
+
+```bash
+G=/mnt/Home/src/nixos-config/artifacts/glm53-campaign
+B="$G/codex/quality-arm-v3"
+O="$G/runs/codex-nextn-quality-v1"
+exec 9>"$G/cluster.lock"
+flock -w 7200 9
+python3 "$B/src/lib/bench/glm53-quality-arm.py" run \
+  --stage plain --bundle "$B" --out "$O" --lock-fd 9
+```
+
+Exit that shell to release the lease. The next dedicated shell uses the same
+bundle/output and `--stage nextn`; the final one uses `--stage replay`.
+NEXTN requires a passing, restored plain receipt with unchanged selection,
+confirmation IDs and reference laws. Replay also requires the corresponding
+candidate receipt. A failed or incomplete stage cannot authorize its successor.
+
+The stages preserve all 22 frozen protocol commands. The two draw commands have
+180+270 seconds of soft measurement budget and 200+290 seconds of hard process
+deadline, including bounded final request/report overhead. The predeclared
+quality-stage deadlines are 1200 seconds for plain and NEXTN, and 600 seconds for
+replay, excluding startup/restoration. Progress receipts record every phase and
+output hash. Both initial and final idle polls require running requests, waiting
+requests, waiting uncached tokens and active tokens to be nonnegative integers
+and all zero. Statistical sample counts stay fixed at 1024 per fixture; timeout
+or incomplete draws fail without weakening the count after seeing results.
+
+The matched normal launcher path uses PM4, the common qualified kernels,
+cadence1, adaptive0, indexer0, total-token pool196608, context131072 and four
+running requests. Cache-depth diagnostics stay off. Sampled graph timing stays
+on every32 executions with eight event slots. Four-node journals are filtered at
+the remote source to the timing-field whitelist and severity counts before
+being persisted. Per-rank monotonic clock marks bracket the C4 draw command.
+Actual C4 target `DECODE` (plain) and `TARGET_VERIFY` with eight live rows (NEXTN
+width2) records inside each of those four local intervals are required; concurrent HTTP submissions
+and width histograms alone do not establish C4 graph coverage. The receipt says
+`PASS_STAGE`, which retains the narrower quality meanings in the frozen
+protocol; it is not a certificate of exact distribution or physical roofline.
