@@ -1,0 +1,107 @@
+{
+  "actual_ex_lease_cpu_negative_checks": [
+    "unlocked_fd",
+    "shared_fd_refused_without_upgrade",
+    "wrong_fd"
+  ],
+  "base_v1_files_unchanged": 35,
+  "base_v1_sha256_unchanged": "f2ab4b1c3d4d09686a0d72bcebe55932b3295a7f3879f79455f9c06f29720165",
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-reference-arm-v2",
+  "bundle_sha256": "aafd88434015ab17d9d640f21abdb83f62c6a14eecb305330ef24e0c09dcc1f8",
+  "candidate_quality_tested": false,
+  "cpu_logs_sha256": {
+    "duplicate-driver-cpu.log": "eccdba6b046d81ba5e66d3e3e12565ef548016fb64d82d45a358fb04a37b6d1c",
+    "installed-source-pass-A.log": "bfff820bcc050d86d5730b912d6a4b3a4bc7bf1253206465740c057459732e60",
+    "installed-source-pass-B.log": "bfff820bcc050d86d5730b912d6a4b3a4bc7bf1253206465740c057459732e60"
+  },
+  "extend_recollected": false,
+  "frozen_files": 50,
+  "live_actions": false,
+  "normal_unforced_hook_preservation_assessed": false,
+  "old_fixtures_or_arms_modified": false,
+  "outer_all_four_health_wrapper_required": true,
+  "pass_inventory": {
+    "A": {
+      "full": {
+        "committed_outputs": 24,
+        "fixture_sha256": "2447e42d925101f37590521a418f5b98e4994dbbc1dc506407a0452e8a77886c",
+        "full_compare_points": 12,
+        "group_sizes": [
+          1,
+          1,
+          4
+        ],
+        "manifest_sha256": "9f062a5ed57ce8cf552525df09cfac2fbcbb49d7de0d1e90bd003c85110e73c1",
+        "positive_decode_positions": 18
+      },
+      "scores": {
+        "committed_outputs": 320,
+        "fixture_sha256": "f496c20363b508456b788f300f62d071d4d608e8330da306b8aa8ddef3b6a3bd",
+        "full_compare_points": 0,
+        "group_sizes": [
+          1,
+          1,
+          4,
+          4
+        ],
+        "manifest_sha256": "9f062a5ed57ce8cf552525df09cfac2fbcbb49d7de0d1e90bd003c85110e73c1",
+        "positive_decode_positions": 310
+      }
+    },
+    "B": {
+      "full": {
+        "committed_outputs": 24,
+        "fixture_sha256": "1bf80f120040d5bb41295d5d8aae9975e943afd62dec2ddf089175db53fc5413",
+        "full_compare_points": 12,
+        "group_sizes": [
+          1,
+          1,
+          4
+        ],
+        "manifest_sha256": "5949f91819f3876007bc6e9dd0ceed1f9143e037ef432fa64bfbed82392ce3dd",
+        "positive_decode_positions": 18
+      },
+      "scores": {
+        "committed_outputs": 320,
+        "fixture_sha256": "f54ac9235bdc85c81aca5a3780fa241545cf96302d685a7ec2b828ae4c2af947",
+        "full_compare_points": 0,
+        "group_sizes": [
+          1,
+          1,
+          4,
+          4
+        ],
+        "manifest_sha256": "5949f91819f3876007bc6e9dd0ceed1f9143e037ef432fa64bfbed82392ce3dd",
+        "positive_decode_positions": 310
+      }
+    }
+  },
+  "phase_budgets": {
+    "assessment_seconds": 300,
+    "cache_reset_seconds": 30,
+    "chat_seconds": 600,
+    "phase_seconds": 300,
+    "reference_seconds": 1260,
+    "remove_seconds": 360,
+    "startup_seconds": 720
+  },
+  "runtime": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+  "sampled_law_pass": false,
+  "serve": "/nix/store/fz2x8xncsh9gd9mfsld4j8mfil5p8ff1-glm53-serve",
+  "source_sha256": {
+    "docs/glm53-duplicate-decode-control-v2.md": "da684600627eb694bb56a6b425f2adf90aa05179af30fe81d3d3face159ce76b",
+    "lib/bench/glm53-forced-reference-arm-v2.py": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+    "lib/bench/test-glm53-forced-reference-arm-v2.py": "a4f01f56a2aa172347ef18b59c6116a45fa87d9ee64ce2096abea9b4e32172d7"
+  },
+  "status": "PREPARED_NOT_LIVE_CPU_PASS",
+  "threshold_policy": {
+    "absolute_cap": 0.02,
+    "absolute_floor": 0.002,
+    "full_vector_metrics": "Diagnostic only; no vector/sampled-law PASS.",
+    "max_formula": "max(.002, 2*control_max_abs + 1e-5)",
+    "mean_cap": 0.005,
+    "mean_floor": 0.0005,
+    "mean_formula": "max(.0005, 2*abs(control_mean_nll) + 1e-5)",
+    "thresholds_widened": false
+  }
+}
