@@ -67,6 +67,7 @@
 #              the original verifier's deterministic CDF trace
 #   0046       opt-in live-row routing metadata at HIP EP1 (SGLANG_GLM53_LIVE_ROWS=1): padded graphs refresh the
 #              capture scalar from the active width-scaled row count, preserving attention-TP local slices
+#   0047       the same live-row flag also masks padding inside NEXTN's specialized MTP draft graph
 let
   basePatches =
     let
@@ -107,6 +108,7 @@ let
       ./patches/0044-glm53-dflash-hip-sampling-tp.patch
       ./patches/0045-glm53-parallel-spec-final-sampling.patch
       ./patches/0046-glm53-live-graph-rows.patch
+      ./patches/0047-glm53-live-mtp-draft-rows.patch
       ./patches/0050-glm53-runtime-prefill-cadence.patch
     ];
   };

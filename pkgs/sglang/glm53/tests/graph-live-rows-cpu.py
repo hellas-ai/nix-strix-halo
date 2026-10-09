@@ -76,4 +76,23 @@ os.environ["SGLANG_GLM53_LIVE_ROWS"] = "1"
 assert ns["_glm53_live_rows_enabled"]() == (torch.version.hip is not None)
 parallel.moe_ep_size = 2
 assert not ns["_glm53_live_rows_enabled"]()
+
+draft = Path(os.environ.get("GLM53_TEST_DRAFT_GRAPH_SOURCE", root / "srt/speculative/eagle_draft_cuda_graph_runner.py"))
+tree = ast.parse(draft.read_text())
+refresh = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == "_glm53_set_num_token_non_padded")
+ns = {"compute_local_num_token_non_padded_cpu": fbi.compute_local_num_token_non_padded_cpu}
+exec(compile(ast.Module([refresh], []), str(draft), "exec"), ns)
+for sharded in (False, True):
+    for rank in range(4):
+        parallel.attn_tp_rank = rank
+        scalar = torch.tensor([4], dtype=torch.int32)
+        draft_runner = SimpleNamespace(_glm53_num_token_non_padded=scalar,
+            model_runner=SimpleNamespace(attn_tp_sequence_sharded=lambda n: sharded))
+        address = scalar.data_ptr()
+        for rows in (4, 3, 1, 0, 2, 4):
+            ns["_glm53_set_num_token_non_padded"](draft_runner, rows, 4)
+            expected = min(max(rows - rank, 0), 1) if sharded else rows
+            assert scalar.item() == expected and scalar.data_ptr() == address
+draft_runner._glm53_num_token_non_padded = None
+ns["_glm53_set_num_token_non_padded"](draft_runner, 3, 4)
 print("PASS: live graph rows across arrivals, widths1/2/4/8, replicated/sharded TP4, stable scalar pointers, padded communication geometry")
