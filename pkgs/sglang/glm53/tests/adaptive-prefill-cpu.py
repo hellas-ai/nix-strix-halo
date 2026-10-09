@@ -212,5 +212,49 @@ class AdaptivePrefill(unittest.TestCase):
         self.assertEqual(states[10].item(), 1)
         self.assertEqual(states[11].item(), 202.5)
 
+    def test_actual_cache_donates_only_saved_depth_and_keeps_continuation_row(self):
+        # Actual tail metadata: 4K prefix + 3484 rows, checkpoint at 7168.
+        req, entry = self.checkpoint(4096, 3484)
+        req.kv.req_pool_idx = 1
+        req.kv.cache_protected_len = 4096
+        req.get_fill_ids = lambda: list(range(7580))
+        req.extra_key = "adaptive-fixture"
+        req.cache_salt = None
+        req.last_node = object()
+        rows = torch.arange(7580, dtype=torch.int32).expand(2, -1).clone()
+        mapping = torch.zeros((2, 2), dtype=torch.int64)
+        pool = NS(req_to_token=rows, mamba_pool=NS(),
+                  req_index_to_mamba_ping_pong_track_buffer_mapping=mapping,
+                  get_mamba_ping_pong_keep_idx=lambda r: r.kv.mamba_last_track_idx,
+                  write=lambda index, values: rows.__setitem__(index, values.to(rows.dtype)))
+        setter = method("mem_cache/memory_pool.py", "set_mamba_ping_pong_slot", {})
+        donate = method("mem_cache/memory_pool.py", "donate_mamba_ping_pong_slot", {"_MAMBA_DEBUG_ASSERTS": True})
+        pool.set_mamba_ping_pong_slot = lambda *args: setter(pool, *args)
+        pool.donate_mamba_ping_pong_slot = lambda *args: donate(pool, *args)
+        inserted = []
+        node = NS(mamba_value=torch.tensor([entry.track_index]))
+        def insert(params):
+            inserted.append(params)
+            return NS(prefix_len=len(params.value), mamba_exist=False)
+        tree = NS(req_to_token_pool=pool, enable_mamba_extra_buffer=True, disable=False,
+                  int8_ckpt_pool=None, page_size=1024, mamba_cache_chunk_size=64,
+                  _alloc_mamba_slot=lambda: torch.tensor([99]), insert=insert,
+                  match_prefix=lambda params: NS(device_indices=torch.arange(7168), last_device_node=node),
+                  dec_lock_ref=lambda node: None, inc_lock_ref=lambda node: None)
+        cache = method("mem_cache/mamba_radix_cache.py", "cache_unfinished_req", {
+            "torch": torch, "InsertParams": NS, "MatchPrefixParams": NS,
+            "RadixKey": lambda tokens, extra, **kwargs: NS(tokens=tokens, extra=extra, **kwargs),
+        })
+        cache(tree, req, chunked=True)
+        self.assertEqual(len(inserted), 1)
+        self.assertEqual(len(inserted[0].key.tokens), 7168)
+        self.assertEqual(len(inserted[0].value), 7168)
+        self.assertEqual(inserted[0].mamba_value.tolist(), [10])
+        self.assertEqual(req.kv.mamba_ping_pong_track_buffer.tolist(), [99, 11])
+        self.assertEqual(mapping[1].tolist(), [99, 11])
+        self.assertEqual(req.kv.cache_protected_len, 7168)
+        self.assertEqual(len(req.prefix_indices), 7580)
+        self.assertEqual(req.kv.req_pool_idx, 1)
+
 
 unittest.main(verbosity=2)
