@@ -1,0 +1,421 @@
+{
+  "QKV_and_output_dtype": "BF16",
+  "admission_CPU": {
+    "actual_method_line": 1503,
+    "case_count": 10,
+    "cases": [
+      {
+        "extend_len": 797,
+        "is_chunked": false,
+        "page_size_assumption": 128,
+        "remaining_budget": 1024,
+        "suffix_length": 797
+      },
+      {
+        "extend_len": 716,
+        "is_chunked": false,
+        "page_size_assumption": 128,
+        "remaining_budget": 1024,
+        "suffix_length": 716
+      },
+      {
+        "extend_len": 612,
+        "is_chunked": false,
+        "page_size_assumption": 128,
+        "remaining_budget": 1024,
+        "suffix_length": 612
+      },
+      {
+        "extend_len": 72,
+        "is_chunked": false,
+        "page_size_assumption": 128,
+        "remaining_budget": 1024,
+        "suffix_length": 72
+      },
+      {
+        "extend_len": 128,
+        "is_chunked": true,
+        "page_size_assumption": 128,
+        "remaining_budget": 227,
+        "suffix_length": 716
+      },
+      {
+        "extend_len": 797,
+        "is_chunked": false,
+        "page_size_assumption": 1024,
+        "remaining_budget": 1024,
+        "suffix_length": 797
+      },
+      {
+        "extend_len": 716,
+        "is_chunked": false,
+        "page_size_assumption": 1024,
+        "remaining_budget": 1024,
+        "suffix_length": 716
+      },
+      {
+        "extend_len": 612,
+        "is_chunked": false,
+        "page_size_assumption": 1024,
+        "remaining_budget": 1024,
+        "suffix_length": 612
+      },
+      {
+        "extend_len": 72,
+        "is_chunked": false,
+        "page_size_assumption": 1024,
+        "remaining_budget": 1024,
+        "suffix_length": 72
+      },
+      {
+        "page_size_assumption": 1024,
+        "remaining_budget": 227,
+        "suffix_length": 716,
+        "verdict": "OTHER"
+      }
+    ],
+    "scope": "Actual installed method with bounded fake budgets/requests; page assumptions are not deployed attestation."
+  },
+  "all_20_safe_v4_source_pins_match_current_zm7": {
+    "kernels/ops/attention/fla/chunk_delta_h.py": true,
+    "kernels/ops/attention/fla/chunk_intra.py": true,
+    "kernels/ops/attention/fla/cumsum.py": true,
+    "kernels/ops/attention/fla/fused_norm_gate.py": true,
+    "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py": true,
+    "kernels/ops/attention/fla/index.py": true,
+    "kernels/ops/attention/fla/kda.py": true,
+    "kernels/ops/attention/fla/l2norm.py": true,
+    "kernels/ops/attention/fla/op.py": true,
+    "kernels/ops/attention/fla/utils.py": true,
+    "kernels/ops/mamba/causal_conv1d_triton.py": true,
+    "srt/arg_groups/glm53_adaptive_prefill.py": true,
+    "srt/arg_groups/prefill_buffer_ceiling.py": true,
+    "srt/layers/attention/hybrid_linear_attn_backend.py": true,
+    "srt/layers/attention/linear/kda_backend.py": true,
+    "srt/layers/attention/linear/kernels/kda_triton.py": true,
+    "srt/managers/schedule_batch.py": true,
+    "srt/model_executor/forward_batch_info.py": true,
+    "srt/model_loader/weight_utils.py": true,
+    "srt/models/glm5_next.py": true
+  },
+  "current_source_pins": {
+    "kernels/ops/attention/fla/chunk_delta_h.py": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+    "kernels/ops/attention/fla/chunk_intra.py": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+    "kernels/ops/attention/fla/cumsum.py": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45",
+    "kernels/ops/attention/fla/fused_norm_gate.py": "ac673c57861ebe80d9d23175648f7aed793563759119ad3b329541f8509bc45c",
+    "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505",
+    "kernels/ops/attention/fla/index.py": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e",
+    "kernels/ops/attention/fla/kda.py": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+    "kernels/ops/attention/fla/l2norm.py": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6",
+    "kernels/ops/attention/fla/op.py": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0",
+    "kernels/ops/attention/fla/utils.py": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8",
+    "kernels/ops/mamba/causal_conv1d_triton.py": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+    "srt/arg_groups/fields/exec_.py": "2b7de0829d9032b123d26c5cdbeb6ba18fc68e32a0c62b673fd33304b871534d",
+    "srt/arg_groups/glm53_adaptive_prefill.py": "e0fd4c1699509dbf35faea1d6f453a10f515ee3d0fee3cc675fb7cf705209e51",
+    "srt/arg_groups/overrides.py": "8fa87b9e01558152f60ac2ec281a87c913b164d9a800d2741f63d1ff221d253c",
+    "srt/arg_groups/prefill_buffer_ceiling.py": "a391bdb6d8367e5a6cde81fe3aa3b5146fc8389c390312d1e14b8c597c8b4d04",
+    "srt/layers/attention/hybrid_linear_attn_backend.py": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+    "srt/layers/attention/linear/kda_backend.py": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+    "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+    "srt/managers/schedule_batch.py": "1dcb045b54f6edbf656c0d940c2d5fba7379496d6fcb65bf66e912b8f9c34879",
+    "srt/managers/schedule_policy.py": "87a4fb78aa2149bbc33657af634ab4a1ae8b713a6abfdc2722d5e7fde8a94222",
+    "srt/managers/scheduler.py": "e9c4b436f08649a5e4254f7b4f9fed56cb1ecd277ead28cbce42a337c1ab87e8",
+    "srt/model_executor/forward_batch_info.py": "6da11b9fda45d2589e409de77707562b744be60a6092e5dc05cfd2db7ab41f6d",
+    "srt/model_loader/weight_utils.py": "5e27c1796854962164b85812b7220b53036bcc110f62e0e81802123b7a1744e3",
+    "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+    "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+  },
+  "deployed_page_or_track_interval_attested": false,
+  "frozen_existing_fixture_mutated": false,
+  "kernel_chunk_tokens": 64,
+  "kernel_or_model_cause_assigned": false,
+  "key_dim": 128,
+  "live_or_GPU_execution": false,
+  "rank_heads": 16,
+  "reference_CPU": {
+    "FP64_sequential_partition_carry_exact": true,
+    "frozen_reference_line": 439,
+    "partition_oracle_cases": [
+      [
+        128,
+        64
+      ],
+      [
+        64,
+        128
+      ],
+      [
+        65,
+        127
+      ],
+      [
+        68,
+        124
+      ]
+    ],
+    "reference_source_sha256": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89",
+    "scope": "Oracle scheduling/axis control only; no GPU arithmetic or deployed partition claim."
+  },
+  "runtime_source_root": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "safe_lower_bound": -5.0,
+  "safe_v4_files_verified": 23,
+  "safe_v4_manifest_sha256": "e4201d9f5f2f9c82f388568797045c4c672dba397cb4af3b35da34ef7d4b7399",
+  "selector_CPU": {
+    "actual_selector_assignment_lines": {
+      "_B": 1147,
+      "_H_pr": 1146,
+      "_NT_pr": 1141,
+      "_small_grid": 1148,
+      "chunk_size": 1100
+    },
+    "case_count": 18,
+    "cases": [
+      {
+        "aggregate_tokens": 797,
+        "declared_chunk_index_rows": 13,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 208,
+        "sequence_lengths": [
+          797
+        ]
+      },
+      {
+        "aggregate_tokens": 716,
+        "declared_chunk_index_rows": 12,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 192,
+        "sequence_lengths": [
+          716
+        ]
+      },
+      {
+        "aggregate_tokens": 612,
+        "declared_chunk_index_rows": 10,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 160,
+        "sequence_lengths": [
+          612
+        ]
+      },
+      {
+        "aggregate_tokens": 72,
+        "declared_chunk_index_rows": 2,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 32,
+        "sequence_lengths": [
+          72
+        ]
+      },
+      {
+        "aggregate_tokens": 989,
+        "declared_chunk_index_rows": 16,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 256,
+        "sequence_lengths": [
+          797,
+          192
+        ]
+      },
+      {
+        "aggregate_tokens": 990,
+        "declared_chunk_index_rows": 17,
+        "fuse_diagonal": false,
+        "fuse_recompute": false,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 272,
+        "sequence_lengths": [
+          797,
+          193
+        ]
+      },
+      {
+        "aggregate_tokens": 972,
+        "declared_chunk_index_rows": 16,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 256,
+        "sequence_lengths": [
+          716,
+          256
+        ]
+      },
+      {
+        "aggregate_tokens": 973,
+        "declared_chunk_index_rows": 17,
+        "fuse_diagonal": false,
+        "fuse_recompute": false,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 272,
+        "sequence_lengths": [
+          716,
+          257
+        ]
+      },
+      {
+        "aggregate_tokens": 996,
+        "declared_chunk_index_rows": 16,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 256,
+        "sequence_lengths": [
+          612,
+          384
+        ]
+      },
+      {
+        "aggregate_tokens": 997,
+        "declared_chunk_index_rows": 17,
+        "fuse_diagonal": false,
+        "fuse_recompute": false,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 272,
+        "sequence_lengths": [
+          612,
+          385
+        ]
+      },
+      {
+        "aggregate_tokens": 967,
+        "declared_chunk_index_rows": 16,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 256,
+        "sequence_lengths": [
+          72,
+          895
+        ]
+      },
+      {
+        "aggregate_tokens": 968,
+        "declared_chunk_index_rows": 16,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 256,
+        "sequence_lengths": [
+          72,
+          896
+        ]
+      },
+      {
+        "aggregate_tokens": 969,
+        "declared_chunk_index_rows": 17,
+        "fuse_diagonal": false,
+        "fuse_recompute": false,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 272,
+        "sequence_lengths": [
+          72,
+          897
+        ]
+      },
+      {
+        "aggregate_tokens": 768,
+        "declared_chunk_index_rows": 12,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 192,
+        "sequence_lengths": [
+          192,
+          192,
+          192,
+          192
+        ]
+      },
+      {
+        "aggregate_tokens": 512,
+        "declared_chunk_index_rows": 8,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 128,
+        "sequence_lengths": [
+          128,
+          128,
+          128,
+          128
+        ]
+      },
+      {
+        "aggregate_tokens": 256,
+        "declared_chunk_index_rows": 4,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 64,
+        "sequence_lengths": [
+          64,
+          64,
+          64,
+          64
+        ]
+      },
+      {
+        "aggregate_tokens": 260,
+        "declared_chunk_index_rows": 8,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 128,
+        "sequence_lengths": [
+          65,
+          65,
+          65,
+          65
+        ]
+      },
+      {
+        "aggregate_tokens": 508,
+        "declared_chunk_index_rows": 8,
+        "fuse_diagonal": true,
+        "fuse_recompute": true,
+        "physical_batch_dimension": 1,
+        "rank_heads": 16,
+        "selector_CTAs": 128,
+        "sequence_lengths": [
+          127,
+          127,
+          127,
+          127
+        ]
+      }
+    ],
+    "scope": "Actual installed selector; chunk-index row counts and input shapes are synthetic declared assumptions, not observed live dispatch."
+  },
+  "sequence_schedule_budget": 1024,
+  "small_grid_CTA_limit": 256,
+  "state_dtype": "FP32",
+  "status": "SOURCE_ONLY_SYNTHETIC_PARTITION_PROPOSAL",
+  "value_dim": 128
+}
