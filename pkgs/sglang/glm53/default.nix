@@ -72,6 +72,7 @@
 #              capture scalar from the active width-scaled row count, preserving attention-TP local slices
 #   0047       the same live-row flag also masks padding inside NEXTN's specialized MTP draft graph
 #   0048       variable-width acceptance uses the sum of actual verify widths, including width switches
+#   0049       HIP deterministic topk1 proposals also agree across TP before every draft/target forward
 let
   basePatches =
     let
@@ -116,6 +117,7 @@ let
       ./patches/0046-glm53-live-graph-rows.patch
       ./patches/0047-glm53-live-mtp-draft-rows.patch
       ./patches/0048-glm53-actual-width-metrics.patch
+      ./patches/0049-glm53-point-mass-draft-tp.patch
       ./patches/0050-glm53-runtime-prefill-cadence.patch
     ];
   };

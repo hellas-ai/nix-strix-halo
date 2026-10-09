@@ -41,8 +41,9 @@ exec(compile(ast.Module([metadata], []), "graph metadata", "exec"), env)
 si = env["sampling_info"]
 assert {si.temperatures.device.type, si.top_ps.device.type, si.top_ks.device.type, si.min_ps.device.type} == {"meta"}
 
-spec = functions("srt/speculative/spec_utils.py", ["glm53_draft_temperatures", "fast_sample", "sample_draft_proposal"],
+spec = functions("srt/speculative/spec_utils.py", ["glm53_draft_temperatures", "glm53_draft_topk", "fast_sample", "sample_draft_proposal"],
                  {"torch": torch, "_is_hip": False,
+                  "fast_topk": lambda probs, k, dim: torch.topk(probs, k, dim=dim),
                   "envs": SimpleNamespace(SGLANG_OPT_USE_GUMBEL_SAMPLE=SimpleNamespace(get=lambda: True))})
 assert spec["glm53_draft_temperatures"](si).device.type == "meta"
 mixed = SimpleNamespace(temperatures=torch.tensor([[1.0], [0.7], [1.0]]), top_ks=torch.tensor([1, 100, 1]))
@@ -57,6 +58,18 @@ spec["_is_hip"] = True
 q, qx, x = spec["sample_draft_proposal"](torch.tensor([[1., 2., 3.]], dtype=torch.bfloat16), torch.ones(1, 1))
 assert calls and calls[0][1] == 0 and x.item() == 2
 assert q.dtype == torch.float32 and torch.equal(qx, q[:, 2:3])
+before = len(calls)
+probs = torch.tensor([[.7, .2, .1]])
+qx, x = spec["glm53_draft_topk"](probs, 1)
+assert len(calls) == before + 1 and x.item() == 2 and qx.item() == probs[0, 2].item()
+qx, x = spec["glm53_draft_topk"](probs, 2)
+assert len(calls) == before + 1 and torch.equal(x, torch.tensor([[0, 1]]))
+spec["_is_hip"] = False
+qx, x = spec["glm53_draft_topk"](probs, 1)
+assert len(calls) == before + 1 and x.item() == 0
+worker = (root / "srt/speculative/eagle_worker_v2.py").read_text()
+assert worker.count("glm53_draft_topk(probs, self.topk)") == 3
+assert "fast_topk(probs, self.topk, dim=-1)" not in worker
 
 target = functions("srt/speculative/eagle_utils.py", ["_glm53_hip_chain_target_probs"],
                    {"torch": torch, "SamplingBatchInfo": object})["_glm53_hip_chain_target_probs"]
