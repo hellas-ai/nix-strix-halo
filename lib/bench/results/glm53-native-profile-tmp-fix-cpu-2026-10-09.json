@@ -1,0 +1,27 @@
+{
+  "status": "CPU_QUALIFIED_NOT_GPU_QUALIFIED",
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/native-profile-frozen-v7",
+  "plan_sha256": "d9fb9037dd3bfdd81992531122c83c331a6fee6457a67c55716a2d2ca3ade5b2",
+  "source_inventory_sha256": "e5a6350a98e89b8c3bed2b1e9ef1e4c2330a1580e397152f17036b7ac893ac99",
+  "offline_cpu_check_sha256": "38f538cc592c966cc8f63eb8236f76047d5ed19e531e17f59cbd854d3bb8c1ea",
+  "cause_audit_sha256": "b774936f3f593f34a57e0bb9486b5bfcc1a623b67063e0e8238b86391b2df2bf",
+  "scope": "CPU/local source + existing journals only; no GPU, API, SSH, service or build actions",
+  "sdk_source_root": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocprofiler-sdk",
+  "selection": {
+    "tmp_default": "output_config.tmp_directory copies initial output_path=%cwd% before parse_env; output-directory then changes output_path only",
+    "override": "ROCPROF_TMPDIR",
+    "attach_serialization": "rocattach build_environment_buffer forwards only variable names beginning ROCP; TMPDIR excluded",
+    "target_credentials": "Callbacks execute with unchanged target service UID/GID, independent of root attacher"
+  },
+  "v7": {
+    "startup": "Task-owned /run/glm53-native-profile/<hash>/target-tmp; exported TMPDIR + ROCPROF_TMPDIR after glm_rank reset; pre-start real target-UID writer",
+    "attachment": "Only task out/tmp and out/trace newly created/chowned actual target UID/GID, mode0700; explicit attach ROCPROF_TMPDIR; real target-UID preflight from CWD /",
+    "controller_permissions": "Task out itself root-owned0755 for traversal; controller/ownership files remain root-owned",
+    "privacy": "Local SDK trace metadata whitelisted; full environment/command/config removed before file persistence",
+    "limitation": "CPU configuration/permissions qualified; v7 has not been deployed or GPU-tested"
+  },
+  "limits": [
+    "No live attach or kernel/graph trace qualification in this receipt.",
+    "Dropped-UID writer tests establish CPU path permissions; full model profile remains required."
+  ]
+}

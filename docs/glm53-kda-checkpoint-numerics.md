@@ -27,8 +27,8 @@ the convolution window by one token changed 18409–18418 history elements.
 These controls demonstrate that the fixture detects a wrong valid checkpoint
 or window; they do not claim that kernels reject these indices. Unused slots,
 neighboring layer envelopes, and the untracked packed row retained canaries.
-The three partial-prefix cases also matched a static 1K path with an explicit branch at 1024
-path against the adaptive 4K allocation ceiling.
+The three partial-prefix cases also matched the static 1K path with an explicit
+branch at 1024 against the adaptive 4K allocation ceiling.
 
 Peak allocation in this fixture's Torch allocator was 755168256 bytes, below
 the declared 1GiB limit; peak reserved bytes were 832569344. The parent verified
@@ -42,7 +42,7 @@ layouts. It does not establish full-model warm/cold distribution equivalence,
 equivalence between fused and unfused arithmetic, NEXTN/DFlash2 cache
 correctness, or the later 0039 source's live per-request donation geometry.
 The helper's legacy `MambaRadixCache` CPU gates do not govern the actual
-`UnifiedRadixCache`; the separate0039 actual-source fixture covers that flow.
+`UnifiedRadixCache`; the separate 0039 actual-source fixture covers that flow.
 
 The old static source can pair a state after 1600 tokens with an ordinary key
 floored to 1024 when a 576 prefix continuation extends 1024 tokens and has no explicit
