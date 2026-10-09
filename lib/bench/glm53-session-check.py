@@ -38,6 +38,15 @@ def get_json(url, timeout=10):
         return json.load(response)
 
 
+def server_busy(loads):
+    # Chunked prefill is parked outside running_batch and waiting_queue.
+    # Its active KV and uncached prompt counters still show that it is busy.
+    keys = ("num_running_reqs", "num_waiting_reqs",
+            "num_waiting_uncached_tokens", "num_active_tokens")
+    return not loads or any(any(type(load.get(key)) is not int or load[key] != 0
+                               for key in keys) for load in loads)
+
+
 def observed_lines(response, events, progress, started):
     for line in response:
         if line.startswith(b"data:") and line[5:].strip() != b"[DONE]":
@@ -193,7 +202,7 @@ def main():
         context = raw
     initial_loads = get_json(base + "/loads?include=core,spec")
     loads = initial_loads["loads"]
-    if not loads or any(load["num_running_reqs"] + load["num_waiting_reqs"] > 0 for load in loads):
+    if server_busy(loads):
         raise SystemExit("Server is busy or its running-request count is unavailable")
     info = get_json(base.removesuffix("/v1") + "/server_info")
     fields = ("model_path", "context_length", "max_running_requests", "max_total_tokens",

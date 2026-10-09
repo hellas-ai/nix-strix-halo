@@ -26,6 +26,15 @@ def stream(*events, done=True):
 
 
 class SessionMeasurements(unittest.TestCase):
+    def test_chunked_prefill_with_no_running_batch_is_busy(self):
+        load = {"num_running_reqs": 0, "num_waiting_reqs": 0,
+                "num_waiting_uncached_tokens": 0, "num_active_tokens": 0}
+        self.assertFalse(bench.server_busy([load]))
+        self.assertTrue(bench.server_busy([]))
+        self.assertTrue(bench.server_busy([{"num_running_reqs": 0, "num_waiting_reqs": 0}]))
+        self.assertTrue(bench.server_busy([{**load, "num_waiting_uncached_tokens": 2000}]))
+        self.assertTrue(bench.server_busy([{**load, "num_active_tokens": 1024}]))
+
     def request(self, response):
         args = types.SimpleNamespace(model="glm-5.3-flash", temperature=1.0,
                                      top_p=.95, reasoning_effort="low",
