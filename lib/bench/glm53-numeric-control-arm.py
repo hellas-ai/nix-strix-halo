@@ -355,7 +355,8 @@ def live(args):
         q.run_owned(launch, dest / 'arm.log', manifest['startup_seconds'], env=launch_env)
         event({'event': 'startup-complete'})
         q.wait_idle(args.url)
-        save(dest / 'configuration.json', configuration(q, bundle, manifest, expected, args.url))
+        initial_configuration = configuration(q, bundle, manifest, expected, args.url)
+        save(dest / 'configuration.json', initial_configuration)
         deadline = time.monotonic() + manifest['numeric_seconds']
         for step in steps(q, bundle, out, args.url):
             remaining = deadline - time.monotonic()
@@ -366,6 +367,11 @@ def live(args):
             q.run_owned(step['argv'], dest / ('phase-' + label + '.log'), min(step['timeout'], remaining))
             output = Path(step['argv'][step['argv'].index('--out') + 1])
             event({'event': 'phase-complete', 'index': step['index'], 'output_sha256': file_sha(output)})
+        q.wait_idle(args.url)
+        final_configuration = configuration(q, bundle, manifest, expected, args.url)
+        save(dest / 'configuration-after.json', final_configuration)
+        check(final_configuration['nodes'] == initial_configuration['nodes'],
+              'Scheduler identity or tracked configuration changed during numeric requests')
         result = numeric_result(q, bundle, out, manifest['numeric_limits'])
         save(out / 'numeric-result.json', result)
         status = result['status']

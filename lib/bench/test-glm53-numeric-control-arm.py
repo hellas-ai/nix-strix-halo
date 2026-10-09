@@ -153,10 +153,12 @@ def test_restore(directory, which):
             'purpose': 'Test actual restoring driver', 'timeout': 5}
     before = {'strix-3': 'same'}
     after = {'strix-3': 'changed'} if which == 'changed-boot' else before
+    config_before = {'nodes': {'strix-3': {'pid': 17, 'birth': 23, 'environment_matches': True}}}
+    config_after = {'nodes': {'strix-3': {'pid': 19, 'birth': 29, 'environment_matches': True}}} if which == 'scheduler-restarted' else config_before
     status = 'INCONCLUSIVE_CONTROL' if which == 'inconclusive' else 'PASS_NUMERIC_CONTROL'
     with patch.object(arm, 'verify', return_value=manifest), patch.object(arm, 'helpers', return_value=q), \
          patch.object(q, 'require_lease'), patch.object(q, 'wait_idle') as idle, \
-         patch.object(q, 'boots', side_effect=[before, after]), patch.object(arm, 'configuration', return_value={}), \
+         patch.object(q, 'boots', side_effect=[before, after]), patch.object(arm, 'configuration', side_effect=[config_before, config_after]), \
          patch.object(q, 'run_owned', side_effect=runner), patch.object(q, 'chat42') as chat, \
          patch.object(q, 'collect_journals', return_value={}), patch.object(arm, 'steps', return_value=[step]), \
          patch.object(arm, 'numeric_result', return_value={'status': status}):
@@ -166,7 +168,7 @@ def test_restore(directory, which):
     receipt = json.loads((out / 'numeric-control-receipt.json').read_bytes())
     if which in ('remove-failure', 'changed-boot'):
         assert receipt['status'] == 'FAIL_RESTORATION' and not receipt['restored'] and code == 1
-    elif which in ('partial-launch', 'term-launch', 'phase-failure'):
+    elif which in ('partial-launch', 'term-launch', 'phase-failure', 'scheduler-restarted'):
         assert receipt['status'] == 'FAIL_STAGE' and receipt['restored'] and code == 1
     else:
         assert receipt['status'] == status and receipt['restored'] and code == (status != 'PASS_NUMERIC_CONTROL')
@@ -227,7 +229,7 @@ def main():
         for variant in arm.VARIANTS:
             test_config(directory, variant)
         test_actual_numeric_gate(directory)
-        for which in ('success', 'inconclusive', 'partial-launch', 'term-launch', 'phase-failure', 'changed-boot', 'remove-failure'):
+        for which in ('success', 'inconclusive', 'partial-launch', 'term-launch', 'phase-failure', 'changed-boot', 'remove-failure', 'scheduler-restarted'):
             test_restore(directory, which)
     print('PASS: separate one-setting controls; exact phases1-4 and common-ID replays; private rank/bootstrap; actual source readback and WAR absence/default/effective values; secret redaction; partial launch/TERM/failure/inconclusive restoration; same-boot and post-chat strict idle checks. No HTTP/GPU/SSH/service operations.')
 

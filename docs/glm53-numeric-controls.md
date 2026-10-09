@@ -14,8 +14,8 @@ The base bundle is `quality-arm-v3`, SHA256
 
 | Frozen bundle under campaign `codex/` | Only experimental change | Bundle JSON SHA256 |
 |---|---|---|
-| `numeric-control-pm4-off-v1` | `GLM_PM4=1` → `0`; shadow threshold stays16 | `9faa89e7f36a12087e573fd3f03a68ada8bd8dbce71d7e54bf080e2328c66350` |
-| `numeric-control-shadow-off-v1` | `SGLANG_GLM53_BF16_SHADOW_MIN_M=16` → `0`; PM4 stays1 | `a04538ae39ed507014406fd9626d287ac0cddec01f98e98f172d5589b0649551` |
+| `numeric-control-pm4-off-v2` | `GLM_PM4=1` → `0`; shadow threshold stays16 | `42caa9c243ee643472ec85ba9eb1b5976a06f918e9eda9de4bff5febf9bd289b` |
+| `numeric-control-shadow-off-v2` | `SGLANG_GLM53_BF16_SHADOW_MIN_M=16` → `0`; PM4 stays1 | `e8b54c39dc212652731fdd910956eebd1b2e5227218dbd0b8b5970adac228b6f` |
 
 The runtime uses the BF16 shadow only at the configured minimum matrix row
 count. Threshold0 disables it. Changing PM4 and the shadow together would not
@@ -29,7 +29,10 @@ to its private frozen guards directory, so ExecStart uses the private rank.
 The rank pins the Nix bootstrap already prepended by the packaged launcher and
 clears inherited PM4 variables before the pinned launcher selects its runtime.
 The checker confirms private ExecStart/source hashes, PM4 runtime mappings,
-and the allowlisted configuration. It records WAR flag presence, boolean
+and the allowlisted configuration. A second readback after all six phases
+requires identical scheduler PIDs, birth ticks, environment checks and source
+mappings on all four nodes; a worker restart invalidates the run even with
+unchanged boot IDs. It records WAR flag presence, boolean
 value, default and effective-on-HIP value inferred from the pinned source;
 it does not inject a WAR setting. Historical WAR environment was not assessed,
 so this records tracked settings, not an exhaustive environment match.
@@ -68,8 +71,8 @@ directory is required; previous evidence is not overwritten.
 Parent-only commands, with FD9 already holding campaign `cluster.lock`:
 
 ```sh
-python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-pm4-off-v1/src/lib/bench/glm53-numeric-control-arm.py run --bundle /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-pm4-off-v1 --out /mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-plain-pm4-off-control-v1 --lock-fd 9
-python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-shadow-off-v1/src/lib/bench/glm53-numeric-control-arm.py run --bundle /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-shadow-off-v1 --out /mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-plain-shadow-off-control-v1 --lock-fd 9
+python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-pm4-off-v2/src/lib/bench/glm53-numeric-control-arm.py run --bundle /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-pm4-off-v2 --out /mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-plain-pm4-off-control-v2 --lock-fd 9
+python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-shadow-off-v2/src/lib/bench/glm53-numeric-control-arm.py run --bundle /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/numeric-control-shadow-off-v2 --out /mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-plain-shadow-off-control-v2 --lock-fd 9
 ```
 
 No live run was made by the preparing agent. The parent first confirms all
@@ -84,3 +87,5 @@ If either score or full control exceeds either cap, the receipt is
 TV, cutoff and greedy diagnostics require separate review. The original-trace
 comparisons use common generated prefixes across configurations and are
 reported independently; their differences are not relabeled candidate quality.
+
+The unrun v1 bundles remain immutable. Version2 adds only the final scheduler identity and tracked-configuration guard; the six numeric phases, input IDs and one-setting experimental differences stay unchanged.
