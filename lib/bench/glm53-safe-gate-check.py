@@ -631,6 +631,8 @@ def gpu_run(plan,output):
         if list(tile.values())!=[32,4,2]:raise RuntimeError('Unqualified KDA tile environment')
         with progress.stage('cuda-initialization'):
             if not torch.cuda.is_available():raise RuntimeError('No authorized HIP GPU')
+            # Integer-device allocator stats do not call _lazy_init in pinned Torch.
+            torch.cuda.init()
             torch.cuda.reset_peak_memory_stats(0)
             arch=torch.cuda.get_device_properties(0).gcnArchName
             if arch.split(':')[0]!='gfx1151':raise RuntimeError('Unqualified GPU architecture')

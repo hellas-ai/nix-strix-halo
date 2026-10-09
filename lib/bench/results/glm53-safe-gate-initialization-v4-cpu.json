@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "CPU_INITIALIZATION_ORDER_VERIFIED_GPU_NOT_RUN",
+  "GPU_initialized": false,
+  "live_API_SSH_services": false,
+  "helper_tests_passed": 8,
+  "wrapper_tests_passed": 13,
+  "installed_source_and_independent_FP64_CPU_reference": "CPU_SOURCE_AND_REFERENCE_PASS",
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "prior_failed_run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-safe-gate-recurrence-v3",
+  "prior_failure": {
+    "status": "FIXTURE_FAILED",
+    "error_type": "RuntimeError",
+    "error": "Invalid device argument ",
+    "GPU_numerical_qualification": false
+  },
+  "prior_failure_sha256": "9a0831714bbbb895383044f55a9747beba3b93db228912219ffd89fb4806e6fe",
+  "prior_progress_sha256": "6e88fa613253bf8394acad96c791cc9619c2b636e92fa8ee97ec83fc73427dac",
+  "prior_bundle_manifest_sha256": "436ab874c9bb2bb7f436fd51d0d3e372759bc3396357fc21e30e2bfcad5b2fb0",
+  "new_bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/safe-gate-fixture-v4",
+  "helper_sha256": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89",
+  "plan_sha256": "eefd1de2c761d12a54ec81b7b56840524cdaaa06a724b86c0e3ee7ce2e5f0e44",
+  "parent_sha256": "523779113b23c62233937e3cefc3415ca7d5b0dd627e93729ea08c8b89c8db31",
+  "guardian_sha256": "9f9a00fc7abf33b195e5bde4cc91ae9e8ae5aa66889478ab7a2d1aefbee76d58",
+  "source_change": "One explicit torch.cuda.init() before integer-device reset_peak_memory_stats(0), plus explanatory comment; all numerical helper bytes otherwise identical to v3.",
+  "pinned_source_finding": "reset_peak_memory_stats(0) resolves integer0 and directly calls _cuda_resetPeakMemoryStats without _lazy_init; is_available checks device count but does not initialize allocator state; init invokes _lazy_init and its _cuda_init before setting initialized; get_device_properties also lazy-initializes, but old helper called it after reset.",
+  "CPU_order_test": "Executes pinned init/_lazy_init/get_device_properties/reset_peak_memory_stats/_get_device_index function bodies with fake C backend only; old order raises at reset before backend-init, actual updated gpu_run reaches initialized reset and startup receipt then deliberate stop before tensors/kernels.",
+  "cause_scope": "Pinned Python source establishes missing lazy initialization and consistency with observed pre-kernel error; no new live run or backend-fix qualification performed.",
+  "helper_test_sha256": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799",
+  "wrapper_test_sha256": "d38d1f102b057ad5e95115bb2890e9e82b9d9aa616ab10fda08810bc1ee26604",
+  "unchanged_parameter_data_sha256": {
+    "layer0-A_log.bin": "5b7deba332c238c4157bcb9a103d9abc902b26ceb64cd8bda2af83ca99951832",
+    "layer0-dt_bias.bin": "f36f7882dbf69763853543d0d8d1c2d7a6edde3e39d645b219e97bfed7b9d3b7",
+    "layer0-q_conv1d-weight.bin": "2a79a1ad782c5f5545f246057b74122820f4b51e4802d3578d843f4a844c37e8",
+    "layer0-k_conv1d-weight.bin": "014ef5a3d23456d7c5d7972a8f0be20dbf744d7151edeb811d886e779f6e7268",
+    "layer0-v_conv1d-weight.bin": "3a3eb9688aeb3afc49b28470e216989ff5327780ba79cf77275407623f83160c",
+    "layer22-A_log.bin": "6f60be1e74f3e785242e7fe62ac9740bd09ccd6ba9e68cef475538335ac15688",
+    "layer22-dt_bias.bin": "00a883b94f31c44e59de3a6ff331a912c8ab39c13927a884663674e05e4947fd",
+    "layer22-q_conv1d-weight.bin": "2c912f37cdeaad4e672fe5457143dedae9c3d6783e7a3b020d7fda34296e8802",
+    "layer22-k_conv1d-weight.bin": "6c12054ff74c4b975a95b1e69ba30432c91b90b12de92f5b0d86d055d16a9b0e",
+    "layer22-v_conv1d-weight.bin": "63c849e038374484412df7070a0e1853ff29ead129d93371be5bee6ea846b880",
+    "layer44-A_log.bin": "5300da9f72b83ca166115f363e8d5c7d7da743eeb416902fc2c98bdf5e673ac8",
+    "layer44-dt_bias.bin": "7e3d8a7d5a7c6ecbf3a7f5dd5067faf376dea8e13596781ec380912c6415dc81",
+    "layer44-q_conv1d-weight.bin": "66b8d98a3818b2d666980bcd5215fb06f565efadf358abbaa28c20651954a3cb",
+    "layer44-k_conv1d-weight.bin": "420ef13c3eef829ccfe3bedf8adf75e8e39a60c57441445f56b337b11a5900d6",
+    "layer44-v_conv1d-weight.bin": "38c686790cc4c9874e7a22f3ab5fb09d59faaa7a3021be215310c6b2cbfd577c"
+  },
+  "unchanged_numerical_CPU_receipt_sha256": "4e420abbdc843e096e113759f806b954eab99d83e2d7217fd0d226e1841c4bb3",
+  "bounds": {
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "parent_seconds": 660,
+    "max_allocated_bytes": 1073741824
+  },
+  "source_evidence": {
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/__init__.py": {
+      "sha256": "74837f9d811f6385c8c2cdf1e0bf68cac56ef9d73e19bc3c900c745122942880",
+      "functions": {
+        "is_available": {
+          "line": 169,
+          "end_line": 188,
+          "source": "def is_available() -> bool:\n    r\"\"\"\n    Return a bool indicating if CUDA is currently available.\n\n    .. note:: This function will NOT poison fork if the environment variable\n        ``PYTORCH_NVML_BASED_CUDA_CHECK=1`` is set. For more details, see\n        :ref:`multiprocessing-poison-fork-note`.\n    \"\"\"\n    if not _is_compiled():\n        return False\n    if _nvml_based_avail():\n        # The user has set an env variable to request this availability check that attempts to avoid fork poisoning by\n        # using NVML at the cost of a weaker CUDA availability assessment. Note that if NVML discovery/initialization\n        # fails, this assessment falls back to the default CUDA Runtime API assessment (`cudaGetDeviceCount`)\n        return device_count() > 0\n    else:\n        # The default availability inspection never throws and returns 0 if the driver is missing or can't\n        # be initialized. This uses the CUDA Runtime API `cudaGetDeviceCount` which in turn initializes the CUDA Driver\n        # API via `cuInit`\n        return torch._C._cuda_getDeviceCount() > 0"
+        },
+        "init": {
+          "line": 497,
+          "end_line": 508,
+          "source": "def init():\n    r\"\"\"Initialize PyTorch's CUDA state.\n\n    You may need to call this explicitly if you are interacting with\n    PyTorch via its C API, as Python bindings for CUDA functionality\n    will not be available until this initialization takes place.\n    Ordinary users should not need this, as all of PyTorch's CUDA methods\n    automatically initialize CUDA state on-demand.\n\n    Does nothing if the CUDA state is already initialized.\n    \"\"\"\n    _lazy_init()"
+        },
+        "_lazy_init": {
+          "line": 511,
+          "end_line": 559,
+          "source": "def _lazy_init():\n    global _initialized, _queued_calls\n    if is_initialized() or hasattr(_tls, \"is_initializing\"):\n        return\n    with _initialization_lock:\n        # We be double-checked locking, boys!  This is OK because\n        # the above test was GIL protected anyway.  The inner test\n        # is for when a thread blocked on some other thread which was\n        # doing the initialization; when they get the lock, they will\n        # find there is nothing left to do.\n        if is_initialized():\n            return\n        # It is important to prevent other threads from entering _lazy_init\n        # immediately, while we are still guaranteed to have the GIL, because some\n        # of the C calls we make below will release the GIL\n        if _is_in_bad_fork():\n            raise RuntimeError(\n                \"Cannot re-initialize CUDA in forked subprocess. To use CUDA with \"\n                \"multiprocessing, you must use the 'spawn' start method\"\n            )\n        if not hasattr(torch._C, \"_cuda_getDeviceCount\"):\n            raise AssertionError(\"Torch not compiled with CUDA enabled\")\n        if _cudart is None:\n            raise AssertionError(\n                \"libcudart functions unavailable. It looks like you have a broken build?\"\n            )\n        # This function throws if there's a driver initialization error, no GPUs\n        # are found or any other error occurs\n        torch._C._cuda_init()\n        # Some of the queued calls may reentrantly call _lazy_init();\n        # we need to just return without initializing in that case.\n        # However, we must not let any *other* threads in!\n        _tls.is_initializing = True\n\n        _queued_calls.extend(calls for calls in _lazy_seed_tracker.get_calls() if calls)\n\n        try:\n            for queued_call, orig_traceback in _queued_calls:\n                try:\n                    queued_call()\n                except Exception as e:\n                    msg = (\n                        f\"CUDA call failed lazily at initialization with error: {str(e)}\\n\\n\"\n                        f\"CUDA call was originally invoked at:\\n\\n{''.join(orig_traceback)}\"\n                    )\n                    raise DeferredCudaCallError(msg) from e\n        finally:\n            delattr(_tls, \"is_initializing\")\n        _initialized = True"
+        },
+        "get_device_properties": {
+          "line": 735,
+          "end_line": 751,
+          "source": "def get_device_properties(device: Device = None) -> _CudaDeviceProperties:\n    r\"\"\"Get the properties of a device.\n\n    Args:\n        device (torch.device or int or str, optional): device for which to return the\n            properties of the device.  It uses the current device, given by\n            :func:`~torch.cuda.current_device`, if :attr:`device` is ``None``\n            (default).\n\n    Returns:\n        _CudaDeviceProperties: the properties of the device\n    \"\"\"\n    _lazy_init()  # will define _get_device_properties\n    device = _get_device_index(device, optional=True)\n    if device < 0 or device >= device_count():\n        raise AssertionError(\"Invalid device id\")\n    return _get_device_properties(device)"
+        }
+      }
+    },
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/memory.py": {
+      "sha256": "7dc1d9d2a00b571977e6ecc6997d7ccfa4f13b620c11faf1f3f82317c548ec99",
+      "functions": {
+        "reset_peak_memory_stats": {
+          "line": 380,
+          "end_line": 396,
+          "source": "def reset_peak_memory_stats(device: \"Device\" = None) -> None:\n    r\"\"\"Reset the \"peak\" stats tracked by the CUDA memory allocator.\n\n    See :func:`~torch.cuda.memory_stats` for details. Peak stats correspond to the\n    `\"peak\"` key in each individual stat dict.\n\n    Args:\n        device (torch.device or int, optional): selected device. Returns\n            statistic for the current device, given by :func:`~torch.cuda.current_device`,\n            if :attr:`device` is ``None`` (default).\n\n    .. note::\n        See :ref:`cuda-memory-management` for more details about GPU memory\n        management.\n    \"\"\"\n    device = _get_device_index(device, optional=True)\n    return torch._C._cuda_resetPeakMemoryStats(device)"
+        }
+      }
+    },
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/_utils.py": {
+      "sha256": "4ad2f8710ab429e0475d827c7be18be8eadae6051c9fa4358b8fe054b9a2384e",
+      "functions": {
+        "_get_device_index": {
+          "line": 561,
+          "end_line": 590,
+          "source": "def _get_device_index(\n    device: Any, optional: bool = False, allow_cpu: bool = False\n) -> int:\n    r\"\"\"Get the device index from :attr:`device`, which can be a torch.device object, a Python integer, or ``None``.\n\n    If :attr:`device` is a torch.device object, returns the device index if it\n    is a CUDA device. Note that for a CUDA device without a specified index,\n    i.e., ``torch.device('cuda')``, this will return the current default CUDA\n    device if :attr:`optional` is ``True``. If :attr:`allow_cpu` is ``True``,\n    CPU devices will be accepted and ``-1`` will be returned in this case.\n\n    If :attr:`device` is a Python integer, it is returned as is.\n\n    If :attr:`device` is ``None``, this will return the current default CUDA\n    device if :attr:`optional` is ``True``.\n    \"\"\"\n    if isinstance(device, int):\n        return device\n    if isinstance(device, str):\n        device = torch.device(device)\n    if isinstance(device, torch.device):\n        if allow_cpu:\n            if device.type not in [\"cuda\", \"cpu\"]:\n                raise ValueError(f\"Expected a cuda or cpu device, but got: {device}\")\n        elif device.type != \"cuda\":\n            raise ValueError(f\"Expected a cuda device, but got: {device}\")\n    if not torch.jit.is_scripting():\n        if isinstance(device, torch.cuda.device):\n            return device.idx\n    return _torch_get_device_index(device, optional, allow_cpu)"
+        }
+      }
+    }
+  },
+  "prior_frozen_bundle_unchanged": true,
+  "numerical_equivalence": "UNASSESSED; no kernel results from v3 or live execution by this agent",
+  "performance_claim": false
+}

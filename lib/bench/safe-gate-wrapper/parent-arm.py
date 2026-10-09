@@ -19,9 +19,9 @@ import uuid
 from pathlib import Path
 
 G=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign')
-BUNDLE=G/'prefill/codex/safe-gate-fixture-v3'
-HELPER_SHA='7a6e1d4125d9ebc1bfe221dad2c254c4b28df509731c8a6ec54dfdc0502b667d'
-PLAN_SHA='71a8e4f6f24e7f11364a2fbdc174c6f718b52a464b73869823f27aefd4ff524e'
+BUNDLE=G/'prefill/codex/safe-gate-fixture-v4'
+HELPER_SHA='ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89'
+PLAN_SHA='eefd1de2c761d12a54ec81b7b56840524cdaaa06a724b86c0e3ee7ce2e5f0e44'
 REMOTE_SSH_TIMEOUT=660
 PYTHON='/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3'
 HOSTS=('strix-1','strix-2','strix-3','strix-4')
