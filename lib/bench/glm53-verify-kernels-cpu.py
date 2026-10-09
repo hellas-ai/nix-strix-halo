@@ -77,4 +77,19 @@ error = (out[0].double() - ref).norm() / ref.norm()
 assert error < 0.005, float(error)
 assert bool((out[1] == 0).all())
 print(f'Sparse MLA: rel L2 {float(error):.3e}, fully masked query is zero', flush=True)
+
+# Weight loaders can mutate .data without incrementing the parameter's version counter.
+# The explicit post-load refresh must update the copy in place, preserving captured pointers.
+os.environ['SGLANG_GLM53_WMMA_PAD_WEIGHTS'] = '1'
+dense.padded_weights_enabled.cache_clear()
+w = torch.nn.Parameter(torch.zeros(1024, 4096, dtype=torch.float8_e4m3fn), requires_grad=False)
+cached = dense.prepare_padded_weight(w)
+pointer = cached.data_ptr()
+version = w._version
+w.data.copy_(torch.ones(w.shape).to(w.dtype))
+assert w._version == version
+refreshed = dense.prepare_padded_weight(w, force_refresh=True)
+assert refreshed.data_ptr() == pointer
+assert torch.equal(refreshed.view(torch.int8), w.view(torch.int8))
+print('Post-load refresh handles data aliases without changing the cached pointer', flush=True)
 print('PASS', flush=True)
