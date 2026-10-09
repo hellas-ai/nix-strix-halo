@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "status": "ARCHIVED_FOURTH_ORDERLY_REBOOT_SOURCE_UNASSIGNED",
+  "observation_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fourth-strix4-reboot-observation-sourcepins-v1.json",
+  "observation_sha256": "08c4430e7b4e306b9b931ba5eb91c6f1dec34391c4d9a63d0fc8e325cb3904bc",
+  "observation": {
+    "schema": 1,
+    "status": "FOURTH_ORDERLY_REBOOT_OBSERVED_SOURCE_UNASSIGNED",
+    "captured_UTC": "2026-10-09T22:29:17.084170+00:00",
+    "window_UTC": [
+      "2026-10-09T22:17:00+00:00",
+      "2026-10-09T22:26:00+00:00"
+    ],
+    "same_thread_source": {
+      "path": "/home/grw/.claude/projects/-home-grw/b810a791-be20-4183-8be0-e7e602e36774.jsonl",
+      "prefix_sha256": "6fbe8a8f0aece465bf2842627e905aebf87ae262225dd90ebfdb2f54496721db",
+      "read_bytes": 20815014,
+      "complete_lines": 9302,
+      "stat_size_before": 20815014,
+      "stat_size_after": 20815014,
+      "stable_during_read": true,
+      "JSON_parse_error_count": 0,
+      "source_scope": "Only tool-use command fields/control classifiers; no conversation prose or tool results persisted."
+    },
+    "same_thread_window_command_records": [
+      {
+        "line": 9277,
+        "UTC": "2026-10-09T22:22:41.474Z",
+        "tool_class": "Bash",
+        "line_sha256": "46424dbe2fac38a519c177c9c338ab88a5c55579f63634d6af47349b3d2d0915",
+        "command_sha256": "3c594651ca05cdc31ea1a652e33425d896b4a2936e05a2132c6285a705a29241",
+        "command_bytes": 752,
+        "allowlisted_host_tokens": [
+          "strix-4"
+        ],
+        "lex_status": "LEXED",
+        "fixed_outer_execution_control_tokens": [
+          "&&",
+          ";",
+          "do",
+          "done",
+          "for",
+          "in",
+          "sleep",
+          "ssh",
+          "timeout"
+        ],
+        "lexical_control_classes": {
+          "reboot_verb": false,
+          "systemctl_word_or_absolute_path": false,
+          "shutdown_halt_restart_power_reset": false,
+          "KVM_BMC_API": false,
+          "HTTP_client_or_mutation_method": false,
+          "nix_rebuild_or_activation": false,
+          "nix_command": false,
+          "ssh": true
+        },
+        "known_literal_systemctl_reboot": false
+      }
+    ],
+    "other_tool_without_command_count": 0,
+    "other_mainlog_discovery": {
+      "mechanism": "rg --files; direct projectdir/UUID.jsonl mainlogs only; exclude subagents",
+      "mtime_cutoff_UTC": "2026-10-09T22:17:00+00:00",
+      "mainlog_files_discovered": 139,
+      "recent_mainlog_metadata": [
+        {
+          "file_path_sha256": "a5438e7bab8bf01833c91070ca0b4418b9c0abbbec062b0cf40c15cecda2a5da",
+          "mtime_UTC": "2026-10-09T22:29:13.001929+00:00",
+          "bytes": 20815014,
+          "same_exact_thread": true
+        }
+      ],
+      "other_recent_mainlogs_found": 0,
+      "other_mainlog_contents_read": 0,
+      "scope": "Same-thread scan had no reboot-control candidate. No other eligible mainlog modified after22:17UTC was present; older files not read."
+    },
+    "netconsole": {
+      "path": "/var/log/netconsole/strix-4.log",
+      "prefix_sha256": "79b3243269efb8e848d2d99bbcabbd393c891e47c3951e5e72eb375b8b62e51b",
+      "read_bytes": 54209912,
+      "lines": 816255,
+      "stat_size_before": 54209912,
+      "stat_size_after": 54209912,
+      "stable_during_read": true,
+      "excluded_command_line_rows": 277,
+      "fixed_lifecycle": [
+        {
+          "line": 812247,
+          "collector_UTC": "2026-10-09T22:22:37.396000+00:00",
+          "kernel_sequence": 2387,
+          "kernel_uptime_us": 986821862,
+          "category": "shutdown_sync",
+          "fixed_kernel_message": "systemd-shutdown[1]: Syncing filesystems and block devices."
+        },
+        {
+          "line": 812248,
+          "collector_UTC": "2026-10-09T22:22:37.396000+00:00",
+          "kernel_sequence": 2388,
+          "kernel_uptime_us": 986822522,
+          "category": "shutdown_SIGTERM",
+          "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGTERM to remaining processes..."
+        },
+        {
+          "line": 812250,
+          "collector_UTC": "2026-10-09T22:22:37.418000+00:00",
+          "kernel_sequence": 2390,
+          "kernel_uptime_us": 986844606,
+          "category": "shutdown_SIGKILL",
+          "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGKILL to remaining processes..."
+        },
+        {
+          "line": 812270,
+          "collector_UTC": "2026-10-09T22:22:37.773000+00:00",
+          "kernel_sequence": 2408,
+          "kernel_uptime_us": 987199416,
+          "category": "shutdown_exitrd",
+          "fixed_kernel_message": "systemd-shutdown[1]: Entering exitrd..."
+        },
+        {
+          "line": 812311,
+          "collector_UTC": "2026-10-09T22:22:37.982000+00:00",
+          "kernel_sequence": 2449,
+          "kernel_uptime_us": 987407792,
+          "category": "explicit_reboot",
+          "fixed_kernel_message": "shutdown[1]: Rebooting."
+        },
+        {
+          "line": 812330,
+          "collector_UTC": "2026-10-09T22:23:17.173000+00:00",
+          "kernel_sequence": 0,
+          "kernel_uptime_us": 0,
+          "category": "Linux_boot",
+          "fixed_kernel_message": "Linux version7.2.6; new boot printk record"
+        },
+        {
+          "line": 815078,
+          "collector_UTC": "2026-10-09T22:23:17.198000+00:00",
+          "kernel_sequence": 1326,
+          "kernel_uptime_us": 9244639,
+          "category": "newboot_netconsole",
+          "fixed_kernel_message": "netconsole: network logging started"
+        }
+      ],
+      "pre_sync_kernel_rows": 318,
+      "pre_sync_marker_counts": {
+        "panic_oops_lockup_OOM": 0,
+        "GPU_fault_or_reset": 0,
+        "initiating_request": 0
+      }
+    },
+    "source_chronology": {
+      "recent_record_line": 9277,
+      "recent_record_after_explicit_reboot_seconds": 3.492,
+      "classification": "The only same-thread window command is recorded after Rebooting and has no identified reboot/power/reset/KVM/nix-activation marker. This does not identify a preceding control request.",
+      "prior_three_attestations_preserved": {
+        "receipt": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/external-claude-reboot-attribution-v1.json",
+        "sha256": "3c01dc7a8248f8d17cc51ce58e37ebfc5131243cbba26b6226171c8d475e071c",
+        "original_thread_prefix_still_matches": true,
+        "original_commands_lines": [
+          8621,
+          9057,
+          9195
+        ],
+        "prior_netconsole_receipt": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/shadow-off-outage-netconsole-observation-v1.json",
+        "prior_netconsole_receipt_sha256": "a98277b39cc0e259ed9e04df070ac4e7754c9dc44626ff383580dea704ef259e"
+      }
+    },
+    "cause": "UNASSIGNED",
+    "external_Claude_fourth_command_attributed": false,
+    "GPU_CPU_numerical_setting_cause_assigned": false,
+    "local_only": true,
+    "signals_stops_reboots_HID_SSH_API_GPU_service_profiler_actions": false,
+    "raw_commands_credentials_or_foreign_conversation_content_persisted": false,
+    "limits": [
+      "Orderly reboot is independently in local netconsole; its initiating process/action is not identified.",
+      "Lexical source scan covers recorded tool commands in the fixed window, not execution of older queued/background processes or helper/script interiors.",
+      "No other recently modified mainlogs matched the discovery gate; this does not exclude external manual control, unlogged activity or other sources.",
+      "Fixed lifecycle records exclude case-insensitive command-line records; complete raw logs and foreign conversation text not copied.",
+      "Collector times are receipt times; new-boot printk backlog replays at netconsole initialization and does not identify exact boot-start wall time.",
+      "Earlier three explicit command-to-reboot attestations remain unchanged and are not extended to this fourth event.",
+      "Root approval to pause parent CLI2567550 remains pending according to task; no control action by this agent."
+    ]
+  },
+  "associated_v4_cancellation_sha256": "e47c76691b1329239b9f2f3d54ce990100dda5f3e728f5308112119f023903e7",
+  "local_only_archive": true,
+  "live_SSH_API_GPU_process_scans_or_controls": false,
+  "numeric_quality_or_performance_claim": false,
+  "scope": "Copy of previously filtered diagnostic receipt,verified by its exact hash. Preserves the unassigned fourth cause and prior three separate attestations. Source logfile/transcript prefix hashes here are earlier observation pins; no new live scans made for this archive."
+}
