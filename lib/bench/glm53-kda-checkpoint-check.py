@@ -7,6 +7,7 @@ This helper does not contact the API, acquire the lock, or change services.
 """
 import argparse
 import ast
+import faulthandler
 import hashlib
 import importlib.util
 import json
@@ -242,6 +243,18 @@ def compare(torch, left, right, atol, rtol):
 
 def gpu_run(plan, output, atol, rtol):
     progress=Progress(output)
+    # Fixture-only Python thread stacks: filenames/functions/lines, no locals,
+    # environment or tensor contents. Do not leave the timer armed on exit.
+    faulthandler.dump_traceback_later(60,repeat=True)
+    try:
+        progress.emit("CONFIGURED", "python-stack-diagnostic", interval_seconds=60,
+                      content="Python thread stacks only; no local values")
+        return _gpu_run(plan,output,atol,rtol,progress)
+    finally:
+        faulthandler.cancel_dump_traceback_later()
+
+
+def _gpu_run(plan, output, atol, rtol, progress):
     with progress.stage("source-verification"):
         verify(plan)
     with progress.stage("torch-import"):
@@ -446,6 +459,7 @@ def main():
                   "plan_sha256":digest(args.out/"plan.json"),"numerical_status":"GPU_NOT_RUN",
                   "execution_bound":"Parent-owned process group: fixture600s, guardian630s, parent660s; TERM then KILL bounded cleanup. Authorized cluster lock, idle gate and actual42 chat before release are external requirements.",
                   "progress":"progress.json + append-only progress.jsonl are fsynced at host stages; stage END does not imply GPU synchronization or give kernel/model timing."}
+        manifest["stack_diagnostic"]="Fixture-only faulthandler every60s to stderr; Python thread filenames/functions/lines only, canceled finally."
         (args.out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
         print(json.dumps(manifest));return
     plan=json.loads(args.plan.read_text())

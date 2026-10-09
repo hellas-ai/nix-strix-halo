@@ -69,7 +69,7 @@ class OfflineInvocation(unittest.TestCase):
             self.assertNotEqual(result.returncode,0)
             records=[json.loads(line) for line in (out.parent/"progress.jsonl").read_text().splitlines()]
             self.assertEqual([(r["event"],r["stage"]) for r in records],
-                             [("START","runner"),("BEGIN","source-verification"),("ERROR","source-verification")])
+                             [("START","runner"),("CONFIGURED","python-stack-diagnostic"),("BEGIN","source-verification"),("ERROR","source-verification")])
             self.assertEqual(json.loads((out.parent/"progress.json").read_text()),records[-1])
             self.assertIn("Frozen helper checksum mismatch",records[-1]["error"])
 
@@ -80,12 +80,16 @@ class OfflineInvocation(unittest.TestCase):
             if name=="torch":raise ImportError("CPU fake blocks torch import")
             return original(name,*args,**kwargs)
         with tempfile.TemporaryDirectory() as tmp,patch.object(fixture,"verify"),\
-             patch("builtins.__import__",side_effect=blocked),contextlib.redirect_stdout(io.StringIO()):
+             patch("builtins.__import__",side_effect=blocked),contextlib.redirect_stdout(io.StringIO()),\
+             patch.object(fixture.faulthandler,"dump_traceback_later") as armed,\
+             patch.object(fixture.faulthandler,"cancel_dump_traceback_later") as canceled:
             with self.assertRaisesRegex(ImportError,"CPU fake blocks torch"):
                 fixture.gpu_run({},Path(tmp)/"gpu.json",0,0)
             record=json.loads((Path(tmp)/"progress.json").read_text())
             self.assertEqual((record["event"],record["stage"]),("ERROR","torch-import"))
             self.assertFalse((Path(tmp)/"gpu.json").exists())
+            armed.assert_called_once_with(60,repeat=True)
+            canceled.assert_called_once_with()
 
 
 if __name__=="__main__":unittest.main(verbosity=2)
