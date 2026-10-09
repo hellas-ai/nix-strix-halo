@@ -1,0 +1,213 @@
+{
+  "schema": "GLM53_FP8_SCALE_NATIVE_PREPARATION_RECEIPT_V1",
+  "status": "FROZEN_CPU_PASS_NATIVE_GPU_NOT_RUN",
+  "scope": "One-expression scale extraction in synthetic per-route FP8 expert gate/up; no installed/default changes",
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-native-fixture-v4",
+  "manifest_sha256": "31c68a0f40faea52a87eb776162860998aef59a3b04fbd83f698c7f4dc538ba5",
+  "sealed_inventory_count": 18,
+  "inventory": {
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+    "cpu.json": "db2d43c00a9d425308758b3bd84376bcd1faf7f1e714dafa6a71f91270b3cec9",
+    "parent-arm.py": "70f5a78c0d4ed48d07eaec3d87ce544783a4aa6e1e387de0590a82b3842098a7",
+    "pinned-torch-order-test-source.py": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799",
+    "plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "qualification-cpu.json": "90cebfdfadefda92c0b7562ceef0f3e7a68dae1a4b981541eda7f58c0193fd76",
+    "remote-guardian.py": "e917b97be4fe7d8ac6b0089cb6ce8ae5e98a1e98b9ddbbdbc444b5684dda76b1",
+    "remote-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "source-reuse-audit.py": "a687135e72f37c3f898667853e69db51cdc136604f7097233b68cb4448ff16fb",
+    "source-review.json": "78eec2aa20f4fef0ed162aa8d2a8f0c8cc887e9b57be139cb9faf757ef53cf72",
+    "test-native.py": "5f7808a25c9736aed4242b1ab32e49e793696a0ad5d7d3e06ba509be4619e30c",
+    "test-native.py.stderr.txt": "2194567c4fb18cef8daed01415def8f030f756945e0581e3a68a4c774c2104b2",
+    "test-native.py.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test-parent-guardian.py": "ce208f2e6629276086c280af978a2e8f3e16ea650d1633875de721606fd1d7d7",
+    "test-parent-guardian.py.stderr.txt": "d924dfcbf1d7ad95eb464e906d00fe4bc534e02c7b2e0e6f0c05dc17d53f65db",
+    "test-parent-guardian.py.stdout.txt": "a2903f38fa8034c211c2773bc85d7292803a45579f9905a9f094b8e31105a13f",
+    "test-results.json": "5e112fdeeca0c6f38e5ca71283b681d69a93e0b32ba04d3cc606e1c462025e52"
+  },
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "installed_source_pins": [
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_utils.py",
+      "sha256": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6"
+    }
+  ],
+  "CPU_qualification": {
+    "schema": "GLM53_FP8_SCALE_NATIVE_CPU_QUALIFICATION_V1",
+    "status": "CPU_SOURCE_AND_21_TESTS_PASS",
+    "native_GPU_status": "NOT_RUN",
+    "live_actions": false,
+    "source_manifest_pins": {
+      "safe_gate_v4": "e4201d9f5f2f9c82f388568797045c4c672dba397cb4af3b35da34ef7d4b7399",
+      "scale_plan_v2": "d1563b35503182ad190062bb2415f138d90788944eae64b4b1db321dfa7a8c47"
+    },
+    "verified_original_files": {
+      "safe_gate_v4": 23,
+      "scale_plan_v2": 17
+    },
+    "reused_byte_identical_ownership_functions": {
+      "parent-arm.py:BoundedLog": "a93735943407966016985a8604e8aceeed89b070aac61465e18187c9b188182d",
+      "parent-arm.py:BoundedWriter": "8f8203e33715cb14f0d86359ad807aa740b9f91ad9c25e212a68c66e25e652d7",
+      "parent-arm.py:local_ownership": "72df72ff820099fdf904ce71050583d4925ec2d5c57702ca4528cb679ed5ace4",
+      "parent-arm.py:run_owned": "d081aecaad64adb8420e738b3f5a0acea8a7fbaa751f8af6c1e1fbd414885dde",
+      "parent-arm.py:run": "6535d7f64c0fcaa2407c6f7a7dc00b3810eb63e8cc8dc081f4347a57906f24fc",
+      "parent-arm.py:lock_attested": "b1b7c4013c06a2e35776847d67b242432214729ec471f88994408f560c8d1514",
+      "parent-arm.py:wait_idle": "963526c38268a8203f2cb5425d8162c5ab140aa2b1005e136744b31d7d9e53f9",
+      "parent-arm.py:snapshot": "8cc6ba6ae6deffa211eb4d57f2397c5592627ad7dd4cc49bc171c974e3b1918c",
+      "remote-guardian.py:process": "e7daeeb6e2fa1408f115c40b332fc35b405c92597492e38cca4aeb9f48d783d2",
+      "remote-guardian.py:enable_subreaper": "80a84fe2181a51d29726256413d0a45776a2c4921f2fce490b5ef1394333b1a4",
+      "remote-guardian.py:scan": "435d475cfad29b903f5a7780d45914b4af3c00a59e5827d14b96957eb513e756",
+      "remote-guardian.py:signal_exact": "2f7f2881cb1057aced02e939a53ac24a04ba27a37f80be5c22d7b2217c87ab46",
+      "remote-guardian.py:cleanup": "6a37fd300a2094f628bc6193a3b053ce9457b18575dda1293cf67811f07f8c81",
+      "remote-guardian.py:launch": "272a84b396937c906586253fac97d624cada0dcaac54343bee03e8c81d7ffc63",
+      "remote-guardian.py:stop_owned": "aa5c7a489946245dfaa880f4d0989157ac42be09b66f3b61dc7ead81ab63c2f3"
+    },
+    "permitted_wrapper_deltas": [
+      "New bundle/helper/plan pins and component/temp-directory names",
+      "Seven exact-zero authoritative load fields, rejecting missing fields and booleans",
+      "Exact untrimmed42 health response"
+    ],
+    "tests": {
+      "test-native.py": 7,
+      "test-parent-guardian.py": 14
+    },
+    "test_results_sha256": "5e112fdeeca0c6f38e5ca71283b681d69a93e0b32ba04d3cc606e1c462025e52",
+    "helper_sha256": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "plan_sha256": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "parent_sha256": "70f5a78c0d4ed48d07eaec3d87ce544783a4aa6e1e387de0590a82b3842098a7",
+    "guardian_sha256": "e917b97be4fe7d8ac6b0089cb6ce8ae5e98a1e98b9ddbbdbc444b5684dda76b1",
+    "memory": {
+      "declared_large_payload_bytes": 536870912,
+      "max_allocated_bytes_exclusive": 1073741824,
+      "max_reserved_bytes_exclusive": 1073741824,
+      "actual_GPU_memory": "UNMEASURED",
+      "scope": "Torch fixture accounting; not total driver/process residency"
+    },
+    "execution": {
+      "fixture_seconds": 600,
+      "guardian_seconds": 630,
+      "parent_SSH_seconds": 660,
+      "progress": "Typed ordered durable stage receipts and60sec repeat stack-only traceback",
+      "caller_EX_lease_required": true,
+      "fleet_hardware_exclusivity": false
+    },
+    "native_gates": [
+      "37 scalar scale-edge cases plus eight projections and two changed-input/scale graph replays",
+      "Exact non-NaN BF16/FP32 bits and matching NaN positions; payload differences reported",
+      "Wrong scale-index negative control must differ at all16positions",
+      "Output canaries/invalid rows and known BF16 nearest-even tie",
+      "Paired A/B/BA16reps and A/A4reps, all raw eager-launch HIP event timings retained"
+    ],
+    "limits": [
+      "CPU fixtures and source identity do not establish generated GPU equality, event speedup, memory peak, model quality or physical roofline",
+      "Read-only256MiB cache pressure is not proven DRAM-cold",
+      "Eager HIP-event elapsed time can include host enqueue/stream-starvation gaps; not isolated kernel execution",
+      "Other CLI/hardware/reboot activity remains permitted; report control noise and abort failed health/identity checks",
+      "No installed package/default edits, profiler or global counters; no benchmark model requests. Parent health42 is a model request."
+    ]
+  },
+  "qualification_sha256": "90cebfdfadefda92c0b7562ceef0f3e7a68dae1a4b981541eda7f58c0193fd76",
+  "planned_native_correctness": {
+    "scale_edge_cases": 37,
+    "projection_cases": 8,
+    "changed_input_scale_graph_replays": 2,
+    "wrong_index_control": true,
+    "non_nan_bits": "EXACT_REQUIRED",
+    "nan_positions": "EXACT_REQUIRED",
+    "nan_payload": "REPORTED_SEPARATELY",
+    "independent_FP64_reference": "ERROR_REPORTED_NO_TOLERANCE_PASS"
+  },
+  "planned_timing": {
+    "rows": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "n": 1024,
+    "k": 4096,
+    "topk": 8,
+    "expert_allocation": 64,
+    "routing_patterns": [
+      "uniform64",
+      "shared8"
+    ],
+    "cache_modes": [
+      "warm",
+      "flushed256MiB"
+    ],
+    "groups": 16,
+    "AB_or_BA_pairs_per_group": 16,
+    "AA_control_pairs_per_group": 4,
+    "significance": "UNASSESSED_UNTIL_MEASURED_WITH_CONTROL_NOISE",
+    "scope": "HIP-event elapsed bracketing warmed eager Triton launches; includes possible host enqueue or stream-starvation gaps"
+  },
+  "guards": {
+    "memory_cap_exclusive_bytes": 1073741824,
+    "actual_Torch_peak": "UNMEASURED",
+    "no_full_model_load": true,
+    "no_profiler_or_global_counters": true,
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "parent_SSH_seconds": 660,
+    "actual_caller_EX_flock_attestation": true,
+    "authoritative_idle_seven_fields_zero": true,
+    "same_four_unit_PID_birth_boot_dropin_maps": true,
+    "exact_chat42": true,
+    "owned_children_only": true,
+    "WNOWAIT_leader_reservation": true,
+    "subreaper_and_escaped_fork_cleanup": true,
+    "unknown_SSH_logs": "HASHED_BEFORE_PERSIST_BOUNDED256KiB",
+    "no_service_changes": true,
+    "fleet_hardware_exclusivity": false
+  },
+  "no_live_actions": true,
+  "model_quality": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "later_integration_gates": [
+    "Native non-NaN bit equality and matching NaN positions on complete declared coverage",
+    "Native measured Torch allocated and reserved peaks both below1GiB",
+    "Component timing gains assessed against paired A/A noise in both pressure modes",
+    "Current full-model forced raw-logprob/graph/cache/protocol controls, separately from unresolved existing model numerical differences"
+  ],
+  "ready_command": "flock -x /mnt/Home/src/nixos-config/artifacts/glm53-campaign/cluster.lock /nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 /mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-native-fixture-v4/parent-arm.py --campaign-lock-held --label codex-fp8-scale-native-v4",
+  "execution_authority": "Root only after current duplicate-control arm restores production; command prepared, not executed",
+  "caveats": [
+    "64 expert synthetic weights are not the full288-expert allocation or captured routing distribution",
+    "Warm means no deliberate flush; 256MiB read-only pressure does not establish a DRAM-cold boundary",
+    "Declared and measured Torch fixture memory exclude total driver/production residency",
+    "Other Claude/hardware/reboot activity remains permitted; requester of fourth/fifth reboots remains unassigned",
+    "Parent health42 is the only model request; no model benchmark requests",
+    "Eager HIP-event bracketing is not isolated kernel execution; A/A noise is retained but does not remove submission gaps"
+  ],
+  "source_review": {
+    "schema": "GLM53_FP8_NATIVE_SOURCE_REVIEW_V1",
+    "status": "SOURCE_REVIEW_NO_NUMERICAL_CONTRACT_BLOCKER",
+    "reviewer": "/root/verify_kernels",
+    "reviewed_prior_bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-native-fixture-v3",
+    "reviewed_manifest_sha256": "f2eaeac11cd8011fadcfbf0aeb8e40d8b24d719c76a4d52d7b7de79e827964a0",
+    "review_scope": [
+      "MUL_ROUTE expanded activation-row vs route//TOPK indexing",
+      "Expert and N/128,K/128 scale indexing and strided activation scales",
+      "FP64 dequantized reference, invalid/zero routes and output canaries",
+      "Known BF16 midpoint and graph replay with changed inputs/scales",
+      "Eager event timing and component scope"
+    ],
+    "GPU_execution": false,
+    "finding": "Eager event bracketing can include host enqueue and stream-starvation gaps; do not claim pure kernel execution.",
+    "current_helper_sha256": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "prior_helper_sha256": "cd365dcae2ee872537f5e74168893e910d8a1f7681262c44199be554b1a0de29",
+    "current_vs_reviewed_numerics_and_launch_code": "BYTE_IDENTICAL_EXCEPT_ONE_TIMING_SCOPE_LITERAL",
+    "baseline_candidate_modules": "UNCHANGED_BYTES",
+    "limits": [
+      "Source review only; no numerical GPU execution or timing claim",
+      "Per-route gate/up component, not grouped WMMA or whole-model decode attribution",
+      "64-expert synthetic routing does not prove official288-expert route distribution"
+    ]
+  },
+  "source_review_sha256": "78eec2aa20f4fef0ed162aa8d2a8f0c8cc887e9b57be139cb9faf757ef53cf72"
+}
