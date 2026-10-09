@@ -38,6 +38,11 @@
 #              restores stock): lossless chain speculative sampling for topk-1 NEXTN/EAGLE, point-mass argmax drafts
 #              by default or drafts sampled from the MTP distribution with --speculative-use-rejection-sampling
 #              (greedy requests keep argmax drafts)
+#   0042       opt-in DFlash verify width per running-request count (SGLANG_GLM53_DFLASH_VERIFY_WIDTHS="8,4,4,2"): the
+#              draft still proposes the whole block; the target verifies its first `width` tokens with a per-width
+#              attention backend and graph set (KV reservation stays at the block)
+#   0043       graph sampling metadata stays on the graph device; sampled NEXTN proposals agree across HIP TP
+#              ranks before each forward, including the first proposal after prefill
 let
   basePatches =
     let
@@ -66,6 +71,8 @@ let
       ./patches/0015-glm53-bf16-shadow-prefill.patch
       ./patches/0040-glm53-mtp-verify-widths.patch
       ./patches/0041-glm53-hip-spec-sampling.patch
+      ./patches/0042-glm53-dflash-verify-widths.patch
+      ./patches/0043-glm53-sampled-draft-graph-tp.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
@@ -84,5 +91,7 @@ base.overrideAttrs (old: {
   postFixup = (old.postFixup or "") + ''
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${../v41/tests/msar-dispatch-cpu.py} "$out"
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
+      "$out/bin/sglang-python" ${./tests/spec-sampling-cpu.py}
   '';
 })
