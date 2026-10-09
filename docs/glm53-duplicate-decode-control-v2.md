@@ -8,6 +8,10 @@ The 310 score and 18 full-trace positive chosen-ID comparisons had zero
 differences between A/B. All 12 checked full-vocabulary vectors also had zero
 raw and top-p TV. The calibrated limits are .002/.0005, with the original
 .02/.005 caps unchanged. This qualifies prescribed-trace DECODE repeatability.
+The [independent saved-evidence archive](../lib/bench/glm53-current-evidence/results/duplicate-control.json)
+verifies all 55 sealed files and directly compares all 18 stored post-prefill
+full-vector arrays, in addition to the report's 12 diagnostic vector points.
+Root reproduced this archive with its exact committed hash.
 
 This is a separate control. Forced-reference v1 remains unrun and
 unchanged, and all historical controls, anchors and restoration failures retain

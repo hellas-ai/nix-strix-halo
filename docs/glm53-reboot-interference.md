@@ -27,8 +27,11 @@ records orderly shutdown, reboot and fresh kernel sequences. Collector arrival
 timestamps can include delayed boot printk batches. [Filtered central-journal evidence](../lib/bench/results/glm53-reboot-filtered-Loki-2026-10-10.json)
 ends before the last shutdown requests and supplies no requester record.
 The source default watchdog is 15 seconds with a local Strix override of
-60 seconds; the deployed setting was not assessed. These observations establish
-external reboot interference without assigning a GPU or watchdog fault.
+60 seconds. A later [read-only deployed inspection](../lib/bench/glm53-current-evidence/results/service-watchdog.json)
+found current manager RuntimeWatchdogUSec of 60 seconds and RebootWatchdogUSec
+of 30 seconds on strix-1 and strix-4. These current properties do not establish
+hardware programming or the values at a historical reboot. The observations
+establish external reboot interference without assigning a GPU or watchdog fault.
 
 The model arm's exclusive campaign lease remained held during the third reboot
 command. That lease did not isolate the experiment from this other session.
@@ -87,6 +90,10 @@ repeatability test that completed with an outer-qualified
 while the separate Claude session remained running at the user's direction.
 Any observed interruption invalidates a matched arm;
 the campaign lock alone does not prove fleet exclusivity.
+The [independent saved-evidence archive](../lib/bench/glm53-current-evidence/results/duplicate-control.json)
+binds all 55 sealed files, four-rank coverage, direct recorded-array equality,
+and the completed outer health checks. Root reproduced both compact archives
+locally with identical hashes and no live calls.
 
 The recovered PATH is a runtime drop-in and disappears on reboot. The persistent
 NixOS service fix adds `pkgs.gawk` to the unit's `path` in
