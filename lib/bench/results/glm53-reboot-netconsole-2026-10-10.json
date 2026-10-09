@@ -1,0 +1,487 @@
+{
+  "schema": 1,
+  "status": "LOCAL_READ_ONLY_NETCONSOLE_OBSERVATION",
+  "captured_UTC": "2026-10-09T22:12:58.739965+00:00",
+  "requested_window_UTC": [
+    "2026-10-09T21:48:20+00:00",
+    "2026-10-09T22:08:20+00:00"
+  ],
+  "comparison_window_UTC": [
+    "2026-10-09T21:42:00+00:00",
+    "2026-10-09T21:45:00+00:00"
+  ],
+  "local_only": true,
+  "SSH_API_GPU_HID_service_profiler_actions": false,
+  "persisted_text_scope": "Only fixed allowlisted kernel lifecycle/hardware messages; complete command-line records excluded case-insensitively before selection, no raw parameters persisted. CQE addresses omitted.",
+  "hosts": {
+    "strix-1": {
+      "source_path": "/var/log/netconsole/strix-1.log",
+      "snapshot_sha256": "fca3687a7687c70fc262dd532be1ec833f48d88596ad3fd0f18054a7d2f50d67",
+      "snapshot_read_bytes": 24026328,
+      "snapshot_lines": 283422,
+      "stat_before_size": 24026328,
+      "stat_after_size": 24026328,
+      "stat_before_mtime_UTC": "2026-10-09T22:12:46.850393+00:00",
+      "stat_after_mtime_UTC": "2026-10-09T22:12:46.850393+00:00",
+      "source_unchanged_during_read": true,
+      "excluded_command_line_lines": 537,
+      "unparsed_nonexcluded_lines": 123732,
+      "requested_window_kernel_rows": 1286,
+      "kernel_rows_before_first_shutdown_sync": 30,
+      "before_shutdown_marker_counts": {
+        "panic_oops_lockup_OOM": 0,
+        "GPU_fault_or_reset": 0,
+        "shutdown_request_marker": 0,
+        "error_marker": 0
+      },
+      "latest_lifecycle_and_fixed_diagnostics": [
+        {
+          "line": 280688,
+          "collector_UTC": "2026-10-09T22:05:43.257000+00:00",
+          "kernel_sequence": 1445,
+          "kernel_uptime_microseconds": 3193216035,
+          "category": "shutdown_watchdog",
+          "fixed_kernel_message": "watchdog: watchdog0: watchdog did not stop!"
+        },
+        {
+          "line": 280691,
+          "collector_UTC": "2026-10-09T22:05:43.260000+00:00",
+          "kernel_sequence": 1448,
+          "kernel_uptime_microseconds": 3193219331,
+          "category": "shutdown_sync",
+          "fixed_kernel_message": "systemd-shutdown[1]: Syncing filesystems and block devices."
+        },
+        {
+          "line": 280692,
+          "collector_UTC": "2026-10-09T22:05:43.261000+00:00",
+          "kernel_sequence": 1449,
+          "kernel_uptime_microseconds": 3193220382,
+          "category": "shutdown_SIGTERM",
+          "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGTERM to remaining processes..."
+        },
+        {
+          "line": 280693,
+          "collector_UTC": "2026-10-09T22:05:43.265000+00:00",
+          "kernel_sequence": 1450,
+          "kernel_uptime_microseconds": 3193224654,
+          "category": "shutdown_journal_SIGTERM",
+          "fixed_kernel_message": "systemd-journald[4267]: Received SIGTERM from PID 1 (systemd-shutdow)."
+        },
+        {
+          "line": 280694,
+          "collector_UTC": "2026-10-09T22:05:43.283000+00:00",
+          "kernel_sequence": 1451,
+          "kernel_uptime_microseconds": 3193242139,
+          "category": "shutdown_SIGKILL",
+          "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGKILL to remaining processes..."
+        },
+        {
+          "line": 280699,
+          "collector_UTC": "2026-10-09T22:05:43.316000+00:00",
+          "kernel_sequence": 1456,
+          "kernel_uptime_microseconds": 3193275519,
+          "category": "shutdown_filesystems_unmounted",
+          "fixed_kernel_message": "systemd-shutdown[1]: All filesystems unmounted."
+        },
+        {
+          "line": 280709,
+          "collector_UTC": "2026-10-09T22:05:43.320000+00:00",
+          "kernel_sequence": 1466,
+          "kernel_uptime_microseconds": 3193278863,
+          "category": "shutdown_watchdog",
+          "fixed_kernel_message": "watchdog: watchdog0: watchdog did not stop!"
+        },
+        {
+          "line": 280711,
+          "collector_UTC": "2026-10-09T22:05:43.657000+00:00",
+          "kernel_sequence": 1468,
+          "kernel_uptime_microseconds": 3193616603,
+          "category": "shutdown_exitrd",
+          "fixed_kernel_message": "systemd-shutdown[1]: Entering exitrd..."
+        },
+        {
+          "line": 280750,
+          "collector_UTC": "2026-10-09T22:05:43.849000+00:00",
+          "kernel_sequence": 1507,
+          "kernel_uptime_microseconds": 3193808108,
+          "category": "shutdown_watchdog",
+          "fixed_kernel_message": "watchdog: watchdog0: watchdog did not stop!"
+        },
+        {
+          "line": 280752,
+          "collector_UTC": "2026-10-09T22:05:43.850000+00:00",
+          "kernel_sequence": 1509,
+          "kernel_uptime_microseconds": 3193808873,
+          "category": "explicit_reboot",
+          "fixed_kernel_message": "shutdown[1]: Rebooting."
+        },
+        {
+          "line": 280762,
+          "collector_UTC": "2026-10-09T22:05:44.455000+00:00",
+          "kernel_sequence": 1513,
+          "kernel_uptime_microseconds": 3194414423,
+          "category": "NVMe_teardown_flushed",
+          "fixed_kernel_message": "nvme nvme0: RECV for CQE [kernel-CQE-address-omitted] failed with status WR flushed (5)"
+        },
+        {
+          "line": 280765,
+          "collector_UTC": "2026-10-09T22:05:44.455000+00:00",
+          "kernel_sequence": 1514,
+          "kernel_uptime_microseconds": 3194414429,
+          "category": "NVMe_teardown_recovery",
+          "fixed_kernel_message": "nvme nvme0: starting error recovery"
+        },
+        {
+          "line": 280780,
+          "collector_UTC": "2026-10-09T22:06:51.134000+00:00",
+          "kernel_sequence": 0,
+          "kernel_uptime_microseconds": 0,
+          "category": "Linux_boot",
+          "fixed_kernel_message": "Linux version 7.2.6; new boot printk record"
+        },
+        {
+          "line": 283056,
+          "collector_UTC": "2026-10-09T22:06:51.159000+00:00",
+          "kernel_sequence": 1159,
+          "kernel_uptime_microseconds": 5084014,
+          "category": "KFD_boot_device",
+          "fixed_kernel_message": "kfd kfd: added device 1002:1586"
+        },
+        {
+          "line": 283131,
+          "collector_UTC": "2026-10-09T22:06:51.160000+00:00",
+          "kernel_sequence": 1186,
+          "kernel_uptime_microseconds": 5618989,
+          "category": "display_boot_REG_WAIT",
+          "fixed_kernel_message": "amdgpu 0000:47:00.0: [drm] REG_WAIT timeout 1us * 100000 tries - optc35_disable_crtc line:163"
+        },
+        {
+          "line": 283134,
+          "collector_UTC": "2026-10-09T22:06:51.160000+00:00",
+          "kernel_sequence": 1187,
+          "kernel_uptime_microseconds": 6088757,
+          "category": "display_boot_REG_WAIT",
+          "fixed_kernel_message": "amdgpu 0000:47:00.0: [drm] REG_WAIT timeout 1us * 100000 tries - optc35_disable_crtc line:166"
+        },
+        {
+          "line": 283165,
+          "collector_UTC": "2026-10-09T22:06:51.160000+00:00",
+          "kernel_sequence": 1204,
+          "kernel_uptime_microseconds": 11153998,
+          "category": "netconsole_boot_ready",
+          "fixed_kernel_message": "netconsole: network logging started"
+        }
+      ],
+      "earlier_2143UTC_comparison": []
+    },
+    "strix-4": {
+      "source_path": "/var/log/netconsole/strix-4.log",
+      "snapshot_sha256": "3bb28775be06df2a5229239f52e88b41bb8c436351655db917f5918a67f5fa0e",
+      "snapshot_read_bytes": 53809138,
+      "snapshot_lines": 810652,
+      "stat_before_size": 53809138,
+      "stat_after_size": 53809138,
+      "stat_before_mtime_UTC": "2026-10-09T22:12:57.235352+00:00",
+      "stat_after_mtime_UTC": "2026-10-09T22:12:57.235352+00:00",
+      "source_unchanged_during_read": true,
+      "excluded_command_line_lines": 271,
+      "unparsed_nonexcluded_lines": 515942,
+      "requested_window_kernel_rows": 2423,
+      "kernel_rows_before_first_shutdown_sync": 949,
+      "before_shutdown_marker_counts": {
+        "panic_oops_lockup_OOM": 0,
+        "GPU_fault_or_reset": 0,
+        "shutdown_request_marker": 0,
+        "error_marker": 0
+      },
+      "latest_lifecycle_and_fixed_diagnostics": [
+        {
+          "line": 806543,
+          "collector_UTC": "2026-10-09T22:05:43.134000+00:00",
+          "kernel_sequence": 2696,
+          "kernel_uptime_microseconds": 1330380645,
+          "category": "shutdown_watchdog",
+          "fixed_kernel_message": "watchdog: watchdog0: watchdog did not stop!"
+        },
+        {
+          "line": 806546,
+          "collector_UTC": "2026-10-09T22:05:43.136000+00:00",
+          "kernel_sequence": 2699,
+          "kernel_uptime_microseconds": 1330383364,
+          "category": "shutdown_sync",
+          "fixed_kernel_message": "systemd-shutdown[1]: Syncing filesystems and block devices."
+        },
+        {
+          "line": 806547,
+          "collector_UTC": "2026-10-09T22:05:43.137000+00:00",
+          "kernel_sequence": 2700,
+          "kernel_uptime_microseconds": 1330384148,
+          "category": "shutdown_SIGTERM",
+          "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGTERM to remaining processes..."
+        },
+        {
+          "line": 806548,
+          "collector_UTC": "2026-10-09T22:05:43.143000+00:00",
+          "kernel_sequence": 2701,
+          "kernel_uptime_microseconds": 1330389840,
+          "category": "shutdown_journal_SIGTERM",
+          "fixed_kernel_message": "systemd-journald[5757]: Received SIGTERM from PID 1 (systemd-shutdow)."
+        },
+        {
+          "line": 806549,
+          "collector_UTC": "2026-10-09T22:05:43.164000+00:00",
+          "kernel_sequence": 2702,
+          "kernel_uptime_microseconds": 1330410535,
+          "category": "shutdown_SIGKILL",
+          "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGKILL to remaining processes..."
+        },
+        {
+          "line": 806554,
+          "collector_UTC": "2026-10-09T22:05:43.192000+00:00",
+          "kernel_sequence": 2707,
+          "kernel_uptime_microseconds": 1330438486,
+          "category": "shutdown_filesystems_unmounted",
+          "fixed_kernel_message": "systemd-shutdown[1]: All filesystems unmounted."
+        },
+        {
+          "line": 806564,
+          "collector_UTC": "2026-10-09T22:05:43.192000+00:00",
+          "kernel_sequence": 2717,
+          "kernel_uptime_microseconds": 1330439157,
+          "category": "shutdown_watchdog",
+          "fixed_kernel_message": "watchdog: watchdog0: watchdog did not stop!"
+        },
+        {
+          "line": 806566,
+          "collector_UTC": "2026-10-09T22:05:43.529000+00:00",
+          "kernel_sequence": 2719,
+          "kernel_uptime_microseconds": 1330775559,
+          "category": "shutdown_exitrd",
+          "fixed_kernel_message": "systemd-shutdown[1]: Entering exitrd..."
+        },
+        {
+          "line": 806605,
+          "collector_UTC": "2026-10-09T22:05:43.808000+00:00",
+          "kernel_sequence": 2758,
+          "kernel_uptime_microseconds": 1331055014,
+          "category": "shutdown_watchdog",
+          "fixed_kernel_message": "watchdog: watchdog0: watchdog did not stop!"
+        },
+        {
+          "line": 806607,
+          "collector_UTC": "2026-10-09T22:05:43.809000+00:00",
+          "kernel_sequence": 2760,
+          "kernel_uptime_microseconds": 1331055481,
+          "category": "explicit_reboot",
+          "fixed_kernel_message": "shutdown[1]: Rebooting."
+        },
+        {
+          "line": 806617,
+          "collector_UTC": "2026-10-09T22:05:44.302000+00:00",
+          "kernel_sequence": 2764,
+          "kernel_uptime_microseconds": 1331549301,
+          "category": "NVMe_teardown_flushed",
+          "fixed_kernel_message": "nvme nvme0: RECV for CQE [kernel-CQE-address-omitted] failed with status WR flushed (5)"
+        },
+        {
+          "line": 806620,
+          "collector_UTC": "2026-10-09T22:05:44.302000+00:00",
+          "kernel_sequence": 2765,
+          "kernel_uptime_microseconds": 1331549310,
+          "category": "NVMe_teardown_recovery",
+          "fixed_kernel_message": "nvme nvme0: starting error recovery"
+        },
+        {
+          "line": 806626,
+          "collector_UTC": "2026-10-09T22:06:19.739000+00:00",
+          "kernel_sequence": 0,
+          "kernel_uptime_microseconds": 0,
+          "category": "Linux_boot",
+          "fixed_kernel_message": "Linux version 7.2.6; new boot printk record"
+        },
+        {
+          "line": 809260,
+          "collector_UTC": "2026-10-09T22:06:19.766000+00:00",
+          "kernel_sequence": 1280,
+          "kernel_uptime_microseconds": 4571206,
+          "category": "KFD_boot_device",
+          "fixed_kernel_message": "kfd kfd: added device 1002:1586"
+        },
+        {
+          "line": 809379,
+          "collector_UTC": "2026-10-09T22:06:19.767000+00:00",
+          "kernel_sequence": 1327,
+          "kernel_uptime_microseconds": 9125629,
+          "category": "netconsole_boot_ready",
+          "fixed_kernel_message": "netconsole: network logging started"
+        }
+      ],
+      "earlier_2143UTC_comparison": [
+        {
+          "line": 799912,
+          "collector_UTC": "2026-10-09T21:43:01.629000+00:00",
+          "kernel_sequence": 5148,
+          "kernel_uptime_microseconds": 4007793693,
+          "category": "shutdown_watchdog",
+          "fixed_kernel_message": "watchdog: watchdog0: watchdog did not stop!"
+        },
+        {
+          "line": 799915,
+          "collector_UTC": "2026-10-09T21:43:01.631000+00:00",
+          "kernel_sequence": 5151,
+          "kernel_uptime_microseconds": 4007795851,
+          "category": "shutdown_sync",
+          "fixed_kernel_message": "systemd-shutdown[1]: Syncing filesystems and block devices."
+        },
+        {
+          "line": 799916,
+          "collector_UTC": "2026-10-09T21:43:01.632000+00:00",
+          "kernel_sequence": 5152,
+          "kernel_uptime_microseconds": 4007796429,
+          "category": "shutdown_SIGTERM",
+          "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGTERM to remaining processes..."
+        },
+        {
+          "line": 799917,
+          "collector_UTC": "2026-10-09T21:43:01.637000+00:00",
+          "kernel_sequence": 5153,
+          "kernel_uptime_microseconds": 4007801703,
+          "category": "shutdown_journal_SIGTERM",
+          "fixed_kernel_message": "systemd-journald[4631]: Received SIGTERM from PID 1 (systemd-shutdow)."
+        },
+        {
+          "line": 799918,
+          "collector_UTC": "2026-10-09T21:43:01.657000+00:00",
+          "kernel_sequence": 5154,
+          "kernel_uptime_microseconds": 4007821519,
+          "category": "shutdown_SIGKILL",
+          "fixed_kernel_message": "systemd-shutdown[1]: Sending SIGKILL to remaining processes..."
+        },
+        {
+          "line": 799923,
+          "collector_UTC": "2026-10-09T21:43:01.690000+00:00",
+          "kernel_sequence": 5159,
+          "kernel_uptime_microseconds": 4007854883,
+          "category": "shutdown_filesystems_unmounted",
+          "fixed_kernel_message": "systemd-shutdown[1]: All filesystems unmounted."
+        },
+        {
+          "line": 799933,
+          "collector_UTC": "2026-10-09T21:43:01.691000+00:00",
+          "kernel_sequence": 5169,
+          "kernel_uptime_microseconds": 4007855541,
+          "category": "shutdown_watchdog",
+          "fixed_kernel_message": "watchdog: watchdog0: watchdog did not stop!"
+        },
+        {
+          "line": 799935,
+          "collector_UTC": "2026-10-09T21:43:02.442000+00:00",
+          "kernel_sequence": 5171,
+          "kernel_uptime_microseconds": 4008606125,
+          "category": "shutdown_exitrd",
+          "fixed_kernel_message": "systemd-shutdown[1]: Entering exitrd..."
+        },
+        {
+          "line": 799974,
+          "collector_UTC": "2026-10-09T21:43:02.725000+00:00",
+          "kernel_sequence": 5210,
+          "kernel_uptime_microseconds": 4008888935,
+          "category": "shutdown_watchdog",
+          "fixed_kernel_message": "watchdog: watchdog0: watchdog did not stop!"
+        },
+        {
+          "line": 799976,
+          "collector_UTC": "2026-10-09T21:43:02.725000+00:00",
+          "kernel_sequence": 5212,
+          "kernel_uptime_microseconds": 4008889409,
+          "category": "explicit_reboot",
+          "fixed_kernel_message": "shutdown[1]: Rebooting."
+        },
+        {
+          "line": 799986,
+          "collector_UTC": "2026-10-09T21:43:03.256000+00:00",
+          "kernel_sequence": 5216,
+          "kernel_uptime_microseconds": 4009420275,
+          "category": "NVMe_teardown_flushed",
+          "fixed_kernel_message": "nvme nvme0: RECV for CQE [kernel-CQE-address-omitted] failed with status WR flushed (5)"
+        },
+        {
+          "line": 799989,
+          "collector_UTC": "2026-10-09T21:43:03.256000+00:00",
+          "kernel_sequence": 5217,
+          "kernel_uptime_microseconds": 4009420287,
+          "category": "NVMe_teardown_recovery",
+          "fixed_kernel_message": "nvme nvme0: starting error recovery"
+        },
+        {
+          "line": 799995,
+          "collector_UTC": "2026-10-09T21:43:42.559000+00:00",
+          "kernel_sequence": 0,
+          "kernel_uptime_microseconds": 0,
+          "category": "Linux_boot",
+          "fixed_kernel_message": "Linux version 7.2.6; new boot printk record"
+        },
+        {
+          "line": 802639,
+          "collector_UTC": "2026-10-09T21:43:42.584000+00:00",
+          "kernel_sequence": 1282,
+          "kernel_uptime_microseconds": 4616332,
+          "category": "KFD_boot_device",
+          "fixed_kernel_message": "kfd kfd: added device 1002:1586"
+        },
+        {
+          "line": 802746,
+          "collector_UTC": "2026-10-09T21:43:42.585000+00:00",
+          "kernel_sequence": 1325,
+          "kernel_uptime_microseconds": 9766653,
+          "category": "netconsole_boot_ready",
+          "fixed_kernel_message": "netconsole: network logging started"
+        }
+      ]
+    }
+  },
+  "observations": {
+    "strix1": "Orderly sync/SIGTERM at22:05:43.260/.261, exitrd22:05:43.657, explicit Rebooting22:05:43.850; new Linux printk backlog captured22:06:51.134 UTC with reset kernel uptime/sequence.",
+    "strix4": "Orderly sync/SIGTERM at22:05:43.136/.137, exitrd22:05:43.529, explicit Rebooting22:05:43.809; new Linux printk backlog captured22:06:19.739 UTC with reset kernel uptime/sequence.",
+    "pair": "Shutdown sync records differ124ms, explicit Rebooting records differ41ms. Paired orderly shutdown/reboot lifecycle is directly recorded; initiating request/actor is not identified.",
+    "prior_strix4": "Earlier21:43 UTC event likewise records systemd shutdown, SIGTERM, exitrd and explicit Rebooting, followed by a new Linux boot backlog.",
+    "preceding_errors": "No panic/oops/lockup/OOM, GPU reset/fault, error-marker or initiating shutdown-request marker before the orderly sync in this fixed20-minute collector window. Watchdog did-not-stop bookkeeping immediately before/within teardown is also present in earlier orderly shutdown.",
+    "following_diagnostics": "NVMe WR-flushed/error-recovery diagnostics follow explicit Rebooting; node1 display REG_WAIT timeouts occur in new-boot initialization. Their location does not identify the initiating cause."
+  },
+  "parent_reported_context_not_independently_live_verified": {
+    "phase3_score_self_replay_connection_reset_UTC": "2026-10-09T22:06:43+00:00",
+    "strix1_and4_SSH255_UTC": "2026-10-09T22:08:20+00:00",
+    "root_exclusive_lease_session": 69237,
+    "root_not_rebooted_reset_or_HID_node": true
+  },
+  "cause": "Netconsole records orderly reboot but does not identify its initiator. Parent reports matching explicit reboot commands from a separate Claude session; that separate command archive is pending. No numerical/GPU/CPU setting causality is assigned.",
+  "limits": [
+    "UDP netconsole can lose records; absence is limited to received log records.",
+    "Collector wall-clock timestamps are message receipt times. New-boot early printk messages replay as a burst when netconsole starts; their receipt is not exact kernel-start time.",
+    "Kernel microsecond uptime and sequence fields directly show old/new boot chronology; no remote boot-ID observation is made by this agent.",
+    "No user/process audit or API request log is inspected. These logs do not identify a reboot initiator or establish causality from a numerical setting.",
+    "Full-file SHA hashes the bytes read at capture; ongoing logs can subsequently append. Preserve snapshot_read_bytes for prefix-hash verification."
+  ],
+  "parent_reported_external_command_evidence_not_independently_read": {
+    "transcript": "/home/grw/.claude/projects/-home-grw/b810a791-be20-4183-8be0-e7e602e36774.jsonl",
+    "earlier": {
+      "line": 9057,
+      "UTC": "2026-10-09T21:42:56.240Z",
+      "hosts": [
+        "strix-4"
+      ],
+      "command_class": "explicit systemctl reboot"
+    },
+    "latest": {
+      "line": 9195,
+      "UTC": "2026-10-09T22:05:37.804Z",
+      "hosts": [
+        "strix-1",
+        "strix-4"
+      ],
+      "command_class": "explicit systemctl reboot"
+    },
+    "archive_status": "PENDING_ROOT_ARCHIVE",
+    "scope": "Reported by root; reviewing agent did not read transcript or inspect/control the process. Timing precedes the matching orderly netconsole shutdowns."
+  }
+}

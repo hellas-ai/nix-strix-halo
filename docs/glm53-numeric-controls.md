@@ -111,3 +111,13 @@ rebooted during production restoration. The run ended `FAIL_RESTORATION` with
 preserves own-control INCONCLUSIVE results and the restoration evidence.
 Independent later recovery cannot retroqualify this arm. A repeat needs a new
 run directory and the full unchanged gates.
+
+Root executed shadow-off v2 on 2026-10-10 Zurich time. Score and full-vector
+collection completed, then the score replay's initial `/server_info` request
+ended with `ConnectionResetError`. The arm closed `FAIL_RESTORATION` with
+`restored=false`; the independent outer checks also failed final health and
+strict idle. Its [failure receipt](../lib/bench/results/glm53-shadow-off-restoration-failure-2026-10-10.json)
+verifies the completed archive inventory. No shadow-off numerical comparison is
+qualified. [External reboot evidence](glm53-reboot-interference.md) correlates
+explicit commands from another Claude session with all three fleet outages.
+Later production recovery cannot validate either failed control.

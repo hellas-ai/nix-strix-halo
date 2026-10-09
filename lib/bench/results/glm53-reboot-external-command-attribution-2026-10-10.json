@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "status": "LOCAL_INDEPENDENT_REBOOT_SOURCE_AND_NETCONSOLE_CORRELATION",
+  "captured_UTC": "2026-10-09T22:20:16.306253+00:00",
+  "source_thread": "/home/grw/.claude/projects/-home-grw/b810a791-be20-4183-8be0-e7e602e36774.jsonl",
+  "thread_prefix": {
+    "sha256": "30a3beb19c8e8ef1b1b431e8d24047b681e13c6a3c17518a7b828328e506edf5",
+    "read_byte_count": 20720371,
+    "complete_lines": 9274,
+    "stat_size_before": 20720371,
+    "stat_size_after": 20720371,
+    "mtime_before_UTC": "2026-10-09T22:16:51.897463+00:00",
+    "mtime_after_UTC": "2026-10-09T22:16:51.897463+00:00",
+    "stable_during_read": true,
+    "scope": "Only this exact thread; subsequent appends outside hashed prefix."
+  },
+  "commands": [
+    {
+      "line": 8621,
+      "UTC": "2026-10-09T20:35:37.477Z",
+      "tool_class": "Bash",
+      "record_sha256": "858d1b30306ec02a684f116436003818873282c7f1e56498d7f480b14b884143",
+      "command_sha256": "22df153ba06ef7f86ca0b49dcdd5f207ee6acc748639eb92462dfa5365ecc500",
+      "command_bytes": 176,
+      "target_host_tokens": [
+        "strix-1",
+        "strix-4"
+      ],
+      "known_literal": "systemctl reboot",
+      "fixed_control_tokens": [
+        "&",
+        ";",
+        "do",
+        "done",
+        "for",
+        "in",
+        "ssh",
+        "timeout",
+        "wait"
+      ],
+      "quoted_remote_payload": {
+        "payload_sha256": "a2b57be809b703ebd7225b99111b1648d5048d91364f97a936a26d739167f0b0",
+        "payload_bytes": 24,
+        "known_execution_control_tokens": [
+          "sudo",
+          "systemctl",
+          "reboot"
+        ],
+        "other_argument_count_only": 1,
+        "direct_systemctl_reboot_token_pair": true,
+        "whole_payload_equals_literal": false
+      }
+    },
+    {
+      "line": 9057,
+      "UTC": "2026-10-09T21:42:56.240Z",
+      "tool_class": "Bash",
+      "record_sha256": "42b6d6effd0bbb05fd3935f0c4d07341a2104982087c5f12b49f0605314f6bd5",
+      "command_sha256": "2842f95f0a39c91e3142e519723b1341ef3c0f5837b274dd588722a224174e82",
+      "command_bytes": 752,
+      "target_host_tokens": [
+        "strix-4"
+      ],
+      "known_literal": "systemctl reboot",
+      "fixed_control_tokens": [
+        "&",
+        "&&",
+        ";",
+        "do",
+        "done",
+        "for",
+        "in",
+        "sleep",
+        "ssh",
+        "timeout"
+      ],
+      "quoted_remote_payload": {
+        "payload_sha256": "a2b57be809b703ebd7225b99111b1648d5048d91364f97a936a26d739167f0b0",
+        "payload_bytes": 24,
+        "known_execution_control_tokens": [
+          "sudo",
+          "systemctl",
+          "reboot"
+        ],
+        "other_argument_count_only": 1,
+        "direct_systemctl_reboot_token_pair": true,
+        "whole_payload_equals_literal": false
+      }
+    },
+    {
+      "line": 9195,
+      "UTC": "2026-10-09T22:05:37.804Z",
+      "tool_class": "Bash",
+      "record_sha256": "8aa3ea3e6bddcc0538521ba6851add92ad60d801d8aa4e7d24f2115e43d48607",
+      "command_sha256": "e0f33809843ab764afced1df74e41315292ab9d800ae71946180c91f9803c750",
+      "command_bytes": 949,
+      "target_host_tokens": [
+        "strix-1",
+        "strix-4"
+      ],
+      "known_literal": "systemctl reboot",
+      "fixed_control_tokens": [
+        "&",
+        "&&",
+        ";",
+        "do",
+        "done",
+        "for",
+        "in",
+        "sleep",
+        "ssh",
+        "timeout",
+        "wait"
+      ],
+      "quoted_remote_payload": {
+        "payload_sha256": "a2b57be809b703ebd7225b99111b1648d5048d91364f97a936a26d739167f0b0",
+        "payload_bytes": 24,
+        "known_execution_control_tokens": [
+          "sudo",
+          "systemctl",
+          "reboot"
+        ],
+        "other_argument_count_only": 1,
+        "direct_systemctl_reboot_token_pair": true,
+        "whole_payload_equals_literal": false
+      }
+    }
+  ],
+  "first_outage_same_thread_scan": {
+    "window_UTC": [
+      "2026-10-09T20:34:00+00:00",
+      "2026-10-09T20:40:00+00:00"
+    ],
+    "Bash_commands_examined": 5,
+    "reboot_keyword_candidates": [
+      {
+        "line": 8621,
+        "UTC": "2026-10-09T20:35:37.477Z",
+        "command_sha256": "22df153ba06ef7f86ca0b49dcdd5f207ee6acc748639eb92462dfa5365ecc500",
+        "known_literal_present": true,
+        "classification": "EXPLICIT_REMOTE_REBOOT"
+      },
+      {
+        "line": 8624,
+        "UTC": "2026-10-09T20:36:20.656Z",
+        "command_sha256": "74b09437f1beaef96a0d1fab93c0c69b603b813cf9a68552d00f99a7240bbb45",
+        "known_literal_present": false,
+        "classification": "OTHER_KEYWORD_RECORD_NOT_CLASSIFIED_AS_REBOOT_EXECUTION"
+      }
+    ],
+    "explicit_reboot_lines": [
+      8621
+    ],
+    "other_keyword_scope": "Not every reboot keyword denotes execution; other record classified only by hash, with no arbitrary command text retained."
+  },
+  "netconsole_observation_receipt_sha256": "a98277b39cc0e259ed9e04df070ac4e7754c9dc44626ff383580dea704ef259e",
+  "netconsole_verified_prefixes": {
+    "strix-1": {
+      "path": "/var/log/netconsole/strix-1.log",
+      "prefix_bytes": 24026328,
+      "prefix_sha256": "fca3687a7687c70fc262dd532be1ec833f48d88596ad3fd0f18054a7d2f50d67",
+      "matches_previous_observation": true
+    },
+    "strix-4": {
+      "path": "/var/log/netconsole/strix-4.log",
+      "prefix_bytes": 53809138,
+      "prefix_sha256": "3bb28775be06df2a5229239f52e88b41bb8c436351655db917f5918a67f5fa0e",
+      "matches_previous_observation": true
+    }
+  },
+  "command_to_kernel_correlations": [
+    {
+      "command_line": 8621,
+      "host": "strix-1",
+      "command_UTC": "2026-10-09T20:35:37.477Z",
+      "sync_delay_seconds": 5.711,
+      "reboot_delay_seconds": 6.824,
+      "fixed_kernel_evidence": [
+        {
+          "line": 275515,
+          "collector_UTC": "2026-10-09T20:35:43.188000+00:00",
+          "kernel_sequence": 21883,
+          "kernel_uptime_us": 24687393937,
+          "category": "shutdown_sync",
+          "fixed_message": "systemd-shutdown[1]: Syncing filesystems and block devices."
+        },
+        {
+          "line": 275577,
+          "collector_UTC": "2026-10-09T20:35:44.301000+00:00",
+          "kernel_sequence": 21945,
+          "kernel_uptime_us": 24688506423,
+          "category": "explicit_reboot",
+          "fixed_message": "shutdown[1]: Rebooting."
+        },
+        {
+          "line": 275602,
+          "collector_UTC": "2026-10-09T20:39:26.464000+00:00",
+          "kernel_sequence": 0,
+          "kernel_uptime_us": 0,
+          "category": "Linux_boot",
+          "fixed_message": "Linux version7.2.6; new boot printk record"
+        }
+      ]
+    },
+    {
+      "command_line": 9195,
+      "host": "strix-1",
+      "command_UTC": "2026-10-09T22:05:37.804Z",
+      "sync_delay_seconds": 5.456,
+      "reboot_delay_seconds": 6.046,
+      "fixed_kernel_evidence": [
+        {
+          "line": 280691,
+          "collector_UTC": "2026-10-09T22:05:43.260000+00:00",
+          "kernel_sequence": 1448,
+          "kernel_uptime_us": 3193219331,
+          "category": "shutdown_sync",
+          "fixed_message": "systemd-shutdown[1]: Syncing filesystems and block devices."
+        },
+        {
+          "line": 280752,
+          "collector_UTC": "2026-10-09T22:05:43.850000+00:00",
+          "kernel_sequence": 1509,
+          "kernel_uptime_us": 3193808873,
+          "category": "explicit_reboot",
+          "fixed_message": "shutdown[1]: Rebooting."
+        },
+        {
+          "line": 280780,
+          "collector_UTC": "2026-10-09T22:06:51.134000+00:00",
+          "kernel_sequence": 0,
+          "kernel_uptime_us": 0,
+          "category": "Linux_boot",
+          "fixed_message": "Linux version7.2.6; new boot printk record"
+        }
+      ]
+    },
+    {
+      "command_line": 8621,
+      "host": "strix-4",
+      "command_UTC": "2026-10-09T20:35:37.477Z",
+      "sync_delay_seconds": 4.363,
+      "reboot_delay_seconds": 5.567,
+      "fixed_kernel_evidence": [
+        {
+          "line": 785978,
+          "collector_UTC": "2026-10-09T20:35:41.840000+00:00",
+          "kernel_sequence": 24181,
+          "kernel_uptime_us": 24703411713,
+          "category": "shutdown_sync",
+          "fixed_message": "systemd-shutdown[1]: Syncing filesystems and block devices."
+        },
+        {
+          "line": 786040,
+          "collector_UTC": "2026-10-09T20:35:43.044000+00:00",
+          "kernel_sequence": 24243,
+          "kernel_uptime_us": 24704616221,
+          "category": "explicit_reboot",
+          "fixed_message": "shutdown[1]: Rebooting."
+        },
+        {
+          "line": 786059,
+          "collector_UTC": "2026-10-09T20:36:23.803000+00:00",
+          "kernel_sequence": 0,
+          "kernel_uptime_us": 0,
+          "category": "Linux_boot",
+          "fixed_message": "Linux version7.2.6; new boot printk record"
+        }
+      ]
+    },
+    {
+      "command_line": 9057,
+      "host": "strix-4",
+      "command_UTC": "2026-10-09T21:42:56.240Z",
+      "sync_delay_seconds": 5.391,
+      "reboot_delay_seconds": 6.485,
+      "fixed_kernel_evidence": [
+        {
+          "line": 799915,
+          "collector_UTC": "2026-10-09T21:43:01.631000+00:00",
+          "kernel_sequence": 5151,
+          "kernel_uptime_us": 4007795851,
+          "category": "shutdown_sync",
+          "fixed_message": "systemd-shutdown[1]: Syncing filesystems and block devices."
+        },
+        {
+          "line": 799976,
+          "collector_UTC": "2026-10-09T21:43:02.725000+00:00",
+          "kernel_sequence": 5212,
+          "kernel_uptime_us": 4008889409,
+          "category": "explicit_reboot",
+          "fixed_message": "shutdown[1]: Rebooting."
+        },
+        {
+          "line": 799995,
+          "collector_UTC": "2026-10-09T21:43:42.559000+00:00",
+          "kernel_sequence": 0,
+          "kernel_uptime_us": 0,
+          "category": "Linux_boot",
+          "fixed_message": "Linux version7.2.6; new boot printk record"
+        }
+      ]
+    },
+    {
+      "command_line": 9195,
+      "host": "strix-4",
+      "command_UTC": "2026-10-09T22:05:37.804Z",
+      "sync_delay_seconds": 5.332,
+      "reboot_delay_seconds": 6.005,
+      "fixed_kernel_evidence": [
+        {
+          "line": 806546,
+          "collector_UTC": "2026-10-09T22:05:43.136000+00:00",
+          "kernel_sequence": 2699,
+          "kernel_uptime_us": 1330383364,
+          "category": "shutdown_sync",
+          "fixed_message": "systemd-shutdown[1]: Syncing filesystems and block devices."
+        },
+        {
+          "line": 806607,
+          "collector_UTC": "2026-10-09T22:05:43.809000+00:00",
+          "kernel_sequence": 2760,
+          "kernel_uptime_us": 1331055481,
+          "category": "explicit_reboot",
+          "fixed_message": "shutdown[1]: Rebooting."
+        },
+        {
+          "line": 806626,
+          "collector_UTC": "2026-10-09T22:06:19.739000+00:00",
+          "kernel_sequence": 0,
+          "kernel_uptime_us": 0,
+          "category": "Linux_boot",
+          "fixed_message": "Linux version7.2.6; new boot printk record"
+        }
+      ]
+    }
+  ],
+  "active_shell_check": {
+    "PID": 1968643,
+    "observed_status": "ABSENT_AT_READ",
+    "expected_birth_parent_reported": 163017608,
+    "expected_PPID_parent_reported": 2567550,
+    "expected_shell_payload_sha256_parent_reported": "e0f33809843ab764afced1df74e41315292ab9d800ae71946180c91f9803c750",
+    "independent_thread_command_matches_expected_payload_sha256": true,
+    "independent_live_shell_payload_or_ancestry_match": "UNAVAILABLE_PROCESS_ALREADY_EXITED",
+    "scope": "Former shell birth,payload andPPID remain parent-reported,not independently observed by this review."
+  },
+  "current_Claude_ancestry": [
+    {
+      "pid": 2567550,
+      "ppid": 2564535,
+      "birth": 141549878,
+      "state": "S",
+      "stat_sha256": "00ac4fc05a8bb956ec07603c3e0f9f055fa1f4233095171270a8ac3e9f2d4ac1",
+      "status": "PRESENT",
+      "cmdline_sha256": "1f49f53cdfcecfbc83ca790ba485bf64d693e8a88f3942a983256896ad7ede6c",
+      "cwd_expected_home_grw_matches": true,
+      "cwd_sha256": "1c304b063b4ab53eba0550e43f7806b34c91b067ac3dbaf7dd688dab320a4f65",
+      "exe_class": "CLAUDE_WRAPPED",
+      "exe_sha256": "22a9f8397d773f47242e5db228b3a078fd3a6a9d69483b7a1f386f2ce1a396df",
+      "expected_birth_matches": true,
+      "birth_stable_during_read": true
+    },
+    {
+      "pid": 2564535,
+      "ppid": 35459,
+      "birth": 141549527,
+      "state": "S",
+      "stat_sha256": "d2674fe5aef2d5c47013d530caa94071f04f93cb5f39da83b26e879619c2ca5e",
+      "status": "PRESENT",
+      "cmdline_sha256": "990e0ba169f402f839d13efe54896cd81c9c37d72227b54a559fe385e1cfa2ec",
+      "birth_stable_during_read": true
+    },
+    {
+      "pid": 35459,
+      "ppid": 1,
+      "birth": 96452,
+      "state": "S",
+      "stat_sha256": "cd59d1cff1e4f8de38df717c6338d7c8099f94efd943f2b88a7ca38a1619dbbf",
+      "status": "PRESENT",
+      "cmdline_sha256": "fa227d53a00583b3bd6366c3803221579108b31faa479bcc3723f0758e8ecd6f",
+      "birth_stable_during_read": true
+    },
+    {
+      "pid": 1,
+      "ppid": 0,
+      "birth": 36,
+      "state": "S",
+      "stat_sha256": "3532b6e17ecd55dbe4a31b5b99975bff1da13d468bce32727e5032bd18a99f1c",
+      "status": "PRESENT",
+      "cmdline_sha256": "80593aedfbee364e23a27366cabe0b39ef1aad643aac5af11b8530dea240aa8b",
+      "birth_stable_during_read": true
+    }
+  ],
+  "current_ancestry_scope": "Current Claude process and ancestors birth-pinned locally; no ancestry edge asserted for the absent former shell. PID1 cwd/exe not read.",
+  "attribution": "The exact external Claude thread records three explicit SSH reboot commands targeting the same hosts whose orderly Rebooting records follow within 5.567\u20136.824 seconds. Source command and timing agreement strongly support explicit external reboot activity as the source of these shutdowns, while individual remote command completion is not directly observed here.",
+  "source_vs_execution_limits": [
+    "Bash tool records establish explicit requested command source. Raw tool-result content was not inspected or archived.",
+    "Kernel logs directly establish orderly host reboot after matching commands; they do not independently identify the caller.",
+    "Source timestamp/target agreement and parent-reported earlier live-shell hash are distinguished from this independent check; named shell has exited.",
+    "Netconsole UDP records may be lost and collector timestamps are receipt times. New-boot printk backlog replays in a burst,not exact boot-start wall time."
+  ],
+  "GPU_CPU_numerical_setting_cause_assigned": false,
+  "local_only": true,
+  "SSH_API_GPU_HID_service_profiler_actions": false,
+  "signals_stops_reboots_or_external_communications": false,
+  "raw_command_credential_or_conversation_content_persisted": false,
+  "text_policy": "Known literal systemctl reboot,fixed control-token/host classes,timestamps/lines,process metadata and hashes only. Netconsole command-line records excluded case-insensitively.",
+  "approval_context": "Root approval to pause external CLI remains pending according to task; this agent issued no control action."
+}

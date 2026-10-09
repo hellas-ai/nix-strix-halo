@@ -1,0 +1,69 @@
+{
+  "all_completion_inventory_hashes_verified": true,
+  "completed_numeric_phases": [
+    1,
+    2
+  ],
+  "external_session_pause_approval": "PENDING",
+  "failure": "ConnectionResetError during /server_info before score-prefix replay",
+  "frozen_bundle_sha256": "e8b54c39dc212652731fdd910956eebd1b2e5227218dbd0b8b5970adac228b6f",
+  "incomplete_numeric_phase": 3,
+  "next_recovery_label": "codex-production-path-recovery-v4",
+  "numerical_qualification": "UNAVAILABLE",
+  "performance_winner_deployment": "HOLD",
+  "phase3_traceback_sha256": "f11ded115575a2a316508f607ceddfb0f96de86f8de24887e0c2470d253d0e72",
+  "reboot_evidence": {
+    "external_command_attribution": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/external-claude-reboot-attribution-v1.json",
+      "sha256": "3c01dc7a8248f8d17cc51ce58e37ebfc5131243cbba26b6226171c8d475e071c"
+    },
+    "filtered_Loki": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/recovery-20261009-2204-loki-filtered-receipt.json",
+      "sha256": "9b5a3e013493d61e96df178fffe71a6d18997bca8cbcf3f50eb3c29e31590a5a"
+    },
+    "netconsole": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/shadow-off-outage-netconsole-observation-v1.json",
+      "sha256": "a98277b39cc0e259ed9e04df070ac4e7754c9dc44626ff383580dea704ef259e"
+    }
+  },
+  "receipt_sha256": "c116acd6938421d71ce7f15f924325a75712f47d1b861bfbc52ea9e2247d396b",
+  "restoration_failure": {
+    "errors": [
+      {
+        "step": "chat42",
+        "type": "RuntimeError"
+      },
+      {
+        "step": "idle-after-chat",
+        "type": "URLError"
+      },
+      {
+        "step": "production-and-boots",
+        "type": "CalledProcessError"
+      }
+    ]
+  },
+  "root_checks_sha256": "5c72180bc528e06ba4d52b2c01a949a809261cf1679713b71c19ff6ea2b9fe01",
+  "root_final_health": {
+    "extra_owned_cleanup_zero": true,
+    "failures": [
+      {
+        "error_type": "CalledProcessError",
+        "host": "strix-4"
+      },
+      {
+        "error_type": "RuntimeError",
+        "phase": "idle-after"
+      }
+    ],
+    "final_active_99_absent": false,
+    "numeric_driver_exit": 1,
+    "same_four_boots_and_benign_dropins": false,
+    "scope": "Additional production checks; no numerical PASS",
+    "strict_idle": false
+  },
+  "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-plain-shadow-off-control-v2",
+  "scope": "External explicit reboot commands correlate with all three outages; no GPU fault attribution. Later recovery does not validate failed arms.",
+  "signals_sent_by_this_task": 0,
+  "status": "INVALID_ARM"
+}

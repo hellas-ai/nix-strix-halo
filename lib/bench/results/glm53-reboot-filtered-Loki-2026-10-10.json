@@ -1,0 +1,619 @@
+{
+  "schema": 1,
+  "source_query_helper_sha256": "4a2b663e45ced166db81a43791474fb74be3c6a9e978319eca6bf9956605dd78",
+  "requested_window": {
+    "start_utc": "2026-10-09T22:04:00.000000000Z",
+    "end_utc": "2026-10-09T22:09:00.000000000Z"
+  },
+  "queried_at_utc": "2026-10-09T22:15:44.969832+00:00",
+  "endpoint": "http://10.101.0.2:3100",
+  "query_status": "COMPLETE_FOR_AVAILABLE_CENTRAL_DATA",
+  "source_old_boots": {
+    "strix-1": "71e40c86751b4d1faadb896a8488bbb2",
+    "strix-4": "d8b092fc1cfb45cdad9c5447cd6ab194"
+  },
+  "coverage": [
+    {
+      "hostname": "strix-1",
+      "kind": "central_journal_coverage",
+      "count": 70,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "97c749a05a8a1fe099ecd3b02df8ede81f0cd86ae081b206b8044de6cf2802cc",
+      "by_boot": {
+        "71e40c86751b4d1faadb896a8488bbb2": {
+          "count": 70,
+          "first_ns": 1791583440821025000,
+          "last_ns": 1791583533999021000
+        }
+      },
+      "first_utc": "2026-10-09T22:04:00.821025000Z",
+      "last_utc": "2026-10-09T22:05:33.999021000Z",
+      "filtered_record_digest_sha256": "3044f3a7ac421b417d233498d87432c8cb0069aa9cf121b3ad072630ac7708bf",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-2",
+      "kind": "central_journal_coverage",
+      "count": 207,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "1871c4a016f80b59c1ea6ffb4d0e05add7448ca44861e086c68dbccdff57b1b8",
+      "by_boot": {
+        "e47d82ae3950445684051d60bc5f5ff8": {
+          "count": 207,
+          "first_ns": 1791583440776479000,
+          "last_ns": 1791583736883660000
+        }
+      },
+      "first_utc": "2026-10-09T22:04:00.776479000Z",
+      "last_utc": "2026-10-09T22:08:56.883660000Z",
+      "filtered_record_digest_sha256": "2bea2600335c3ad6d5bac9747637834b4c46d3822b2bf622a449100d690acd7c",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-3",
+      "kind": "central_journal_coverage",
+      "count": 645,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "393876e38151791bf942539f6feb30749760b1bd36d74afc013b46bbd9545fb1",
+      "by_boot": {
+        "6adc61c4b18e4537b8022773abfef4ec": {
+          "count": 645,
+          "first_ns": 1791583441212311000,
+          "last_ns": 1791583733219743000
+        }
+      },
+      "first_utc": "2026-10-09T22:04:01.212311000Z",
+      "last_utc": "2026-10-09T22:08:53.219743000Z",
+      "filtered_record_digest_sha256": "030ca7be3ca84f89a765cd49b903b317b2537d2ed894a9a1fd94f368afc5b3f7",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "central_journal_coverage",
+      "count": 1751,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "73343be0b6e4e011f390ffea2b96e55e6506ddaa41fb8f05be74715ec5e01d4c",
+      "by_boot": {
+        "d8b092fc1cfb45cdad9c5447cd6ab194": {
+          "count": 175,
+          "first_ns": 1791583440194403000,
+          "last_ns": 1791583536944383000
+        },
+        "122c333699f542508a794fc014354506": {
+          "count": 1576,
+          "first_ns": 1791583572308474000,
+          "last_ns": 1791583736595689000
+        }
+      },
+      "first_utc": "2026-10-09T22:04:00.194403000Z",
+      "last_utc": "2026-10-09T22:08:56.595689000Z",
+      "filtered_record_digest_sha256": "dda427a15fc168e6a3c6d65e59559b91bd0cb45e41d5d427023afdb38971bfc9",
+      "raw_line_hash_available": false,
+      "records": []
+    }
+  ],
+  "event_categories": [
+    {
+      "hostname": "strix-1",
+      "kind": "kernel_panic_failure",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "625e363a9adb59db29ed51d7385d5809ecd62580da7f5cc82a47a8ad6d09e4a8",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "kernel_lockup_or_oops_failure",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "25f4c84208eb3505a0de0018f034fdae03b7f63dc871572c947742754f521c99",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "boot_kernel_command_line_not_failure",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "c86eac7ca50c24781b851eede80bd8f7e1a04631af538684aec51ac53266fa65",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "boot_watchdog_initialization_not_trigger",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "ff411235cb5c4c4ac4958f19e8c932fc311741711bc5e387f36bf9128a411fee",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "GPU_reset_or_fault_specific",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "cc1d270d8837099aa33033cb0f0eb75c75819af191de51b8e10d0d83ef24294b",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "orderly_shutdown_or_reboot",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "0d19c685b0ed3fbf51b940bdd1462622ccc9ae18620af72cb4e01767403122d4",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "explicit_reboot_request",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "24fbdcea948b044cf8e1ee8dee921fb2577d60de8a27c3a3cd8aecda4d4a964d",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "power_key_pressed",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "9953061a9460009b73814698dc345e878ca998d3f76597ab1c1b0012ec190845",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "broad_kernel_panic_or_lockup_keywords_not_failure_proof",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "86e71368ff88f72e8088cc0976e191b0e8413a62a15fc36e27dd5338114f0b92",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "watchdog_related_not_trigger_proof",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "09ac282279caa4cf1ac0d0e2db69f3a220594f95fdd7079b90097c7a04bb6359",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "oom_kill",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "fbbf6f9d0ca4c4ad97fc26a490784b363f330e0145bdeb0ce7464a450cb57820",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "broad_GPU_reset_or_fault_keywords_not_failure_proof",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "085701b2fc14bb25533a0c936d7e15b1a7af697bff58b9a18577ccc8cf08a6a1",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-1",
+      "kind": "reboot_command_audit_match_not_requester_identity",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "4ed8d3af5381342673886e2a3e2377226f632458bf4b4924ffb3e3f66ac6796c",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "kernel_panic_failure",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "b7cfc8ac614d80fa857d6da27915594e447259fdfb00c5fe192ad15e837664af",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "kernel_lockup_or_oops_failure",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "22032157d2da8bfaabdccd08d803cc4307371ab8a41e75dfb867734eff4dbb3c",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "boot_kernel_command_line_not_failure",
+      "count": 3,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "7a5fc04b0f943e83811ae80fd137e0d5943b22f24b108ec6d3d0667966c23f68",
+      "by_boot": {
+        "122c333699f542508a794fc014354506": {
+          "count": 3,
+          "first_ns": 1791583572308489000,
+          "last_ns": 1791583572309274000
+        }
+      },
+      "first_utc": "2026-10-09T22:06:12.308489000Z",
+      "last_utc": "2026-10-09T22:06:12.309274000Z",
+      "filtered_record_digest_sha256": "bf69563fc2aa22e6f82c173f31aa8ec776a447ad88ea7dcbdcfd32704ed2a9f3",
+      "raw_line_hash_available": false,
+      "records": [
+        {
+          "hostname": "strix-4",
+          "kind": "boot_kernel_command_line_not_failure",
+          "at_ns": 1791583572308489000,
+          "at_utc": "2026-10-09T22:06:12.308489000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        },
+        {
+          "hostname": "strix-4",
+          "kind": "boot_kernel_command_line_not_failure",
+          "at_ns": 1791583572309263000,
+          "at_utc": "2026-10-09T22:06:12.309263000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        },
+        {
+          "hostname": "strix-4",
+          "kind": "boot_kernel_command_line_not_failure",
+          "at_ns": 1791583572309274000,
+          "at_utc": "2026-10-09T22:06:12.309274000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        }
+      ]
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "boot_watchdog_initialization_not_trigger",
+      "count": 3,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "7e09716d9263ee677bfcf13c9a29927d84211d2a24c2cd2cc4c77d798bc1e922",
+      "by_boot": {
+        "122c333699f542508a794fc014354506": {
+          "count": 3,
+          "first_ns": 1791583572308489000,
+          "last_ns": 1791583572309529000
+        }
+      },
+      "first_utc": "2026-10-09T22:06:12.308489000Z",
+      "last_utc": "2026-10-09T22:06:12.309529000Z",
+      "filtered_record_digest_sha256": "5a4bf676b107871a7290e6c16d206c1effeb81a9f3ab43f5a334155de8278523",
+      "raw_line_hash_available": false,
+      "records": [
+        {
+          "hostname": "strix-4",
+          "kind": "boot_watchdog_initialization_not_trigger",
+          "at_ns": 1791583572308489000,
+          "at_utc": "2026-10-09T22:06:12.308489000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        },
+        {
+          "hostname": "strix-4",
+          "kind": "boot_watchdog_initialization_not_trigger",
+          "at_ns": 1791583572309263000,
+          "at_utc": "2026-10-09T22:06:12.309263000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        },
+        {
+          "hostname": "strix-4",
+          "kind": "boot_watchdog_initialization_not_trigger",
+          "at_ns": 1791583572309529000,
+          "at_utc": "2026-10-09T22:06:12.309529000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        }
+      ]
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "GPU_reset_or_fault_specific",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "cfa20fe1d1615a4d98e63508a386a3abacd02459aac5e999e1d6fe9a0c14cf7f",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "orderly_shutdown_or_reboot",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "68bd9d2dd40798ac659da35999d524822d100bff096a2415a8fca51435f8a063",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "explicit_reboot_request",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "514a5a44eb865f9df18a1aec3d1490b639bc75217d35b3817eac29360d273eaa",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "power_key_pressed",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "06282ebcfab5f2785b93c5c52f58b3e4337cf920882fe75e543c912cb727873c",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "broad_kernel_panic_or_lockup_keywords_not_failure_proof",
+      "count": 2,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "a89f83e159cd84e27bc4ba72c326820010e6d9d418c8ab0e67e1ca1e82aa8260",
+      "by_boot": {
+        "122c333699f542508a794fc014354506": {
+          "count": 2,
+          "first_ns": 1791583572308489000,
+          "last_ns": 1791583572309263000
+        }
+      },
+      "first_utc": "2026-10-09T22:06:12.308489000Z",
+      "last_utc": "2026-10-09T22:06:12.309263000Z",
+      "filtered_record_digest_sha256": "534ecf8a3f87b466f905bfc5a1dd529048647e30ac3a5366449e106469e0bf65",
+      "raw_line_hash_available": false,
+      "records": [
+        {
+          "hostname": "strix-4",
+          "kind": "broad_kernel_panic_or_lockup_keywords_not_failure_proof",
+          "at_ns": 1791583572308489000,
+          "at_utc": "2026-10-09T22:06:12.308489000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        },
+        {
+          "hostname": "strix-4",
+          "kind": "broad_kernel_panic_or_lockup_keywords_not_failure_proof",
+          "at_ns": 1791583572309263000,
+          "at_utc": "2026-10-09T22:06:12.309263000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        }
+      ]
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "watchdog_related_not_trigger_proof",
+      "count": 3,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "dbd76b3bb95bd0766b0affc1135a60ea3c5f3e547a2fc4330cac95cd6c15434c",
+      "by_boot": {
+        "122c333699f542508a794fc014354506": {
+          "count": 3,
+          "first_ns": 1791583572308489000,
+          "last_ns": 1791583572309529000
+        }
+      },
+      "first_utc": "2026-10-09T22:06:12.308489000Z",
+      "last_utc": "2026-10-09T22:06:12.309529000Z",
+      "filtered_record_digest_sha256": "e282307707bd3b572b94f17e9ca665b17e5bdfec716db5c95b0b7a38c9909c8f",
+      "raw_line_hash_available": false,
+      "records": [
+        {
+          "hostname": "strix-4",
+          "kind": "watchdog_related_not_trigger_proof",
+          "at_ns": 1791583572308489000,
+          "at_utc": "2026-10-09T22:06:12.308489000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        },
+        {
+          "hostname": "strix-4",
+          "kind": "watchdog_related_not_trigger_proof",
+          "at_ns": 1791583572309263000,
+          "at_utc": "2026-10-09T22:06:12.309263000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        },
+        {
+          "hostname": "strix-4",
+          "kind": "watchdog_related_not_trigger_proof",
+          "at_ns": 1791583572309529000,
+          "at_utc": "2026-10-09T22:06:12.309529000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        }
+      ]
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "oom_kill",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "58748097b359395c25d36727c0e9ee02327f7195da9e54425fc2bad433f76937",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "broad_GPU_reset_or_fault_keywords_not_failure_proof",
+      "count": 1,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "8acda153005e51f66f6c2211d3ce0a3fa593218ca4a7299e3a21268e3ddae653",
+      "by_boot": {
+        "122c333699f542508a794fc014354506": {
+          "count": 1,
+          "first_ns": 1791583573678678000,
+          "last_ns": 1791583573678678000
+        }
+      },
+      "first_utc": "2026-10-09T22:06:13.678678000Z",
+      "last_utc": "2026-10-09T22:06:13.678678000Z",
+      "filtered_record_digest_sha256": "b0d9e3541cebcfdac103176300cb50b39721c2a0c7cd12788cbf9d6b28b9da8b",
+      "raw_line_hash_available": false,
+      "records": [
+        {
+          "hostname": "strix-4",
+          "kind": "broad_GPU_reset_or_fault_keywords_not_failure_proof",
+          "at_ns": 1791583573678678000,
+          "at_utc": "2026-10-09T22:06:13.678678000Z",
+          "boot_id": "122c333699f542508a794fc014354506"
+        }
+      ]
+    },
+    {
+      "hostname": "strix-4",
+      "kind": "reboot_command_audit_match_not_requester_identity",
+      "count": 0,
+      "query_limit": 5000,
+      "limit_reached": false,
+      "query_sha256": "80d44a0d861bc45361a32a9882ff667abc05f5144c8cfe1d70a695a2ef2ad153",
+      "by_boot": {},
+      "first_utc": null,
+      "last_utc": null,
+      "filtered_record_digest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_line_hash_available": false,
+      "records": []
+    }
+  ],
+  "redaction": "Log-server line_format fixed literal before network; local labels restricted to host/boot; only fixed types/timestamps/counts/hashes persisted. Digest hashes filtered metadata, not original log lines.",
+  "raw_journal_env_commandline_received_or_persisted": false,
+  "requester_identity": "UNASSIGNED_FROM_LOKI",
+  "cause": "UNASSIGNED_FROM_LOKI",
+  "scope_note": "Parent has separate-session reboot-command evidence; this receipt only assesses available central Loki records.",
+  "source_watchdog_settings": [
+    {
+      "path": "/mnt/Home/src/nixos-config/profiles/watchdog.nix",
+      "sha256": "2149509c95da3c1eb7f4761637f82341b2b2baf38c9c4172634ec277f2e605d5",
+      "line": 38,
+      "fixed_setting": "RuntimeWatchdogSec = lib.mkOptionDefault \"15s\";"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/machines/x86/strix-halo/default.nix",
+      "sha256": "4200da471713c91c8ed1f61e5a85db8914b3a2266491450d556f99a7dc9ac3a9",
+      "line": 189,
+      "fixed_setting": "RuntimeWatchdogSec = lib.mkForce \"60s\";"
+    }
+  ],
+  "actual_deployed_watchdog_setting": "UNKNOWN",
+  "limits": [
+    "Central-log cessation is not node journal cessation and does not identify a cause.",
+    "No matching available central records is not proof that local final records or an external reset did not occur.",
+    "Orderly shutdown, if later found, alone would not establish watchdog causation."
+  ],
+  "actions": {
+    "central_HTTP_GET_only": true,
+    "SSH_GPU_API_service_HID_actions": false
+  },
+  "broad_panic_matches_also_boot_command_line_count": 2,
+  "broad_panic_matches_not_boot_command_line_count": 0,
+  "specific_failure_matches_count": 0
+}
