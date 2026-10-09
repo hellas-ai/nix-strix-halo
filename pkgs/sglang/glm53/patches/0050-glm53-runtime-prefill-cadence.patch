@@ -1,0 +1,35 @@
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -5075,6 +5075,7 @@
+         args_allow_update = set(
+             [
+                 "pp_max_micro_batch_size",
++                "prefill_decode_interval",
+                 "speculative_accept_threshold_single",
+                 "speculative_accept_threshold_acc",
+                 "dspark_force_budget_frac",
+@@ -5086,6 +5087,14 @@
+         for k, v in server_args_dict.items():
+             if k not in args_allow_update:
+                 logging.warning(f"Updating {k} is not supported.")
++                if_success = False
++                break
++            elif k == "prefill_decode_interval" and (
++                type(v) is not int or v < 0 or not self.is_fully_idle()
++            ):
++                logging.warning(
++                    "prefill_decode_interval requires a non-negative integer and an idle scheduler."
++                )
+                 if_success = False
+                 break
+             elif k == "pp_max_micro_batch_size" and (
+@@ -5144,6 +5153,9 @@
+                 )
+             if remaining.pop("dspark_clear_info_records", None):
+                 self.draft_worker.clear_info_records()
++            if "prefill_decode_interval" in remaining:
++                self.prefill_decode_interval = remaining["prefill_decode_interval"]
++                self._prefill_decode_interval_remaining = 0
+             if remaining:
+                 get_context().override(source="update_server_args", **remaining)
+             logger.info(f"Config updated via context override: {remaining}")

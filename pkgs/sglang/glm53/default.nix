@@ -80,6 +80,7 @@ let
       ./patches/0043-glm53-sampled-draft-graph-tp.patch
       ./patches/0044-glm53-dflash-hip-sampling-tp.patch
       ./patches/0045-glm53-parallel-spec-final-sampling.patch
+      ./patches/0050-glm53-runtime-prefill-cadence.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
@@ -100,5 +101,7 @@ base.overrideAttrs (old: {
       "$out/bin/sglang-python" ${../v41/tests/msar-dispatch-cpu.py} "$out"
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
       "$out/bin/sglang-python" ${./tests/spec-sampling-cpu.py}
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${./tests/prefill-cadence-cpu.py}
   '';
 })
