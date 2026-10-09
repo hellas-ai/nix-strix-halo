@@ -1,22 +1,23 @@
 --- /dev/null
 +++ b/sglang/kernels/ops/moe/glm53_moe_wmma.py
-@@ -0,0 +1,244 @@
+@@ -0,0 +1,243 @@
 +"""Block-FP8 MoE GEMM for GLM-5.3-Flash prefill on gfx1151 (sglang-glm53-rocm patch 0016).
 +
 +gfx1151 (RDNA3.5) has WMMA for FP16/BF16 but no FP8 matrix instructions. SGLang's fused_moe_kernel widens both FP8
 +operands to FP16 inside the dot (widen_e4m3fn_to_fp16: subnormal and NaN handling through float converts and
 +selects), and Triton's AMD pipeline hoists that conversion past the LDS load into the WMMA operand layout, where RDNA3
 +duplicates every operand across the two half-waves and across warps. The shipped prefill config runs ~4,700 VALU
-+instructions per 8 WMMAs: the kernel is ~18x VALU-bound, which is the ~3 TFLOP/s measured (x-moe tune sweep).
++instructions per 8 WMMAs in that older profile, which measured ~3 TFLOP/s (x-moe tune sweep). Instruction counts
++identify conversion work; they do not establish the hardware roofline.
 +
 +This kernel keeps the maths and removes the conversion cost:
 +  * activations: the same per-token-group FP8 quantisation (scale = max(|x|, 1e-10) / 448 per 128 columns, identical
 +    expression), written as FP16 holding the exact e4m3 value (every e4m3 value is an FP16 value), so the inner loop
 +    loads A without converting it;
-+  * weights: e4m3 byte b -> FP16 bits (sext(b) << 7) & 0xbf80, which is exactly value * 2^-8 for normals and
-+    subnormals, with both NaN encodings preserved; the 2^8 is folded into the block scale. An opaque
++  * weights: signed e4m3 byte s -> FP16 bits ((s ^ ((s + 1) & 0x80)) << 7), exactly value * 2^-8 for finite
++    normals/subnormals and signed quiet NaNs for both NaN encodings. The 2^8 is folded into the block scale. An opaque
 +    identity asm pins the conversion to the coalesced load layout so it runs once per element before the LDS store;
-+  * K is consumed in 64- or 128-wide sub-blocks (WMMA operands stay in registers, no spills), and each 128x128
++  * K is consumed in 64- or 128-wide sub-blocks to limit live operands (some default tiles still spill); each 128x128
 +    block's partial sum is scaled by a_scale * b_scale with fused_moe_kernel's expression and WMMA chain order.
 +Individual products are exact, including subnormal weights (glm53-moe-wmma-special-check.py exhausts every finite
 +operand pair on the GPU). Accumulation/rounding can move a few ppm of outputs by one BF16 ulp; the kernel is not a
@@ -87,13 +88,11 @@
 +
 +@triton.jit
 +def _e4m3_bits_to_f16_div256(u):
-+    # u: uint8 e4m3fn bits. Sign-extended to 16 bits and shifted left by 7, the sign lands on bit 15, a copy of it on
-+    # bit 14 (cleared) and exponent/mantissa on bits 13..7: FP16 with value e4m3 * 2^-8, exact incl. subnormals.
++    # Sign extension supplies FP16's sign at bit 15 after the shift. Bit 14 is the copied byte sign XOR
++    # the incremented sign: it is set only at s=127/-1 (the two e4m3fn NaNs), and clear for every finite value.
++    # Bits 13..7 preserve the exponent/mantissa, giving the exact finite value / 256, including subnormals.
 +    s = u.to(tl.int8, bitcast=True).to(tl.int16)
-+    h = (s << 7) & -16512  # 0xbf80
-+    # e4m3fn reserves +/-0x7f for NaN. Preserve them instead of converting them to finite +/-480.
-+    # The finite construction gives +/-0x3f80 for those bytes; setting bit 14 makes it a signed quiet FP16 NaN.
-+    h = (h | tl.where((u & 0x7f) == 0x7f, 0x4000, 0)).to(tl.int16)
++    h = ((s ^ ((s + 1) & 0x80)) << 7).to(tl.int16)
 +    return h.to(tl.float16, bitcast=True)
 +
 +

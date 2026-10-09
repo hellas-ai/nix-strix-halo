@@ -4,9 +4,38 @@
 Run with the candidate runtime's sglang-python on an idle GPU under the campaign cluster lock.
 The single nonzero K coordinate isolates conversion and subnormal products from summation order.
 """
+import argparse
+import importlib.util
+import sys
+from pathlib import Path
 import torch
 
-from sglang.kernels.ops.moe import glm53_moe_wmma as mw
+p = argparse.ArgumentParser()
+p.add_argument("--cpu", action="store_true", help="prove all 256 integer half constructions without GPU access")
+p.add_argument("--module", type=Path, help="standalone candidate glm53_moe_wmma.py")
+args = p.parse_args()
+
+# Independent Torch e4m3 conversion is the reference for all finite values; NaN payloads may differ.
+u = torch.arange(256, dtype=torch.int16)
+s = u.to(torch.int8).to(torch.int16)
+h = ((s ^ ((s + 1) & 0x80)) << 7).to(torch.int16)
+actual_cpu = h.view(torch.float16)
+expected_cpu = u.to(torch.uint8).view(torch.float8_e4m3fn).to(torch.float16) / 256.0
+finite_cpu = ~torch.isnan(expected_cpu)
+assert torch.equal(h[finite_cpu], expected_cpu[finite_cpu].view(torch.int16))
+assert torch.equal(torch.isnan(actual_cpu), torch.isnan(expected_cpu))
+assert torch.equal(h & -32768, (u & 0x80) << 8)
+print("PASS: CPU all 256 scaled half bits, subnormals, signed zeros and both signed NaNs")
+if args.cpu:
+    raise SystemExit(0)
+
+if args.module:
+    spec = importlib.util.spec_from_file_location("glm53_moe_candidate", args.module)
+    mw = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mw
+    spec.loader.exec_module(mw)
+else:
+    from sglang.kernels.ops.moe import glm53_moe_wmma as mw
 
 dev = "cuda"
 fp8 = torch.float8_e4m3fn
