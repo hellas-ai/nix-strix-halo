@@ -1,0 +1,410 @@
+{
+  "status": "CPU_SOURCE_AUDIT_PASS",
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "assumed_settings": {
+    "SGLANG_GLM53_MOE_GROUPED": "1",
+    "SGLANG_GLM53_MOE_WMMA": "1",
+    "SGLANG_GLM53_WMMA_GEMV": "1",
+    "SGLANG_GLM53_WMMA_GEMV_MIN_ROWS": "1",
+    "SGLANG_GLM53_WMMA_GEMV_MAX_ROWS": "32",
+    "SGLANG_GLM53_WMMA_GEMV_TUNED": "1",
+    "SGLANG_GLM53_ROUTER_GEMV_MAX_ROWS": "32",
+    "SGLANG_GLM53_MOE_GEMV_MAX_ROWS": "16"
+  },
+  "gpu_numerical_correctness": "UNASSESSED",
+  "causal_claim": null,
+  "activation_quantization": "Same per-128-group E4M3FN quantization on audited non-shadow routes",
+  "selector_scope": "Dense selector is the residual FP8 route after BF16-shadow is disabled/ineligible; the eager shadow can preempt it.",
+  "quant_once_hip_ineligibility": [
+    {
+      "flag": false,
+      "result": [
+        false,
+        "env off"
+      ]
+    },
+    {
+      "flag": true,
+      "result": [
+        false,
+        "not CUDA"
+      ]
+    }
+  ],
+  "source_moe_sum_rounding_witness": {
+    "terms": [
+      1.0,
+      0.00390625,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "routed_scaling_factor": 2.5,
+    "rows_le_32_small_python_semantics": 2.5,
+    "rows_gt_32_large_triton_source_semantics": 2.515625,
+    "compiled_inductor_cast_preservation": "UNASSESSED",
+    "scope": "actual small-reduce Python body plus source-derived large-reduce scalar reference; not official GPU output"
+  },
+  "selectors": [
+    {
+      "rows": 1,
+      "moe_up": "per_slot_vector",
+      "moe_down": "grouped_wmma",
+      "dense_6144x4096": "small_wmma",
+      "router": "vector"
+    },
+    {
+      "rows": 4,
+      "moe_up": "per_slot_vector",
+      "moe_down": "grouped_wmma",
+      "dense_6144x4096": "small_wmma",
+      "router": "vector"
+    },
+    {
+      "rows": 8,
+      "moe_up": "per_slot_vector",
+      "moe_down": "grouped_wmma",
+      "dense_6144x4096": "small_wmma",
+      "router": "vector"
+    },
+    {
+      "rows": 9,
+      "moe_up": "per_slot_vector",
+      "moe_down": "grouped_wmma",
+      "dense_6144x4096": "small_wmma",
+      "router": "router_wmma"
+    },
+    {
+      "rows": 16,
+      "moe_up": "per_slot_vector",
+      "moe_down": "grouped_wmma",
+      "dense_6144x4096": "small_wmma",
+      "router": "router_wmma"
+    },
+    {
+      "rows": 17,
+      "moe_up": "prefill_wmma",
+      "moe_down": "prefill_wmma",
+      "dense_6144x4096": "small_wmma",
+      "router": "router_wmma"
+    },
+    {
+      "rows": 24,
+      "moe_up": "prefill_wmma",
+      "moe_down": "prefill_wmma",
+      "dense_6144x4096": "small_wmma",
+      "router": "router_wmma"
+    },
+    {
+      "rows": 32,
+      "moe_up": "prefill_wmma",
+      "moe_down": "prefill_wmma",
+      "dense_6144x4096": "small_wmma",
+      "router": "router_wmma"
+    },
+    {
+      "rows": 33,
+      "moe_up": "prefill_wmma",
+      "moe_down": "prefill_wmma",
+      "dense_6144x4096": "generic_or_shadow",
+      "router": "F.linear_fp32"
+    },
+    {
+      "rows": 1024,
+      "moe_up": "prefill_wmma",
+      "moe_down": "prefill_wmma",
+      "dense_6144x4096": "generic_or_shadow",
+      "router": "F.linear_fp32"
+    },
+    {
+      "rows": 4096,
+      "moe_up": "prefill_wmma",
+      "moe_down": "prefill_wmma",
+      "dense_6144x4096": "generic_or_shadow",
+      "router": "F.linear_fp32"
+    }
+  ],
+  "dense_tuned_policy": {
+    "(1024, 4096)": [
+      64,
+      8,
+      64,
+      4,
+      1
+    ],
+    "(2048, 4096)": [
+      64,
+      4,
+      64,
+      4,
+      1
+    ],
+    "(4096, 512)": [
+      64,
+      1,
+      64,
+      4,
+      1
+    ],
+    "(4096, 1536)": [
+      64,
+      1,
+      64,
+      4,
+      1
+    ],
+    "(4096, 3072)": [
+      64,
+      2,
+      64,
+      4,
+      1
+    ],
+    "(4096, 4096)": [
+      64,
+      2,
+      64,
+      4,
+      1
+    ],
+    "(6144, 4096)": [
+      32,
+      1,
+      64,
+      4,
+      1
+    ]
+  },
+  "synthetic_source_rotation_witness": {
+    "terms": [
+      1.0,
+      2.9802322387695312e-08,
+      -1.0,
+      2.9802322387695312e-08
+    ],
+    "results": [
+      {
+        "pid_n": 0,
+        "source_generated_order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fp32": 2.9802322387695312e-08,
+        "bf16": 2.9802322387695312e-08
+      },
+      {
+        "pid_n": 1,
+        "source_generated_order": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "fp32": 0.0,
+        "bf16": 0.0
+      }
+    ],
+    "scope": "source-derived FP32 summation-order illustration, not official weights or GPU arithmetic"
+  },
+  "source_evidence": [
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "line": 12,
+      "anchor": "_GLM53_MOE_GEMV_MAX_ROWS ="
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "line": 802,
+      "anchor": "def _gfx1151_fp8_moe_gemv("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "line": 858,
+      "anchor": "        acc += dot * (scale_a * scale_b)"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "line": 945,
+      "anchor": "            a16, A_scale = _glm53_moe_wmma.quant_widen(A.contiguous())"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/glm53_moe_grouped.py",
+      "sha256": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+      "line": 51,
+      "anchor": "def shape_min_rows("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/glm53_moe_grouped.py",
+      "sha256": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+      "line": 154,
+      "anchor": "                b = split * KB_S +"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/glm53_moe_grouped.py",
+      "sha256": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+      "line": 169,
+      "anchor": "                acc += part * (sx[:, None] * 65536.0) * sw[None, :]"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/glm53_moe_wmma.py",
+      "sha256": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7",
+      "line": 97,
+      "anchor": "def _quant_widen_kernel("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/glm53_moe_wmma.py",
+      "sha256": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7",
+      "line": 171,
+      "anchor": "        acc += d * (a_s[:, None] * b_s[None, :] * 256.0)"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_kernel.py",
+      "sha256": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+      "line": 164,
+      "anchor": "def _per_token_group_quant_8bit("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_kernel.py",
+      "sha256": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+      "line": 125,
+      "anchor": "def is_fp8_fnuz("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_kernel.py",
+      "sha256": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+      "line": 949,
+      "anchor": "def _w8a8_block_fp8_matmul("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_kernel.py",
+      "sha256": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+      "line": 1596,
+      "anchor": "            acc += dot * scale_a * scale_b"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_kernel.py",
+      "sha256": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+      "line": 1608,
+      "anchor": "def w8a8_block_fp8_matmul_triton("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/gemm/glm53_wmma_gemv.py",
+      "sha256": "baa815b16f91578f376214fccae196dadeff74d097ce5e7636d2b7c1d968fa33",
+      "line": 34,
+      "anchor": "POLICY = {"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/gemm/glm53_wmma_gemv.py",
+      "sha256": "baa815b16f91578f376214fccae196dadeff74d097ce5e7636d2b7c1d968fa33",
+      "line": 165,
+      "anchor": "        k0 = k_begin +"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/gemm/glm53_wmma_gemv.py",
+      "sha256": "baa815b16f91578f376214fccae196dadeff74d097ce5e7636d2b7c1d968fa33",
+      "line": 181,
+      "anchor": "        acc += part * (sx[:, None] * 65536.0) * sw[None, :]"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/gemm/glm53_router_gemv.py",
+      "sha256": "f5090938d3894987dc3fdebdcfd7a20919b2f5a728b6d27e86eba7a8d84f706d",
+      "line": 43,
+      "anchor": "def _skinny_gemv_kernel("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/gemm/glm53_router_gemv.py",
+      "sha256": "f5090938d3894987dc3fdebdcfd7a20919b2f5a728b6d27e86eba7a8d84f706d",
+      "line": 70,
+      "anchor": "def _router_wmma_partial("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/models/deepseek_v2.py",
+      "sha256": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+      "line": 537,
+      "anchor": "                    w16 = self.weight.detach().to(torch.bfloat16).contiguous()"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/models/deepseek_v2.py",
+      "sha256": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+      "line": 541,
+      "anchor": "            return F.linear(hidden_states.float(), self.weight)"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/models/deepseek_v2.py",
+      "sha256": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+      "line": 1561,
+      "anchor": "            return False, \"not CUDA\""
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/quantization/fp8_utils.py",
+      "sha256": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+      "line": 1334,
+      "anchor": "            input_2d, block_size[1], column_major_scales=False"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py",
+      "sha256": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f",
+      "line": 484,
+      "anchor": "        and num_tokens > _GLM53_MOE_GEMV_MAX_ROWS"
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py",
+      "sha256": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f",
+      "line": 136,
+      "anchor": "def _use_moe_sum_reduce_torch_compile("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py",
+      "sha256": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f",
+      "line": 379,
+      "anchor": "def moe_sum_reduce_torch_compile("
+    },
+    {
+      "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "line": 1456,
+      "anchor": "    accumulator *= routed_scaling_factor"
+    }
+  ],
+  "router_checkpoint_header_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/router-checkpoint-header-cpu.json",
+    "sha256": "e5f43bbae7b85123a9913197a2e079ac64f03c94d1ee35901dc3bc3b3da17f34"
+  },
+  "model_config_receipt": {
+    "path": "/models/GLM-5.3-Flash-FP8/config.json",
+    "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "fields": {
+      "model_type": "glm5_next_text",
+      "moe_router_dtype": "float32",
+      "routed_scaling_factor": 2.5,
+      "swiglu_limit": 10.0,
+      "num_experts_per_tok": 8
+    }
+  },
+  "controls": {
+    "SGLANG_GLM53_ROUTER_GEMV=0": "all router rows use original FP32 F.linear",
+    "SGLANG_GLM53_MOE_GROUPED=0": "small-row down changes from grouped WMMA to existing per-slot vector; FP8 quant unchanged",
+    "SGLANG_GLM53_MOE_WMMA=0": "large-row MoE changes to generic block-FP8; small-row GEMV/grouped unchanged",
+    "SGLANG_GLM53_WMMA_GEMV_TUNED=0": "restores original K splits/KSUB/order for small-row dense WMMA; quant unchanged",
+    "SGLANG_GLM53_WMMA_GEMV=0": "small dense WMMA disabled; C1 vector and C2+ generic arithmetic differ, so not a complete prefill/decode equivalence control"
+  },
+  "limits": [
+    "Different FP32 reduction association is expected and is not an observed defect.",
+    "The small/large MoE sum Python/Triton rounding difference still needs emitted Inductor code inspection or matched GPU qualification.",
+    "GPU emitter/FMA details and the current numerical discrepancy are not qualified by these CPU references.",
+    "Dense shadow remains a separate known quantization confound owned by prefill agent."
+  ],
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/glm53-projection-arithmetic-audit",
+  "report_sha256": "1b6b23d6c34886386bb20987c1500808ea541d56cc5fab3c1046c827e5a7d2d4",
+  "analysis_sha256": "45b7b67d7e39426a35bad3d1fd8a151e8e58c593baa084410b04d3891ead9363",
+  "root_source_hashes_verified": true
+}

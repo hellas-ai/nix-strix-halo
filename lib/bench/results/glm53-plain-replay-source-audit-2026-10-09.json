@@ -1,0 +1,923 @@
+{
+  "status": "SOURCE_AND_LOCAL_EVIDENCE_AUDITED_CAUSE_UNASSIGNED",
+  "gpu_initialized": false,
+  "api_ssh_services_used": false,
+  "input_files": {
+    "runs/codex-nextn-quality-v1/plain/scores.json": "4383ba7aa80b5ed4bc96bb9d5867cfdbf905d8c144b82e73b479386663a4c1ab",
+    "runs/codex-nextn-quality-v1/plain/score-self-replay.json": "865063396b2bf38f726b3c725eac365ace263a193e2e950f65a43382064f769d",
+    "runs/codex-nextn-quality-v1/plain/full.json": "fb1c7edefaf4f1a2202993165257d3986dad64657422905564cfdf537848e3ac",
+    "runs/codex-nextn-quality-v1/plain/full-self-replay.json": "b89097b520985c2b47a711bf45b9dea85567da79f5a6e34096659ae1886a8181",
+    "runs/codex-nextn-quality-v1/plain-arm/expected-env.json": "5dc83597a932f602371726b700ba845317e39b1bfda5595f4fa0b4b6c7d1d94a",
+    "codex/quality-arm-v3/src/lib/bench/glm53-generated-prefix-check.py": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a"
+  },
+  "source_inventory": {
+    "srt/managers/scheduler.py": {
+      "sha256": "e9c4b436f08649a5e4254f7b4f9fed56cb1ecd277ead28cbce42a337c1ab87e8",
+      "excerpts": [
+        {
+          "start_line": 486,
+          "end_line": 488,
+          "text": "        self.enable_overlap = (\n            not get_schedule().disable_overlap_schedule and not use_mlx()\n        )"
+        },
+        {
+          "start_line": 1925,
+          "end_line": 1955,
+          "text": "        elif (is_cuda() or _is_hip) and (self.enable_overlap or self.ps.pp_size > 1):\n            # CUDA/HIP streams come from a fixed round-robin pool. Redraw if this\n            # stream aliases forward_stream, which would eliminate scheduler\n            # overlap. Only CUDA/HIP streams expose a ``cuda_stream`` handle;\n            # other accelerators (e.g. NPU/XPU) skip the alias check.\n            _redraws = 0\n            while (\n                self.schedule_stream.cuda_stream == self.forward_stream.cuda_stream\n                and _redraws < 64\n            ):\n                self.schedule_stream = self.device_module.Stream(priority=0)\n                _redraws += 1\n        # The global WAR barrier fences the scheduler's next shared-buffer write\n        # on the previous forward's read of the unified memory pool.\n        self._war_barrier_enabled = is_cuda() or envs.SGLANG_ENABLE_WAR_BARRIER.get()\n        with self.device_module.StreamContext(self.schedule_stream):\n            self.metrics_reporter.start_scheduler_time_accounting()\n            dispatch_event_loop(self)\n\n    def _apply_war_barrier(self):\n        # WAR: keep later schedule_stream writes behind this forward's shared reads.\n        # Clearing matters: a phase that skips the publish then falls back to coarse.\n        if not self._war_barrier_enabled:\n            return\n        runner = self.model_worker.last_shared_read_runner\n        ev = runner.shared_read_done_event\n        runner.shared_read_done_event = None\n        if ev is not None and not envs.SGLANG_FORCE_COARSE_WAR_BARRIER.get():\n            self.schedule_stream.wait_event(ev)\n        else:\n            self.schedule_stream.wait_stream(self.forward_stream)"
+        },
+        {
+          "start_line": 2003,
+          "end_line": 2061,
+          "text": "\n        while True:\n            if self.gracefully_exit:\n                break\n\n            # Receive requests\n            self.ingest_requests()\n            if self._engine_paused:\n                self._record_scheduler_state_for_paused_engine()\n                continue\n\n            # Get the next batch to run\n            plan = self.get_next_batch_to_run(\n                running_batch=self.running_batch, last_batch=self.last_batch\n            )\n            self.running_batch = plan.running_batch\n            batch = plan.batch_to_run\n            self.cur_batch_for_debug = batch\n            disable_overlap_for_batch = self.is_disable_overlap_for_batch(\n                batch, last_batch=self.last_batch\n            )\n\n            # If we do not need to overlap the current batch with the last batch,\n            # we can process the last batch immediately.\n            if disable_overlap_for_batch:\n                pop_and_process()\n                # Opportunistic flush at the disable_overlap sync boundary:\n                # forward_stream is idle (prev forward drained, next not launched),\n                # so `_flush`'s non-urgent guard compacts freely. Sync-free, best-effort.\n                if self.enable_unified_memory:\n                    try:\n                        self.token_to_kv_pool_allocator.flush_opportunistic()\n                    except Exception:\n                        pass\n\n            # Launch the current batch\n            if batch:\n                batch_result = self.run_batch(batch)\n                # Fence result processing behind this forward's shared reads.\n                self._apply_war_barrier()\n                self.result_queue.append((batch.copy(), batch_result))\n            else:\n                batch_result = None\n                self._sched_idled = True\n\n            # Process the last batch\n            if self.last_batch:\n                if not disable_overlap_for_batch:\n                    pop_and_process()\n            elif batch is None:\n                # When the server is idle, do self-check and re-init some states\n                self.on_idle()\n\n            # Run sample of the current batch\n            # It depends on the result of the last batch (e.g., grammar), so we run it after the last batch is processed.\n            if self.is_generation:\n                self.launch_batch_sample_if_needed(batch_result, batch)\n\n            # Update last_batch"
+        },
+        {
+          "start_line": 4358,
+          "end_line": 4371,
+          "text": "            if self.enable_overlap:\n                # Self-gates on batch.spec_info.future_indices; non-spec_v2\n                # no-ops (ForwardBatch.init_new lazily computes the sum).\n                self.future_map.resolve_seq_lens_cpu(batch)\n                if self._confidence_budget_prepare is not None:\n                    self._confidence_budget_prepare(batch, self.future_map)\n\n                with self.forward_stream_ctx:\n                    self.forward_stream.wait_stream(self.schedule_stream)\n                    # resolve consumes SB staging (prefill_input_ids_cpu /\n                    # mix_running_indices). Run OUTSIDE isolation so the\n                    # snapshot captures the post-consume state \u2014 restoring\n                    # post-forward must not un-consume staging.\n                    resolve_forward_inputs(batch, self.future_map)"
+        },
+        {
+          "start_line": 4421,
+          "end_line": 4444,
+          "text": "                        batch_result.copy_done = self.device_module.Event()\n                        if batch_result.delay_sample_func is None:\n                            self._relay_forward_payload(\n                                batch, future_indices, batch_result\n                            )\n                            if _is_hip:\n                                # Cross-stream sync costs more than the tiny D2H it\n                                # overlaps.\n                                batch_result.copy_to_cpu(\n                                    return_logprob=batch.return_logprob,\n                                    return_hidden_states=batch.return_hidden_states,\n                                )\n                            else:\n                                # Result D2H on copy_stream overlaps the next forward\n                                # instead of serializing on forward_stream; it's a leaf\n                                # gated by copy_done, so nothing on forward_stream waits.\n                                self.copy_stream.wait_stream(self.forward_stream)\n                                with self.copy_stream_ctx:\n                                    batch_result.copy_to_cpu(\n                                        return_logprob=batch.return_logprob,\n                                        return_hidden_states=batch.return_hidden_states,\n                                    )\n                        else:\n                            batch_result.future_indices = future_indices"
+        }
+      ]
+    },
+    "srt/managers/scheduler_components/batch_result_processor.py": {
+      "sha256": "ee4d4a595f769c7063e964b43a033dbe85db14c06ed1df909b2e59a304d65ba2",
+      "excerpts": [
+        {
+          "start_line": 258,
+          "end_line": 268,
+          "text": "    def process_batch_result_prefill(\n        self,\n        batch: ScheduleBatch,\n        result: Union[GenerationBatchResult, EmbeddingBatchResult],\n    ):\n        skip_stream_req = None\n        self.token_to_kv_pool_allocator.free_group_begin()\n\n        if self.is_generation:\n            if result.copy_done is not None:\n                result.copy_done.synchronize()"
+        },
+        {
+          "start_line": 371,
+          "end_line": 384,
+          "text": "                    ):\n                        req.kv.kv_committed_len += 1\n                    if req.finished():\n                        if sampling_mask_finish_reason is None:\n                            self._maybe_collect_routed_experts(req)\n                            self._maybe_collect_indexer_topk(req)\n                        release_kv_cache(\n                            req,\n                            self.tree_cache,\n                            is_insert=sampling_mask_finish_reason is None,\n                        )\n                        req.time_stats.set_completion_time()\n                    elif not batch.decoding_reqs or req not in batch.decoding_reqs:\n                        maybe_cache_unfinished_req(req, self.tree_cache)"
+        },
+        {
+          "start_line": 925,
+          "end_line": 931,
+          "text": "    def process_batch_result_decode(\n        self,\n        batch: ScheduleBatch,\n        result: GenerationBatchResult,\n    ):\n        if result.copy_done is not None:\n            result.copy_done.synchronize()"
+        }
+      ]
+    },
+    "srt/managers/utils.py": {
+      "sha256": "4d4de1f3ad96e44150deb62467d9fc9aaedd3d0b20ce940319fac25a4e50a0ec",
+      "excerpts": [
+        {
+          "start_line": 184,
+          "end_line": 197,
+          "text": "        )\n        for holder in (\n            sampling_mask_output,\n            self.routed_experts_output,\n            self.indexer_topk_output,\n            self.expert_distribution_metrics,\n        ):\n            if holder is not None:\n                holder.map_device_tensors(_async_d2h)\n\n        self.copy_auxiliary_output_to_cpu()\n\n        self.copy_done.record()\n"
+        }
+      ]
+    },
+    "srt/utils/common.py": {
+      "sha256": "52eedc9338c5d2565434d265858b5d47bcc67156d38353a5b218e91df7620e45",
+      "excerpts": [
+        {
+          "start_line": 155,
+          "end_line": 158,
+          "text": "@lru_cache(maxsize=1)\ndef is_cuda():\n    return torch.cuda.is_available() and torch.version.cuda is not None\n"
+        }
+      ]
+    },
+    "srt/environ.py": {
+      "sha256": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8",
+      "excerpts": [
+        {
+          "start_line": 640,
+          "end_line": 644,
+          "text": "    # Force-enable the WAR (write-after-read) barrier for the overlap scheduler\n    # even when is_cuda() is False (e.g. AMD/ROCm). On CUDA the barrier is\n    # already enabled regardless of this flag (see start_event_loop).\n    SGLANG_ENABLE_WAR_BARRIER = EnvBool(False)\n    # Force the WAR barrier to wait for the whole forward instead of the"
+        }
+      ]
+    },
+    "srt/mem_cache/unified_cache/components/mamba.py": {
+      "sha256": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+      "excerpts": [
+        {
+          "start_line": 187,
+          "end_line": 219,
+          "text": "        return result._replace(mamba_branching_seqlen=branching_seqlen)\n\n    def finalize_match_result_in_cache(\n        self, params: MatchPrefixParams, result: MatchResult\n    ) -> MatchResult:\n        # Copy-on-write the matched device mamba state into a per-request slot.\n        if not params.cow_mamba:\n            return result\n        src_index = self.tree_core.get_component_device_value(\n            result.best_match_node, self.component_type\n        )\n        if src_index is None:\n            return result\n        req = params.req\n        assert req is not None\n        if not req.kv.holds_mamba:\n            dst_index = self.cache.req_to_token_pool.mamba_allocator.alloc(1)\n            if dst_index is None:\n                # Pin the window via inc/dec_lock_ref so evict's SWA release\n                # stops at this request's window boundary instead of walking to\n                # root and over-decrementing locks held by other requests.\n                lock_result = self.cache.inc_lock_ref(result.best_match_node)\n                self.cache.evict_for_alloc(EvictParams(num_tokens=0, mamba_num=1))\n                dst_index = self.cache.req_to_token_pool.mamba_allocator.alloc(1)\n                self.cache.dec_lock_ref(\n                    result.best_match_node, lock_result.to_dec_params()\n                )\n                assert dst_index is not None, \"Can not alloc mamba cache\"\n            req.kv.mamba_pool_idx = dst_index[0]\n        req.kv.mamba_cow_src_index = src_index\n        req.kv.mamba_needs_clear = False\n        return result\n"
+        },
+        {
+          "start_line": 552,
+          "end_line": 576,
+          "text": "        if glm53_cache_depth_diagnostic.ENABLED:\n            glm53_cache_depth_diagnostic.emit(\n                self.cache, req, stage=\"before_mamba_prepare\", finished=is_finished,\n                available_raw_token_count=token_ids_len,\n                effective_cache_depth=cache_len or 0,\n                raw_key_token_count=min(token_ids_len, cache_len or 0),\n            )\n\n        if is_finished:\n            if cache_len is None:\n                cache_len = 0\n            if self.cache.enable_mamba_extra_buffer:\n                keep_idx = self.cache.req_to_token_pool.get_mamba_ping_pong_keep_idx(\n                    req\n                )\n                active_value = (\n                    req.kv.mamba_ping_pong_track_buffer[keep_idx].unsqueeze(-1).clone()\n                )\n            else:\n                active_value = req.kv.mamba_pool_idx.unsqueeze(-1).clone()\n            if self.int8_ckpt_pool is not None:\n                insert_params.mamba_value = self._commit_int8_checkpoint(active_value)\n            else:\n                insert_params.mamba_value = active_value\n            return cache_len"
+        },
+        {
+          "start_line": 595,
+          "end_line": 616,
+          "text": "            elif self.cache.enable_mamba_extra_buffer:\n                new_slot = self._alloc_mamba_slot()\n                mamba_value_donated = (\n                    self.cache.req_to_token_pool.donate_mamba_ping_pong_slot(\n                        req, new_slot\n                    )\n                )\n            else:\n                mamba_value_donated = self._alloc_mamba_slot()\n                # mamba_pool is a pure PHYSICAL store; translate both slot ids\n                # virtual->physical (identity for the non-unified memory pool) first.\n                translate = self.cache.req_to_token_pool.translate_mamba_indices\n                self.cache.req_to_token_pool.mamba_pool.copy_from(\n                    translate(req.kv.mamba_pool_idx.unsqueeze(0)),\n                    translate(mamba_value_donated),\n                )\n            insert_params.mamba_value = mamba_value_donated\n            return cache_len\n\n    def cleanup_after_caching_req(\n        self,\n        req: Req,"
+        }
+      ]
+    },
+    "srt/mem_cache/memory_pool.py": {
+      "sha256": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+      "excerpts": [
+        {
+          "start_line": 1020,
+          "end_line": 1063,
+          "text": "    def copy_from(self, src_indices: torch.Tensor, dst_indices: torch.Tensor):\n        \"\"\"Clone mamba state (conv + temporal) from src slots into dst slots.\n\n        ReplaySSM invariant: the SOURCE must be a fully-flushed checkpoint\n        (``write_pos[src] == 0``). Only ``temporal`` is copied, not the ring, so\n        an un-flushed source would drop its last ``write_pos`` updates. Callers\n        comply: COW copies radix checkpoints; ``cache_unfinished_req`` copies an\n        active slot only during prefill (ring empty); ``cache_finished_req``\n        caps the donate to the last flush boundary. The dst cursor is reset to 0\n        (the copied checkpoint has no pending ring entries).\n        \"\"\"\n        if self.replayssm_write_pos is not None and self.debug_memory_pool:\n            # Debug-only (syncs): catch any copy of an active, un-flushed slot.\n            src_wp = self.replayssm_write_pos[src_indices]\n            assert bool((src_wp == 0).all().item()), (\n                \"copy_from requires a fully-flushed ReplaySSM source \"\n                f\"(write_pos==0), got {src_wp.tolist()} for src \"\n                f\"{src_indices.tolist()}\"\n            )\n        if self._should_fuse_slot_ops():\n            from sglang.srt.mem_cache.mamba_slot_fused import fused_copy_conv_slots\n\n            if envs.SGLANG_DEBUG_MEMORY_POOL.get():\n                overlap = set(src_indices.tolist()) & set(dst_indices.tolist())\n                assert not overlap, (\n                    \"fused copy_from requires disjoint src/dst slots; \"\n                    f\"overlap={sorted(overlap)}\"\n                )\n            fused_copy_conv_slots(self._conv_slot_desc, src_indices, dst_indices)\n            temporal = self.mamba_cache.temporal\n            if temporal.numel() > 0:\n                temporal[:, dst_indices] = temporal[:, src_indices]\n        else:\n            for i in range(len(self.mamba_cache.conv)):\n                self.mamba_cache.conv[i][:, dst_indices] = self.mamba_cache.conv[i][\n                    :, src_indices\n                ]\n            self.mamba_cache.temporal[:, dst_indices] = self.mamba_cache.temporal[\n                :, src_indices\n            ]\n        if self.replayssm_write_pos is not None:\n            self.replayssm_write_pos[dst_indices] = 0\n        for sibling in self._slot_siblings:\n            sibling.copy_slots(src_indices, dst_indices)"
+        },
+        {
+          "start_line": 1428,
+          "end_line": 1480,
+          "text": "        spec_write_pos = getattr(self.mamba_pool, \"replayssm_spec_write_pos\", None)\n        if spec_write_pos is not None:\n            fresh_indices = [\n                idx for idx, fresh in zip(select_index, fresh_req_rows) if fresh\n            ]\n            if fresh_indices:\n                spec_write_pos[fresh_indices] = 0\n                self.mamba_pool.replayssm_cache_base[fresh_indices] = 0\n                self.mamba_pool.replayssm_is_flush[fresh_indices] = 0\n\n        mamba_indices: list[torch.Tensor] = []\n        mamba_ping_pong_track_buffers: list[torch.Tensor] = []\n        for req in reqs:\n            if req.kv.holds_mamba:  # for radix cache / continuing chunked\n                pass\n            else:\n                mid = self.mamba_allocator.alloc(1)\n                assert mid is not None, (\n                    f\"Not enough space for mamba cache, try to increase --mamba-full-memory-ratio or --max-mamba-cache-size. {mid=}, {self.mamba_pool.size=}, {self.mamba_allocator.available_size()=}, {len(reqs)=}\"\n                )\n                req.kv.mamba_pool_idx = mid[0]\n                req.kv.mamba_needs_clear = True\n                # GDN ReplaySSM: a freshly (re)assigned slot starts an empty\n                # ring. write_pos=0 means \"ring empty\", so the decode kernel\n                # ignores ring contents and reads only the checkpoint state\n                # (the post-prefill state that prefill wrote into this slot).\n                if self.mamba_pool.replayssm_write_pos is not None:\n                    self.mamba_pool.replayssm_write_pos[req.kv.mamba_pool_idx] = 0\n            mamba_indices.append(req.kv.mamba_pool_idx)\n            if self.enable_mamba_extra_buffer:\n                if req.kv.mamba_ping_pong_track_buffer is None:\n                    self._alloc_ping_pong_buffer(req)\n                mamba_ping_pong_track_buffers.append(\n                    req.kv.mamba_ping_pong_track_buffer\n                )\n        assert len(select_index) == len(mamba_indices), (\n            \"Not enough space for mamba cache, try to increase --mamba-full-memory-ratio or --max-mamba-cache-size.\"\n        )\n        if self.enable_mamba_extra_buffer:\n            assert len(select_index) == len(mamba_ping_pong_track_buffers), (\n                \"Not enough space for mamba ping pong idx, try to increase --mamba-full-memory-ratio.\"\n            )\n        mamba_index_tensor = torch.stack(mamba_indices).to(dtype=torch.int32)\n        self.req_index_to_mamba_index_mapping[select_index] = mamba_index_tensor\n        if self.enable_mamba_extra_buffer:\n            ping_pong_tensor = torch.stack(mamba_ping_pong_track_buffers)\n            self.req_index_to_mamba_ping_pong_track_buffer_mapping[select_index] = (\n                ping_pong_tensor\n            )\n        return select_index\n\n    def get_mamba_indices(self, req_indices: torch.Tensor) -> torch.Tensor:\n        return self.req_index_to_mamba_index_mapping[req_indices]"
+        },
+        {
+          "start_line": 1616,
+          "end_line": 1650,
+          "text": "    def set_mamba_ping_pong_slot(self, req: Req, idx: int, value):\n        \"\"\"Update a ping-pong slot value and sync the device-side mapping.\n\n        The req holds the authoritative buffer; this keeps the\n        req_index_to_mamba_ping_pong_track_buffer_mapping in sync so that\n        set_mamba_track_indices_from_reqs reads correct slot indices.\n        \"\"\"\n        req.kv.mamba_ping_pong_track_buffer[idx] = value\n        self.req_index_to_mamba_ping_pong_track_buffer_mapping[req.kv.req_pool_idx] = (\n            req.kv.mamba_ping_pong_track_buffer\n        )\n\n    def donate_mamba_ping_pong_slot(\n        self, req: Req, new_slot: torch.Tensor\n    ) -> torch.Tensor:\n        \"\"\"Donate the tracked-state ping-pong slot to the radix cache.\n\n        Returns the old slot index (shape [1]) for cache insertion and\n        replaces it with new_slot so the request can continue tracking.\n        \"\"\"\n        donate_idx = self.get_mamba_ping_pong_keep_idx(req)\n        mamba_value_donated = (\n            req.kv.mamba_ping_pong_track_buffer[donate_idx].unsqueeze(-1).clone()\n        )\n        if _MAMBA_DEBUG_ASSERTS:\n            # .item() forces a cudaStreamSynchronize; only pay it when debugging.\n            assert mamba_value_donated.item() != -1, (\n                f\"Donated mamba slot is -1: donate_idx={donate_idx}, \"\n                f\"buf={req.kv.mamba_ping_pong_track_buffer.tolist()}, \"\n                f\"next_track_idx={req.kv.mamba_next_track_idx}, \"\n                f\"rid={req.rid}\"\n            )\n        self.set_mamba_ping_pong_slot(req, donate_idx, new_slot[0])\n        return mamba_value_donated\n"
+        }
+      ]
+    },
+    "srt/layers/attention/hybrid_linear_attn_backend.py": {
+      "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+      "excerpts": [
+        {
+          "start_line": 304,
+          "end_line": 322,
+          "text": "    def init_forward_metadata_out_graph(\n        self,\n        forward_batch: ForwardBatch,\n        in_capture: bool = False,\n    ):\n        self.forward_metadata = self._replay_metadata(\n            forward_batch.batch_size,\n            forward_batch.req_pool_indices,\n            forward_batch.forward_mode,\n            forward_batch.spec_info,\n            forward_batch.seq_lens_cpu if not in_capture else None,\n            num_padding=(\n                0 if in_capture else getattr(forward_batch, \"num_padding\", None)\n            ),\n            in_capture=in_capture,\n            mamba_track_indices=getattr(forward_batch, \"mamba_track_indices\", None),\n        )\n\n    def init_forward_metadata(self, forward_batch: ForwardBatch):"
+        },
+        {
+          "start_line": 654,
+          "end_line": 680,
+          "text": "                num_padding = torch.count_nonzero(\n                    seq_lens_cpu == self._graph_seq_len_fill_value\n                )\n        num_padding = int(num_padding)\n        if self._fused_state_indices_ok and self.replayssm_write_pos_list is None:\n            # Single-launch fast path: mapping gather + padding sentinel + store\n            # into the static buffer, plus zeroing padded req_pool_indices rows \u2014\n            # bit-identical to the reference chain below.\n            mamba_indices = fused_replay_state_indices(\n                req_pool_indices=req_pool_indices,\n                mamba_index_mapping=self.req_to_token_pool.req_index_to_mamba_index_mapping,\n                out_state_indices=self.state_indices_list[bs - 1],\n                valid_bs=bs - int(num_padding),\n                total_bs=bs,\n                v2p=self.req_to_token_pool.mamba_v2p_table,\n            )\n        else:\n            # Make sure forward metadata is correctly handled for padding reqs\n            req_pool_indices[bs - num_padding :] = 0\n            mamba_indices = self.req_to_token_pool.get_mamba_indices(req_pool_indices)\n            # Translate using the LIVE v2p table BEFORE the padding sentinel below;\n            # captured Mamba kernels read state_indices_list as PHYSICAL ids.\n            mamba_indices = self._translate_mamba_indices(mamba_indices)\n            mamba_indices[bs - num_padding :] = -1\n            self.state_indices_list[bs - 1][: len(mamba_indices)].copy_(mamba_indices)\n        if _validate_mamba_replay_state_indices and not in_capture:\n            # This pre-replay diagnostic intentionally syncs to reject malformed"
+        },
+        {
+          "start_line": 911,
+          "end_line": 951,
+          "text": "    def _track_mamba_state_extend(\n        self,\n        forward_batch: ForwardBatch,\n        h: Optional[torch.Tensor],\n        ssm_states: torch.Tensor,\n        forward_metadata: ForwardMetadata,\n        track_states: Optional[torch.Tensor] = None,\n        *,\n        h_track_buf: Optional[torch.Tensor] = None,\n    ):\n        \"\"\"Copy extend SSM state at the last chunk boundary to track slots (source\n        depends on chunk alignment; see `_init_track_ssm_indices`).\n\n        Unaligned rows read the fp32 ``h_track_buf`` snapshot written in-kernel\n        when given (its rows follow the batch, selected by the integer index\n        ``track_ssm_h_batch_src`` \u2014 a boolean mask would nonzero() and sync the\n        stream once per layer); otherwise they fall back to the per-chunk\n        states ``h`` (already rounded to the activation dtype).\"\"\"\n        if forward_metadata.has_mamba_track_mask:\n            # Triton always returns h; FlashInfer returns it only when checkpoints\n            # were requested. Aligned-only tracking reads the final state below.\n            if forward_metadata.track_ssm_h_src.numel() > 0:\n                if h_track_buf is not None:\n                    ssm_states[forward_metadata.track_ssm_h_dst] = h_track_buf[\n                        forward_metadata.track_ssm_h_batch_src\n                    ].to(ssm_states.dtype, copy=False)\n                else:\n                    assert h is not None\n                    h = h.squeeze(0)\n                    ssm_states[forward_metadata.track_ssm_h_dst] = h[\n                        forward_metadata.track_ssm_h_src\n                    ].to(ssm_states.dtype, copy=False)\n            if (\n                forward_metadata.track_ssm_recompute_dst is not None\n                and forward_metadata.track_ssm_recompute_dst.numel() > 0\n            ):\n                assert track_states is not None\n                ssm_states[forward_metadata.track_ssm_recompute_dst] = (\n                    track_states.squeeze(0).to(ssm_states.dtype, copy=False)\n                )\n            if forward_metadata.track_ssm_final_src.numel() > 0:"
+        }
+      ]
+    },
+    "srt/model_executor/model_runner.py": {
+      "sha256": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372",
+      "excerpts": [
+        {
+          "start_line": 1722,
+          "end_line": 1771,
+          "text": "            self.maybe_join_ep_ranks()\n\n        return output\n\n    def _maybe_execute_deferred_mamba_cow_and_clear(\n        self, forward_batch: ForwardBatch\n    ) -> None:\n        \"\"\"Run deferred clear/COW on the forward stream, before the mamba layers\n        read the pool, so the copies don't race the scheduler copy stream.\n\n        No-op unless this is an extend forward on a mamba model's target worker;\n        COW/clear only happen at prefix match on extend.\n        \"\"\"\n        pool = self.req_to_token_pool\n        if (\n            not isinstance(pool, HybridReqToTokenPool)\n            or self.is_draft_worker\n            or not forward_batch.forward_mode.is_extend()\n            or forward_batch.forward_mode.is_target_verify()\n            or forward_batch.forward_mode.is_draft_extend_v2()\n        ):\n            return\n        if (\n            forward_batch.mamba_clear_indices is not None\n            and len(forward_batch.mamba_clear_indices) > 0\n        ):\n            # mamba_pool is a pure PHYSICAL store; translate before zeroing or\n            # clear_slots zeroes the wrong physical slots.\n            pool.mamba_pool.clear_slots(\n                pool.translate_mamba_indices(forward_batch.mamba_clear_indices)\n            )\n        if (\n            forward_batch.mamba_cow_src_indices is not None\n            and len(forward_batch.mamba_cow_src_indices) > 0\n        ):\n            if pool.mamba_ckpt_pool is not None:\n                # int8 checkpoints: dequantize src int8 ckpt slot into the active bf16 dst.\n                pool.mamba_ckpt_pool.load_to_active(\n                    pool.mamba_pool,\n                    forward_batch.mamba_cow_src_indices,\n                    forward_batch.mamba_cow_dst_indices,\n                )\n            else:\n                # mamba_pool is a pure PHYSICAL store; translate both COW slot ids.\n                pool.copy_mamba_state(\n                    pool.translate_mamba_indices(forward_batch.mamba_cow_src_indices),\n                    pool.translate_mamba_indices(forward_batch.mamba_cow_dst_indices),\n                )\n        forward_batch.mamba_clear_indices = None\n        forward_batch.mamba_cow_src_indices = None"
+        },
+        {
+          "start_line": 1820,
+          "end_line": 1827,
+          "text": "\n            # Deferred mamba COW/clear on the forward stream, before the extend\n            # dispatch below reads the pool.\n            self._maybe_execute_deferred_mamba_cow_and_clear(forward_batch)\n\n            dwdp_mgr = get_global_dwdp_manager()\n            if dwdp_mgr is not None:\n                dwdp_mgr.prefetch_first_layers()"
+        }
+      ]
+    },
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": {
+      "sha256": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+      "excerpts": [
+        {
+          "start_line": 523,
+          "end_line": 542,
+          "text": "    def _resolve_shared_read_ends(self, attn_backend, forward_mode) -> SharedReadEnds:\n        declared = attn_backend.shared_read_ends(forward_mode)\n        if (\n            declared is SharedReadEnds.IN_REPLAY\n            and self.in_graph_metadata_prep_done is None\n        ):\n            # TODO: this lands EARLIER than declared; POST_REPLAY is the sound one.\n            return SharedReadEnds.PRE_REPLAY\n        return declared\n\n    def _publish_read_done(self, in_graph: bool):\n        \"\"\"Hand the scheduler's WAR barrier the event marking this phase's\n        shared-buffer reads as done.\"\"\"\n        if in_graph:\n            # Reads end at the in-graph marker: wire it through, don't re-record.\n            self.model_runner.shared_read_done_event = self.in_graph_metadata_prep_done\n        else:\n            read_done = self.device_module.Event()\n            read_done.record()\n            self.model_runner.shared_read_done_event = read_done"
+        },
+        {
+          "start_line": 1171,
+          "end_line": 1179,
+          "text": "            attn_backend.init_forward_metadata_out_graph(forward_batch, in_capture=True)\n\n            def run_once():\n                # Graph-recordable metadata-prep hook. The unified memory pool\n                # records ZERO translate nodes here: all its read/write translates\n                # run eagerly in `init_forward_metadata_out_graph` (replay-prep), so\n                # the captured graph reads already-physical locs. Base no-op for triton.\n                attn_backend.init_forward_metadata_in_graph(forward_batch)\n                self._record_in_graph_metadata_prep_done()"
+        },
+        {
+          "start_line": 1448,
+          "end_line": 1490,
+          "text": "        graph_timing = self._glm53_graph_timing\n        execute_host_start = None\n        timing_slot = None\n        if graph_timing is not None:\n            execute_host_start = graph_timing.clock()\n        with timer_ctx, self.backend.replay_session():\n            self.load_batch(forward_batch, pp_proxy_tensors)\n            if envs.SGLANG_LOG_DECODE_GRAPH_KEY.get():\n                logger.info(\n                    \"Decode graph replay: worker=%s key_size=%s (%s) mode=%s raw_bs=%d%s\",\n                    \"draft\" if self.model_runner.is_draft_worker else \"target\",\n                    self._replay_graph_key.size,\n                    \"num_tokens\" if self.ragged_verify_mode else \"bs\",\n                    forward_batch.forward_mode.name,\n                    forward_batch.batch_size,\n                    (\n                        f\" slots={self._ragged_capture_slots(self._replay_graph_key.size)}\"\n                        if self.ragged_verify_mode\n                        else \"\"\n                    ),\n                )\n            if shared_read_ends is SharedReadEnds.PRE_REPLAY:\n                self._publish_read_done(in_graph=False)\n\n            if graph_timing is not None:\n                from sglang.srt.model_executor.runner.glm53_graph_timing import batch_metadata\n\n                timing_slot = graph_timing.begin(\n                    lambda: batch_metadata(\n                        forward_batch, self._replay_graph_key, self.raw_num_token,\n                        self.captured_req_width, self.ragged_verify_mode,\n                    ),\n                    execute_host_start,\n                )\n            output = self.backend.replay(self._replay_graph_key, forward_batch)\n            if graph_timing is not None:\n                graph_timing.end(timing_slot)\n\n            if shared_read_ends is SharedReadEnds.IN_REPLAY:\n                self._publish_read_done(in_graph=True)\n\n            if shared_read_ends is SharedReadEnds.POST_REPLAY:\n                self._publish_read_done(in_graph=False)"
+        }
+      ]
+    },
+    "srt/layers/quantization/fp8_utils.py": {
+      "sha256": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+      "excerpts": [
+        {
+          "start_line": 1274,
+          "end_line": 1340,
+          "text": "# GLM-5.3 campaign (0015): prefill chunks of at least SGLANG_GLM53_BF16_SHADOW_MIN_M rows run GLM's dense block-FP8\n# projections as a BF16 GEMM (hipBLASLt) on a dequantised copy of the weight: gfx1151 has no FP8 matrix instructions,\n# so the FP8 Triton kernel converts every tile it loads. Decode and verify (at most 8 rows) keep the FP8 kernels. The\n# copy is built on first use (eager prefill, never inside graph capture) and costs ~1.4 GB per TP4 rank.\n_GLM53_BF16_SHADOW_MIN_M = int(__import__(\"os\").environ.get(\"SGLANG_GLM53_BF16_SHADOW_MIN_M\", \"0\") or \"0\")\n_GLM53_BF16_SHADOWS: dict = {}\n\n\ndef _glm53_bf16_shadow(weight: torch.Tensor, weight_scale: torch.Tensor, block_size: List[int]) -> torch.Tensor:\n    key = (weight.data_ptr(), tuple(weight.shape))\n    shadow = _GLM53_BF16_SHADOWS.get(key)\n    if shadow is None:\n        n, k = weight.shape\n        bn, bk = block_size\n        s = weight_scale.to(torch.float32)\n        shadow = (\n            (weight.to(torch.float32).view(n // bn, bn, k // bk, bk) * s[:, None, :, None])\n            .view(n, k)\n            .to(torch.bfloat16)\n            .contiguous()\n        )\n        _GLM53_BF16_SHADOWS[key] = shadow\n    return shadow\n\n\ndef _glm53_bf16_shadow_applies(input_2d: torch.Tensor, weight: torch.Tensor, block_size: List[int]) -> bool:\n    if _GLM53_BF16_SHADOW_MIN_M <= 0 or input_2d.shape[0] < _GLM53_BF16_SHADOW_MIN_M:\n        return False\n    if input_2d.dtype != torch.bfloat16 or list(block_size) != [128, 128] or weight.dim() != 2:\n        return False\n    from sglang.kernels.ops.gemm.glm53_wmma_gemv import SHAPES\n\n    return tuple(weight.shape) in SHAPES and not torch.cuda.is_current_stream_capturing()\n\n\ndef triton_w8a8_block_fp8_linear(\n    input: torch.Tensor,\n    weight: torch.Tensor,\n    block_size: List[int],\n    weight_scale: torch.Tensor,\n    input_scale: Optional[torch.Tensor] = None,\n    bias: Optional[torch.Tensor] = None,\n) -> torch.Tensor:\n    if input_scale is not None:\n        # Pre-quantized input: ``input`` is already fp8 and ``input_scale`` is\n        # its per-group scale (row-major (M, cdiv(K, 128))). Produced on HIP by\n        # fused act/rmsnorm+quant ops (e.g. fused_clamp_act_mul) that feed the\n        # GEMM directly. Skip re-quantization and emit bf16.\n        q_input = input.view(-1, input.shape[-1])\n        x_scale = input_scale\n        output_dtype = torch.bfloat16\n        output_shape = [*input.shape[:-1], weight.shape[0]]\n    else:\n        input_2d = input.view(-1, input.shape[-1])\n        output_dtype = input_2d.dtype\n        output_shape = [*input.shape[:-1], weight.shape[0]]\n        if _glm53_bf16_shadow_applies(input_2d, weight, block_size):\n            output = torch.nn.functional.linear(input_2d, _glm53_bf16_shadow(weight, weight_scale, block_size), bias)\n            return output.view(*output_shape)\n        q_input, x_scale = per_token_group_quant_fp8(\n            input_2d, block_size[1], column_major_scales=False\n        )\n\n    output = w8a8_block_fp8_matmul_triton(\n        q_input, weight, x_scale, weight_scale, block_size, output_dtype=output_dtype\n    )\n    if bias is not None:"
+        }
+      ]
+    },
+    "srt/layers/logits_processor.py": {
+      "sha256": "f6fa7a79bf9be1ac4bcb8591939341b8418dfd7612ba2e042becf8c8b411fb9c",
+      "excerpts": [
+        {
+          "start_line": 631,
+          "end_line": 652,
+          "text": "        else:\n            # Prefill with input logprobs.\n            # Find 4 different indices.\n            # 1. pruned_states: hidden states that we want logprobs from.\n            # 2. sample_indices: Indices that have sampled tokens.\n            # 3. input_logprob_indices: Indices that have input logprob tokens.\n            # 4. token_to_seq_idx: map each token to its sequence index\n            #\n            # Example\n            # -------\n            # Suppose a batch (flattened by sequence):\n            # [t00, t01, t02, t03, t10, t11, t12, t13, t14, t20, t21, t22, t23, t24, t25]\n            # extend_seq_lens_cpu           = [4, 5, 6]\n            # extend_logprob_start_lens_cpu = [0, 5, 3]\n            #\n            # Then, the indices are:\n            # pruned_states         -> [t00, t01, t02, t03, t14, t23, t24, t25]\n            # sample_indices        -> [3, 4, 7]\n            # input_logprob_indices -> [0, 1, 2, 3, 5, 6, 7]\n            # token_to_seq_idx      -> [0, 0, 0, 0, 1, 2, 2, 2]\n            #\n            # If chunk is enabled and chunk_size = 3, the chunks will be computed in a chunked manner:"
+        },
+        {
+          "start_line": 669,
+          "end_line": 719,
+          "text": "            for idx, (extend_logprob_start_len, extend_len) in enumerate(\n                zip(\n                    logits_metadata.extend_logprob_start_lens_cpu,\n                    logits_metadata.extend_seq_lens_cpu,\n                )\n            ):\n                # It can happen in chunked prefill. We still need to sample 1 token,\n                # But we don't want to include it in input logprob.\n                if extend_len == extend_logprob_start_len:\n                    start_len = extend_logprob_start_len - 1\n                else:\n                    start_len = extend_logprob_start_len\n\n                # We always need at least 1 token to sample because that's required\n                # by a caller.\n                assert extend_len > start_len\n                pruned_states_list.append(\n                    hidden_states[pt + start_len : pt + extend_len]\n                )\n                if hidden_states_before_norm is not None:\n                    pruned_states_before_norm_list.append(\n                        hidden_states_before_norm[pt + start_len : pt + extend_len]\n                    )\n                if aux_pruned_states_lists is not None:\n                    if is_packed_aux_hidden_states:\n                        aux_pruned_states_lists.append(\n                            aux_hidden_states[pt + start_len : pt + extend_len]\n                        )\n                    else:\n                        for j, hidden in enumerate(aux_hidden_states):\n                            aux_pruned_states_lists[j].append(\n                                hidden[pt + start_len : pt + extend_len]\n                            )\n                # Map each token to its sequence index, for chunked computation\n                # of input logprobs\n                token_to_seq_idx.extend([idx] * (extend_len - start_len))\n                pt += extend_len\n                sample_index_pt += extend_len - start_len\n                sample_indices.append(sample_index_pt)\n                input_logprob_indices.extend(\n                    [\n                        input_logprob_indices_pt + i\n                        for i in range(extend_len - extend_logprob_start_len)\n                    ]\n                )\n                input_logprob_indices_pt += extend_len - start_len\n\n            pruned_states = torch.cat(pruned_states_list)\n            if hidden_states_before_norm is not None:\n                pruned_states_before_norm = torch.cat(pruned_states_before_norm_list)\n            if aux_pruned_states_lists is not None:"
+        }
+      ]
+    },
+    "srt/models/glm5_next.py": {
+      "sha256": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+      "excerpts": [
+        {
+          "start_line": 494,
+          "end_line": 508,
+          "text": "        self.attn = RadixLinearAttention(\n            layer_id=self.layer_idx,\n            num_q_heads=self.local_num_heads,\n            num_k_heads=self.local_num_heads,\n            num_v_heads=self.local_num_heads,\n            head_q_dim=self.head_k_dim,\n            head_k_dim=self.head_k_dim,\n            head_v_dim=self.head_v_dim,\n            conv_weights=conv_weights,\n            bias=bias,\n            A_log=self.A_log,\n            dt_bias=self.dt_bias,\n        )\n\n        self.attn.lower_bound = config.linear_attn_config.get(\"gate_lower_bound\", None)"
+        }
+      ]
+    },
+    "srt/layers/attention/linear/kda_backend.py": {
+      "sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+      "excerpts": [
+        {
+          "start_line": 742,
+          "end_line": 789,
+          "text": "        if (\n            self.kernel_dispatcher.supports_packed_decode\n            and getattr(layer, \"lower_bound\", None) is None\n        ):\n            assert qkv.shape[0] == cache_indices.shape[0], (\n                \"KDA packed decode requires one token per sequence (T=1): \"\n                f\"got {qkv.shape[0]} tokens for {cache_indices.shape[0]} requests.\"\n            )\n            core_attn_out = self.kernel_dispatcher.packed_decode(\n                mixed_qkv=qkv,\n                a=a,\n                b=b,\n                A_log=layer.A_log,\n                dt_bias=layer.dt_bias,\n                scale=layer.head_k_dim**-0.5,\n                ssm_states=ssm_states,\n                cache_indices=cache_indices,\n                num_v_heads=layer.num_v_heads,\n                head_v_dim=layer.head_v_dim,\n                lower_bound=layer.lower_bound,\n                replayssm_d=replayssm_d,\n                replayssm_k=replayssm_k,\n                replayssm_g=replayssm_g,\n                replayssm_write_pos=replayssm_write_pos,\n                replayssm_force_flush=replayssm_force_flush,\n            )\n            self._track_mamba_state_decode(\n                forward_batch, conv_states, ssm_states, cache_indices, layer.layer_id\n            )\n            return core_attn_out\n\n        q, k, v = qkv.split([layer.q_dim, layer.k_dim, layer.v_dim], dim=-1)\n        q = q.unflatten(-1, (-1, layer.head_q_dim)).unsqueeze(0)  # n (h d) -> 1 n h d\n        k = k.unflatten(-1, (-1, layer.head_k_dim)).unsqueeze(0)  # n (h d) -> 1 n h d\n        v = v.unflatten(-1, (-1, layer.head_v_dim)).unsqueeze(0)  # n (h d) -> 1 n h d\n\n        core_attn_out = self.kernel_dispatcher.decode(\n            q=q,\n            k=k,\n            v=v,\n            a=a,\n            b=b,\n            A_log=layer.A_log,\n            dt_bias=layer.dt_bias,\n            ssm_states=ssm_states,\n            cache_indices=cache_indices,\n            query_start_loc=query_start_loc,\n            lower_bound=layer.lower_bound,"
+        },
+        {
+          "start_line": 907,
+          "end_line": 936,
+          "text": "            )\n        core_attn_out = self.kernel_dispatcher.extend(\n            q=q,\n            k=k,\n            v=v,\n            g=a,\n            beta=b,\n            ssm_states=ssm_states,\n            cache_indices=cache_indices,\n            query_start_loc=query_start_loc,\n            A_log=layer.A_log,\n            dt_bias=layer.dt_bias,\n            lower_bound=layer.lower_bound,\n            beta_is_raw=gate_was_flat,\n            extend_seq_lens_cpu=forward_batch.extend_seq_lens_cpu,\n            # draft_extend_v2 must stay rollback-able, so kernels that commit state\n            # in place (e.g. FlashKDA) must not run for it.\n            is_spec_decode=forward_batch.forward_mode.is_draft_extend_v2(),\n            return_intermediate_states=track_ssm,\n            # Which global chunk rows of h the track snapshot will read; lets\n            # kernels that cannot materialize per-chunk states (NVIDIA KDA) take the\n            # fast path when the snapshot only needs the final state.\n            track_ssm_h_src=(\n                self.forward_metadata.track_ssm_h_src if track_ssm else None\n            ),\n            track_state=h_track_buf,\n            track_chunk_idx=(track_chunk_idx if h_track_buf is not None else None),\n        )\n        if track_ssm:\n            # Snapshot the SSM state at the last track-aligned chunk boundary"
+        }
+      ]
+    },
+    "srt/layers/attention/linear/kernels/kda_triton.py": {
+      "sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+      "excerpts": [
+        {
+          "start_line": 136,
+          "end_line": 164,
+          "text": "        cache_indices: torch.Tensor,\n        query_start_loc: torch.Tensor,\n        lower_bound: Optional[float] = None,\n        **kwargs,\n    ) -> torch.Tensor:\n        return fused_sigmoid_gating_delta_rule_update(\n            A_log=A_log,\n            dt_bias=dt_bias,\n            q=q,\n            k=k,\n            v=v,\n            a=a,\n            b=b,\n            initial_state_source=ssm_states,\n            initial_state_indices=cache_indices,\n            cu_seqlens=query_start_loc,\n            use_qk_l2norm_in_kernel=True,\n            softplus_beta=1.0,\n            softplus_threshold=20.0,\n            is_kda=True,\n            lower_bound=lower_bound,\n        )\n\n    def target_verify(\n        self,\n        A_log: torch.Tensor,\n        dt_bias: torch.Tensor,\n        q: torch.Tensor,\n        k: torch.Tensor,"
+        },
+        {
+          "start_line": 255,
+          "end_line": 271,
+          "text": ""
+        }
+      ]
+    },
+    "kernels/ops/attention/fla/kda.py": {
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+      "excerpts": [
+        {
+          "start_line": 999,
+          "end_line": 1013,
+          "text": "    b_A = tl.load(A_log + i_h).to(tl.float32)\n    if not USE_LOWER_BOUND:\n        # Standard gate: -exp(A_log) * softplus(g + bias)\n        b_gate = -exp(b_A) * softplus_fwd(b_s)\n    else:\n        # Safe gate: lower_bound * sigmoid(exp(A_log) * (g + bias))\n        b_gate = lower_bound * tl.sigmoid(exp(b_A) * b_s)\n\n    # Chunk-local cumulative sum\n    b_o = tl.cumsum(b_gate, axis=0)\n\n    if HAS_SCALE:\n        b_o *= scale\n    tl.store(p_o, b_o.to(p_o.dtype.element_ty), boundary_check=(0, 1))\n"
+        },
+        {
+          "start_line": 1139,
+          "end_line": 1170,
+          "text": "    # more than cdiv(total_tokens, chunk_size); use chunk_indices.shape[0] which\n    # already enumerates all (seq, chunk) pairs.\n    _NT_pr = (\n        triton.cdiv(q.shape[1], chunk_size)\n        if cu_seqlens is None\n        else chunk_indices.shape[0]\n    )\n    _H_pr = q.shape[-2]\n    _B = q.shape[0]\n    _small_grid = _B * _NT_pr * _H_pr <= 256\n    w, u, _, kg, Aqk, _ = chunk_kda_fwd_intra(\n        q=q,\n        k=k,\n        v=v,\n        gk=g,\n        beta=beta,\n        scale=scale,\n        cu_seqlens=cu_seqlens,\n        chunk_size=chunk_size,\n        chunk_indices=chunk_indices,\n        safe_gate=lower_bound is not None,\n        fuse_diagonal=_small_grid,\n        fuse_recompute=_small_grid,\n    )\n\n    h, v_new = chunk_gated_delta_rule_fwd_h(\n        k=kg,\n        w=w,\n        u=u,\n        gk=g,\n        initial_state=initial_state,\n        initial_state_indices=initial_state_indices,"
+        },
+        {
+          "start_line": 1222,
+          "end_line": 1230,
+          "text": "    if scale is None:\n        scale = k.shape[-1] ** -0.5\n\n    if use_qk_l2norm_in_kernel:\n        q = l2norm_fwd(q.contiguous())\n        k = l2norm_fwd(k.contiguous())\n\n    if beta_is_raw:\n        beta = beta.float().sigmoid()"
+        }
+      ]
+    }
+  },
+  "actual_shadow_gate_cpu_proof": [
+    {
+      "rows": 1,
+      "eligible_BF16_uncaptured": false
+    },
+    {
+      "rows": 4,
+      "eligible_BF16_uncaptured": false
+    },
+    {
+      "rows": 5,
+      "eligible_BF16_uncaptured": false
+    },
+    {
+      "rows": 16,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 33,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 72,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 76,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 612,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 616,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 716,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 720,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 797,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 798,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 801,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 829,
+      "eligible_BF16_uncaptured": true
+    },
+    {
+      "rows": 1024,
+      "eligible_BF16_uncaptured": true
+    }
+  ],
+  "request_geometry": [
+    {
+      "trace": "scores",
+      "label": "c1-greedy-code",
+      "prompt_len": 3869,
+      "generated": 32,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "1038b9b9ec5c7334821e75d4f791e3ef1ff0b0da6cf5ede3ff8a91eaa7e46373",
+      "replay_exact_ids_sha256": "e90a26eacd2bccd54f457911bf4a563fd8e5e5fca9e1712c76729ec39fcc80dc",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 829,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c1-sampled-code",
+      "prompt_len": 3869,
+      "generated": 32,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "4b90c0e05ee2f78654166e8dfd6a15964bd578ca9d868e38cf6fa3adb1b28683",
+      "replay_exact_ids_sha256": "249d30d27f9a165cbbff2896970ee535bd3ec85b84834f72fc638fd77e0bdb68",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 829,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-sampled-0",
+      "prompt_len": 3869,
+      "generated": 32,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "dff74d08c4f03c93c9c4386cf1baa1f4097fcd5afe8d80366e1ad43dbc533460",
+      "replay_exact_ids_sha256": "f4810aeb1830947abf2c639100b09bfb86d10dec5fc645e3256741bea5e3fcc0",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 829,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-sampled-1",
+      "prompt_len": 3788,
+      "generated": 32,
+      "prompt_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+      "output_ids_sha256": "91ecb96c0620c974b3dd824859d398bb13c79f486714b5640eeba05efe35fcc1",
+      "replay_exact_ids_sha256": "6a96c1557a4946c5e02c4ce11aae4443f0480390834715de0104ded889156fb1",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 716,
+      "remaining_replay_prefill": 748,
+      "source_generation_start": -1,
+      "source_replay_start": 3787,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 12,
+      "per_request_KDA_chunks_replay": 12,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-sampled-2",
+      "prompt_len": 4708,
+      "generated": 32,
+      "prompt_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+      "output_ids_sha256": "4b70ead67d5ad3526031638e5a3882c8991c72c7049b813ac6026eaf8efd337a",
+      "replay_exact_ids_sha256": "c2b3271521177d9efa40c03d877ab5c6849c14a794e28d189a19ad886a5830ec",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 612,
+      "remaining_replay_prefill": 644,
+      "source_generation_start": -1,
+      "source_replay_start": 4707,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 10,
+      "per_request_KDA_chunks_replay": 11,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-sampled-3",
+      "prompt_len": 4168,
+      "generated": 32,
+      "prompt_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+      "output_ids_sha256": "5764fe2f9d8ed16d0b740c3d84c25b4a7fdcb743b0b1340ba49907d05c931e23",
+      "replay_exact_ids_sha256": "b4a968bafbfb6c316a71fc075412b2698a57ea06feda0669b9fdcdb06b4a2a15",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 72,
+      "remaining_replay_prefill": 104,
+      "source_generation_start": -1,
+      "source_replay_start": 4167,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 2,
+      "per_request_KDA_chunks_replay": 2,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-greedy-0",
+      "prompt_len": 3869,
+      "generated": 32,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "0cb7ebeb9aafa44f7182dfb06212ec9d6d55bed0e1fc0d737be232acb4ec41c8",
+      "replay_exact_ids_sha256": "0e9dfa972bb89fbcb9e852019978de49882a3566857b6ac335e492e1d97bf707",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 829,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-greedy-1",
+      "prompt_len": 3788,
+      "generated": 32,
+      "prompt_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+      "output_ids_sha256": "e2108152008ac67b6c51c74255ef645cf268e0869316e8c495a439587caed958",
+      "replay_exact_ids_sha256": "59ca5fe34bca2ff375d0aa77c810255764b8d2cd4c8b7ecce0eae26c0ca993c5",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 716,
+      "remaining_replay_prefill": 748,
+      "source_generation_start": -1,
+      "source_replay_start": 3787,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 12,
+      "per_request_KDA_chunks_replay": 12,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-greedy-2",
+      "prompt_len": 4708,
+      "generated": 32,
+      "prompt_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+      "output_ids_sha256": "4da7417d457965cbd2d65ce2857dc0aec1c1995dd7303acdebbec4f6028c2027",
+      "replay_exact_ids_sha256": "467c065acbb0e714e70cc720255f43fa39a1292abab80a6debd6dea61f074e21",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 612,
+      "remaining_replay_prefill": 644,
+      "source_generation_start": -1,
+      "source_replay_start": 4707,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 10,
+      "per_request_KDA_chunks_replay": 11,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "scores",
+      "label": "c4-greedy-3",
+      "prompt_len": 4168,
+      "generated": 32,
+      "prompt_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+      "output_ids_sha256": "bb97b2761a9b204137d940c2d33803070e77a758eabae675bc9975f85a164255",
+      "replay_exact_ids_sha256": "48f9d043e16ac2ad521af935da1242a006d5492b2e027c90b75fe9655ce14e55",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 72,
+      "remaining_replay_prefill": 104,
+      "source_generation_start": -1,
+      "source_replay_start": 4167,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 33,
+      "per_request_KDA_chunks_generation": 2,
+      "per_request_KDA_chunks_replay": 2,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c1-greedy-code",
+      "prompt_len": 3869,
+      "generated": 4,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "67ffe1879f765cda2c848f0083223de5d1bd1a496bfc4f6d5b9315dbe6ff44fe",
+      "replay_exact_ids_sha256": "3ecb1ed4390bbfca265b71dc66d52b570b3de9bde45f99cf88b2a6ef9e66b655",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 801,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c1-sampled-code",
+      "prompt_len": 3869,
+      "generated": 4,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "da32373fc290ee70b242379bee23769d9f52468e0df8c8f773a6a08d9ec7872a",
+      "replay_exact_ids_sha256": "49918a5464572c95e9a4af40fd02f5d942646e0a78e8a9a21f266f4d8faf6393",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 801,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c4-sampled-0",
+      "prompt_len": 3869,
+      "generated": 4,
+      "prompt_sha256": "993f90a4962ed3642fcfa775229c4bbe161187aec7c053c046047e1271ae70d2",
+      "output_ids_sha256": "c055ed91532eaf10e818f1f286a5cb2d826adbdf0adeac03f11ee0eaa32d74aa",
+      "replay_exact_ids_sha256": "57b3d45d5084358cd0efb2d22e3f4762a574186236376ee20ca7220c16ad2f90",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 797,
+      "remaining_replay_prefill": 801,
+      "source_generation_start": -1,
+      "source_replay_start": 3868,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 13,
+      "per_request_KDA_chunks_replay": 13,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c4-sampled-1",
+      "prompt_len": 3788,
+      "generated": 4,
+      "prompt_sha256": "73d8d0b23f4cd746c16618159c0b482ab70e0463163da98d68c9c05d84f74f8e",
+      "output_ids_sha256": "ecfbe1052c777e7ec330d433d277c5417a871002ed8a34e807094f79f0abe78a",
+      "replay_exact_ids_sha256": "13279e5a9191248b5180e3e036e5cb3888e018bea0c3e434b6e5f966722275fa",
+      "generation_cached_tokens": 3072,
+      "replay_cached_tokens": 3072,
+      "remaining_generation_prefill": 716,
+      "remaining_replay_prefill": 720,
+      "source_generation_start": -1,
+      "source_replay_start": 3787,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 12,
+      "per_request_KDA_chunks_replay": 12,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c4-sampled-2",
+      "prompt_len": 4708,
+      "generated": 4,
+      "prompt_sha256": "3652955b4745f0f93044955a86edbb1a90bce07acc7c404e92af908fc07b1bdf",
+      "output_ids_sha256": "5dcd4bca964a4dff6cc6b88cf81947bf6cc768d85a84ac7813b1c7525f0f6c43",
+      "replay_exact_ids_sha256": "86fe72c34898aa21637dfaf874adf7bd162aa53d7b09815961291742501132d0",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 612,
+      "remaining_replay_prefill": 616,
+      "source_generation_start": -1,
+      "source_replay_start": 4707,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 10,
+      "per_request_KDA_chunks_replay": 10,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    },
+    {
+      "trace": "full",
+      "label": "c4-sampled-3",
+      "prompt_len": 4168,
+      "generated": 4,
+      "prompt_sha256": "91fff639793ceb133322946c187c4502de350e249293f8df12cbb49a1dabd638",
+      "output_ids_sha256": "29b060ee34da3ed5ec507e4e08a05b809d3463003dce969cf9059e5a545294fb",
+      "replay_exact_ids_sha256": "07b4a002562ee88ac6cee868033d3b33662f91e2ace90da3317e76e8cb0a92c3",
+      "generation_cached_tokens": 4096,
+      "replay_cached_tokens": 4096,
+      "remaining_generation_prefill": 72,
+      "remaining_replay_prefill": 76,
+      "source_generation_start": -1,
+      "source_replay_start": 4167,
+      "expected_replay_null_id": 154841,
+      "null_and_output_id_alignment": "Actual frozen parse_replay asserts response pair IDs and null; raw response pairs were not archived independently",
+      "source_logits_rows_generation_prefill": 1,
+      "source_logits_rows_replay": 5,
+      "per_request_KDA_chunks_generation": 2,
+      "per_request_KDA_chunks_replay": 2,
+      "single_request_shadow_gate": "ON for eligible BF16 input, unless input_scale supplied; exact projection execution not logged"
+    }
+  ],
+  "recomputed_raw_lp_metrics": {
+    "scores": {
+      "later_tokens": 310,
+      "max_abs_lp": 1.064072847366333,
+      "mean_nll_delta": -0.02353550417468449,
+      "rms_lp": 0.15967627634380352,
+      "first_prefill_max_abs_lp": 0.549964427947998,
+      "generation_running_peak": 4,
+      "replay_running_peak": 1
+    },
+    "full": {
+      "later_tokens": 18,
+      "max_abs_lp": 2.1135294437408447,
+      "mean_nll_delta": -0.08216805733455759,
+      "rms_lp": 0.5430579673053075,
+      "first_prefill_max_abs_lp": 0.14838004112243652,
+      "generation_running_peak": 4,
+      "replay_running_peak": 1
+    }
+  },
+  "independent_full_points": [
+    {
+      "label": "c1-greedy-code",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "8fd2e5331828c2d1b1f320a0c7d1c96a701792372161ddc69a8e99f8a0213f42",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.0000002761031248,
+      "raw_mass_point": 0.9999999171211077,
+      "raw_tv_independent_float64": 0.0012750486483332343,
+      "generation_top1": 1184,
+      "point_top1": 1184,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 798,
+      "point_vs_suffix_forced_lp": -0.001676859799772501
+    },
+    {
+      "label": "c1-sampled-code",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "52c1d89cf14c756c0402b6daef51422f2e070b22b9e67200f263f6d76a886cd1",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.000000372481001,
+      "raw_mass_point": 1.0000005571125308,
+      "raw_tv_independent_float64": 0.04724827284516196,
+      "generation_top1": 1196,
+      "point_top1": 1196,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 798,
+      "point_vs_suffix_forced_lp": 0.01853308081626892
+    },
+    {
+      "label": "c4-sampled-0",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "792baf893a0673f2b6e862dbce4cb965efca37a69966395a3a1a6ea85a805086",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 0.9999999400820259,
+      "raw_mass_point": 1.0000001342325358,
+      "raw_tv_independent_float64": 0.010344344354564959,
+      "generation_top1": 311,
+      "point_top1": 311,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 798,
+      "point_vs_suffix_forced_lp": -0.005985293537378311
+    },
+    {
+      "label": "c4-sampled-1",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "475d7f162a775f9145c344b82ba03935c6e3be67753abc25c8865a3fa0f43d8f",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.000000081111353,
+      "raw_mass_point": 1.0000000575889427,
+      "raw_tv_independent_float64": 0.001328322091978277,
+      "generation_top1": 1184,
+      "point_top1": 1184,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 717,
+      "point_vs_suffix_forced_lp": -0.0008319673361256719
+    },
+    {
+      "label": "c4-sampled-2",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "c5247f0c29bd13baf259d92f90a8377e1949edb3f78ad32fae823f19b186950c",
+      "recorded_cached_tokens": 4096,
+      "raw_mass_generation": 0.9999999851766199,
+      "raw_mass_point": 1.0000000044020845,
+      "raw_tv_independent_float64": 0.004491705488313144,
+      "generation_top1": 1184,
+      "point_top1": 1184,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 613,
+      "point_vs_suffix_forced_lp": 0.0031891539692878723
+    },
+    {
+      "label": "c4-sampled-3",
+      "position": 1,
+      "exact_active_prefix_ids_sha256": "e24b6a2cb835a87504300887998ea38f8e8ed6296b6da9bd139893d6e8807539",
+      "recorded_cached_tokens": 4096,
+      "raw_mass_generation": 0.9999999751071627,
+      "raw_mass_point": 1.000000237724609,
+      "raw_tv_independent_float64": 0.00045413178185204326,
+      "generation_top1": 1184,
+      "point_top1": 1184,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 73,
+      "point_vs_suffix_forced_lp": -5.548697663471103e-05
+    },
+    {
+      "label": "c1-greedy-code",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "84c11fd83b486940016906e8c622f4c6325c4dda038053a07de7e1340a55fec9",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 0.9999999596443162,
+      "raw_mass_point": 1.0000000401254843,
+      "raw_tv_independent_float64": 0.0661426367168784,
+      "generation_top1": 3270,
+      "point_top1": 3270,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 800,
+      "point_vs_suffix_forced_lp": -0.010453641414642334
+    },
+    {
+      "label": "c1-sampled-code",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "29e12bdb6686bd5e8997d99d90f328c59846eb43669a1b79fc79db390e0ae9b6",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.0000000194294547,
+      "raw_mass_point": 0.999999883839531,
+      "raw_tv_independent_float64": 0.005617948411969952,
+      "generation_top1": 264,
+      "point_top1": 264,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 800,
+      "point_vs_suffix_forced_lp": -0.016869576647877693
+    },
+    {
+      "label": "c4-sampled-0",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "7146fa29800f20b09fe0904fb0857f1f9882e4bed79cf3e4e0edd3a85ba92852",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.000000274919183,
+      "raw_mass_point": 0.99999985460283,
+      "raw_tv_independent_float64": 0.003439410549182581,
+      "generation_top1": 264,
+      "point_top1": 264,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 800,
+      "point_vs_suffix_forced_lp": 0.012328006327152252
+    },
+    {
+      "label": "c4-sampled-1",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "4ad0dfbfacd3d0e513f54a43e8d6f84d4e9501700dcc439e5b4dba6793c78d9b",
+      "recorded_cached_tokens": 3072,
+      "raw_mass_generation": 1.0000004132961773,
+      "raw_mass_point": 1.0000009821922535,
+      "raw_tv_independent_float64": 0.169980830956682,
+      "generation_top1": 3405,
+      "point_top1": 3405,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 719,
+      "point_vs_suffix_forced_lp": 0.23247236013412476
+    },
+    {
+      "label": "c4-sampled-2",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "7f9c2f98c712d384a5343e8ea283006cfec2108f196067775f9429349f6433fa",
+      "recorded_cached_tokens": 4096,
+      "raw_mass_generation": 0.999999882472584,
+      "raw_mass_point": 0.9999998402752521,
+      "raw_tv_independent_float64": 0.012661001794789335,
+      "generation_top1": 10334,
+      "point_top1": 10334,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 615,
+      "point_vs_suffix_forced_lp": -0.6347643136978149
+    },
+    {
+      "label": "c4-sampled-3",
+      "position": 3,
+      "exact_active_prefix_ids_sha256": "53274d76b99fad2c7b9df33456b0390242b32b380b9711dee73e3836b88382f8",
+      "recorded_cached_tokens": 4096,
+      "raw_mass_generation": 1.0000004112523877,
+      "raw_mass_point": 1.0000004569192398,
+      "raw_tv_independent_float64": 0.06330203102330267,
+      "generation_top1": 44794,
+      "point_top1": 44794,
+      "source_logits_rows_point": 1,
+      "source_logits_rows_suffix": 5,
+      "point_remaining_prefill": 75,
+      "point_vs_suffix_forced_lp": -0.31350547075271606
+    }
+  ],
+  "war_source_conditions": {
+    "ROCm_is_cuda": false,
+    "flag_default": false,
+    "live_flag_value": "NOT_ARCHIVED_IN_ENV_WHITELIST",
+    "known_happens_before": [
+      "schedule writes already submitted -> forward_stream.wait_stream(schedule_stream) -> current forward",
+      "forward_stream clear/CoW -> current extend reads its temporal/conv pool",
+      "a result forward/copy -> its copy_done.synchronize -> that result cache donation/release"
+    ],
+    "conditional_missing_edge": "If global WAR flag is absent/false on HIP, overlap launches current forward then processes previous result; previous copy_done does not fence current shared mapping reads. Subsequent schedule-stream mapping writes are not explicitly ordered after current shared reads by _apply_war_barrier.",
+    "scope": "No observed race. CoW/temporal-state writes have separate forward-stream protection; global WAR covers scheduler-shared mappings. Need actual stream trace or controlled overlap/WAR test, preserving fixed C1 shapes, before assigning cause."
+  },
+  "limitations": [
+    "Shadow mode changes dense activation and dequant-weight arithmetic; actual eligible projection calls are inferred from source and shape, not counted.",
+    "Both serial point/suffix prefills exceed shadow cutoff and keep the same per-sequence KDA fused mode, so cutoff alone cannot explain their discrepancy.",
+    "Different LMhead pruning geometry M1/M5/M33 is a source-established confound, not a measured cause.",
+    "Direct checkpoint fixture used lower_bound=None and fixed synthetic QKV; it does not qualify trained safe-gate=-5 generic recurrent decode, upstream projections, full-model routing, scheduler overlap or PM4 ordering.",
+    "Generation C4 submission and running peak4 do not prove four simultaneous prefill rows; static1K compute budget can split or pack requests.",
+    "Cached token counts do not prove byte-identical checkpoint handles/states; diagnostic0060 was OFF in this quality run."
+  ],
+  "proposed_controls": [
+    "Root-owned PM4=1 shadow0 on exact frozen IDs, separate from PM4=0 shadow16.",
+    "Root-owned forced plain DECODE reference at exact committed IDs, raw logsoftmax before forcing.",
+    "If needed later, fixed-C1 overlap/WAR control after capturing actual WAR flag and stream dependencies.",
+    "Safe-gate trained-parameter direct extend/decode/reference fixture described separately, no live run queued."
+  ]
+}
