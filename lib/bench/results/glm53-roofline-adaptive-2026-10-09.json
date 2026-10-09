@@ -1,0 +1,2767 @@
+{
+  "date": "2026-10-09",
+  "scope": "Qualified plain target with fixed chunk-owned admission, adaptive4K/1K prefill, bounded indexer graphs, and sampled launch-stream HIP timing; speculative algorithms and kernel activity attribution pending",
+  "runtime_revision": "36b25e8a59502078f72d670e50b37ff35e0a1f55",
+  "harness_revision_at_launch": "36b25e8a59502078f72d670e50b37ff35e0a1f55",
+  "runtime": "/nix/store/nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy-sglang-rocm-gfx1151-0.5.20",
+  "launcher": "/nix/store/sgyfvhllfcc64r5bkwmpkr8qgr4nwzm1-glm53-serve",
+  "environment": [
+    "GLM_MEMORY_FRACTION=0.83",
+    "GLM_MAX_TOTAL_TOKENS=196608",
+    "SGLANG_GLM53_INDEXER_16K_GRAPH=1",
+    "SGLANG_GLM53_ADAPTIVE_PREFILL=1",
+    "SGLANG_GLM53_GRAPH_TIMING=1",
+    "SGLANG_GLM53_GRAPH_TIMING_EVERY=32",
+    "SGLANG_GLM53_GRAPH_TIMING_SLOTS=8"
+  ],
+  "sampled_decode": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "measurement": "Actual token increments within common concurrent output window; temperature1/top_p0.95",
+    "repeats": {
+      "1": {
+        "repeats_tok_s": [
+          23.782740776467637,
+          23.835131378106656,
+          23.804231607856355
+        ],
+        "median_tok_s": 23.804231607856355
+      },
+      "4": {
+        "repeats_tok_s": [
+          54.646226628219885,
+          54.357277995034124,
+          54.793293197298155
+        ],
+        "median_tok_s": 54.646226628219885
+      }
+    },
+    "production_baseline_tok_s": {
+      "1": 21.879297303028487,
+      "4": 46.771126056576904
+    },
+    "gain_vs_production": {
+      "1": 0.08797971334122434,
+      "4": 0.16837526131222136
+    },
+    "gain_vs_static196k_candidate": {
+      "1": 0.010136396556870597,
+      "4": 0.00163865261883811
+    },
+    "limit": "Three warmed repeats; changed admission/prefill/timing together, so this is an integrated qualification, not attribution to an individual patch."
+  },
+  "server": {
+    "model_path": "/models/GLM-5.3-Flash-FP8",
+    "context_length": 131072,
+    "max_running_requests": 4,
+    "max_total_tokens": 196608,
+    "max_total_num_tokens": 196608,
+    "chunked_prefill_size": 1024,
+    "mem_fraction_static": 0.83,
+    "tp_size": 4,
+    "nnodes": 4,
+    "speculative_algorithm": null,
+    "speculative_num_steps": null,
+    "speculative_num_draft_tokens": null,
+    "speculative_use_rejection_sampling": false,
+    "speculative_draft_model_path": null,
+    "disable_overlap_schedule": false,
+    "enable_mixed_chunk": false,
+    "prefill_decode_interval": 1,
+    "version": "0.5.20",
+    "startup_time": {
+      "load_weight": 118.68134876900149,
+      "kv_cache_allocation": 1.0354303579988482,
+      "scheduler_e2e": 150.38607691700236,
+      "cuda_graph": {
+        "prefill": 0.0,
+        "decode": 9.114059699997597,
+        "target_verify": 0.0,
+        "draft_prefill": 0.0,
+        "draft_decode": 0.0,
+        "draft_extend": 0.0
+      },
+      "tokenizer_e2e": 159.19677304400102
+    },
+    "launch_prefill_decode_interval": 1,
+    "scheduler_memory_usage": [
+      {
+        "weight": 76.327,
+        "kvcache": 2.329,
+        "startup_available": 29.174,
+        "token_capacity": 196608,
+        "token_capacity_swa": null,
+        "graph": {
+          "prefill": 0.0,
+          "decode": 1.432,
+          "target_verify": 0.0,
+          "draft_prefill": 0.0,
+          "draft_decode": 0.0,
+          "draft_extend": 0.0
+        }
+      }
+    ]
+  },
+  "memory_units": "Runtime weight/kvcache/graph/startup_available values are GiB (despite GB log labels)",
+  "short_session": {
+    "config": {
+      "base_url": "http://strix-3:31041/v1",
+      "model": "glm-5.3-flash",
+      "prompt_file": "/mnt/Home/src/nixos-config/artifacts/claude-handover-20261002/K3-dspark/qualification/prompts/code16k.messages.json",
+      "subagents": 3,
+      "turns": 4,
+      "repeats": 1,
+      "max_tokens": 512,
+      "agent_max_tokens": 192,
+      "agent_context_chars": 18000,
+      "append_context_chars": 0,
+      "stagger_seconds": 0.5,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "reasoning_effort": "low",
+      "timeout": 600,
+      "report": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-combined-plain-adaptive-c4-v2/session-interval-4.json"
+    },
+    "server": {
+      "model_path": "/models/GLM-5.3-Flash-FP8",
+      "context_length": 131072,
+      "max_running_requests": 4,
+      "max_total_tokens": 196608,
+      "max_total_num_tokens": 196608,
+      "chunked_prefill_size": 1024,
+      "mem_fraction_static": 0.83,
+      "tp_size": 4,
+      "nnodes": 4,
+      "speculative_algorithm": null,
+      "speculative_num_steps": null,
+      "speculative_num_draft_tokens": null,
+      "speculative_use_rejection_sampling": false,
+      "speculative_draft_model_path": null,
+      "disable_overlap_schedule": false,
+      "enable_mixed_chunk": false,
+      "prefill_decode_interval": 4,
+      "version": "0.5.20",
+      "startup_time": {
+        "load_weight": 118.68134876900149,
+        "kv_cache_allocation": 1.0354303579988482,
+        "scheduler_e2e": 150.38607691700236,
+        "cuda_graph": {
+          "prefill": 0.0,
+          "decode": 9.114059699997597,
+          "target_verify": 0.0,
+          "draft_prefill": 0.0,
+          "draft_decode": 0.0,
+          "draft_extend": 0.0
+        },
+        "tokenizer_e2e": 159.19677304400102
+      },
+      "launch_prefill_decode_interval": 1,
+      "scheduler_memory_usage": [
+        {
+          "weight": 76.327,
+          "kvcache": 2.329,
+          "startup_available": 29.174,
+          "token_capacity": 196608,
+          "token_capacity_swa": null,
+          "graph": {
+            "prefill": 0.0,
+            "decode": 1.432,
+            "target_verify": 0.0,
+            "draft_prefill": 0.0,
+            "draft_decode": 0.0,
+            "draft_extend": 0.0
+          }
+        }
+      ]
+    },
+    "summary": {
+      "requests": 7,
+      "failed": 0,
+      "completion_tokens": 1640,
+      "wall_s": 98.56361541594379,
+      "aggregate_end_to_end_tok_s": 16.639000031392023,
+      "ttft_p50_s": 9.41822318197228,
+      "ttft_p95_s": 25.109711553202942,
+      "max_stream_gap_s": 1.5341551341116428,
+      "client_requests_peak": 4,
+      "protocol_errors": 0,
+      "groups": {
+        "main": {
+          "requests": 4,
+          "failed": 0,
+          "completion_tokens": 1064,
+          "wall_s": 98.56361541594379,
+          "aggregate_end_to_end_tok_s": 10.795058556951899,
+          "ttft_p50_s": 1.0785518041811883,
+          "ttft_p95_s": 21.760067319031805,
+          "max_stream_gap_s": 1.5341551341116428,
+          "client_requests_peak": 1
+        },
+        "agents": {
+          "requests": 3,
+          "failed": 0,
+          "completion_tokens": 576,
+          "wall_s": 39.54066850687377,
+          "aggregate_end_to_end_tok_s": 14.56728026487129,
+          "ttft_p50_s": 17.446811127942055,
+          "ttft_p95_s": 25.109711553202942,
+          "max_stream_gap_s": 1.534139463910833,
+          "client_requests_peak": 3
+        }
+      }
+    },
+    "rows": [
+      {
+        "label": "r0-main-t0",
+        "usage": {
+          "prompt_tokens": 14705,
+          "total_tokens": 14718,
+          "completion_tokens": 13,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 1
+        },
+        "ttft_s": 21.760067319031805,
+        "wall_s": 22.08941609505564,
+        "max_stream_gap_s": 0.08169063297100365,
+        "stream_gap_p95_s": 0.08169063297100365,
+        "decode_tok_s": 24.294754630121428
+      },
+      {
+        "label": "r0-main-t1",
+        "usage": {
+          "prompt_tokens": 14762,
+          "total_tokens": 14789,
+          "completion_tokens": 27,
+          "prompt_tokens_details": {
+            "cached_tokens": 14336
+          },
+          "reasoning_tokens": 1
+        },
+        "ttft_s": 1.0598507151007652,
+        "wall_s": 2.099436440039426,
+        "max_stream_gap_s": 0.04277825402095914,
+        "stream_gap_p95_s": 0.04248921596445143,
+        "decode_tok_s": 24.04927409129543
+      },
+      {
+        "label": "r0-main-t2",
+        "usage": {
+          "prompt_tokens": 14817,
+          "total_tokens": 15329,
+          "completion_tokens": 512,
+          "prompt_tokens_details": {
+            "cached_tokens": 14336
+          },
+          "reasoning_tokens": 19
+        },
+        "ttft_s": 1.0785518041811883,
+        "wall_s": 51.110921174054965,
+        "max_stream_gap_s": 1.5341551341116428,
+        "stream_gap_p95_s": 0.2065090979449451,
+        "decode_tok_s": 10.213424954107053
+      },
+      {
+        "label": "r0-agent0",
+        "usage": {
+          "prompt_tokens": 4420,
+          "total_tokens": 4612,
+          "completion_tokens": 192,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 192
+        },
+        "ttft_s": 9.41822318197228,
+        "wall_s": 37.47954227984883,
+        "max_stream_gap_s": 1.534139463910833,
+        "stream_gap_p95_s": 0.35172663000412285,
+        "decode_tok_s": 6.806562332150146
+      },
+      {
+        "label": "r0-agent1",
+        "usage": {
+          "prompt_tokens": 4420,
+          "total_tokens": 4612,
+          "completion_tokens": 192,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 1
+        },
+        "ttft_s": 17.446811127942055,
+        "wall_s": 37.990475150058046,
+        "max_stream_gap_s": 1.5225018560886383,
+        "stream_gap_p95_s": 0.22113122302107513,
+        "decode_tok_s": 9.248639741736351
+      },
+      {
+        "label": "r0-agent2",
+        "usage": {
+          "prompt_tokens": 4420,
+          "total_tokens": 4612,
+          "completion_tokens": 192,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 151
+        },
+        "ttft_s": 25.109711553202942,
+        "wall_s": 38.53931399504654,
+        "max_stream_gap_s": 0.14685760205611587,
+        "stream_gap_p95_s": 0.07411479181610048,
+        "decode_tok_s": 14.222705069416289
+      },
+      {
+        "label": "r0-main-t3",
+        "usage": {
+          "prompt_tokens": 15340,
+          "total_tokens": 15852,
+          "completion_tokens": 512,
+          "prompt_tokens_details": {
+            "cached_tokens": 14336
+          },
+          "reasoning_tokens": 13
+        },
+        "ttft_s": 1.7472271099686623,
+        "wall_s": 23.254918734077364,
+        "max_stream_gap_s": 0.08337528211995959,
+        "stream_gap_p95_s": 0.04337430000305176,
+        "decode_tok_s": 23.759079002612133
+      }
+    ],
+    "observed": {
+      "running_peak": 4,
+      "waiting_peak": 2,
+      "allocated_tokens_peak": 28864,
+      "logical_active_tokens_peak": 28864,
+      "load_samples": 197,
+      "load_sample_errors": 0
+    }
+  },
+  "long_session": {
+    "config": {
+      "base_url": "http://strix-3:31041/v1",
+      "model": "glm-5.3-flash",
+      "prompt_file": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/code115k.txt",
+      "subagents": 3,
+      "turns": 4,
+      "repeats": 1,
+      "max_tokens": 1024,
+      "agent_max_tokens": 512,
+      "agent_context_chars": 32000,
+      "append_context_chars": 12000,
+      "stagger_seconds": 0.5,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "reasoning_effort": "low",
+      "timeout": 600,
+      "report": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-combined-plain-adaptive-c4-v2/session-long.json"
+    },
+    "server": {
+      "model_path": "/models/GLM-5.3-Flash-FP8",
+      "context_length": 131072,
+      "max_running_requests": 4,
+      "max_total_tokens": 196608,
+      "max_total_num_tokens": 196608,
+      "chunked_prefill_size": 1024,
+      "mem_fraction_static": 0.83,
+      "tp_size": 4,
+      "nnodes": 4,
+      "speculative_algorithm": null,
+      "speculative_num_steps": null,
+      "speculative_num_draft_tokens": null,
+      "speculative_use_rejection_sampling": false,
+      "speculative_draft_model_path": null,
+      "disable_overlap_schedule": false,
+      "enable_mixed_chunk": false,
+      "prefill_decode_interval": 4,
+      "version": "0.5.20",
+      "startup_time": {
+        "load_weight": 118.68134876900149,
+        "kv_cache_allocation": 1.0354303579988482,
+        "scheduler_e2e": 150.38607691700236,
+        "cuda_graph": {
+          "prefill": 0.0,
+          "decode": 9.114059699997597,
+          "target_verify": 0.0,
+          "draft_prefill": 0.0,
+          "draft_decode": 0.0,
+          "draft_extend": 0.0
+        },
+        "tokenizer_e2e": 159.19677304400102
+      },
+      "launch_prefill_decode_interval": 1,
+      "scheduler_memory_usage": [
+        {
+          "weight": 76.327,
+          "kvcache": 2.329,
+          "startup_available": 29.174,
+          "token_capacity": 196608,
+          "token_capacity_swa": null,
+          "graph": {
+            "prefill": 0.0,
+            "decode": 1.432,
+            "target_verify": 0.0,
+            "draft_prefill": 0.0,
+            "draft_decode": 0.0,
+            "draft_extend": 0.0
+          }
+        }
+      ]
+    },
+    "summary": {
+      "requests": 7,
+      "failed": 0,
+      "completion_tokens": 2880,
+      "wall_s": 328.52962297503836,
+      "aggregate_end_to_end_tok_s": 8.766332770603222,
+      "ttft_p50_s": 21.178130904212594,
+      "ttft_p95_s": 197.93914646096528,
+      "max_stream_gap_s": 1.5588198560290039,
+      "client_requests_peak": 4,
+      "protocol_errors": 0,
+      "groups": {
+        "main": {
+          "requests": 4,
+          "failed": 0,
+          "completion_tokens": 1344,
+          "wall_s": 328.52962297503836,
+          "aggregate_end_to_end_tok_s": 4.09095529294817,
+          "ttft_p50_s": 7.211232910864055,
+          "ttft_p95_s": 197.93914646096528,
+          "max_stream_gap_s": 1.5588014659006149,
+          "client_requests_peak": 1
+        },
+        "agents": {
+          "requests": 3,
+          "failed": 0,
+          "completion_tokens": 1536,
+          "wall_s": 85.64550477219746,
+          "aggregate_end_to_end_tok_s": 17.934391350550154,
+          "ttft_p50_s": 33.67921603610739,
+          "ttft_p95_s": 47.61192396492697,
+          "max_stream_gap_s": 1.5588198560290039,
+          "client_requests_peak": 3
+        }
+      }
+    },
+    "rows": [
+      {
+        "label": "r0-main-t0",
+        "usage": {
+          "prompt_tokens": 114999,
+          "total_tokens": 115012,
+          "completion_tokens": 13,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 1
+        },
+        "ttft_s": 197.93914646096528,
+        "wall_s": 198.27072592894547,
+        "max_stream_gap_s": 0.08268196298740804,
+        "stream_gap_p95_s": 0.08268196298740804,
+        "decode_tok_s": 24.13282558867651
+      },
+      {
+        "label": "r0-main-t1",
+        "usage": {
+          "prompt_tokens": 115056,
+          "total_tokens": 115083,
+          "completion_tokens": 27,
+          "prompt_tokens_details": {
+            "cached_tokens": 114688
+          },
+          "reasoning_tokens": 1
+        },
+        "ttft_s": 1.5029700219165534,
+        "wall_s": 2.553124614059925,
+        "max_stream_gap_s": 0.04318360984325409,
+        "stream_gap_p95_s": 0.043177410028874874,
+        "decode_tok_s": 23.80712534539399
+      },
+      {
+        "label": "r0-main-t2",
+        "usage": {
+          "prompt_tokens": 117938,
+          "total_tokens": 118443,
+          "completion_tokens": 505,
+          "prompt_tokens_details": {
+            "cached_tokens": 114688
+          },
+          "reasoning_tokens": 12
+        },
+        "ttft_s": 7.211232910864055,
+        "wall_s": 80.84855882381089,
+        "max_stream_gap_s": 1.5588014659006149,
+        "stream_gap_p95_s": 0.2523330410476774,
+        "decode_tok_s": 6.844364152415114
+      },
+      {
+        "label": "r0-agent0",
+        "usage": {
+          "prompt_tokens": 7584,
+          "total_tokens": 8096,
+          "completion_tokens": 512,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 431
+        },
+        "ttft_s": 21.178130904212594,
+        "wall_s": 82.8175366721116,
+        "max_stream_gap_s": 1.5587816159240901,
+        "stream_gap_p95_s": 0.22820468805730343,
+        "decode_tok_s": 8.290176938076922
+      },
+      {
+        "label": "r0-agent1",
+        "usage": {
+          "prompt_tokens": 7584,
+          "total_tokens": 8096,
+          "completion_tokens": 512,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 183
+        },
+        "ttft_s": 33.67921603610739,
+        "wall_s": 83.77796061104164,
+        "max_stream_gap_s": 1.5588198560290039,
+        "stream_gap_p95_s": 0.07811777200549841,
+        "decode_tok_s": 10.199899772325088
+      },
+      {
+        "label": "r0-agent2",
+        "usage": {
+          "prompt_tokens": 7584,
+          "total_tokens": 8096,
+          "completion_tokens": 512,
+          "prompt_tokens_details": null,
+          "reasoning_tokens": 256
+        },
+        "ttft_s": 47.61192396492697,
+        "wall_s": 84.64370624604635,
+        "max_stream_gap_s": 0.15544533007778227,
+        "stream_gap_p95_s": 0.07790692406706512,
+        "decode_tok_s": 13.799035127069626
+      },
+      {
+        "label": "r0-main-t3",
+        "usage": {
+          "prompt_tokens": 121287,
+          "total_tokens": 122086,
+          "completion_tokens": 799,
+          "prompt_tokens_details": {
+            "cached_tokens": 117760
+          },
+          "reasoning_tokens": 1
+        },
+        "ttft_s": 7.649847195949405,
+        "wall_s": 41.54059072397649,
+        "max_stream_gap_s": 0.11926791490986943,
+        "stream_gap_p95_s": 0.04356385697610676,
+        "decode_tok_s": 23.516801906637898
+      }
+    ],
+    "observed": {
+      "running_peak": 4,
+      "waiting_peak": 3,
+      "allocated_tokens_peak": 142592,
+      "logical_active_tokens_peak": 142592,
+      "load_samples": 653,
+      "load_sample_errors": 0
+    }
+  },
+  "long_comparison": {
+    "control_artifacts": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-combined-plain-cap196k",
+    "same_workload_parameters": true,
+    "cold_ttft_s": {
+      "control": 223.92251854320057,
+      "candidate": 197.93914646096528
+    },
+    "actual_running_peak": {
+      "control": 3,
+      "candidate": 4
+    },
+    "main_t2_wall_s": {
+      "control": 65.69539931882173,
+      "candidate": 80.84855882381089
+    },
+    "agent2_ttft_s": {
+      "control": 78.11687704897486,
+      "candidate": 47.61192396492697
+    },
+    "completion_tokens": {
+      "control": 2597,
+      "candidate": 2880
+    },
+    "total_wall_s": {
+      "control": 361.77770294318907,
+      "candidate": 328.52962297503836
+    },
+    "limits": [
+      "The main request now shares decode service with all three subagents; its concurrent turn can take longer as agent2 is admitted earlier.",
+      "Random sampling and EOS give different output lengths; total wall time is not a controlled speedup estimate.",
+      "Nonce token counts vary by a few tokens; the source fixture and request parameters match."
+    ]
+  },
+  "quality": {
+    "small_nll": {
+      "baseline": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nll-baseline/nll.json",
+      "candidate": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-combined-plain-adaptive-c4-v2/nll.json",
+      "baseline_sha256": "8d919f070b02c8972ce01da3d6fa0b0530094b07e0d1df0aa40fe947277f9a5f",
+      "candidate_sha256": "a3e7fcb2e9e13005492f79886c4f10af1228d652b4bc199bf3e8d4a83f797ed6",
+      "passages": 3,
+      "tokens": 4293,
+      "baseline_nll": 2.119376969621844,
+      "candidate_nll": 2.114513666649986,
+      "delta_nll": -0.004863302971857784,
+      "token_naive_standard_error": 0.004551814168827067,
+      "per_passage": [
+        {
+          "passage": "code-scheduler",
+          "tokens": 1201,
+          "baseline_nll": 1.7352658591665706,
+          "candidate_nll": 1.734984401804779,
+          "delta_nll": -0.0002814573617915193
+        },
+        {
+          "passage": "prose-ds41-docs",
+          "tokens": 1507,
+          "baseline_nll": 3.037267625185624,
+          "candidate_nll": 3.034949239700632,
+          "delta_nll": -0.0023183854849920795
+        },
+        {
+          "passage": "prose-roce-qos",
+          "tokens": 1585,
+          "baseline_nll": 1.5377089732320437,
+          "candidate_nll": 1.526954195666876,
+          "delta_nll": -0.01075477756516769
+        }
+      ],
+      "alignment": "Exact passage names and vector lengths; old score format omits token IDs, so token identity assumes fixed passages and vocabulary",
+      "limit": "Token-naive standard error ignores correlations; descriptive fixed-text likelihood check, not quality equivalence or a formal confidence interval"
+    },
+    "expanded_nll": {
+      "baseline": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nll-expanded-baseline/nll.json",
+      "candidate": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-combined-plain-adaptive-c4-v2/nll-expanded.json",
+      "baseline_sha256": "6280247b8c3c951af7e199dcc50044a383ca89040be420b02e104942887fa47f",
+      "candidate_sha256": "67365d5458eeafacd67b5f57e7c3ef67e3c09c72e82d39756171a179cf167ba6",
+      "passages": 13,
+      "tokens": 17571,
+      "baseline_nll": 1.4375354534102427,
+      "candidate_nll": 1.4360459887065684,
+      "delta_nll": -0.0014894647036745418,
+      "token_naive_standard_error": 0.0025747307664062925,
+      "per_passage": [
+        {
+          "passage": "scheduler-8000",
+          "tokens": 1383,
+          "baseline_nll": 1.5051891261354484,
+          "candidate_nll": 1.5071102596958719,
+          "delta_nll": 0.0019211335604233265
+        },
+        {
+          "passage": "scheduler-38000",
+          "tokens": 1167,
+          "baseline_nll": 1.660606837420167,
+          "candidate_nll": 1.6472907887759107,
+          "delta_nll": -0.013316048644256175
+        },
+        {
+          "passage": "scheduler-88000",
+          "tokens": 1242,
+          "baseline_nll": 1.423067980294338,
+          "candidate_nll": 1.4452592926516652,
+          "delta_nll": 0.022191312357327037
+        },
+        {
+          "passage": "scheduler-150000",
+          "tokens": 1228,
+          "baseline_nll": 1.6884462047563658,
+          "candidate_nll": 1.6672765144311856,
+          "delta_nll": -0.021169690325180013
+        },
+        {
+          "passage": "graph-decode-8000",
+          "tokens": 1241,
+          "baseline_nll": 1.708123054963499,
+          "candidate_nll": 1.7196413587127886,
+          "delta_nll": 0.011518303749289515
+        },
+        {
+          "passage": "glm-3000",
+          "tokens": 1451,
+          "baseline_nll": 0.582922558071581,
+          "candidate_nll": 0.5701413441082157,
+          "delta_nll": -0.012781213963365302
+        },
+        {
+          "passage": "glm-15000",
+          "tokens": 1317,
+          "baseline_nll": 0.8435111265421493,
+          "candidate_nll": 0.8370542267001198,
+          "delta_nll": -0.0064568998420296226
+        },
+        {
+          "passage": "glm-30000",
+          "tokens": 1221,
+          "baseline_nll": 0.9626243731636361,
+          "candidate_nll": 0.9590090166021394,
+          "delta_nll": -0.0036153565614966848
+        },
+        {
+          "passage": "moe-6000",
+          "tokens": 1634,
+          "baseline_nll": 0.23256534903305112,
+          "candidate_nll": 0.23671925498542343,
+          "delta_nll": 0.004153905952372296
+        },
+        {
+          "passage": "moe-25000",
+          "tokens": 1606,
+          "baseline_nll": 0.7896856518715586,
+          "candidate_nll": 0.7651725588649875,
+          "delta_nll": -0.02451309300657112
+        },
+        {
+          "passage": "serving-prose-8000",
+          "tokens": 1391,
+          "baseline_nll": 3.0799605591003116,
+          "candidate_nll": 3.1084773427837473,
+          "delta_nll": 0.028516783683435534
+        },
+        {
+          "passage": "serving-prose-20000",
+          "tokens": 1193,
+          "baseline_nll": 3.3756102949795066,
+          "candidate_nll": 3.3782142265438435,
+          "delta_nll": 0.0026039315643372036
+        },
+        {
+          "passage": "roce-5000",
+          "tokens": 1497,
+          "baseline_nll": 1.4609374262425787,
+          "candidate_nll": 1.4556755084476662,
+          "delta_nll": -0.00526191779491249
+        }
+      ],
+      "alignment": "Exact passage names and vector lengths; old score format omits token IDs, so token identity assumes fixed passages and vocabulary",
+      "limit": "Token-naive standard error ignores correlations; descriptive fixed-text likelihood check, not quality equivalence or a formal confidence interval"
+    },
+    "gsm8k": {
+      "n": 40,
+      "correct": 39,
+      "temperature": 0.0,
+      "concurrency": 4,
+      "seconds": 77.13214874267578,
+      "completion_tokens": 3173
+    }
+  },
+  "boundary_smoke": {
+    "status": "PASS",
+    "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-combined-plain-adaptive-c4-v2/indexer-boundary.json",
+    "actual_timing_labels": {
+      "short_C1": "sparse16k",
+      "above16K_and_mixed": "sparse",
+      "below2048": "dense"
+    }
+  },
+  "graph_timing": {
+    "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-combined-plain-adaptive-c4-v2/graph-timing-summary.json",
+    "sha256": "4cb7b900144cd2a63220dcda259befa5956d3b4718ef7ed12c0ed46d066b558e",
+    "total_completed_samples": 784,
+    "workers": [
+      {
+        "rank": 0,
+        "worker": "target",
+        "pid": 761720,
+        "dropped_busy_ring": 0
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "pid": 749020,
+        "dropped_busy_ring": 0
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "pid": 1160595,
+        "dropped_busy_ring": 0
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "pid": 717258,
+        "dropped_busy_ring": 0
+      }
+    ],
+    "groups": [
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 5,
+        "gpu_graph_span_ms": {
+          "min": 40.613494873046875,
+          "median": 40.71757125854492,
+          "p95": 45.17435836791992,
+          "max": 45.987403869628906
+        },
+        "host_graph_submit_ms": {
+          "min": 0.035459,
+          "median": 0.038359,
+          "p95": 0.12675779999999998,
+          "max": 0.147835
+        },
+        "host_runner_submit_ms": {
+          "min": 0.654819,
+          "median": 0.661209,
+          "p95": 1.3664535999999998,
+          "max": 1.54122
+        },
+        "context_max_range": [
+          41,
+          1393
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "16K..64K",
+        "samples": 3,
+        "gpu_graph_span_ms": {
+          "min": 40.5888557434082,
+          "median": 40.75885009765625,
+          "p95": 41.093497085571286,
+          "max": 41.130680084228516
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033669,
+          "median": 0.041109,
+          "p95": 0.046382999999999994,
+          "max": 0.046969
+        },
+        "host_runner_submit_ms": {
+          "min": 0.64897,
+          "median": 0.673278,
+          "p95": 0.678705,
+          "max": 0.679308
+        },
+        "context_max_range": [
+          16391,
+          16446
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 27,
+        "gpu_graph_span_ms": {
+          "min": 40.748291015625,
+          "median": 41.76213836669922,
+          "p95": 43.16350135803223,
+          "max": 43.358726501464844
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033799,
+          "median": 0.035499,
+          "p95": 0.052938,
+          "max": 0.053399
+        },
+        "host_runner_submit_ms": {
+          "min": 0.64967,
+          "median": 0.679098,
+          "p95": 0.7499403,
+          "max": 0.763236
+        },
+        "context_max_range": [
+          115067,
+          122075
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 72,
+        "gpu_graph_span_ms": {
+          "min": 40.14655303955078,
+          "median": 41.30581283569336,
+          "p95": 42.58162899017334,
+          "max": 42.968021392822266
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033449,
+          "median": 0.035294,
+          "p95": 0.051491550000000004,
+          "max": 0.053868
+        },
+        "host_runner_submit_ms": {
+          "min": 0.62715,
+          "median": 0.6744334999999999,
+          "p95": 0.7135,
+          "max": 0.726476
+        },
+        "context_max_range": [
+          7070,
+          16382
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 4,
+        "gpu_graph_span_ms": {
+          "min": 51.5673828125,
+          "median": 52.28574180603027,
+          "p95": 52.33311100006104,
+          "max": 52.333518981933594
+        },
+        "host_graph_submit_ms": {
+          "min": 0.034458,
+          "median": 0.040884000000000004,
+          "p95": 0.05598465,
+          "max": 0.057648
+        },
+        "host_runner_submit_ms": {
+          "min": 0.663428,
+          "median": 0.6799235,
+          "p95": 0.71448965,
+          "max": 0.719177
+        },
+        "context_max_range": [
+          42,
+          155
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "16K..64K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 51.30655288696289,
+          "median": 51.3337516784668,
+          "p95": 51.35823059082031,
+          "max": 51.3609504699707
+        },
+        "host_graph_submit_ms": {
+          "min": 0.036729,
+          "median": 0.042159,
+          "p95": 0.047046,
+          "max": 0.047589
+        },
+        "host_runner_submit_ms": {
+          "min": 0.662428,
+          "median": 0.675403,
+          "p95": 0.6870805000000001,
+          "max": 0.688378
+        },
+        "context_max_range": [
+          16456,
+          16488
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 1,
+        "gpu_graph_span_ms": {
+          "min": 52.18096923828125,
+          "median": 52.18096923828125,
+          "p95": 52.18096923828125,
+          "max": 52.18096923828125
+        },
+        "host_graph_submit_ms": {
+          "min": 0.036599,
+          "median": 0.036599,
+          "p95": 0.036599,
+          "max": 0.036599
+        },
+        "host_runner_submit_ms": {
+          "min": 0.699597,
+          "median": 0.699597,
+          "p95": 0.699597,
+          "max": 0.699597
+        },
+        "context_max_range": [
+          117986,
+          117986
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 50.458099365234375,
+          "median": 50.65031433105469,
+          "p95": 50.823307800292966,
+          "max": 50.842529296875
+        },
+        "host_graph_submit_ms": {
+          "min": 0.045649,
+          "median": 0.067188,
+          "p95": 0.0865731,
+          "max": 0.088727
+        },
+        "host_runner_submit_ms": {
+          "min": 0.749916,
+          "median": 0.8828820000000001,
+          "p95": 1.0025514000000002,
+          "max": 1.015848
+        },
+        "context_max_range": [
+          8084,
+          14847
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 3,
+        "gpu_graph_span_ms": {
+          "min": 63.22133255004883,
+          "median": 63.83135223388672,
+          "p95": 63.91749534606934,
+          "max": 63.927066802978516
+        },
+        "host_graph_submit_ms": {
+          "min": 0.035809,
+          "median": 0.046528,
+          "p95": 0.0713761,
+          "max": 0.074137
+        },
+        "host_runner_submit_ms": {
+          "min": 0.665429,
+          "median": 0.707207,
+          "p95": 0.7225520000000001,
+          "max": 0.724257
+        },
+        "context_max_range": [
+          41,
+          172
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 1,
+        "gpu_graph_span_ms": {
+          "min": 64.64488220214844,
+          "median": 64.64488220214844,
+          "p95": 64.64488220214844,
+          "max": 64.64488220214844
+        },
+        "host_graph_submit_ms": {
+          "min": 0.036709,
+          "median": 0.036709,
+          "p95": 0.036709,
+          "max": 0.036709
+        },
+        "host_runner_submit_ms": {
+          "min": 0.666998,
+          "median": 0.666998,
+          "p95": 0.666998,
+          "max": 0.666998
+        },
+        "context_max_range": [
+          118018,
+          118018
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 61.561302185058594,
+          "median": 61.65753936767578,
+          "p95": 61.74415283203125,
+          "max": 61.75377655029297
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033709,
+          "median": 0.039324,
+          "p95": 0.0443775,
+          "max": 0.044939
+        },
+        "host_runner_submit_ms": {
+          "min": 0.659639,
+          "median": 0.683208,
+          "p95": 0.7044201,
+          "max": 0.706777
+        },
+        "context_max_range": [
+          8080,
+          15039
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 24,
+        "gpu_graph_span_ms": {
+          "min": 72.6608657836914,
+          "median": 74.79703903198242,
+          "p95": 75.53803100585938,
+          "max": 75.67124938964844
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033739,
+          "median": 0.038064,
+          "p95": 0.057609999999999995,
+          "max": 0.058538
+        },
+        "host_runner_submit_ms": {
+          "min": 0.643,
+          "median": 0.683413,
+          "p95": 0.74265315,
+          "max": 0.814484
+        },
+        "context_max_range": [
+          24,
+          284
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 13,
+        "gpu_graph_span_ms": {
+          "min": 74.97875213623047,
+          "median": 75.59549713134766,
+          "p95": 76.00152893066407,
+          "max": 76.0036392211914
+        },
+        "host_graph_submit_ms": {
+          "min": 0.035229,
+          "median": 0.045899,
+          "p95": 0.05319659999999999,
+          "max": 0.057048
+        },
+        "host_runner_submit_ms": {
+          "min": 0.673839,
+          "median": 0.697278,
+          "p95": 0.7417,
+          "max": 0.742336
+        },
+        "context_max_range": [
+          118050,
+          118434
+        ]
+      },
+      {
+        "rank": 0,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 37,
+        "gpu_graph_span_ms": {
+          "min": 69.91919708251953,
+          "median": 71.78601837158203,
+          "p95": 72.51631317138671,
+          "max": 72.62178802490234
+        },
+        "host_graph_submit_ms": {
+          "min": 0.034089,
+          "median": 0.036858,
+          "p95": 0.052537999999999994,
+          "max": 0.058658
+        },
+        "host_runner_submit_ms": {
+          "min": 0.649709,
+          "median": 0.691237,
+          "p95": 0.7314828,
+          "max": 0.737176
+        },
+        "context_max_range": [
+          14618,
+          15007
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 5,
+        "gpu_graph_span_ms": {
+          "min": 40.618350982666016,
+          "median": 40.711429595947266,
+          "p95": 41.71460723876953,
+          "max": 41.904048919677734
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033499,
+          "median": 0.040609,
+          "p95": 0.15108679999999997,
+          "max": 0.177374
+        },
+        "host_runner_submit_ms": {
+          "min": 0.638227,
+          "median": 0.678386,
+          "p95": 1.6844653999999997,
+          "max": 1.930093
+        },
+        "context_max_range": [
+          41,
+          1393
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "16K..64K",
+        "samples": 3,
+        "gpu_graph_span_ms": {
+          "min": 40.588077545166016,
+          "median": 40.74911117553711,
+          "p95": 41.0845443725586,
+          "max": 41.1218147277832
+        },
+        "host_graph_submit_ms": {
+          "min": 0.035729,
+          "median": 0.044529,
+          "p95": 0.048633,
+          "max": 0.049089
+        },
+        "host_runner_submit_ms": {
+          "min": 0.647857,
+          "median": 0.659067,
+          "p95": 0.7239183,
+          "max": 0.731124
+        },
+        "context_max_range": [
+          16391,
+          16446
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 27,
+        "gpu_graph_span_ms": {
+          "min": 40.73749542236328,
+          "median": 41.745704650878906,
+          "p95": 43.16489448547363,
+          "max": 43.344966888427734
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033219,
+          "median": 0.034979,
+          "p95": 0.052936,
+          "max": 0.054379
+        },
+        "host_runner_submit_ms": {
+          "min": 0.637888,
+          "median": 0.673167,
+          "p95": 0.7300456,
+          "max": 0.831222
+        },
+        "context_max_range": [
+          115067,
+          122075
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 72,
+        "gpu_graph_span_ms": {
+          "min": 40.13201141357422,
+          "median": 41.30285453796387,
+          "p95": 42.57483673095703,
+          "max": 42.95808029174805
+        },
+        "host_graph_submit_ms": {
+          "min": 0.031459,
+          "median": 0.034003500000000006,
+          "p95": 0.050552,
+          "max": 0.053198
+        },
+        "host_runner_submit_ms": {
+          "min": 0.622818,
+          "median": 0.658802,
+          "p95": 0.71564505,
+          "max": 0.963937
+        },
+        "context_max_range": [
+          7070,
+          16382
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 4,
+        "gpu_graph_span_ms": {
+          "min": 51.55556106567383,
+          "median": 52.272268295288086,
+          "p95": 52.32971363067627,
+          "max": 52.33061599731445
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033609,
+          "median": 0.040523500000000004,
+          "p95": 0.07568715,
+          "max": 0.080697
+        },
+        "host_runner_submit_ms": {
+          "min": 0.655787,
+          "median": 0.6761165,
+          "p95": 0.72224765,
+          "max": 0.729905
+        },
+        "context_max_range": [
+          42,
+          155
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "16K..64K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 51.29249572753906,
+          "median": 51.32429504394531,
+          "p95": 51.35291442871094,
+          "max": 51.35609436035156
+        },
+        "host_graph_submit_ms": {
+          "min": 0.037848,
+          "median": 0.043338,
+          "p95": 0.048279,
+          "max": 0.048828
+        },
+        "host_runner_submit_ms": {
+          "min": 0.681636,
+          "median": 0.694151,
+          "p95": 0.7054145,
+          "max": 0.706666
+        },
+        "context_max_range": [
+          16456,
+          16488
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 1,
+        "gpu_graph_span_ms": {
+          "min": 52.174415588378906,
+          "median": 52.174415588378906,
+          "p95": 52.174415588378906,
+          "max": 52.174415588378906
+        },
+        "host_graph_submit_ms": {
+          "min": 0.036419,
+          "median": 0.036419,
+          "p95": 0.036419,
+          "max": 0.036419
+        },
+        "host_runner_submit_ms": {
+          "min": 0.741855,
+          "median": 0.741855,
+          "p95": 0.741855,
+          "max": 0.741855
+        },
+        "context_max_range": [
+          117986,
+          117986
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 50.45204162597656,
+          "median": 50.64383888244629,
+          "p95": 50.816456413269044,
+          "max": 50.835636138916016
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033599,
+          "median": 0.0752275,
+          "p95": 0.11269314999999999,
+          "max": 0.116856
+        },
+        "host_runner_submit_ms": {
+          "min": 0.736995,
+          "median": 0.8434254999999999,
+          "p95": 0.93921295,
+          "max": 0.949856
+        },
+        "context_max_range": [
+          8084,
+          14847
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 3,
+        "gpu_graph_span_ms": {
+          "min": 63.21166229248047,
+          "median": 63.81855773925781,
+          "p95": 63.925228118896484,
+          "max": 63.93708038330078
+        },
+        "host_graph_submit_ms": {
+          "min": 0.039568,
+          "median": 0.044848,
+          "p95": 0.0888031,
+          "max": 0.093687
+        },
+        "host_runner_submit_ms": {
+          "min": 0.631088,
+          "median": 0.665256,
+          "p95": 0.7875893999999999,
+          "max": 0.801182
+        },
+        "context_max_range": [
+          41,
+          172
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 1,
+        "gpu_graph_span_ms": {
+          "min": 64.66065979003906,
+          "median": 64.66065979003906,
+          "p95": 64.66065979003906,
+          "max": 64.66065979003906
+        },
+        "host_graph_submit_ms": {
+          "min": 0.052198,
+          "median": 0.052198,
+          "p95": 0.052198,
+          "max": 0.052198
+        },
+        "host_runner_submit_ms": {
+          "min": 0.952877,
+          "median": 0.952877,
+          "p95": 0.952877,
+          "max": 0.952877
+        },
+        "context_max_range": [
+          118018,
+          118018
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 61.57361602783203,
+          "median": 61.65646934509277,
+          "p95": 61.731037330627444,
+          "max": 61.739322662353516
+        },
+        "host_graph_submit_ms": {
+          "min": 0.045338,
+          "median": 0.0455935,
+          "p95": 0.04582345,
+          "max": 0.045849
+        },
+        "host_runner_submit_ms": {
+          "min": 0.685707,
+          "median": 0.704051,
+          "p95": 0.7205606,
+          "max": 0.722395
+        },
+        "context_max_range": [
+          8080,
+          15039
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 24,
+        "gpu_graph_span_ms": {
+          "min": 72.67240905761719,
+          "median": 74.79397201538086,
+          "p95": 75.52364921569824,
+          "max": 75.67953491210938
+        },
+        "host_graph_submit_ms": {
+          "min": 0.033299,
+          "median": 0.0364935,
+          "p95": 0.0474495,
+          "max": 0.132525
+        },
+        "host_runner_submit_ms": {
+          "min": 0.611349,
+          "median": 0.6833659999999999,
+          "p95": 0.732,
+          "max": 1.489958
+        },
+        "context_max_range": [
+          24,
+          284
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 13,
+        "gpu_graph_span_ms": {
+          "min": 74.97378540039062,
+          "median": 75.58888244628906,
+          "p95": 76.0027099609375,
+          "max": 76.00398254394531
+        },
+        "host_graph_submit_ms": {
+          "min": 0.037038,
+          "median": 0.045098,
+          "p95": 0.053528,
+          "max": 0.054248
+        },
+        "host_runner_submit_ms": {
+          "min": 0.632308,
+          "median": 0.694286,
+          "p95": 0.7177555999999999,
+          "max": 0.724865
+        },
+        "context_max_range": [
+          118050,
+          118434
+        ]
+      },
+      {
+        "rank": 1,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 37,
+        "gpu_graph_span_ms": {
+          "min": 69.94277954101562,
+          "median": 71.79842376708984,
+          "p95": 72.51249237060547,
+          "max": 72.5872802734375
+        },
+        "host_graph_submit_ms": {
+          "min": 0.034669,
+          "median": 0.047548,
+          "p95": 0.05544399999999999,
+          "max": 0.057208
+        },
+        "host_runner_submit_ms": {
+          "min": 0.678467,
+          "median": 0.728144,
+          "p95": 0.8302747999999999,
+          "max": 0.955236
+        },
+        "context_max_range": [
+          14618,
+          15007
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 5,
+        "gpu_graph_span_ms": {
+          "min": 40.609310150146484,
+          "median": 40.73895263671875,
+          "p95": 43.82115783691406,
+          "max": 44.29948043823242
+        },
+        "host_graph_submit_ms": {
+          "min": 0.025818,
+          "median": 0.02685,
+          "p95": 0.14809519999999998,
+          "max": 0.178289
+        },
+        "host_runner_submit_ms": {
+          "min": 0.427689,
+          "median": 0.458195,
+          "p95": 1.4790423999999998,
+          "max": 1.727597
+        },
+        "context_max_range": [
+          41,
+          1393
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "16K..64K",
+        "samples": 3,
+        "gpu_graph_span_ms": {
+          "min": 40.59540939331055,
+          "median": 40.7516975402832,
+          "p95": 41.08386917114258,
+          "max": 41.12077713012695
+        },
+        "host_graph_submit_ms": {
+          "min": 0.022611,
+          "median": 0.026339,
+          "p95": 0.0266729,
+          "max": 0.02671
+        },
+        "host_runner_submit_ms": {
+          "min": 0.427849,
+          "median": 0.444209,
+          "p95": 0.478004,
+          "max": 0.481759
+        },
+        "context_max_range": [
+          16391,
+          16446
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 27,
+        "gpu_graph_span_ms": {
+          "min": 40.72856140136719,
+          "median": 41.75554275512695,
+          "p95": 43.15766906738281,
+          "max": 43.35669708251953
+        },
+        "host_graph_submit_ms": {
+          "min": 0.021269,
+          "median": 0.024145,
+          "p95": 0.0322702,
+          "max": 0.034494
+        },
+        "host_runner_submit_ms": {
+          "min": 0.419875,
+          "median": 0.456633,
+          "p95": 0.5228031,
+          "max": 0.572056
+        },
+        "context_max_range": [
+          115067,
+          122075
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 72,
+        "gpu_graph_span_ms": {
+          "min": 40.15114974975586,
+          "median": 41.300188064575195,
+          "p95": 42.57478561401367,
+          "max": 42.96722412109375
+        },
+        "host_graph_submit_ms": {
+          "min": 0.019977,
+          "median": 0.0255875,
+          "p95": 0.03200045,
+          "max": 0.092019
+        },
+        "host_runner_submit_ms": {
+          "min": 0.411018,
+          "median": 0.4518185,
+          "p95": 0.49967680000000003,
+          "max": 0.924696
+        },
+        "context_max_range": [
+          7070,
+          16382
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 4,
+        "gpu_graph_span_ms": {
+          "min": 51.54737091064453,
+          "median": 52.267900466918945,
+          "p95": 52.323201179504395,
+          "max": 52.32504653930664
+        },
+        "host_graph_submit_ms": {
+          "min": 0.024906,
+          "median": 0.026569000000000002,
+          "p95": 0.05949799999999999,
+          "max": 0.06521
+        },
+        "host_runner_submit_ms": {
+          "min": 0.452785,
+          "median": 0.468174,
+          "p95": 0.50388095,
+          "max": 0.507737
+        },
+        "context_max_range": [
+          42,
+          155
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "16K..64K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 51.294864654541016,
+          "median": 51.32960891723633,
+          "p95": 51.36087875366211,
+          "max": 51.36435317993164
+        },
+        "host_graph_submit_ms": {
+          "min": 0.023964,
+          "median": 0.0290585,
+          "p95": 0.03364355,
+          "max": 0.034153
+        },
+        "host_runner_submit_ms": {
+          "min": 0.456953,
+          "median": 0.460249,
+          "p95": 0.4632154,
+          "max": 0.463545
+        },
+        "context_max_range": [
+          16456,
+          16488
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 1,
+        "gpu_graph_span_ms": {
+          "min": 52.17544937133789,
+          "median": 52.17544937133789,
+          "p95": 52.17544937133789,
+          "max": 52.17544937133789
+        },
+        "host_graph_submit_ms": {
+          "min": 0.025587,
+          "median": 0.025587,
+          "p95": 0.025587,
+          "max": 0.025587
+        },
+        "host_runner_submit_ms": {
+          "min": 0.483183,
+          "median": 0.483183,
+          "p95": 0.483183,
+          "max": 0.483183
+        },
+        "context_max_range": [
+          117986,
+          117986
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 50.43800354003906,
+          "median": 50.64025688171387,
+          "p95": 50.822284889221194,
+          "max": 50.84251022338867
+        },
+        "host_graph_submit_ms": {
+          "min": 0.026088,
+          "median": 0.0489555,
+          "p95": 0.06953625,
+          "max": 0.071823
+        },
+        "host_runner_submit_ms": {
+          "min": 0.557019,
+          "median": 0.6552795,
+          "p95": 0.74371395,
+          "max": 0.75354
+        },
+        "context_max_range": [
+          8084,
+          14847
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 3,
+        "gpu_graph_span_ms": {
+          "min": 63.25532913208008,
+          "median": 63.79540252685547,
+          "p95": 63.930005645751955,
+          "max": 63.94496154785156
+        },
+        "host_graph_submit_ms": {
+          "min": 0.0216,
+          "median": 0.0267,
+          "p95": 0.0489435,
+          "max": 0.051415
+        },
+        "host_runner_submit_ms": {
+          "min": 0.422309,
+          "median": 0.449279,
+          "p95": 0.5367400999999999,
+          "max": 0.546458
+        },
+        "context_max_range": [
+          41,
+          172
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 1,
+        "gpu_graph_span_ms": {
+          "min": 64.64217376708984,
+          "median": 64.64217376708984,
+          "p95": 64.64217376708984,
+          "max": 64.64217376708984
+        },
+        "host_graph_submit_ms": {
+          "min": 0.031959,
+          "median": 0.031959,
+          "p95": 0.031959,
+          "max": 0.031959
+        },
+        "host_runner_submit_ms": {
+          "min": 0.508329,
+          "median": 0.508329,
+          "p95": 0.508329,
+          "max": 0.508329
+        },
+        "context_max_range": [
+          118018,
+          118018
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 61.5511474609375,
+          "median": 61.63600730895996,
+          "p95": 61.71238117218017,
+          "max": 61.72086715698242
+        },
+        "host_graph_submit_ms": {
+          "min": 0.026419,
+          "median": 0.0273055,
+          "p95": 0.02810335,
+          "max": 0.028192
+        },
+        "host_runner_submit_ms": {
+          "min": 0.47156,
+          "median": 0.4949035,
+          "p95": 0.51591265,
+          "max": 0.518247
+        },
+        "context_max_range": [
+          8080,
+          15039
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 24,
+        "gpu_graph_span_ms": {
+          "min": 72.67442321777344,
+          "median": 74.79864501953125,
+          "p95": 75.52280044555664,
+          "max": 75.6715087890625
+        },
+        "host_graph_submit_ms": {
+          "min": 0.017833,
+          "median": 0.0289985,
+          "p95": 0.06107049999999998,
+          "max": 0.070029
+        },
+        "host_runner_submit_ms": {
+          "min": 0.436546,
+          "median": 0.48288549999999997,
+          "p95": 0.5730432,
+          "max": 0.73741
+        },
+        "context_max_range": [
+          24,
+          284
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 13,
+        "gpu_graph_span_ms": {
+          "min": 74.95152282714844,
+          "median": 75.5605697631836,
+          "p95": 76.01061248779297,
+          "max": 76.02061462402344
+        },
+        "host_graph_submit_ms": {
+          "min": 0.02168,
+          "median": 0.026799,
+          "p95": 0.032476599999999994,
+          "max": 0.033853
+        },
+        "host_runner_submit_ms": {
+          "min": 0.425947,
+          "median": 0.453458,
+          "p95": 0.49612439999999997,
+          "max": 0.502779
+        },
+        "context_max_range": [
+          118050,
+          118434
+        ]
+      },
+      {
+        "rank": 2,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 37,
+        "gpu_graph_span_ms": {
+          "min": 69.92330932617188,
+          "median": 71.79396057128906,
+          "p95": 72.50819549560546,
+          "max": 72.59880828857422
+        },
+        "host_graph_submit_ms": {
+          "min": 0.02183,
+          "median": 0.02675,
+          "p95": 0.029723,
+          "max": 0.029795
+        },
+        "host_runner_submit_ms": {
+          "min": 0.434692,
+          "median": 0.483933,
+          "p95": 0.5151576,
+          "max": 0.56928
+        },
+        "context_max_range": [
+          14618,
+          15007
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 5,
+        "gpu_graph_span_ms": {
+          "min": 40.57709884643555,
+          "median": 40.69219207763672,
+          "p95": 42.47716293334961,
+          "max": 42.62335205078125
+        },
+        "host_graph_submit_ms": {
+          "min": 0.02159,
+          "median": 0.025628,
+          "p95": 0.10545199999999998,
+          "max": 0.12507
+        },
+        "host_runner_submit_ms": {
+          "min": 0.454676,
+          "median": 0.521049,
+          "p95": 1.3909886,
+          "max": 1.605676
+        },
+        "context_max_range": [
+          41,
+          1393
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "16K..64K",
+        "samples": 3,
+        "gpu_graph_span_ms": {
+          "min": 40.570926666259766,
+          "median": 40.73050308227539,
+          "p95": 41.063179397583006,
+          "max": 41.10014343261719
+        },
+        "host_graph_submit_ms": {
+          "min": 0.025026,
+          "median": 0.027921,
+          "p95": 0.0287508,
+          "max": 0.028843
+        },
+        "host_runner_submit_ms": {
+          "min": 0.444177,
+          "median": 0.458313,
+          "p95": 0.5431686,
+          "max": 0.552597
+        },
+        "context_max_range": [
+          16391,
+          16446
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 27,
+        "gpu_graph_span_ms": {
+          "min": 40.72394561767578,
+          "median": 41.71661376953125,
+          "p95": 43.14021987915039,
+          "max": 43.347896575927734
+        },
+        "host_graph_submit_ms": {
+          "min": 0.023894,
+          "median": 0.031077,
+          "p95": 0.06667559999999997,
+          "max": 0.088674
+        },
+        "host_runner_submit_ms": {
+          "min": 0.479002,
+          "median": 0.543841,
+          "p95": 1.1091202999999996,
+          "max": 1.343323
+        },
+        "context_max_range": [
+          115067,
+          122075
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 1,
+        "captured_key_size": 1,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 72,
+        "gpu_graph_span_ms": {
+          "min": 40.12875747680664,
+          "median": 41.295705795288086,
+          "p95": 42.564428901672365,
+          "max": 42.939449310302734
+        },
+        "host_graph_submit_ms": {
+          "min": 0.020618,
+          "median": 0.027200000000000002,
+          "p95": 0.0357655,
+          "max": 0.051925
+        },
+        "host_runner_submit_ms": {
+          "min": 0.422187,
+          "median": 0.5219309999999999,
+          "p95": 0.5700184,
+          "max": 0.607178
+        },
+        "context_max_range": [
+          7070,
+          16382
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 4,
+        "gpu_graph_span_ms": {
+          "min": 51.45732116699219,
+          "median": 52.215675354003906,
+          "p95": 52.243205833435056,
+          "max": 52.2461051940918
+        },
+        "host_graph_submit_ms": {
+          "min": 0.025657,
+          "median": 0.026859,
+          "p95": 0.11607569999999998,
+          "max": 0.131613
+        },
+        "host_runner_submit_ms": {
+          "min": 0.525898,
+          "median": 0.542458,
+          "p95": 1.2846115999999999,
+          "max": 1.414703
+        },
+        "context_max_range": [
+          42,
+          155
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "16K..64K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 51.30724334716797,
+          "median": 51.30750274658203,
+          "p95": 51.307736206054685,
+          "max": 51.307762145996094
+        },
+        "host_graph_submit_ms": {
+          "min": 0.030756,
+          "median": 0.036016,
+          "p95": 0.04075,
+          "max": 0.041276
+        },
+        "host_runner_submit_ms": {
+          "min": 0.545144,
+          "median": 0.5983965,
+          "p95": 0.6463237500000001,
+          "max": 0.651649
+        },
+        "context_max_range": [
+          16456,
+          16488
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 1,
+        "gpu_graph_span_ms": {
+          "min": 52.10296630859375,
+          "median": 52.10296630859375,
+          "p95": 52.10296630859375,
+          "max": 52.10296630859375
+        },
+        "host_graph_submit_ms": {
+          "min": 0.080769,
+          "median": 0.080769,
+          "p95": 0.080769,
+          "max": 0.080769
+        },
+        "host_runner_submit_ms": {
+          "min": 1.323576,
+          "median": 1.323576,
+          "p95": 1.323576,
+          "max": 1.323576
+        },
+        "context_max_range": [
+          117986,
+          117986
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 2,
+        "captured_key_size": 2,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 50.37723159790039,
+          "median": 50.567792892456055,
+          "p95": 50.739298057556155,
+          "max": 50.75835418701172
+        },
+        "host_graph_submit_ms": {
+          "min": 0.035635,
+          "median": 0.07313449999999999,
+          "p95": 0.10688405,
+          "max": 0.110634
+        },
+        "host_runner_submit_ms": {
+          "min": 0.712732,
+          "median": 1.216083,
+          "p95": 1.6690988999999998,
+          "max": 1.719434
+        },
+        "context_max_range": [
+          8084,
+          14847
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 3,
+        "gpu_graph_span_ms": {
+          "min": 63.2425651550293,
+          "median": 63.77131271362305,
+          "p95": 63.86867904663086,
+          "max": 63.87949752807617
+        },
+        "host_graph_submit_ms": {
+          "min": 0.03275,
+          "median": 0.078705,
+          "p95": 0.0992538,
+          "max": 0.101537
+        },
+        "host_runner_submit_ms": {
+          "min": 0.662679,
+          "median": 1.331841,
+          "p95": 1.4119266,
+          "max": 1.420825
+        },
+        "context_max_range": [
+          41,
+          172
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 1,
+        "gpu_graph_span_ms": {
+          "min": 64.6192398071289,
+          "median": 64.6192398071289,
+          "p95": 64.6192398071289,
+          "max": 64.6192398071289
+        },
+        "host_graph_submit_ms": {
+          "min": 0.084246,
+          "median": 0.084246,
+          "p95": 0.084246,
+          "max": 0.084246
+        },
+        "host_runner_submit_ms": {
+          "min": 1.442505,
+          "median": 1.442505,
+          "p95": 1.442505,
+          "max": 1.442505
+        },
+        "context_max_range": [
+          118018,
+          118018
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 3,
+        "captured_key_size": 3,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 2,
+        "gpu_graph_span_ms": {
+          "min": 61.54023742675781,
+          "median": 61.59969520568848,
+          "p95": 61.65320720672607,
+          "max": 61.65915298461914
+        },
+        "host_graph_submit_ms": {
+          "min": 0.073425,
+          "median": 0.075674,
+          "p95": 0.0776981,
+          "max": 0.077923
+        },
+        "host_runner_submit_ms": {
+          "min": 1.33098,
+          "median": 1.373052,
+          "p95": 1.4109168,
+          "max": 1.415124
+        },
+        "context_max_range": [
+          8080,
+          15039
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "dense",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 24,
+        "gpu_graph_span_ms": {
+          "min": 72.58981323242188,
+          "median": 74.76239776611328,
+          "p95": 75.42163772583008,
+          "max": 75.63473510742188
+        },
+        "host_graph_submit_ms": {
+          "min": 0.071562,
+          "median": 0.0801325,
+          "p95": 0.09890589999999999,
+          "max": 0.134718
+        },
+        "host_runner_submit_ms": {
+          "min": 1.281989,
+          "median": 1.34217,
+          "p95": 1.6119786499999995,
+          "max": 1.923981
+        },
+        "context_max_range": [
+          24,
+          284
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse",
+        "ragged_verify": false,
+        "context_band": "64K..128K",
+        "samples": 13,
+        "gpu_graph_span_ms": {
+          "min": 74.88324737548828,
+          "median": 75.46127319335938,
+          "p95": 75.86920623779297,
+          "max": 75.87110137939453
+        },
+        "host_graph_submit_ms": {
+          "min": 0.076801,
+          "median": 0.079717,
+          "p95": 0.11851419999999988,
+          "max": 0.166507
+        },
+        "host_runner_submit_ms": {
+          "min": 1.315241,
+          "median": 1.345276,
+          "p95": 2.2170851999999974,
+          "max": 3.3411
+        },
+        "context_max_range": [
+          118050,
+          118434
+        ]
+      },
+      {
+        "rank": 3,
+        "worker": "target",
+        "forward_mode": "DECODE",
+        "raw_batch_size": 4,
+        "captured_key_size": 4,
+        "captured_tokens_per_request": 1,
+        "attention_variant": "sparse16k",
+        "ragged_verify": false,
+        "context_band": "<=16K",
+        "samples": 37,
+        "gpu_graph_span_ms": {
+          "min": 69.88735961914062,
+          "median": 71.66851043701172,
+          "p95": 72.45760498046874,
+          "max": 72.56432342529297
+        },
+        "host_graph_submit_ms": {
+          "min": 0.068386,
+          "median": 0.082161,
+          "p95": 0.10069339999999997,
+          "max": 0.187184
+        },
+        "host_runner_submit_ms": {
+          "min": 1.312716,
+          "median": 1.398363,
+          "p95": 1.513842,
+          "max": 1.595376
+        },
+        "context_max_range": [
+          14618,
+          15007
+        ]
+      }
+    ],
+    "scope": "Full graph replay on the launch stream, including device dependency and TP waits; excludes metadata preparation and sampling outside the graph.",
+    "limits": [
+      "GPU spans and CPU submission times overlap; do not add them.",
+      "Different hosts' monotonic clocks are not synchronized; do not join samples by timestamps.",
+      "Per-rank distributions are not a cross-rank critical path or kernel busy-time union.",
+      "This is sampled data across the input journals; workload phase boundaries are not inferred.",
+      "Only completed samples emitted on later replays are included; pending samples at idle are not drained.",
+      "GPU elapsed time does not measure physical memory traffic."
+    ]
+  },
+  "roofline": {
+    "attained": false,
+    "useful_byte_reference": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/roofline-audit/audit.json",
+    "bandwidth_provenance": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/roofline-audit/bandwidth-provenance.json",
+    "conditional_C1_tok_s_at228GB_s": 37.04053184370819,
+    "conditional_C1_fraction": 0.6426536127585277,
+    "physical_model_memory_traffic_measured": false,
+    "remaining": [
+      "Full-model native-HIP kernel activity control and profiling-overhead measurement.",
+      "Adaptive saved-state cold-vs-cache functional check across partial prefixes and4K tails.",
+      "Matched sampled native GLM MTP/NEXTN and actual external DFlash2 qualification.",
+      "Qualified persistent winner configuration."
+    ],
+    "limits": "Source-derived useful-byte floor excludes scratch, compute, cache misses, waits and launch latency; it is not a physical-memory utilization estimate. Serialized hardware counters perturb inter-dispatch cache state."
+  },
+  "startup_failure": {
+    "status": "startup_failed_and_restored",
+    "runtime_revision": "64daa42f",
+    "harness_revision": "64daa42fcf23bd4cfcdbca90431aff23c5da78e9",
+    "failure": "0038 make_graph_timing reads nonexistent ModelRunner.tp_rank; exact packaged rank is ModelRunner.ps.tp_rank",
+    "termination": "Parent terminated owned startup timeout after first confirmed failure; outer lock held through restore",
+    "exit_status": 143,
+    "performance_workload_executed": false,
+    "production_restore": {
+      "chat": "42",
+      "boot_ids_unchanged": true,
+      "overrides_removed_and_all_services_active": true
+    },
+    "fix_commit": "36b25e8a",
+    "journal_sha256": {
+      "strix-1-journal.txt": "c581e23566c75d37675b1f699c51217dd1ce80c3fa0ff3ce5281fc85c613df78",
+      "strix-2-journal.txt": "878f597e6a6b5b89ddfc78cd1bc52c8e7d262a9422c095bbe80001b4a3ae95dd",
+      "strix-3-journal.txt": "d3bedf9e2490edffdb8b8d397433ff8d37fa0cf98adbfcb0da36c77f4e5c7a6a",
+      "strix-4-journal.txt": "0dcadff38c07b91346b6f1c5a4448e6eebe1982ba5731dca93eea00c10589ce6"
+    }
+  },
+  "production_restore": {
+    "exit_status": 0,
+    "boot_ids_unchanged": true,
+    "chat_content": "42"
+  },
+  "source_artifacts": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-combined-plain-adaptive-c4-v2",
+  "artifact_sha256": {
+    "decode.json": "74380cb969f67fddfc977b469315734df578b79984f88ca47c0847a9aedc48dc",
+    "graph-smoke.json": "06ec8764427ebbcef1b9678604f84e628f3bf491efd03695ddc8cd0f5b23f95a",
+    "gsm8k-greedy-c4.json": "0420426b6b86619c5b5cdc2126dd119ce52b0b694668f46baf2ad7911ba68d06",
+    "indexer-boundary.json": "88e3bafa1f19a8bb4f29f289a26c14bf46e16e536c80ae7d9b3be3caadc480a5",
+    "nll-expanded.json": "67365d5458eeafacd67b5f57e7c3ef67e3c09c72e82d39756171a179cf167ba6",
+    "nll.json": "a3e7fcb2e9e13005492f79886c4f10af1228d652b4bc199bf3e8d4a83f797ed6",
+    "production-chat.json": "6b38479872c1d7f9a3c1bd5745b0fc624ef5efc7840a359f707c9815afd7bc0b",
+    "server-before.json": "2dad826c8689b94c992eabd9cdfd233afcb96419efa2f9a89716475953d7acc7",
+    "session-interval-4.json": "0d35b012b7bdebbb8f992aa151530011340ea0bf971201e6f28b04784598649c",
+    "session-long.json": "9856f244006f9422f453f530003efcc9e71833d629bf26dbba02fa7ed179056f"
+  },
+  "frozen_harness_sha256": {
+    "lib/bench/glm53-api-check.py": "a8bbacd654559f83c9770c305cb38ab17bfbeee0c25e94d7df43801a622ea0ef",
+    "lib/bench/glm53-decode-check.py": "99ba635316342943396d2795d8a51c22c166948f2c2918b6596648ae982fea51",
+    "lib/bench/glm53-indexer-boundary-smoke.py": "5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef",
+    "lib/bench/glm53-session-check.py": "ef8b7476d70c7e9fb42a9d363bd733a1f7a7bc743ec0100041207437182f3925",
+    "pkgs/sglang/glm53/tests/spec-graph-http-smoke.py": "5023660f3a1b381466a041b7cf0a1390bca23b69c1ee9d43003f711a4e0644ee"
+  }
+}
