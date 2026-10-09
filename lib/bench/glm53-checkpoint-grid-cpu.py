@@ -68,11 +68,15 @@ def actual(relative,name,namespace,kind=ast.FunctionDef):
 
 assert not sys.flags.optimize and not torch.cuda.is_initialized()
 RadixKey=actual('mem_cache/radix_cache.py','RadixKey',{'array':array,'torch':torch},ast.ClassDef)
-finished=actual('mem_cache/unified_radix_cache.py','cache_finished_req',{'torch':torch,'InsertParams':NS,'RadixKey':RadixKey})
+diagnostic_off=NS(ENABLED=False)
+finished=actual('mem_cache/unified_radix_cache.py','cache_finished_req',{'torch':torch,'InsertParams':NS,'RadixKey':RadixKey,
+    'glm53_cache_depth_diagnostic':diagnostic_off})
 unfinished=actual('mem_cache/unified_radix_cache.py','cache_unfinished_req',{
     'torch':torch,'InsertParams':NS,'RadixKey':RadixKey,
+    'glm53_cache_depth_diagnostic':diagnostic_off,
     'envs':NS(SGLANG_OPT_UNIFIED_CACHE_FREE_OUT_OF_WINDOW_SLOTS=NS(get=lambda:False))})
-prepare=actual('mem_cache/unified_cache/components/mamba.py','prepare_for_caching_req',{'torch':torch})
+prepare=actual('mem_cache/unified_cache/components/mamba.py','prepare_for_caching_req',{'torch':torch,
+    'glm53_cache_depth_diagnostic':diagnostic_off})
 commit=actual('mem_cache/unified_cache/components/mamba.py','commit_insert_component_data',{'torch':torch})
 begin_insert=actual('mem_cache/unified_cache/unified_tree_core.py','begin_insert',{'torch':torch,'InsertStepResult':NS,'InsertResult':NS})
 Track=namedtuple('Track','track_mask track_index track_seqlen')

@@ -1,0 +1,501 @@
+{
+  "status": "PASS",
+  "runtime": "/nix/store/nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy-sglang-rocm-gfx1151-0.5.20",
+  "source_inventory": {
+    "mem_cache/glm53_cache_depth_diagnostic.py": "df27aff75590bd629d92ae1af68c76fe53635e9326e94e36dbe1b8aa0f73ad07",
+    "mem_cache/radix_cache.py": "150818b0a4eaa05171ca2e485698fa455608c13ee6b07f3945ac2095fa294de3",
+    "mem_cache/unified_radix_cache.py": "92744ae4876479c3bf7838cb6c55888d2416629f9ea1b3b37a8d0c5288a3214b",
+    "mem_cache/unified_cache/components/mamba.py": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e"
+  },
+  "helper_sha256": "6aaf63eddac08babc81b0104a1efc73762bd4fb8881a540ad93c133b6b23941c",
+  "candidate_patch_sha256": "71f92514318697b95b2480110e3356947c1c8e1220e5f9147e0bc52f1269f08e",
+  "guarded_actual_call_sites": [
+    {
+      "source": "mem_cache/unified_radix_cache.py",
+      "line": 1022
+    },
+    {
+      "source": "mem_cache/unified_radix_cache.py",
+      "line": 1161
+    },
+    {
+      "source": "mem_cache/unified_radix_cache.py",
+      "line": 1183
+    },
+    {
+      "source": "mem_cache/unified_cache/components/mamba.py",
+      "line": 553
+    }
+  ],
+  "cases": [
+    {
+      "enabled": false,
+      "raw_tracked_depth": 1600,
+      "finished": false,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "allocate_start",
+        "donate_start",
+        "insert_start"
+      ],
+      "rows": []
+    },
+    {
+      "enabled": false,
+      "raw_tracked_depth": 1600,
+      "finished": true,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "clone_start",
+        "insert_start"
+      ],
+      "rows": []
+    },
+    {
+      "enabled": false,
+      "raw_tracked_depth": 1024,
+      "finished": false,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "allocate_start",
+        "donate_start",
+        "insert_start"
+      ],
+      "rows": []
+    },
+    {
+      "enabled": false,
+      "raw_tracked_depth": 1024,
+      "finished": true,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "clone_start",
+        "insert_start"
+      ],
+      "rows": []
+    },
+    {
+      "enabled": true,
+      "raw_tracked_depth": 1600,
+      "finished": false,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "before_mamba_prepare",
+        "allocate_start",
+        "donate_start",
+        "before_insert",
+        "insert_start"
+      ],
+      "rows": [
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": null,
+          "effective_cache_depth": 1600,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": false,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "mamba_effective_bound",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1600,
+          "raw_tracked_depth": 1600,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_mamba_prepare"
+        },
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": null,
+          "effective_cache_depth": 1600,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": false,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "actual_aligned_key",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1600,
+          "raw_tracked_depth": 1600,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_insert"
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "raw_tracked_depth": 1600,
+      "finished": true,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "before_mamba_prepare",
+        "clone_start",
+        "before_insert",
+        "insert_start"
+      ],
+      "rows": [
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": null,
+          "effective_cache_depth": 1600,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": true,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "mamba_effective_bound",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1600,
+          "raw_tracked_depth": 1600,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_mamba_prepare"
+        },
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": null,
+          "effective_cache_depth": 1600,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": true,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "actual_aligned_key",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1600,
+          "raw_tracked_depth": 1600,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_insert"
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "raw_tracked_depth": 1024,
+      "finished": false,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "before_mamba_prepare",
+        "allocate_start",
+        "donate_start",
+        "before_insert",
+        "insert_start"
+      ],
+      "rows": [
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": null,
+          "effective_cache_depth": 1024,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": false,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "mamba_effective_bound",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1024,
+          "raw_tracked_depth": 1024,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_mamba_prepare"
+        },
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": null,
+          "effective_cache_depth": 1024,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": false,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "actual_aligned_key",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1024,
+          "raw_tracked_depth": 1024,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_insert"
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "raw_tracked_depth": 1024,
+      "finished": true,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "before_mamba_prepare",
+        "clone_start",
+        "before_insert",
+        "insert_start"
+      ],
+      "rows": [
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": null,
+          "effective_cache_depth": 1024,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": true,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "mamba_effective_bound",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1024,
+          "raw_tracked_depth": 1024,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_mamba_prepare"
+        },
+        {
+          "available_raw_token_count_at_stage": 1024,
+          "branching_depth": null,
+          "effective_cache_depth": 1024,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": true,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "actual_aligned_key",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1024,
+          "raw_tracked_depth": 1024,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_insert"
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "raw_tracked_depth": null,
+      "finished": false,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [],
+      "rows": []
+    },
+    {
+      "enabled": true,
+      "raw_tracked_depth": null,
+      "finished": false,
+      "branch": null,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "before_mamba_prepare",
+        "skip_insert"
+      ],
+      "rows": [
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": null,
+          "effective_cache_depth": 0,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": false,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 0,
+          "key_floor_basis": "mamba_effective_bound",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 0,
+          "raw_tracked_depth": null,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_mamba_prepare"
+        },
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": null,
+          "effective_cache_depth": 0,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": false,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 0,
+          "key_floor_basis": "actual_aligned_key",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 0,
+          "raw_tracked_depth": null,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "skip_insert"
+        }
+      ]
+    },
+    {
+      "enabled": false,
+      "raw_tracked_depth": null,
+      "finished": true,
+      "branch": null,
+      "prefix": 0,
+      "extend": 448,
+      "timeline": [
+        "clone_start",
+        "insert_start"
+      ],
+      "rows": []
+    },
+    {
+      "enabled": true,
+      "raw_tracked_depth": null,
+      "finished": true,
+      "branch": null,
+      "prefix": 0,
+      "extend": 448,
+      "timeline": [
+        "before_mamba_prepare",
+        "clone_start",
+        "before_insert",
+        "insert_start"
+      ],
+      "rows": [
+        {
+          "available_raw_token_count_at_stage": 448,
+          "branching_depth": null,
+          "effective_cache_depth": 0,
+          "extend_end": 448,
+          "extend_start": 0,
+          "finished": true,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 0,
+          "key_floor_basis": "mamba_effective_bound",
+          "page_size": 1024,
+          "prefix_tokens": 0,
+          "raw_key_token_count": 0,
+          "raw_tracked_depth": null,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_mamba_prepare"
+        },
+        {
+          "available_raw_token_count_at_stage": 0,
+          "branching_depth": null,
+          "effective_cache_depth": 0,
+          "extend_end": 448,
+          "extend_start": 0,
+          "finished": true,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 0,
+          "key_floor_basis": "actual_aligned_key",
+          "page_size": 1024,
+          "prefix_tokens": 0,
+          "raw_key_token_count": 0,
+          "raw_tracked_depth": null,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_insert"
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "raw_tracked_depth": 1024,
+      "finished": false,
+      "branch": 1024,
+      "prefix": 576,
+      "extend": 1024,
+      "timeline": [
+        "before_mamba_prepare",
+        "allocate_start",
+        "donate_start",
+        "before_insert",
+        "insert_start"
+      ],
+      "rows": [
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": 1024,
+          "effective_cache_depth": 1024,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": false,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "mamba_effective_bound",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1024,
+          "raw_tracked_depth": 1024,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_mamba_prepare"
+        },
+        {
+          "available_raw_token_count_at_stage": 1600,
+          "branching_depth": 1024,
+          "effective_cache_depth": 1024,
+          "extend_end": 1600,
+          "extend_start": 576,
+          "finished": false,
+          "host_monotonic_ns": 5301024,
+          "is_bigram": false,
+          "key_floor": 1024,
+          "key_floor_basis": "actual_aligned_key",
+          "page_size": 1024,
+          "prefix_tokens": 576,
+          "raw_key_token_count": 1024,
+          "raw_tracked_depth": 1024,
+          "rid_sha256": "3cf84637e6805f198473974035de4cf6a10a19dbd24b735d4733c9d191601eba",
+          "stage": "before_insert"
+        }
+      ]
+    }
+  ],
+  "frozen_rid_digest_to_label": {
+    "b25d106aab03114b4b12e7fb2b1dd2cc3f2bd41d91c4372f42a15e848f863e1d": "partial-fresh-a",
+    "d55d92e79ba25124f57249fada91fe6f30c3aedd1f874efaa3e1537910a5451e": "partial-fresh-b",
+    "249cb8117989d9d8a088202312c023820c4e25900dfa438c10409fc3460add61": "partial-filler",
+    "87798087cffc094e4c2c511f78dad4f86794134f6151c3622c40bc3b5bc96dd2": "partial-seed",
+    "df7e97540f84890e3b9ae1a2b0c6e5fd6635ec2b9aa5344079607eef4a55cc6c": "partial-cached-branch",
+    "218acc50b587cb20112450c20a8615e48f21835fc2fd338d37ab70ea9b028d62": "long-fresh-a",
+    "e85fdbaa50cee3e48e45fcf9d860b9fa99e767fd03b6e3b465ff4248e889e354": "long-fresh-b",
+    "815501087166e56e40572476073c35a572aea7468e5e0dfadbe5ea16afd1dfef": "long-seed",
+    "3341605b6b8c8c4e76df69d5d233f7d07b7d4bd8333e4b399bad5b82d52efee9": "long-cached-branch",
+    "3b0fff2a7a929b1bda535f24588ef654236ee31696560d2316535d7dbbdd9af9": "append-fresh",
+    "3251d3585a2a5e3169ea36ec73283f4d40a3d88103b45936576eafa4bfd18b31": "append-cached"
+  },
+  "flag_values_checked": {
+    "absent": false,
+    "0": false,
+    "1": true,
+    "unexpected": false
+  },
+  "gpu_initialized": false,
+  "no_network_service_or_model_calls": true,
+  "scope": "Actual installed diagnostic and cache method bodies; finite synthetic CPU slot handles; stop before persistent insertion.",
+  "limits": [
+    "Depth1600 and corrected1024 are synthetic request metadata inputs; no real KDA state values or live Req geometry are measured.",
+    "before_mamba_prepare key_floor is the Mamba component-bound prediction; before_insert/skip_insert key_floor is actual unified decision geometry.",
+    "Diagnostic records establish chronology/geometry only, not performance."
+  ]
+}

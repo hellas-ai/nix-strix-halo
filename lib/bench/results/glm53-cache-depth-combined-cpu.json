@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "original_runtime": "/nix/store/nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy-sglang-rocm-gfx1151-0.5.20",
+  "combined_patches": [
+    "0039",
+    "0060"
+  ],
+  "actual_packaged_source_checks": [
+    "checkpoint-grid --expect-corrected",
+    "cache-depth-diagnostic"
+  ],
+  "grid_cases": 20,
+  "diagnostic_cases": 13,
+  "gpu_initialized": false
+}
