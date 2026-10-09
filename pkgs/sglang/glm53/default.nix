@@ -118,6 +118,7 @@ let
       ./patches/0035-glm53-wmma-padded-weights.patch
       ./patches/0036-glm53-mhc-combine-norm.patch
       ./patches/0037-glm53-wmma-fp8-nan-carry.patch
+      ./patches/0038-glm53-sampled-graph-timing.patch
       ./patches/0040-glm53-mtp-verify-widths.patch
       ./patches/0041-glm53-hip-spec-sampling.patch
       ./patches/0042-glm53-dflash-verify-widths.patch

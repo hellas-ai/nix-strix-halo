@@ -1,0 +1,196 @@
+--- /dev/null
++++ b/sglang/srt/model_executor/runner/glm53_graph_timing.py
+@@ -0,0 +1,136 @@
++"""Opt-in sampled HIP graph spans, without dispatch activity profiling.
++
++Two precreated timing events bracket only full-backend replay on its launch
++stream. Completion is polled on later executes; a busy ring drops a sample.
++No synchronize, wait-event, profiler context, host thread, or D2H metadata read
++is introduced. The measured graph span includes device dependency/TP waits and
++the ending event marker; it is not kernel busy time or a cross-rank DAG path.
++"""
++import json
++import logging
++import os
++import time
++
++logger = logging.getLogger(__name__)
++
++
++def batch_metadata(forward_batch, shape_key, raw_num_tokens, captured_width, ragged):
++    lengths = getattr(forward_batch, "seq_lens_cpu", None)
++    # A mirror is optional. Never call item()/tolist() on a device tensor.
++    host_lengths = (
++        lengths.tolist()
++        if lengths is not None and lengths.device.type == "cpu" and lengths.ndim == 1
++        else None
++    )
++    raw_bs = int(forward_batch.batch_size)
++    if host_lengths is not None:
++        host_lengths = [int(value) for value in host_lengths[:raw_bs]]
++    mode = getattr(forward_batch.forward_mode, "name", str(forward_batch.forward_mode))
++    captured_tokens = int(shape_key.size) if ragged else int(shape_key.size) * int(captured_width)
++    return {"forward_mode": mode, "raw_batch_size": raw_bs,
++        "raw_num_tokens": int(raw_num_tokens), "captured_key_size": int(shape_key.size),
++        "capture_size_unit": "tokens" if ragged else "requests",
++        "captured_num_tokens": captured_tokens, "captured_tokens_per_request": int(captured_width),
++        "ragged_verify": bool(ragged), "attention_variant": shape_key.attention_variant,
++        "lora_variant": shape_key.variant_label, "stream_index": shape_key.stream_idx,
++        "live_context_lengths": host_lengths,
++        "live_context_max": max(host_lengths) if host_lengths else None}
++
++
++class SampledGraphTiming:
++    def __init__(self, device_module, *, every, slots, rank, worker, emit=None, clock=None):
++        if every < 1 or slots < 1:
++            raise ValueError("Graph timing cadence and ring slots must be positive")
++        self.device = device_module
++        self.every = every
++        self.step = 0
++        self.dropped = 0
++        self.rank = rank
++        self.worker = worker
++        self.emit = emit or (lambda row: logger.info("GLM53_GRAPH_TIMING %s", json.dumps(row, sort_keys=True)))
++        self.clock = clock or time.perf_counter_ns
++        self.ring = []
++        # torch.cuda.Event construction is lazy. Record once outside model
++        # capture to create actual HIP handles before any measured replay.
++        stream = self.device.current_stream()
++        if self.device.is_current_stream_capturing():
++            raise RuntimeError("Graph timing events must be initialized outside capture")
++        for _ in range(slots):
++            start = self.device.Event(enable_timing=True)
++            end = self.device.Event(enable_timing=True)
++            start.record(stream)
++            end.record(stream)
++            self.ring.append({"start": start, "end": end, "state": "free", "metadata": None})
++
++    def poll(self):
++        for slot in self.ring:
++            if slot["state"] != "pending" or not slot["end"].query():
++                continue
++            row = dict(slot["metadata"])
++            row["graph_gpu_elapsed_ms"] = slot["start"].elapsed_time(slot["end"])
++            row["collected_on_step"] = self.step
++            row["samples_dropped_busy_ring"] = self.dropped
++            self.emit(row)
++            slot["state"] = "free"
++            slot["metadata"] = None
++
++    def begin(self, metadata_factory, execute_host_start_ns):
++        self.step += 1
++        self.poll()
++        if self.step % self.every:
++            return None
++        slot = next((row for row in self.ring if row["state"] == "free"), None)
++        if slot is None:
++            self.dropped += 1
++            return None
++        if self.device.is_current_stream_capturing():
++            raise RuntimeError("Graph timing markers cannot be captured")
++        stream = self.device.current_stream()
++        metadata = metadata_factory()
++        slot["metadata"] = dict(metadata, sampled_step=self.step, rank=self.rank, worker=self.worker,
++            pid=os.getpid(), diagnostic="full_model_graph_replay_span",
++            gpu_interval="launch-stream start/end HIP event timestamps",
++            scope="model graph including dependencies; excludes host metadata and post-forward sampling")
++        slot["execute_host_start_ns"] = execute_host_start_ns
++        slot["stream"] = stream
++        slot["state"] = "recording"
++        slot["start"].record(stream)
++        slot["host_graph_start_ns"] = self.clock()
++        return slot
++
++    def end(self, slot):
++        if slot is None:
++            return
++        slot["metadata"]["host_graph_submit_ms"] = (self.clock() - slot["host_graph_start_ns"]) / 1e6
++        # FullCudaGraphBackend.replay does not change the current stream. This
++        # assertion protects a future backend change from producing false spans.
++        if self.device.current_stream() != slot["stream"]:
++            raise RuntimeError("Graph replay changed its launch stream")
++        slot["end"].record(slot["stream"])
++
++    def host_done(self, slot):
++        if slot is None:
++            return
++        slot["metadata"]["host_runner_submit_ms"] = (self.clock() - slot["execute_host_start_ns"]) / 1e6
++        slot["metadata"]["host_submit_end_monotonic_ns"] = self.clock()
++        slot["state"] = "pending"
++
++
++def make_graph_timing(runner):
++    if os.environ.get("SGLANG_GLM53_GRAPH_TIMING", "0") != "1":
++        return None
++    import torch
++    from sglang.srt.model_executor.runner_backend.full_cuda_graph_backend import FullCudaGraphBackend
++
++    config = runner.model_runner.model_config.hf_config
++    config = getattr(config, "text_config", None) or config
++    if (torch.version.hip is None or getattr(config, "model_type", None) != "glm5_next_text"
++        or not isinstance(runner.backend, FullCudaGraphBackend)
++        or runner.enable_two_batch_overlap or runner.enable_pdmux):
++        logger.warning("GLM53 graph timing requested but runner/stream geometry is unsupported")
++        return None
++    return SampledGraphTiming(runner.device_module,
++        every=int(os.environ.get("SGLANG_GLM53_GRAPH_TIMING_EVERY", "32")),
++        slots=int(os.environ.get("SGLANG_GLM53_GRAPH_TIMING_SLOTS", "8")),
++        rank=runner.model_runner.tp_rank,
++        worker="draft" if runner.model_runner.is_draft_worker else "target")
+--- a/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
++++ b/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
+@@ -467,6 +467,13 @@
+                 f"Capture cuda graph failed: {e}\n{CUDA_GRAPH_CAPTURE_FAILED_MSG}"
+             )
+
++        # Diagnostic only: create HIP timing handles after capture, before replay.
++        self._glm53_graph_timing = None
++        if os.environ.get("SGLANG_GLM53_GRAPH_TIMING", "0") == "1":
++            from sglang.srt.model_executor.runner.glm53_graph_timing import make_graph_timing
++
++            self._glm53_graph_timing = make_graph_timing(self)
++
+     def _record_in_graph_metadata_prep_done(self):
+         # Purely a marker at this point in the graph; where the shared reads
+         # actually end is the attn backend's call.
+@@ -1415,6 +1422,11 @@
+         shared_read_ends = self._resolve_shared_read_ends(
+             self._replay_attn_backend(), forward_batch.forward_mode
+         )
++        graph_timing = self._glm53_graph_timing
++        execute_host_start = None
++        timing_slot = None
++        if graph_timing is not None:
++            execute_host_start = graph_timing.clock()
+         with timer_ctx, self.backend.replay_session():
+             self.load_batch(forward_batch, pp_proxy_tensors)
+             if envs.SGLANG_LOG_DECODE_GRAPH_KEY.get():
+@@ -1434,13 +1446,28 @@
+             if shared_read_ends is SharedReadEnds.PRE_REPLAY:
+                 self._publish_read_done(in_graph=False)
+
++            if graph_timing is not None:
++                from sglang.srt.model_executor.runner.glm53_graph_timing import batch_metadata
++
++                timing_slot = graph_timing.begin(
++                    lambda: batch_metadata(
++                        forward_batch, self._replay_graph_key, self.raw_num_token,
++                        self.captured_req_width, self.ragged_verify_mode,
++                    ),
++                    execute_host_start,
++                )
+             output = self.backend.replay(self._replay_graph_key, forward_batch)
++            if graph_timing is not None:
++                graph_timing.end(timing_slot)
+
+             if shared_read_ends is SharedReadEnds.IN_REPLAY:
+                 self._publish_read_done(in_graph=True)
+
+             if shared_read_ends is SharedReadEnds.POST_REPLAY:
+                 self._publish_read_done(in_graph=False)
++
++        if graph_timing is not None:
++            graph_timing.host_done(timing_slot)
+
+         if isinstance(output, LogitsProcessorOutput):
+             if self.is_dllm:
