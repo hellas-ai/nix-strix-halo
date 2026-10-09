@@ -1,0 +1,512 @@
+{
+  "schema": 1,
+  "scope": "Installed-source arithmetic audit plus saved synthetic-fixture metrics; not captured model state, PM4 proof, numerical tolerance pass or GPU attribution experiment",
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "GPU_imported_or_initialized": false,
+  "SSH_API_service_calls": false,
+  "input_hashes": {
+    "manifest": "e4201d9f5f2f9c82f388568797045c4c672dba397cb4af3b35da34ef7d4b7399",
+    "plan": "eefd1de2c761d12a54ec81b7b56840524cdaaa06a724b86c0e3ee7ce2e5f0e44",
+    "helper": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89",
+    "gpu.json": "fe1261443986b3568328d3f09d12c4c212ce286c5b84792dc73476db83146751",
+    "root_interpretation": "b92078412bd396ce9e94dcb4b6453085dd6d86a201595280c39696016d52e6e9"
+  },
+  "all_frozen_files_and_20_installed_sources_verified": true,
+  "source_inventory": {
+    "srt/models/glm5_next.py": {
+      "sha256": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c"
+    },
+    "srt/managers/schedule_batch.py": {
+      "sha256": "1dcb045b54f6edbf656c0d940c2d5fba7379496d6fcb65bf66e912b8f9c34879"
+    },
+    "srt/model_executor/forward_batch_info.py": {
+      "sha256": "6da11b9fda45d2589e409de77707562b744be60a6092e5dc05cfd2db7ab41f6d"
+    },
+    "srt/layers/attention/hybrid_linear_attn_backend.py": {
+      "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13"
+    },
+    "srt/arg_groups/glm53_adaptive_prefill.py": {
+      "sha256": "e0fd4c1699509dbf35faea1d6f453a10f515ee3d0fee3cc675fb7cf705209e51"
+    },
+    "srt/arg_groups/prefill_buffer_ceiling.py": {
+      "sha256": "a391bdb6d8367e5a6cde81fe3aa3b5146fc8389c390312d1e14b8c597c8b4d04"
+    },
+    "srt/layers/attention/linear/kda_backend.py": {
+      "sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92"
+    },
+    "srt/layers/attention/linear/kernels/kda_triton.py": {
+      "sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+    },
+    "kernels/ops/mamba/causal_conv1d_triton.py": {
+      "sha256": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c"
+    },
+    "kernels/ops/attention/fla/kda.py": {
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb"
+    },
+    "kernels/ops/attention/fla/chunk_delta_h.py": {
+      "sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd"
+    },
+    "kernels/ops/attention/fla/chunk_intra.py": {
+      "sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e"
+    },
+    "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py": {
+      "sha256": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505"
+    },
+    "kernels/ops/attention/fla/l2norm.py": {
+      "sha256": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6"
+    },
+    "kernels/ops/attention/fla/fused_norm_gate.py": {
+      "sha256": "ac673c57861ebe80d9d23175648f7aed793563759119ad3b329541f8509bc45c"
+    },
+    "kernels/ops/attention/fla/cumsum.py": {
+      "sha256": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45"
+    },
+    "kernels/ops/attention/fla/index.py": {
+      "sha256": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e"
+    },
+    "kernels/ops/attention/fla/op.py": {
+      "sha256": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0"
+    },
+    "kernels/ops/attention/fla/utils.py": {
+      "sha256": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8"
+    },
+    "srt/model_loader/weight_utils.py": {
+      "sha256": "5e27c1796854962164b85812b7220b53036bcc110f62e0e81802123b7a1744e3"
+    }
+  },
+  "source_sites": [
+    {
+      "relative_path": "srt/layers/attention/linear/kernels/kda_triton.py",
+      "sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+      "function": "decode",
+      "sites": [
+        {
+          "line": 152,
+          "source": "use_qk_l2norm_in_kernel=True,"
+        },
+        {
+          "line": 156,
+          "source": "lower_bound=lower_bound,"
+        }
+      ]
+    },
+    {
+      "relative_path": "srt/layers/attention/linear/kernels/kda_triton.py",
+      "sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+      "function": "extend",
+      "sites": [
+        {
+          "line": 245,
+          "source": "use_qk_l2norm_in_kernel=True,"
+        },
+        {
+          "line": 250,
+          "source": "beta_is_raw=beta_is_raw,"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py",
+      "sha256": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505",
+      "function": "fused_sigmoid_gating_delta_rule_update_kernel",
+      "sites": [
+        {
+          "line": 188,
+          "source": "b_q = tl.load(p_q, mask=mask_k, other=0).to(tl.float32)"
+        },
+        {
+          "line": 145,
+          "source": "b_h += tl.load(p_h0, mask=mask_h, other=0).to(tl.float32)"
+        },
+        {
+          "line": 286,
+          "source": "b_q = b_q / (tl.sqrt(tl.sum(b_q * b_q) + 1e-6))"
+        },
+        {
+          "line": 289,
+          "source": "b_q = b_q * scale"
+        },
+        {
+          "line": 293,
+          "source": "b_h *= tl.exp(b_g[:, None])"
+        },
+        {
+          "line": 298,
+          "source": "b_v -= tl.sum(b_h * b_k[:, None], 0)"
+        },
+        {
+          "line": 304,
+          "source": "b_h += b_k[:, None] * b_v[None, :]"
+        },
+        {
+          "line": 307,
+          "source": "b_o = tl.sum(b_h * b_q[:, None], 0)"
+        },
+        {
+          "line": 308,
+          "source": "tl.store(p_o, b_o.to(p_o.dtype.element_ty), mask=mask_v)"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py",
+      "sha256": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505",
+      "function": "fused_sigmoid_gating_delta_rule_update",
+      "sites": [
+        {
+          "line": 411,
+          "source": "scale = k.shape[-1] ** -0.5"
+        },
+        {
+          "line": 415,
+          "source": "o = q.new_empty(NK, *v.shape)"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/l2norm.py",
+      "sha256": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6",
+      "function": "l2norm_fwd",
+      "sites": [
+        {
+          "line": 80,
+          "source": "y = torch.empty_like(x)"
+        },
+        {
+          "line": 92,
+          "source": "if D <= 512:"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/l2norm.py",
+      "sha256": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6",
+      "function": "l2norm_fwd_kernel",
+      "sites": [
+        {
+          "line": 68,
+          "source": "b_y = b_x / tl.sqrt(b_var + eps)[:, None]"
+        },
+        {
+          "line": 70,
+          "source": "tl.store(p_y, b_y.to(p_y.dtype.element_ty), boundary_check=(0, 1))"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/kda.py",
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+      "function": "chunk_kda",
+      "sites": [
+        {
+          "line": 1226,
+          "source": "q = l2norm_fwd(q.contiguous())"
+        },
+        {
+          "line": 1227,
+          "source": "k = l2norm_fwd(k.contiguous())"
+        },
+        {
+          "line": 1230,
+          "source": "beta = beta.float().sigmoid()"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/kda.py",
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+      "function": "chunk_kda_fwd",
+      "sites": [
+        {
+          "line": 1148,
+          "source": "_small_grid = _B * _NT_pr * _H_pr <= 256"
+        },
+        {
+          "line": 1160,
+          "source": "fuse_diagonal=_small_grid,"
+        },
+        {
+          "line": 1173,
+          "source": "use_exp2=True,"
+        },
+        {
+          "line": 1185,
+          "source": "o=v,"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/chunk_delta_h.py",
+      "sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+      "function": "chunk_gated_delta_rule_fwd_h",
+      "sites": [
+        {
+          "line": 396,
+          "source": "h = k.new_empty(B, NT, H, V, K)"
+        },
+        {
+          "line": 398,
+          "source": "v_new = torch.empty_like(u) if save_new_value else None"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/chunk_delta_h.py",
+      "sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+      "function": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+      "sites": [
+        {
+          "line": 171,
+          "source": "tl.store(p_h1, b_h1.to(p_h1.dtype.element_ty), boundary_check=(0, 1))"
+        },
+        {
+          "line": 213,
+          "source": "b_v = tl.dot(b_w, tl.trans(b_h1).to(b_w.dtype))"
+        },
+        {
+          "line": 241,
+          "source": "tl.store(p_v, b_v.to(p_v.dtype.element_ty), boundary_check=(0, 1))"
+        },
+        {
+          "line": 310,
+          "source": "b_h1 += tl.trans(tl.dot(b_k, b_v))"
+        },
+        {
+          "line": 333,
+          "source": "tl.store(p_ht, b_h1.to(p_ht.dtype.element_ty), boundary_check=(0, 1))"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/kda.py",
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+      "function": "chunk_gla_fwd_kernel_o",
+      "sites": [
+        {
+          "line": 830,
+          "source": "b_q = (b_q * scale).to(b_q.dtype)"
+        },
+        {
+          "line": 834,
+          "source": "b_qg = (b_q * exp2(b_g)).to(b_q.dtype)"
+        },
+        {
+          "line": 840,
+          "source": "b_o += tl.dot(b_qg, tl.trans(b_h).to(b_qg.dtype))"
+        },
+        {
+          "line": 864,
+          "source": "b_A = tl.where(m_s, b_A, 0.0).to(b_v.dtype)"
+        },
+        {
+          "line": 865,
+          "source": "b_o += tl.dot(b_A, b_v, allow_tf32=False)"
+        },
+        {
+          "line": 866,
+          "source": "tl.store(p_o, b_o.to(p_o.dtype.element_ty), boundary_check=(0, 1))"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/chunk_intra.py",
+      "sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+      "function": "chunk_kda_fwd_intra",
+      "sites": [
+        {
+          "line": 938,
+          "source": "Aqk = torch.zeros(B, T, H, BT, device=k.device, dtype=k.dtype)"
+        },
+        {
+          "line": 985,
+          "source": "w = torch.empty_like(k)"
+        },
+        {
+          "line": 986,
+          "source": "u = torch.empty_like(v)"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/chunk_intra.py",
+      "sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+      "function": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "sites": [
+        {
+          "line": 550,
+          "source": "b_Ai00_h = b_Ai00.to(k.dtype.element_ty)"
+        },
+        {
+          "line": 601,
+          "source": "b_vb0 = (b_v0 * b_b0[:, None]).to(b_v0.dtype)"
+        },
+        {
+          "line": 685,
+          "source": "b_kb0 = (b_k0r * b_b0[:, None] * exp2(b_gk0r)).to(b_k0r.dtype)"
+        },
+        {
+          "line": 632,
+          "source": "tl.store(p_u0, b_u0.to(p_u0.dtype.element_ty), boundary_check=(0, 1))"
+        },
+        {
+          "line": 716,
+          "source": "tl.store(p_w0, b_w0.to(p_w0.dtype.element_ty), boundary_check=(0, 1))"
+        }
+      ]
+    },
+    {
+      "relative_path": "kernels/ops/attention/fla/kda.py",
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+      "function": "kda_gate_chunk_cumsum_vector_kernel",
+      "sites": [
+        {
+          "line": 1005,
+          "source": "b_gate = lower_bound * tl.sigmoid(exp(b_A) * b_s)"
+        },
+        {
+          "line": 1008,
+          "source": "b_o = tl.cumsum(b_gate, axis=0)"
+        },
+        {
+          "line": 1011,
+          "source": "b_o *= scale"
+        }
+      ]
+    }
+  ],
+  "fixture_sites": [
+    {
+      "relative_path": "remote-helper.py",
+      "sha256": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89",
+      "function": "recurrent_run",
+      "sites": [
+        {
+          "line": 487,
+          "source": "seed=random((16,128,128),torch.float32,32.);history=random((3,6144),torch.bfloat16,.5)"
+        },
+        {
+          "line": 480,
+          "source": "device=torch.device('cuda:0');kernel=TritonKDAKernel();length=192"
+        },
+        {
+          "line": 511,
+          "source": "result=kernel.decode(q,k,v,a_gpu[:,t:t+1].expand(1,2,2048).unflatten(-1,(16,128)).contiguous(),"
+        },
+        {
+          "line": 532,
+          "source": "out,_=kernel.extend(q.clone(),k.clone(),v.clone(),a_gpu[:,:prefix].unflatten(-1,(16,128)).contiguous(),b_gpu[:,:prefix].contiguous(),"
+        }
+      ]
+    },
+    {
+      "relative_path": "remote-helper.py",
+      "sha256": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89",
+      "function": "controlled_gates",
+      "sites": [
+        {
+          "line": 432,
+          "source": "gates=torch.tensor([-10.,-2.,0.,2.,10.],dtype=torch.float64)"
+        },
+        {
+          "line": 435,
+          "source": "betas=torch.tensor([-10.,0.,10.]);b=betas[(torch.arange(length)//5)%3].reshape(1,length,1).expand(1,length,16).to(dtype).contiguous()"
+        }
+      ]
+    }
+  ],
+  "observed_prefix1": [
+    {
+      "layer": 0,
+      "raw_gate_dtype": "torch.bfloat16",
+      "state_extend_vs_generic_relative_l2": 4.4776075341612375e-08,
+      "state_extend_vs_FP64_max_abs": 1.125417971081788e-05,
+      "output_extend_vs_generic_max_abs": 0.0625,
+      "output_generic_vs_FP64_max_abs": 0.030432886339941234,
+      "output_extend_vs_FP64_max_abs": 0.03384931206266195,
+      "pure_final_BF16_RNE_store_error_bound": 0.03125,
+      "minimum_pre_store_output_error_vs_FP64": 0.0025993120626619515,
+      "same_normalized_query_readout_error_from_compared_state_alone_upper_bound": 1.125417971081788e-05,
+      "bound_derivation": "For each state[V,K] row: |deltaH dot q / sqrt(K)| <= max(abs(deltaH)), since ||q||2<=1. Triangle inequality removes at most 0.03125 BF16 RNE store error. This hypothetical same-query final-state readout is not the actual extend readout.",
+      "conv_outputs_and_history_exact": true,
+      "model_state_sample": false
+    },
+    {
+      "layer": 0,
+      "raw_gate_dtype": "torch.float32",
+      "state_extend_vs_generic_relative_l2": 4.48441287559403e-08,
+      "state_extend_vs_FP64_max_abs": 1.1155624491721028e-05,
+      "output_extend_vs_generic_max_abs": 0.0625,
+      "output_generic_vs_FP64_max_abs": 0.0304459303592175,
+      "output_extend_vs_FP64_max_abs": 0.03385397921275057,
+      "pure_final_BF16_RNE_store_error_bound": 0.03125,
+      "minimum_pre_store_output_error_vs_FP64": 0.0026039792127505734,
+      "same_normalized_query_readout_error_from_compared_state_alone_upper_bound": 1.1155624491721028e-05,
+      "bound_derivation": "For each state[V,K] row: |deltaH dot q / sqrt(K)| <= max(abs(deltaH)), since ||q||2<=1. Triangle inequality removes at most 0.03125 BF16 RNE store error. This hypothetical same-query final-state readout is not the actual extend readout.",
+      "conv_outputs_and_history_exact": true,
+      "model_state_sample": false
+    },
+    {
+      "layer": 22,
+      "raw_gate_dtype": "torch.bfloat16",
+      "state_extend_vs_generic_relative_l2": 4.650506330686376e-08,
+      "state_extend_vs_FP64_max_abs": 2.4854570767729456e-05,
+      "output_extend_vs_generic_max_abs": 0.0625,
+      "output_generic_vs_FP64_max_abs": 0.03034424705458605,
+      "output_extend_vs_FP64_max_abs": 0.03975459510439805,
+      "pure_final_BF16_RNE_store_error_bound": 0.03125,
+      "minimum_pre_store_output_error_vs_FP64": 0.00850459510439805,
+      "same_normalized_query_readout_error_from_compared_state_alone_upper_bound": 2.4854570767729456e-05,
+      "bound_derivation": "For each state[V,K] row: |deltaH dot q / sqrt(K)| <= max(abs(deltaH)), since ||q||2<=1. Triangle inequality removes at most 0.03125 BF16 RNE store error. This hypothetical same-query final-state readout is not the actual extend readout.",
+      "conv_outputs_and_history_exact": true,
+      "model_state_sample": false
+    },
+    {
+      "layer": 44,
+      "raw_gate_dtype": "torch.bfloat16",
+      "state_extend_vs_generic_relative_l2": 4.636561462841963e-08,
+      "state_extend_vs_FP64_max_abs": 1.3656084121294043e-05,
+      "output_extend_vs_generic_max_abs": 0.03125,
+      "output_generic_vs_FP64_max_abs": 0.029266877220326393,
+      "output_extend_vs_FP64_max_abs": 0.03591340512092778,
+      "pure_final_BF16_RNE_store_error_bound": 0.03125,
+      "minimum_pre_store_output_error_vs_FP64": 0.004663405120927777,
+      "same_normalized_query_readout_error_from_compared_state_alone_upper_bound": 1.3656084121294043e-05,
+      "bound_derivation": "For each state[V,K] row: |deltaH dot q / sqrt(K)| <= max(abs(deltaH)), since ||q||2<=1. Triangle inequality removes at most 0.03125 BF16 RNE store error. This hypothetical same-query final-state readout is not the actual extend readout.",
+      "conv_outputs_and_history_exact": true,
+      "model_state_sample": false
+    }
+  ],
+  "first_beta_from_frozen_control": 4.5397868702434395e-05,
+  "source_derived_conclusion": "Extend output uses BF16 chunk-entry h and multiply-rounded BF16 q, not the final FP32 pool state that the fixture compares. Generic decode keeps normalized/scaled q and recurrent state FP32 until the BF16 output store.",
+  "data_derived_conclusion": "Prefix1 extend-vs-FP64 errors exceed the pure final BF16 RNE-store bound and exceed a hypothetical same-query readout error from the compared final FP32 states. This establishes additional pre-store arithmetic difference in this fixture; individual-site contributions are unmeasured.",
+  "remaining_source_differences": [
+    "BF16 normalized k and w/u/Aqk/v_new materialization",
+    "FP32 gate cumsum in log2 space plus exp2 versus direct exp",
+    "Matrix-dot and split intra/inter output accumulation versus recurrent FP32 reduction; exact compiler/ISA rounding and association not audited"
+  ],
+  "no_elementwise_one_ULP_claim_from_saved_maxima": true,
+  "illustration": {
+    "kind": "CPU_ARITHMETIC_ILLUSTRATION_ONLY",
+    "seed": 593128,
+    "row_index": 4301,
+    "K": 128,
+    "state_scale": 32,
+    "state_identical": true,
+    "state_updated": false,
+    "same_FP32_query": true,
+    "sole_varied_site": "FP32 state versus BF16-rounded readout copy",
+    "state_bytes_sha256": "10ad29350a090853c85ea76b4de40def55250508c4c6f75ed6f75f99e6a3b6e2",
+    "unrounded_readouts": [
+      -8.350443840026855,
+      -8.338210105895996
+    ],
+    "BF16_outputs": [
+      -8.375,
+      -8.3125
+    ],
+    "BF16_gap": 0.0625,
+    "BF16_ULPs": 1,
+    "limitations": "Different synthetic data from v4; math.fsum of FP32 products is not the GPU reduction, dot, FMA or compiler implementation. No recurrence/cache/model/ISA emulation."
+  },
+  "next_discriminating_control_proposal": "If parent later authorizes a separate fixture, preserve final states and expose FP32 pre-store output; ablate chunk-entry h rounding and q normalization/scale/gate rounding separately, keeping the other operands fixed. Quantize the saved FP64 reference to BF16 for a final-store-only comparator. No runtime patch or default change is proposed here."
+}
