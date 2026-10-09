@@ -126,6 +126,11 @@ The smallest source additions are:
    existing result D2H/copy_done path with owned source lifetime. Never introduce
    device item/tolist, synchronization, a state-tensor copy or a new communication
    collective. Emit completed numeric records only after existing copy completion.
+4. Add bounded cache-reset, prefix-match and checkpoint-donation records with
+   the actual cache-key prefix hash/depth and lifecycle event ID. Bind donation
+   to the completed slot snapshot, and the later COW source to that donation.
+   Reuse completed CPU mapping evidence rather than reading a device scalar in
+   cache callbacks. A planned track depth alone does not attest what was donated.
 
 The trace must cover ordinary NORMAL requests and all four warms, not just
 forced A/B or the last chunk. Require complete, all-rank contiguous chunk ranges
