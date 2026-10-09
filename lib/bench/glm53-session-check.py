@@ -38,14 +38,20 @@ def get_json(url, timeout=10):
         return json.load(response)
 
 
-def observed_lines(response, events, started):
+def observed_lines(response, events, progress, started):
     for line in response:
         if line.startswith(b"data:") and line[5:].strip() != b"[DONE]":
             event = json.loads(line[5:])
+            at = time.monotonic() - started
+            count = (event.get("usage") or {}).get("completion_tokens")
+            if type(count) is int and count > 0 and (
+                not progress or count > progress[-1]["completion_tokens"]
+            ):
+                progress.append({"at_s": at, "completion_tokens": count})
             if any(any(choice.get("delta", {}).get(key)
                        for key in ("content", "reasoning_content", "tool_calls"))
                    for choice in event.get("choices", [])):
-                events.append(time.monotonic() - started)
+                events.append(at)
         yield line
 
 
@@ -56,10 +62,11 @@ def request(base, messages, label, args, epoch, **options):
         "tool_choice": "auto", "temperature": args.temperature,
         "top_p": args.top_p, "reasoning_effort": args.reasoning_effort,
         "max_tokens": args.max_tokens, "stream": True,
-        "stream_options": {"include_usage": True}, **options,
+        "stream_options": {"include_usage": True, "continuous_usage_stats": True}, **options,
     }
     row = {"label": label, "started_s": started - epoch, "ok": False}
     events = []
+    progress = []
     try:
         req = urllib.request.Request(
             base + "/chat/completions", json.dumps(payload).encode(),
@@ -67,7 +74,7 @@ def request(base, messages, label, args, epoch, **options):
         )
         with urllib.request.urlopen(req, timeout=args.timeout) as response:
             message, finish, usage, first = api.parse_stream(
-                observed_lines(response, events, started), started
+                observed_lines(response, events, progress, started), started
             )
         if not usage or not all(type(usage.get(key)) is int and usage[key] >= 0
                                 for key in ("prompt_tokens", "completion_tokens")):
@@ -78,7 +85,8 @@ def request(base, messages, label, args, epoch, **options):
             if json.loads(call["function"]["arguments"]) != {"path": "marker.txt"}:
                 raise api.StreamError("Unexpected file-tool arguments")
         row.update(ok=True, message=message, finish_reason=finish, usage=usage,
-                   ttft_s=first, productive_sse_events=len(events))
+                   ttft_s=first, productive_sse_events=len(events),
+                   productive_event_times_s=events, token_progress=progress)
     except urllib.error.HTTPError as exc:
         row["error"] = f"HTTP {exc.code}: {exc.read().decode(errors='replace')[:500]}"
     except Exception as exc:
@@ -90,6 +98,16 @@ def request(base, messages, label, args, epoch, **options):
         row["end_to_end_tok_s"] = row["usage"]["completion_tokens"] / row["wall_s"]
         row["max_stream_gap_s"] = max(
             (b - a for a, b in zip(events, events[1:])), default=None
+        )
+        gaps = [b - a for a, b in zip(events, events[1:])]
+        row["stream_gap_p95_s"] = percentile(gaps, .95)
+        # Usage increments can contain a speculative block or control tokens.
+        # Measure their token counts directly, including any prefill pauses
+        # after the first output block; never equate SSE events with tokens.
+        row["decode_tok_s"] = (
+            (progress[-1]["completion_tokens"] - progress[0]["completion_tokens"])
+            / (progress[-1]["at_s"] - progress[0]["at_s"])
+            if len(progress) > 1 and progress[-1]["at_s"] > progress[0]["at_s"] else None
         )
     return row
 
@@ -153,6 +171,8 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=256)
     parser.add_argument("--agent-max-tokens", type=int, default=128)
     parser.add_argument("--agent-context-chars", type=int, default=18000)
+    parser.add_argument("--append-context-chars", type=int, default=0,
+                        help="Append this many code-context characters on every main turn after the tool reply")
     parser.add_argument("--stagger-seconds", type=float, default=.5)
     parser.add_argument("--temperature", type=float, default=1.0)
     parser.add_argument("--top-p", type=float, default=.95)
@@ -206,9 +226,13 @@ def main():
                         messages.append({"role": "user", "content":
                                          "Reply with the exact marker returned by the tool, and nothing else."})
                     elif turn >= 2:
+                        update = (
+                            f"\n\nNew code context for turn {turn}:\n{context[:args.append_context_chars]}\n"
+                            if args.append_context_chars > 0 else ""
+                        )
                         messages.append({"role": "user", "content":
                                          "Explain two concrete ways to improve inference performance in the "
-                                         "supplied code. Include one correctness check for each. Do not use tools."})
+                                         "supplied code. Include one correctness check for each. Do not use tools." + update})
                     pending = []
                     future = pool.submit(request, base, list(messages), f"r{repeat}-main-t{turn}", args, epoch)
                     if turn == 2:

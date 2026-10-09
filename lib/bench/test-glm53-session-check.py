@@ -41,6 +41,22 @@ class SessionMeasurements(unittest.TestCase):
         self.assertTrue(row["ok"])
         self.assertEqual(row["productive_sse_events"], 1)
         self.assertEqual(bench.summarize([row])["completion_tokens"], 8)
+        self.assertIsNone(row["decode_tok_s"])
+
+    def test_continuous_usage_counts_blocks_and_ignores_repeated_totals(self):
+        response = stream(
+            {"choices": [{"delta": {"reasoning_content": "first block"}}],
+             "usage": {"prompt_tokens": 20, "completion_tokens": 8}},
+            {"choices": [{"delta": {"content": "second block"}}],
+             "usage": {"prompt_tokens": 20, "completion_tokens": 12}},
+            {"choices": [], "usage": {"prompt_tokens": 20, "completion_tokens": 12}},
+        )
+        events, progress = [], []
+        with patch.object(bench.time, "monotonic", side_effect=[11, 13, 14]):
+            list(bench.observed_lines(response, events, progress, 10))
+        self.assertEqual(events, [1, 3])
+        self.assertEqual(progress, [{"at_s": 1, "completion_tokens": 8},
+                                    {"at_s": 3, "completion_tokens": 12}])
 
     def test_eof_with_usage_is_still_failure(self):
         row = self.request(stream(
