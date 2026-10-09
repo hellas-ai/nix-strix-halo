@@ -1,0 +1,65 @@
+{
+  "status": "INCOMPLETE_NO_PROOF_NO_PERFORMANCE_RESULT",
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-pm4-model-proof-adaptive-v2",
+  "failure_phase": "observer_readiness",
+  "remote": {
+    "strix-3": {
+      "error": "AssertionError('No full seven-probe readiness')",
+      "all_owned_observers_removed": true,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "observer_birth_ticks": [
+        242533
+      ]
+    },
+    "strix-4": {
+      "error": "AssertionError('No full seven-probe readiness')",
+      "all_owned_observers_removed": true,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "observer_birth_ticks": [
+        2317364
+      ]
+    },
+    "strix-2": {
+      "error": "AssertionError('No full seven-probe readiness')",
+      "all_owned_observers_removed": true,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "observer_birth_ticks": [
+        3286634
+      ]
+    },
+    "strix-1": {
+      "error": "AssertionError('No full seven-probe readiness')",
+      "all_owned_observers_removed": true,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "observer_birth_ticks": [
+        2315625
+      ]
+    }
+  },
+  "primary_cause": "UNASSESSED: all four bpftrace children remained alive without stdout/stderr until readiness deadline.",
+  "not_evidenced": [
+    "unsupported_BPF",
+    "actual_PM4_submission",
+    "profiled_model_request",
+    "post_observer_performance_controls"
+  ],
+  "prior_qualification": "Actual bpftrace codegen/LLVM verification and synthetic parser/ownership controls; no prior live attachment.",
+  "restoration": {
+    "exact_chat42": true,
+    "unchanged_four_boot_ids": true,
+    "active_services_runtime_overrides_absent": true
+  },
+  "frozen_evidence_sha256": {
+    "capture/capture.json": "b3f808828048626102699f32c19cf9beef1429d992bb1bff6f5a6530f1779e50",
+    "source-inventory.json": "03ddef20a87b5be12fa1d1b2855bd59355edb7a542ed1c1fb7c195c65b0fbf39",
+    "plan.json": "7d7b36fa7e707dfc14809599101c795284786c3c39f700cbabe2be47a050d398",
+    "boots-before.txt": "906a084fc6b547fe160ba3e5be3cbd6a888e3e93de74da1275ad2a836b3c2663",
+    "boots-after.txt": "906a084fc6b547fe160ba3e5be3cbd6a888e3e93de74da1275ad2a836b3c2663",
+    "production-chat.json": "90246a0596fc15b5311526a933080e5b62502a4b7255d4267b41f77fa7ae8731"
+  },
+  "roofline_attained": false
+}
