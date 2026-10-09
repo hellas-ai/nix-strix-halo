@@ -1,0 +1,1411 @@
+{
+  "scope": "Plain target decode C1, TP4/EP1/attention TP4, official FP8 snapshot; native MTP/drafter and vision excluded",
+  "revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+  "tensor_header_count": 76108,
+  "runtime_source": "/nix/store/7x9wqc20a3kynywn907rlamzr4jr57sk-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "measurement_kind": "SOURCE-DERIVED USEFUL BYTE MODEL, NOT measured physical DRAM bytes or attained hardware roofline",
+  "units": "Bytes are decimal integer bytes; GB=1e9 bytes, GiB=2**30 bytes; BW GB/s=1e9 bytes/s",
+  "original_weight_model_bytes": 6103960312,
+  "corrected_campaign_weight_read_once_bytes": 6053131128,
+  "weight_category_bytes": {
+    "lm_head_bf16": 317194240,
+    "norms_mhc_controls_other": 755192,
+    "dense_mlp_fp8_and_scales": 113273856,
+    "kda_weights": 2396744320,
+    "mhc_fp32_matrices": 141557760,
+    "routed_top8_fp8_and_scales": 2114445312,
+    "router_bf16_copy_and_bias": 99138816,
+    "shared_fp8_and_scales": 264305664,
+    "dsa_mla_and_indexer_weights": 605715968
+  },
+  "corrections_bytes": {
+    "KDA local heads/column parallel": -121166208,
+    "mHC parameter/kernel FP32": 70778880,
+    "KDA local heads/column parallel; conv parameter explicitly FP32": -3342336,
+    "indexer explicit FP32 parameter": 2900480
+  },
+  "runtime_router_fp32_fallback_extra_bytes": 99090432,
+  "dense_fp8_projection_payload_bytes": 723517440,
+  "dense_fp8_projection_scales_unique_bytes": 176640.0,
+  "dense_module_shapes": [
+    {
+      "n": 2048,
+      "k": 4096,
+      "modules": 11
+    },
+    {
+      "n": 4096,
+      "k": 1536,
+      "modules": 11
+    },
+    {
+      "n": 4096,
+      "k": 4096,
+      "modules": 11
+    },
+    {
+      "n": 1024,
+      "k": 4096,
+      "modules": 42
+    },
+    {
+      "n": 4096,
+      "k": 512,
+      "modules": 42
+    },
+    {
+      "n": 6144,
+      "k": 4096,
+      "modules": 3
+    },
+    {
+      "n": 4096,
+      "k": 3072,
+      "modules": 3
+    }
+  ],
+  "state": {
+    "ssm_shape_per_layer_rank": [
+      16,
+      128,
+      128
+    ],
+    "ssm_dtype": "FP32",
+    "layers": 34,
+    "ssm_read_plus_write_bytes": 71303168,
+    "conv_shape_per_layer_rank": [
+      3,
+      6144
+    ],
+    "conv_dtype": "BF16",
+    "conv_read_plus_write_bytes": 2506752,
+    "total_read_plus_write_bytes": 73809920,
+    "track_boundary_extra_bytes": 73809920,
+    "track_average_extra_bytes_formula": "total_read_plus_write_bytes / lcm(mamba_cache_chunk_size, actual tree page, mamba_track_interval)",
+    "caveat": "Plain decode updates in place once. Prefix-cache track kernel conditionally copies the entire state at a track boundary. It is not unconditional per-token traffic."
+  },
+  "padding_and_shadows": {
+    "dense_bf16_shadow_persistent_extra_bytes": 1447034880,
+    "dense_bf16_shadow_c1_read_bytes": 0,
+    "dense_bf16_shadow_description": "Threshold16 means eager prefill M>=16 only; C1 and graph captures continue FP8. Persistent allocation does not imply decode reads.",
+    "padded_fp8_copy_persistent_extra_bytes": 561512448,
+    "padded_copy_hole_bytes": 33030144,
+    "padded_copy_description": "0035 only ordinary 2D FP8 dense weights K=4096 and matching SHAPES: copy [N,4352], view [N,4096]. Holes are never addressed. No expert 3D tensor copy or 6.25% compulsory decode-read inflation.",
+    "new_c1_useful_weight_read_delta_from_padding_bytes": 0
+  },
+  "contexts": {
+    "14000": {
+      "valid_pools": 3500,
+      "selected_history_tokens": 2048,
+      "selected_kv_unique_read_bytes": 23068672,
+      "indexer_unique_key_scale_read_bytes": 5082000,
+      "valid_logits_write_plus_read_bytes": 308000,
+      "new_mla_kv_write_bytes": 11264,
+      "useful_bytes_lower_estimate": 6155419176,
+      "candidate_sparse_kernel_logical_loads": {
+        "kv_reads_two_passes": 46137344,
+        "query_rereads_per_16_token_tile": 23248896,
+        "partial_accumulator_write_read": 46137344,
+        "lse_write_and_four_combine_reads": 225280,
+        "description": "Logical load/store volume, NOT a DRAM upper bound; hits, lines, spills and writebacks differ."
+      },
+      "captured_indexer_at_nominal_context131072": {
+        "allocated_pool_columns": 32832,
+        "query_reload_bytes": 23113728,
+        "full_logits_write_bytes": 1444608,
+        "explicit_mask_scores_read_write_bytes": 2889216,
+        "argsort_essential_score_read_index_write_bytes": 4333824,
+        "caveat": "Plain graph req_to_token width is context131072+4, so pooled output has32832 columns. NEXTN adds draftwidth slack but remains32832 at width4. Stable argsort scratch/passes uncounted; no finite physical DRAM upper bound from source alone."
+      },
+      "conditional_floor_by_bandwidth": {
+        "205": {
+          "ms": 30.02643500487805,
+          "tokens_per_second": 33.303986964737625
+        },
+        "228": {
+          "ms": 26.99745252631579,
+          "tokens_per_second": 37.04053184370819
+        },
+        "241.5": {
+          "ms": 25.488278161490683,
+          "tokens_per_second": 39.233721229190905
+        }
+      }
+    },
+    "14500": {
+      "valid_pools": 3625,
+      "selected_history_tokens": 2048,
+      "selected_kv_unique_read_bytes": 23068672,
+      "indexer_unique_key_scale_read_bytes": 5263500,
+      "valid_logits_write_plus_read_bytes": 319000,
+      "new_mla_kv_write_bytes": 11264,
+      "useful_bytes_lower_estimate": 6155611676,
+      "candidate_sparse_kernel_logical_loads": {
+        "kv_reads_two_passes": 46137344,
+        "query_rereads_per_16_token_tile": 23248896,
+        "partial_accumulator_write_read": 46137344,
+        "lse_write_and_four_combine_reads": 225280,
+        "description": "Logical load/store volume, NOT a DRAM upper bound; hits, lines, spills and writebacks differ."
+      },
+      "captured_indexer_at_nominal_context131072": {
+        "allocated_pool_columns": 32832,
+        "query_reload_bytes": 23113728,
+        "full_logits_write_bytes": 1444608,
+        "explicit_mask_scores_read_write_bytes": 2889216,
+        "argsort_essential_score_read_index_write_bytes": 4333824,
+        "caveat": "Plain graph req_to_token width is context131072+4, so pooled output has32832 columns. NEXTN adds draftwidth slack but remains32832 at width4. Stable argsort scratch/passes uncounted; no finite physical DRAM upper bound from source alone."
+      },
+      "conditional_floor_by_bandwidth": {
+        "205": {
+          "ms": 30.02737402926829,
+          "tokens_per_second": 33.302945473196544
+        },
+        "228": {
+          "ms": 26.998296824561404,
+          "tokens_per_second": 37.03937350189665
+        },
+        "241.5": {
+          "ms": 25.48907526293996,
+          "tokens_per_second": 39.23249430135105
+        }
+      }
+    },
+    "100000": {
+      "valid_pools": 25000,
+      "selected_history_tokens": 2048,
+      "selected_kv_unique_read_bytes": 23068672,
+      "indexer_unique_key_scale_read_bytes": 36300000,
+      "valid_logits_write_plus_read_bytes": 2200000,
+      "new_mla_kv_write_bytes": 11264,
+      "useful_bytes_lower_estimate": 6188529176,
+      "candidate_sparse_kernel_logical_loads": {
+        "kv_reads_two_passes": 46137344,
+        "query_rereads_per_16_token_tile": 23248896,
+        "partial_accumulator_write_read": 46137344,
+        "lse_write_and_four_combine_reads": 225280,
+        "description": "Logical load/store volume, NOT a DRAM upper bound; hits, lines, spills and writebacks differ."
+      },
+      "captured_indexer_at_nominal_context131072": {
+        "allocated_pool_columns": 32832,
+        "query_reload_bytes": 23113728,
+        "full_logits_write_bytes": 1444608,
+        "explicit_mask_scores_read_write_bytes": 2889216,
+        "argsort_essential_score_read_index_write_bytes": 4333824,
+        "caveat": "Plain graph req_to_token width is context131072+4, so pooled output has32832 columns. NEXTN adds draftwidth slack but remains32832 at width4. Stable argsort scratch/passes uncounted; no finite physical DRAM upper bound from source alone."
+      },
+      "conditional_floor_by_bandwidth": {
+        "205": {
+          "ms": 30.1879472,
+          "tokens_per_second": 33.12580326760344
+        },
+        "228": {
+          "ms": 27.1426718245614,
+          "tokens_per_second": 36.84235680494431
+        },
+        "241.5": {
+          "ms": 25.625379610766046,
+          "tokens_per_second": 39.02381214207917
+        }
+      }
+    }
+  },
+  "collectives": {
+    "measured_link_geometry": "All four active NICs: PCIe 3.0, 8 GT/s x4, Ethernet advertises 100 Gbit/s",
+    "theoretical_bytes_per_second_per_direction_before_protocol_overhead": 3938461538.461539,
+    "c1_reductions_per_token": 91,
+    "reduction_input_bytes": 8192,
+    "algorithm": "MSAR reduce-scatter then all-gather, 3 peers x input/4 in each phase",
+    "reduction_send_bytes_per_rank_per_token": 1118208.0,
+    "reduction_receive_bytes_per_rank_per_token": 1118208.0,
+    "reduction_payload_serialization_floor_ms": 0.28391999999999995,
+    "logits_gathers_per_token": 1,
+    "logits_receive_bytes_bf16": 232320.0,
+    "logits_receive_bytes_fp32": 464640.0,
+    "payload_floor_including_logits_ms_range": [
+      0.3429075,
+      0.40189499999999995
+    ],
+    "latency_term": "Each layer reduction is on a sequential dependency: 91 collective latencies plus logits gather latency. No defensible numerical minimum alpha is inferred from payload/link speed.",
+    "overlap": "Resource bound is max(memory floor, compute floor, communication critical-path floor). Do not add aggregate memory time and communication time unless traces establish non-overlap; both PCIe directions can overlap, so sent+received volume must not be divided by one directional rate."
+  },
+  "historical_profile_count_check": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/p-eager5/torchprof-decode/1791515059.508649-TP-0-DECODE.trace.json.gz",
+    "msar_calls": 5824,
+    "plain_decode_steps": 64,
+    "calls_per_step": 91,
+    "logits_nccl_kernels_per_step": 1,
+    "median_profiled_msar_us": 31.638,
+    "warning": "Eager profiler is perturbed and has severe outliers; its median is not a hardware latency floor and aggregate kernel sums are not elapsed time."
+  },
+  "bandwidth_provenance": {
+    "228": "Existing PLAN.md calls this measured streaming bandwidth; raw trace not independently requalified here.",
+    "205": "Existing vk/roofline_table.py comparison bandwidth.",
+    "241.5": "Alternative denominator in original script; source measurement provenance not established here."
+  },
+  "limitations": [
+    "Active routed experts assumed exactly8 with nonzero routes. C1 per-token read-once accounting differs from multirow union of experts and speculation acceptance.",
+    "On-chip cache reuse can make DRAM lower than useful reads; transaction width, cache misses, rereads, spills, scratch sorts and activation passes can make DRAM larger.",
+    "Full-model GCEA/GL2 calibration plus counter capture is needed before calling this a physical memory utilization result. Standalone calibration2 exists but does not measure the model.",
+    "Floor omits many activation/scratch/logits filtering/launch/control costs intentionally; it is optimistic and conditional on streaming the counted useful bytes.",
+    "Sparse MLA/indexer issued logical load volume is not a physical DRAM upper bound; no claimed hard physical bound without counters."
+  ],
+  "source_evidence": {
+    "kda_shards_and_conv_fp32": "srt/models/glm5_next.py:307-498",
+    "mhc_fp32": "srt/models/glm5_next.py:681-698; kernels/ops/layernorm/mhc.py:996-999",
+    "indexer_fp32": "srt/layers/attention/dsa/dsa_indexer_kpool.py:111-149",
+    "pooled_scan": "kernels/ops/attention/dsa/rocm_kpool_mqa.py:12-80",
+    "topk512_pools_expanded2048_tail": "srt/layers/attention/dsa/kpool_fp8_index.py:1727-1788",
+    "graph_padded_scan_width": "srt/layers/attention/dsa_backend.py:1262-1298; dsa_indexer_kpool.py:680-858",
+    "sparse_two_passes_and_partials": "kernels/ops/attention/dsa/glm53_sparse_mla.py:64-160",
+    "state_track_conditional": "srt/layers/attention/hybrid_linear_attn_backend.py:867-903; managers/schedule_batch.py:3487-3514",
+    "dense_shadow": "srt/layers/quantization/fp8_utils.py:1275-1332",
+    "padding": "kernels/ops/gemm/glm53_wmma_gemv.py:82-110",
+    "msar_algorithm": "srt/distributed/device_communicators/dsv41_msar.hip.cpp:65-134",
+    "logits_gather_before_fp32_cast": "srt/layers/logits_processor.py:835-888,903-946,1090-1092"
+  },
+  "tensor_family_ledger": {
+    "lm_head.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        154880,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        38720,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 317194240,
+      "tensors": 1,
+      "category": "lm_head_bf16",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.hc_attn_base": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        24
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        24
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 4320,
+      "tensors": 45,
+      "category": "norms_mhc_controls_other",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.hc_attn_scale": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        3
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        3
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 540,
+      "tensors": 45,
+      "category": "norms_mhc_controls_other",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.hc_ffn_base": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        24
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        24
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 4320,
+      "tensors": 45,
+      "category": "norms_mhc_controls_other",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.hc_ffn_scale": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        3
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        3
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 540,
+      "tensors": 45,
+      "category": "norms_mhc_controls_other",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.down_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        32,
+        96
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        32,
+        24
+      ],
+      "tp_shard_axis": 1,
+      "rank_share": 0.25,
+      "useful_bytes_total": 9216,
+      "tensors": 3,
+      "category": "dense_mlp_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.gate_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        96,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        24,
+        32
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 9216,
+      "tensors": 3,
+      "category": "dense_mlp_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.up_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        96,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        24,
+        32
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 9216,
+      "tensors": 3,
+      "category": "dense_mlp_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.A_log": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        64
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        16
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 2176,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": [
+        "KDA local heads/column parallel"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.dt_bias": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        8192
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        2048
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 278528,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": [
+        "KDA local heads/column parallel"
+      ]
+    },
+    "model.language_model.layers.{layer}.hc_attn_fn": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        24,
+        16384
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        24,
+        16384
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 70778880,
+      "tensors": 45,
+      "category": "mhc_fp32_matrices",
+      "reasons": [
+        "mHC parameter/kernel FP32"
+      ]
+    },
+    "model.language_model.layers.{layer}.hc_ffn_fn": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        24,
+        16384
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        24,
+        16384
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 70778880,
+      "tensors": 45,
+      "category": "mhc_fp32_matrices",
+      "reasons": [
+        "mHC parameter/kernel FP32"
+      ]
+    },
+    "model.language_model.layers.{layer}.input_layernorm.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 368640,
+      "tensors": 45,
+      "category": "norms_mhc_controls_other",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.post_attention_layernorm.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 368640,
+      "tensors": 45,
+      "category": "norms_mhc_controls_other",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.b_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        64,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        16,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 4456448,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": [
+        "KDA local heads/column parallel"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.f_a_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        128,
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 35651584,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.f_b_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        8192,
+        128
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        2048,
+        128
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 17825792,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": [
+        "KDA local heads/column parallel"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.g_a_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        128,
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 35651584,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.g_b_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        8192,
+        128
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        2048,
+        128
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 17825792,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": [
+        "KDA local heads/column parallel"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.k_conv1d.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        8192,
+        1,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        2048,
+        1,
+        4
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 1114112,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": [
+        "KDA local heads/column parallel",
+        "conv parameter explicitly FP32"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.k_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        8192,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        2048,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 570425344,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.o_norm.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        128
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        128
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 8704,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.o_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        4096,
+        8192
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        4096,
+        2048
+      ],
+      "tp_shard_axis": 1,
+      "rank_share": 0.25,
+      "useful_bytes_total": 570425344,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.q_conv1d.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        8192,
+        1,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        2048,
+        1,
+        4
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 1114112,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": [
+        "KDA local heads/column parallel",
+        "conv parameter explicitly FP32"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.q_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        8192,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        2048,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 570425344,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.v_conv1d.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        8192,
+        1,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        2048,
+        1,
+        4
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 1114112,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": [
+        "KDA local heads/column parallel",
+        "conv parameter explicitly FP32"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.v_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        8192,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        2048,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 570425344,
+      "tensors": 34,
+      "category": "kda_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.down_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        4096,
+        12288
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        4096,
+        3072
+      ],
+      "tp_shard_axis": 1,
+      "rank_share": 0.25,
+      "useful_bytes_total": 37748736,
+      "tensors": 3,
+      "category": "dense_mlp_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.gate_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        12288,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        3072,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 37748736,
+      "tensors": 3,
+      "category": "dense_mlp_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.up_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        12288,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        3072,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 37748736,
+      "tensors": 3,
+      "category": "dense_mlp_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.experts.{expert}.down_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        32,
+        16
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        32,
+        4
+      ],
+      "tp_shard_axis": 1,
+      "rank_share": 0.006944444444444444,
+      "useful_bytes_total": 172032,
+      "tensors": 12096,
+      "category": "routed_top8_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.experts.{expert}.gate_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        16,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        4,
+        32
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.006944444444444444,
+      "useful_bytes_total": 172032,
+      "tensors": 12096,
+      "category": "routed_top8_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.experts.{expert}.up_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        16,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        4,
+        32
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.006944444444444444,
+      "useful_bytes_total": 172032,
+      "tensors": 12096,
+      "category": "routed_top8_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.experts.{expert}.down_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        4096,
+        2048
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        4096,
+        512
+      ],
+      "tp_shard_axis": 1,
+      "rank_share": 0.006944444444444444,
+      "useful_bytes_total": 704643072,
+      "tensors": 12096,
+      "category": "routed_top8_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.experts.{expert}.gate_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        2048,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        512,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.006944444444444444,
+      "useful_bytes_total": 704643072,
+      "tensors": 12096,
+      "category": "routed_top8_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.experts.{expert}.up_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        2048,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        512,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.006944444444444444,
+      "useful_bytes_total": 704643072,
+      "tensors": 12096,
+      "category": "routed_top8_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.gate.e_score_correction_bias": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        288
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        288
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 48384,
+      "tensors": 42,
+      "category": "router_bf16_copy_and_bias",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.shared_experts.down_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        32,
+        16
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        32,
+        4
+      ],
+      "tp_shard_axis": 1,
+      "rank_share": 0.25,
+      "useful_bytes_total": 21504,
+      "tensors": 42,
+      "category": "shared_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.shared_experts.gate_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        16,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        4,
+        32
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 21504,
+      "tensors": 42,
+      "category": "shared_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.shared_experts.up_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        16,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        4,
+        32
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 21504,
+      "tensors": 42,
+      "category": "shared_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.gate.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        288,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        288,
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 99090432,
+      "tensors": 42,
+      "category": "router_bf16_copy_and_bias",
+      "reasons": [
+        "router GEMV BF16 shadow; fallback FP32"
+      ]
+    },
+    "model.language_model.layers.{layer}.mlp.shared_experts.down_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        4096,
+        2048
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        4096,
+        512
+      ],
+      "tp_shard_axis": 1,
+      "rank_share": 0.25,
+      "useful_bytes_total": 88080384,
+      "tensors": 42,
+      "category": "shared_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.shared_experts.gate_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        2048,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        512,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 88080384,
+      "tensors": 42,
+      "category": "shared_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.mlp.shared_experts.up_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        2048,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        512,
+        4096
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 88080384,
+      "tensors": 42,
+      "category": "shared_fp8_and_scales",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.kv_a_proj_with_mqa.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        4,
+        32
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 5632,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.o_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        32,
+        128
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        32,
+        32
+      ],
+      "tp_shard_axis": 1,
+      "rank_share": 0.25,
+      "useful_bytes_total": 45056,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.q_a_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        12,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        12,
+        32
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 16896,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.q_b_proj.weight_scale_inv": {
+      "checkpoint_dtype": "F32",
+      "checkpoint_shape": [
+        128,
+        12
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        32,
+        12
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 16896,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.indexer.index_kpool_compress_ape": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        4,
+        128
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        4,
+        128
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 22528,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": [
+        "indexer explicit FP32 parameter"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.indexer.index_kpool_compress_gate": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        128,
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 11534336,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.indexer.k_norm.bias": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        128
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        128
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 5632,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": [
+        "indexer explicit FP32 parameter"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.indexer.k_norm.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        128
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        128
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 5632,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": [
+        "indexer explicit FP32 parameter"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.indexer.weights_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        32,
+        4096
+      ],
+      "runtime_dtype": "F32",
+      "runtime_rank_shape": [
+        32,
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 5767168,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": [
+        "indexer explicit FP32 parameter"
+      ]
+    },
+    "model.language_model.layers.{layer}.self_attn.indexer.wk.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        128,
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 11534336,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.indexer.wq_b.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        4096,
+        1536
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        4096,
+        1536
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 138412032,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.kv_a_layernorm.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        512
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        512
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 11264,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.kv_b_proj.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        32768,
+        512
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        8192,
+        512
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 92274688,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.q_a_layernorm.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        1536
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        1536
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 33792,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.kv_a_proj_with_mqa.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        512,
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 23068672,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.o_proj.weight [dsa_mla_and_indexer_weights; F8_E4M3; [4096, 16384]]": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        4096,
+        16384
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        4096,
+        4096
+      ],
+      "tp_shard_axis": 1,
+      "rank_share": 0.25,
+      "useful_bytes_total": 184549376,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.q_a_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        1536,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        1536,
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 69206016,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.layers.{layer}.self_attn.q_b_proj.weight": {
+      "checkpoint_dtype": "F8_E4M3",
+      "checkpoint_shape": [
+        16384,
+        1536
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "runtime_rank_shape": [
+        4096,
+        1536
+      ],
+      "tp_shard_axis": 0,
+      "rank_share": 0.25,
+      "useful_bytes_total": 69206016,
+      "tensors": 11,
+      "category": "dsa_mla_and_indexer_weights",
+      "reasons": []
+    },
+    "model.language_model.norm.weight": {
+      "checkpoint_dtype": "BF16",
+      "checkpoint_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "runtime_rank_shape": [
+        4096
+      ],
+      "tp_shard_axis": null,
+      "rank_share": 1,
+      "useful_bytes_total": 8192,
+      "tensors": 1,
+      "category": "norms_mhc_controls_other",
+      "reasons": []
+    }
+  }
+}

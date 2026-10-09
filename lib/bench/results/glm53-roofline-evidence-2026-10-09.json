@@ -1,0 +1,185 @@
+{
+  "date": "2026-10-09",
+  "scope": "Archived CPU audit evidence pointers; no model tensor payloads or profiler traces duplicated in git",
+  "archive_root_name": "glm53-campaign",
+  "target_checkpoint_revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+  "input_groups": {
+    "c1": [
+      "codex/roofline-audit/checkpoint-headers.json.zst",
+      "runs/p-eager5/torchprof-decode/1791515059.508649-TP-0-DECODE.trace.json.gz",
+      "prefill/codex/fabric-strix-1.json",
+      "prefill/codex/fabric-strix-2.json",
+      "prefill/codex/fabric-strix-3.json",
+      "prefill/codex/fabric-strix-4.json"
+    ],
+    "batch": [
+      "codex/roofline-audit/checkpoint-headers.json.zst",
+      "models/GLM-5.3-Flash-DFlash2/config.json"
+    ],
+    "provenance": [
+      "runs/codex-counter-calibration2/calibration-summary.json",
+      "runs/codex-prefill-tile-counter1/cache-control/calibration-summary.json",
+      "prefill/codex/counter-calibration-summary.py",
+      "prefill/codex/prefill-counter-calibration.py",
+      "runs/codex-counter-calibration2/pass_1/read-gcea_counter_collection.csv",
+      "runs/codex-counter-calibration2/pass_2/write-dram-requests_counter_collection.csv",
+      "runs/codex-counter-calibration2/dispatch-921820.json",
+      "runs/codex-counter-calibration2/dispatch-921961.json",
+      "runs/codex-prefill-tile-counter1/cache-control/pass_1/cache-control_counter_collection.csv",
+      "runs/codex-prefill-tile-counter1/cache-control/dispatch-1000113.json"
+    ]
+  },
+  "archive_files": {
+    "codex/roofline-audit/checkpoint-headers.json.zst": {
+      "sha256": "b12b9a105aedf2a4454ab8768fb7b69bea74b3cbec76254000ceb3da36562b08",
+      "size_bytes": 575894
+    },
+    "models/GLM-5.3-Flash-DFlash2/config.json": {
+      "sha256": "c4aeac0101196a6e26705b34c45230bcd0c7c68ee2d2d1efdb242087f3712573",
+      "size_bytes": 1273
+    },
+    "prefill/codex/counter-calibration-summary.py": {
+      "sha256": "17256c473abbd7bae6690f561c5784b566d78587ce1492f5fb7969a9f70aa7a3",
+      "size_bytes": 3466
+    },
+    "prefill/codex/fabric-strix-1.json": {
+      "sha256": "d64dac3843e289e916d6d4e800c976c512a6d420623a86b150fd491632f251e3",
+      "size_bytes": 968
+    },
+    "prefill/codex/fabric-strix-2.json": {
+      "sha256": "d00bc33f4b863a0cd1902bd8310bafc0f3b8d2bd4ad55c307b78ac9c60548907",
+      "size_bytes": 968
+    },
+    "prefill/codex/fabric-strix-3.json": {
+      "sha256": "ec01fa3654af85454215174a11166bfcab4fd342912e2e9f82c4ebb635a82afd",
+      "size_bytes": 1041
+    },
+    "prefill/codex/fabric-strix-4.json": {
+      "sha256": "baa376612a7ad95b8c70def03773431373b8db72bd193a6f2698720ffebd0e38",
+      "size_bytes": 968
+    },
+    "prefill/codex/prefill-counter-calibration.py": {
+      "sha256": "45d7ffede0248444c7fc3f9a81783018d05d1301c390aa8933cf8bd49e4aa587",
+      "size_bytes": 2508
+    },
+    "runs/codex-counter-calibration2/calibration-summary.json": {
+      "sha256": "9ccb4c9e4db6ad108f64a906b5e00ccff502c5925163579001eff6df0e1201df",
+      "size_bytes": 23836
+    },
+    "runs/codex-counter-calibration2/dispatch-921820.json": {
+      "sha256": "b5ea63b595a136e441b4d676a311aaf519c220755eedc7604de6cb67d2747861",
+      "size_bytes": 2473
+    },
+    "runs/codex-counter-calibration2/dispatch-921961.json": {
+      "sha256": "8fcd93510984cb25020a43a651c6e766dac63bb5429e7ecc094636e20fe92a9a",
+      "size_bytes": 2468
+    },
+    "runs/codex-counter-calibration2/pass_1/read-gcea_counter_collection.csv": {
+      "sha256": "70bb8fbe8f24e7bb5c413cf071b1fee8c65348d2b83aede5d7d97d2b3aa0ce5a",
+      "size_bytes": 7193
+    },
+    "runs/codex-counter-calibration2/pass_2/write-dram-requests_counter_collection.csv": {
+      "sha256": "2b95e1e7ef06aa1b0bf21c5fcde0871c65d38d0b0396c04527ca134f448b265b",
+      "size_bytes": 11924
+    },
+    "runs/codex-prefill-tile-counter1/cache-control/calibration-summary.json": {
+      "sha256": "7fe0c11cfc16a8cae758dd4d58f5b00b33b0d30a51ec3aebe478bd96ac425b2a",
+      "size_bytes": 11621
+    },
+    "runs/codex-prefill-tile-counter1/cache-control/dispatch-1000113.json": {
+      "sha256": "d813ca078e0f573c37edfc9af3fda66ecfa4bef99844e9464dd14859c617fd39",
+      "size_bytes": 2434
+    },
+    "runs/codex-prefill-tile-counter1/cache-control/pass_1/cache-control_counter_collection.csv": {
+      "sha256": "e01bfb919372197a797b2188a18a7430d68beca0a0c0bdeb957a5327e0ec3db4",
+      "size_bytes": 11682
+    },
+    "runs/p-eager5/torchprof-decode/1791515059.508649-TP-0-DECODE.trace.json.gz": {
+      "sha256": "80cb516a889bc39b80deef011734c82add110c37898bf21d1d36b972a13ed77e",
+      "size_bytes": 31836986
+    }
+  },
+  "calibration_summaries": [
+    "runs/codex-counter-calibration2/calibration-summary.json",
+    "runs/codex-prefill-tile-counter1/cache-control/calibration-summary.json"
+  ],
+  "repo_evidence": {
+    "lib/bench/results/glm53-hardware-2026-09-28.json": "ca72e0787f4c98bf903af639398febab87b3d29e839ce8e5d23e384d8641b245",
+    "lib/bench/glm53-hardware.py": "c05f334632982ad467f5d4123e98fcec1b6f0ebe879380d1afb62388a1a5edcf",
+    "lib/bench/results/glm53-w4-counters-2026-09-29.json": "575e19b1962922180d23da3048d5e47c417a7302b323a7db7c069958a106a556"
+  },
+  "runtime_sources": {
+    "c1": {
+      "reference_path": "/nix/store/7x9wqc20a3kynywn907rlamzr4jr57sk-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+      "sha256": {
+        "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+        "kernels/ops/layernorm/mhc.py": "ef3e8db2874eec721f8edd5d3ac9fc610d2f9c8ffcc7a4ba020d6996a2f53ee2",
+        "srt/layers/attention/dsa/dsa_indexer_kpool.py": "10f809774cd38260feb70d2a97c0f82dd72cc89dc5a18b8ec649098e0d6042c2",
+        "kernels/ops/attention/dsa/rocm_kpool_mqa.py": "e430fcfa6f31b5d09d648503ff3ca85392008a85793a1d8002ed75d38dfd681a",
+        "srt/layers/attention/dsa/kpool_fp8_index.py": "5e8850480c00f81d4c9721d0d64c4a94bdb33fce299ebb6e4ec087df5e01183e",
+        "srt/layers/attention/dsa_backend.py": "36a0fe80c437a85669c8efe7f8bc56a9a7a70ee311eee42fd6d25db06c03ba32",
+        "kernels/ops/attention/dsa/glm53_sparse_mla.py": "f1223cf43afebfe7fafc72a3d5ab7ca457cf62d3ea8fd75f85cc8cfbd1e3bbca",
+        "srt/layers/attention/hybrid_linear_attn_backend.py": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+        "srt/managers/schedule_batch.py": "06777e7b4c8a1d0b978a42c0370cf359a552fe7a23db411262f650db19755f7d",
+        "srt/layers/quantization/fp8_utils.py": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+        "kernels/ops/gemm/glm53_wmma_gemv.py": "645467186db6c575346beb99cf23bb5fe6a521a4d6441b062a5b19e4261705b8",
+        "srt/distributed/device_communicators/dsv41_msar.hip.cpp": "fbfc86e322dd0c2a09b3ae7ed56ddea7af93b6ff2fb815ec9869788fe288fb09",
+        "srt/layers/logits_processor.py": "f6fa7a79bf9be1ac4bcb8591939341b8418dfd7612ba2e042becf8c8b411fb9c"
+      }
+    },
+    "batch": {
+      "reference_path": "/nix/store/nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+      "sha256": {
+        "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+        "srt/models/glm5_next_nextn.py": "ae00f0aa187d3f797a011e0691d9540e5a9ad84c350660670fc69ff78a40c153",
+        "srt/models/deepseek_nextn.py": "56cf0d2267400050765fe6c870a2b89068bc7e032a24fd493d31da7ffc52d84f",
+        "srt/models/dflash.py": "5bdec1b9d70ec7cb9c5042853ddcb9807a677e6a8d2dd22276e15e1e7f7192ae",
+        "srt/speculative/eagle_worker_v2.py": "668a641e80d77b01317fb98c3d67d336eb5d0490342290fecaa07066b625c8fd",
+        "srt/speculative/eagle_draft_extend_cuda_graph_runner.py": "74f93466af4d3a824e60ff6128e52c024f6b031731c76e107157db1ca43b8238",
+        "srt/speculative/dflash_worker_v2.py": "6faedc369ecf56b821f070c26c78c99cf268cf015f4252bd0a6f6c620ab59000",
+        "srt/speculative/spec_utils.py": "a1884b812ab9f508d92be0f272a90439afed340b2fcb50e7aad258986bb1adbf",
+        "srt/speculative/eagle_utils.py": "576c21c75ca847c59afee6b62c2b7577f4fcca3f37948ed638bb8f97c659b13f",
+        "srt/layers/attention/linear/kda_backend.py": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+        "kernels/ops/mamba/causal_conv1d_triton.py": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+        "kernels/ops/mamba/mamba_state_scatter_triton.py": "e814dc1e68071c7c089734cc99eac0d1c00f8d00041d352f862e9dd2bd5775c5",
+        "kernels/ops/moe/glm53_moe_grouped.py": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+        "srt/models/deepseek_common/attention_forward_methods/forward_mla_rocm.py": "2b7bfe140025699269e87da059bf36df1db55ccb86e45420d6492cfbe89f5f64",
+        "srt/models/deepseek_common/attention_forward_methods/forward_mla.py": "8d0a74b2729a4636b268528c2f1944521381556d7b9ebc605b2f151fcf1cc554",
+        "kernels/ops/attention/fla/fused_kda_conv_recurrent_verify.py": "98c9a2a21e53a73b9b37586f23bb8eb2eabf0fdc1c1a955497468ba5f6a93c9a",
+        "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+      }
+    }
+  },
+  "safetensor_headers": {
+    "models/GLM-5.3-Flash-DFlash2/model.safetensors": {
+      "header_sha256": "6fa6c59f4d8e07bf4e97d0945abbadf4cfe10903227dc18534a476743b943035",
+      "payload_not_read": "Only first8 bytes and JSON header are used; model payload is not needed for this source byte audit"
+    }
+  },
+  "output_names": {
+    "c1": "glm53-c1-byte-audit-2026-10-09.json",
+    "batch": "glm53-batch-spec-bounds-2026-10-09.json"
+  },
+  "archived_original_outputs": {
+    "audit.json": {
+      "sha256": "15e02f381524a92e91a204667c9ad42f479fb2afc3814a5024e55679f16b3e89",
+      "size_bytes": 40680
+    },
+    "batch-spec-bounds.json": {
+      "sha256": "2e9da2adb17656cdd49dd6a5eb3a234a5565b3eb0416eff53aed26e14035408d",
+      "size_bytes": 85379
+    },
+    "bandwidth-provenance.json": {
+      "sha256": "5637b7c6e6a355fb281564d6415d69d9fded362cd8235660d64b62e0c70e556d",
+      "size_bytes": 2167
+    },
+    "AUDIT.md": {
+      "sha256": "96f3e773cd9313849ad91abc90c95ea7902bd15ab03938e1ca26e8a8c8a3540e",
+      "size_bytes": 5069
+    },
+    "BATCH_SPEC_BOUNDS.md": {
+      "sha256": "8ef9927c255eeef7e3aabf5705abe25a29462b45da784390f43ec9e3de548771",
+      "size_bytes": 10135
+    }
+  }
+}

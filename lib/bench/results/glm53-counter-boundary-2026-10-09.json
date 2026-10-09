@@ -1,0 +1,228 @@
+{
+  "scope": "Completed standalone calibrations only; no full-model physical DRAM traffic conclusion",
+  "counter_units": {
+    "FETCH_SIZE": "KiB of weighted GL2 external read requests; multiply by 1024 for bytes at that boundary",
+    "WRITE_SIZE": "KiB of GL2 external write requests; multiply by 1024",
+    "GCEA_RDRAM_SIZE_REQ_sum": "32 bytes/count candidate conversion; validated approximately against known-size standalone reads",
+    "GCEA_WDRAM_SIZE_REQ_sum": "32 bytes/count candidate conversion; standalone 512 MiB writes undercount approximately 0.29%",
+    "GL2C_EA_RDREQ_DRAM_sum": "A DRAM-named external-request counter; its name does not prove physical memory-controller bytes"
+  },
+  "calibrations": [
+    {
+      "archive_path": "runs/codex-counter-calibration2/calibration-summary.json",
+      "sha256": "9ccb4c9e4db6ad108f64a906b5e00ccff502c5925163579001eff6df0e1201df",
+      "scope": "Known-size standalone calibrations, not full-model traffic",
+      "passes": [
+        {
+          "counter_csv_basename": "read-gcea_counter_collection.csv",
+          "medians": [
+            {
+              "stage": "read",
+              "size_mib": 512,
+              "condition": "hot",
+              "gl2_fetch_bytes": 536986080.0,
+              "gcea_read_size_bytes_candidate": 536991280.0,
+              "gcea_write_size_bytes_candidate": 171040.0,
+              "gcea_read_to_known_ratio": 1.0002242028713226,
+              "median_instrumented_ns": 2222250.0
+            },
+            {
+              "stage": "read",
+              "size_mib": 512,
+              "condition": "flushed",
+              "gl2_fetch_bytes": 536992640.0,
+              "gcea_read_size_bytes_candidate": 536997888.0,
+              "gcea_write_size_bytes_candidate": 174320.0,
+              "gcea_read_to_known_ratio": 1.0002365112304688,
+              "median_instrumented_ns": 2232729.5
+            },
+            {
+              "stage": "write",
+              "size_mib": 512,
+              "condition": "hot",
+              "gl2_fetch_bytes": 56640.0,
+              "gcea_read_size_bytes_candidate": 61472.0,
+              "gcea_write_size_bytes_candidate": 535300672.0,
+              "gcea_write_to_known_ratio": 0.9970752000808716,
+              "median_instrumented_ns": 2514230.5
+            },
+            {
+              "stage": "write",
+              "size_mib": 512,
+              "condition": "flushed",
+              "gl2_fetch_bytes": 127776.0,
+              "gcea_read_size_bytes_candidate": 133728.0,
+              "gcea_write_size_bytes_candidate": 535300624.0,
+              "gcea_write_to_known_ratio": 0.9970751106739044,
+              "median_instrumented_ns": 2367398.5
+            },
+            {
+              "stage": "read",
+              "size_mib": 8,
+              "condition": "hot",
+              "gl2_fetch_bytes": 8388736.0,
+              "gcea_read_size_bytes_candidate": 8393648.0,
+              "gcea_write_size_bytes_candidate": 2992.0,
+              "gcea_read_to_known_ratio": 1.000600814819336,
+              "median_instrumented_ns": 20297.5
+            },
+            {
+              "stage": "read",
+              "size_mib": 8,
+              "condition": "flushed",
+              "gl2_fetch_bytes": 8389024.0,
+              "gcea_read_size_bytes_candidate": 8394208.0,
+              "gcea_write_size_bytes_candidate": 2656.0,
+              "gcea_read_to_known_ratio": 1.0006675720214844,
+              "median_instrumented_ns": 36167.0
+            }
+          ]
+        },
+        {
+          "counter_csv_basename": "write-dram-requests_counter_collection.csv",
+          "medians": [
+            {
+              "stage": "read",
+              "size_mib": 512,
+              "condition": "hot",
+              "gl2_write_bytes": 174592.0,
+              "gcea_read_size_bytes_candidate": 536964256.0,
+              "gcea_write_size_bytes_candidate": 175952.0,
+              "gcea_read_to_known_ratio": 1.0001738667488098,
+              "median_instrumented_ns": 2225075.5
+            },
+            {
+              "stage": "read",
+              "size_mib": 512,
+              "condition": "flushed",
+              "gl2_write_bytes": 173280.0,
+              "gcea_read_size_bytes_candidate": 536966160.0,
+              "gcea_write_size_bytes_candidate": 174656.0,
+              "gcea_read_to_known_ratio": 1.000177413225174,
+              "median_instrumented_ns": 2219064.5
+            },
+            {
+              "stage": "write",
+              "size_mib": 512,
+              "condition": "hot",
+              "gl2_write_bytes": 535298048.0,
+              "gcea_read_size_bytes_candidate": 52672.0,
+              "gcea_write_size_bytes_candidate": 535299424.0,
+              "gcea_write_to_known_ratio": 0.9970728754997253,
+              "median_instrumented_ns": 2515253.0
+            },
+            {
+              "stage": "write",
+              "size_mib": 512,
+              "condition": "flushed",
+              "gl2_write_bytes": 535298112.0,
+              "gcea_read_size_bytes_candidate": 62592.0,
+              "gcea_write_size_bytes_candidate": 535299472.0,
+              "gcea_write_to_known_ratio": 0.9970729649066925,
+              "median_instrumented_ns": 2349927.0
+            },
+            {
+              "stage": "read",
+              "size_mib": 8,
+              "condition": "hot",
+              "gl2_write_bytes": 0.0,
+              "gcea_read_size_bytes_candidate": 8392112.0,
+              "gcea_write_size_bytes_candidate": 1376.0,
+              "gcea_read_to_known_ratio": 1.000417709350586,
+              "median_instrumented_ns": 9217.0
+            },
+            {
+              "stage": "read",
+              "size_mib": 8,
+              "condition": "flushed",
+              "gl2_write_bytes": 192.0,
+              "gcea_read_size_bytes_candidate": 8392064.0,
+              "gcea_write_size_bytes_candidate": 1568.0,
+              "gcea_read_to_known_ratio": 1.0004119873046875,
+              "median_instrumented_ns": 35966.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "archive_path": "runs/codex-prefill-tile-counter1/cache-control/calibration-summary.json",
+      "sha256": "7fe0c11cfc16a8cae758dd4d58f5b00b33b0d30a51ec3aebe478bd96ac425b2a",
+      "scope": "Known-size standalone calibrations, not full-model traffic",
+      "passes": [
+        {
+          "counter_csv_basename": "cache-control_counter_collection.csv",
+          "medians": [
+            {
+              "stage": "read",
+              "size_mib": 0.5,
+              "condition": "hot",
+              "gcea_read_size_bytes_candidate": 528608.0,
+              "gcea_write_size_bytes_candidate": 1312.0,
+              "gcea_read_to_known_ratio": 1.00823974609375,
+              "median_instrumented_ns": 1863.5
+            },
+            {
+              "stage": "read",
+              "size_mib": 0.5,
+              "condition": "flushed",
+              "gcea_read_size_bytes_candidate": 528512.0,
+              "gcea_write_size_bytes_candidate": 1312.0,
+              "gcea_read_to_known_ratio": 1.008056640625,
+              "median_instrumented_ns": 3226.0
+            },
+            {
+              "stage": "read",
+              "size_mib": 1,
+              "condition": "hot",
+              "gcea_read_size_bytes_candidate": 1052224.0,
+              "gcea_write_size_bytes_candidate": 1312.0,
+              "gcea_read_to_known_ratio": 1.00347900390625,
+              "median_instrumented_ns": 7273.5
+            },
+            {
+              "stage": "read",
+              "size_mib": 1,
+              "condition": "flushed",
+              "gcea_read_size_bytes_candidate": 1052768.0,
+              "gcea_write_size_bytes_candidate": 1312.0,
+              "gcea_read_to_known_ratio": 1.003997802734375,
+              "median_instrumented_ns": 5390.0
+            },
+            {
+              "stage": "read",
+              "size_mib": 8,
+              "condition": "hot",
+              "gcea_read_size_bytes_candidate": 8392432.0,
+              "gcea_write_size_bytes_candidate": 1952.0,
+              "gcea_read_to_known_ratio": 1.0004558563232422,
+              "median_instrumented_ns": 31838.5
+            },
+            {
+              "stage": "read",
+              "size_mib": 8,
+              "condition": "flushed",
+              "gcea_read_size_bytes_candidate": 8392480.0,
+              "gcea_write_size_bytes_candidate": 1440.0,
+              "gcea_read_to_known_ratio": 1.0004615783691406,
+              "median_instrumented_ns": 36067.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Large-buffer calibration validates a size conversion under that standalone workload, not the cache boundary or full-model traffic.",
+    "The pass_2 8 MiB hot/flushed read size counters are nearly equal while instrumented latency differs approximately 4x. Cache service and profiler disturbance remain unresolved.",
+    "The 0.5/1/8 MiB cache-control probe also reports nearly complete requested bytes for hot/flushed reads. It does not establish physical DRAM misses.",
+    "L2 external requests may be serviced by system/Infinity cache. Do not relabel FETCH_SIZE or DRAM-named GL2/GCEA counters as measured memory-controller traffic without boundary proof.",
+    "Dispatch-attributed writes may miss deferred writebacks; the known write undercount prevents exact physical write accounting.",
+    "Counter-instrumented latency is not ordinary kernel bandwidth or elapsed full-model latency.",
+    "Earlier AWQ expert counters establish traffic at their measured boundary for that checkpoint; they are not FP8 model measurements."
+  ],
+  "historical_awq_evidence": {
+    "result": "lib/bench/results/glm53-w4-counters-2026-09-29.json",
+    "sha256": "575e19b1962922180d23da3048d5e47c417a7302b323a7db7c069958a106a556"
+  }
+}

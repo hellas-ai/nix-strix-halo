@@ -1,0 +1,53 @@
+{
+  "reference": "Previously recorded four-rank streaming-add useful bandwidth, 2026-09-28; no new hardware/model measurement",
+  "measurement": {
+    "arrays": 3,
+    "bytes_per_array": 1073741824,
+    "kernel": "torch.add(x,y,out=z)",
+    "counted_bytes": "two complete reads plus one complete write",
+    "timing": "HIP events, 5 warmups, 20 individually synchronized repetitions, median",
+    "source_correctness": "sample every 65536 elements compared against 3.75",
+    "per_rank": [
+      {
+        "host": "strix-1",
+        "kind": "stream_add",
+        "bytes_per_iteration": 3221225472,
+        "median_ms": 13.966450691223145,
+        "useful_GB_s": 230.64023517616369
+      },
+      {
+        "host": "strix-2",
+        "kind": "stream_add",
+        "bytes_per_iteration": 3221225472,
+        "median_ms": 14.08109426498413,
+        "useful_GB_s": 228.76243929495703
+      },
+      {
+        "host": "strix-3",
+        "kind": "stream_add",
+        "bytes_per_iteration": 3221225472,
+        "median_ms": 14.11105489730835,
+        "useful_GB_s": 228.27673022620309
+      },
+      {
+        "host": "strix-4",
+        "kind": "stream_add",
+        "bytes_per_iteration": 3221225472,
+        "median_ms": 14.054503917694092,
+        "useful_GB_s": 229.1952452298653
+      }
+    ]
+  },
+  "source": {
+    "result": "lib/bench/results/glm53-hardware-2026-09-28.json",
+    "sha256": "ca72e0787f4c98bf903af639398febab87b3d29e839ce8e5d23e384d8641b245",
+    "harness": "lib/bench/glm53-hardware.py",
+    "harness_sha256": "c05f334632982ad467f5d4123e98fcec1b6f0ebe879380d1afb62388a1a5edcf"
+  },
+  "limits": [
+    "Current DRAM configuration and per-rank clocks were not remeasured.",
+    "Contiguous read/read/write throughput does not establish routed-expert gather or tiny-kernel throughput.",
+    "These are useful array bytes, not normal-model physical DRAM traffic.",
+    "228 GB/s is a conditional streaming reference, not an established full-model resource ceiling."
+  ]
+}

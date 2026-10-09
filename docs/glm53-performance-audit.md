@@ -137,6 +137,13 @@ and normalization remain significant. No hardware traffic counters were
 collected in this trace. See
 [updated profile](../lib/bench/results/glm53-gpu-profile-tuned-2026-09-29.json).
 
+The later [source/header roofline audit](glm53-roofline-audit.md) corrects the
+official-FP8 C1 byte count, records the original streaming-add provenance and
+documents the unresolved counter cache boundary. Its [batch/speculative
+extension](glm53-speculative-roofline-bounds.md) distinguishes expert-weight
+unions, source rereads and measured acceptance. These are conditional useful-byte
+models; they do not establish physical DRAM traffic or an attainable serving ceiling.
+
 ## Expert memory counters
 
 A separate Strix-3 probe collected `FETCH_SIZE` from the matching ROCm wheel

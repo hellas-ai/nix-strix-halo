@@ -1,0 +1,2585 @@
+{
+  "scope": "TP4/EP1 GLM5.3 target + native NEXTN / external incoai GLM-5.3-Flash-DFlash2; CPU source/header audit only",
+  "units": "bytes; GB=1e9; GiB=2**30; MAC=one multiply-accumulate, counted as 2 FMA FLOPs",
+  "runtime": "/nix/store/nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "target_revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+  "dflash_header_sha256": "6fa6c59f4d8e07bf4e97d0945abbadf4cfe10903227dc18534a476743b943035",
+  "dflash_config": {
+    "architectures": [
+      "DFlash2DraftModel"
+    ],
+    "num_hidden_layers": 5,
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "block_size": 8,
+    "sliding_window": 2048,
+    "conv_group_size": 16,
+    "conv_kernel_size": 2,
+    "selector_rank": 256,
+    "selector_top_k": 16,
+    "target_layer_ids": [
+      5,
+      14,
+      24,
+      33,
+      42
+    ]
+  },
+  "target_fixed_bytes": 3938685816,
+  "target_expert_bytes_per_selected_expert_all_42_layers": 264305664,
+  "target_top8_bytes": 2114445312,
+  "nextn_fixed_decoder_bytes": 130868352,
+  "nextn_expert_bytes_per_expert": 6292992,
+  "nextn_indexer_bytes": 15207424,
+  "shared_head_bytes_per_rank": 317194240,
+  "target_matrix_macs_per_query_by_storage_dtype": {
+    "BF16": 1525809152,
+    "F32": 36831232,
+    "F8_E4M3": 2837446656
+  },
+  "nextn_matrix_macs_per_query_by_storage_dtype": {
+    "F32": 131072,
+    "BF16": 45744128,
+    "F8_E4M3": 88080384
+  },
+  "dflash_backbone_bytes_per_rank": 566651392,
+  "dflash_projector_bytes": 167772160,
+  "dflash_selector_hidden_projection_bytes": 2097152,
+  "dflash_kv_proj_bytes_all_5_layers": 20971520,
+  "persistent_ssm_bytes_per_request": 35651584,
+  "persistent_conv_bytes_per_request": 1253376,
+  "theoretical_pcie_payload_bytes_per_second_per_direction": 3938461538.4615383,
+  "formulas": {
+    "target_weight_union": "F + e*sum_l U_l ; 8<=U_l<=min(8*M,288), e=6292992 bytes per expert per MoE layer",
+    "target_weight_logical_reference": "F + (2/3)*E*8*M + (1/3)*E*sum_l(U_l)/42 for M<24 and down grouped. This includes unique scale addresses, not the full issued scale/activation instruction volume.",
+    "verify_state": "B*((W+3)*S + (W+4)*C); S=35651584, C=1253376. Includes all W snapshots, initial reads, terminal conv write, and accepted-state read/write. Prefix-cache track boundaries add conditional 2B*(S+C).",
+    "plain_state": "2B*(S+C); same conditional prefix-cache tracking extra.",
+    "native_round": "target verify BW; (W-2) inner native forwards B + one native extend BW; (W-1) native head projections B. No KDA state in native layer45.",
+    "dflash_round": "target verify BW; drafter always 8B, head/selector always7B; FC and KV projection computed for BW feature rows, KV stores limited by accepted commit_lens.",
+    "compute_bound": "T>=ops_FP32/P_FP32, ops_WMMA/P_WMMA, and conversion/softmax/sort resources separately. Stored FP8 matrices are widened; storage dtype does not identify the arithmetic engine. No numerical full-model compute ceiling is inferred from storage dtype.",
+    "resource_bound": "Under an explicitly assumed streaming model T_model>=max(B_counted/beta, compute_resource_bounds, transport_payload/link + unknown serial collective latency). B_counted/beta is not an unconditional physical runtime bound: model DRAM misses are unmeasured and useful streaming beta is not a full-model resource ceiling. Summing memory and transport requires established non-overlap. Whole-round unique-weight accounting allows ideal reuse across phases; phase reference counts program rereads without claiming DRAM misses."
+  },
+  "scenarios": [
+    {
+      "algorithm": "plain",
+      "requests": 1,
+      "verify_width": 1,
+      "target_rows": 1,
+      "target_expert_union_per_layer": [
+        8,
+        8
+      ],
+      "ideal_whole_round_unique_weight_bytes": [
+        6053131128,
+        6053131128
+      ],
+      "phase_weight_logical_reference_bytes": [
+        6053131128,
+        6053131128
+      ],
+      "state": {
+        "persistent_ssm_read_write": 71303168,
+        "persistent_conv_read_write": 2506752,
+        "total": 73809920
+      },
+      "matrix_and_selector_dot_fma_flops": 8800174080,
+      "draft": {},
+      "contexts": {
+        "14000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              23068672,
+              23068672
+            ],
+            "index_keys_unique_read_bytes": 5082000,
+            "valid_query_logits_write_plus_read_bytes": 308000,
+            "new_mla_kv_write_bytes": 11264,
+            "mla_qk_pv_min_fma_flops": 738197504,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 1107296256,
+            "indexer_dot_fma_flops": 315392000,
+            "target_plain_graph_columns_if_short_variant_enabled": 4096,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted"
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            6155419176,
+            6155419176
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 9916153856,
+          "target_recurrence_element_flops": 62390272,
+          "conditional_228GB_s_ms": [
+            26.99745252631579,
+            26.99745252631579
+          ]
+        },
+        "100000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              23068672,
+              23068672
+            ],
+            "index_keys_unique_read_bytes": 36300000,
+            "valid_query_logits_write_plus_read_bytes": 2200000,
+            "new_mla_kv_write_bytes": 11264,
+            "mla_qk_pv_min_fma_flops": 738197504,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 1107296256,
+            "indexer_dot_fma_flops": 2252800000,
+            "target_plain_graph_columns_if_short_variant_enabled": 32832,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted"
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            6188529176,
+            6188529176
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 11853561856,
+          "target_recurrence_element_flops": 62390272,
+          "conditional_228GB_s_ms": [
+            27.1426718245614,
+            27.1426718245614
+          ]
+        }
+      },
+      "transport": {
+        "reduction_calls": 91,
+        "reduction_row_calls": 91,
+        "msar_directional_bytes_per_rank": 1118208,
+        "full_vocab_gather_calls": 1,
+        "full_vocab_gather_query_rows": 1,
+        "candidate_gather_calls": 0,
+        "candidate_gather_receive_bytes": 0,
+        "gather_receive_bytes_bf16_fp32": [
+          232320,
+          464640
+        ],
+        "decision_broadcast_calls": 0,
+        "decision_broadcast_tensor_bytes": [],
+        "payload_only_floor_ms_excluding_broadcasts": [
+          0.3429075,
+          0.40189500000000006
+        ],
+        "latency_formula": "91*alpha_reduce + 1*alpha_vocab_gather + 0*alpha_candidate_gather + 0*alpha_broadcast",
+        "broadcast_note": "Leaves receive one tensor copy. The root/tree send critical path depends on broadcast implementation; wire/root fanout is not inferred from the Python call. Small payloads do not remove collective latency."
+      },
+      "output_advance_formula": "B*a_bar outputs per round; a_bar=1+sum(j=1..W-1)P(first j drafts accepted), measured at this workload/temperature/top_p. Throughput=B*a_bar/T_round. EOS/length truncation requires measuring emitted IDs instead."
+    },
+    {
+      "algorithm": "plain",
+      "requests": 4,
+      "verify_width": 1,
+      "target_rows": 4,
+      "target_expert_union_per_layer": [
+        8,
+        32
+      ],
+      "ideal_whole_round_unique_weight_bytes": [
+        6053131128,
+        12396467064
+      ],
+      "phase_weight_logical_reference_bytes": [
+        10282021752,
+        12396467064
+      ],
+      "state": {
+        "persistent_ssm_read_write": 285212672,
+        "persistent_conv_read_write": 10027008,
+        "total": 295239680
+      },
+      "matrix_and_selector_dot_fma_flops": 35200696320,
+      "draft": {},
+      "contexts": {
+        "14000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              92274688,
+              92274688
+            ],
+            "index_keys_unique_read_bytes": 20328000,
+            "valid_query_logits_write_plus_read_bytes": 1232000,
+            "new_mla_kv_write_bytes": 45056,
+            "mla_qk_pv_min_fma_flops": 2952790016,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 4429185024,
+            "indexer_dot_fma_flops": 1261568000,
+            "target_plain_graph_columns_if_short_variant_enabled": 4096,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted"
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            6462283320,
+            12805619256
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 39664615424,
+          "target_recurrence_element_flops": 249561088,
+          "conditional_228GB_s_ms": [
+            28.34334789473684,
+            56.164996736842106
+          ]
+        },
+        "100000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              92274688,
+              92274688
+            ],
+            "index_keys_unique_read_bytes": 145200000,
+            "valid_query_logits_write_plus_read_bytes": 8800000,
+            "new_mla_kv_write_bytes": 45056,
+            "mla_qk_pv_min_fma_flops": 2952790016,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 4429185024,
+            "indexer_dot_fma_flops": 9011200000,
+            "target_plain_graph_columns_if_short_variant_enabled": 32832,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted"
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            6594723320,
+            12938059256
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 47414247424,
+          "target_recurrence_element_flops": 249561088,
+          "conditional_228GB_s_ms": [
+            28.9242250877193,
+            56.74587392982456
+          ]
+        }
+      },
+      "transport": {
+        "reduction_calls": 91,
+        "reduction_row_calls": 364,
+        "msar_directional_bytes_per_rank": 4472832,
+        "full_vocab_gather_calls": 1,
+        "full_vocab_gather_query_rows": 4,
+        "candidate_gather_calls": 0,
+        "candidate_gather_receive_bytes": 0,
+        "gather_receive_bytes_bf16_fp32": [
+          929280,
+          1858560
+        ],
+        "decision_broadcast_calls": 0,
+        "decision_broadcast_tensor_bytes": [],
+        "payload_only_floor_ms_excluding_broadcasts": [
+          1.37163,
+          1.6075800000000002
+        ],
+        "latency_formula": "91*alpha_reduce + 1*alpha_vocab_gather + 0*alpha_candidate_gather + 0*alpha_broadcast",
+        "broadcast_note": "Leaves receive one tensor copy. The root/tree send critical path depends on broadcast implementation; wire/root fanout is not inferred from the Python call. Small payloads do not remove collective latency."
+      },
+      "output_advance_formula": "B*a_bar outputs per round; a_bar=1+sum(j=1..W-1)P(first j drafts accepted), measured at this workload/temperature/top_p. Throughput=B*a_bar/T_round. EOS/length truncation requires measuring emitted IDs instead."
+    },
+    {
+      "algorithm": "nextn",
+      "requests": 1,
+      "verify_width": 4,
+      "target_rows": 4,
+      "target_expert_union_per_layer": [
+        8,
+        32
+      ],
+      "ideal_whole_round_unique_weight_bytes": [
+        6234343416,
+        12829399032
+      ],
+      "phase_weight_logical_reference_bytes": [
+        11847514360,
+        14012303608
+      ],
+      "state": {
+        "initial_ssm_read": 35651584,
+        "intermediate_ssm_writes": 142606336,
+        "accepted_ssm_read_and_persistent_write": 71303168,
+        "initial_conv_read": 1253376,
+        "terminal_conv_write": 1253376,
+        "intermediate_conv_writes": 5013504,
+        "accepted_conv_read_and_persistent_write": 2506752,
+        "total": 259588096,
+        "unfused_conv_additional_logical_surviving_history_reads": 0
+      },
+      "matrix_and_selector_dot_fma_flops": 37731958784,
+      "draft": {
+        "inner_draft_forwards": 2,
+        "inner_query_rows": 1,
+        "draft_extend_rows": 4,
+        "draft_head_rows": 3,
+        "native_total_rows": 6,
+        "native_expert_union": [
+          8,
+          48
+        ],
+        "indexer": "Only draft-extend computes native top-k; inner decode uses config index_share_for_mtp_iteration and its carry seed.",
+        "native_attention_fma_flops_formula": "Drows*4*16*512*selected_history_tokens + BW*2*32*128*floor(L/4); sparse two-pass QK adds another Drows*2*16*512*selected_history_tokens"
+      },
+      "contexts": {
+        "14000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              23068672,
+              92274688
+            ],
+            "index_keys_unique_read_bytes": 5082000,
+            "valid_query_logits_write_plus_read_bytes": 1232000,
+            "new_mla_kv_write_bytes": 45056,
+            "mla_qk_pv_min_fma_flops": 2952790016,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 4429185024,
+            "indexer_dot_fma_flops": 1261568000,
+            "target_plain_graph_columns_if_short_variant_enabled": 4096,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted",
+            "native_draft_cache_and_valid_logits_bytes": [
+              2677296,
+              13163056
+            ],
+            "native_draft_mla_min_fma_flops": 402653184,
+            "native_draft_indexer_dot_fma_flops": 114688000
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            6526069304,
+            13200816696
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 42713219072,
+          "target_recurrence_element_flops": 249561088,
+          "conditional_228GB_s_ms": [
+            28.62311098245614,
+            57.89831884210526
+          ]
+        },
+        "100000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              23068672,
+              92274688
+            ],
+            "index_keys_unique_read_bytes": 36300000,
+            "valid_query_logits_write_plus_read_bytes": 8800000,
+            "new_mla_kv_write_bytes": 45056,
+            "mla_qk_pv_min_fma_flops": 2952790016,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 4429185024,
+            "indexer_dot_fma_flops": 9011200000,
+            "target_plain_graph_columns_if_short_variant_enabled": 32832,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted",
+            "native_draft_cache_and_valid_logits_bytes": [
+              6203296,
+              16689056
+            ],
+            "native_draft_mla_min_fma_flops": 402653184,
+            "native_draft_indexer_dot_fma_flops": 819200000
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            6568381304,
+            13243128696
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 51167363072,
+          "target_recurrence_element_flops": 249561088,
+          "conditional_228GB_s_ms": [
+            28.808689929824563,
+            58.08389778947368
+          ]
+        }
+      },
+      "transport": {
+        "reduction_calls": 100,
+        "reduction_row_calls": 382,
+        "msar_directional_bytes_per_rank": 4694016,
+        "full_vocab_gather_calls": 4,
+        "full_vocab_gather_query_rows": 7,
+        "candidate_gather_calls": 0,
+        "candidate_gather_receive_bytes": 0,
+        "gather_receive_bytes_bf16_fp32": [
+          1626240,
+          3252480
+        ],
+        "decision_broadcast_calls": 6,
+        "decision_broadcast_tensor_bytes": [
+          8,
+          8,
+          8,
+          16,
+          16,
+          4
+        ],
+        "payload_only_floor_ms_excluding_broadcasts": [
+          1.6047525,
+          2.017665
+        ],
+        "latency_formula": "100*alpha_reduce + 4*alpha_vocab_gather + 0*alpha_candidate_gather + 6*alpha_broadcast",
+        "broadcast_note": "Leaves receive one tensor copy. The root/tree send critical path depends on broadcast implementation; wire/root fanout is not inferred from the Python call. Small payloads do not remove collective latency."
+      },
+      "output_advance_formula": "B*a_bar outputs per round; a_bar=1+sum(j=1..W-1)P(first j drafts accepted), measured at this workload/temperature/top_p. Throughput=B*a_bar/T_round. EOS/length truncation requires measuring emitted IDs instead."
+    },
+    {
+      "algorithm": "nextn",
+      "requests": 4,
+      "verify_width": 2,
+      "target_rows": 8,
+      "target_expert_union_per_layer": [
+        8,
+        64
+      ],
+      "ideal_whole_round_unique_weight_bytes": [
+        6234343416,
+        21387868152
+      ],
+      "phase_weight_logical_reference_bytes": [
+        16653887480,
+        21705062392
+      ],
+      "state": {
+        "initial_ssm_read": 142606336,
+        "intermediate_ssm_writes": 285212672,
+        "accepted_ssm_read_and_persistent_write": 285212672,
+        "initial_conv_read": 5013504,
+        "terminal_conv_write": 5013504,
+        "intermediate_conv_writes": 10027008,
+        "accepted_conv_read_and_persistent_write": 10027008,
+        "total": 743112704,
+        "unfused_conv_additional_logical_surviving_history_reads": 1671168
+      },
+      "matrix_and_selector_dot_fma_flops": 73813458944,
+      "draft": {
+        "inner_draft_forwards": 0,
+        "inner_query_rows": 4,
+        "draft_extend_rows": 8,
+        "draft_head_rows": 4,
+        "native_total_rows": 8,
+        "native_expert_union": [
+          8,
+          64
+        ],
+        "indexer": "Only draft-extend computes native top-k; inner decode uses config index_share_for_mtp_iteration and its carry seed.",
+        "native_attention_fma_flops_formula": "Drows*4*16*512*selected_history_tokens + BW*2*32*128*floor(L/4); sparse two-pass QK adds another Drows*2*16*512*selected_history_tokens"
+      },
+      "contexts": {
+        "14000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              92274688,
+              184549376
+            ],
+            "index_keys_unique_read_bytes": 20328000,
+            "valid_query_logits_write_plus_read_bytes": 2464000,
+            "new_mla_kv_write_bytes": 90112,
+            "mla_qk_pv_min_fma_flops": 5905580032,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 8858370048,
+            "indexer_dot_fma_flops": 2523136000,
+            "target_plain_graph_columns_if_short_variant_enabled": 4096,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted",
+            "native_draft_cache_and_valid_logits_bytes": [
+              10468800,
+              18857408
+            ],
+            "native_draft_mla_min_fma_flops": 536870912,
+            "native_draft_indexer_dot_fma_flops": 229376000
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            7103147256,
+            22357335288
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 83507544064,
+          "target_recurrence_element_flops": 499122176,
+          "conditional_228GB_s_ms": [
+            31.154154631578947,
+            98.05848810526315
+          ]
+        },
+        "100000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              92274688,
+              184549376
+            ],
+            "index_keys_unique_read_bytes": 145200000,
+            "valid_query_logits_write_plus_read_bytes": 17600000,
+            "new_mla_kv_write_bytes": 90112,
+            "mla_qk_pv_min_fma_flops": 5905580032,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 8858370048,
+            "indexer_dot_fma_flops": 18022400000,
+            "target_plain_graph_columns_if_short_variant_enabled": 32832,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted",
+            "native_draft_cache_and_valid_logits_bytes": [
+              23196800,
+              31585408
+            ],
+            "native_draft_mla_min_fma_flops": 536870912,
+            "native_draft_indexer_dot_fma_flops": 1638400000
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            7255883256,
+            22510071288
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 100415832064,
+          "target_recurrence_element_flops": 499122176,
+          "conditional_228GB_s_ms": [
+            31.82404936842105,
+            98.72838284210526
+          ]
+        }
+      },
+      "transport": {
+        "reduction_calls": 94,
+        "reduction_row_calls": 752,
+        "msar_directional_bytes_per_rank": 9240576,
+        "full_vocab_gather_calls": 2,
+        "full_vocab_gather_query_rows": 12,
+        "candidate_gather_calls": 0,
+        "candidate_gather_receive_bytes": 0,
+        "gather_receive_bytes_bf16_fp32": [
+          2787840,
+          5575680
+        ],
+        "decision_broadcast_calls": 4,
+        "decision_broadcast_tensor_bytes": [
+          32,
+          32,
+          32,
+          16
+        ],
+        "payload_only_floor_ms_excluding_broadcasts": [
+          3.05409,
+          3.76194
+        ],
+        "latency_formula": "94*alpha_reduce + 2*alpha_vocab_gather + 0*alpha_candidate_gather + 4*alpha_broadcast",
+        "broadcast_note": "Leaves receive one tensor copy. The root/tree send critical path depends on broadcast implementation; wire/root fanout is not inferred from the Python call. Small payloads do not remove collective latency."
+      },
+      "output_advance_formula": "B*a_bar outputs per round; a_bar=1+sum(j=1..W-1)P(first j drafts accepted), measured at this workload/temperature/top_p. Throughput=B*a_bar/T_round. EOS/length truncation requires measuring emitted IDs instead."
+    },
+    {
+      "algorithm": "dflash2",
+      "requests": 1,
+      "verify_width": 8,
+      "target_rows": 8,
+      "target_expert_union_per_layer": [
+        8,
+        64
+      ],
+      "ideal_whole_round_unique_weight_bytes": [
+        6789676408,
+        21590884216
+      ],
+      "phase_weight_logical_reference_bytes": [
+        16995351928,
+        21929057656
+      ],
+      "state": {
+        "initial_ssm_read": 35651584,
+        "intermediate_ssm_writes": 285212672,
+        "accepted_ssm_read_and_persistent_write": 71303168,
+        "initial_conv_read": 1253376,
+        "terminal_conv_write": 1253376,
+        "intermediate_conv_writes": 10027008,
+        "accepted_conv_read_and_persistent_write": 2506752,
+        "total": 407207936,
+        "unfused_conv_additional_logical_surviving_history_reads": 0
+      },
+      "matrix_and_selector_dot_fma_flops": 78677147648,
+      "draft": {
+        "block_size": 8,
+        "backbone_rows": 8,
+        "selector_head_rows": 7,
+        "selector_candidates": 16,
+        "target_feature_projector_rows": 8,
+        "kv_materialize_projected_rows": 8,
+        "kv_materialize_valid_store_rows": "sum measured commit_lens (each <=W)",
+        "codebook_unique_candidate_bytes_range": [
+          16384,
+          107008
+        ],
+        "codebook_logical_indexed_rows_bytes": 114688,
+        "selector_edge_dot_fma_flops": 917504,
+        "sliding_kv_history_unique_bytes_per_round": 10485760,
+        "sliding_kv_union_window_bytes_upper": 10526720,
+        "draft_current_block_kv_write_bytes": 40960,
+        "draft_committed_prefix_kv_write_bytes_formula": "sum(commit_lens)*5*2(K/V)*2(local KV heads)*128*2(BF16) = sum(commit_lens)*5120",
+        "sliding_attention_fma_flops_upper": 336855040
+      },
+      "contexts": {
+        "14000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              23068672,
+              184549376
+            ],
+            "index_keys_unique_read_bytes": 5082000,
+            "valid_query_logits_write_plus_read_bytes": 2464000,
+            "new_mla_kv_write_bytes": 90112,
+            "mla_qk_pv_min_fma_flops": 5905580032,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 8858370048,
+            "indexer_dot_fma_flops": 2523136000,
+            "target_plain_graph_columns_if_short_variant_enabled": 4096,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted",
+            "external_draft_sliding_cache_bytes": [
+              10531840,
+              10572800
+            ]
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            7238186504,
+            22200915976
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 87940530176,
+          "target_recurrence_element_flops": 499122176,
+          "conditional_228GB_s_ms": [
+            31.74643203508772,
+            97.37243849122807
+          ]
+        },
+        "100000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              23068672,
+              184549376
+            ],
+            "index_keys_unique_read_bytes": 36300000,
+            "valid_query_logits_write_plus_read_bytes": 17600000,
+            "new_mla_kv_write_bytes": 90112,
+            "mla_qk_pv_min_fma_flops": 5905580032,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 8858370048,
+            "indexer_dot_fma_flops": 18022400000,
+            "target_plain_graph_columns_if_short_variant_enabled": 32832,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted",
+            "external_draft_sliding_cache_bytes": [
+              10531840,
+              10572800
+            ]
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            7284540504,
+            22247269976
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 103439794176,
+          "target_recurrence_element_flops": 499122176,
+          "conditional_228GB_s_ms": [
+            31.94973905263158,
+            97.57574550877193
+          ]
+        }
+      },
+      "transport": {
+        "reduction_calls": 102,
+        "reduction_row_calls": 816,
+        "msar_directional_bytes_per_rank": 10027008,
+        "full_vocab_gather_calls": 1,
+        "full_vocab_gather_query_rows": 8,
+        "candidate_gather_calls": 2,
+        "candidate_gather_receive_bytes": 4032,
+        "gather_receive_bytes_bf16_fp32": [
+          1862592,
+          3721152
+        ],
+        "decision_broadcast_calls": 3,
+        "decision_broadcast_tensor_bytes": [
+          64,
+          4,
+          8
+        ],
+        "payload_only_floor_ms_excluding_broadcasts": [
+          3.0188437500000003,
+          3.49074375
+        ],
+        "latency_formula": "102*alpha_reduce + 1*alpha_vocab_gather + 2*alpha_candidate_gather + 3*alpha_broadcast",
+        "broadcast_note": "Leaves receive one tensor copy. The root/tree send critical path depends on broadcast implementation; wire/root fanout is not inferred from the Python call. Small payloads do not remove collective latency."
+      },
+      "output_advance_formula": "B*a_bar outputs per round; a_bar=1+sum(j=1..W-1)P(first j drafts accepted), measured at this workload/temperature/top_p. Throughput=B*a_bar/T_round. EOS/length truncation requires measuring emitted IDs instead."
+    },
+    {
+      "algorithm": "dflash2",
+      "requests": 4,
+      "verify_width": 2,
+      "target_rows": 8,
+      "target_expert_union_per_layer": [
+        8,
+        64
+      ],
+      "ideal_whole_round_unique_weight_bytes": [
+        6789676408,
+        21591205240
+      ],
+      "phase_weight_logical_reference_bytes": [
+        16995695992,
+        21929401720
+      ],
+      "state": {
+        "initial_ssm_read": 142606336,
+        "intermediate_ssm_writes": 285212672,
+        "accepted_ssm_read_and_persistent_write": 285212672,
+        "initial_conv_read": 5013504,
+        "terminal_conv_write": 5013504,
+        "intermediate_conv_writes": 10027008,
+        "accepted_conv_read_and_persistent_write": 10027008,
+        "total": 743112704,
+        "unfused_conv_additional_logical_surviving_history_reads": 1671168
+      },
+      "matrix_and_selector_dot_fma_flops": 98974564352,
+      "draft": {
+        "block_size": 8,
+        "backbone_rows": 32,
+        "selector_head_rows": 28,
+        "selector_candidates": 16,
+        "target_feature_projector_rows": 8,
+        "kv_materialize_projected_rows": 8,
+        "kv_materialize_valid_store_rows": "sum measured commit_lens (each <=W)",
+        "codebook_unique_candidate_bytes_range": [
+          16384,
+          428032
+        ],
+        "codebook_logical_indexed_rows_bytes": 458752,
+        "selector_edge_dot_fma_flops": 3670016,
+        "sliding_kv_history_unique_bytes_per_round": 41943040,
+        "sliding_kv_union_window_bytes_upper": 42106880,
+        "draft_current_block_kv_write_bytes": 163840,
+        "draft_committed_prefix_kv_write_bytes_formula": "sum(commit_lens)*5*2(K/V)*2(local KV heads)*128*2(BF16) = sum(commit_lens)*5120",
+        "sliding_attention_fma_flops_upper": 1347420160
+      },
+      "contexts": {
+        "14000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              92274688,
+              184549376
+            ],
+            "index_keys_unique_read_bytes": 20328000,
+            "valid_query_logits_write_plus_read_bytes": 2464000,
+            "new_mla_kv_write_bytes": 90112,
+            "mla_qk_pv_min_fma_flops": 5905580032,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 8858370048,
+            "indexer_dot_fma_flops": 2523136000,
+            "target_plain_graph_columns_if_short_variant_enabled": 4096,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted",
+            "external_draft_sliding_cache_bytes": [
+              42127360,
+              42291200
+            ]
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            7690138808,
+            22584106168
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 109244579840,
+          "target_recurrence_element_flops": 499122176,
+          "conditional_228GB_s_ms": [
+            33.728678982456145,
+            99.05309722807019
+          ]
+        },
+        "100000": {
+          "target_attention": {
+            "assumption": "B disjoint request histories; no cached-prefix alias assumed. W query selections within one request can overlap.",
+            "selected_history_unique_read_bytes": [
+              92274688,
+              184549376
+            ],
+            "index_keys_unique_read_bytes": 145200000,
+            "valid_query_logits_write_plus_read_bytes": 17600000,
+            "new_mla_kv_write_bytes": 90112,
+            "mla_qk_pv_min_fma_flops": 5905580032,
+            "issued_sparse_two_pass_qk_pv_fma_flops": 8858370048,
+            "indexer_dot_fma_flops": 18022400000,
+            "target_plain_graph_columns_if_short_variant_enabled": 32832,
+            "target_plain_graph_columns_if_short_variant_disabled": 32832,
+            "target_spec_graph_columns": 32832,
+            "allocation_width_sort_essential_bytes_formula": "query_rows*11*captured_columns*(4-byte score read + 8-byte index write); stable-sort passes and scratch omitted",
+            "external_draft_sliding_cache_bytes": [
+              42127360,
+              42291200
+            ]
+          },
+          "counted_union_weights_plus_state_attention_bytes": [
+            7830146808,
+            22724114168
+          ],
+          "counted_projection_recurrence_attention_fma_flops": 124743843840,
+          "target_recurrence_element_flops": 499122176,
+          "conditional_228GB_s_ms": [
+            34.34274915789474,
+            99.66716740350877
+          ]
+        }
+      },
+      "transport": {
+        "reduction_calls": 102,
+        "reduction_row_calls": 1080,
+        "msar_directional_bytes_per_rank": 13271040,
+        "full_vocab_gather_calls": 1,
+        "full_vocab_gather_query_rows": 8,
+        "candidate_gather_calls": 2,
+        "candidate_gather_receive_bytes": 16128,
+        "gather_receive_bytes_bf16_fp32": [
+          1874688,
+          3733248
+        ],
+        "decision_broadcast_calls": 3,
+        "decision_broadcast_tensor_bytes": [
+          256,
+          16,
+          32
+        ],
+        "payload_only_floor_ms_excluding_broadcasts": [
+          3.8455950000000003,
+          4.317495
+        ],
+        "latency_formula": "102*alpha_reduce + 1*alpha_vocab_gather + 2*alpha_candidate_gather + 3*alpha_broadcast",
+        "broadcast_note": "Leaves receive one tensor copy. The root/tree send critical path depends on broadcast implementation; wire/root fanout is not inferred from the Python call. Small payloads do not remove collective latency."
+      },
+      "output_advance_formula": "B*a_bar outputs per round; a_bar=1+sum(j=1..W-1)P(first j drafts accepted), measured at this workload/temperature/top_p. Throughput=B*a_bar/T_round. EOS/length truncation requires measuring emitted IDs instead."
+    }
+  ],
+  "target_tensor_ledger": [
+    {
+      "family": "lm_head.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        38720,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 317194240,
+      "matrix_macs_per_tensor": 158597120
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_attn_base",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        24
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 96,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_attn_scale",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        3
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 12,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_ffn_base",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        24
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 96,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_ffn_scale",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        3
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 12,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.down_proj.weight_scale_inv",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        32,
+        24
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 3,
+      "bytes_per_tensor": 3072,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.gate_proj.weight_scale_inv",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        24,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 3,
+      "bytes_per_tensor": 3072,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.up_proj.weight_scale_inv",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        24,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 3,
+      "bytes_per_tensor": 3072,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.A_log",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        16
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 64,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.dt_bias",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        2048
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_attn_fn",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        24,
+        16384
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 1572864,
+      "matrix_macs_per_tensor": 393216
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_ffn_fn",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        24,
+        16384
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 1572864,
+      "matrix_macs_per_tensor": 393216
+    },
+    {
+      "family": "model.language_model.layers.{layer}.input_layernorm.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.post_attention_layernorm.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.b_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        16,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 131072,
+      "matrix_macs_per_tensor": 65536
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.f_a_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 1048576,
+      "matrix_macs_per_tensor": 524288
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.f_b_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        2048,
+        128
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 524288,
+      "matrix_macs_per_tensor": 262144
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.g_a_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 1048576,
+      "matrix_macs_per_tensor": 524288
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.g_b_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        2048,
+        128
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 524288,
+      "matrix_macs_per_tensor": 262144
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.k_conv1d.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        2048,
+        1,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 32768,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.k_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        2048,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 16777216,
+      "matrix_macs_per_tensor": 8388608
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.o_norm.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        128
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 256,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.o_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4096,
+        2048
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 16777216,
+      "matrix_macs_per_tensor": 8388608
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_conv1d.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        2048,
+        1,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 32768,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        2048,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 16777216,
+      "matrix_macs_per_tensor": 8388608
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.v_conv1d.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        2048,
+        1,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 34,
+      "bytes_per_tensor": 32768,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.v_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        2048,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 34,
+      "bytes_per_tensor": 16777216,
+      "matrix_macs_per_tensor": 8388608
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.down_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4096,
+        3072
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 3,
+      "bytes_per_tensor": 12582912,
+      "matrix_macs_per_tensor": 12582912
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.gate_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        3072,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 3,
+      "bytes_per_tensor": 12582912,
+      "matrix_macs_per_tensor": 12582912
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.up_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        3072,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 3,
+      "bytes_per_tensor": 12582912,
+      "matrix_macs_per_tensor": 12582912
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.down_proj.weight_scale_inv",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        32,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 8928,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.gate_proj.weight_scale_inv",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 8928,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.up_proj.weight_scale_inv",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 8928,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.down_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4096,
+        512
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 8928,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.gate_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 8928,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.up_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 8928,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.gate.e_score_correction_bias",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        288
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 31,
+      "bytes_per_tensor": 1152,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.down_proj.weight_scale_inv",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        32,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 31,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.gate_proj.weight_scale_inv",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 31,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.up_proj.weight_scale_inv",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 31,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_attn_base",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        24
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 96,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_attn_scale",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        3
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 12,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_ffn_base",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        24
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 96,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_ffn_scale",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        3
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 12,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.down_proj.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        32,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 3168,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.gate_proj.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 3168,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.up_proj.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 3168,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.gate.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        288,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 31,
+      "bytes_per_tensor": 2359296,
+      "matrix_macs_per_tensor": 1179648
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_attn_fn",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        24,
+        16384
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 1572864,
+      "matrix_macs_per_tensor": 393216
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hc_ffn_fn",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        24,
+        16384
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 1572864,
+      "matrix_macs_per_tensor": 393216
+    },
+    {
+      "family": "model.language_model.layers.{layer}.input_layernorm.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 11,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.down_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        4096,
+        512
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 31,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.gate_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 31,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.up_proj.weight",
+      "layer_kind": "KDA",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 31,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.down_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4096,
+        512
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 3168,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.gate_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 3168,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.up_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 3168,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.gate.e_score_correction_bias",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        288
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 1152,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.down_proj.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        32,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.gate_proj.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.up_proj.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.kv_a_proj_with_mqa.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.o_proj.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        32,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 4096,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_a_proj.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        12,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 1536,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_b_proj.weight_scale_inv",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        32,
+        12
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 1536,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.gate.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        288,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 11,
+      "bytes_per_tensor": 2359296,
+      "matrix_macs_per_tensor": 1179648
+    },
+    {
+      "family": "model.language_model.layers.{layer}.post_attention_layernorm.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 11,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.index_kpool_compress_ape",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4,
+        128
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 2048,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.index_kpool_compress_gate",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 11,
+      "bytes_per_tensor": 1048576,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.k_norm.bias",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        128
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.k_norm.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        128
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.weights_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        32,
+        4096
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 11,
+      "bytes_per_tensor": 524288,
+      "matrix_macs_per_tensor": 131072
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.wk.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 11,
+      "bytes_per_tensor": 1048576,
+      "matrix_macs_per_tensor": 524288
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.wq_b.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4096,
+        1536
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 11,
+      "bytes_per_tensor": 12582912,
+      "matrix_macs_per_tensor": 6291456
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.kv_a_layernorm.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        512
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 11,
+      "bytes_per_tensor": 1024,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.kv_b_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        8192,
+        512
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 11,
+      "bytes_per_tensor": 8388608,
+      "matrix_macs_per_tensor": 4194304
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_a_layernorm.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        1536
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 11,
+      "bytes_per_tensor": 3072,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.down_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4096,
+        512
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 11,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.gate_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 11,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.up_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 11,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.kv_a_proj_with_mqa.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 11,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.o_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4096,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 11,
+      "bytes_per_tensor": 16777216,
+      "matrix_macs_per_tensor": 16777216
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_a_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        1536,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 11,
+      "bytes_per_tensor": 6291456,
+      "matrix_macs_per_tensor": 6291456
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_b_proj.weight",
+      "layer_kind": "DSA",
+      "rank_shape": [
+        4096,
+        1536
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 11,
+      "bytes_per_tensor": 6291456,
+      "matrix_macs_per_tensor": 6291456
+    },
+    {
+      "family": "model.language_model.norm.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    }
+  ],
+  "nextn_tensor_ledger": [
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.down_proj.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        32,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 288,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.gate_proj.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 288,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.up_proj.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 288,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.eh_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096,
+        8192
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 67108864,
+      "matrix_macs_per_tensor": 33554432
+    },
+    {
+      "family": "model.language_model.layers.{layer}.enorm.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.hnorm.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.input_layernorm.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.down_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096,
+        512
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 288,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.gate_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 288,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.experts.{expert}.up_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 288,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.gate.e_score_correction_bias",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        288
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 1152,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.down_proj.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        32,
+        4
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.gate_proj.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.up_proj.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.kv_a_proj_with_mqa.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.o_proj.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        32,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 4096,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_a_proj.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        12,
+        32
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 1536,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_b_proj.weight_scale_inv",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        32,
+        12
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 1536,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.gate.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        288,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 2359296,
+      "matrix_macs_per_tensor": 1179648
+    },
+    {
+      "family": "model.language_model.layers.{layer}.post_attention_layernorm.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.index_kpool_compress_ape",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4,
+        128
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 2048,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.index_kpool_compress_gate",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 1048576,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.k_norm.bias",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        128
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.k_norm.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        128
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 512,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.weights_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        32,
+        4096
+      ],
+      "runtime_dtype": "F32",
+      "tensors": 1,
+      "bytes_per_tensor": 524288,
+      "matrix_macs_per_tensor": 131072
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.wk.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        128,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 1048576,
+      "matrix_macs_per_tensor": 524288
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.indexer.wq_b.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096,
+        1536
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 12582912,
+      "matrix_macs_per_tensor": 6291456
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.kv_a_layernorm.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        512
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 1024,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.kv_b_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        8192,
+        512
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 8388608,
+      "matrix_macs_per_tensor": 4194304
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_a_layernorm.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        1536
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 3072,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.shared_head.norm.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.down_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096,
+        512
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 1,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.gate_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 1,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.mlp.shared_experts.up_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 1,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.kv_a_proj_with_mqa.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        512,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 1,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 2097152
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.o_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 1,
+      "bytes_per_tensor": 16777216,
+      "matrix_macs_per_tensor": 16777216
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_a_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        1536,
+        4096
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 1,
+      "bytes_per_tensor": 6291456,
+      "matrix_macs_per_tensor": 6291456
+    },
+    {
+      "family": "model.language_model.layers.{layer}.self_attn.q_b_proj.weight",
+      "layer_kind": "other/native",
+      "rank_shape": [
+        4096,
+        1536
+      ],
+      "runtime_dtype": "F8_E4M3",
+      "tensors": 1,
+      "bytes_per_tensor": 6291456,
+      "matrix_macs_per_tensor": 6291456
+    }
+  ],
+  "dflash_tensor_ledger": [
+    {
+      "family": "candidate_selector.hidden_projection.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        256,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 1048576
+    },
+    {
+      "family": "candidate_selector.predecessor_codebook",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        154880,
+        256
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 79298560,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "candidate_selector.successor_codebook",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        154880,
+        256
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 79298560,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "fc.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        4096,
+        20480
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 167772160,
+      "matrix_macs_per_tensor": 83886080
+    },
+    {
+      "family": "hidden_norm.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "layers.{layer}.attention_conv.base_kernel",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        2,
+        2,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 32768,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "layers.{layer}.attention_conv.kernel_projection.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        1024,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 8388608,
+      "matrix_macs_per_tensor": 4194304
+    },
+    {
+      "family": "layers.{layer}.input_layernorm.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "layers.{layer}.mlp.down_proj.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        4096,
+        3072
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 25165824,
+      "matrix_macs_per_tensor": 12582912
+    },
+    {
+      "family": "layers.{layer}.mlp.gate_proj.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        3072,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 25165824,
+      "matrix_macs_per_tensor": 12582912
+    },
+    {
+      "family": "layers.{layer}.mlp.up_proj.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        3072,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 25165824,
+      "matrix_macs_per_tensor": 12582912
+    },
+    {
+      "family": "layers.{layer}.mlp_conv.base_kernel",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        2,
+        2,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 32768,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "layers.{layer}.mlp_conv.kernel_projection.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        1024,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 8388608,
+      "matrix_macs_per_tensor": 4194304
+    },
+    {
+      "family": "layers.{layer}.post_attention_layernorm.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "layers.{layer}.self_attn.k_norm.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        128
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 256,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "layers.{layer}.self_attn.k_proj.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        256,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 1048576
+    },
+    {
+      "family": "layers.{layer}.self_attn.o_proj.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        4096,
+        1024
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 8388608,
+      "matrix_macs_per_tensor": 4194304
+    },
+    {
+      "family": "layers.{layer}.self_attn.q_norm.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        128
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 256,
+      "matrix_macs_per_tensor": 0
+    },
+    {
+      "family": "layers.{layer}.self_attn.q_proj.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        1024,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 8388608,
+      "matrix_macs_per_tensor": 4194304
+    },
+    {
+      "family": "layers.{layer}.self_attn.v_proj.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        256,
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 5,
+      "bytes_per_tensor": 2097152,
+      "matrix_macs_per_tensor": 1048576
+    },
+    {
+      "family": "norm.weight",
+      "layer_kind": "DFlash2 dense Qwen3/sliding",
+      "rank_shape": [
+        4096
+      ],
+      "runtime_dtype": "BF16",
+      "tensors": 1,
+      "bytes_per_tensor": 8192,
+      "matrix_macs_per_tensor": 0
+    }
+  ],
+  "source_sha256": {
+    "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+    "srt/models/glm5_next_nextn.py": "ae00f0aa187d3f797a011e0691d9540e5a9ad84c350660670fc69ff78a40c153",
+    "srt/models/deepseek_nextn.py": "56cf0d2267400050765fe6c870a2b89068bc7e032a24fd493d31da7ffc52d84f",
+    "srt/models/dflash.py": "5bdec1b9d70ec7cb9c5042853ddcb9807a677e6a8d2dd22276e15e1e7f7192ae",
+    "srt/speculative/eagle_worker_v2.py": "668a641e80d77b01317fb98c3d67d336eb5d0490342290fecaa07066b625c8fd",
+    "srt/speculative/eagle_draft_extend_cuda_graph_runner.py": "74f93466af4d3a824e60ff6128e52c024f6b031731c76e107157db1ca43b8238",
+    "srt/speculative/dflash_worker_v2.py": "6faedc369ecf56b821f070c26c78c99cf268cf015f4252bd0a6f6c620ab59000",
+    "srt/speculative/spec_utils.py": "a1884b812ab9f508d92be0f272a90439afed340b2fcb50e7aad258986bb1adbf",
+    "srt/speculative/eagle_utils.py": "576c21c75ca847c59afee6b62c2b7577f4fcca3f37948ed638bb8f97c659b13f",
+    "srt/layers/attention/linear/kda_backend.py": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+    "kernels/ops/mamba/causal_conv1d_triton.py": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+    "kernels/ops/mamba/mamba_state_scatter_triton.py": "e814dc1e68071c7c089734cc99eac0d1c00f8d00041d352f862e9dd2bd5775c5",
+    "kernels/ops/moe/glm53_moe_grouped.py": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+    "srt/models/deepseek_common/attention_forward_methods/forward_mla_rocm.py": "2b7bfe140025699269e87da059bf36df1db55ccb86e45420d6492cfbe89f5f64",
+    "srt/models/deepseek_common/attention_forward_methods/forward_mla.py": "8d0a74b2729a4636b268528c2f1944521381556d7b9ebc605b2f151fcf1cc554",
+    "kernels/ops/attention/fla/fused_kda_conv_recurrent_verify.py": "98c9a2a21e53a73b9b37586f23bb8eb2eabf0fdc1c1a955497468ba5f6a93c9a",
+    "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+  },
+  "limitations": [
+    "These are useful-address and arithmetic models, not physical DRAM measurements or achieved hardware rooflines. Neither unique-address bytes nor logical rereads is a hard physical DRAM bound when caches, transaction granularity, evictions, spills, stores and sort scratch are unknown.",
+    "Phase reference fixed weights are counted once per forward. Actual dense/LM-head library tiling may reread them. Per-route gate_up and grouped down behavior is source exact at default up threshold24/down1; repeated common-expert gate_up source loads can hit L2, so this phase reference is not a DRAM floor. Scale loads repeat by N tile and activation loads repeat by output tile.",
+    "Multirow down grouped uses BLOCK_M16. For the scenarios M<=8 and distinct top8 routes per row, any expert has <=8 rows and one tile. Beyond16 occurrences per expert, logical grouped weights reread per tile.",
+    "Target state accounting assumes snapshot path, no ReplaySSM/fused-accept, valid real rows and no padding. Width2 is unfused conv/recurrence (fused eligibility requires width>=3); width4/8 can fuse chain verify without changing unique snapshot bytes. Fused verify uses BV4 and rereads Q/K conv history/parameters across 32 V tiles; its conv logical read volume differs from this unique-address count.",
+    "Target/native sparse attention and DFlash sliding cache extras are added in tables. Target q/p/logit filtering, full-vocabulary residual sampler, RNG, stable topk scratch, activation/norm/gate/dequant ops and launches are omitted from the counted floor. DFlash prefix KV stores count the guaranteed one accepted position per request in the optimistic minimum; extra accepted stores are 5120 bytes each.",
+    "DFlash codebook upper bytes assume all non-anchor candidate rows distinct. All full-vocabulary codebook tables are persistent replicated allocation; only chosen rows are read. Actual source duplicates anchor indices K times; emitted logical gather/compiled loads may reread that row.",
+    "228 GB/s is an existing standalone useful streaming reference, not a calibrated full-model ceiling. Store state, cache and shared head may stay in cache; phase reuse is neither assumed physically present nor absent.",
+    "TP reduction count derives plain91=embedding1+2*45; native3=embedding1+attention1+MLP1; DFlash11=embedding1+2*5. Native and DFlash source counts require graph trace confirmation. Gather byte calculations assume the standard four-rank all-gather payload; broadcast fanout depends on implementation."
+  ]
+}
