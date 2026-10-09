@@ -1,0 +1,79 @@
+{
+  "bounded_seconds": {
+    "chat_seconds": 600,
+    "phase_seconds": 300,
+    "reference_seconds": 1200,
+    "remove_seconds": 360,
+    "startup_seconds": 720
+  },
+  "bundle": {
+    "frozen_files": 35,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-reference-arm-v1",
+    "sha256": "f2ab4b1c3d4d09686a0d72bcebe55932b3295a7f3879f79455f9c06f29720165"
+  },
+  "config_diff": {
+    "GLM_RUNTIME": {
+      "after": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+      "before": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20"
+    },
+    "GLM_SERVE_BIN": {
+      "after": "/nix/store/fz2x8xncsh9gd9mfsld4j8mfil5p8ff1-glm53-serve/bin/glm53-serve",
+      "before": "/nix/store/db3l1zh8pdaja9plnlxbrchxa9pzyxhj-glm53-serve/bin/glm53-serve"
+    },
+    "SGLANG_GLM53_FORCE_DECODE_REFERENCE": {
+      "after": "1",
+      "before": null
+    }
+  },
+  "corrected_patch_sha256": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
+  "corrected_test_sha256": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+  "coverage": {
+    "decode_positions_per_rank": 328,
+    "full_c4_geometry": "Counts reported independently; no claim if zero.",
+    "full_outputs": 24,
+    "full_vector_points": 12,
+    "full_vector_positions": [
+      1,
+      3
+    ],
+    "outputs": 344,
+    "required_ranks": 4,
+    "score_c4_groups_with_positive_actual_batch4_decode": 2,
+    "scores_outputs": 320
+  },
+  "cpu_checks": {
+    "driver": "PASS",
+    "http_gpu_ssh_services_used": false,
+    "installed_source_0061_exact_fixtures": "PASS"
+  },
+  "fixtures": {
+    "full_sha256": "9de0a83b62c998d92f66020c8b774c65cc2fc7cb206e0db5310f580b1ae4dea1",
+    "manifest_sha256": "dcff3266df023376e21904e548bc2533e2080c02adc30c60174617a415ee00e4",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-decode-reference-v4",
+    "scores_sha256": "abca3d0641914914fe31a64d20100d661fb8cc073691108eb18c8cbe709ecbf0"
+  },
+  "limitations": [
+    "Prospective forced-ID raw reference only; no candidate or sampled-law PASS.",
+    "Historical and forced arms use different runtime pins, with original normal optimization flags held equal.",
+    "Forced reference and suffix/point prefill differ in geometry; diagnostics report that discrepancy without widening caps."
+  ],
+  "numeric_caps": {
+    "absolute_cap": 0.02,
+    "forced_vs_original_metrics": "Diagnostic only; no candidate or sampled-law gate.",
+    "mean_cap": 0.005,
+    "thresholds_widened": false
+  },
+  "original_traces_sha256": {
+    "full": "fb1c7edefaf4f1a2202993165257d3986dad64657422905564cfdf537848e3ac",
+    "scores": "4383ba7aa80b5ed4bc96bb9d5867cfdbf905d8c144b82e73b479386663a4c1ab"
+  },
+  "package_source_commit": "c8d25105",
+  "runtime": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+  "serve": "/nix/store/fz2x8xncsh9gd9mfsld4j8mfil5p8ff1-glm53-serve",
+  "source_files_sha256": {
+    "lib/bench/glm53-forced-decode-fixtures.py": "67215c261a9cfb32cf9d03e5a0050d5b5e1385809b85cb44d6ecf58145e0bb83",
+    "lib/bench/glm53-forced-reference-arm.py": "b5fbcfc2171c3366dbdd74f23f67f79d421d411f83e681c67e477fd4bc255b8d",
+    "lib/bench/test-glm53-forced-reference-arm.py": "8dc67481279b90d2824f63ee39ee607141e7a108ee4e5ef3d41fac0352fb00f7"
+  },
+  "status": "PREPARED_NOT_LIVE"
+}

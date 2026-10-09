@@ -22,8 +22,12 @@ def main():
     p.add_argument('--baseline-run', type=Path, required=True)
     p.add_argument('--source', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--proposal-root', type=Path, help='Read corrected patch/test inventory from this worktree')
+    p.add_argument('--expected-patch-sha')
+    p.add_argument('--expected-test-sha')
     a = p.parse_args()
     root = Path(__file__).resolve().parents[2]
+    proposal_root = a.proposal_root.resolve() if a.proposal_root else root
     a.out.mkdir(parents=True, exist_ok=False)
     evidence = {}
     for kind, expected_sha in TRACES.items():
@@ -41,7 +45,10 @@ def main():
                 params = dict(row['sampling_params'], max_new_tokens=len(ids))
                 assert params['temperature'] in (0, 1) and params['top_p'] == .95 and params['ignore_eos']
                 assert not params.get('custom_params')
-                warm = {'input_ids': row['input_ids'], 'sampling_params': dict(params, max_new_tokens=1)}
+                # Match the original quality helper's unscored T1 prefix warm.
+                warm = {'input_ids': row['input_ids'], 'sampling_params': dict(params, max_new_tokens=1, temperature=1),
+                    'return_logprob': True, 'logprob_start_len': -1,
+                    'top_logprobs_num': 3, 'return_text_in_logprobs': False}
                 params['custom_params'] = {'glm53_forced_decode_ids': list(ids)}
                 rid = 'glm53-forced-reference-' + kind + '-' + row['label']
                 body = {'rid': rid, 'input_ids': row['input_ids'], 'sampling_params': params,
@@ -69,16 +76,29 @@ def main():
              'lib/bench/glm53-forced-decode-fixtures.py']
     (a.out / 'src').mkdir()
     import shutil
+    inventory = {}
     for name in paths:
+        source = Path(__file__).resolve() if name == 'lib/bench/glm53-forced-decode-fixtures.py' else proposal_root / name
+        inventory[name] = {'path': str(source), 'sha256': sha(source)}
         dest = a.out / 'src' / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(root / name, dest)
+        shutil.copyfile(source, dest)
+    if a.expected_patch_sha:
+        assert inventory[paths[0]]['sha256'] == a.expected_patch_sha, 'Corrected patch inventory changed'
+    if a.expected_test_sha:
+        assert inventory[paths[1]]['sha256'] == a.expected_test_sha, 'Corrected test inventory changed'
     source_paths = ['srt/sampling/sampling_batch_info.py', 'srt/layers/sampler.py',
                     'srt/model_executor/model_runner.py', 'srt/sampling/sampling_params.py',
                     'srt/managers/io_struct.py']
-    manifest = {'status': 'PREPARED_HOOK_NOT_INTEGRATED_NOT_RUN', 'fixtures': evidence,
+    installed = (a.source / 'srt/sampling/glm53_forced_decode_reference.py').is_file()
+    if installed:
+        source_paths.append('srt/sampling/glm53_forced_decode_reference.py')
+    manifest = {'status': 'PREPARED_HOOK_INSTALLED_NOT_RUN' if installed else 'PREPARED_HOOK_NOT_INTEGRATED_NOT_RUN', 'fixtures': evidence,
+        'installed_hook': installed,
         'source': str(a.source.resolve()), 'source_sha256': {name: sha(a.source / name) for name in source_paths},
-        'proposal_sources_sha256': {name: sha(root / name) for name in paths},
+        'proposal_sources_sha256': {name: row['sha256'] for name, row in inventory.items()},
+        'proposal_source_paths': {name: row['path'] for name, row in inventory.items()},
+        'warm_semantics': 'Original quality helper: ordinary T1/.95 one-output prefix warm, raw logprobs/top3 requested; no full vocabulary and no forced IDs.',
         'required_env': {'SGLANG_GLM53_FORCE_DECODE_REFERENCE': '1'},
         'preconditions': ['Parent-reviewed runtime containing0061; plain only, no draft/DLLM/grammar/logit bias/custom processor.',
             'Use original matched plain settings; collect under inherited exclusive lease with production restoration.',
