@@ -100,6 +100,19 @@ def full_vector(items, vocab_size):
     return values
 
 
+def validate_spec(spec):
+    assert type(spec['spec_verify_ct']) is int and spec['spec_verify_ct'] > 0, 'No target verify exercised'
+    correct, proposed = spec['spec_num_correct_drafts'], spec['spec_num_proposed_drafts']
+    assert type(correct) is int and type(proposed) is int and proposed > 0 and 0 <= correct <= proposed
+    hist = spec['spec_cap_lens_histogram']
+    assert isinstance(hist, list) and hist and all(type(count) is int and count >= 0 for count in hist)
+    assert sum(hist) == spec['spec_verify_ct'], 'Verify count/histogram mismatch'
+    assert all(width in (2, 4) for width, count in enumerate(hist) if count), 'Wrong NEXTN width policy'
+    assert sum((width - 1) * count for width, count in enumerate(hist)) == proposed, 'No matching proposal coverage'
+    assert isinstance(spec['spec_accept_rate'], (int, float)) and math.isfinite(spec['spec_accept_rate'])
+    assert abs(spec['spec_accept_rate'] - correct / proposed) < 1e-6
+
+
 def parse_generation(response, case, vocab_size=0, expect_spec=False):
     ids, meta = checked_ids(response['output_ids']), response['meta_info']
     assert meta['prompt_tokens'] == len(case['input_ids'])
@@ -114,16 +127,7 @@ def parse_generation(response, case, vocab_size=0, expect_spec=False):
         'spec_cap_lens_histogram', 'spec_accept_rate')
     spec = {key: meta.get(key) for key in spec_fields}
     if expect_spec:
-        assert type(spec['spec_verify_ct']) is int and spec['spec_verify_ct'] > 0, 'No target verify exercised'
-        correct, proposed = spec['spec_num_correct_drafts'], spec['spec_num_proposed_drafts']
-        assert type(correct) is int and type(proposed) is int and proposed > 0 and 0 <= correct <= proposed
-        hist = spec['spec_cap_lens_histogram']
-        assert isinstance(hist, list) and hist and all(type(count) is int and count >= 0 for count in hist)
-        assert sum(hist) == spec['spec_verify_ct'], 'Verify count/histogram mismatch'
-        assert all(width in (2, 4) for width, count in enumerate(hist) if count), 'Wrong NEXTN width policy'
-        assert sum((width - 1) * count for width, count in enumerate(hist)) == proposed, 'No matching proposal coverage'
-        assert isinstance(spec['spec_accept_rate'], (int, float)) and math.isfinite(spec['spec_accept_rate'])
-        assert abs(spec['spec_accept_rate'] - correct / proposed) < 1e-6
+        validate_spec(spec)
     row = {'label': case['label'], 'input_ids': case['input_ids'], 'output_ids': ids,
         'sampling_params': sampling(case), 'output_logprobs': [x[0] for x in logs],
         'output_top_logprobs': top, 'spec': spec,
@@ -202,6 +206,20 @@ def collect(args):
         assert info['speculative_algorithm'] in ('EAGLE', 'NEXTN'), 'Native NEXTN arm required'
         assert info['speculative_use_rejection_sampling'] is True, 'Sampled-q arm required'
     idle(args.url, args.timeout)
+    warmups = []
+    if getattr(args, 'warm_prefixes', False):
+        seen = set()
+        for case in rows:
+            key = hashlib.sha256(json.dumps(case['input_ids']).encode()).hexdigest()
+            if key in seen:
+                continue
+            seen.add(key)
+            # One-output prefill is deliberately unscored warmup. It never
+            # satisfies the speculative qualification checks on real groups.
+            warm_case = {**case, 'max_new_tokens': 1, 'temperature': 1}
+            warm = parse_generation(http_json(args.url + '/generate', generation_body(warm_case), args.timeout), warm_case)
+            warmups.append({'label': case['label'], 'prompt_tokens': len(case['input_ids']),
+                'cached_tokens': warm['cached_tokens'], 'qualification': False})
     def generate(case):
         start = time.monotonic()
         value = parse_generation(http_json(args.url + '/generate', generation_body(case, args.vocab_size), args.timeout),
@@ -210,7 +228,7 @@ def collect(args):
         return value
     result, observations = groups_run(args, groups, generate)
     return {'kind': 'exact-id-generated-trace-v1', 'server': info, 'vocab_size': args.vocab_size,
-        'groups': result, 'observations': observations, 'status': 'CAPTURED'}
+        'groups': result, 'observations': observations, 'warmups': warmups, 'status': 'CAPTURED'}
 
 
 def replay(args):
@@ -411,6 +429,7 @@ def draws(args):
     samples = {case['label']: [] for case in cases}
     log_ranges = {case['label']: {} for case in cases}
     counts = {case['label']: {'verify_ct': 0, 'correct_drafts': 0, 'proposed_drafts': 0, 'widths': {}} for case in cases}
+    cached = {case['label']: {'min': None, 'max': None, 'records': 0} for case in cases}
     start = time.monotonic()
     with ThreadPoolExecutor(max_workers=len(cases)) as executor:
         for _ in range(args.rounds):
@@ -426,6 +445,12 @@ def draws(args):
             for case, row in zip(cases, results, strict=True):
                 assert row['output_ids'][0] == case['anchor_id'], 'Fixed prefix anchor changed'
                 label, token = case['label'], row['output_ids'][1]
+                value = row['cached_tokens']
+                if type(value) is int:
+                    old = cached[label]
+                    old['min'] = value if old['min'] is None else min(value, old['min'])
+                    old['max'] = value if old['max'] is None else max(value, old['max'])
+                    old['records'] += 1
                 assert math.exp(row['output_logprobs'][0]) > .95 + args.cutoff_margin, 'Anchor no longer has singleton support'
                 assert abs(row['output_logprobs'][0] - case['anchor_raw_logprobs'][case['anchor_id']]) <= args.max_raw_logprob_delta
                 assert abs(row['output_logprobs'][1] - case['target_raw_logprobs'][token]) <= args.max_raw_logprob_delta, 'Reference law drifted'
@@ -451,6 +476,7 @@ def draws(args):
         'fixture_sha256': hashlib.sha256(args.fixtures.read_bytes()).hexdigest(),
         'elapsed': time.monotonic() - start, 'checks': checks, 'spec_counts': counts,
         'requested_concurrency': len(cases), 'rounds_requested': args.rounds,
+        'cached_tokens_ranges': cached,
         'per_token_observed_raw_logprob_ranges': log_ranges,
         'reference': 'float64 reconstruction of provided raw logprobs, strict top_p=.95',
         'limitations': ['Bound assumes fresh independent request RNG draws at the same fixed prefix.',
@@ -466,6 +492,7 @@ def main():
     capture.add_argument('--fixtures', type=Path, required=True)
     capture.add_argument('--expect-spec', action='store_true')
     capture.add_argument('--vocab-size', type=int, default=0)
+    capture.add_argument('--warm-prefixes', action='store_true', help='Unscored serial one-output warmup for every distinct prompt')
     score = sub.add_parser('replay')
     score.add_argument('--trace', type=Path, required=True)
     score.add_argument('--geometry', choices=('serial', 'matched-submission'), default='serial')

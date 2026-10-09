@@ -238,3 +238,88 @@ the real request boundary to cover endpoints, exact-ID/null alignment, trace-has
 binding, credential whitelist, fixed-anchor failure and incomplete-draw handling.
 An exact rational-probability rejection identity and biased-frequency negative
 control provide additional CPU checks. These do not replace the live model gates.
+
+## Frozen minimal campaign fixtures
+
+The prepared exact IDs are in
+`artifacts/glm53-campaign/codex/quality-plan-v1/` in the campaign repository.
+The [plan manifest](../lib/bench/results/glm53-quality-plan-2026-10-09.json) is
+byte-identical to its `plan.json`:
+`1e2ff26c61340c49053a26f4a63055b5141f526cb853dc8ff0e9dca059f61f81`.
+The [command protocol](../lib/bench/results/glm53-quality-protocol-2026-10-09.json)
+contains stage-specific argument vectors; substitute the parent's arm/output
+paths and execute each live stage only in its designated arm under the lease.
+
+* `score-ids.json`: C1 greedy, C1 sampled, C4 sampled and C4 greedy groups;
+  ten requests producing 32 tokens each. There are 320 outputs, **310 after
+  prefill**. Four prompts contain 3869, 3788, 4708 and 4168 IDs, covering scheduler,
+  model/MoE code and serving prose. They use the checkpoint's GLM template with
+  `clear_thinking=true` and `reasoning_effort=low`, without DeepSeek role wrappers.
+* `full-ids.json`: C1 greedy, C1 sampled and four C4 sampled requests, four outputs
+  each, for 24 full raw vocabulary rows. Replay with
+  `--point-positions 1,3 --point-budget 12`, so **every** C1/C4 case gets two
+  generated-prefix probes after prefill. Starting with position zero would spend
+  the small probe budget on prefill and leave some C4 verification rows unchecked.
+* `anchor-screen-ids.json`: 32 frozen natural repository-code continuations, each
+  exactly 1025 IDs and producing two tokens. The 1024+1 layout permits a cached
+  checkpoint before the final input token when checkpoint grids divide 1024;
+  actual cache-hit ranges must still be checked live. These are sampler fixtures,
+  not evidence of chat-response usefulness.
+
+Use `collect --warm-prefixes` for both arms. It serially warms every distinct
+input prefix with one **unscored** output before submitting the real groups.
+Warmup can never satisfy the NEXTN verification gate. This avoids cold prefill
+staggering the nominal C4 group, but actual graph/timing evidence remains necessary.
+
+The matched plain control must use adaptive prefill **off**, short indexer graph
+**off**, pool 196608, context 131072, running cap four, chunk 1024, memory fraction
+0.83 and cadence one, along with the same common kernel flags as NEXTN. A profile
+arm with adaptive prefill enabled is unsuitable as this quality control. Record
+the sanitized actual launch environment because custom environment flags are not
+all exposed by public `/server_info`.
+
+`glm53-quality-fixtures.py select` examines the plain screen in frozen label
+order. The first four eligible cases must have first-token raw probability above
+0.9505 and second-token raw top-one below 0.75. It writes a hashed selection and
+five confirmation requests: the first case in C1 and all four in C4. **Freeze this
+selection before loading NEXTN.** Fewer than four eligible cases stops the plan
+as inconclusive. A separately frozen wider plain search is possible before any
+candidate results; do not change eligibility or choices after observing NEXTN.
+
+Collect full-vocabulary confirmation rows on plain and NEXTN using that same
+selection. The offline `laws` command checks exact IDs, the same fixed anchor,
+singleton support, nontrivial second-token law, stable cutoff, and actual
+nonzero NEXTN proposals before writing each arm's own C1/C4 law files. A failed
+confirmation cannot become a draw-test pass.
+
+Predeclared draw budgets are **C1 180 seconds plus C4 270 seconds**, 450 seconds
+per arm in total, with **1024 rounds each**. C4 has four separate fixed-prefix
+laws, so each arm supplies 5120 second-output draws. Set C1 family alpha 0.0002
+and C4 family alpha 0.0008, giving total family alpha 0.001 per arm and the same
+per-fixture Hoeffding bin-error bound **0.07669** at 1024 draws. Budget exhaustion
+is incomplete; do not reduce rounds after viewing the result. In-flight HTTP
+timeouts can extend these soft budgets, so the parent retains its outer deadline
+and restoration supervision.
+
+Initial preparation used the installed CPU runtime with tokenizers **0.23.2**,
+Transformers **5.17.0**, and `TokenizersBackend`. Local-file-only loading and
+`trust_remote_code=false` were enforced. Direct `tokenizer.json` IDs matched HF
+encoding and actual template tokenization; the latter returns a mapping in this
+runtime and the helper handles its `input_ids` explicitly. Only `prepare` needs
+these libraries; selection, law preparation and live clients use the standard
+library. Reproduce into a fresh directory with the installed runtime's
+`sglang-python` entrypoint, which takes a **script filename**, using
+`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false` and:
+
+```sh
+sglang-python lib/bench/glm53-quality-fixtures.py prepare \
+  --campaign-root /path/to/artifacts/glm53-campaign \
+  --model-dir /models/GLM-5.3-Flash-FP8 --out /fresh/existing/output/directory
+python3 lib/bench/test-glm53-quality-fixtures.py --plan /path/to/quality-plan-v1
+```
+
+This plan can qualify the checked generated-prefix scores, inspect twelve full
+target distributions, and detect coarse sampled-law errors at five fixed prefixes.
+It cannot establish full-model exact equality, long-context/dynamic-arrival
+behavior, functional coding reliability, physical DRAM traffic, or roofline
+performance. All of those conclusions require their respective live evidence.

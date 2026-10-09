@@ -207,6 +207,10 @@ def offline_tests():
             trace = quality.collect(args)
         assert trace['status'] == 'CAPTURED' and 'secret-' not in json.dumps(trace)
         assert trace['groups'][0][0]['output_vocab_logprobs'] == [logs, logs]
+        with patch.object(quality.urllib.request, 'urlopen', side_effect=native):
+            warmed = quality.collect(SimpleNamespace(**{**args.__dict__, 'warm_prefixes': True}))
+        assert len(warmed['warmups']) == 1 and warmed['warmups'][0]['qualification'] is False
+        assert len(warmed['groups'][0][0]['output_ids']) == 2
         valid = native(quality.urllib.request.Request('http://unused/generate',
             data=json.dumps(quality.generation_body(case)).encode()), 1)
         actual = json.load(valid)
