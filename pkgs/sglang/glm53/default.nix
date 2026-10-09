@@ -82,6 +82,7 @@
 #   0049       HIP deterministic topk1 proposals also agree across TP before every draft/target forward
 #   0051       opt-in plain decode graph for <=16K GLM pooled indexer contexts; full graph remains the fallback
 #   0052       short indexer capture labels require a plain, non-draft decode runner
+#   0053       chunked continuations reuse their request row without consuming new-row admission budget
 let
   basePatches =
     let
@@ -135,6 +136,7 @@ let
       ./patches/0050-glm53-runtime-prefill-cadence.patch
       ./patches/0051-glm53-indexer-context-graphs.patch
       ./patches/0052-glm53-indexer-plain-capture-guard.patch
+      ./patches/0053-glm53-chunked-owned-row-admission.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
