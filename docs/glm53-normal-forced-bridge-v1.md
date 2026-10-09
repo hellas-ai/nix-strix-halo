@@ -18,6 +18,16 @@ failure therefore does not isolate an ordinary-request effect. Its cause is
 unassigned, and NEXTN live qualification remains on hold. The earlier exact
 duplicate-DECODE control retains its narrower qualification on its original IDs.
 
+The [first-divergence audit](glm53-bridge-first-divergence-v1.md) verifies all
+forced positions on every rank and reproduces the saved differences exactly.
+Root independently reproduced its receipt byte for byte. Cache lengths match,
+but prefill record order and some row placements differ; equal cache lengths
+do not establish equal state contents or intermediate chunk geometry. The
+[KDA source control proposal](../lib/bench/glm53-kda-partition-plan/README.md)
+identifies a fusion threshold that an unrelated peer can cross while the target
+sequence stays fixed. Its CPU audit also reproduced exactly. Native effects
+and any connection to this model failure remain unmeasured.
+
 This separate protocol compares ordinary plain generation with two prescribed
 replays of its newly generated IDs. It uses the existing zm7/fz2 package and
 the restored duplicate-DECODE v2 control's unchanged numerical limits. It
