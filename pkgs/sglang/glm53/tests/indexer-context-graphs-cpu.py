@@ -2,6 +2,7 @@
 import ast
 import os
 import sys
+from enum import Enum, IntEnum, auto
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from typing import Optional
@@ -49,9 +50,51 @@ with patch.dict(sys.modules, modules), patch.dict(os.environ, {}, clear=False):
     os.environ.pop("SGLANG_GLM53_INDEXER_16K_GRAPH", None)
     assert type(variants.create_attention_graph_variants(model)) is variants.DsaGraphVariants
     os.environ["SGLANG_GLM53_INDEXER_16K_GRAPH"] = "1"
-    assert type(variants.create_attention_graph_variants(model)) is variants.GlmKpoolGraphVariants
-    assert type(variants.create_attention_graph_variants(SimpleNamespace(text_config=model))) is variants.GlmKpoolGraphVariants
-    assert type(variants.create_attention_graph_variants(SimpleNamespace(model_type="deepseek_v4", index_kpool=4))) is variants.DsaGraphVariants
+    # Fail closed unless the calling runner explicitly permits plain capture.
+    assert type(variants.create_attention_graph_variants(model)) is variants.DsaGraphVariants
+    assert type(variants.create_attention_graph_variants(model, allow_glm_short=True)) is variants.GlmKpoolGraphVariants
+    assert type(variants.create_attention_graph_variants(SimpleNamespace(text_config=model), allow_glm_short=True)) is variants.GlmKpoolGraphVariants
+    assert type(variants.create_attention_graph_variants(SimpleNamespace(model_type="deepseek_v4", index_kpool=4), allow_glm_short=True)) is variants.DsaGraphVariants
+
+
+# Execute the actual constructor capture-mode and factory-call statements with
+# the actual source enums; importing the full runner would initialize GPU modules.
+enum_ns = {"Enum": Enum, "IntEnum": IntEnum, "auto": auto, "CustomSpecAlgo": object}
+for path, name in (("srt/speculative/spec_info.py", "SpeculativeAlgorithm"),
+                   ("srt/model_executor/forward_batch_info.py", "ForwardMode")):
+    tree = ast.parse((root / path).read_text())
+    node = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == name)
+    future = ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0)
+    exec(compile(ast.fix_missing_locations(ast.Module([future, node], [])), path, "exec"), enum_ns)
+runner_path = "srt/model_executor/runner/decode_cuda_graph_runner.py"
+runner_tree = ast.parse((root / runner_path).read_text())
+runner_class = next(n for n in runner_tree.body if isinstance(n, ast.ClassDef) and n.name == "DecodeCudaGraphRunner")
+init = next(n for n in runner_class.body if isinstance(n, ast.FunctionDef) and n.name == "__init__")
+def self_assignment(node, name):
+    targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
+    return any(isinstance(t, ast.Attribute) and isinstance(t.value, ast.Name) and t.value.id == "self" and t.attr == name for t in targets)
+first = next(i for i, n in enumerate(init.body) if self_assignment(n, "capture_forward_mode"))
+last = next(i for i, n in enumerate(init.body) if self_assignment(n, "attention_graph_variants"))
+actual_capture_setup = compile(ast.Module(init.body[first:last + 1], []), runner_path, "exec")
+algorithm = enum_ns["SpeculativeAlgorithm"]
+cases = [(algorithm.NONE, False, False), (algorithm.NONE, True, False),
+         (algorithm.NONE, False, True)]
+cases += [(a, False, False) for a in algorithm if a != algorithm.NONE]
+cases += [(algorithm.DFLASH, True, False), (algorithm.DSPARK, True, False)]
+with patch.dict(sys.modules, modules), patch.dict(os.environ, {"SGLANG_GLM53_INDEXER_16K_GRAPH": "1"}):
+    for spec_algorithm, draft, dllm in cases:
+        self = SimpleNamespace(model_runner=SimpleNamespace(is_draft_worker=draft),
+                               return_hidden_states_mode=None, is_dllm=dllm,
+                               speculative_num_draft_tokens=4)
+        model_runner = SimpleNamespace(spec_algorithm=spec_algorithm, is_draft_worker=draft,
+            model_config=SimpleNamespace(hf_config=model), decode_num_tokens_per_req=lambda **kw: 4)
+        self.model_runner = model_runner
+        env = dict(enum_ns, self=self, model_runner=model_runner, Optional=Optional,
+                   AttentionGraphVariants=variants.AttentionGraphVariants,
+                   create_attention_graph_variants=variants.create_attention_graph_variants)
+        exec(actual_capture_setup, env)
+        labels = self.attention_graph_variants.capture_labels
+        assert ("sparse16k" in labels) == (spec_algorithm == algorithm.NONE and not draft and not dllm), (spec_algorithm, draft, dllm, labels)
 
 
 def source_functions(path, names, namespace):
@@ -147,4 +190,4 @@ for value in (float("nan"), float("inf"), -float("inf")):
     assert torch.equal(topk(logits, torch.tensor([3500]), 4, 2048, **kw),
                        topk(logits[:, :4096], torch.tensor([3500]), 4, 2048, **kw))
 assert not torch.cuda.is_initialized()
-print("PASS: default-OFF GLM-only CPU selection; fixed capture crop shares pointers; stable HIP topk/tails/NaN/padding/slot reuse identical")
+print("PASS: default-OFF GLM-only CPU selection; actual plain/speculative/draft/DLLM capture eligibility; fixed capture crop shares pointers; stable HIP topk/tails/NaN/padding/slot reuse identical")
