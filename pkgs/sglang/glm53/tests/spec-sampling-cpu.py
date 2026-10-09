@@ -84,7 +84,7 @@ torch.testing.assert_close(dflash["build_dflash_verify_target_probs"](
 
 # Run the actual Triton kernel on CPU. Analytically integrate its first output
 # over every draft choice and accept/reject branch; the result must be p.
-file = root / "kernels/ops/speculative/reject_sampling.py"
+file = Path(os.environ.get("GLM53_TEST_SAMPLING_SOURCE", root / "kernels/ops/speculative/reject_sampling.py"))
 module_spec = importlib.util.spec_from_file_location("reject_sampling_cpu", file)
 kernel = importlib.util.module_from_spec(module_spec)
 module_spec.loader.exec_module(kernel)
@@ -140,4 +140,55 @@ for w in (1, 2, 4, 8):
                               torch.full((2, w), 0.5), torch.full((2,), 0.9))
     assert torch.all(count == w - 1) and torch.all(pred == 8192)
     assert torch.equal(idx, torch.arange(2 * w, dtype=torch.int32).view(2, w))
-print("PASS: capture devices, mixed greedy rows, HIP TP draft sync, target filtering, exact rejection mass, widths 1/2/4/8")
+
+# The parallel kernel sees deterministic exponential fixtures here, permitting
+# exact checks of both acceptance indices and its residual/bonus winner. The
+# exponential-max identity above gives the distribution for arbitrary weights.
+for w in (1, 2, 4, 8):
+    bs, vocab = 4, 8193
+    p = torch.zeros(bs, w, vocab)
+    p[:, :, 5] = .3
+    p[:, :, 4097] = .7
+    q = torch.zeros(bs, max(w - 1, 1), vocab)
+    q[:, :, 5] = .8
+    q[:, :, 4097] = .2
+    candidates = torch.full((bs, w), 5, dtype=torch.int64)
+    coins = torch.tensor([[.9] * w, [.1] * w, [.9] * w, [.1] * w])
+    retrieve = torch.arange(bs * w, dtype=torch.int32).view(bs, w)
+    pred = torch.full((bs * w,), -1, dtype=torch.int32)
+    index = torch.full((bs, w), -1, dtype=torch.int32)
+    count = torch.empty(bs, dtype=torch.int32)
+    state = torch.get_rng_state()
+    noise = torch.empty(bs, vocab).exponential_().clamp_min(torch.finfo(torch.float32).tiny)
+    torch.set_rng_state(state)
+    kernel.glm53_parallel_chain_speculative_sampling_triton(pred, index, count, candidates, retrieve, coins, p, q)
+    expected_count = torch.tensor([0, w - 1, 0, w - 1], dtype=torch.int32)
+    assert torch.equal(count, expected_count)
+    for b, n in enumerate(expected_count.tolist()):
+        weight = p[b, n] if n == w - 1 else (p[b, n] - q[b, n]).clamp_min(0)
+        expected = int((weight / noise[b]).argmax())
+        assert int(pred[b * w + n]) == expected
+        assert torch.equal(index[b, :n + 1], retrieve[b, :n + 1])
+        assert torch.all(index[b, n + 1:] == -1)
+        assert torch.all(pred[b * w:b * w + n] == 5)
+
+# Basic statistical check of the exponential-max identity with a broad support,
+# separately from the deterministic tiled-kernel fixtures above.
+torch.manual_seed(45)
+weight = torch.tensor([.3, .1, .4, .2])
+draws = (weight / torch.empty(100000, 4).exponential_()).argmax(-1)
+observed = torch.bincount(draws, minlength=4).float() / len(draws)
+assert torch.max(torch.abs(observed - weight)) < .006, observed
+
+# Seeded requests preserve the original verifier and its given coins.
+os.environ["SGLANG_GLM53_HIP_PARALLEL_SPEC_SAMPLING"] = "1"
+pred, index, count = verify(torch.tensor([[0, 1]]), torch.tensor([[[.3, .1, .4, .2]]]).expand(1, 2, 4).clone(),
+                            torch.tensor([[[0., 1., 0., 0.]]]), torch.tensor([[.9, .5]]), torch.tensor([.5]))
+# verify() invokes the optional unseeded dispatcher, so exercise the explicit
+# seeded fallback separately with known CDF output (residual token 2).
+kernel.chain_speculative_sampling_triton(pred.flatten(), index, count, torch.tensor([[0, 1]]),
+    torch.tensor([[0, 1]], dtype=torch.int32), None, None, torch.tensor([[.9, .5]]), torch.tensor([.5]),
+    torch.tensor([[[.3, .1, .4, .2]]]).expand(1, 2, 4).clone(), torch.tensor([[[0., 1., 0., 0.]]]),
+    1., 1., True, sampling_seed=torch.tensor([7]))
+assert int(pred[0, 0]) == 2 and int(count[0]) == 0
+print("PASS: capture devices, mixed greedy rows, HIP TP sync, NEXTN/DFlash filters, exact rejection mass, widths 1/2/4/8, parallel tiles, seed fallback")

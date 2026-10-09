@@ -45,6 +45,9 @@
 #              ranks before each forward, including the first proposal after prefill
 #   0044       DFlash HIP proposals agree before target verification; HIP target sampling matches the ordinary
 #              sampler's filters, with exact point-mass chain sampling for DFlash drafters without a selector
+#   0045       opt-in vocabulary-parallel sampled verification (SGLANG_GLM53_HIP_PARALLEL_SPEC_SAMPLING=1): exact
+#              chain acceptance followed by a tiled exponential-max residual/bonus draw; seeded requests keep
+#              the original verifier's deterministic CDF trace
 let
   basePatches =
     let
@@ -76,6 +79,7 @@ let
       ./patches/0042-glm53-dflash-verify-widths.patch
       ./patches/0043-glm53-sampled-draft-graph-tp.patch
       ./patches/0044-glm53-dflash-hip-sampling-tp.patch
+      ./patches/0045-glm53-parallel-spec-final-sampling.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
