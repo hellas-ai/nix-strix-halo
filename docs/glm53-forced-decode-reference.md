@@ -1,4 +1,4 @@
-# Plain forced-DECODE reference proposal0061
+# Plain forced-DECODE reference0061
 
 The failed plain decode-to-prefill numeric control prevents a meaningful NEXTN
 probability comparison. Proposal0061 follows prescribed output IDs through
@@ -6,8 +6,13 @@ plain prefill and real DECODE, while reporting the target's unconstrained raw
 logprobs for those IDs. This provides a prospective reference without replacing
 the failed control's thresholds. It does not sample from the target law.
 
-The patch is prepared for parent source review. It is not in the Nix patch list,
-has not been built into a new runtime, and has not been run on the cluster.
+The patch is integrated in the Nix package and built into runtime
+`/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20`
+with launcher `/nix/store/fz2x8xncsh9gd9mfsld4j8mfil5p8ff1-glm53-serve`.
+The [package build receipt](../lib/bench/results/glm53-forced-decode-package-build-2026-10-09.json)
+records installed-source CPU checks and the corrected wheel-layout patch.
+The restoring [forced-reference arm](glm53-forced-reference.md) is source reviewed;
+it has not run on the cluster.
 `SGLANG_GLM53_FORCE_DECODE_REFERENCE` defaults to0. A request selects the
 diagnostic through `sampling_params.custom_params.glm53_forced_decode_ids` only
 when that process flag is1. Requests without this parameter keep the existing
@@ -51,15 +56,15 @@ This ordering preserves nonzero raw logprob for a forced low-probability token;
 a mask would report probability1 instead. It also avoids reading the sampler's
 mutated logits tensor after it already contains probabilities.
 
-The frozen fixture directory is campaign `codex/forced-decode-reference-v3`.
+The frozen fixture directory is campaign `codex/forced-decode-reference-v4`.
 Its manifest SHA256 is
-`bc20df7af4e41dc9dadae64f899394223b4cb131384dbe3ae512a82003614bdb`.
+`dcff3266df023376e21904e548bc2533e2080c02adc30c60174617a415ee00e4`.
 It contains exact original prompt IDs and prescribed original generated IDs:
 
 | Fixture | Outputs | Outputs after prefill | Fixture SHA256 |
 |---|---:|---:|---|
-| `scores-requests.json`, groups1,1,4,4 |320|310|`bfa6606c576896e47ab2a5ae82b3e58e8ea9a8ffa9b5856f2051cb2bb79c5b28`|
-| `full-requests.json`, groups1,1,4 |24|18|`cca7ad278275905c53bf35a89d0f3c8f6fed3791d16e092d4dd33a6b609dd4ee`|
+| `scores-requests.json`, groups1,1,4,4 |320|310|`abca3d0641914914fe31a64d20100d661fb8cc073691108eb18c8cbe709ecbf0`|
+| `full-requests.json`, groups1,1,4 |24|18|`9de0a83b62c998d92f66020c8b774c65cc2fc7cb206e0db5310f580b1ae4dea1`|
 
 Original trace hashes remain score
 `4383ba7aa80b5ed4bc96bb9d5867cfdbf905d8c144b82e73b479386663a4c1ab`
@@ -70,13 +75,13 @@ journal records can be matched to that request without recording prompt text.
 Ordinary unscored warm requests carry no forcing parameter. For full-vector
 requests, the later client expands the declared `[0,154880]` range into native
 `token_ids_logprob=list(range(154880))`. Full comparisons retain positions1,3,
-exactly12points. Older v1/v2 fixture directories remain unchanged.
+exactly12points. Older v1/v2/v3 fixture directories remain unchanged.
 
-CPU reproduction uses the pinned installed source. The test copies only three
-source files into a temporary tree and applies the frozen patch there:
+CPU reproduction checks the new installed source directly. The package build
+checks and fixture replay use actual installed methods without GPU access:
 
 ```sh
-ROCR_VISIBLE_DEVICES='' /nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/bin/sglang-python /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-decode-reference-v3/src/pkgs/sglang/glm53/tests/test-forced-decode-reference.py --source /nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang --fixtures /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-decode-reference-v3
+ROCR_VISIBLE_DEVICES='' /nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/bin/sglang-python /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-decode-reference-v4/src/pkgs/sglang/glm53/tests/test-forced-decode-reference.py --source /nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang --fixtures /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/forced-decode-reference-v4
 ```
 
 PASS uses actual SamplingBatchInfo constructor/filter/merge/forward-copy,

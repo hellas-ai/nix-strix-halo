@@ -32,3 +32,11 @@ The [new parent](../lib/bench/safe-gate-wrapper/parent-arm.py) reuses the review
 The [guardian](../lib/bench/safe-gate-wrapper/remote-guardian.py) and dedicated local supervisor enable and verify Linux child subreaper. Birth-pinned adopted children remain owned after a child escapes into a new session and its leader exits. Identified zombie descendants are reaped while the original leader remains reserved with WNOWAIT. The supervisors run serialized owned commands and do not share unrelated child processes.
 
 Thirteen CPU wrapper tests pass. Both local and remote success-fork controls leave a TERM-ignoring escaped-session child after leader success, then verify it is killed and reaped with zero owned descendants. The local command checks that its ownership receipt already exists before command work. Ten thousand secret-marker output lines are absent from saved logs; truncation and byte limits are checked. Existing timeout, pre-setsid failure, exit3, strict idle, actual flock ownership, and independent final-check controls remain covered. No live command or GPU fixture was run for this revision.
+
+The first live v3 attempt stopped during `cuda-initialization`, before numerical
+stages, with `RuntimeError: Invalid device argument`. The helper resets
+allocator statistics before explicitly initializing the device. The
+[failed-run receipt](../lib/bench/results/glm53-safe-gate-initialization-failure-2026-10-09.json)
+preserves the outcome. All four production PID/birth/boot/drop-in snapshots
+remained identical, exact chat42 and strict idle passed, and owned cleanup was
+zero. No trained GPU numerical qualification follows from this attempt.
