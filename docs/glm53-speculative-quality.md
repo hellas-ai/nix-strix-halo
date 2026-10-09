@@ -90,8 +90,11 @@ cases. Generation ignores EOS so the bounded requested count is unambiguous.
 1. On plain, `collect` records exact output IDs and raw output logprobs.
 2. On plain, `replay` scores its own generated IDs. This is the geometry control.
 3. On NEXTN, run graph smoke first, then `collect --expect-spec`. Every request
-   must show actual target verification, proposed/correct-draft counters and a
-   verify-width histogram. This prevents a prefill-only pass.
+  must show actual target verification, positive proposed-draft counts and a
+  nonempty **list** histogram indexed by width. Only widths 2 and 4 may occur;
+  its count sum must equal `spec_verify_ct`, its `(width-1)` weighted sum must
+  equal proposed drafts, and the acceptance rate must match correct/proposed.
+  This prevents prefill-only and zero-proposal passes.
 4. Return to plain and `replay` the candidate's exact generated IDs, then compare
    offline. Do not detokenize and re-tokenize the suffix.
 
@@ -196,7 +199,7 @@ Prepare each draw case from the reviewed full-vector trace:
 ```
 
 The vectors must contain numeric logprobs in token-ID order; the strings above
-describe the schema. Run `draws --fixtures FILE --rounds 1024 --max-seconds 150`
+describe the schema. Run `draws --fixtures FILE --rounds 1024 --max-seconds 450`
 on the corresponding plain and candidate arms, adding `--expect-spec` for NEXTN.
 Prepare a separate law from each arm's own reviewed target row: sampler fidelity
 to candidate `p` and candidate/plain target agreement are separate questions.

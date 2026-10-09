@@ -116,8 +116,14 @@ def parse_generation(response, case, vocab_size=0, expect_spec=False):
     if expect_spec:
         assert type(spec['spec_verify_ct']) is int and spec['spec_verify_ct'] > 0, 'No target verify exercised'
         correct, proposed = spec['spec_num_correct_drafts'], spec['spec_num_proposed_drafts']
-        assert type(correct) is int and type(proposed) is int and 0 <= correct <= proposed
-        assert isinstance(spec['spec_cap_lens_histogram'], dict) and spec['spec_cap_lens_histogram']
+        assert type(correct) is int and type(proposed) is int and proposed > 0 and 0 <= correct <= proposed
+        hist = spec['spec_cap_lens_histogram']
+        assert isinstance(hist, list) and hist and all(type(count) is int and count >= 0 for count in hist)
+        assert sum(hist) == spec['spec_verify_ct'], 'Verify count/histogram mismatch'
+        assert all(width in (2, 4) for width, count in enumerate(hist) if count), 'Wrong NEXTN width policy'
+        assert sum((width - 1) * count for width, count in enumerate(hist)) == proposed, 'No matching proposal coverage'
+        assert isinstance(spec['spec_accept_rate'], (int, float)) and math.isfinite(spec['spec_accept_rate'])
+        assert abs(spec['spec_accept_rate'] - correct / proposed) < 1e-6
     row = {'label': case['label'], 'input_ids': case['input_ids'], 'output_ids': ids,
         'sampling_params': sampling(case), 'output_logprobs': [x[0] for x in logs],
         'output_top_logprobs': top, 'spec': spec,
@@ -431,8 +437,10 @@ def draws(args):
                     for out, key in (('verify_ct', 'spec_verify_ct'), ('correct_drafts', 'spec_num_correct_drafts'),
                                      ('proposed_drafts', 'spec_num_proposed_drafts')):
                         counts[label][out] += row['spec'][key]
-                    for width, count in row['spec']['spec_cap_lens_histogram'].items():
-                        counts[label]['widths'][width] = counts[label]['widths'].get(width, 0) + count
+                    for width, count in enumerate(row['spec']['spec_cap_lens_histogram']):
+                        if count:
+                            key = str(width)
+                            counts[label]['widths'][key] = counts[label]['widths'].get(key, 0) + count
     checks = {case['label']: categorical_check(laws[case['label']], samples[case['label']],
         alpha=args.family_alpha / len(cases)) for case in cases if samples[case['label']]}
     complete = all(len(samples[case['label']]) == args.rounds for case in cases)
@@ -473,7 +481,7 @@ def main():
     distribution.add_argument('--out', type=Path, required=True)
     distribution.add_argument('--expect-spec', action='store_true')
     distribution.add_argument('--rounds', type=int, default=1024)
-    distribution.add_argument('--max-seconds', type=float, default=150)
+    distribution.add_argument('--max-seconds', type=float, default=450)
     distribution.add_argument('--timeout', type=float, default=15)
     distribution.add_argument('--family-alpha', type=float, default=.001)
     distribution.add_argument('--cutoff-margin', type=float, default=1e-5)

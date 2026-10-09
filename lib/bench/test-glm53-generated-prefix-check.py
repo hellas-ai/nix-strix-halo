@@ -104,6 +104,12 @@ def installed_source_tests(source):
     method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == '_compute_max_prefix_len')
     exec(compile(ast.fix_missing_locations(ast.Module(body=[method], type_ignores=[])), '<actual-prefix-bound>', 'exec'), scope)
     assert scope['_compute_max_prefix_len'](SimpleNamespace(return_logprob=True, logprob_start_len=1), 5) == 1
+    method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == 'update_spec_cap_lens_histogram')
+    exec(compile(ast.fix_missing_locations(ast.Module(body=[method], type_ignores=[])), '<actual-width-histogram>', 'exec'), scope)
+    req = SimpleNamespace(spec_cap_lens_histogram=[])
+    scope['update_spec_cap_lens_histogram'](req, 4)
+    scope['update_spec_cap_lens_histogram'](req, 2)
+    assert req.spec_cap_lens_histogram == [0, 0, 1, 0, 1]
     assert not torch.cuda.is_initialized()
     print('PASS: installed compute_spec_logprobs full-vocab/accepted-index and chain layout, target top-p, actual suffix alignment/cache bound; CPU only')
 
@@ -172,7 +178,7 @@ def offline_tests():
                     'output_token_logprobs': [[anchor_logs[0], 0], [target_logs[token], token]],
                     'output_top_logprobs': [[[lp, t] for t, lp in enumerate(vector[:3])] for vector in (anchor_logs, target_logs)],
                     'spec_verify_ct': 1, 'spec_num_correct_drafts': 0,
-                    'spec_num_proposed_drafts': 3, 'spec_cap_lens_histogram': {'4': 1}}}
+                    'spec_num_proposed_drafts': 3, 'spec_cap_lens_histogram': [0, 0, 0, 0, 1], 'spec_accept_rate': 0}}
                 if getattr(native, 'bad_anchor', False):
                     value['output_ids'][0] = 1
                     value['meta_info']['output_token_logprobs'][0][1] = 1
@@ -188,7 +194,7 @@ def offline_tests():
                     'output_top_logprobs': [pairs[:3]] * count,
                     'output_token_ids_logprobs': [pairs] * count,
                     'spec_verify_ct': 1, 'spec_num_correct_drafts': 0,
-                    'spec_num_proposed_drafts': 3, 'spec_cap_lens_histogram': {'4': 1}}}
+                    'spec_num_proposed_drafts': 3, 'spec_cap_lens_histogram': [0, 0, 0, 0, 1], 'spec_accept_rate': 0}}
         else:
             raise AssertionError('Unexpected endpoint/mutation: ' + url)
         return io.BytesIO(json.dumps(value).encode())
@@ -201,6 +207,15 @@ def offline_tests():
             trace = quality.collect(args)
         assert trace['status'] == 'CAPTURED' and 'secret-' not in json.dumps(trace)
         assert trace['groups'][0][0]['output_vocab_logprobs'] == [logs, logs]
+        valid = native(quality.urllib.request.Request('http://unused/generate',
+            data=json.dumps(quality.generation_body(case)).encode()), 1)
+        actual = json.load(valid)
+        for changes in ({'spec_verify_ct': 0}, {'spec_num_proposed_drafts': 0},
+                {'spec_cap_lens_histogram': {'4': 1}}, {'spec_cap_lens_histogram': [0, 1], 'spec_num_proposed_drafts': 0},
+                {'spec_cap_lens_histogram': [0, 0, 0, 1], 'spec_num_proposed_drafts': 2}, {'spec_accept_rate': .5}):
+            invalid = json.loads(json.dumps(actual))
+            invalid['meta_info'].update(changes)
+            expect_failure(lambda: quality.parse_generation(invalid, case, expect_spec=True))
         trace_path = directory / 'trace.json'
         trace_path.write_text(json.dumps(trace))
         info['speculative_algorithm'] = None
