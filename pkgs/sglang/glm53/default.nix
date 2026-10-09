@@ -85,6 +85,7 @@
 #   0052       short indexer capture labels require a plain, non-draft decode runner
 #   0053       chunked continuations reuse their request row without consuming new-row admission budget
 #   0060       default-off host metadata diagnoses checkpoint depth and radix key alignment
+#   0061       default-off plain forced-token decode reference preserves raw target logprobs
 let
   basePatches =
     let
@@ -141,6 +142,7 @@ let
       ./patches/0052-glm53-indexer-plain-capture-guard.patch
       ./patches/0053-glm53-chunked-owned-row-admission.patch
       ./patches/0060-glm53-cache-depth-diagnostic.patch
+      ./patches/0061-glm53-forced-decode-reference.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
@@ -171,6 +173,9 @@ base.overrideAttrs (old: {
     ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${../../../lib/bench/glm53-cache-depth-diagnostic-cpu.py} \
       --runtime-root "$out"
+    ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${./tests/test-forced-decode-reference.py} \
+      --source "$out/${sitePackages}/sglang"
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
       "$out/bin/sglang-python" ${./tests/spec-sampling-cpu.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
