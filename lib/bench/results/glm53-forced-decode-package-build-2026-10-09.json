@@ -1,0 +1,21 @@
+{
+  "status": "PACKAGE_BUILD_AND_CPU_CHECKS_PASS_LIVE_NOT_RUN",
+  "package_source_commit": "c8d25105",
+  "runtime": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+  "serve": "/nix/store/fz2x8xncsh9gd9mfsld4j8mfil5p8ff1-glm53-serve",
+  "build_log_sha256": "f7288de4ef9482de8d6d23bcde1b32ec4a6dcc8103754589d9126b7e4d5897b8",
+  "initial_wheel_layout_failed_build_log_sha256": "2d73a6fdb71c4147703951b9b4cde65bfb49613fc8428567be9ced2614d1a9a3",
+  "patch_sha256": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
+  "test_sha256": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+  "source_sha256": {
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+    "srt/sampling/sampling_batch_info.py": "0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d",
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/model_executor/model_runner.py": "60f0b1a1f85f76d2d1fb1ef5e6ae179f4a62c08da94e75f110b7bfc41a9eda54",
+    "srt/sampling/sampling_params.py": "7295f275a1a286ae5a4414bcedd1d48a3a9824a0c2a5c915e091ed06b6f74730"
+  },
+  "default_flag": "SGLANG_GLM53_FORCE_DECODE_REFERENCE=0",
+  "GPU_execution": false,
+  "cluster_service_mutation": false,
+  "scope": "Actual installed methods checked in package CPU-only postFixup; prescribed-prefix diagnostic, no sampled-law qualification"
+}
