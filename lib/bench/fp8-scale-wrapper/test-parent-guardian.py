@@ -136,11 +136,36 @@ class ArmOffline(unittest.TestCase):
                 fcntl.flock(stream,fcntl.LOCK_EX)
                 receipt=arm.lock_attested()
                 self.assertEqual(receipt['inherited_fd'],stream.fileno())
+                self.assertTrue(receipt['separate_shared_open_blocked'])
                 fcntl.flock(stream,fcntl.LOCK_UN)
             # Actual util-linux flock inheritance, without API/SSH/GPU activity.
             source='import importlib.util,json;from pathlib import Path;p='+repr(str(Path(arm.__file__)))+';s=importlib.util.spec_from_file_location("arm",p);a=importlib.util.module_from_spec(s);s.loader.exec_module(a);a.G=Path('+repr(tmp)+');print(json.dumps(a.lock_attested()))'
             result=arm.subprocess.run(['flock',str(lock),sys.executable,'-c',source],capture_output=True,text=True,check=True)
             self.assertTrue(json.loads(result.stdout)['same_open_description_exclusive'])
+
+    def test_inherited_shared_lock_rejected_without_upgrade(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(arm,'G',Path(tmp)):
+            lock=arm.G/'cluster.lock';lock.touch()
+            with lock.open('r') as inherited:
+                fcntl.flock(inherited,fcntl.LOCK_SH)
+                with self.assertRaisesRegex(RuntimeError,'preexisting exclusive'):arm.lock_attested()
+                # A new SH description must still succeed and EX must fail.
+                # This distinguishes rejection from silently upgrading SH.
+                with lock.open('r') as shared:
+                    fcntl.flock(shared,fcntl.LOCK_SH|fcntl.LOCK_NB)
+                    fcntl.flock(shared,fcntl.LOCK_UN)
+                with lock.open('r') as exclusive:
+                    with self.assertRaises(BlockingIOError):fcntl.flock(exclusive,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                fcntl.flock(inherited,fcntl.LOCK_UN)
+
+    def test_inherited_unlocked_descriptor_rejected_without_acquiring_lock(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.object(arm,'G',Path(tmp)):
+            lock=arm.G/'cluster.lock';lock.touch()
+            with lock.open('r'):
+                with self.assertRaisesRegex(RuntimeError,'preexisting exclusive'):arm.lock_attested()
+                with lock.open('r') as exclusive:
+                    fcntl.flock(exclusive,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                    fcntl.flock(exclusive,fcntl.LOCK_UN)
     def test_other_process_lock_does_not_attest_our_unowned_descriptor(self):
         with tempfile.TemporaryDirectory() as tmp,patch.object(arm,'G',Path(tmp)):
             lock=arm.G/'cluster.lock';lock.touch()

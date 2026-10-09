@@ -19,7 +19,7 @@ import uuid
 from pathlib import Path
 
 G=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign')
-BUNDLE=G/'prefill/codex/fp8-scale-native-fixture-v4'
+BUNDLE=G/'prefill/codex/fp8-scale-native-fixture-v5'
 HELPER_SHA='5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821'
 PLAN_SHA='7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f'
 REMOTE_SSH_TIMEOUT=660
@@ -189,6 +189,14 @@ def lock_attested():
         if (row.st_dev,row.st_ino)==(target.st_dev,target.st_ino):owned_fds.append(int(entry.name))
     if not owned_fds:raise RuntimeError('Inherited caller cluster.lock descriptor required')
     with (G/'cluster.lock').open('r') as separate:
+        # A fresh SH open succeeds when the caller holds only SH or no lock.
+        # Reject before attempting EX on any inherited description: flock(EX)
+        # would otherwise silently upgrade a lone SH holder.
+        try:fcntl.flock(separate,fcntl.LOCK_SH|fcntl.LOCK_NB)
+        except BlockingIOError:pass
+        else:
+            fcntl.flock(separate,fcntl.LOCK_UN)
+            raise RuntimeError('Caller preexisting exclusive cluster.lock was not held')
         try:fcntl.flock(separate,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:pass
         else:
@@ -198,7 +206,8 @@ def lock_attested():
         try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:continue
         return {'inherited_fd':fd,'device':target.st_dev,'inode':target.st_ino,
-                'separate_open_blocked':True,'same_open_description_exclusive':True}
+                'separate_open_blocked':True,'separate_shared_open_blocked':True,
+                'same_open_description_exclusive':True}
     raise RuntimeError('Only another process holds cluster.lock')
 
 def idle(output,timeout=5):

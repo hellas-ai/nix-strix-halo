@@ -2,28 +2,28 @@
   "schema": "GLM53_FP8_SCALE_NATIVE_PREPARATION_RECEIPT_V1",
   "status": "FROZEN_CPU_PASS_NATIVE_GPU_NOT_RUN",
   "scope": "One-expression scale extraction in synthetic per-route FP8 expert gate/up; no installed/default changes",
-  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-native-fixture-v4",
-  "manifest_sha256": "31c68a0f40faea52a87eb776162860998aef59a3b04fbd83f698c7f4dc538ba5",
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-native-fixture-v5",
+  "manifest_sha256": "06812b6437367cab7dafc5d6a4494746167b57ae2b54cf3121848b7d11ccf554",
   "sealed_inventory_count": 18,
   "inventory": {
     "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
     "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
     "cpu.json": "db2d43c00a9d425308758b3bd84376bcd1faf7f1e714dafa6a71f91270b3cec9",
-    "parent-arm.py": "70f5a78c0d4ed48d07eaec3d87ce544783a4aa6e1e387de0590a82b3842098a7",
+    "parent-arm.py": "e6bf17f9a2d386f01f77cce1f24ced9c228ac04f482d5e0b09fddfb9dd11b334",
     "pinned-torch-order-test-source.py": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799",
     "plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
-    "qualification-cpu.json": "90cebfdfadefda92c0b7562ceef0f3e7a68dae1a4b981541eda7f58c0193fd76",
+    "qualification-cpu.json": "001378681fe8b3592edf603121006a9f95c7c5d57a825849ba5825614adbce11",
     "remote-guardian.py": "e917b97be4fe7d8ac6b0089cb6ce8ae5e98a1e98b9ddbbdbc444b5684dda76b1",
     "remote-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
-    "source-reuse-audit.py": "a687135e72f37c3f898667853e69db51cdc136604f7097233b68cb4448ff16fb",
-    "source-review.json": "78eec2aa20f4fef0ed162aa8d2a8f0c8cc887e9b57be139cb9faf757ef53cf72",
+    "source-reuse-audit.py": "ca118abcc1ee1042d1784ef4ec9b50fc190bef92105783bb9e186824cbc903bf",
+    "source-review.json": "aec3168cd8cb5ae0cc12fafb95a2bd78b6e82bc09a0f175d941db4e71f987cf2",
     "test-native.py": "5f7808a25c9736aed4242b1ab32e49e793696a0ad5d7d3e06ba509be4619e30c",
-    "test-native.py.stderr.txt": "2194567c4fb18cef8daed01415def8f030f756945e0581e3a68a4c774c2104b2",
+    "test-native.py.stderr.txt": "26a6b0c6679ae5cdcf7e6d2904929220cc4a65ca0e1b6f41a4f6189ba5586fd3",
     "test-native.py.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "test-parent-guardian.py": "ce208f2e6629276086c280af978a2e8f3e16ea650d1633875de721606fd1d7d7",
-    "test-parent-guardian.py.stderr.txt": "d924dfcbf1d7ad95eb464e906d00fe4bc534e02c7b2e0e6f0c05dc17d53f65db",
-    "test-parent-guardian.py.stdout.txt": "a2903f38fa8034c211c2773bc85d7292803a45579f9905a9f094b8e31105a13f",
-    "test-results.json": "5e112fdeeca0c6f38e5ca71283b681d69a93e0b32ba04d3cc606e1c462025e52"
+    "test-parent-guardian.py": "1280362dbc3e9b2c7ca9cb0224935f569c4f234b03088c584f2f4c6bb57a8035",
+    "test-parent-guardian.py.stderr.txt": "5aea9b9146731cd93816027613992cb6339c8e68805f4cf76daf69b1e516122e",
+    "test-parent-guardian.py.stdout.txt": "9d7d24629b2da839077343bd9d51b53f4014d963fa204e335560467a8e68e1b4",
+    "test-results.json": "9eb81122b72d48fd33e9c3d6deceb501c6ab0a28dd2bbf7cef815ac9978e51c2"
   },
   "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
   "installed_source_pins": [
@@ -37,17 +37,19 @@
     }
   ],
   "CPU_qualification": {
-    "schema": "GLM53_FP8_SCALE_NATIVE_CPU_QUALIFICATION_V1",
-    "status": "CPU_SOURCE_AND_21_TESTS_PASS",
+    "schema": "GLM53_FP8_SCALE_NATIVE_CPU_QUALIFICATION_V2",
+    "status": "CPU_SOURCE_AND_23_TESTS_PASS",
     "native_GPU_status": "NOT_RUN",
     "live_actions": false,
     "source_manifest_pins": {
       "safe_gate_v4": "e4201d9f5f2f9c82f388568797045c4c672dba397cb4af3b35da34ef7d4b7399",
-      "scale_plan_v2": "d1563b35503182ad190062bb2415f138d90788944eae64b4b1db321dfa7a8c47"
+      "scale_plan_v2": "d1563b35503182ad190062bb2415f138d90788944eae64b4b1db321dfa7a8c47",
+      "unused_native_v4": "31c68a0f40faea52a87eb776162860998aef59a3b04fbd83f698c7f4dc538ba5"
     },
     "verified_original_files": {
       "safe_gate_v4": 23,
-      "scale_plan_v2": 17
+      "scale_plan_v2": 17,
+      "unused_native_v4": 18
     },
     "reused_byte_identical_ownership_functions": {
       "parent-arm.py:BoundedLog": "a93735943407966016985a8604e8aceeed89b070aac61465e18187c9b188182d",
@@ -55,7 +57,6 @@
       "parent-arm.py:local_ownership": "72df72ff820099fdf904ce71050583d4925ec2d5c57702ca4528cb679ed5ace4",
       "parent-arm.py:run_owned": "d081aecaad64adb8420e738b3f5a0acea8a7fbaa751f8af6c1e1fbd414885dde",
       "parent-arm.py:run": "6535d7f64c0fcaa2407c6f7a7dc00b3810eb63e8cc8dc081f4347a57906f24fc",
-      "parent-arm.py:lock_attested": "b1b7c4013c06a2e35776847d67b242432214729ec471f88994408f560c8d1514",
       "parent-arm.py:wait_idle": "963526c38268a8203f2cb5425d8162c5ab140aa2b1005e136744b31d7d9e53f9",
       "parent-arm.py:snapshot": "8cc6ba6ae6deffa211eb4d57f2397c5592627ad7dd4cc49bc171c974e3b1918c",
       "remote-guardian.py:process": "e7daeeb6e2fa1408f115c40b332fc35b405c92597492e38cca4aeb9f48d783d2",
@@ -66,19 +67,36 @@
       "remote-guardian.py:launch": "272a84b396937c906586253fac97d624cada0dcaac54343bee03e8c81d7ffc63",
       "remote-guardian.py:stop_owned": "aa5c7a489946245dfaa880f4d0989157ac42be09b66f3b61dc7ead81ab63c2f3"
     },
+    "corrected_lock_attestation": {
+      "prior_function_sha256": "b1b7c4013c06a2e35776847d67b242432214729ec471f88994408f560c8d1514",
+      "current_function_sha256": "3fd5229d8917196c6e25cd97d2fa820275fff69ddb560fd699c34e4f9ea6d57d",
+      "rule": "Fresh SH probe must conflict before any inherited EX attestation",
+      "CPU_negatives": [
+        "Missing inherited descriptor",
+        "Inherited unlocked descriptor; fresh EX remains obtainable",
+        "Inherited SH descriptor; fresh SH still succeeds and fresh EX still conflicts",
+        "Foreign holder with our unrelated open description"
+      ],
+      "CPU_positives": [
+        "Inherited heldEX descriptor",
+        "Actual util-linux flock EX inheritance"
+      ],
+      "prior_v4_unused": true
+    },
     "permitted_wrapper_deltas": [
       "New bundle/helper/plan pins and component/temp-directory names",
       "Seven exact-zero authoritative load fields, rejecting missing fields and booleans",
-      "Exact untrimmed42 health response"
+      "Exact untrimmed42 health response",
+      "Reject inherited SH/unlocked using a fresh SH probe before any inherited EX operation"
     ],
     "tests": {
       "test-native.py": 7,
-      "test-parent-guardian.py": 14
+      "test-parent-guardian.py": 16
     },
-    "test_results_sha256": "5e112fdeeca0c6f38e5ca71283b681d69a93e0b32ba04d3cc606e1c462025e52",
+    "test_results_sha256": "9eb81122b72d48fd33e9c3d6deceb501c6ab0a28dd2bbf7cef815ac9978e51c2",
     "helper_sha256": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
     "plan_sha256": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
-    "parent_sha256": "70f5a78c0d4ed48d07eaec3d87ce544783a4aa6e1e387de0590a82b3842098a7",
+    "parent_sha256": "e6bf17f9a2d386f01f77cce1f24ced9c228ac04f482d5e0b09fddfb9dd11b334",
     "guardian_sha256": "e917b97be4fe7d8ac6b0089cb6ce8ae5e98a1e98b9ddbbdbc444b5684dda76b1",
     "memory": {
       "declared_large_payload_bytes": 536870912,
@@ -92,7 +110,7 @@
       "guardian_seconds": 630,
       "parent_SSH_seconds": 660,
       "progress": "Typed ordered durable stage receipts and60sec repeat stack-only traceback",
-      "caller_EX_lease_required": true,
+      "caller_preexisting_EX_lease_required": true,
       "fleet_hardware_exclusivity": false
     },
     "native_gates": [
@@ -110,7 +128,7 @@
       "No installed package/default edits, profiler or global counters; no benchmark model requests. Parent health42 is a model request."
     ]
   },
-  "qualification_sha256": "90cebfdfadefda92c0b7562ceef0f3e7a68dae1a4b981541eda7f58c0193fd76",
+  "qualification_sha256": "001378681fe8b3592edf603121006a9f95c7c5d57a825849ba5825614adbce11",
   "planned_native_correctness": {
     "scale_edge_cases": 37,
     "projection_cases": 8,
@@ -163,7 +181,9 @@
     "subreaper_and_escaped_fork_cleanup": true,
     "unknown_SSH_logs": "HASHED_BEFORE_PERSIST_BOUNDED256KiB",
     "no_service_changes": true,
-    "fleet_hardware_exclusivity": false
+    "fleet_hardware_exclusivity": false,
+    "inherited_SH_upgrade_rejected": true,
+    "preexisting_EX_required_before_inherited_EX_call": true
   },
   "no_live_actions": true,
   "model_quality": "UNASSESSED",
@@ -174,7 +194,7 @@
     "Component timing gains assessed against paired A/A noise in both pressure modes",
     "Current full-model forced raw-logprob/graph/cache/protocol controls, separately from unresolved existing model numerical differences"
   ],
-  "ready_command": "flock -x /mnt/Home/src/nixos-config/artifacts/glm53-campaign/cluster.lock /nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 /mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-native-fixture-v4/parent-arm.py --campaign-lock-held --label codex-fp8-scale-native-v4",
+  "ready_command": "flock -x /mnt/Home/src/nixos-config/artifacts/glm53-campaign/cluster.lock /nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 /mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-scale-native-fixture-v5/parent-arm.py --campaign-lock-held --label codex-fp8-scale-native-v5",
   "execution_authority": "Root only after current duplicate-control arm restores production; command prepared, not executed",
   "caveats": [
     "64 expert synthetic weights are not the full288-expert allocation or captured routing distribution",
@@ -207,7 +227,12 @@
       "Source review only; no numerical GPU execution or timing claim",
       "Per-route gate/up component, not grouped WMMA or whole-model decode attribution",
       "64-expert synthetic routing does not prove official288-expert route distribution"
-    ]
+    ],
+    "v5_numerical_helper_plan_guardian": "BYTE_IDENTICAL_TO_V4",
+    "v5_parent_change": "Root identified an inherited SH upgrade in old lock proof; v5 adds a fresh SH conflict test before inherited EX",
+    "v5_CPU_qualification_sha256": "001378681fe8b3592edf603121006a9f95c7c5d57a825849ba5825614adbce11",
+    "v4_unused": true
   },
-  "source_review_sha256": "78eec2aa20f4fef0ed162aa8d2a8f0c8cc887e9b57be139cb9faf757ef53cf72"
+  "source_review_sha256": "aec3168cd8cb5ae0cc12fafb95a2bd78b6e82bc09a0f175d941db4e71f987cf2",
+  "v4_unused": true
 }
