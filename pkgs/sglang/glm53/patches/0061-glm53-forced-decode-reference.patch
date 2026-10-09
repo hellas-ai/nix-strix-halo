@@ -1,5 +1,5 @@
 --- /dev/null
-+++ b/python/sglang/srt/sampling/glm53_forced_decode_reference.py
++++ b/sglang/srt/sampling/glm53_forced_decode_reference.py
 @@ -0,0 +1,123 @@
 +"""Default-off plain GLM exact-prefix reference; commits IDs after ordinary sampling.
 +
@@ -124,8 +124,8 @@
 +        logger.info("GLM53_FORCED_DECODE " + json.dumps({**row,
 +            "forward_mode": reference["forward_mode"], "rank": reference["rank"],
 +            "raw_batch_size": reference["raw_batch_size"], "raw_logprobs_before_forcing": True}, sort_keys=True))
---- a/python/sglang/srt/sampling/sampling_batch_info.py
-+++ b/python/sglang/srt/sampling/sampling_batch_info.py
+--- a/sglang/srt/sampling/sampling_batch_info.py
++++ b/sglang/srt/sampling/sampling_batch_info.py
 @@ -14,6 +14,9 @@
  )
  from sglang.srt.runtime_context import get_exec
@@ -191,8 +191,8 @@
  
          # Merge logit bias - note this has to come before the temperatures tensor update! Otherwise will cause crashes.
          # See note below on len(self) and len(other).
---- a/python/sglang/srt/model_executor/model_runner.py
-+++ b/python/sglang/srt/model_executor/model_runner.py
+--- a/sglang/srt/model_executor/model_runner.py
++++ b/sglang/srt/model_executor/model_runner.py
 @@ -1930,6 +1930,14 @@
                  logits_output, forward_batch.sampling_info
              )
@@ -216,8 +216,8 @@
          )
          if observer_state is not None:
              logits_output.auxiliary_device_output = observer.after_sample(
---- a/python/sglang/srt/layers/sampler.py
-+++ b/python/sglang/srt/layers/sampler.py
+--- a/sglang/srt/layers/sampler.py
++++ b/sglang/srt/layers/sampler.py
 @@ -23,6 +23,9 @@
  from sglang.srt.runtime_context import get_exec, get_parallel, get_server_args
  from sglang.srt.sampling.sampling_batch_info import SamplingBatchInfo

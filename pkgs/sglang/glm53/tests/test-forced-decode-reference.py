@@ -312,7 +312,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='glm53-0061-cpu-') as scratch:
         source = args.source.resolve()
         if not (source / 'srt/sampling/glm53_forced_decode_reference.py').exists():
-            copied = Path(scratch) / 'python/sglang'
+            copied = Path(scratch) / 'sglang'
             for name in ('srt/sampling/sampling_batch_info.py', 'srt/layers/sampler.py', 'srt/model_executor/model_runner.py'):
                 dest = copied / name
                 dest.parent.mkdir(parents=True, exist_ok=True)
