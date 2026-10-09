@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "scope": "source-only prospective requester/current watchdog CPU diagnostic",
+  "executed_live_bus_SSH_GPU_tracing_install_services_API_signals": false,
+  "cpu_tests": "17 pure parser/identity/current inspection actual-method/source checks; no subprocesses or signals",
+  "source_pins": [
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/busctl/busctl.c",
+      "sha256": "633a66d7b65eac3b5f1b36e715e4ea3e58932e3a4cbab5788c5025043545900d",
+      "anchors": [
+        {
+          "anchor": "static int monitor(",
+          "lines": [
+            1241
+          ]
+        },
+        {
+          "anchor": "\"BecomeMonitor\"",
+          "lines": [
+            1263
+          ]
+        },
+        {
+          "anchor": "sd_notify(/* unset_environment=false */ false, \"READY=1\")",
+          "lines": [
+            1323
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/libsystemd/sd-bus/bus-dump-json.c",
+      "sha256": "05e28d223b33877c674c7ab5d0fcd3cc51c67c1a63db544816eb01751888e607",
+      "anchors": [
+        {
+          "anchor": "SD_JSON_BUILD_PAIR_UNSIGNED(\"timestamp-realtime\", ts)",
+          "lines": [
+            359
+          ]
+        },
+        {
+          "anchor": "SD_JSON_BUILD_PAIR_VARIANT(\"payload\", v)",
+          "lines": [
+            369
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/core/dbus-manager.c",
+      "sha256": "7c23408d17859c9c617a1b8ca47accb1abef13184004155839649f92927e6370",
+      "anchors": [
+        {
+          "anchor": "static int property_get_runtime_watchdog(",
+          "lines": [
+            254
+          ]
+        },
+        {
+          "anchor": "SD_BUS_WRITABLE_PROPERTY(\"RuntimeWatchdogUSec\"",
+          "lines": [
+            2940
+          ]
+        },
+        {
+          "anchor": "SD_BUS_WRITABLE_PROPERTY(\"RebootWatchdogUSec\"",
+          "lines": [
+            2943
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/core/manager.c",
+      "sha256": "909957bdecf367b4ad7ae7f57aa9a6821184e4a5e5c349ce3b9bc966d6bd2c06",
+      "anchors": [
+        {
+          "anchor": "usec_t manager_get_watchdog(",
+          "lines": [
+            3646
+          ]
+        },
+        {
+          "anchor": "m->watchdog_overridden[t]",
+          "lines": [
+            3652,
+            3653,
+            3665,
+            3689
+          ]
+        },
+        {
+          "anchor": "SIGRTMIN+5,  /* systemd: start reboot.target */",
+          "lines": [
+            553
+          ]
+        },
+        {
+          "anchor": "SIGRTMIN+15, /* systemd: Immediate reboot */",
+          "lines": [
+            561
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/shared/bus-util.c",
+      "sha256": "bdbbef298aecbdc233bd4a439a1aab58cfd8ca40efef59550ea3f7ba0e2a86bc",
+      "anchors": [
+        {
+          "anchor": "\"unix:path=/run/systemd/private\"",
+          "lines": [
+            250
+          ]
+        },
+        {
+          "anchor": "if (geteuid() == 0)",
+          "lines": [
+            544
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/systemctl/systemctl-start-special.c",
+      "sha256": "57803828af711da9de6f47cf0ac27ce0385a96dd35ad79595fdb0c5726aeb9e4",
+      "anchors": [
+        {
+          "anchor": "return halt_now(a);",
+          "lines": [
+            258
+          ]
+        },
+        {
+          "anchor": "/* First try logind",
+          "lines": [
+            264
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/systemctl/systemctl-logind.c",
+      "sha256": "8bc0ca4a39449668d8832c0ea1fa2679ace70e5e5a63ad3eda0ccbc72c9012d7",
+      "anchors": [
+        {
+          "anchor": "int logind_reboot(",
+          "lines": [
+            53
+          ]
+        },
+        {
+          "anchor": "const char *method_with_flags",
+          "lines": [
+            86
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/src/basic/log.c",
+      "sha256": "9f639754bd544921001923d3f607496e50c8d81b20c1d09edf27646491d24bce",
+      "anchors": [
+        {
+          "anchor": "void log_received_signal(",
+          "lines": [
+            1528
+          ]
+        },
+        {
+          "anchor": "\"Received SIG%s from PID",
+          "lines": [
+            1537
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/man/systemd-system.conf.xml",
+      "sha256": "4a90f866efc63ee96f7eb61d41ed373566ccb4ea7aefff201b3b387810ef111e",
+      "anchors": [
+        {
+          "anchor": "<term><varname>RuntimeWatchdogSec=</varname></term>",
+          "lines": [
+            365
+          ]
+        },
+        {
+          "anchor": "closest available timeout is picked",
+          "lines": [
+            386
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/nix/store/kmjp175p5kwpaab5vcvs97i3xcmay856-source/man/systemd.xml",
+      "sha256": "0fe15fa62261777191d5896925b58dea849a3517dccc6ef60018dd750d12466b",
+      "anchors": [
+        {
+          "anchor": "<constant>SIGRTMIN+5</constant>",
+          "lines": [
+            458
+          ]
+        },
+        {
+          "anchor": "<constant>SIGRTMIN+15</constant>",
+          "lines": [
+            501
+          ]
+        }
+      ]
+    }
+  ],
+  "configuration_pins": [
+    {
+      "path": "/mnt/Home/src/nixos-config/profiles/watchdog.nix",
+      "sha256": "2149509c95da3c1eb7f4761637f82341b2b2baf38c9c4172634ec277f2e605d5"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/machines/x86/strix-halo/default.nix",
+      "sha256": "4200da471713c91c8ed1f61e5a85db8914b3a2266491450d556f99a7dc9ac3a9"
+    }
+  ],
+  "local_binary": {
+    "path": "/nix/store/baxgs06659w4i6ggsfr56srjrb52v1h8-systemd-261.2/bin/busctl",
+    "sha256": "1b01b6b919588e4ed7bf1adad98d4b6df4c8cd0fd1b40c458d465973b87176e3",
+    "exact_source_derivation_attested": false,
+    "deriver_missing": "/nix/store/lwx4rdi6ljx0cy7kf3cky1qwca40h6jm-systemd-261.2.drv"
+  },
+  "ownership_origin": {
+    "commit": "1755f72b5e2532b2f9cdcf08b2c8d13cfa022bae",
+    "sha256": "bd52ce852f4c08890b5f21f5069fcbc0f021d21cfa444c55d3ad2390cc89107e",
+    "copied_without_change": true
+  },
+  "files": {
+    "BPF-PROPOSAL.md": "13725143b7a94dd646b83adf60019d47b960ef7697f1fee2d0f4e153d68956f5",
+    "README.md": "f2c211514b3578c2a01c382d7527f03e73dd558c0056b565efe1f4951122a7d0",
+    "collector.py": "93fcc6cd787875702c00be69332af45b861b7031c85d634e7c55260d86a44da3",
+    "owned-process.py": "bd52ce852f4c08890b5f21f5069fcbc0f021d21cfa444c55d3ad2390cc89107e",
+    "test-collector.py": "90de2675265af3809a1f16cdb7a96d178d945fd6c775300b9b49ff3d92027dc1"
+  },
+  "deployed_node_binary_BTF_tracepoint_permissions": "UNASSESSED",
+  "no_cause_or_hardware_watchdog_claim": true
+}
