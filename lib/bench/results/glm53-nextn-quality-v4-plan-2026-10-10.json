@@ -1,0 +1,121 @@
+{
+  "candidate": {
+    "actual_c4_verify_width": 2,
+    "adaptive_prefill": 0,
+    "bf16_shadow_min_m": 16,
+    "cadence": 1,
+    "disable_overlap_schedule": false,
+    "hip_serial_sampler": true,
+    "indexer16k": 0,
+    "max_running": 4,
+    "memory_fraction": 0.83,
+    "name": "Checkpoint-native NEXTN MTP via EAGLEWorkerV2",
+    "pm4": 1,
+    "prefill_chunk": 1024,
+    "sampled_q": true,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "total_token_capacity": 196608,
+    "verify_widths": [
+      4,
+      4,
+      2,
+      2
+    ]
+  },
+  "exact_trace_counts": {
+    "full_outputs": 24,
+    "full_positions": [
+      1,
+      3
+    ],
+    "full_positive_chosen_id_comparisons": 18,
+    "full_vector_positive_points": 12,
+    "score_outputs": 320,
+    "score_positive_comparisons": 310,
+    "vocabulary_size": 154880
+  },
+  "finite_law_proposal": {
+    "c1_draw_seconds": 180,
+    "c4_draw_seconds": 270,
+    "c4_minimal_policy": "Natural singleton filtered p0 in all four rows; broader mixed-prefix law requires additional frozen calibration",
+    "candidate_selection_post_results": false,
+    "count_within_c4_rows_as_independent": false,
+    "disjoint_categories_max": 17,
+    "extra_selected_conditional_top1_test": true,
+    "family_alpha": 0.001,
+    "family_arms_geometries": 4,
+    "family_categories_max": 18,
+    "fixed_search_candidates_max": 16,
+    "hoeffding_round_radius": 0.07615506570477824,
+    "incomplete_is_failure_to_qualify": true,
+    "old_anchors_replaced": false,
+    "per_arm_draw_seconds": 450,
+    "rounds_c1": 1024,
+    "rounds_c4": 1024,
+    "rows_per_c4_round": 4,
+    "scope": "Finite first-two-output partition/reference-law agreement on tested inputs, not complete law.",
+    "selected_branches_max": 8,
+    "source_probability_slack_proposal": 0.002
+  },
+  "freeze_blockers": [
+    "Restored valid duplicate control not available yet",
+    "Same-runtime normal-unforced hook bridge unassessed",
+    "Diagnostic package not proposed/reviewed/built",
+    "New finite-law exact IDs/branches/reference vectors unavailable offline"
+  ],
+  "live_actions": false,
+  "model_numerical_pass": false,
+  "numerical_phases": [
+    "same-runtime normal plain trace",
+    "two forced replays of sealed normal plain IDs",
+    "normal NEXTN sampled-q trace",
+    "two plain forced replays of sealed NEXTN IDs"
+  ],
+  "numerical_policy": {
+    "calibration_source": "Only valid duplicate-DECODE v2, never old EXTEND rescoring",
+    "candidate_cannot_enlarge_limits": true,
+    "full_vector_tv_is_separate_diagnostic": true,
+    "max_cap": 0.02,
+    "max_formula": "max(.002,2*control_max_abs+1e-5)",
+    "mean_cap": 0.005,
+    "mean_formula": "max(.0005,2*abs(control_mean_nll)+1e-5)"
+  },
+  "package": {
+    "new_diagnostic_requires_fresh_control": true,
+    "runtime": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+    "serve": "/nix/store/fz2x8xncsh9gd9mfsld4j8mfil5p8ff1-glm53-serve"
+  },
+  "prerequisite": {
+    "bundle_sha256": "aafd88434015ab17d9d640f21abdb83f62c6a14eecb305330ef24e0c09dcc1f8",
+    "inner_status": "PASS_DECODE_SELF_CONTROL",
+    "outer_qualified": true,
+    "own_trace_scope": "Measured prescribed-trace repeatability only; no exclusive-fleet or continuous tensor immutability claim.",
+    "restored": true
+  },
+  "restoration_policy": [
+    "actual self/inherited EX refusal of SH/unheld",
+    "fresh nonoverwriting namespaces",
+    "private frozen arm/rank/Nix bootstrap",
+    "four scheduler PID/birth/settings source pins before/after",
+    "all-four active/99-absent/dropin/boot equality",
+    "strict four-field idle",
+    "exact owner/cleanup filename bijection",
+    "exact production chat42",
+    "any restoration failure invalidates whole stage"
+  ],
+  "sampled_law_pass": false,
+  "source_review_needed": [
+    "Default-OFF round prefix/draft/accept/commit metadata outside graph capture",
+    "Existing asynchronous result-copy ordering for any added accepted-index metadata",
+    "Per-draw actual C4 association, not sampled marker presence",
+    "Exact filtered weight export if stricter exact-p law is claimed"
+  ],
+  "source_sha256": {
+    "docs/glm53-nextn-decode-quality-v4-plan.md": "f7815497195e507178f5648de0adf16724140d1d5bf68356765eb6a6bf1b06ec",
+    "lib/bench/glm53-nextn-quality-v4-source-audit.py": "2a5b5cfb057f2465ce368e603cc17d4e8a3ee0929c4011b695afc1607fd555a3",
+    "lib/bench/results/glm53-nextn-quality-v4-source-audit-2026-10-10.json": "2ccc52f90954cb64031305c2e1f07e2a8fc41f8e01931f243907349d3c9711c8"
+  },
+  "status": "PROSPECTIVE_REVIEW_PLAN_NOT_FROZEN_NOT_LIVE",
+  "version": "nextn-quality-control-v4"
+}

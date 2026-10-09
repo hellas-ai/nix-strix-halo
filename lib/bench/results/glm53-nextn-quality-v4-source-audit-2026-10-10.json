@@ -1,0 +1,108 @@
+{
+  "analytic_checks": {
+    "acceptance_independence_assumed": false,
+    "conditional_mass_identity_cases": 3,
+    "family_alpha": 0.001,
+    "family_arms_geometries": 4,
+    "hoeffding_radius": 0.07615506570477824,
+    "max_categories": 18,
+    "rounds": 1024,
+    "scope": "Exact finite arithmetic/prospective test power, not installed GPU RNG or model law.",
+    "toy_expected_selected_conditional_top1_mass": 0.7775000000000001,
+    "toy_greedy_second_mass": 1.0,
+    "two_output_joint_mass": [
+      0.11000000000000001,
+      0.44000000000000006,
+      0.3375,
+      0.1125
+    ],
+    "within_c4_rows_independent_assumed": false
+  },
+  "installed_checks": {
+    "cpu_cases": [
+      {
+        "accept_lengths": [
+          1
+        ],
+        "batch_size": 1,
+        "commit_step_indices": [
+          0
+        ],
+        "cpu_target_plain_filter_equal": true,
+        "width": 4
+      },
+      {
+        "accept_lengths": [
+          4
+        ],
+        "batch_size": 1,
+        "commit_step_indices": [
+          3
+        ],
+        "cpu_target_plain_filter_equal": true,
+        "width": 4
+      },
+      {
+        "accept_lengths": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "batch_size": 4,
+        "commit_step_indices": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "cpu_target_plain_filter_equal": true,
+        "width": 2
+      }
+    ],
+    "draft_graph_timing_not_instrumented": true,
+    "existing_hook_plain_only_all_outputs_forced": true,
+    "native_nextn_eagle_v2_alias": true,
+    "verify_source_order": {
+      "GenerationBatchResult": 660,
+      "commit_mamba_states_after_verify": 614,
+      "compute_spec_logprobs": 638,
+      "eagle_sample": 592,
+      "target_worker.forward_batch_generation": 567
+    }
+  },
+  "live_actions": false,
+  "model_numerical_pass": false,
+  "sampled_law_pass": false,
+  "script_sha256": "2a5b5cfb057f2465ce368e603cc17d4e8a3ee0929c4011b695afc1607fd555a3",
+  "source": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "source_sha256": {
+    "kernels/ops/speculative/reject_sampling.py": "e9b34337d87cfd9f0818ded166315a242aa840d6b063e981fca116bf6faeacee",
+    "srt/configs/model_config.py": "85c36b134e3e4a39bce382d9172aa4fe4819f02996d55cbdf779846da4cfb8c8",
+    "srt/layers/attention/linear/kda_backend.py": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+    "srt/layers/logprob_processor.py": "4857665d9286660bd6b5dd3b4c605ee638be0e6d7a0bbfeca7d2e16bda80aa75",
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/managers/scheduler_components/batch_result_processor.py": "ee4d4a595f769c7063e964b43a033dbe85db14c06ed1df909b2e59a304d65ba2",
+    "srt/managers/tokenizer_manager.py": "562a26cdc052ae7f98a194477e70e0277d41c1d08a18c81f5e0fd02ff48b75c5",
+    "srt/model_executor/runner/glm53_graph_timing.py": "5aafc87462aa26e48bcb6d3ef18ca1557da9315ba70d9686e8fc9d5ee2ad9da1",
+    "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+    "srt/models/glm5_next_nextn.py": "ae00f0aa187d3f797a011e0691d9540e5a9ad84c350660670fc69ff78a40c153",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+    "srt/speculative/adaptive_spec_params.py": "433229ac088abb2cc9195bd7b52869583db4fcb7788a0a0c3d789b53e36561db",
+    "srt/speculative/eagle_draft_cuda_graph_runner.py": "39bad2b8cf73c577d4c8ea2397253c19011a9070abaf45079422e8b77e921806",
+    "srt/speculative/eagle_utils.py": "576c21c75ca847c59afee6b62c2b7577f4fcca3f37948ed638bb8f97c659b13f",
+    "srt/speculative/eagle_worker_common.py": "c9ce9f0b0e1595c454fbefa74963f82fca147810c35f262fcdf6136d20b0c1f6",
+    "srt/speculative/eagle_worker_v2.py": "668a641e80d77b01317fb98c3d67d336eb5d0490342290fecaa07066b625c8fd",
+    "srt/speculative/spec_info.py": "70b5ad7da7caa65afd07e361dd936c6a13d6093a7eabf3a57e1ed534fbf92840",
+    "srt/speculative/spec_registry.py": "7a0c983c6f51b345cced1fa5848f0f30dd879509ecdce55c642fb4c2ead055cb",
+    "srt/speculative/spec_utils.py": "a1884b812ab9f508d92be0f272a90439afed340b2fcb50e7aad258986bb1adbf"
+  },
+  "status": "PASS_CPU_SOURCE_FEASIBILITY_ONLY",
+  "unresolved_live_dependencies": [
+    "restored duplicate DECODE calibration",
+    "same-runtime normal unforced to forced bridge",
+    "normal NEXTN target/commit numerical comparison",
+    "prospective finite-partition plain and NEXTN draws"
+  ],
+  "unresolved_source_coverage": "No per-request round commit/accept_index log or every-draw actual C4 proof in this package."
+}
