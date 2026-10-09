@@ -82,8 +82,10 @@ sentinels; no unchanged-PID claim is made.
 
 The fresh duplicate control `codex-duplicate-decode-control-v2-repeat1` then
 passed its initial idle and production snapshots at 22:59 UTC. It is a numerical
-repeatability test in progress while the separate Claude session remains
-running at the user's direction. Any observed interruption invalidates the matched arm;
+repeatability test that completed with an outer-qualified
+`PASS_DECODE_SELF_CONTROL` and production restoration at 23:14:13.827 UTC,
+while the separate Claude session remained running at the user's direction.
+Any observed interruption invalidates a matched arm;
 the campaign lock alone does not prove fleet exclusivity.
 
 The recovered PATH is a runtime drop-in and disappears on reboot. The persistent

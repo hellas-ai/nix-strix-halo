@@ -1,6 +1,15 @@
 # Duplicate-DECODE control v2
 
-This is a separate prospective control. Forced-reference v1 remains unrun and
+The fresh `codex-duplicate-decode-control-v2-repeat1` run completed with an
+outer-qualified `PASS_DECODE_SELF_CONTROL` on October 9, 2026. Production
+restoration completed at 23:14:13.827 UTC, followed by all four independent
+health snapshots, strict idle, preserved benign drop-ins and owned cleanup.
+The 310 score and 18 full-trace positive chosen-ID comparisons had zero
+differences between A/B. All 12 checked full-vocabulary vectors also had zero
+raw and top-p TV. The calibrated limits are .002/.0005, with the original
+.02/.005 caps unchanged. This qualifies prescribed-trace DECODE repeatability.
+
+This is a separate control. Forced-reference v1 remains unrun and
 unchanged, and all historical controls, anchors and restoration failures retain
 their original status. V2 does not run NEXTN or draw from a sampling law.
 
