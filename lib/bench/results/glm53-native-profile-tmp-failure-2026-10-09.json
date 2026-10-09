@@ -1,0 +1,106 @@
+{
+  "complete": false,
+  "artifact_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-native-graph-control-adaptive-v6",
+  "runtime_revision": "36b25e8a",
+  "harness_revision": "b3f3ea9a9aa5ed5bc5347149d3ac629c512dda9c",
+  "failure_phase": "profiled_C1",
+  "all_four_attach_handshakes_succeeded": true,
+  "primary_error": "SDK activity buffer callback failed to create target-CWD temporary directory /.rocprofv3, aborting the profiled serving scheduler.",
+  "fatal_callbacks": [
+    {
+      "host": "strix-1",
+      "local_timestamp": "21:56:45.123484",
+      "error": "buffer callback threw an exception: Permission denied: '/.rocprofv3'",
+      "records": 350,
+      "drop_count": 0
+    },
+    {
+      "host": "strix-2",
+      "local_timestamp": "21:56:45.120314",
+      "error": "buffer callback threw an exception: Permission denied: '/.rocprofv3'",
+      "records": 350,
+      "drop_count": 0
+    },
+    {
+      "host": "strix-3",
+      "local_timestamp": "21:56:45.145783",
+      "error": "buffer callback threw an exception: Permission denied: '/.rocprofv3'",
+      "records": 350,
+      "drop_count": 0
+    },
+    {
+      "host": "strix-4",
+      "local_timestamp": "21:56:45.123836",
+      "error": "buffer callback threw an exception: Permission denied: '/.rocprofv3'",
+      "records": 350,
+      "drop_count": 0
+    }
+  ],
+  "collector_error": "/v1/loads request timed out after5s; scheduler failure preceded restoration.",
+  "secondary_owner_errors": "Scheduler identity changed after serving scheduler abort/service cleanup.",
+  "qualified_kernel_trace": false,
+  "profiled_C1_started": true,
+  "profiled_C1_completed": false,
+  "profiled_C4_started": false,
+  "registration_preloaded_before_unprofiled_controls": true,
+  "pre_attach_controls": {
+    "1": {
+      "decode": {
+        "start_monotonic_ns": 1622427410200975,
+        "end_monotonic_ns": 1622430241557911,
+        "seconds": 2.831356936,
+        "tokens": 63,
+        "aggregate_decode_tok_s": 22.250815218304215
+      },
+      "completion_tokens": [
+        64
+      ],
+      "scope": "native HIP registration preload diagnostic; not matched retained-PM4 performance"
+    },
+    "4": {
+      "decode": {
+        "start_monotonic_ns": 1622432558035347,
+        "end_monotonic_ns": 1622437336173607,
+        "seconds": 4.77813826,
+        "tokens": 246,
+        "aggregate_decode_tok_s": 51.484487600406936
+      },
+      "completion_tokens": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "scope": "native HIP registration preload diagnostic; not matched retained-PM4 performance"
+    }
+  },
+  "cleanup_remaining": {
+    "strix-3": [
+      []
+    ],
+    "strix-4": [
+      []
+    ],
+    "strix-2": [
+      []
+    ],
+    "strix-1": [
+      []
+    ]
+  },
+  "restoration": {
+    "exact_chat42": true,
+    "unchanged4boots": true,
+    "parent_exit_status": 1
+  },
+  "evidence_sha256": {
+    "capture/capture.json": "03c212d3ebf8b1bf0e2b1051d49ab3e98bec42465243c4a4d593f90cd500935f",
+    "capture/parent-cleanup.json": "0a11395cd6b82b9ef6d4a1c8ad5b6e81504eea435c677c5811ae781da96bc817",
+    "source-inventory.json": "9beda7ff68874b631cc7191d65ffa6c6a19c8176ca2949186037a36f4e5a99a0",
+    "frozen-sha256.json": "995ab87e80ebbef5d2dc8fd916bd50d0293dcf8cd97809b1ce72c9bcb0b457e8",
+    "boots-before.txt": "906a084fc6b547fe160ba3e5be3cbd6a888e3e93de74da1275ad2a836b3c2663",
+    "boots-after.txt": "906a084fc6b547fe160ba3e5be3cbd6a888e3e93de74da1275ad2a836b3c2663",
+    "production-chat.json": "9e2f7dc245186c4bde885cd609caa992d1686d3e34c598915ad0974d8a5b7ccf"
+  },
+  "roofline_attained": false
+}
