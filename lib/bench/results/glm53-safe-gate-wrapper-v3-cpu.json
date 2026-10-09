@@ -1,0 +1,55 @@
+{
+  "status": "WRAPPER_CPU_13_TESTS_PASS_GPU_NOT_RUN",
+  "API_SSH_GPU_services_used": false,
+  "numerical_origin_bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/safe-gate-fixture-v2",
+  "numerical_origin_manifest_sha256": "79f0a2b12485e631502a407309cc7520d0f7d5edafc0be2b9e35599f085086f3",
+  "byte_identical_reused_numerical_files": {
+    "remote-helper.py": "7a6e1d4125d9ebc1bfe221dad2c254c4b28df509731c8a6ec54dfdc0502b667d",
+    "plan.json": "71a8e4f6f24e7f11364a2fbdc174c6f718b52a464b73869823f27aefd4ff524e",
+    "cpu.json": "4e420abbdc843e096e113759f806b954eab99d83e2d7217fd0d226e1841c4bb3",
+    "qualification-cpu.json": "14c0057ee04abbeefbde6dc2bbd38309d3b95183a02c2322d2d283ac4690406c",
+    "layer0-A_log.bin": "5b7deba332c238c4157bcb9a103d9abc902b26ceb64cd8bda2af83ca99951832",
+    "layer0-dt_bias.bin": "f36f7882dbf69763853543d0d8d1c2d7a6edde3e39d645b219e97bfed7b9d3b7",
+    "layer0-q_conv1d-weight.bin": "2a79a1ad782c5f5545f246057b74122820f4b51e4802d3578d843f4a844c37e8",
+    "layer0-k_conv1d-weight.bin": "014ef5a3d23456d7c5d7972a8f0be20dbf744d7151edeb811d886e779f6e7268",
+    "layer0-v_conv1d-weight.bin": "3a3eb9688aeb3afc49b28470e216989ff5327780ba79cf77275407623f83160c",
+    "layer22-A_log.bin": "6f60be1e74f3e785242e7fe62ac9740bd09ccd6ba9e68cef475538335ac15688",
+    "layer22-dt_bias.bin": "00a883b94f31c44e59de3a6ff331a912c8ab39c13927a884663674e05e4947fd",
+    "layer22-q_conv1d-weight.bin": "2c912f37cdeaad4e672fe5457143dedae9c3d6783e7a3b020d7fda34296e8802",
+    "layer22-k_conv1d-weight.bin": "6c12054ff74c4b975a95b1e69ba30432c91b90b12de92f5b0d86d055d16a9b0e",
+    "layer22-v_conv1d-weight.bin": "63c849e038374484412df7070a0e1853ff29ead129d93371be5bee6ea846b880",
+    "layer44-A_log.bin": "5300da9f72b83ca166115f363e8d5c7d7da743eeb416902fc2c98bdf5e673ac8",
+    "layer44-dt_bias.bin": "7e3d8a7d5a7c6ecbf3a7f5dd5067faf376dea8e13596781ec380912c6415dc81",
+    "layer44-q_conv1d-weight.bin": "66b8d98a3818b2d666980bcd5215fb06f565efadf358abbaa28c20651954a3cb",
+    "layer44-k_conv1d-weight.bin": "420ef13c3eef829ccfe3bedf8adf75e8e39a60c57441445f56b337b11a5900d6",
+    "layer44-v_conv1d-weight.bin": "38c686790cc4c9874e7a22f3ab5fb09d59faaa7a3021be215310c6b2cbfd577c"
+  },
+  "new_wrapper_files": {
+    "parent-arm.py": "bbf986f481eb805ae793650358d9ed7790b10d22481fb620f6ed96937fdf5396",
+    "remote-guardian.py": "9f9a00fc7abf33b195e5bde4cc91ae9e8ae5aa66889478ab7a2d1aefbee76d58",
+    "test-parent-guardian.py": "d38d1f102b057ad5e95115bb2890e9e82b9d9aa616ab10fda08810bc1ee26604"
+  },
+  "reviewed_run_owned_origin": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/corrected-cache-frozen-v4/src/parent-arm.py",
+  "reviewed_run_owned_function_sha256": "bb1ff92eff371c8238aca72784482a91d0834cbaf17b8a9b3592ddf6a6c9aa67",
+  "reused_run_owned_function_sha256": "d081aecaad64adb8420e738b3f5a0acea8a7fbaa751f8af6c1e1fbd414885dde",
+  "run_owned_only_body_delta": "Cap validated output records at16; unknown output still hashed before persistence. BoundedLog wraps persisted output at262144bytes plus one final hash/count summary.",
+  "wrapper_deltas": [
+    "Exec gate blocks actual SSH/SCP command until PID/birth/PGID receipt is atomically fsynced.",
+    "Local/remote dedicated supervisors enable/verify Linux child subreaper.",
+    "Birth-pinned adopted children are included after escaped-session reparenting; identified zombies are reaped while original leader remains WNOWAIT-reserved.",
+    "Snapshot consumers use one validated record rather than arbitrary raw stdout.",
+    "Local ownership stores argument hash/executable only; unknown SSH/SCP output is hashed and bounded.",
+    "Remote idle evidence saved before strict busy assertion; subreaper receipt copied into parent evidence."
+  ],
+  "meaningful_CPU_controls": [
+    "Success-exit leader leaves TERM-ignoring setsid fork; local wrapper kills/reaps it, proves zero owned descendants.",
+    "Same escaped fork after remote guardian fixture success is adopted/killed/reaped; receipt records its exactPID/birth/status.",
+    "Executed local command asserts its PID/birth durable owner receipt already exists.",
+    "10000 secret-marker lines never appear in persisted logs; byte cap/truncation/aggregate hash checked.",
+    "Existing timeout/pre-setsid failure/exit3/strictidle/callerlock/independentfinalchecks tests remainPASS."
+  ],
+  "GPU_numerical_status": "NOT_RUN; source-reviewedv2 numerical qualification scope unchanged",
+  "CPU_tests": 13,
+  "frozen_bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/safe-gate-fixture-v3",
+  "manifest_sha256": "436ab874c9bb2bb7f436fd51d0d3e372759bc3396357fc21e30e2bfcad5b2fb0"
+}
