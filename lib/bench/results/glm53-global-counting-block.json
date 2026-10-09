@@ -1,0 +1,40 @@
+{
+  "status": "BLOCKED_SOURCE_NONRECURSIVE_MUTEX_REACQUIRE",
+  "scope": "Static exact configured Linux7.2.6 source; no live driver identity probe, GPU, ioctl, API, SSH or service action.",
+  "kernel_drv": "/nix/store/5lvma5fg1vvnz30fizmgi2haq2hj3sks-linux-7.2.6.drv",
+  "source_tar": "/nix/store/jh39j6jwczwjvnj3chpyxpd0ax1wzjnx-linux-7.2.6.tar.xz",
+  "source_sha256": {
+    "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c": "4d2d38174be9e81c44741b929a63b06255b2948fa149731158c29145f1d31c68",
+    "drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c": "f4deff5a097b66a0a0af62013ccbab5c2076a8f1e0c6de92f16f6bc307dacba5",
+    "drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h": "842723b2a383387f1cc77b36773dbf3b03973f5bce3d9a38fe392817dd0d9349",
+    "drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c": "ddd7f8946d3c7eeaf056b1cff8cfd994879a995a72700e4498ffc72bdafca0d6",
+    "drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c": "f6c40cafa110d56bd60e01fb25cc6db1519e98f80c2d021ae61a4fb06e6b40b7",
+    "include/uapi/linux/kfd_ioctl.h": "382e6f3f6dc8d0dd3f6cf30f6c4f05e5dc620320ca573e5a6704b25ab33bd719"
+  },
+  "patches": {
+    "/nix/store/mnlqwys9dxznjcvq4w3s0435s9ql8qv8-bridge-stp-helper.patch": "53d467696157b4ca71535a3021d8b9d8db3fa765ea2f8db01fbf2e607e6032e5",
+    "/nix/store/mbz5gln1q4swlzmqs2399br98qjif9kn-request-key-helper.patch": "479d19d6578e4714d74d909e3a3f64666f5344e2d95ac0a184dbbfcce8b5c32f",
+    "/nix/store/r59mx5r2gzjgpj4vkv383wahb3kdfgr4-amd-iommu-perfopt-linux-7.2.6.patch": "ff6801be526ed14735a290a331eba13ef886aafa32dfa5c6b2814b8b38603aa5",
+    "/nix/store/bkbmaj36c505xniznm04flvn0m44w3zd-pex880-strix-native-services-linux-7.2.6.patch": "a0aadfd49437c42a8035bf69d83980c41ba407725dc89f504ef90e997de5dd2d",
+    "/nix/store/23728y7zgh1jb55kpwxv5qnjbq0ykca6-randstruct-provide-seed-5.19.patch": "cc19d1c516342cd8728b98538819067a6cd0e5d20460a75b85f1e1727812cb03"
+  },
+  "lock_chain": [
+    "kfd_profiler_pmc\u2192dqm->ops.set_perfcount(dqm, perfcount_enable)",
+    "set_perfcount\u2192dqm_lock(dqm)\u2192pqm_update_mqd while lock held",
+    "pqm_update_mqd\u2192dqm->ops.update_queue(dqm, q, minfo)",
+    "HWS and NO_HWS both assign update_queue",
+    "update_queue\u2192dqm_lock(dqm)",
+    "dqm_lock\u2192mutex_lock(&dqm->lock_hidden), nonrecursive"
+  ],
+  "inference": "A successful permitted profiler PMC ioctl with an existing ordinary compute queue reaches same-mutex reacquisition and appears to block in-kernel. This is source-derived, not a live reproduced hang.",
+  "all_queue_update_status_ignored": true,
+  "collector_implemented": false,
+  "compile_or_gpu_execution": false,
+  "evidence_sha256": {
+    "driver-proof.json": "b6b48d9a42ce1fc1a2079d0879d947812b2b6d4708f1c7882310465a5886ed52",
+    "plan.json": "922bcb7da9cc1ae87605af8c5ede44f5ff5c8b173ef175b37c2169b88e26d131",
+    "manifest.json": "dcee81ca5bfe2ca1d931d4833428f2b8e42e118235c5e29f68a41fc05bece0f0"
+  },
+  "full_function_evidence": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/global-counting-plan-v1/driver-proof.json",
+  "decision": "Root agreed STOP; no live collector or kernel patch/deployment."
+}

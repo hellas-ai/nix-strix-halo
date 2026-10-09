@@ -1,0 +1,586 @@
+{
+  "status": "INDEPENDENT_LOCAL_AUDIT_PASS",
+  "run": "codex-checkpoint-numerics-v3",
+  "date": "2026-10-09",
+  "runtime": "/nix/store/nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy-sglang-rocm-gfx1151-0.5.20",
+  "raw_evidence_sha256": {
+    "gpu.json": "c55cd51d0f602612bf1ea570906b53c5d4585d99098215e30a0b96fe0dc105e4",
+    "parent-result.json": "ae28a37d15c31a76b6d8b4dd89d8f7f86ce1f87a22c444dabc29b6c9e0efabae",
+    "remote-result.json": "72e46b4a2a83a5707a7868b9e80bd6b1ae608127745fd3bea5b0e337dc82ab89",
+    "progress.jsonl": "e490ac10c4e347404b1e2840d9b970abe295cab4fdd2a221de48fbad15b2c6b1",
+    "fixture.log": "23206659fbf85b9aade9797f87eec5ed91fa7518f3d51380b1e3b048c7788e24",
+    "before.json": "e4d2775eaf2856a95b21cd9cd65f7f5a6a8c312cf797ba113052f791d4119d3d",
+    "after-chat.json": "e4d2775eaf2856a95b21cd9cd65f7f5a6a8c312cf797ba113052f791d4119d3d"
+  },
+  "frozen_helper_sha256": "7df1e9c04136beaa018b51b16c3455e723619f9480eba55d9f7e8ee1a3024971",
+  "frozen_plan_sha256": "be7a70ec6da02dbbdb6bf5eba3a7da0afb82956608d939f6f48af50a07c4e645",
+  "source_inventory": {
+    "srt/layers/attention/linear/kda_backend.py": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+    "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+    "srt/layers/attention/hybrid_linear_attn_backend.py": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+    "srt/model_executor/forward_batch_info.py": "6da11b9fda45d2589e409de77707562b744be60a6092e5dc05cfd2db7ab41f6d",
+    "srt/managers/schedule_batch.py": "0350e6e32b31a4b4d8d6b7623166efd9a7e2d8e5487150dd2888ded366910620",
+    "kernels/ops/attention/fla/kda.py": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+    "kernels/ops/attention/fla/chunk_delta_h.py": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+    "kernels/ops/mamba/causal_conv1d_triton.py": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+    "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+    "kernels/ops/moe/glm53_moe_wmma.py": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7",
+    "srt/arg_groups/glm53_adaptive_prefill.py": "e0fd4c1699509dbf35faea1d6f453a10f515ee3d0fee3cc675fb7cf705209e51",
+    "srt/mem_cache/mamba_radix_cache.py": "1b0f5eafa71598f688154ec07d7eb168f9d556defa935f0f783f1622b590f0e3",
+    "srt/arg_groups/prefill_buffer_ceiling.py": "a391bdb6d8367e5a6cde81fe3aa3b5146fc8389c390312d1e14b8c597c8b4d04"
+  },
+  "seed": 5301024,
+  "state_comparison_tolerances": {
+    "atol": 0,
+    "rtol": 0
+  },
+  "cases": [
+    {
+      "prefix": 4096,
+      "extend": 3484,
+      "independent_prefix_extend": 3072,
+      "absolute_checkpoint": 7168,
+      "marker": 7169,
+      "snapshot_chunk": 48,
+      "conv_indices": [
+        3069,
+        3070,
+        3071
+      ],
+      "strided": false,
+      "row": 0,
+      "state_stride": [
+        262144,
+        16384,
+        128,
+        1
+      ],
+      "history_stride": [
+        18432,
+        6144,
+        1
+      ],
+      "arithmetic_modes": {
+        "full": {
+          "chunks": 55,
+          "intra_fused": false,
+          "NT_BUCKET": 1
+        },
+        "reference": {
+          "chunks": 48,
+          "intra_fused": false,
+          "NT_BUCKET": 1
+        }
+      },
+      "all_six_comparisons_finite_and_bitexact": true,
+      "copy_slot_layer_and_untracked_row_canaries": "PASS",
+      "same_1k_static_explicit_branch_vs_4k_adaptive_bitexact": false,
+      "immutable_inputs_sha256": "9ad0719732b2631b4c0d835cb03238f4dc32704f34fa07dfda497be4d6318714"
+    },
+    {
+      "prefix": 4096,
+      "extend": 3484,
+      "independent_prefix_extend": 3072,
+      "absolute_checkpoint": 7168,
+      "marker": 7169,
+      "snapshot_chunk": 48,
+      "conv_indices": [
+        3069,
+        3070,
+        3071
+      ],
+      "strided": true,
+      "row": 0,
+      "state_stride": [
+        786432,
+        16384,
+        128,
+        1
+      ],
+      "history_stride": [
+        55296,
+        6144,
+        1
+      ],
+      "arithmetic_modes": {
+        "full": {
+          "chunks": 55,
+          "intra_fused": false,
+          "NT_BUCKET": 1
+        },
+        "reference": {
+          "chunks": 48,
+          "intra_fused": false,
+          "NT_BUCKET": 1
+        }
+      },
+      "all_six_comparisons_finite_and_bitexact": true,
+      "copy_slot_layer_and_untracked_row_canaries": "PASS",
+      "same_1k_static_explicit_branch_vs_4k_adaptive_bitexact": false,
+      "immutable_inputs_sha256": "9ad0719732b2631b4c0d835cb03238f4dc32704f34fa07dfda497be4d6318714"
+    },
+    {
+      "prefix": 4096,
+      "extend": 3484,
+      "independent_prefix_extend": 3072,
+      "absolute_checkpoint": 7168,
+      "marker": 7169,
+      "snapshot_chunk": 48,
+      "conv_indices": [
+        3517,
+        3518,
+        3519
+      ],
+      "strided": true,
+      "row": 1,
+      "state_stride": [
+        786432,
+        16384,
+        128,
+        1
+      ],
+      "history_stride": [
+        55296,
+        6144,
+        1
+      ],
+      "arithmetic_modes": {
+        "full": {
+          "chunks": 62,
+          "intra_fused": false,
+          "NT_BUCKET": 1
+        },
+        "reference": {
+          "chunks": 55,
+          "intra_fused": false,
+          "NT_BUCKET": 1
+        }
+      },
+      "all_six_comparisons_finite_and_bitexact": true,
+      "copy_slot_layer_and_untracked_row_canaries": "PASS",
+      "same_1k_static_explicit_branch_vs_4k_adaptive_bitexact": false,
+      "immutable_inputs_sha256": "9ad0719732b2631b4c0d835cb03238f4dc32704f34fa07dfda497be4d6318714"
+    },
+    {
+      "prefix": 576,
+      "extend": 1024,
+      "independent_prefix_extend": 448,
+      "absolute_checkpoint": 1024,
+      "marker": 1025,
+      "snapshot_chunk": 7,
+      "conv_indices": [
+        445,
+        446,
+        447
+      ],
+      "strided": false,
+      "row": 0,
+      "state_stride": [
+        262144,
+        16384,
+        128,
+        1
+      ],
+      "history_stride": [
+        18432,
+        6144,
+        1
+      ],
+      "arithmetic_modes": {
+        "full": {
+          "chunks": 16,
+          "intra_fused": true,
+          "NT_BUCKET": 0
+        },
+        "reference": {
+          "chunks": 7,
+          "intra_fused": true,
+          "NT_BUCKET": 0
+        }
+      },
+      "all_six_comparisons_finite_and_bitexact": true,
+      "copy_slot_layer_and_untracked_row_canaries": "PASS",
+      "same_1k_static_explicit_branch_vs_4k_adaptive_bitexact": true,
+      "immutable_inputs_sha256": "705c181cd5cb1c5ac2030609dd88ec6952deb2eb33e9d583466ad09d624ff2dd"
+    },
+    {
+      "prefix": 576,
+      "extend": 1024,
+      "independent_prefix_extend": 448,
+      "absolute_checkpoint": 1024,
+      "marker": 1025,
+      "snapshot_chunk": 7,
+      "conv_indices": [
+        445,
+        446,
+        447
+      ],
+      "strided": true,
+      "row": 0,
+      "state_stride": [
+        786432,
+        16384,
+        128,
+        1
+      ],
+      "history_stride": [
+        55296,
+        6144,
+        1
+      ],
+      "arithmetic_modes": {
+        "full": {
+          "chunks": 16,
+          "intra_fused": true,
+          "NT_BUCKET": 0
+        },
+        "reference": {
+          "chunks": 7,
+          "intra_fused": true,
+          "NT_BUCKET": 0
+        }
+      },
+      "all_six_comparisons_finite_and_bitexact": true,
+      "copy_slot_layer_and_untracked_row_canaries": "PASS",
+      "same_1k_static_explicit_branch_vs_4k_adaptive_bitexact": true,
+      "immutable_inputs_sha256": "705c181cd5cb1c5ac2030609dd88ec6952deb2eb33e9d583466ad09d624ff2dd"
+    },
+    {
+      "prefix": 576,
+      "extend": 1024,
+      "independent_prefix_extend": 448,
+      "absolute_checkpoint": 1024,
+      "marker": 1025,
+      "snapshot_chunk": 7,
+      "conv_indices": [
+        1085,
+        1086,
+        1087
+      ],
+      "strided": true,
+      "row": 1,
+      "state_stride": [
+        786432,
+        16384,
+        128,
+        1
+      ],
+      "history_stride": [
+        55296,
+        6144,
+        1
+      ],
+      "arithmetic_modes": {
+        "full": {
+          "chunks": 26,
+          "intra_fused": false,
+          "NT_BUCKET": 0
+        },
+        "reference": {
+          "chunks": 17,
+          "intra_fused": false,
+          "NT_BUCKET": 0
+        }
+      },
+      "all_six_comparisons_finite_and_bitexact": true,
+      "copy_slot_layer_and_untracked_row_canaries": "PASS",
+      "same_1k_static_explicit_branch_vs_4k_adaptive_bitexact": true,
+      "immutable_inputs_sha256": "705c181cd5cb1c5ac2030609dd88ec6952deb2eb33e9d583466ad09d624ff2dd"
+    }
+  ],
+  "shifted_negative_controls": [
+    {
+      "case": 0,
+      "state_chunk_shift": -1,
+      "conv_token_window_shift": -1,
+      "wrong_state_different_bits": 262144,
+      "wrong_history_different_bits": 18409,
+      "meaning": "Fixture detects differing shifted valid checkpoint/window; not kernel input rejection."
+    },
+    {
+      "case": 0,
+      "state_chunk_shift": 1,
+      "conv_token_window_shift": 1,
+      "wrong_state_different_bits": 262144,
+      "wrong_history_different_bits": 18410,
+      "meaning": "Fixture detects differing shifted valid checkpoint/window; not kernel input rejection."
+    },
+    {
+      "case": 1,
+      "state_chunk_shift": -1,
+      "conv_token_window_shift": -1,
+      "wrong_state_different_bits": 262144,
+      "wrong_history_different_bits": 18409,
+      "meaning": "Fixture detects differing shifted valid checkpoint/window; not kernel input rejection."
+    },
+    {
+      "case": 1,
+      "state_chunk_shift": 1,
+      "conv_token_window_shift": 1,
+      "wrong_state_different_bits": 262144,
+      "wrong_history_different_bits": 18410,
+      "meaning": "Fixture detects differing shifted valid checkpoint/window; not kernel input rejection."
+    },
+    {
+      "case": 3,
+      "state_chunk_shift": -1,
+      "conv_token_window_shift": -1,
+      "wrong_state_different_bits": 262144,
+      "wrong_history_different_bits": 18418,
+      "meaning": "Fixture detects differing shifted valid checkpoint/window; not kernel input rejection."
+    },
+    {
+      "case": 3,
+      "state_chunk_shift": 1,
+      "conv_token_window_shift": 1,
+      "wrong_state_different_bits": 262144,
+      "wrong_history_different_bits": 18413,
+      "meaning": "Fixture detects differing shifted valid checkpoint/window; not kernel input rejection."
+    },
+    {
+      "case": 4,
+      "state_chunk_shift": -1,
+      "conv_token_window_shift": -1,
+      "wrong_state_different_bits": 262144,
+      "wrong_history_different_bits": 18418,
+      "meaning": "Fixture detects differing shifted valid checkpoint/window; not kernel input rejection."
+    },
+    {
+      "case": 4,
+      "state_chunk_shift": 1,
+      "conv_token_window_shift": 1,
+      "wrong_state_different_bits": 262144,
+      "wrong_history_different_bits": 18413,
+      "meaning": "Fixture detects differing shifted valid checkpoint/window; not kernel input rejection."
+    }
+  ],
+  "packed_first_seed_state_and_history_bitexact": true,
+  "peak_fixture_torch_allocated_bytes": 755168256,
+  "peak_fixture_torch_reserved_bytes": 832569344,
+  "startup_fixture_torch_allocated_bytes": 0,
+  "expected_peak_bound_bytes": 1073741824,
+  "ownership_checks": {
+    "unchanged_four_pid_birth_boots": true,
+    "exact_chat42": true,
+    "owned_cleanup_zero": true
+  },
+  "guardian_completed_with_zero_owned_descendants": true,
+  "diagnostic_host_stage_records": 527,
+  "limits": [
+    "Synthetic single TP4-shard KDA layer using actual installed conv/extend/metadata/copy methods; no model load or logits.",
+    "Pairs match fused/unfused arithmetic modes and NT bucket; no equivalence between fused and unfused paths is established.",
+    "nvfj predates0039; adaptive interior snapshot is tested. Static1K uses explicit valid branching override, not the new0039 constructor.",
+    "Legacy MambaRadixCache CPU gates do not govern production UnifiedRadixCache;0039 actual Unified source fixture provides separate metadata proof.",
+    "Old static request branch depth is absent from aggregate logs;1600-state/1024-key mismatch is source-proven possible, not observed in that run.",
+    "Direct checkpoint/state/history numerics are qualified on tested inputs/layouts; full-model warm/cold distributions, NEXTN/DFlash2 and performance remain separate.",
+    "Host stage elapsed values include imports/JIT/validation, not GPU kernel/model timings."
+  ],
+  "immutable_inputs_by_geometry": {
+    "4096": {
+      "full": [
+        {
+          "sha256": "93c04405694da7e3317e6ba3f335bdaaf133190199c49e260c75e69048cb3671",
+          "shape": [
+            3484,
+            6144
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "21fc6b92405519806eb901eea88438f71babcfa0429ed535ff6380d5e6fc7685",
+          "shape": [
+            1,
+            3484,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "29273cce72d76baeaf6d11a429a31224cd50d82b26b4ffadcf4734a35cec7cdc",
+          "shape": [
+            1,
+            3484,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ],
+      "reference": [
+        {
+          "sha256": "9505d662f11401d7fe9c886860685e4e342861e4768b30a76cb0bdb36c8344a7",
+          "shape": [
+            3072,
+            6144
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "c33950ccf77a5aeef45f9a819d16d68f1e6c9f5a04e26590b02bd01649c54afd",
+          "shape": [
+            1,
+            3072,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "fc6ccab2735806a8c16b5c367897e21d80073c58b3692824a191bebbdc572944",
+          "shape": [
+            1,
+            3072,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ],
+      "suffix": [
+        {
+          "sha256": "dbd96fecc6e4479c0703df952171e8e9404ab5709c2dc98d7ed535e78769d1b7",
+          "shape": [
+            413,
+            6144
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "e35f572a4ddc3cba3ff66bad0bede0153c44099f219b87edd21b28676d1701af",
+          "shape": [
+            1,
+            413,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "2466f989c51520913ece16e404adf20a4cfa011b32bc24da76f665d8efded7d4",
+          "shape": [
+            1,
+            413,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ],
+      "initial_state": {
+        "sha256": "c07d32c15cde242d1fedabd833e538980f876ee308d86e94a7639d2cbeba1777",
+        "shape": [
+          16,
+          128,
+          128
+        ],
+        "dtype": "torch.float32"
+      },
+      "initial_history": {
+        "sha256": "45f8992e070b44c5b2c88fd419a5404d70472a19ffd20dd60ebbb00e5d1e9e11",
+        "shape": [
+          3,
+          6144
+        ],
+        "dtype": "torch.bfloat16"
+      }
+    },
+    "576": {
+      "full": [
+        {
+          "sha256": "d1480592b941dc04f8bae06f957841938c4846035ad09a020131a8c35fa0efd1",
+          "shape": [
+            1024,
+            6144
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "08ad76c01893c62ec7fad99dedf1ec07319f218f5c4757b1334ebe99c3293c64",
+          "shape": [
+            1,
+            1024,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "138442d15577076606e9a8bacd894c03c92f51d7bcc1b36fdb661af51b8e0fad",
+          "shape": [
+            1,
+            1024,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ],
+      "reference": [
+        {
+          "sha256": "395e76a293b2756d42e84942d703eb10e88e72de4a0f61e09db0d99697011868",
+          "shape": [
+            448,
+            6144
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "4d1b3a5e24f7f5a4eb8c53625a3dcec525e2f330ca86c6030d5a43a98ff0ac69",
+          "shape": [
+            1,
+            448,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "1e25e6805a4d41b0b061385696a3c3fdc4993f022c765077d810a2b4b1d15394",
+          "shape": [
+            1,
+            448,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ],
+      "suffix": [
+        {
+          "sha256": "1cae909261f028143947d7ce42c45ff64aa5eb28cf00201f8f4fe6c056423601",
+          "shape": [
+            253,
+            6144
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "53f46f3e584dd5e2216861986c445088ea92990829f30ccdc83e255d1631f0dd",
+          "shape": [
+            1,
+            253,
+            2048
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        {
+          "sha256": "4059628f7381f25d1201e74e9cb9e05d31ca169452ad85e394f433376196227c",
+          "shape": [
+            1,
+            253,
+            16
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      ],
+      "initial_state": {
+        "sha256": "7f0371b7f1663629d867ea163a8f365f2547509179ed0b3bdc08d560c6bf127d",
+        "shape": [
+          16,
+          128,
+          128
+        ],
+        "dtype": "torch.float32"
+      },
+      "initial_history": {
+        "sha256": "6e4d6a9d3341bcccf97bae149f28d46d75e3295f0ffde2d1a96a619f4ebb1802",
+        "shape": [
+          3,
+          6144
+        ],
+        "dtype": "torch.bfloat16"
+      }
+    }
+  }
+}
