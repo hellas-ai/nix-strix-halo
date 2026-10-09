@@ -1,0 +1,53 @@
+{
+  "base_forced_v1_parent_sha256_unchanged": "d9288a31e473afd3c958113c72ecd62cf0a73dab98b1bd6e3253c3e41672a55f",
+  "candidate_quality_pass": false,
+  "cpu_parent_scenarios": 22,
+  "duplicate_bundle_sha256": "aafd88434015ab17d9d640f21abdb83f62c6a14eecb305330ef24e0c09dcc1f8",
+  "entrypoint": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/duplicate-decode-parent-extra-checks-v1.py",
+  "entrypoint_sha256": "e1eed524a37ed900e662b78decdd0dac591277dde5f12559d34c3603f2cc4bad",
+  "health_negative_checks": [
+    "missing_final_host_all4_attempted",
+    "changed_boot",
+    "changed_benign_dropins",
+    "strict_idle_failure",
+    "missing_cleanup",
+    "extra_cleanup",
+    "same_count_renamed_cleanup"
+  ],
+  "lease_checks": [
+    "self_EX",
+    "inherited_EX_retained",
+    "inherited_SH_refused_without_upgrade",
+    "inherited_unlocked_refused",
+    "EX_SH_contention_refused"
+  ],
+  "live_actions": false,
+  "namespace_refusal": [
+    "existing_output",
+    "existing_checks",
+    "dangling_symlink",
+    "raced_label",
+    "unsafe_label"
+  ],
+  "performance_claim": false,
+  "pinned_driver_files": 50,
+  "pinned_safe_files": 23,
+  "receipt_negative_checks": [
+    "wrong_bundle",
+    "not_restored",
+    "missing_receipt",
+    "wrong_status",
+    "driver_exit_mismatch",
+    "tampered_sealed_data",
+    "scheduler_birth_change",
+    "required_file_missing"
+  ],
+  "safe_manifest_sha256": "436ab874c9bb2bb7f436fd51d0d3e372759bc3396357fc21e30e2bfcad5b2fb0",
+  "sampled_law_pass": false,
+  "source_sha256": {
+    "docs/glm53-duplicate-decode-health-parent.md": "5a523305b13635f36be16729c4ada1c718690bc2732710c2b22e69b5abe5d6a1",
+    "lib/bench/glm53-duplicate-decode-parent.py": "e1eed524a37ed900e662b78decdd0dac591277dde5f12559d34c3603f2cc4bad",
+    "lib/bench/test-glm53-duplicate-decode-parent.py": "4c6b73c18162ad5a79388ee2640d1c8a689278ecd700a77de0bc88ab0329a563"
+  },
+  "status": "PREPARED_NOT_LIVE_CPU_PASS"
+}
