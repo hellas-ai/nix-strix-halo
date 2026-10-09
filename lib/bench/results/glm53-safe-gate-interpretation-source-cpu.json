@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "status": "SOURCE_AND_STDLIB_INTERPRETATION_CPU_ONLY",
+  "GPU_initialized": false,
+  "live_API_SSH_services": false,
+  "frozen_helper_sha256": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89",
+  "frozen_manifest_sha256": "e4201d9f5f2f9c82f388568797045c4c672dba397cb4af3b35da34ef7d4b7399",
+  "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+  "interpreter_sha256": "d3b144b0919b6d50d58aee433bc873a956a7f9c53a6b24c9450c5dda2f4b86b4",
+  "test_sha256": "1d298b4d4e008cff06d6191d6eadd3ac6d97f4134228771df9c40a37438f4dbb",
+  "interpretation_tests_passed": 4,
+  "aggregate_scope_gap": "gpu_run aggregate exact status depends only on checkpoint status. recurrent_run raises on nonfinite per-prefix generic/reference tensors but not on nonfinite extend-prefix errors or final aggregate errors. Inspect every required finite flag and every statistic independently.",
+  "sentinel_scope": "track buffers initializedNaN only in untracked rows are canaries; snapshot_vs_destination and all positive state/history/output comparisons must be finite. No nonfinite serialized comparison is exempt.",
+  "axes": [
+    "same-arithmetic checkpoint bit equality",
+    "wrong valid snapshot/window control sensitivity",
+    "common frozenBF16 postconv QKV generic state/output versusCPUFP64",
+    "own sequential conv lane versus commonQKV reference (convolution confound)",
+    "extend prefix1/64/65/192 versus same commonQKV generic andFP64",
+    "conv outputs versusupdate separately from convhistory bit equality",
+    "raw gateBF16 with achievedsigmoidargument ranges versuslayer0 rawgateFP32 control; both retainBF16 QKV andFP32 states",
+    "early/mid/late TP0 trained16/64head slices; synthetic activations/scales/initial states, not captured model states"
+  ],
+  "ideal_gate_controls": [
+    -0.00022698934351217195,
+    -0.5960146101105878,
+    -2.5,
+    -4.403985389889412,
+    -4.9997730106564875
+  ],
+  "ideal_chunk64_natural_cumsum": [
+    -157.5002269893435,
+    -158.0960146101106,
+    -160.0
+  ],
+  "ideal_inverse_magnitudes": [
+    2.5204580874778587e+68,
+    4.573269091649162e+68,
+    3.0698496406442424e+69
+  ],
+  "FP32_max_log": 88.72283905206835,
+  "hypothetical_full_inverse_overflow": true,
+  "located_active_full_inverse_operation": false,
+  "active_path_summary": {
+    "cumsum": "kda_gate_chunk_cumsum_vector_kernel FP32 chunk-local cumsum; chunk_kda_fwd scales by1/ln2 and passes safe_gate=True withlower_bound\u22125.",
+    "selector": "NT*B*H<=256 folds diagonal/recompute, otherwise separate safe subchunk diagonal; chunk size64, BC16.",
+    "unfused_diagonal": "g\u2212g_middle and its negative, valid sequence rows masked withtl.where. Distance from middle<=8tokens; absolute natural-logdifference<=40 forsafe\u22125, not320.",
+    "fused_diagonal": "g\u2212g_first and inverse, or inverse difference for later subblocks; centered differences additionallyclamped\u00b1126 inbase2. Atmost15token gap boundsnatural magnitude75 beforeclamp.",
+    "inter_subchunks": "q/klate use exp2(g_late\u2212g_first_late); earliertransposedk uses exp2(g_first_late\u2212g_early), each exponentnonpositive formonotone safegates; paddingqueryfactors masked beforemultiply.",
+    "recompute": "exp2(g_cumsum) and exp2(g_last\u2212g_cumsum), noexp2(\u2212g_cumsum). Thelatterdecaysfromearlierposition tolast.",
+    "state_output": "state usesexp2(g_last), outputquery usesexp2(g_cumsum); negative fullcum canunderflow/flush and castsBF16 canlosevery smallvalues.",
+    "recurrence": "Hnext=H*D*(I\u2212beta*k*kT)+beta*v*kT, Ddiag\u2208[exp(\u22125),1], normalized||k||<=1,beta\u2208[0,1]; homogeneous operator norm<=1. No true-recurrence strong-gate explosion follows."
+  },
+  "hypothesis_limits": [
+    "Source log2 expressions/paddingmask relationships do not prove generatedISA or observed kernel values.",
+    "Numerical underflow/WMMA rounding/triangular solve precision remain possible causes of path differences, not located fullinverse overflow or measured model causality.",
+    "Ideal controls are intended arguments beforeBF16 rawgate rounding. Actualachievedranges must be read from measured recurrence reports."
+  ],
+  "source_evidence": {
+    "kernels/ops/attention/fla/kda.py": {
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+      "functions": {
+        "_recompute_w_u_fwd_kernel": {
+          "line": 520,
+          "end_line": 637,
+          "function_sha256": "45741199507a0bfcdb64d84d04490a51c4c265b8d434a0dc96dea938d232d06a",
+          "relevant_expressions": [
+            {
+              "line": 615,
+              "source": "b_kb *= exp2(b_gk)"
+            },
+            {
+              "line": 624,
+              "source": "b_kg = b_k * exp2(b_gn - b_gk)"
+            }
+          ]
+        },
+        "chunk_gla_fwd_kernel_o": {
+          "line": 761,
+          "end_line": 866,
+          "function_sha256": "bd85ba58c074536878e2074682192722e4a88be09131993046c268fcf99d6233",
+          "relevant_expressions": [
+            {
+              "line": 834,
+              "source": "b_qg = (b_q * exp2(b_g)).to(b_q.dtype)"
+            },
+            {
+              "line": 864,
+              "source": "b_A = tl.where(m_s, b_A, 0.0).to(b_v.dtype)"
+            }
+          ]
+        },
+        "kda_gate_chunk_cumsum_vector_kernel": {
+          "line": 934,
+          "end_line": 1012,
+          "function_sha256": "3ebd2aed2ad7a79e6cdf6b46fbe54d73244979e62f62181925be7c4b3a0b9ff9",
+          "relevant_expressions": [
+            {
+              "line": 951,
+              "source": "USE_LOWER_BOUND: tl.constexpr,"
+            },
+            {
+              "line": 1000,
+              "source": "if not USE_LOWER_BOUND:"
+            },
+            {
+              "line": 1001,
+              "source": "# Standard gate: -exp(A_log) * softplus(g + bias)"
+            },
+            {
+              "line": 1002,
+              "source": "b_gate = -exp(b_A) * softplus_fwd(b_s)"
+            },
+            {
+              "line": 1004,
+              "source": "# Safe gate: lower_bound * sigmoid(exp(A_log) * (g + bias))"
+            },
+            {
+              "line": 1005,
+              "source": "b_gate = lower_bound * tl.sigmoid(exp(b_A) * b_s)"
+            },
+            {
+              "line": 1008,
+              "source": "b_o = tl.cumsum(b_gate, axis=0)"
+            }
+          ]
+        },
+        "chunk_kda_fwd": {
+          "line": 1083,
+          "end_line": 1199,
+          "function_sha256": "3e8632f6385863ba3fd84e27c191fe82c495abd0315f28ee3a1a7e2bfce99978",
+          "relevant_expressions": [
+            {
+              "line": 1148,
+              "source": "_small_grid = _B * _NT_pr * _H_pr <= 256"
+            },
+            {
+              "line": 1159,
+              "source": "safe_gate=lower_bound is not None,"
+            }
+          ]
+        }
+      }
+    },
+    "kernels/ops/attention/fla/chunk_intra.py": {
+      "sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+      "functions": {
+        "chunk_kda_fwd_kernel_inter_solve_fused": {
+          "line": 47,
+          "end_line": 783,
+          "function_sha256": "f13f533232d3d080cf8aa8855e52857575f0914020d636ce2abfbdfa5d19f4c2",
+          "relevant_expressions": [
+            {
+              "line": 171,
+              "source": "b_gm0 = tl.clamp(b_g0 - b_gn0[None, :], -126.0, 126.0)"
+            },
+            {
+              "line": 172,
+              "source": "b_gq0 = tl.where(m_tc0[:, None], exp2(b_gm0), 0.0)"
+            },
+            {
+              "line": 173,
+              "source": "b_gk0 = tl.where(m_tc0[:, None], exp2(-b_gm0), 0.0)"
+            },
+            {
+              "line": 195,
+              "source": "b_gqn = tl.where(m_tc1[:, None], exp2(b_g1 - b_gn1[None, :]), 0)"
+            },
+            {
+              "line": 197,
+              "source": "b_kgt = tl.trans(b_k0 * exp2(b_gn1[None, :] - b_g0)).to(tl.bfloat16)"
+            },
+            {
+              "line": 205,
+              "source": "b_gm1_d = tl.clamp(b_gn1[None, :] - b_g1, -126.0, 126.0)"
+            },
+            {
+              "line": 206,
+              "source": "b_gk1_d = tl.where(m_tc1[:, None], exp2(b_gm1_d), 0.0)"
+            },
+            {
+              "line": 230,
+              "source": "b_gqn2 = tl.where(m_tc2[:, None], exp2(b_g2 - b_gn2[None, :]), 0)"
+            },
+            {
+              "line": 234,
+              "source": "b_kgt = tl.trans(b_k0 * exp2(b_gn2[None, :] - b_g0)).to(tl.bfloat16)"
+            },
+            {
+              "line": 238,
+              "source": "b_kgt = tl.trans(b_k1 * exp2(b_gn2[None, :] - b_g1)).to(tl.bfloat16)"
+            },
+            {
+              "line": 244,
+              "source": "b_gm2_d = tl.clamp(b_gn2[None, :] - b_g2, -126.0, 126.0)"
+            },
+            {
+              "line": 245,
+              "source": "b_gk2_d = tl.where(m_tc2[:, None], exp2(b_gm2_d), 0.0)"
+            },
+            {
+              "line": 269,
+              "source": "b_gqn3 = tl.where(m_tc3[:, None], exp2(b_g3 - b_gn3[None, :]), 0)"
+            },
+            {
+              "line": 273,
+              "source": "b_kgt = tl.trans(b_k0 * exp2(b_gn3[None, :] - b_g0)).to(tl.bfloat16)"
+            },
+            {
+              "line": 278,
+              "source": "b_kgt = tl.trans(b_k1 * exp2(b_gn3[None, :] - b_g1)).to(tl.bfloat16)"
+            },
+            {
+              "line": 283,
+              "source": "b_kgt = tl.trans(b_k2 * exp2(b_gn3[None, :] - b_g2)).to(tl.bfloat16)"
+            },
+            {
+              "line": 289,
+              "source": "b_gm3_d = tl.clamp(b_gn3[None, :] - b_g3, -126.0, 126.0)"
+            },
+            {
+              "line": 290,
+              "source": "b_gk3_d = tl.where(m_tc3[:, None], exp2(b_gm3_d), 0.0)"
+            },
+            {
+              "line": 363,
+              "source": "b_Aqk_d0 = tl.where(m_Aqk_diag, b_Aqk_d0, 0.0)"
+            },
+            {
+              "line": 364,
+              "source": "b_Akk_d0 = tl.where(m_Akk_diag, b_Akk_d0, 0.0)"
+            },
+            {
+              "line": 365,
+              "source": "b_Aqk_d1 = tl.where(m_Aqk_diag, b_Aqk_d1, 0.0)"
+            },
+            {
+              "line": 366,
+              "source": "b_Akk_d1 = tl.where(m_Akk_diag, b_Akk_d1, 0.0)"
+            },
+            {
+              "line": 367,
+              "source": "b_Aqk_d2 = tl.where(m_Aqk_diag, b_Aqk_d2, 0.0)"
+            },
+            {
+              "line": 368,
+              "source": "b_Akk_d2 = tl.where(m_Akk_diag, b_Akk_d2, 0.0)"
+            },
+            {
+              "line": 369,
+              "source": "b_Aqk_d3 = tl.where(m_Aqk_diag, b_Aqk_d3, 0.0)"
+            },
+            {
+              "line": 370,
+              "source": "b_Akk_d3 = tl.where(m_Akk_diag, b_Akk_d3, 0.0)"
+            },
+            {
+              "line": 472,
+              "source": "b_Ai00 = -tl.where(m_A, b_Ai00, 0)"
+            },
+            {
+              "line": 473,
+              "source": "b_Ai11 = -tl.where(m_A, b_Ai11, 0)"
+            },
+            {
+              "line": 474,
+              "source": "b_Ai22 = -tl.where(m_A, b_Ai22, 0)"
+            },
+            {
+              "line": 475,
+              "source": "b_Ai33 = -tl.where(m_A, b_Ai33, 0)"
+            },
+            {
+              "line": 479,
+              "source": "b_a00 = tl.where(o_i < i, b_a00, 0.0)"
+            },
+            {
+              "line": 481,
+              "source": "b_Ai00 = tl.where((o_i == i)[:, None], b_a00, b_Ai00)"
+            },
+            {
+              "line": 484,
+              "source": "b_a11 = tl.where(o_i < i - BC, b_a11, 0.0)"
+            },
+            {
+              "line": 486,
+              "source": "b_Ai11 = tl.where((o_i == i - BC)[:, None], b_a11, b_Ai11)"
+            },
+            {
+              "line": 489,
+              "source": "b_a22 = tl.where(o_i < i - 2 * BC, b_a22, 0.0)"
+            },
+            {
+              "line": 491,
+              "source": "b_Ai22 = tl.where((o_i == i - 2 * BC)[:, None], b_a22, b_Ai22)"
+            },
+            {
+              "line": 494,
+              "source": "b_a33 = tl.where(o_i < i - 3 * BC, b_a33, 0.0)"
+            },
+            {
+              "line": 496,
+              "source": "b_Ai33 = tl.where((o_i == i - 3 * BC)[:, None], b_a33, b_Ai33)"
+            },
+            {
+              "line": 637,
+              "source": "# ---- w = A_inv @ (k * beta * exp2(gk)), kg = k * exp2(gn - gk) ----"
+            },
+            {
+              "line": 685,
+              "source": "b_kb0 = (b_k0r * b_b0[:, None] * exp2(b_gk0r)).to(b_k0r.dtype)"
+            },
+            {
+              "line": 686,
+              "source": "b_kb1 = (b_k1r * b_b1r[:, None] * exp2(b_gk1r)).to(b_k1r.dtype)"
+            },
+            {
+              "line": 687,
+              "source": "b_kb2 = (b_k2r * b_b2r[:, None] * exp2(b_gk2r)).to(b_k2r.dtype)"
+            },
+            {
+              "line": 688,
+              "source": "b_kb3 = (b_k3r * b_b3r[:, None] * exp2(b_gk3r)).to(b_k3r.dtype)"
+            },
+            {
+              "line": 721,
+              "source": "b_kg0 = b_k0r * exp2(b_gn[None, :] - b_gk0r)"
+            },
+            {
+              "line": 722,
+              "source": "b_kg1 = b_k1r * exp2(b_gn[None, :] - b_gk1r)"
+            },
+            {
+              "line": 723,
+              "source": "b_kg2 = b_k2r * exp2(b_gn[None, :] - b_gk2r)"
+            },
+            {
+              "line": 724,
+              "source": "b_kg3 = b_k3r * exp2(b_gn[None, :] - b_gk3r)"
+            }
+          ]
+        },
+        "chunk_kda_fwd_kernel_intra_sub_chunk": {
+          "line": 801,
+          "end_line": 911,
+          "function_sha256": "f6deeda353e97baa1b4fd615f69216722663efa51e05ef565f841f39b44acdd1",
+          "relevant_expressions": [
+            {
+              "line": 875,
+              "source": "b_gq = tl.where(m_c[:, None], exp2(b_gm), 0.0)"
+            },
+            {
+              "line": 876,
+              "source": "b_gk = tl.where(m_c[:, None], exp2(-b_gm), 0.0)"
+            },
+            {
+              "line": 888,
+              "source": "b_Aqk = tl.where(m_Aqk, b_Aqk, 0.0)"
+            },
+            {
+              "line": 889,
+              "source": "b_Akk = tl.where(m_Akk, b_Akk, 0.0)"
+            },
+            {
+              "line": 907,
+              "source": "b_a = tl.where(o_i < i, b_a, 0.0)"
+            },
+            {
+              "line": 909,
+              "source": "b_Ai = tl.where((o_i == i)[:, None], b_a, b_Ai)"
+            }
+          ]
+        },
+        "chunk_kda_fwd_intra": {
+          "line": 914,
+          "end_line": 1057,
+          "function_sha256": "e9d3a584e92c7fb57c58870f74824854091b6260eb7d78b79645fef2fcc21314",
+          "relevant_expressions": [
+            {
+              "line": 931,
+              "source": "BC = 16"
+            }
+          ]
+        }
+      }
+    },
+    "kernels/ops/attention/fla/chunk_delta_h.py": {
+      "sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+      "functions": {
+        "chunk_gated_delta_rule_fwd_kernel_h_blockdim64": {
+          "line": 53,
+          "end_line": 348,
+          "function_sha256": "9053fc4f6baa653d9fae03d3f62c9a9508eae1855131181a6f97f3101f58a9a7",
+          "relevant_expressions": [
+            {
+              "line": 250,
+              "source": "b_v = b_v * safe_exp(b_g_last - b_g)[:, None]"
+            },
+            {
+              "line": 251,
+              "source": "b_g_last = exp(b_g_last)"
+            },
+            {
+              "line": 268,
+              "source": "b_h1 *= exp2(b_gk_last1)[None, :]"
+            },
+            {
+              "line": 270,
+              "source": "b_h1 *= exp(b_gk_last1)[None, :]"
+            },
+            {
+              "line": 279,
+              "source": "b_h2 *= exp2(b_gk_last2)[None, :]"
+            },
+            {
+              "line": 281,
+              "source": "b_h2 *= exp(b_gk_last2)[None, :]"
+            },
+            {
+              "line": 290,
+              "source": "b_h3 *= exp2(b_gk_last3)[None, :]"
+            },
+            {
+              "line": 292,
+              "source": "b_h3 *= exp(b_gk_last3)[None, :]"
+            },
+            {
+              "line": 301,
+              "source": "b_h4 *= exp2(b_gk_last4)[None, :]"
+            },
+            {
+              "line": 303,
+              "source": "b_h4 *= exp(b_gk_last4)[None, :]"
+            }
+          ]
+        }
+      }
+    },
+    "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py": {
+      "sha256": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505",
+      "functions": {
+        "fused_sigmoid_gating_delta_rule_update_kernel": {
+          "line": 11,
+          "end_line": 346,
+          "function_sha256": "c0d88b3c5623e45e3fb848c0e6287899865660c64aa8d9107fb22a3080f9781a",
+          "relevant_expressions": [
+            {
+              "line": 54,
+              "source": "USE_LOWER_BOUND: tl.constexpr,"
+            },
+            {
+              "line": 174,
+              "source": "tl.where(token_indices == step_idx, parent_idx_tokens, 0)"
+            },
+            {
+              "line": 204,
+              "source": "if USE_LOWER_BOUND:"
+            },
+            {
+              "line": 205,
+              "source": "# KDA safe gate: lower_bound * sigmoid(exp(A_log) * (a + dt_bias))"
+            },
+            {
+              "line": 206,
+              "source": "b_g = lower_bound * tl.sigmoid(tl.exp(b_A_log) * x)"
+            },
+            {
+              "line": 208,
+              "source": "# Compute g = -exp(A_log) * softplus(a + dt_bias)"
+            },
+            {
+              "line": 211,
+              "source": "softplus_x = tl.where("
+            },
+            {
+              "line": 213,
+              "source": "(1.0 / softplus_beta) * tl.log(1.0 + tl.exp(beta_x)),"
+            },
+            {
+              "line": 216,
+              "source": "b_g = -tl.exp(b_A_log) * softplus_x"
+            },
+            {
+              "line": 218,
+              "source": "# Compute beta = sigmoid(b)"
+            },
+            {
+              "line": 219,
+              "source": "b_beta = 1.0 / (1.0 + tl.exp(-b_b))"
+            },
+            {
+              "line": 291,
+              "source": "# Apply gating to hidden state: h *= exp(g)"
+            },
+            {
+              "line": 293,
+              "source": "b_h *= tl.exp(b_g[:, None])"
+            },
+            {
+              "line": 295,
+              "source": "b_h *= tl.exp(b_g)"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "numerical_equivalence": "UNASSESSED",
+  "performance_claim": false
+}
