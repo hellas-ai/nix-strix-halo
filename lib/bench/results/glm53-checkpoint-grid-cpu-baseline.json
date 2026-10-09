@@ -1,0 +1,544 @@
+{
+  "status": "PASS",
+  "runtime": "/nix/store/nvfjxp4r2vkkx0pgnwalqwjyyfy2czdy-sglang-rocm-gfx1151-0.5.20",
+  "source_inventory": {
+    "mem_cache/radix_cache.py": "150818b0a4eaa05171ca2e485698fa455608c13ee6b07f3945ac2095fa294de3",
+    "mem_cache/unified_radix_cache.py": "df8b72f0382c452d58497d3020c9f666f03ec1d6e5979ec4ea6efc3dbafc9b41",
+    "mem_cache/unified_cache/components/mamba.py": "1235889c687b8ca6fce95992e5f5ac4bb25dcaa7610f168ae21e6ffb9371d095",
+    "mem_cache/unified_cache/unified_tree_core.py": "32fc069026272c620d3fd007dc27eb311685bbe0448f96457a67a84181dabb56",
+    "managers/schedule_batch.py": "0350e6e32b31a4b4d8d6b7623166efd9a7e2d8e5487150dd2888ded366910620",
+    "configs/model_config.py": "85c36b134e3e4a39bce382d9172aa4fe4819f02996d55cbdf779846da4cfb8c8",
+    "mem_cache/unified_cache/component_type.py": "ea86556b819659c0ec14f6d774d20ec01f4577b546bd669c20f4e7a602580cac",
+    "speculative/spec_registry.py": "7a0c983c6f51b345cced1fa5848f0f30dd879509ecdce55c642fb4c2ead055cb",
+    "speculative/spec_info.py": "70b5ad7da7caa65afd07e361dd936c6a13d6093a7eabf3a57e1ed534fbf92840",
+    "mem_cache/kv_cache_builder.py": "254194c46dfa3d6981d48326169cd690a009b8c2430f4c26790e75f6018ef374"
+  },
+  "python_optimize": 0,
+  "helper_sha256": "a337520199f4b8370600954504dc106f3e62e682c9d6a73968c6265c8297e375",
+  "candidate_patch_sha256": null,
+  "gpu_initialized": false,
+  "scope": "Actual installed method bodies with synthetic CPU request/pool; interrupted at insert before persistent side effects.",
+  "candidate_applied": false,
+  "GLM_absolute_grid_required": false,
+  "cache_implementation_under_test": "UnifiedRadixCache/UnifiedTreeCore + MAMBA component",
+  "actual_run_implementation_evidence": [
+    "[2026-10-09 21:13:40 TP0] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: UnifiedTreeCore",
+    "[2026-10-09 21:13:40 TP0] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=False streaming_wrapped=False"
+  ],
+  "cases": [
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "finished_clone",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1600,
+      "tracked_depth": 1600,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1600,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "unfinished_donate",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1600,
+      "tracked_depth": 1600,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1600,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": true,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "finished_clone",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1025,
+      "tracked_depth": 1024,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1024,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": true
+    },
+    {
+      "adaptive": true,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "unfinished_donate",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1025,
+      "tracked_depth": 1024,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1024,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": true
+    },
+    {
+      "adaptive": false,
+      "branch": 1024,
+      "model_type": "glm5_next_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "finished_clone",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1025,
+      "tracked_depth": 1024,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1024,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": true
+    },
+    {
+      "adaptive": false,
+      "branch": 1024,
+      "model_type": "glm5_next_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "unfinished_donate",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1025,
+      "tracked_depth": 1024,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1024,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": true
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "qwen3_5_moe_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "finished_clone",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1600,
+      "tracked_depth": 1600,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1600,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "qwen3_5_moe_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "unfinished_donate",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1600,
+      "tracked_depth": 1600,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1600,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": null,
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "finished_clone",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1600,
+      "tracked_depth": 1600,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1600,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": null,
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "unfinished_donate",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1600,
+      "tracked_depth": 1600,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1600,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": true,
+      "synthetic_override_of_actual_hybrid_constructor": true,
+      "mode": "finished_clone",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1600,
+      "tracked_depth": 1600,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1600,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": true,
+      "synthetic_override_of_actual_hybrid_constructor": true,
+      "mode": "unfinished_donate",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1600,
+      "tracked_depth": 1600,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1600,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": true,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": true,
+      "synthetic_override_of_actual_hybrid_constructor": true,
+      "mode": "finished_clone",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1025,
+      "tracked_depth": 1024,
+      "key_len": 0,
+      "value_len": 0,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1024,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_empty_tree_insert_declines_new_state": true,
+      "key_nonempty": false,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": true,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": true,
+      "synthetic_override_of_actual_hybrid_constructor": true,
+      "mode": "unfinished_donate",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1025,
+      "tracked_depth": 1024,
+      "key_len": 0,
+      "value_len": 0,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1024,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_empty_tree_insert_declines_new_state": true,
+      "key_nonempty": false,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": 1024,
+      "model_type": "glm5_next_text",
+      "bigram": true,
+      "synthetic_override_of_actual_hybrid_constructor": true,
+      "mode": "finished_clone",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1025,
+      "tracked_depth": 1024,
+      "key_len": 0,
+      "value_len": 0,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1024,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_empty_tree_insert_declines_new_state": true,
+      "key_nonempty": false,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": 1024,
+      "model_type": "glm5_next_text",
+      "bigram": true,
+      "synthetic_override_of_actual_hybrid_constructor": true,
+      "mode": "unfinished_donate",
+      "prefix": 576,
+      "extend": 1024,
+      "marker": 1025,
+      "tracked_depth": 1024,
+      "key_len": 0,
+      "value_len": 0,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 1024,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_empty_tree_insert_declines_new_state": true,
+      "key_nonempty": false,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "finished_clone",
+      "prefix": 0,
+      "extend": 2048,
+      "marker": 2048,
+      "tracked_depth": 2048,
+      "key_len": 2048,
+      "value_len": 2048,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 2048,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": true
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": true,
+      "synthetic_override_of_actual_hybrid_constructor": true,
+      "mode": "finished_clone",
+      "prefix": 0,
+      "extend": 2048,
+      "marker": 2048,
+      "tracked_depth": 2048,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 2048,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": false,
+      "synthetic_override_of_actual_hybrid_constructor": false,
+      "mode": "unfinished_donate",
+      "prefix": 0,
+      "extend": 2048,
+      "marker": 2048,
+      "tracked_depth": 2048,
+      "key_len": 2048,
+      "value_len": 2048,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 2048,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": true
+    },
+    {
+      "adaptive": false,
+      "branch": null,
+      "model_type": "glm5_next_text",
+      "bigram": true,
+      "synthetic_override_of_actual_hybrid_constructor": true,
+      "mode": "unfinished_donate",
+      "prefix": 0,
+      "extend": 2048,
+      "marker": 2048,
+      "tracked_depth": 2048,
+      "key_len": 1024,
+      "value_len": 1024,
+      "synthetic_state_slot": [
+        100
+      ],
+      "synthetic_slot_recorded_checkpoint_depth": 2048,
+      "slot_content_recomputed_or_rebased": false,
+      "actual_new_leaf_component_commits_same_slot": true,
+      "key_nonempty": true,
+      "checkpoint_depth_matches_key": false
+    }
+  ],
+  "boundary_cases": [
+    {
+      "model_type": "qwen3_5_moe_text",
+      "adaptive": false,
+      "prefix": 576,
+      "extend": 448,
+      "branch": null,
+      "mask": false,
+      "marker": -1,
+      "depth": null
+    },
+    {
+      "model_type": null,
+      "adaptive": false,
+      "prefix": 576,
+      "extend": 448,
+      "branch": null,
+      "mask": false,
+      "marker": -1,
+      "depth": null
+    }
+  ],
+  "bigram_lookahead_controls": [
+    {
+      "state_depth": 1024,
+      "raw_tokens_without_lookahead": 1024,
+      "key_without_lookahead": 0,
+      "raw_tokens_with_lookahead": 1025,
+      "key_with_lookahead": 1024
+    },
+    {
+      "state_depth": 2048,
+      "raw_tokens_without_lookahead": 2048,
+      "key_without_lookahead": 1024,
+      "raw_tokens_with_lookahead": 2049,
+      "key_with_lookahead": 2048
+    }
+  ],
+  "actual_NEXTN_alias_and_builder": {
+    "canonical_algorithm": "EAGLE",
+    "CacheInitParams_is_eagle": true,
+    "FULL_MAMBA_UnifiedTreeCore_is_eagle": false,
+    "constructor_receipts": [
+      {
+        "params_is_eagle": false,
+        "MAMBA_component": false,
+        "actual_tree_is_eagle": false
+      },
+      {
+        "params_is_eagle": false,
+        "MAMBA_component": true,
+        "actual_tree_is_eagle": false
+      },
+      {
+        "params_is_eagle": true,
+        "MAMBA_component": false,
+        "actual_tree_is_eagle": true
+      },
+      {
+        "params_is_eagle": true,
+        "MAMBA_component": true,
+        "actual_tree_is_eagle": false
+      }
+    ]
+  },
+  "conclusion": "Actual Unified methods independently page-floor the key while retaining the same synthetic state-slot handle. GLM absolute checkpoint boundaries fix the static off-grid continuation when corrected source is required. Actual UnifiedTreeCore disables bigram keys for MAMBA, including canonical EAGLE/NEXTN; synthetic manually-enabled bigram cases do not represent this model path.",
+  "limits": [
+    "No real KDA state values are computed; synthetic slot provenance establishes metadata flow only.",
+    "Saved aggregate batch logs do not reveal per-Req prefix/extend/branch/track depth. They do not prove the actual seed took the synthetic static branchNone case.",
+    "Empty bigram key insertion is an attempted insert only: UnifiedTreeCore declines an empty key and cleanup frees the unused slot; it does not persist root state.",
+    "Bigram lookahead positive controls establish actual RadixKey semantics, not a implemented cache-path correction.",
+    "Manual bigram+MAMBA negative cases override the actual constructor; no current GLM/NEXTN bigram bug is claimed.",
+    "Adaptive absolute-depth1024 and static explicit branching-depth1024 retain matching plain key/depth in this fixture."
+  ]
+}

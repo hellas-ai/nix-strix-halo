@@ -1,0 +1,44 @@
+--- a/sglang/srt/managers/schedule_batch.py
++++ b/sglang/srt/managers/schedule_batch.py
+@@ -2902,6 +2902,14 @@
+         # Donated depth must land on the actual DCP-widened radix page, while
+         # kernel snapshots stay on the cache chunk grid.
+         checkpoint_grid = mamba_checkpoint_grid(self.tree_cache.page_size)
++        # GLM cache donation must use an absolute radix boundary even when
++        # the adaptive forward-budget policy is disabled. Tail packing can
++        # leave a continuation prefix inside a radix page.
++        absolute_checkpoint_grid = (
++            glm53_adaptive_prefill.ENABLED
++            or getattr(self.model_config.hf_text_config, "model_type", None)
++            == "glm5_next_text"
++        )
+         if glm53_adaptive_prefill.ENABLED:
+             assert checkpoint_grid == glm53_adaptive_prefill.CACHE_GRID
+             assert len(req.prefix_indices) % cache_chunk_size == 0
+@@ -2925,7 +2933,7 @@
+             return i + 1
+
+         mask = req.extend_range.length >= checkpoint_grid
+-        if glm53_adaptive_prefill.ENABLED:
++        if absolute_checkpoint_grid:
+             # Tail packing can leave a physical-page-aligned continuation
+             # prefix inside a radix page. Save a real absolute 1K boundary,
+             # including when a short forward crosses the next boundary.
+@@ -2954,7 +2962,7 @@
+                 + (req.extend_range.length // checkpoint_grid) * checkpoint_grid
+             )
+
+-            if glm53_adaptive_prefill.ENABLED:
++            if absolute_checkpoint_grid:
+                 mamba_track_seqlen_aligned = (
+                     (len(req.prefix_indices) + req.extend_range.length)
+                     // checkpoint_grid * checkpoint_grid
+@@ -2997,7 +3005,7 @@
+                     # See _force_track_h() for more details.
+                     mamba_track_seqlen = _force_track_h(req.mamba_branching_seqlen)
+                     mamba_track_seqlen_aligned = req.mamba_branching_seqlen
+-            if glm53_adaptive_prefill.ENABLED:
++            if absolute_checkpoint_grid:
+                 # This slot contains one actual final or explicit FP32 KDA
+                 # snapshot and the conv window at the same depth, not all
+                 # interior 1K boundaries of a 4K forward.
