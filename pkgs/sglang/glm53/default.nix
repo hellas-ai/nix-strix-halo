@@ -71,6 +71,7 @@
 #   0046       opt-in live-row routing metadata at HIP EP1 (SGLANG_GLM53_LIVE_ROWS=1): padded graphs refresh the
 #              capture scalar from the active width-scaled row count, preserving attention-TP local slices
 #   0047       the same live-row flag also masks padding inside NEXTN's specialized MTP draft graph
+#   0048       variable-width acceptance uses the sum of actual verify widths, including width switches
 let
   basePatches =
     let
@@ -114,6 +115,7 @@ let
       ./patches/0045-glm53-parallel-spec-final-sampling.patch
       ./patches/0046-glm53-live-graph-rows.patch
       ./patches/0047-glm53-live-mtp-draft-rows.patch
+      ./patches/0048-glm53-actual-width-metrics.patch
       ./patches/0050-glm53-runtime-prefill-cadence.patch
     ];
   };
@@ -137,6 +139,8 @@ base.overrideAttrs (old: {
       "$out/bin/sglang-python" ${./tests/spec-sampling-cpu.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
       "$out/bin/sglang-python" ${./tests/graph-live-rows-cpu.py}
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${./tests/spec-width-metrics-cpu.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${./tests/prefill-cadence-cpu.py}
   '';

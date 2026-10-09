@@ -191,4 +191,24 @@ kernel.chain_speculative_sampling_triton(pred.flatten(), index, count, torch.ten
     torch.tensor([[[.3, .1, .4, .2]]]).expand(1, 2, 4).clone(), torch.tensor([[[0., 1., 0., 0.]]]),
     1., 1., True, sampling_seed=torch.tensor([7]))
 assert int(pred[0, 0]) == 2 and int(count[0]) == 0
-print("PASS: capture devices, mixed greedy rows, HIP TP sync, NEXTN/DFlash filters, exact rejection mass, widths 1/2/4/8, parallel tiles, seed fallback")
+
+# Returned logprobs use the target logits at the committed row and token, never
+# the proposal q or the residual draw law. SGLang reports temperature-adjusted,
+# unfiltered model logprobs; target filtering changes the sampling law only.
+logprob = functions("srt/layers/logprob_processor.py", ["compute_spec_logprobs"],
+    {"torch": torch, "ScheduleBatch": object, "LogitsProcessorOutput": object,
+     "Optional": Optional,
+     "envs": SimpleNamespace(SGLANG_RETURN_ORIGINAL_LOGPROB=SimpleNamespace(get=lambda: False))})
+logits = torch.randn(8, 11)
+tokens = torch.tensor([7, 2, 5, 1, 0, 3, 9, 4])
+batch = SimpleNamespace(seq_lens=[1, 2], top_logprobs_nums=None, token_ids_logprobs=None,
+    sampling_info=SimpleNamespace(is_all_greedy=False, temperatures=torch.tensor([[1.], [.7]])))
+idx = torch.tensor([[0, 1, -1, -1], [4, 5, 6, 7]])
+out = SimpleNamespace(next_token_logits=logits)
+logprob["compute_spec_logprobs"](batch, out, tokens, accept_index=idx)
+expected = torch.log_softmax(logits / batch.sampling_info.temperatures.repeat_interleave(4, 0), -1)
+torch.testing.assert_close(out.next_token_logprobs[0, :2], expected[:2].gather(1, tokens[:2, None]).flatten())
+torch.testing.assert_close(out.next_token_logprobs[1], expected[4:].gather(1, tokens[4:, None]).flatten())
+logprob["compute_spec_logprobs"](batch, out, tokens, chain_stride=4)
+torch.testing.assert_close(out.next_token_logprobs, expected.gather(1, tokens[:, None]).view(2, 4))
+print("PASS: capture devices, mixed greedy rows, HIP TP sync, NEXTN/DFlash filters, exact rejection mass, widths 1/2/4/8, parallel tiles, seed fallback, committed target logprobs")
