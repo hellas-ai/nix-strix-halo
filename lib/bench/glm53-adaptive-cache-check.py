@@ -94,19 +94,31 @@ def analyze(plan_path, responses_path, output):
         meta = response.get("meta_info", {})
         rows = meta.get("output_token_ids_logprobs", [])
         entries = rows[0] if len(rows) == 1 else []
-        values = {int(x[1]): float(x[0]) for x in entries}
-        valid_vector = len(entries) == len(PROBES) and set(values) == set(PROBES) and all(math.isfinite(v) for v in values.values())
+        typed_entries = isinstance(entries, list) and all(
+            isinstance(x, list) and len(x) >= 2 and type(x[1]) is int
+            and type(x[0]) in (int, float) for x in entries
+        )
+        values = {x[1]: float(x[0]) for x in entries} if typed_entries else {}
+        valid_vector = typed_entries and len(entries) == len(PROBES) and set(values) == set(PROBES) and all(math.isfinite(v) for v in values.values())
         if not valid_vector:
             failures.append(label + ": invalid forced-token logprob vector")
         if meta.get("cached_tokens") != item["expected_cached_tokens"]:
             failures.append(label + ": unexpected cached prefix")
-        if meta.get("prompt_tokens", item["prompt_len"]) != item["prompt_len"]:
+        if meta.get("prompt_tokens") != item["prompt_len"]:
             failures.append(label + ": unexpected prompt token count")
-        if meta.get("id", item["payload"]["rid"]) != item["payload"]["rid"]:
+        if meta.get("id") != item["payload"]["rid"]:
             failures.append(label + ": response request ID mismatch")
+        output_ids = response.get("output_ids")
+        valid_output = (isinstance(output_ids, list) and len(output_ids) == 1
+                        and type(output_ids[0]) is int and 0 <= output_ids[0] < plan["vocab_size"]
+                        and type(meta.get("completion_tokens")) is int
+                        and meta.get("completion_tokens") == 1)
+        if not valid_output:
+            failures.append(label + ": expected exactly one committed output token")
         records[label] = {"prompt_sha256": item["sha256"], "cached_tokens": meta.get("cached_tokens"),
                           "valid_forced_logprob_vector": valid_vector,
-                          "forced_logprobs": values, "output_ids": response.get("output_ids"),
+                          "forced_logprobs": {k: v if math.isfinite(v) else None for k, v in values.items()},
+                          "output_ids": output_ids if valid_output else None,
                           "output_top_logprobs": meta.get("output_top_logprobs")}
         reference = item.get("compare_to")
         if reference:
@@ -215,6 +227,10 @@ def main():
     else:
         summary = run(args.plan, args.base_url, args.output, args.configuration_evidence, args.deadline_seconds)
     print(json.dumps(summary, indent=2))
+    if args.action == "analyze" and summary["structural_cache_status"] != "PASS":
+        raise SystemExit(1)
+    if args.action == "run" and (summary["error"] or summary["completed_requests"] != summary["expected_requests"]):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

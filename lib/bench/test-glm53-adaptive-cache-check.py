@@ -24,6 +24,7 @@ class AdaptiveCacheCheck(unittest.TestCase):
     def response(self, item, delta=0):
         return {"output_ids": [97], "meta_info": {
             "id": item["payload"]["rid"], "prompt_tokens": item["prompt_len"],
+            "completion_tokens": 1,
             "cached_tokens": item["expected_cached_tokens"],
             "output_token_ids_logprobs": [[[-1.0-delta, token] for token in check.PROBES]],
             "output_top_logprobs": [[[-1.0, 97]]]}}
@@ -75,6 +76,29 @@ class AdaptiveCacheCheck(unittest.TestCase):
         report = self.analyze(raw)
         self.assertEqual(report["structural_cache_status"], "FAIL")
         self.assertEqual(len(report["structural_failures"]), 2)
+
+    def test_missing_identity_counts_or_output_ids_never_pass(self):
+        for field in ["id", "prompt_tokens", "completion_tokens", "output_ids"]:
+            raw = {x["label"]: self.response(x) for x in self.plan["requests"]}
+            response = raw["long-cached-branch"]
+            if field == "output_ids":
+                del response[field]
+            else:
+                del response["meta_info"][field]
+            report = self.analyze(raw)
+            self.assertEqual(report["structural_cache_status"], "FAIL", field)
+
+    def test_two_output_tokens_or_misaligned_forced_rows_fail(self):
+        for defect in ["two_output_ids", "two_forced_rows", "bool_token_id"]:
+            raw = {x["label"]: self.response(x) for x in self.plan["requests"]}
+            response = raw["partial-cached-branch"]
+            if defect == "two_output_ids":
+                response["output_ids"] = [97, 351]
+            elif defect == "two_forced_rows":
+                response["meta_info"]["output_token_ids_logprobs"] *= 2
+            else:
+                response["meta_info"]["output_token_ids_logprobs"][0][0][1] = True
+            self.assertEqual(self.analyze(raw)["structural_cache_status"], "FAIL", defect)
 
     def test_http_ordered_seed_batch_and_complete_raw_evidence(self):
         calls = []
