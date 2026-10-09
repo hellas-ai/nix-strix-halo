@@ -7,6 +7,11 @@ these throughput numbers do not qualify decode at 128K occupied context.
 The current quality-preserving optimization work uses the official FP8
 checkpoint. Earlier AWQ measurements are retained separately below.
 
+The prepared [native NEXTN quality protocol](glm53-speculative-quality.md) adds
+exact-ID generated-prefix replay, full target vocabulary diagnostics and bounded
+temperature-1/top-p-0.95 draw checks. It explains the coverage gap in prefill-only
+NLL and the numerical controls required before claiming sampled equivalence.
+
 ## Official FP8 decode
 
 Exact FP8-to-FP16 widening and smaller batch-one tiles improve full-model
