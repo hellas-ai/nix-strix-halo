@@ -41,16 +41,17 @@ HID reports. Production PATH recovery uses a separate
 reviewed parent after the failed arm releases its lease; it does not validate
 historical failed arms.
 
-A fourth orderly reboot affected strix-4 at 00:22:37.982 Zurich on October 10
+A [fourth orderly reboot](../lib/bench/results/glm53-fourth-strix4-reboot-observation.json)
+affected strix-4 at 00:22:37.982 Zurich on October 10
 during PATH recovery v4. Its requester remains unassigned. The only recorded
 recent tool command was later than the reboot record and did not match the
 reviewed control-token classifier; this does not exclude an earlier background
 request or a route that the classifier cannot recognize.
 
-Root stopped and killed only its own birth-pinned v4 recovery helper after
+Root [stopped and killed only its own birth-pinned v4 recovery helper](../lib/bench/results/glm53-production-path-recovery-v4-cancelled.json) after
 independently verifying its nine completed owned-process cleanup pairs and
 absence of remaining descendants. V4 is `INVALIDATED_INTERRUPTED`; its final
-chat, idle and snapshot checks did not finish. A fresh v5 recovery subsequently
+chat, idle and snapshot checks did not finish. A [fresh v5 recovery](../lib/bench/results/glm53-production-path-recovery-v5.json) subsequently
 passed exact chat42, strict final idle, unchanged boots on all four hosts,
 production service checks, preserved benign drop-ins, and all thirteen owned
 cleanup checks. Recovery establishes current production health and does not
