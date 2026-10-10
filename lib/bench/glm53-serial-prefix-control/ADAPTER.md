@@ -37,6 +37,27 @@ settings, every installed source pin on all four hosts, private ExecStart and
 actual mapped packaged PM4 library paths. Mapping proves loaded libraries;
 it does **not** prove that retained PM4 replay was the backend used.
 
+The immutable quality snapshot has exactly21 fields. The adapter validates
+every field by its domain before persistence: nullable integer, boolean,
+path/version string, nonnegative finite numeric value or fixed speculative
+algorithm enum. Pinned0.5.20 startup metadata has exactly `load_weight`,
+`kv_cache_allocation`, `scheduler_e2e`, `cuda_graph` and `tokenizer_e2e`.
+Both startup `cuda_graph` and scheduler memory `graph` contain exactly the six
+source phases: prefill, decode, target_verify, draft_prefill, draft_decode
+and draft_extend. Each memory row has exactly weight, kvcache,
+startup_available, token_capacity, token_capacity_swa and graph. Numerical
+values are finite and nonnegative; capacities are integers. Unknown fields
+and phase names fail closed. Before/after equality still includes this
+metadata, as well as scheduler identity and all source/settings readbacks.
+
+The producer CPU fixture executes actual pinned function bodies and the
+immutable snapshot, with graph helper imports connected to their actual pure
+producer functions. Only manager readbacks, JSON serialization, HTTP and SSH
+results are modeled. It runs the actual configuration method, compiles all16
+generated query sources and projects their modeled results at both wire
+boundaries. This catches the structured-startup mismatch that handwritten
+server-info mocks missed; it does not prove a live endpoint or model result.
+
 Each local command blocks at an exec gate until its PID/birth/session/boot
 receipt is fsynced. A dedicated subreaper discovers escaped/adopted children;
 the leader stays unreaped with WNOWAIT through cleanup on success and failure.

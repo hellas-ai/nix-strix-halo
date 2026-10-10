@@ -31,7 +31,7 @@ def qualify():
     reviewed = json.loads(binding.read_text()); prepare.binding_valid(reviewed)
     suites = {}
     for name, count in (('test-driver.py', 10), ('test-geometry.py', 12), ('test-parent.py', 6),
-                        ('test-adapter.py', 21), ('test-wire-two-hop.py', 14)):
+                        ('test-adapter.py', 21), ('test-wire-two-hop.py', 14), ('test-server-info.py', 12)):
         result = subprocess.run([sys.executable, '-B', str(HERE / name)], capture_output=True, timeout=30)
         raw = result.stdout + result.stderr
         if result.returncode != 0 or re.findall(rb'Ran ([0-9]+) tests?', raw) != [str(count).encode()] or not raw.rstrip().endswith(b'OK'):
@@ -40,7 +40,10 @@ def qualify():
                         'captured_output_sha256': hashlib.sha256(raw).hexdigest()}
     files = {name: sha(HERE / name) for name in (*prepare.SOURCES, 'pending-binding.json')}
     policy = driver.source_plan(prepare.ORIGIN); policy.pop('inputs')
-    return {'schema': 'GLM53_SERIAL_CONCRETE_ADAPTER_SOURCE_CPU_V3', 'status': 'PASS_63_CPU_TESTS_SOURCE_ONLY',
+    producer = load('serial_pinned_producer_fixture_source', HERE / 'test-server-info.py')
+    for name, digest in producer.SOURCE_PINS.items():
+        if sha(producer.SOURCE / name) != digest: raise ValueError('PRODUCER_SOURCE_PIN')
+    return {'schema': 'GLM53_SERIAL_CONCRETE_ADAPTER_SOURCE_CPU_V4', 'status': 'PASS_75_CPU_TESTS_SOURCE_ONLY',
         'source_files': files, 'cpu_suites': suites, 'prospective_fixed_policy': policy,
         'runtime_only_binding': {'path': str(binding), 'sha256': sha(binding), 'binding_valid': True,
             'private_adapter_bundle_prepared': False, 'live_adapter_approval_implied': False},
@@ -52,6 +55,19 @@ def qualify():
         'bridge_dependencies': {'bundle_path': str(prepare.BRIDGE), 'bundle_sha256': sha(prepare.BRIDGE / 'bundle.json'),
             'helper_files': {n: sha(prepare.BRIDGE / 'src/lib/bench' / n) for n in prepare.HELPERS},
             'guard_files': {n: sha(prepare.BRIDGE / 'guards' / n) for n in ('glm_arm.sh', 'glm_rank.sh', 'CLUSTER_NOTES.md')}},
+        'actual_server_producer_fixture': {'runtime': str(producer.RUNTIME),
+            'source_sha256': producer.SOURCE_PINS, 'immutable_fixture_bundle': str(producer.BUNDLE),
+            'manifest_sha256': producer.MANIFEST_SHA, 'snapshot_fields': 21, 'startup_fields': 5,
+            'graph_phases': 6, 'memory_fields': 6,
+            'actual_function_bodies': ['build_scheduler_startup_time', 'aggregate_scheduler_startup_times',
+                'build_engine_startup_time', 'merge_graph_memory_usage', 'build_memory_usage', 'server_info'],
+            'mocked_edges': ['Two pure graph helper package imports bound to actual pure producer',
+                'Tokenizer manager readbacks and server args resolved_dict',
+                'msgspec serialization represented by deepcopy for JSON primitives',
+                'HTTP callback and all16 SSH query results; generated query code compiled only'],
+            'old_failure_stdout_bytes': 144,
+            'old_failure_stdout_sha256': '9cf1b5dcf467d5e47f5b535cd1cd0f9fc72e9e503e248db39ec237d59c9cc839',
+            'sealed_v2_requalified': False},
         'private_ownership_origin': {n: sha(HERE.parent / 'glm53-metadata-parent' / n)
                                    for n in ('owned-process.py', 'owned-query.py')},
         'ownership_deltas': ['PID-fd signal additionally checks boot', 'Only collector worker inherits the actual EX FD',
@@ -75,6 +91,10 @@ def qualify():
             'Complete raw or complete sanitized forms only; partial/unknown schemas and bool/int coercion rejected',
             'Changed source/context/query pins and post-node frame mutations still attempt independent query cleanup',
             'Pinned Python3.13 no-B import with bytecode environment absent creates no wire cache; historical source negative does',
+            'Pinned actual structured startup/memory producers through actual server_info and immutable quality.snapshot',
+            'Actual Adapter._configuration with16 mocked queries and two wire projections accepts exact21-field closure',
+            'Exact startup5/graph6/memory6 schemas reject missing/unknown/type/bool/nonfinite/negative values',
+            'Immutable v2 server validator and exact144-byte redacted failure reproduced; old archive unchanged',
             'Complete schema-checked synthetic archive above256KiB, checked transfer/loss rejection',
             'Actual local fake install/remove child failures retain independent restoration attempts'],
         'adapter_runtime_bundle_frozen': False, 'live_actions': False, 'GPU_initialized': False,

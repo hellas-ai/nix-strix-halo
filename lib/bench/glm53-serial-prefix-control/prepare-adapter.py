@@ -23,6 +23,7 @@ HELPERS = ('glm53-quality-arm.py', 'glm53-numeric-control-arm.py', 'glm53-forced
 SOURCES = ('driver.py', 'geometry.py', 'parent.py', 'transport.py', 'node-query.py', 'wire.py',
            'ownership.py', 'owned.py', 'prepare-adapter.py', 'README.md', 'ADAPTER.md',
            'test-driver.py', 'test-geometry.py', 'test-parent.py', 'test-adapter.py', 'test-wire-two-hop.py',
+           'test-server-info.py',
            'qualify-adapter.py')
 
 

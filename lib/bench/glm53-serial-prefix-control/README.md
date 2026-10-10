@@ -137,12 +137,25 @@ override. The separate `test-adapter.py` exercises actual local owned CPU
 children, cleanup certificates, strict transport and concrete reset/chat
 contracts. `test-wire-two-hop.py` exercises the actual node/controller callbacks
 with CPU-only query children, complete raw/sanitized schemas, failure cleanup,
-and no-bytecode import ordering. `qualify-adapter.py --out FRESH.json` runs all63 checks and verifies
+and no-bytecode import ordering. `test-server-info.py` executes the pinned
+runtime's pure startup/memory producers and actual `/server_info` function
+body, then the immutable snapshot and actual adapter configuration method
+with HTTP/SSH mocked. Its `producer_fixture()` is reusable in configuration
+mock reviews; `immutable_snapshot(info)` applies the pinned whitelist.
+`qualify-adapter.py --out FRESH.json` runs all75 checks and verifies
 the existing reviewed runtime-only binding locally without preparing a private
-bundle. Its current receipt is `results/concrete-adapter-cpu-v3.json`; v1/v2
+bundle. Its current receipt is `results/concrete-adapter-cpu-v4.json`; v1/v2/v3
 remain historical evidence. The frozen v1 live control is invalid and has no
 numeric or geometry collection: its mapping frame was rejected by a second
 projection requiring a raw field that the first projection removed.
+The frozen v2 live control is also invalid, with no numeric or geometry
+collection. Its server validator expected a scalar/string `startup_time`,
+but pinned0.5.20 emits a five-field dictionary containing a six-phase graph
+duration dictionary. The new fixture reproduces its exact144-byte redacted
+failure and keeps both frozen bundles unchanged. Startup and memory values
+now have exact typed schemas; unknown fields, booleans as numbers, negative
+durations and nonfinite values fail closed. These CPU results qualify the
+prospective source contract only.
 Synthetic responses and traces do not qualify fleet execution, sampler
 transparency, state bytes, model behavior or GPU timing. Concrete frozen bundle
 binding, independent root review and execution qualification remain required.

@@ -5,6 +5,7 @@ import fcntl
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -462,23 +463,57 @@ print(json.dumps(dict(source_pins_match=True,runtime=CONFIG['runtime'],hostname=
 
 
 def server_safe(value):
-    # Fixed source q/quality whitelist is independently typed before persistence.
-    strings = {'model_path', 'version', 'startup_time', 'speculative_draft_model_path'}
-    result = {}
-    for key, v in value.items():
-        if key == 'scheduler_memory_usage':
-            check(type(v) is list and len(v) <= 4, 'SERVER_MEMORY_TYPE')
-            for r in v:
-                check(type(r) is dict and set(r) == {'graph', 'kvcache', 'startup_available', 'token_capacity', 'token_capacity_swa', 'weight'}, 'SERVER_MEMORY_KEYS')
-                check(type(r['graph']) is dict and set(r['graph']) == {'decode', 'draft_decode', 'draft_extend', 'draft_prefill', 'prefill', 'target_verify'}, 'SERVER_GRAPH_MEMORY_KEYS')
-                check(all(x is None or type(x) in (int, float) for k, x in r.items() if k != 'graph')
-                    and all(type(x) in (int, float) for x in r['graph'].values()), 'SERVER_MEMORY_SCALARS')
-        elif key in strings:
-            check(v is None or (type(v) is str and len(v) <= 256 and re.fullmatch('[A-Za-z0-9_./:+ -]+', v))
-                or (key == 'startup_time' and type(v) in (int, float)), 'SERVER_STRING_TYPE')
-        else: check(v is None or type(v) in (bool, int, float), 'SERVER_SCALAR_TYPE')
-        result[key] = v
-    return result
+    # Exact immutable quality.snapshot closure, independently typed before
+    # persistence. Pinned0.5.20 publishes structured startup durations.
+    strings = {'model_path', 'version', 'speculative_draft_model_path'}
+    integers = {'context_length', 'max_running_requests', 'max_total_tokens', 'max_total_num_tokens',
+        'chunked_prefill_size', 'tp_size', 'nnodes', 'speculative_num_steps', 'speculative_num_draft_tokens',
+        'prefill_decode_interval', 'launch_prefill_decode_interval'}
+    booleans = {'speculative_use_rejection_sampling', 'disable_overlap_schedule', 'enable_mixed_chunk'}
+    keys = strings | integers | booleans | {'speculative_algorithm', 'mem_fraction_static',
+        'startup_time', 'scheduler_memory_usage'}
+    check(type(value) is dict and set(value) == keys, 'SERVER_SNAPSHOT_KEYS')
+    phases = {'decode', 'draft_decode', 'draft_extend', 'draft_prefill', 'prefill', 'target_verify'}
+
+    def number(v):
+        return (type(v) is int and v >= 0) or (type(v) is float and math.isfinite(v) and v >= 0)
+
+    def graph(v):
+        check(type(v) is dict and set(v) == phases, 'SERVER_GRAPH_KEYS')
+        check(all(number(x) for x in v.values()), 'SERVER_GRAPH_SCALARS')
+
+    for key in strings:
+        v = value[key]
+        check(v is None or (type(v) is str and 0 < len(v) <= 256
+            and re.fullmatch('[A-Za-z0-9_./:+ -]+', v)), 'SERVER_STRING_TYPE')
+    for key in integers:
+        v = value[key]
+        check(v is None or (type(v) is int and v >= 0), 'SERVER_INTEGER_TYPE')
+    for key in booleans:
+        check(value[key] is None or type(value[key]) is bool, 'SERVER_BOOLEAN_TYPE')
+    check(value['mem_fraction_static'] is None or number(value['mem_fraction_static']), 'SERVER_FRACTION_TYPE')
+    # Builtin source enums and the reserved NEXTN alias; plugins require a new
+    # reviewed schema rather than permitting arbitrary strings into the archive.
+    algorithm = value['speculative_algorithm']
+    check(algorithm is None or (type(algorithm) is str and algorithm in (
+        'NONE', 'NEXTN', 'DFLASH', 'UNO', 'DSPARK', 'EAGLE', 'EAGLE3', 'FROZEN_KV_MTP', 'STANDALONE', 'NGRAM')),
+        'SERVER_SPECULATIVE_ALGORITHM')
+    startup = value['startup_time']
+    check(type(startup) is dict and set(startup) == {'load_weight', 'kv_cache_allocation',
+        'scheduler_e2e', 'cuda_graph', 'tokenizer_e2e'}, 'SERVER_STARTUP_KEYS')
+    check(all(number(v) for k, v in startup.items() if k != 'cuda_graph'), 'SERVER_STARTUP_SCALARS')
+    graph(startup['cuda_graph'])
+    memory = value['scheduler_memory_usage']
+    check(type(memory) is list and 0 < len(memory) <= 4, 'SERVER_MEMORY_TYPE')
+    for row in memory:
+        check(type(row) is dict and set(row) == {'graph', 'kvcache', 'startup_available',
+            'token_capacity', 'token_capacity_swa', 'weight'}, 'SERVER_MEMORY_KEYS')
+        graph(row['graph'])
+        check(all(number(row[k]) for k in ('weight', 'kvcache', 'startup_available')), 'SERVER_MEMORY_SCALARS')
+        check(type(row['token_capacity']) is int and row['token_capacity'] >= 0
+            and (row['token_capacity_swa'] is None or (type(row['token_capacity_swa']) is int
+                and row['token_capacity_swa'] >= 0)), 'SERVER_MEMORY_CAPACITY_TYPE')
+    return dict(value)
 
 
 def journal_archive_source(bundle, scheduler, boot, archive, expected_rids):
