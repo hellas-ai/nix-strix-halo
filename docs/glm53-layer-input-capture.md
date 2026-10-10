@@ -171,3 +171,67 @@ can therefore be added declaratively to that consumer's existing package
 patch list without rebasing these hunks. This is a local file comparison,
 not a loaded-runtime or fleet attestation; the MSAR dependency is a separate
 variable. No package build has been run for this diagnostic.
+
+## Prepared actual-model collection
+
+Root subsequently built the diagnostic declaratively and staged its closure on
+all four ranks. The derivative uses runtime
+`/nix/store/0qbajpwva5yjqrbxw0gbcsds10zwnn8d-sglang-rocm-gfx1151-0.5.20`
+and launcher `/nix/store/kvrcicfar7r068ckpanx2zbjashsbv28-glm53-serve`.
+Its local plan verifies all15 installed capture/context source hashes and binds
+the completed staging result `37b954c42e8c5d36bfa61b72a107f1a5994d0a67eec7c8b184f234469b39837e`.
+That historical staging receipt does not replace the arm's current idle and
+production snapshot guards. This collection has not been executed here.
+
+```sh
+python3 -B lib/bench/test-glm53-layer-input-capture-arm.py
+python3 -B lib/bench/glm53-layer-input-capture-arm.py
+/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B \
+  lib/bench/glm53-layer-input-capture-supervisor.py
+```
+
+All three commands are CPU/local-only. After review, root can add `--run` to
+the supervisor command. This reuses the existing session supervisor's actual
+EX lease, durable pre-exec owner, inherited descriptor, WNOWAIT cleanup and
+finally lease closure. One static lane gets3600 seconds, including the existing
+720/900/360/600-second startup/measurement/removal/health bounds plus bounded
+archive collection. The parent execute body changes only by one setup call;
+restoration removes99 and returns to the current declarative production unit.
+
+The exact original36 requests,28 HTTP calls, NORMAL/A/B phases, scores32/full4,
+seal `3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b`,
+forced positive-DECODE coverage and numerical floors/caps remain unchanged.
+The uniform capture environment selects only the seven exact A-scores RIDs and
+salts, covering eight rows. The prospective host observer now requires
+`before_insert` for a finished zero-depth filler and `skip_insert` for the
+unfinished zero-depth seed. The failed original observer/run is untouched.
+Reanalysis of its actual four-rank filtered logs passes this corrected observer;
+an unfinished-seed wrong-stage negative still fails.
+
+Fresh rank-owned files live below `RUN/raw-capture/rank-N`. Each owning node
+copies its two files into `RUN/captures/HOST` with90 seconds maximum, fresh
+outputs, source inode/size/mtime stability and independently hashed byte counts.
+Limits are64MiB payload and16MiB metadata per rank; source and archive copies
+together can consume640MiB shared storage. All four fetches are attempted even
+if host chronology fails. The local reader has180 seconds and checks raw
+offsets/hashes, finite flags, all3536 required identities, GPU input ID/position
+bytes, recorded request slots, query boundaries/cache indices, actual physical
+token shapes and each rank's completion marker. Field, archive and invocation
+data remain separately attributable to the source-pinned parent evidence.
+The reader does not authenticate a producer PID from file contents.
+
+`capture-localization.json` reports seed-prefix position1023 and cached-target
+position1276 as separate comparisons against their cold rows, with the first
+sampled differing stage, per-layer deltas and invocation/cache metadata.
+Matching sampled rows do not prove matching full GEMM tiles, route populations,
+KDA histories or earlier inputs. Prefix differences do not establish a cause
+of tail differences. Collection PASS means bounded finite evidence is complete;
+the original numerical assessment remains independent, including a reproduced
+packed mismatch. Instrumentation performs blocking D2H copies and may alter
+ordering/timing; this arm supplies no performance or model-quality PASS.
+
+Four focused CPU groups verify exact request/threshold identity and actual
+saved host chronology, parent/outer command binding and one-call execute delta,
+archive freshness/hash/offset/finite failures, and independently separated
+prefix/tail localization. Small constructed tensor bytes in those tests are
+explicitly CPU fixtures, never native activation evidence.
