@@ -1,0 +1,662 @@
+--- /dev/null
++++ b/sglang/srt/managers/glm53_prefill_geometry_trace.py
+@@ -0,0 +1,415 @@
++"""Bounded, readonly plain GLM geometry diagnostic; disabled by default.
++
++Only integer slot labels cross the existing result D2H completion boundary.
++No state contents, tensor addresses, prompt text, or raw request IDs are logged.
++Cache bindings describe the selected checkpoint operation, not state equality.
++"""
++from __future__ import annotations
++
++from dataclasses import dataclass, field
++import hashlib
++import json
++import logging
++import os
++import re
++import struct
++
++ENABLED = os.environ.get("SGLANG_GLM53_PREFILL_GEOMETRY_TRACE", "0") == "1"
++if ENABLED and not __debug__:
++    raise RuntimeError("GLM geometry trace requires Python assertions enabled")
++PREFIX = "glm53-serial-prefix-control-v1-"
++RID = re.compile(r"glm53-serial-prefix-control-v1-(scores|full)-(NORMAL|A|B)-(warm-[0-3]|measure-[1-3])\Z")
++MAX_REQUESTS = 42
++MAX_FORWARDS = 4096
++MAX_RECORDS = 16384
++STRIDE = 10
++logger = logging.getLogger(__name__)
++
++
++def ids_sha(ids):
++    h = hashlib.sha256()
++    for value in ids:
++        assert type(value) is int and 0 <= value < 2**31
++        h.update(struct.pack("<I", value))
++    return h.hexdigest()
++
++
++def marked(req):
++    rid = req.rid
++    if not isinstance(rid, str) or not rid.startswith(PREFIX):
++        return False
++    assert RID.fullmatch(rid), "GLM geometry RID outside fixed diagnostic namespace"
++    return True
++
++
++def request_sha(req):
++    return hashlib.sha256(req.rid.encode()).hexdigest()
++
++
++@dataclass(frozen=True)
++class Peer:
++    request_sha256: str
++    marked: bool
++    origin_sha256: str
++    origin_len: int
++    chunk_sha256: str | None
++    seq_len: int
++    prefix_len: int | None
++    extend_len: int | None
++    req_slot: int
++    checkpoint_depth: int | None
++    keep_index: int
++    track_depth_encoded: int | None
++    track_mask: bool | None
++    needs_clear: bool
++    # Views are consumed only on the forward stream, before COW/clear/model.
++    slot_refs: tuple = field(repr=False, compare=False)
++    cow_source: tuple | None = field(repr=False, compare=False)
++
++
++@dataclass(frozen=True)
++class Prepared:
++    mode: str
++    peers: tuple[Peer, ...]
++    live_M: int
++
++
++@dataclass
++class Packet:
++    event_id: int
++    epoch: int
++    rank: int
++    prepared: Prepared
++    slots_device: object
++    slots_host: object = None
++    ops_device: dict = field(default_factory=dict)
++    ops_host: dict = field(default_factory=dict)
++    executed_M: int | None = None
++    executed_bs: int | None = None
++    dispatch: str | None = None
++    completed: bool = False
++
++    def copy_to_host(self, copy):
++        assert self.slots_host is None, "Duplicate GLM geometry D2H"
++        self.slots_host = copy(self.slots_device)
++        self.ops_host = {name: copy(tensor) for name, tensor in self.ops_device.items()}
++
++
++class Ledger:
++    def __init__(self):
++        self.epoch = 0
++        self.serial = 0
++        self.chain = "0" * 64
++        self.rank = None
++        self.forward_count = 0
++        self.history = {}
++        self.pending = []
++        self.cache = {}
++        self.finished = set()
++        self.seen = set()
++        self.completed_count = 0
++        self.lifecycle_count = 0
++
++    def emit(self, kind, **fields):
++        assert self.serial < MAX_RECORDS, "GLM geometry record budget exceeded"
++        record = dict(version=1, kind=kind, serial=self.serial, epoch=self.epoch,
++                      rank=self.rank, previous_sha256=self.chain, **fields)
++        encoded = json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False)
++        assert len(encoded) <= 32768
++        self.chain = hashlib.sha256(encoded.encode()).hexdigest()
++        logger.info("GLM53_PREFILL_GEOMETRY " + encoded)
++        self.serial += 1
++
++    def flush_pending(self):
++        pending = []
++        for kind, fields, packet, row, keep_index in self.pending:
++            if packet is not None and not packet.completed:
++                pending.append((kind, fields, packet, row, keep_index))
++                continue
++            if packet is not None:
++                logical, physical = packet.slots_host.tolist()
++                offset = row * STRIDE + (0 if keep_index is None else keep_index + 1)
++                fields = dict(fields, source_event=packet.event_id,
++                              slot_logical=logical[offset], slot_physical=physical[offset])
++                assert fields["slot_logical"] > 0 and fields["slot_physical"] > 0
++                if kind == "donation":
++                    assert fields["slot_logical"] == logical[row*STRIDE+4], "Donation is not the tracked slot"
++            self.emit(kind, **fields)
++        self.pending = pending
++
++
++ledger = Ledger()
++
++
++def guard_scheduler(scheduler, batch):
++    if not ENABLED or not any(marked(req) for req in batch.reqs):
++        return
++    assert scheduler.is_generation and scheduler.enable_overlap
++    assert scheduler.ps.pp_size == 1 and scheduler.disaggregation_mode.value == "null"
++    assert not batch.forward_mode.is_split_prefill() and not batch.decoding_reqs
++    assert batch.forward_mode.is_extend() or batch.forward_mode.is_decode()
++
++
++def _peer(req, mode, seq, chunk=None, prefix=None, length=None, encoded=None, mask=None):
++    kv = req.kv
++    assert type(kv.req_pool_idx) is int and kv.req_pool_idx > 0
++    assert kv.mamba_pool_idx is not None and kv.mamba_ping_pong_track_buffer is not None
++    assert kv.mamba_ping_pong_track_buffer.numel() == 2, "Only non-lazy two-slot checkpoint pool supported"
++    assert req.extra_key is None and req.cache_salt is None, "Salted diagnostic keys unsupported"
++    source = (getattr(req, "_glm53_geometry_match", None)
++              if kv.mamba_cow_src_index is not None else None)
++    refs = (kv.mamba_pool_idx.reshape(1), kv.mamba_ping_pong_track_buffer.reshape(2),
++            kv.mamba_cow_src_index.reshape(1) if kv.mamba_cow_src_index is not None else None)
++    return Peer(request_sha(req), marked(req), ids_sha(req.origin_input_ids),
++                len(req.origin_input_ids), None if chunk is None else ids_sha(chunk),
++                int(seq), prefix, length, kv.req_pool_idx,
++                kv.mamba_last_track_seqlen, kv.mamba_last_track_idx,
++                encoded, mask, bool(kv.mamba_needs_clear), refs, source)
++
++
++def snapshot_extend(batch, chunks, seq_lens, prefix_lens, extend_lens,
++                    track_encoded, track_masks, *, enabled=None):
++    if not (ENABLED if enabled is None else enabled):
++        return None
++    if not any(marked(req) for req in batch.reqs):
++        return None
++    assert batch.spec_algorithm.is_none()
++    assert batch.model_config.hf_text_config.model_type == "glm5_next_text"
++    assert len(batch.reqs) <= 4
++    assert not batch.decoding_reqs, "Mixed prefill/decode lacks immutable CPU future-token chunks"
++    assert len(chunks) == len(seq_lens) == len(prefix_lens) == len(extend_lens) == len(batch.reqs)
++    assert len(track_encoded) == len(track_masks) == len(batch.reqs)
++    peers = []
++    for row, req in enumerate(batch.reqs):
++        assert seq_lens[row] - prefix_lens[row] == extend_lens[row] == len(chunks[row])
++        peers.append(_peer(req, "EXTEND", seq_lens[row], tuple(chunks[row]),
++                           prefix_lens[row], extend_lens[row], track_encoded[row],
++                           bool(track_masks[row])))
++    return Prepared("EXTEND", tuple(peers), sum(extend_lens))
++
++
++def start(batch, fb, runner, *, enabled=None):
++    if not (ENABLED if enabled is None else enabled):
++        return None
++    if batch is None or not any(marked(req) for req in batch.reqs):
++        return None
++    assert not runner.is_draft_worker and runner.spec_algorithm.is_none()
++    assert runner.model_config.hf_text_config.model_type == "glm5_next_text"
++    assert runner.ps.pp_size == 1 and len(batch.reqs) <= 4
++    assert batch.enable_overlap, "Trace uses the existing overlap result completion path"
++    pool = runner.req_to_token_pool
++    assert pool.mamba_ckpt_pool is None, "Int8 checkpoint slots have a different namespace"
++    assert not pool.enable_mamba_extra_buffer_lazy
++    assert pool.mamba_v2p_table is None and pool.mamba_translate_is_fusable, "Moving unified physical mappings unsupported"
++    if fb.forward_mode.is_extend():
++        assert not batch.decoding_reqs, "Mixed prefill/decode is outside this diagnostic"
++        prepared = batch.glm53_geometry_prepared
++        assert prepared is not None and prepared.mode == "EXTEND"
++        assert [p.request_sha256 for p in prepared.peers] == [request_sha(req) for req in batch.reqs]
++    else:
++        assert fb.forward_mode.is_decode()
++        assert fb.seq_lens_cpu is not None and fb.seq_lens_cpu.device.type == "cpu"
++        lengths = fb.seq_lens_cpu.tolist()
++        assert len(lengths) == len(batch.reqs)
++        assert len(batch.mamba_track_mask_cpu) == len(batch.reqs)
++        prepared = Prepared("DECODE", tuple(_peer(req, "DECODE", lengths[row],
++            encoded=lengths[row] if batch.mamba_track_mask_cpu[row] else -1,
++            mask=bool(batch.mamba_track_mask_cpu[row])) for row, req in enumerate(batch.reqs)), len(batch.reqs))
++    import torch
++    refs = []
++    mapped_active = pool.get_mamba_indices(fb.req_pool_indices)
++    for row, peer in enumerate(prepared.peers):
++        active, pingpong, cow = peer.slot_refs
++        assert active.numel() == 1 and pingpong.numel() == 2
++        encoded = fb.mamba_track_seqlens if prepared.mode == "EXTEND" else fb.seq_lens
++        assert fb.mamba_track_indices is not None and fb.mamba_track_mask is not None and encoded is not None
++        refs.extend((active, pingpong, torch.full_like(active, -1) if cow is None else cow,
++            fb.mamba_track_indices[row:row+1], mapped_active[row:row+1], fb.req_pool_indices[row:row+1],
++            fb.seq_lens[row:row+1], fb.mamba_track_mask[row:row+1].to(dtype=torch.int64),
++            encoded[row:row+1]))
++    # Readonly integer metadata snapshot on the forward stream before consumption.
++    logical = torch.cat(refs).clone()
++    physical = logical.clone()  # Guard above proves static identity mapping.
++    packet = Packet(ledger.forward_count, ledger.epoch, runner.ps.tp_rank, prepared,
++                    torch.stack((logical, physical)))
++    assert ledger.forward_count < MAX_FORWARDS
++    ledger.forward_count += 1
++    if ledger.rank is None:
++        ledger.rank = runner.ps.tp_rank
++    assert ledger.rank == runner.ps.tp_rank
++    for row, peer in enumerate(prepared.peers):
++        if peer.marked:
++            if peer.request_sha256 not in ledger.history:
++                assert peer.request_sha256 not in ledger.seen, "Diagnostic RID reused after reset"
++            ledger.seen.add(peer.request_sha256)
++            assert len(ledger.seen) <= MAX_REQUESTS
++            ledger.history.setdefault(peer.request_sha256, []).append((packet, row))
++    ledger.emit("submitted", event_id=packet.event_id, mode=prepared.mode,
++                peers=len(prepared.peers), live_M=prepared.live_M)
++    fb.glm53_geometry_packet = packet
++    return packet
++
++
++def after_padding(fb):
++    packet = fb.glm53_geometry_packet
++    if packet is None:
++        return
++    assert packet.prepared.mode == "EXTEND" and packet.executed_M is None
++    packet.executed_M = int(fb.input_ids.numel())
++    packet.executed_bs = int(fb.batch_size)
++    assert packet.executed_M >= packet.prepared.live_M
++    packet.ops_device = {
++        name: tensor.reshape(-1).clone() for name in
++        ("mamba_cow_src_indices", "mamba_cow_dst_indices", "mamba_clear_indices")
++        if (tensor := getattr(fb, name)) is not None}
++    assert all(tensor.numel() <= len(packet.prepared.peers)
++               for tensor in packet.ops_device.values()), "Deferred metadata exceeds live peer bound"
++
++
++def dispatch(fb, kind):
++    packet = fb.glm53_geometry_packet
++    if packet is not None:
++        assert packet.dispatch is None and kind in ("decode_graph", "eager", "prefill_graph")
++        packet.dispatch = kind
++
++
++def complete(result):
++    packet = result.glm53_geometry_packet
++    if packet is None:
++        return
++    assert not packet.completed and packet.slots_host is not None
++    assert packet.slots_host.device.type == "cpu"
++    assert packet.dispatch is not None
++    if packet.prepared.mode == "EXTEND":
++        assert packet.executed_M is not None and packet.executed_bs is not None
++    logical, physical = packet.slots_host.tolist()
++    assert len(logical) == len(physical) == len(packet.prepared.peers) * STRIDE
++    rows = []
++    expected_src, expected_dst, expected_clear = [], [], []
++    for row, peer in enumerate(packet.prepared.peers):
++        values = logical[row*STRIDE:row*STRIDE+STRIDE]
++        slots = values[:6]
++        assert values[6] == peer.req_slot and values[7] == peer.seq_len
++        assert values[8] == int(peer.track_mask)
++        assert values[9] == (peer.track_depth_encoded if packet.prepared.mode == "EXTEND" else peer.seq_len)
++        assert slots[4] > 0 and slots[5] == slots[0], "Request-to-active slot mapping differs"
++        if peer.track_mask and packet.prepared.mode == "EXTEND":
++            assert slots[4] == slots[peer.keep_index + 1]
++        if peer.needs_clear:
++            expected_clear.append(slots[0])
++        if slots[3] != -1:
++            expected_src.append(slots[3]); expected_dst.append(slots[0])
++        assert all(value > 0 for value in slots[:3]) and slots[3] >= -1
++        assert len(set(slots[:3])) == 3
++        if peer.cow_source is not None:
++            source_packet, source_row, keep, match_event = peer.cow_source
++            assert source_packet.completed, "COW source donation has not completed"
++            source_slots = source_packet.slots_host.tolist()[0]
++            assert slots[3] == source_slots[source_row*STRIDE+keep+1]
++        elif peer.marked:
++            assert slots[3] == -1, "COW source lacks a tracked cache donation"
++        rows.append(dict(request_sha256=peer.request_sha256, marked=peer.marked,
++            origin_sha256=peer.origin_sha256, origin_len=peer.origin_len,
++            chunk_sha256=peer.chunk_sha256, seq_len=peer.seq_len, prefix_len=peer.prefix_len,
++            extend_len=peer.extend_len, req_slot=peer.req_slot,
++            checkpoint_depth=peer.checkpoint_depth, keep_index=peer.keep_index,
++            track_depth_encoded=peer.track_depth_encoded, track_mask=peer.track_mask,
++            needs_clear=peer.needs_clear, slots_logical=slots,
++            slots_physical=physical[row*STRIDE:row*STRIDE+6],
++            cow_match_event=None if peer.cow_source is None else peer.cow_source[3]))
++    actual_ops = {name: tensor.tolist() for name, tensor in packet.ops_host.items()}
++    if packet.prepared.mode == "EXTEND":
++        for name, expected in (("mamba_cow_src_indices", expected_src),
++                               ("mamba_cow_dst_indices", expected_dst),
++                               ("mamba_clear_indices", expected_clear)):
++            assert actual_ops.get(name, []) == expected, "Deferred COW/clear differs from CPU peer snapshot"
++    packet.completed = True
++    ledger.completed_count += 1
++    ledger.emit("completed", event_id=packet.event_id, mode=packet.prepared.mode,
++                live_M=packet.prepared.live_M, executed_M=packet.executed_M,
++                executed_bs=packet.executed_bs, dispatch=packet.dispatch,
++                deferred_ops=actual_ops, peers=rows)
++    ledger.flush_pending()
++
++
++def cache_donation(req, token_ids, depth, keep_index, inserted, *, finished=False):
++    if not ENABLED or not marked(req):
++        return
++    assert depth > 0 and len(token_ids) == depth
++    assert keep_index in (0, 1)
++    digest = ids_sha(token_ids)
++    rid = request_sha(req)
++    # Use the forward that actually tracked this depth, not a newer lookahead.
++    candidates = [(packet, row) for packet, row in ledger.history.get(rid, ())
++        if packet.prepared.peers[row].track_mask
++        and (packet.prepared.peers[row].checkpoint_depth == depth
++             if packet.prepared.mode == "EXTEND"
++             else packet.prepared.peers[row].seq_len == depth)]
++    assert candidates, "Donation has no traced checkpoint-producing forward"
++    packet, row = candidates[-1]
++    donation_id = ledger.lifecycle_count
++    ledger.lifecycle_count += 1
++    fields = dict(lifecycle_id=donation_id, request_sha256=rid, prefix_sha256=digest,
++                  depth=depth, keep_index=keep_index, inserted=bool(inserted), finished=finished)
++    ledger.pending.append(("donation", fields, packet, row, keep_index))
++    if inserted:
++        ledger.cache[digest] = (packet, row, keep_index, donation_id)
++    else:
++        assert digest in ledger.cache, "Duplicate insertion has no recorded checkpoint"
++    ledger.flush_pending()
++
++
++def cache_match(req, token_ids, depth, cow):
++    if not ENABLED or req is None or not marked(req):
++        return
++    assert len(token_ids) >= depth
++    digest = ids_sha(token_ids[:depth])
++    source = None
++    if depth:
++        assert cow and digest in ledger.cache, "Matched checkpoint lacks traced donation"
++        source = ledger.cache[digest]
++    match_id = ledger.lifecycle_count
++    ledger.lifecycle_count += 1
++    req._glm53_geometry_match = None if source is None else (*source[:3], match_id)
++    fields = dict(request_sha256=request_sha(req), prefix_sha256=digest, depth=depth,
++                  cow=bool(cow), lifecycle_id=match_id,
++                  donation_id=None if source is None else source[3])
++    ledger.pending.append(("match", fields, None if source is None else source[0],
++                           0 if source is None else source[1],
++                           None if source is None else source[2]))
++    ledger.flush_pending()
++
++
++def cache_finished(req):
++    if not ENABLED or not marked(req):
++        return
++    rid = request_sha(req)
++    assert rid in ledger.history and rid not in ledger.finished
++    ledger.finished.add(rid)
++    ledger.emit("request_finished", request_sha256=rid)
++
++
++def before_reset():
++    if not ENABLED:
++        return
++    ledger.flush_pending()
++    assert not ledger.pending, "Reset would drop incomplete lifecycle records"
++    assert all(packet.completed for entries in ledger.history.values() for packet, _ in entries)
++    assert set(ledger.history) <= ledger.finished, "Reset would drop unfinished traced requests"
++
++
++def reset_completed(rank=None):
++    if not ENABLED:
++        return
++    before_reset()
++    if rank is not None:
++        assert type(rank) is int and 0 <= rank < 4
++        assert ledger.rank is None or ledger.rank == rank
++        ledger.rank = rank
++    ledger.emit("reset_completed", submitted_total=ledger.forward_count,
++                completed_total=ledger.completed_count, requests=len(ledger.history),
++                finished=len(ledger.finished), pending=0)
++    ledger.epoch += 1
++    ledger.history.clear()
++    ledger.cache.clear()
++    ledger.finished.clear()
+--- a/sglang/srt/managers/schedule_batch.py
++++ b/sglang/srt/managers/schedule_batch.py
+@@ -1,4 +1,6 @@
+ from __future__ import annotations
++
++from sglang.srt.managers import glm53_prefill_geometry_trace as glm53_geometry
+
+ from sglang.srt.dllm.config import DllmConfig
+ from sglang.srt.model_executor.forward_batch_info import ForwardBatch
+@@ -2300,6 +2302,9 @@
+     split_forward_count: int = 1
+     split_forward_batch: ForwardBatch = None
+
++    # Immutable pre-consumption geometry plus small slot views, diagnostic only.
++    glm53_geometry_prepared: Optional[object] = None
++
+     # CPU mirror of req_pool_indices; schedule-path only (used in overlap_utils,
+     # not read by ForwardBatch), stale in spec draft window
+     req_pool_indices_cpu: torch.Tensor = None  # shape: [b], int64
+@@ -2877,6 +2882,11 @@
+                 dtype=torch.int64,
+                 device=self.device,
+             )
++
++        self.glm53_geometry_prepared = glm53_geometry.snapshot_extend(
++            self, input_ids, seq_lens, prefix_lens, extend_lens,
++            mamba_track_seqlens_cpu, mamba_track_mask_cpu,
++        )
+
+         # Collect mamba init info for deferred ops on forward stream
+         if any(req.kv.holds_mamba for req in reqs):
+--- a/sglang/srt/managers/scheduler.py
++++ b/sglang/srt/managers/scheduler.py
+@@ -12,6 +12,8 @@
+ # limitations under the License.
+ # ==============================================================================
+ """A scheduler that manages a tensor parallel GPU worker."""
++
++from sglang.srt.managers import glm53_prefill_geometry_trace as glm53_geometry
+
+ import dataclasses
+ import faulthandler
+@@ -4324,6 +4326,7 @@
+         pp_proxy_tensors: Optional[PPProxyTensors] = None,
+     ) -> Union[GenerationBatchResult, EmbeddingBatchResult]:
+         """Run a batch."""
++        glm53_geometry.guard_scheduler(self, batch)
+         self.metrics_reporter.record_scheduler_active()
+         self.forward_ct += 1
+         batch.forward_iter = self.forward_ct
+@@ -5059,10 +5062,12 @@
+         if self.is_fully_idle():
+             self.cur_batch_for_debug = None
+             self.last_batch = None
++            glm53_geometry.before_reset()
+             self.tree_cache.reset()
+             self.req_to_token_pool.clear()
+             self.token_to_kv_pool_allocator.clear()
+             self.req_to_token_pool.reset_aux_cache_allocator()
++            glm53_geometry.reset_completed(self.ps.tp_rank)
+             self.grammar_manager.clear()
+             self.metrics_reporter.reset_metrics()
+
+--- a/sglang/srt/managers/scheduler_components/batch_result_processor.py
++++ b/sglang/srt/managers/scheduler_components/batch_result_processor.py
+@@ -1,4 +1,6 @@
+ from __future__ import annotations
++
++from sglang.srt.managers import glm53_prefill_geometry_trace as glm53_geometry
+
+ import logging
+ from dataclasses import dataclass
+@@ -266,6 +268,7 @@
+         if self.is_generation:
+             if result.copy_done is not None:
+                 result.copy_done.synchronize()
++            glm53_geometry.complete(result)
+             auxiliary_output_starts = self.snapshot_auxiliary_output_starts(
+                 batch, result
+             )
+@@ -929,6 +932,7 @@
+     ):
+         if result.copy_done is not None:
+             result.copy_done.synchronize()
++        glm53_geometry.complete(result)
+         auxiliary_output_starts = self.snapshot_auxiliary_output_starts(batch, result)
+         auxiliary_output = result.auxiliary_host_output
+         if result.routed_experts_output is not None:
+--- a/sglang/srt/managers/tp_worker.py
++++ b/sglang/srt/managers/tp_worker.py
+@@ -14,6 +14,8 @@
+ """A tensor parallel worker."""
+
+ from __future__ import annotations
++
++from sglang.srt.managers import glm53_prefill_geometry_trace as glm53_geometry
+
+ import logging
+ from abc import ABC, abstractmethod
+@@ -621,6 +623,8 @@
+         # Deprecated kwarg: pre-planners mark the batch themselves now.
+         forward_batch.apply_deprecated_skip_attn_backend_init(skip_attn_backend_init)
+
++        geometry_packet = glm53_geometry.start(batch, forward_batch, self.model_runner)
++
+         if self.is_dllm():
+             return self._forward_batch_generation_dllm(forward_batch, batch)
+
+@@ -636,6 +640,7 @@
+                 expert_distribution_metrics=out.expert_distribution_metrics,
+                 routed_experts_output=out.routed_experts_output,
+                 indexer_topk_output=out.indexer_topk_output,
++                glm53_geometry_packet=geometry_packet,
+             )
+
+             capture_pre_sample_logits(batch, forward_batch, logits_output)
+--- a/sglang/srt/managers/utils.py
++++ b/sglang/srt/managers/utils.py
+@@ -119,6 +119,7 @@
+     fpm_end_event: Optional[torch.cuda.Event] = None
+
+     auxiliary_host_output: Optional[HostAuxiliaryOutput] = None
++    glm53_geometry_packet: Optional[object] = None
+
+     @property
+     def has_sampled_token_ids(self) -> bool:
+@@ -192,6 +193,9 @@
+                 holder.map_device_tensors(_async_d2h)
+
+         self.copy_auxiliary_output_to_cpu()
++
++        if self.glm53_geometry_packet is not None:
++            self.glm53_geometry_packet.copy_to_host(_async_d2h)
+
+         self.copy_done.record()
+
+--- a/sglang/srt/mem_cache/mamba_radix_cache.py
++++ b/sglang/srt/mem_cache/mamba_radix_cache.py
+@@ -1,4 +1,6 @@
+ from __future__ import annotations
++
++from sglang.srt.managers import glm53_prefill_geometry_trace as glm53_geometry
+
+ """
+ Copyright 2023-2024 SGLang Team
+@@ -656,6 +658,12 @@
+                 )
+             )
+             mamba_exist = result.mamba_exist
++            if glm53_geometry.ENABLED and glm53_geometry.marked(req):
++                glm53_geometry.cache_donation(
++                    req, token_ids[:page_aligned_len], page_aligned_len,
++                    self.req_to_token_pool.get_mamba_ping_pong_keep_idx(req),
++                    not mamba_exist, finished=True,
++                )
+             if mamba_exist and self.int8_ckpt_pool is not None:
+                 # state already cached -> the int8 slot we just allocated is a duplicate
+                 self.int8_ckpt_pool.free(mamba_value)
+@@ -683,6 +691,7 @@
+                 mamba_ping_pong_track_buffer_to_keep=mamba_ping_pong_track_buffer_to_keep,
+             )
+
++        glm53_geometry.cache_finished(req)
+         self.dec_lock_ref(req.last_node)
+
+     def cache_unfinished_req(self, req: Req, chunked=False) -> None:
+@@ -776,6 +785,12 @@
+             )
+         )
+         new_prefix_len, mamba_exist = result.prefix_len, result.mamba_exist
++        if glm53_geometry.ENABLED and glm53_geometry.marked(req):
++            glm53_geometry.cache_donation(
++                req, page_aligned_token_ids, page_aligned_len,
++                self.req_to_token_pool.get_mamba_ping_pong_keep_idx(req),
++                not mamba_exist,
++            )
+         if mamba_exist:
+             self._free_mamba_value(mamba_value_donated)
+
+@@ -1216,6 +1231,9 @@
+         else:
+             value = torch.empty((0,), dtype=torch.int64, device=self.device)
+
++        glm53_geometry.cache_match(
++            req, params.key.raw_token_ids(), len(value), cow_mamba,
++        )
+         return MatchResult(
+             device_indices=value,
+             last_device_node=last_node,
+--- a/sglang/srt/model_executor/forward_batch_info.py
++++ b/sglang/srt/model_executor/forward_batch_info.py
+@@ -475,6 +475,7 @@
+
+     # === Borrowed from ScheduleBatch: host metadata (CPU lists / mirrors) ===
+     # Optional seq_lens on cpu (CPU mirror of seq_lens)
++    glm53_geometry_packet: Optional[object] = None
+     seq_lens_cpu: Optional[torch.Tensor] = None
+
+     # For logprob
+--- a/sglang/srt/model_executor/model_runner.py
++++ b/sglang/srt/model_executor/model_runner.py
+@@ -14,6 +14,8 @@
+ """ModelRunner runs the forward passes of the models."""
+
+ from __future__ import annotations
++
++from sglang.srt.managers import glm53_prefill_geometry_trace as glm53_geometry
+
+ import contextlib
+ import inspect
+@@ -1804,6 +1806,7 @@
+
+             # Replay cuda graph if applicable
+             if can_run_graph:
++                glm53_geometry.dispatch(forward_batch, "decode_graph")
+                 ret = self.decode_cuda_graph_runner.execute(
+                     forward_batch,
+                     pp_proxy_tensors=pp_proxy_tensors,
+@@ -1817,6 +1820,9 @@
+             # global_dp_buffer_len / padded token counts that graph eligibility
+             # and the collectives depend on.
+             self._prepare_eager_forward_batch(forward_batch)
++            if forward_batch.glm53_geometry_packet is not None:
++                if forward_batch.forward_mode.is_extend():
++                    glm53_geometry.after_padding(forward_batch)
+
+             # Deferred mamba COW/clear on the forward stream, before the extend
+             # dispatch below reads the pool.
+@@ -1842,6 +1848,7 @@
+                     self.prefill_cuda_graph_runner, forward_batch
+                 )
+             ):
++                glm53_geometry.dispatch(forward_batch, "prefill_graph")
+                 # Prefill cuda graph (piecewise).
+                 kwargs = self._extend_forward_kwargs(forward_batch, pp_proxy_tensors)
+                 category = (
+@@ -1858,6 +1865,7 @@
+                     )
+                 can_run_graph = True
+             else:
++                glm53_geometry.dispatch(forward_batch, "eager")
+                 # Eager: decode / extend / idle dispatched inside the runner.
+                 ret = self.eager_runner.execute(
+                     forward_batch, pp_proxy_tensors=pp_proxy_tensors
