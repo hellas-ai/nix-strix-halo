@@ -1,0 +1,42 @@
+{
+  "GPU_initialized": false,
+  "actual_CPU_metadata_cases": 5,
+  "changed_parent_methods": [
+    "lock_attested",
+    "chat42",
+    "main"
+  ],
+  "expected_cold_split_pairs": 8,
+  "expected_native_recompute_pairs": 12,
+  "expected_same_arithmetic_checkpoint_pairs": 8,
+  "fixture_prepared": false,
+  "focused_CPU_tests": 5,
+  "original_guardian_sha256": "9f9a00fc7abf33b195e5bde4cc91ae9e8ae5aa66889478ab7a2d1aefbee76d58",
+  "original_helper_sha256": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89",
+  "original_manifest_sha256": "e4201d9f5f2f9c82f388568797045c4c672dba397cb4af3b35da34ef7d4b7399",
+  "original_parent_sha256": "523779113b23c62233937e3cefc3415ca7d5b0dd627e93729ea08c8b89c8db31",
+  "parent_correspondence_diff": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-recompute-parent-correspondence-v1.diff",
+    "sha256": "16425c31a1b37648d834e91f401226d1631f50ec8814200fc0813f043c7f9367"
+  },
+  "scope": "No GPU, SSH, HTTP, staging, lease or service actions; no numerical equivalence or model promotion.",
+  "source": {
+    "lib/bench/glm53-kda-recompute-check.py": "0fc83a7bed1c165f20dd12660578b77be9c92c0cd0554e143a43aa487af860fb",
+    "lib/bench/kda-recompute-wrapper/check-metadata.py": "eb5ec1815f2dd0b61caa3d317b21b0839dcfb49b1d549efbf095c651b85a64a3",
+    "lib/bench/kda-recompute-wrapper/parent-arm.py": "489937bfb45e950a2ab9f0d28e79dd2a67ea56f6aea6c6f62f7027e5880fa228",
+    "lib/bench/results/glm53-kda-recompute-metadata-cpu-v1.json": "98f1cd2a4daef7f2cceffd3f1b546eb61071c83f6f8abb3d72f53a914a9676e3",
+    "lib/bench/results/glm53-kda-recompute-source-cpu-v1.json": "ee9ae94e904a42df02d8f870fe65f935c4754edb1efdb2e7aa59723f02bd569e",
+    "lib/bench/test-glm53-kda-recompute-check.py": "d10d7e53efae672be5513f5af583666b0229a24b1bd2f5047eeb7aa61667b213"
+  },
+  "status": "LOCAL_SOURCE_CPU_ONLY_NATIVE_UNTESTED",
+  "unchanged_parent_methods": [
+    "sha",
+    "atom",
+    "local_ownership",
+    "run_owned",
+    "run",
+    "idle",
+    "wait_idle",
+    "snapshot"
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "checks": {
+    "off": {
+      "assessment_status": "FAIL_BOUNDED_CHOSEN_ID_CHECK",
+      "comparisons": {
+        "full": {
+          "A_B_exact_excluding_rid": true,
+          "cold_minus_cached": {
+            "append-fresh": {
+              "max_abs_positive_delta": 0.0,
+              "mean_nll_delta": -0.0,
+              "positive_positions": 3,
+              "prefill_delta": 0.0
+            },
+            "long-fresh-a": {
+              "max_abs_positive_delta": 0.0,
+              "mean_nll_delta": -0.0,
+              "positive_positions": 3,
+              "prefill_delta": 0.0
+            },
+            "partial-fresh-a": {
+              "max_abs_positive_delta": 0.13481736183166504,
+              "mean_nll_delta": 0.03902712961037954,
+              "positive_positions": 3,
+              "prefill_delta": -0.007894828915596008
+            }
+          }
+        },
+        "scores": {
+          "A_B_exact_excluding_rid": true,
+          "cold_minus_cached": {
+            "append-fresh": {
+              "max_abs_positive_delta": 0.0,
+              "mean_nll_delta": -0.0,
+              "positive_positions": 31,
+              "prefill_delta": 0.0
+            },
+            "long-fresh-a": {
+              "max_abs_positive_delta": 0.0,
+              "mean_nll_delta": -0.0,
+              "positive_positions": 31,
+              "prefill_delta": 0.0
+            },
+            "partial-fresh-a": {
+              "max_abs_positive_delta": 0.09308660589158535,
+              "mean_nll_delta": 0.004781743335526346,
+              "positive_positions": 31,
+              "prefill_delta": -0.007894828915596008
+            }
+          }
+        }
+      },
+      "coverage_status": "PASS_EXACT_PER_RANK_FORCED_MODE_ID_COVERAGE",
+      "full_vector_pass": false,
+      "sampled_law_pass": false
+    },
+    "on": {
+      "assessment_status": "FAIL_BOUNDED_CHOSEN_ID_CHECK",
+      "comparisons": {
+        "full": {
+          "A_B_exact_excluding_rid": true,
+          "cold_minus_cached": {
+            "append-fresh": {
+              "max_abs_positive_delta": 0.7034549713134766,
+              "mean_nll_delta": 0.3378683725992839,
+              "positive_positions": 3,
+              "prefill_delta": 0.03136920928955078
+            },
+            "long-fresh-a": {
+              "max_abs_positive_delta": 0.0007573063485324383,
+              "mean_nll_delta": 0.00022482224449049681,
+              "positive_positions": 3,
+              "prefill_delta": -2.860862878151238e-06
+            },
+            "partial-fresh-a": {
+              "max_abs_positive_delta": 0.7893960475921631,
+              "mean_nll_delta": 0.251318300763766,
+              "positive_positions": 3,
+              "prefill_delta": -3.115646541118622e-05
+            }
+          }
+        },
+        "scores": {
+          "A_B_exact_excluding_rid": true,
+          "cold_minus_cached": {
+            "append-fresh": {
+              "max_abs_positive_delta": 1.8594279289245605,
+              "mean_nll_delta": -0.23106993921101093,
+              "positive_positions": 31,
+              "prefill_delta": 0.8126192092895508
+            },
+            "long-fresh-a": {
+              "max_abs_positive_delta": 0.0008836793422233313,
+              "mean_nll_delta": -1.074116736280332e-05,
+              "positive_positions": 31,
+              "prefill_delta": -2.860862878151238e-06
+            },
+            "partial-fresh-a": {
+              "max_abs_positive_delta": 0.0856039822101593,
+              "mean_nll_delta": -0.004658891474865677,
+              "positive_positions": 31,
+              "prefill_delta": -3.115646541118622e-05
+            }
+          }
+        }
+      },
+      "coverage_status": "PASS_EXACT_PER_RANK_FORCED_MODE_ID_COVERAGE",
+      "full_vector_pass": false,
+      "sampled_law_pass": false
+    }
+  },
+  "data_pins": {
+    "off": {
+      "A-full.json": "d3de7d70a06250c2b329d48a2e0793d58f8863bc484a8118216222d02ddca265",
+      "A-scores.json": "43c9ffb16fc05af35d8380d0e338e70f7cb57473ce68bc0090401337752d5bdb",
+      "B-full.json": "984f408f46009b46b17d62fc84882f44e4a618263b1dd6526b45412a7effbc5c",
+      "B-scores.json": "a5628483427ce38cf28575942ce61594fbb958ca14ae84fa2cdf0227fe7b82f3",
+      "assessment.json": "d769a66a71894066f49de5dc3a01f7b4f4bccbe42456f70d88826ce0975698bf",
+      "expected_env.json": "58a547bedcb9a07310133680f10d6d1d0f37b5319f86a91c3468a016c92ec46b",
+      "forced_coverage.json": "f9e5d9c9c35a63d83ce50e802f1c662e801f358537680c362296f275be80d607",
+      "plan.json": "fb49d4b47e737ddc16d47d58926517b1f798c12874620a151dd62aa7f74ca0ec",
+      "sealed-ids.json": "3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b"
+    },
+    "on": {
+      "A-full.json": "3fbf203d6cd4914b60064cb47003aa43f267f8a3e773c2aa8eabfd7a82babba0",
+      "A-scores.json": "6467220127e42db4c42406b2eca8dd180e569094066046d0ef9b9152ef1c1386",
+      "B-full.json": "8dbeb483d693548238f30687b714e1d4b6a745503c664670295d8d26f0bed638",
+      "B-scores.json": "07f5ea7179d69a6b1d06fc02d586f8d0f8807f38b7ecf5fef6e6b9c8483a39bc",
+      "assessment.json": "f779bdb363248a3be98f34628a6a66ef9ad8b1444469369c4196101017e9a9ae",
+      "expected_env.json": "3e7c3417a6dceb75ab29db3acbd3fb83a012cf99dbfe7ee8b4a045b28ee4789c",
+      "forced_coverage.json": "e424867e09a4361b307476c5c8c0a7252d5914eda3caf55a6e2141472dc4db14",
+      "plan.json": "fb49d4b47e737ddc16d47d58926517b1f798c12874620a151dd62aa7f74ca0ec",
+      "sealed-ids.json": "3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b"
+    }
+  },
+  "discriminators": [
+    {
+      "interpretation": "Aligned/standalone agree but packed differs isolates packed/off-grid construction; aligned also differs implicates more general cache/forward split; neither alone proves a copy bug.",
+      "priority": 1,
+      "proposal": "Keep exact1277prompt and sealed output IDs. Compare cold, warm from independent aligned1024seed, warm from standalone1600seed, and existing packed448+1600seed. Keep cache namespaces isolated and existing limits.",
+      "scope": "Static partial construction"
+    },
+    {
+      "interpretation": "Separates reduction-tree/split recurrence from model projection/routing. Synthetic agreement cannot alone qualify model behavior.",
+      "priority": 2,
+      "proposal": "Use same exact trained-safe-gate\u22125 QKV/beta/g/conv weights and cloned initialstate/history. Force fused versus unfused at1024/1277/539; separately compare full1024 from zero to576+448 continuation. Report state/history/output errors and finite checks without declaring arbitrary tolerance equivalence.",
+      "scope": "KDA arithmetic"
+    },
+    {
+      "interpretation": "Do not combine fusion/tile/shadow switches into one causal control.",
+      "priority": 3,
+      "proposal": "After component discriminator, use fixed reference MoE geometry for both1K/4K as a separate variable; keep BF16-shadow path unchanged initially. Actual model layer QKV/state capture is needed to assign upstream versus checkpoint provenance.",
+      "scope": "Adaptive model selector attribution"
+    }
+  ],
+  "findings": [
+    "ixij unconditional GLM absolute-grid logic corrects prior source-possible1600-state/1024-key mismatch; current source mapping depth1024 uses snapshot7 and conv relative445..447. No current GPU tensor capture proves copied contents.",
+    "Static partial failure exists even when expected KDA fusion and MoE tile selectors match. Prior corrected-static96558 hostmetadata proved depth1024 and still had partial LP discrepancy.",
+    "KDA fused recompute adds separate16-wide dot products; unfused recompute uses one64-wide dot. Selector changes floating-point reduction tree.",
+    "Adaptive append distribution changes are large; observed full rawTV up to0.19523353 static/adaptive and0.16523697 adaptivecold/cached, so low-probability forced IDs alone do not explain the failure.",
+    "Long chosen probabilities exceed0.9986 in full track; tiny selected LP differences are a weak numerical stress control. No threshold relaxation follows.",
+    "Full-vector parser labels trace/plain denote first/second inputs; in these comparisons they mean cold/cached or static/adaptive, not an independent reference path."
+  ],
+  "identity": {
+    "all_A_B_rows_exact_excluding_rid": true,
+    "all_expected_cache_counts_match": true,
+    "full_and_scores_use_distinct_sealed_output_tracks": true,
+    "same_sealed_prompt_and_output_ids_all_six_targets_both_kinds": true
+  },
+  "kind": "LOCAL_SAVED_NUMERICAL_AND_PREFILL_SOURCE_ATTRIBUTION",
+  "limits": "Saved artifacts and installed source only. No GPU, HTTP, SSH, service/lease operations or numerical/source mutation. Existing floors.002/.0005 and caps.02/.005 unchanged; no adaptive promotion or model-law claim.",
+  "observed": {
+    "actual_per_forward_geometry_and_checkpoint_copy_not_recorded": true,
+    "forced_final_EXTEND_raw_batch_size": 1,
+    "packed_filler_final_EXTEND_raw_batch_size": 2,
+    "positive_tokens_forward_mode": "DECODE",
+    "seed_final_EXTEND_raw_batch_size": 1
+  },
+  "remaining_source_possibilities": [
+    "Packed unrelated filler changes per-expert route counts and sorted-row tile positions even with the same totalM and AUTO tile selection. Causal relevance unmeasured.",
+    "Dense BF16 GEMM target row moves from0 to448; shape threshold is unchanged, but per-row arithmetic identity is not source-proven.",
+    "Under identical QKV/gates and fixed mode, FP32 chunk boundary reload and64-local gate cumsum predict recurrence split invariance. Native exactness and model input identity are separate requirements."
+  ],
+  "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "selector_geometry": {
+    "KDA_heads_per_rank": 16,
+    "activation_scales": "Per token/per128 group; packed requests do not share activation scales",
+    "adaptive_cold": {
+      "append7707": "4096+3611,unfused;MoE BM64/BK64",
+      "long7581": "4096+3485,unfused;MoE BM64/BK64",
+      "partial1277": "20 chunks,320 CTAs,unfused;MoE BM32/BK128"
+    },
+    "chunk_size": 64,
+    "dense_shadow": "MIN_M16 applies to eligible BF16 unquantized-input dense projections; all listed prefill sizes exceed16; prequantized tuples bypass shadow",
+    "fusion_CTAs_limit": 256,
+    "packed_policy": "1K if both requests queued, or if any decoder; per-forward queue chronology not captured",
+    "scope": "Source-derived expected geometry, not observed per-forward tracing",
+    "static_partial": {
+      "all_MoE_tokens_le1536": true,
+      "all_fused": true,
+      "cold": [
+        1024,
+        253
+      ],
+      "packed_initial": [
+        448,
+        576
+      ],
+      "seed_continuation": 1024,
+      "warm_tail": 253
+    },
+    "warm": {
+      "append539": "9 chunks,fused;MoE BM32/BK128",
+      "long413": "7 chunks,fused;MoE BM32/BK128",
+      "partial253": "4 chunks,fused;MoE BM32/BK128"
+    }
+  },
+  "source": {
+    "kernels/ops/attention/fla/chunk_intra.py": {
+      "line_boundaries": [
+        600,
+        618,
+        698,
+        716,
+        914,
+        1062
+      ],
+      "sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e"
+    },
+    "kernels/ops/attention/fla/kda.py": {
+      "line_boundaries": [
+        576,
+        584,
+        630,
+        637,
+        1132,
+        1162
+      ],
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb"
+    },
+    "kernels/ops/moe/fused_moe_triton_kernels.py": {
+      "line_boundaries": [
+        918,
+        955
+      ],
+      "sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded"
+    },
+    "kernels/ops/moe/glm53_moe_wmma.py": {
+      "line_boundaries": [
+        43,
+        65
+      ],
+      "sha256": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7"
+    },
+    "srt/arg_groups/glm53_adaptive_prefill.py": {
+      "line_boundaries": [
+        18,
+        32
+      ],
+      "sha256": "e0fd4c1699509dbf35faea1d6f453a10f515ee3d0fee3cc675fb7cf705209e51"
+    },
+    "srt/layers/attention/hybrid_linear_attn_backend.py": {
+      "line_boundaries": [
+        353,
+        446,
+        911,
+        963
+      ],
+      "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13"
+    },
+    "srt/layers/attention/linear/kda_backend.py": {
+      "line_boundaries": [
+        798,
+        955
+      ],
+      "sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92"
+    },
+    "srt/layers/quantization/fp8_utils.py": {
+      "line_boundaries": [
+        1274,
+        1335
+      ],
+      "sha256": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787"
+    },
+    "srt/managers/schedule_batch.py": {
+      "line_boundaries": [
+        2915,
+        3026
+      ],
+      "sha256": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa"
+    },
+    "srt/managers/scheduler.py": {
+      "line_boundaries": [
+        3868,
+        3873
+      ],
+      "sha256": "086b32124457eaf0d357b8e592e8602770dcf42d6a08641d82e38679d10ae0ea"
+    },
+    "srt/models/glm5_next.py": {
+      "line_boundaries": [
+        341,
+        359,
+        523,
+        540
+      ],
+      "sha256": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c"
+    }
+  },
+  "static_minus_adaptive": {
+    "full": {
+      "append-cached": {
+        "max_abs_positive_delta": 0.1126546859741211,
+        "mean_nll_delta": -0.024402618408203125,
+        "positive_positions": 3,
+        "prefill_delta": 0.15150928497314453
+      },
+      "append-fresh": {
+        "max_abs_positive_delta": 0.6628665924072266,
+        "mean_nll_delta": -0.362270991007487,
+        "positive_positions": 3,
+        "prefill_delta": 0.12014007568359375
+      },
+      "long-cached-branch": {
+        "max_abs_positive_delta": 0.00016161871462827548,
+        "mean_nll_delta": 8.606786286691204e-05,
+        "positive_positions": 3,
+        "prefill_delta": 5.840942321810871e-06
+      },
+      "long-fresh-a": {
+        "max_abs_positive_delta": 0.0006066092173568904,
+        "mean_nll_delta": -0.00013875438162358478,
+        "positive_positions": 3,
+        "prefill_delta": 8.70180519996211e-06
+      },
+      "partial-cached-branch": {
+        "max_abs_positive_delta": 0.4219245910644531,
+        "mean_nll_delta": 0.11257720490296681,
+        "positive_positions": 3,
+        "prefill_delta": 0.0010456554591655731
+      },
+      "partial-fresh-a": {
+        "max_abs_positive_delta": 0.23265409469604492,
+        "mean_nll_delta": -0.09971396625041962,
+        "positive_positions": 3,
+        "prefill_delta": -0.006818016991019249
+      }
+    },
+    "scores": {
+      "append-cached": {
+        "max_abs_positive_delta": 2.2840654850006104,
+        "mean_nll_delta": -0.37966310743603016,
+        "positive_positions": 31,
+        "prefill_delta": 0.8702592849731445
+      },
+      "append-fresh": {
+        "max_abs_positive_delta": 1.8092236518859863,
+        "mean_nll_delta": -0.1485931682250192,
+        "positive_positions": 31,
+        "prefill_delta": 0.05764007568359375
+      },
+      "long-cached-branch": {
+        "max_abs_positive_delta": 0.0005972526269033551,
+        "mean_nll_delta": 1.3472126591941267e-06,
+        "positive_positions": 31,
+        "prefill_delta": 5.840942321810871e-06
+      },
+      "long-fresh-a": {
+        "max_abs_positive_delta": 0.0006066092173568904,
+        "mean_nll_delta": 1.2088380021997445e-05,
+        "positive_positions": 31,
+        "prefill_delta": 8.70180519996211e-06
+      },
+      "partial-cached-branch": {
+        "max_abs_positive_delta": 0.07807549834251404,
+        "mean_nll_delta": -0.003775263916336811,
+        "positive_positions": 31,
+        "prefill_delta": 0.0010456554591655731
+      },
+      "partial-fresh-a": {
+        "max_abs_positive_delta": 0.08154250495135784,
+        "mean_nll_delta": 0.005665370894055213,
+        "positive_positions": 31,
+        "prefill_delta": -0.006818016991019249
+      }
+    }
+  },
+  "status": "QUALITY_FAIL_CAUSE_UNASSIGNED",
+  "supersedes": {
+    "correction": "Runtime path was accidentally recorded with /lib suffix; source/data pins and numbers unchanged",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/adaptive-numeric-prefill-attribution-v1.json",
+    "sha256": "2c9a78f045a9a19ad65f136e35e984af5604d88fbeb4d37bfc83d872651c53d6"
+  }
+}
