@@ -1,0 +1,435 @@
+{
+  "measurement_comparison": {
+    "status": "BOTH_WORKLOADS_COMPLETE_ON_RESTORATION_PENDING",
+    "pair_order": [
+      "OFF",
+      "ON"
+    ],
+    "cold": {
+      "prompt_tokens": [
+        114999,
+        115000
+      ],
+      "ttft_s": [
+        242.17172822309658,
+        195.1398803689517
+      ],
+      "ttft_change_percent": -19.42086642368823,
+      "prompt_tokens_per_ttft_second": [
+        474.8655049199597,
+        589.3208491394433
+      ],
+      "prompt_rate_change_percent": 24.102686557275945
+    },
+    "configuration_differences": {
+      "SGLANG_GLM53_ADAPTIVE_PREFILL": [
+        "0",
+        "1"
+      ]
+    },
+    "lanes": {
+      "off": {
+        "report_sha256": "b9715e157cd07de7634370da297af4d6bfd78b98c84d0011876d0661e8736042",
+        "measurement_source_sha256": {
+          "src/code115k.txt": "ce26cd0ab0d95b7f56f86b272a3bb80f5262f39c925c827e4271e9f7e309b5e4",
+          "src/glm53-session-check.py": "ef8b7476d70c7e9fb42a9d363bd733a1f7a7bc743ec0100041207437182f3925",
+          "src/glm53-api-check.py": "a8bbacd654559f83c9770c305cb38ab17bfbeee0c25e94d7df43801a622ea0ef"
+        },
+        "requests": 7,
+        "failed": 0,
+        "protocol_errors": 0,
+        "completion_tokens": 3007,
+        "wall_s_descriptive_only": 381.02412466402166,
+        "main_pooled_productive_event_gap_p95_s": 0.07783372793346643,
+        "main_productive_event_gap_max_s": 1.5739639909006655,
+        "parent_result": {
+          "exit": 0,
+          "adaptive": "0",
+          "failures": [],
+          "checks": {
+            "session_completed": true,
+            "same_four_boots_and_dropins": true,
+            "restored_exact42_stop": true,
+            "restored_strict_idle": true,
+            "owned_cleanup_zero": true
+          },
+          "numerical_equivalence": "UNASSESSED",
+          "fleet_exclusive": false,
+          "production_PIDs_may_change_due_to_arm_restart": true,
+          "caller_lock_required_until_return": true
+        }
+      },
+      "on": {
+        "report_sha256": "67b3d7befb6e54b52fe986b0d9d6f07a5c5e3ece6fd6b40f84767a9882412442",
+        "measurement_source_sha256": {
+          "src/code115k.txt": "ce26cd0ab0d95b7f56f86b272a3bb80f5262f39c925c827e4271e9f7e309b5e4",
+          "src/glm53-session-check.py": "ef8b7476d70c7e9fb42a9d363bd733a1f7a7bc743ec0100041207437182f3925",
+          "src/glm53-api-check.py": "a8bbacd654559f83c9770c305cb38ab17bfbeee0c25e94d7df43801a622ea0ef"
+        },
+        "requests": 7,
+        "failed": 0,
+        "protocol_errors": 0,
+        "completion_tokens": 2950,
+        "wall_s_descriptive_only": 326.50151608814485,
+        "main_pooled_productive_event_gap_p95_s": 0.07766747381538153,
+        "main_productive_event_gap_max_s": 1.745070005999878,
+        "parent_result": null
+      }
+    },
+    "per_request": [
+      {
+        "label": "r0-main-t0",
+        "prompt_tokens": [
+          114999,
+          115000
+        ],
+        "completion_tokens": [
+          13,
+          24
+        ],
+        "reasoning_tokens": [
+          1,
+          1
+        ],
+        "cached_tokens": [
+          null,
+          null
+        ],
+        "ttft_s": [
+          242.17172822309658,
+          195.1398803689517
+        ],
+        "decode_tok_s": [
+          24.065596811114364,
+          23.789881481855783
+        ],
+        "stream_gap_p95_s": [
+          0.08274370478466153,
+          0.16665624105371535
+        ],
+        "max_stream_gap_s": [
+          0.08274370478466153,
+          0.16665624105371535
+        ],
+        "finish_reason": [
+          "tool_calls",
+          "tool_calls"
+        ]
+      },
+      {
+        "label": "r0-main-t1",
+        "prompt_tokens": [
+          115056,
+          115069
+        ],
+        "completion_tokens": [
+          27,
+          28
+        ],
+        "reasoning_tokens": [
+          1,
+          1
+        ],
+        "cached_tokens": [
+          114688,
+          114688
+        ],
+        "ttft_s": [
+          1.5421706959605217,
+          1.6076327911578119
+        ],
+        "decode_tok_s": [
+          11.194706161876004,
+          23.800037686912415
+        ],
+        "stream_gap_p95_s": [
+          0.18535362696275115,
+          0.04297026596032083
+        ],
+        "max_stream_gap_s": [
+          0.18562597478739917,
+          0.04312660498544574
+        ],
+        "finish_reason": [
+          "stop",
+          "stop"
+        ]
+      },
+      {
+        "label": "r0-main-t2",
+        "prompt_tokens": [
+          117938,
+          117952
+        ],
+        "completion_tokens": [
+          691,
+          686
+        ],
+        "reasoning_tokens": [
+          149,
+          29
+        ],
+        "cached_tokens": [
+          114688,
+          114688
+        ],
+        "ttft_s": [
+          10.53216622211039,
+          6.983091241912916
+        ],
+        "decode_tok_s": [
+          8.334044195899901,
+          8.18382442529407
+        ],
+        "stream_gap_p95_s": [
+          0.23396950005553663,
+          0.23828784795477986
+        ],
+        "max_stream_gap_s": [
+          1.5739639909006655,
+          1.745070005999878
+        ],
+        "finish_reason": [
+          "stop",
+          "stop"
+        ]
+      },
+      {
+        "label": "r0-agent0",
+        "prompt_tokens": [
+          7584,
+          7585
+        ],
+        "completion_tokens": [
+          512,
+          512
+        ],
+        "reasoning_tokens": [
+          1,
+          512
+        ],
+        "cached_tokens": [
+          null,
+          null
+        ],
+        "ttft_s": [
+          22.817751182010397,
+          20.862549332901835
+        ],
+        "decode_tok_s": [
+          8.160497222490434,
+          8.207616598637332
+        ],
+        "stream_gap_p95_s": [
+          0.23457013606093824,
+          0.23828855785541236
+        ],
+        "max_stream_gap_s": [
+          1.5544495810754597,
+          1.5736807989887893
+        ],
+        "finish_reason": [
+          "length",
+          "length"
+        ]
+      },
+      {
+        "label": "r0-agent1",
+        "prompt_tokens": [
+          7584,
+          7585
+        ],
+        "completion_tokens": [
+          512,
+          512
+        ],
+        "reasoning_tokens": [
+          1,
+          333
+        ],
+        "cached_tokens": [
+          null,
+          null
+        ],
+        "ttft_s": [
+          37.36117490706965,
+          33.44771388405934
+        ],
+        "decode_tok_s": [
+          10.293467505579526,
+          10.018105267793004
+        ],
+        "stream_gap_p95_s": [
+          0.07795678707771003,
+          0.07792394096031785
+        ],
+        "max_stream_gap_s": [
+          1.5512970800045878,
+          1.5507546078879386
+        ],
+        "finish_reason": [
+          "length",
+          "length"
+        ]
+      },
+      {
+        "label": "r0-agent2",
+        "prompt_tokens": [
+          7584,
+          7585
+        ],
+        "completion_tokens": [
+          512,
+          512
+        ],
+        "reasoning_tokens": [
+          357,
+          294
+        ],
+        "cached_tokens": [
+          null,
+          null
+        ],
+        "ttft_s": [
+          49.45975776598789,
+          47.374522875994444
+        ],
+        "decode_tok_s": [
+          13.288598974504003,
+          13.3409534332521
+        ],
+        "stream_gap_p95_s": [
+          0.07777794892899692,
+          0.07761735282838345
+        ],
+        "max_stream_gap_s": [
+          0.21321559883654118,
+          0.21457587997429073
+        ],
+        "finish_reason": [
+          "length",
+          "length"
+        ]
+      },
+      {
+        "label": "r0-main-t3",
+        "prompt_tokens": [
+          121336,
+          121465
+        ],
+        "completion_tokens": [
+          740,
+          676
+        ],
+        "reasoning_tokens": [
+          30,
+          30
+        ],
+        "cached_tokens": [
+          117760,
+          117760
+        ],
+        "ttft_s": [
+          9.854492153041065,
+          8.282881073188037
+        ],
+        "decode_tok_s": [
+          23.431129844121564,
+          23.480228727424027
+        ],
+        "stream_gap_p95_s": [
+          0.04357352713122964,
+          0.04371409397572279
+        ],
+        "max_stream_gap_s": [
+          0.14414470177143812,
+          0.09955771989189088
+        ],
+        "finish_reason": [
+          "stop",
+          "stop"
+        ]
+      }
+    ],
+    "scope": "One sampled session per lane, with fresh nonces and different generated histories/output lengths. Stream gaps are productive SSE-event gaps, not exact per-token gaps. Cold prompt/TTFT includes serving overhead. Total wall is descriptive, not a causal adaptive throughput comparison. Numerical equivalence and physical roofline remain unassessed."
+  },
+  "root_final_assessment": {
+    "status": "WORKLOAD_MEASUREMENTS_COMPLETE_ON_RESTORATION_FAILED",
+    "user_confirmed_cluster_booting_during_restoration": true,
+    "supervisor": {
+      "cleanup": {
+        "aggregate": {
+          "anchor_reservation_claim": "NOT_ASSERTED",
+          "remaining_owned_descendants": [],
+          "scope": "aggregate prior birth identities and this controllers adopted children",
+          "status": "PASS"
+        },
+        "individual_children": [
+          "off-parent",
+          "on-parent"
+        ],
+        "lease_id": "216fdf72-57e5-43a0-802c-3952e0535a1f",
+        "retained_lease": {
+          "device": 41,
+          "inherited_fd": 4,
+          "inode": 114051952,
+          "same_open_description_EX": true,
+          "separate_shared_and_exclusive_opens_blocked": true
+        }
+      },
+      "completed_lanes": [
+        {
+          "adaptive": "0",
+          "child_pid": 2452254,
+          "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+          "exit": 0,
+          "label": "codex-adaptive-session-off-v1",
+          "owner_sha256": "d94887a05114fededa2b33fe82e0d585810453631d4fc314c7fe6804f812f2fb",
+          "parent_result_sha256": "cdd4c8ece806e50e94c756c9e44d7ad05cecc23a8e9a1351c70a9ac6fde95635",
+          "session_sha256": "b9715e157cd07de7634370da297af4d6bfd78b98c84d0011876d0661e8736042"
+        }
+      ],
+      "explicit_unlock_performed": false,
+      "failures": [
+        {
+          "error_sha256": "f3fc6a44fdd906aeae971897c071aecfd82a2089e0100502bea10e864f840887",
+          "phase": "lanes",
+          "type": "ValueError"
+        }
+      ],
+      "fd_closed_after_cleanup_attempts": true,
+      "fleet_exclusive": false,
+      "numerical_equivalence": "UNASSESSED",
+      "status": "FAILED_OFF_ON_SESSION"
+    },
+    "on_parent": {
+      "exit": 1,
+      "adaptive": "1",
+      "failures": [
+        {
+          "phase": "final-snapshot",
+          "error_type": "CalledProcessError"
+        },
+        {
+          "phase": "final-idle",
+          "error_type": "RuntimeError"
+        }
+      ],
+      "checks": {
+        "session_completed": true,
+        "same_four_boots_and_dropins": false,
+        "restored_exact42_stop": false,
+        "restored_strict_idle": false,
+        "owned_cleanup_zero": true
+      },
+      "numerical_equivalence": "UNASSESSED",
+      "fleet_exclusive": false,
+      "production_PIDs_may_change_due_to_arm_restart": true,
+      "caller_lock_required_until_return": true
+    },
+    "saved_comparison_sha256": "f39d888aaffca5ebab880f1b9d4c29e7befaa0817d5788694ed0a87437e5a8bc",
+    "numerical_equivalence": "UNASSESSED",
+    "physical_DRAM_utilization": "UNASSESSED",
+    "decision": "Adaptive prefill is promising for TTFT; mixed-session decode rates and stalls show no benefit. Keep experimental pending matched numerical gate."
+  }
+}
