@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh filtered capture-attempt journals; local plan, query window unbound."""
+"""Read filtered journals for the completed capture-v2 launch and restoration."""
 import argparse
 import hashlib
 import importlib.util
@@ -14,8 +14,9 @@ BASE = G / 'codex/glm53-layer-input-runtime-stage-v1.py'
 BASE_SHA = '9e2251b6f650bceff78c0a4a224b7f9a719fe5ea5a3c300c9c9140a1ce24975e'
 PREVIOUS = Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-layer-input-failure-journal-v3.py')
 PREVIOUS_SHA = '56370b8938a04b7e939c917fa2ab26eabe5bbcc9dd8e09cdee96cf1fbc9cddb3'
-# Root binds launch-owner time through final restoration after actual completion.
-SINCE, UNTIL = None, None
+# Capture-v2 launch owner mtime 1791662718.955924; terminal parent result
+# mtime 1791663342.1518424. Floor/ceil brackets the completed attempt.
+SINCE, UNTIL = 1791662718, 1791663343
 MAX_WINDOW_SECONDS = 3600
 REMOTE = r'''
 import hashlib,json,re,subprocess

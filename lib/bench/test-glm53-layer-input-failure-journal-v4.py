@@ -17,11 +17,12 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
 class Collector(unittest.TestCase):
     def test_unbound_refuses_before_controller_and_query(self):
-        with patch.object(sys,'argv',[str(FILE),'--run']),patch.object(m,'controller',side_effect=RuntimeError('must not open')):
-            with self.assertRaisesRegex(AssertionError,'NOT_BOUND'):m.main()
-        value=m.controller().plan()
-        self.assertTrue(value['window_binding_pending']);self.assertFalse(value['lease_or_child_opened'])
-        self.assertIsNone(value['copy_store_path'])
+        with patch.object(m,'SINCE',None),patch.object(m,'UNTIL',None):
+            with patch.object(sys,'argv',[str(FILE),'--run']),patch.object(m,'controller',side_effect=RuntimeError('must not open')):
+                with self.assertRaisesRegex(AssertionError,'NOT_BOUND'):m.main()
+            value=m.controller().plan()
+            self.assertTrue(value['window_binding_pending']);self.assertFalse(value['lease_or_child_opened'])
+            self.assertIsNone(value['copy_store_path'])
         with patch.object(m,'SINCE',123),patch.object(m,'UNTIL',124):m.bound_window()
         with patch.object(m,'SINCE',123),patch.object(m,'UNTIL',3724):
             with self.assertRaisesRegex(AssertionError,'INVALID_CAPTURE_WINDOW'):m.bound_window()

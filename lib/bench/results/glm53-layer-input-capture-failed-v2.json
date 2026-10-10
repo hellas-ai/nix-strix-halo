@@ -1,0 +1,333 @@
+{
+  "actual_capture_terminal_exit": 1,
+  "actual_capture_tool_session": 57555,
+  "actual_journal_terminal_exit": 0,
+  "actual_journal_tool_session": 5322,
+  "actual_outer_terminal_after_descriptor_close": true,
+  "candidate_reached_strict_idle": true,
+  "evidence_sha256": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2-supervisor/owned-zero-and-retained-lease.json": "e1ff38981fcf6fe86768597f6549c33379cbd93f3ad05faf282c30422ef6cd5e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2-supervisor/result.json": "1b727847bca9a03163a892de3ad001039c07cf88fc68a83b842f95d50e265b62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2/after.json": "03f304d6ff7c8a146feeedc5677fc2c28cf277f2209db6891eaf935944d2f84c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2/before.json": "df3fac8cdd35d62447b486f9dd144962910a517e6c7e0416cae9a02272b685db",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2/capture-plan.json": "e2567907691fc2037664dbdb1462b6fae12f88136ad803b07a4be063eff890ad",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2/idle-after-restored-chat.json": "e960a1cab9c031c9588b0708c4f771903f28b356cbc52024128a74724a791ae5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2/idle-candidate.json": "e972f8f303426a8241abb128a740011db26f65ccaa0a436203f80f89aabecd7e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2/parent-result.json": "198665d3c871ba15e5213b2be10e5046812558692d96d38189adfeb8d6af1697",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2/production-chat.json": "495a3a101cd84ef45285ab34ad8e2f546cc62552e532decb62a309bb31eb0a49",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2/source-sha256.json": "2b002361aa0355b3425f648b83e48bbd9a243e0e27e2ead0a409e9d32bf09176",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-failure-journal-v4/result.json": "2a9a10df9a990b2e8cf6a79648d4ec654ec1cf581217cf83c744edef568f1adc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-failure-journal-v4/source-plan.json": "6f5d5d060d6d4eb884618a7eb3f19d7d80d612e29aee9627575cf600bb1550bf"
+  },
+  "four_rank_exception_proof": {
+    "strix-1": {
+      "capture_frames": [
+        {
+          "attribute_errors": [],
+          "boot": "3c709408de1e4d4ea30f31c0b1fa287a",
+          "categories": [],
+          "error_classes": [],
+          "frames": [
+            {
+              "function": "prepare",
+              "line": 86,
+              "path": "/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py"
+            }
+          ],
+          "invocation": "b88177a21f84461fb8a85f1252d7c949",
+          "message_bytes": 178,
+          "message_sha256": "ee3daa726676963eb94f2df8ca580f303d4d5309546a25e609aeb648dfb7e378",
+          "pid": 729006,
+          "realtime_us": 1791662993931994,
+          "unit": "glm53-serve.service"
+        },
+        {
+          "attribute_errors": [],
+          "boot": "3c709408de1e4d4ea30f31c0b1fa287a",
+          "categories": [],
+          "error_classes": [],
+          "frames": [
+            {
+              "function": "digest",
+              "line": 24,
+              "path": "/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py"
+            }
+          ],
+          "invocation": "b88177a21f84461fb8a85f1252d7c949",
+          "message_bytes": 177,
+          "message_sha256": "84f82251ea0258a51d9148b28977fa7fb818cf56c50a28d5b9d9ea4d339a5c70",
+          "pid": 729006,
+          "realtime_us": 1791662993931994,
+          "unit": "glm53-serve.service"
+        }
+      ],
+      "exception": {
+        "attribute_errors": [],
+        "boot": "3c709408de1e4d4ea30f31c0b1fa287a",
+        "categories": [],
+        "error_classes": [
+          "TypeError"
+        ],
+        "frames": [],
+        "invocation": "b88177a21f84461fb8a85f1252d7c949",
+        "message_bytes": 56,
+        "message_sha256": "ba75016e7b87d5a1a1ae6dbe178a5b9fa668b06e84d1bae7fa950f31dbdd8555",
+        "pid": 729006,
+        "realtime_us": 1791662993931994,
+        "unit": "glm53-serve.service"
+      },
+      "exception_text_independently_hash_matched": true,
+      "journal_file": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-failure-journal-v4/failure-journal-strix-1.json",
+      "journal_sha256": "af1ae84f582e4bb1b1935649e92dd255ea0ede1daca21684cc1b0706ab065269"
+    },
+    "strix-2": {
+      "capture_frames": [
+        {
+          "attribute_errors": [],
+          "boot": "b19dca34a3e1474e8abecb937d7cdd40",
+          "categories": [],
+          "error_classes": [],
+          "frames": [
+            {
+              "function": "prepare",
+              "line": 86,
+              "path": "/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py"
+            }
+          ],
+          "invocation": "90b26b3a405e441cb19e04ef24a8bdbb",
+          "message_bytes": 178,
+          "message_sha256": "ee3daa726676963eb94f2df8ca580f303d4d5309546a25e609aeb648dfb7e378",
+          "pid": 619417,
+          "realtime_us": 1791662993930648,
+          "unit": "glm53-serve.service"
+        },
+        {
+          "attribute_errors": [],
+          "boot": "b19dca34a3e1474e8abecb937d7cdd40",
+          "categories": [],
+          "error_classes": [],
+          "frames": [
+            {
+              "function": "digest",
+              "line": 24,
+              "path": "/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py"
+            }
+          ],
+          "invocation": "90b26b3a405e441cb19e04ef24a8bdbb",
+          "message_bytes": 177,
+          "message_sha256": "84f82251ea0258a51d9148b28977fa7fb818cf56c50a28d5b9d9ea4d339a5c70",
+          "pid": 619417,
+          "realtime_us": 1791662993930648,
+          "unit": "glm53-serve.service"
+        }
+      ],
+      "exception": {
+        "attribute_errors": [],
+        "boot": "b19dca34a3e1474e8abecb937d7cdd40",
+        "categories": [],
+        "error_classes": [
+          "TypeError"
+        ],
+        "frames": [],
+        "invocation": "90b26b3a405e441cb19e04ef24a8bdbb",
+        "message_bytes": 56,
+        "message_sha256": "ba75016e7b87d5a1a1ae6dbe178a5b9fa668b06e84d1bae7fa950f31dbdd8555",
+        "pid": 619417,
+        "realtime_us": 1791662993930648,
+        "unit": "glm53-serve.service"
+      },
+      "exception_text_independently_hash_matched": true,
+      "journal_file": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-failure-journal-v4/failure-journal-strix-2.json",
+      "journal_sha256": "8a9f61bd3d5665a66627fc4130285f8c76c6451e578b69e73be8da24d97c8e0f"
+    },
+    "strix-3": {
+      "capture_frames": [
+        {
+          "attribute_errors": [],
+          "boot": "6644418adffd4404a192d4a44c98336a",
+          "categories": [],
+          "error_classes": [],
+          "frames": [
+            {
+              "function": "prepare",
+              "line": 86,
+              "path": "/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py"
+            }
+          ],
+          "invocation": "3de393554a68402ca22b319164cd73c2",
+          "message_bytes": 178,
+          "message_sha256": "ee3daa726676963eb94f2df8ca580f303d4d5309546a25e609aeb648dfb7e378",
+          "pid": 473133,
+          "realtime_us": 1791662993934387,
+          "unit": "glm53-serve.service"
+        },
+        {
+          "attribute_errors": [],
+          "boot": "6644418adffd4404a192d4a44c98336a",
+          "categories": [],
+          "error_classes": [],
+          "frames": [
+            {
+              "function": "digest",
+              "line": 24,
+              "path": "/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py"
+            }
+          ],
+          "invocation": "3de393554a68402ca22b319164cd73c2",
+          "message_bytes": 177,
+          "message_sha256": "84f82251ea0258a51d9148b28977fa7fb818cf56c50a28d5b9d9ea4d339a5c70",
+          "pid": 473133,
+          "realtime_us": 1791662993934387,
+          "unit": "glm53-serve.service"
+        }
+      ],
+      "exception": {
+        "attribute_errors": [],
+        "boot": "6644418adffd4404a192d4a44c98336a",
+        "categories": [],
+        "error_classes": [
+          "TypeError"
+        ],
+        "frames": [],
+        "invocation": "3de393554a68402ca22b319164cd73c2",
+        "message_bytes": 56,
+        "message_sha256": "ba75016e7b87d5a1a1ae6dbe178a5b9fa668b06e84d1bae7fa950f31dbdd8555",
+        "pid": 473133,
+        "realtime_us": 1791662993934387,
+        "unit": "glm53-serve.service"
+      },
+      "exception_text_independently_hash_matched": true,
+      "journal_file": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-failure-journal-v4/failure-journal-strix-3.json",
+      "journal_sha256": "e771249a69876e3b3407502b56373b1d200b831c5d23d166e776c9ebeab6401f"
+    },
+    "strix-4": {
+      "capture_frames": [
+        {
+          "attribute_errors": [],
+          "boot": "649ebe4791ad4aea89d957c20ecf3f83",
+          "categories": [],
+          "error_classes": [],
+          "frames": [
+            {
+              "function": "prepare",
+              "line": 86,
+              "path": "/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py"
+            }
+          ],
+          "invocation": "2e878a0119464e4faad97965e3de388c",
+          "message_bytes": 178,
+          "message_sha256": "ee3daa726676963eb94f2df8ca580f303d4d5309546a25e609aeb648dfb7e378",
+          "pid": 809926,
+          "realtime_us": 1791662993932962,
+          "unit": "glm53-serve.service"
+        },
+        {
+          "attribute_errors": [],
+          "boot": "649ebe4791ad4aea89d957c20ecf3f83",
+          "categories": [],
+          "error_classes": [],
+          "frames": [
+            {
+              "function": "digest",
+              "line": 24,
+              "path": "/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py"
+            }
+          ],
+          "invocation": "2e878a0119464e4faad97965e3de388c",
+          "message_bytes": 177,
+          "message_sha256": "84f82251ea0258a51d9148b28977fa7fb818cf56c50a28d5b9d9ea4d339a5c70",
+          "pid": 809926,
+          "realtime_us": 1791662993932962,
+          "unit": "glm53-serve.service"
+        }
+      ],
+      "exception": {
+        "attribute_errors": [],
+        "boot": "649ebe4791ad4aea89d957c20ecf3f83",
+        "categories": [],
+        "error_classes": [
+          "TypeError"
+        ],
+        "frames": [],
+        "invocation": "2e878a0119464e4faad97965e3de388c",
+        "message_bytes": 56,
+        "message_sha256": "ba75016e7b87d5a1a1ae6dbe178a5b9fa668b06e84d1bae7fa950f31dbdd8555",
+        "pid": 809926,
+        "realtime_us": 1791662993932962,
+        "unit": "glm53-serve.service"
+      },
+      "exception_text_independently_hash_matched": true,
+      "journal_file": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-failure-journal-v4/failure-journal-strix-4.json",
+      "journal_sha256": "82542c59cbf77c25f9e96dffbda2c982e9626453502d376252f6927cd0b40b6b"
+    }
+  },
+  "hardware_roofline": "UNASSESSED",
+  "journal_query_since": 1791662718,
+  "journal_query_until": 1791663343,
+  "journal_unchanged_four_production_identities": true,
+  "lease_retained_through_cleanup": true,
+  "model_numerical_equivalence": "UNASSESSED",
+  "model_performance": "UNASSESSED",
+  "no_activation_bytes_captured": true,
+  "owned_child_ledgers": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2": {
+      "all_remaining_owned_descendants_zero": true,
+      "children": 11,
+      "owner_cleanup_bijection": true
+    },
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v2-supervisor/owned": {
+      "all_remaining_owned_descendants_zero": true,
+      "children": 1,
+      "owner_cleanup_bijection": true
+    },
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-failure-journal-v4/owned": {
+      "all_remaining_owned_descendants_zero": true,
+      "children": 12,
+      "owner_cleanup_bijection": true
+    }
+  },
+  "parent_checks": {
+    "owned_cleanup_zero": true,
+    "restored_exact42_stop": true,
+    "restored_strict_idle": true,
+    "same_four_boots_and_dropins": true,
+    "session_completed": false
+  },
+  "production_health_exact42_stop": true,
+  "production_restart_identity": {
+    "strix-1": {
+      "birth": 1628848,
+      "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+      "dropins": [],
+      "pid": 740952
+    },
+    "strix-2": {
+      "birth": 1468139,
+      "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+      "dropins": [],
+      "pid": 635901
+    },
+    "strix-3": {
+      "birth": 1084451,
+      "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+      "dropins": [],
+      "pid": 489929
+    },
+    "strix-4": {
+      "birth": 1629329,
+      "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+      "dropins": [],
+      "pid": 826779
+    }
+  },
+  "query_window_binding": {
+    "launch_owner_mtime": 1791662718.955924,
+    "parent_terminal_result_mtime": 1791663342.1518424
+  },
+  "raw_journals_persisted": false,
+  "same_four_boots_and_empty_dropins": true,
+  "schema": "GLM53_LAYER_INPUT_CAPTURE_FAILURE_V2",
+  "seven_idle_integer_zero": true,
+  "source_failure": "Diagnostic prepare directly JSON-hashes Req.origin_input_ids, whose installed CPU representation is array.array. All four source-bound traces and exact exception hash agree. Failure precedes Writer creation.",
+  "status": "FAILED_CAPTURE_RESTORED_PRODUCTION_CAUSE_IDENTIFIED"
+}

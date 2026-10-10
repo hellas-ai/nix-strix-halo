@@ -290,7 +290,8 @@ launcher, native MSAR, MSCCL++ library and the controller Python. Sixteen owned
 commands cleaned to zero; the four production identities stayed unchanged,
 seven idle counters were zero and EX remained held until cleanup. The staged
 archive is `lib/bench/results/glm53-layer-input-runtime-stage-v2.json`.
-Actual activation capture remains pending under a fresh v2 arm.
+The subsequent v2 activation capture failed during its first request; the
+completed attempt and identified cause are recorded below.
 The v2 arm/supervisor are separate adapters over the pinned, unchanged v1
 sources. They bind runtime
 `/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20`
@@ -321,14 +322,37 @@ Python command above and `--run`; no live retry is authorized by this source
 preparation alone.
 
 The fresh `glm53-layer-input-failure-journal-v4.py` collector defaults to a
-local plan. Its launch-through-restoration epochs remain unbound; `--run`
-refuses before ownership or queries until root sets both actual times. It
+local plan. An unbound launch-through-restoration window refuses `--run`
+before ownership or queries. Root subsequently bound the completed v2
+attempt's actual launch-owner and terminal-parent timestamps. It
 reuses the stage's owned run/identity/idle/cleanup body with no closure copy,
 and saves only bounded source frames, exception/fatal classes, message hashes,
 unit/PID/boot/invocation/timestamps. Binary/null journal messages and `--all`
-are retained. Startup versus request failure and its cause remain unassigned.
+are retained.
 The journal plan checks the pinned ownership/health helpers and manifest,
 without requiring mutable producer paths in the historical build receipt;
 that receipt is only a legacy lifecycle pin, not build/runtime qualification.
 Two focused local checks exercise unbound refusal and the actual remote
 parser on binary/null/generic failures with private descriptions excluded.
+
+The v2 capture reached candidate idle, then failed during requests (actual
+outer session57555, exit1). All four bounded journals identify `prepare`
+line86 and `digest` line24 followed by the same TypeError: the installed
+`Req.origin_input_ids` is a CPU `array.array`, which direct JSON serialization
+does not support. The exact56-byte exception digest independently matches
+`ba75016e7b87d5a1a1ae6dbe178a5b9fa668b06e84d1bae7fa950f31dbdd8555`.
+This is a second diagnostic representation bug before Writer creation; no
+activation bytes were captured. `ForwardBatch.can_run_tbo` is an actual
+property in this runtime and is not the failing guard.
+
+Root's v4 journal collection completed (session5322, exit0), querying
+epochs1791662718 through1791663343. Twelve read-only owned commands cleaned
+to zero, production identities stayed unchanged and both seven-field idle
+checks passed. Capture restoration separately passed the exact42/stop chat,
+all four original boots/empty drop-ins and strict idle; its eleven parent
+commands and one outer command cleaned to zero. The exclusive descriptor
+remained held through cleanup and closed before the actual terminal return.
+The preserved failure archive is
+`lib/bench/results/glm53-layer-input-capture-failed-v2.json`. It does not
+attribute a model arithmetic, GPU, NIC or collective fault. A representation
+fix requires a fresh build, stage and v3 activation namespace.
