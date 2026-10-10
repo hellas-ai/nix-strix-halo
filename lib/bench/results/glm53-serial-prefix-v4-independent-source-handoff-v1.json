@@ -1,0 +1,66 @@
+{
+  "C4_qualified": false,
+  "NEXTN_qualified": false,
+  "approval_prepared": false,
+  "auditor_sha256": "efe0f00773e30cf30f2ad918b1e09cf93396e5807b7e05a867ce2893531857f7",
+  "candidate_to_final_added": [
+    "historical/b3-root_review_receipt.json",
+    "historical/unsealed-v4-manifest.json",
+    "proofs/candidate_preparation.json",
+    "src/freeze-reviewed-v4.py"
+  ],
+  "candidate_to_final_changed": [
+    "guards/glm_arm.sh",
+    "root_review_receipt.json"
+  ],
+  "controller_or_live_entrypoint_executed": false,
+  "exact_listed_files": 53,
+  "fleet_exclusive": false,
+  "future_cache_class_observed": false,
+  "historical_B3_class_observation_and_CPU_actual_method_proofs_bound_separately": true,
+  "live_entrypoint": {
+    "action": "run",
+    "arguments": [
+      "--bundle",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v4",
+      "--manifest-sha256",
+      "14409b4f95a1c864363da0081182119012c1f7ee422034e3fd616a9a5483ef70",
+      "--out",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-serial-prefix-control-v4",
+      "--lock-fd",
+      "9"
+    ],
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v4/src/transport.py",
+    "sha256": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+  },
+  "manifest_sha256": "14409b4f95a1c864363da0081182119012c1f7ee422034e3fd616a9a5483ef70",
+  "model_quality_pass": false,
+  "network_fleet_GPU_or_service_actions": false,
+  "numeric_policy_dataset_phases_RIDs_bounds_and_restoration_unchanged": true,
+  "numerical_control_pass": false,
+  "observer_package_default_OFF": true,
+  "old_B3_42_inventory_preserved": true,
+  "pinned_local_python": {
+    "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+  },
+  "plan_sha256": "839714402ef0db59c9118144591594855575047b3dd37edefa8ede187f818abe",
+  "planned_output_currently_absent": true,
+  "rebuilt_MSAR_ELF_byte_identity": false,
+  "rebuilt_MSAR_host_gfx1151_text_rodata_identity": true,
+  "root_freeze_sha256": "06300e497b9b27f752d247b2cde3482da54d1fac0e7d72a2ca4e1b6406c583e4",
+  "root_review_revision_scope": {
+    "revision": "21027f048c3f604e186dc1d27db83a24c27ca07b",
+    "whole_build_revision_claim": false
+  },
+  "root_review_sha256": "d6f597f80aeb9d345e14703459bdef2b11d9ee1064a2caeb6738afffa8215768",
+  "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "runtime_source_pins_checked": 21,
+  "sampled_law_pass": false,
+  "schema": "glm53-serial-prefix-v4-independent-source-handoff-v1",
+  "scope": "Exact saved-source closure/provenance and local installed pins; no new full package audit or runtime execution",
+  "serve": "/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve",
+  "status": "PASS_SAVED_SOURCE_BINDING_NO_LIVE_RUN",
+  "trace_completeness_qualified": false,
+  "unlisted_files": []
+}
