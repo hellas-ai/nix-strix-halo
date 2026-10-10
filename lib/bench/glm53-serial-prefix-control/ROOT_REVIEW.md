@@ -19,3 +19,24 @@ with HTTP and process launch forbidden.
 These receipts record local source preparation and CPU checks. They do not
 qualify live execution, numerical behavior, model quality, C4, NEXTN,
 sampling law, retained PM4 replay, state contents, or fleet exclusivity.
+
+The first bounded live attempt is **INVALID_SERIAL_CONTROL**. Candidate
+startup and all four scheduler environment checks succeeded, but the first
+mapping callback failed before numerical collection. Node projection removed
+the descriptive `scope` field; the local receiver projected the already
+sanitized record again and required that field. The [root reproduction](results/serial-control-v1-mapping-failure-root-repro.json)
+matches the saved 648-byte record hash exactly. Its SHA256 is
+`cdcaf84d1dfcee03ebbad133ae6a8a91ecef274439c6621dfa2fe77b8693bcdd`.
+The flags projection has the same two-hop contract issue. The v1 freeze and
+failed run are preserved; they do not supply geometry or numerical data.
+
+The [root final audit](results/serial-control-v1-root-final-audit.json), SHA256
+`83c6e07a6368ef95c34bdb515709118f9662ef9a591f865c91cc80ef12a2c827`,
+pins all 254 run files, 37 local owner/cleanup pairs and 13 remote query/cleanup
+pairs. All certificates report PASS and zero descendants. Production
+readiness and an independent chat both returned exactly `42` with stop;
+initial/final seven-counter idle, all four active snapshots, unchanged boots
+and benign drop-ins, and absence of99 passed. The run remains invalid despite
+successful restoration. The separate
+[independent frozen review](results/private-freeze-independent-review-v1.json)
+has SHA256 `7c9a6a3cca386b1d95782e71b53a7411a29710d2d253722a2a6f8a1e9d0e76d4`.
