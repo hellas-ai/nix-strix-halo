@@ -1,0 +1,71 @@
+{
+  "schema": "GLM53_BF16_LAYOUT_PREFILL_SOURCE_CPU_V1",
+  "status": "CPU_SOURCE_ONLY_NOT_RUN",
+  "guardian_byte_identical_to_small_M": true,
+  "parent_changed_functions": [
+    "verify_manifest"
+  ],
+  "component_unchanged_definitions": [
+    "sha",
+    "load",
+    "plain_path",
+    "fresh_output",
+    "fresh_json",
+    "run_outputs",
+    "atom",
+    "compare_bits",
+    "cpu",
+    "errors",
+    "LayoutLane",
+    "event_classes",
+    "captured_shape",
+    "main"
+  ],
+  "component_changed_definitions": [
+    "source_cpu",
+    "prepare",
+    "verify",
+    "native_cases",
+    "complete_timings",
+    "run"
+  ],
+  "source_files": {
+    "component.py": "4636b3e38dcb34aa44cc46fd70b7170b0f9c215022d40bd417fae05c0d6a4cc4",
+    "parent-arm.py": "1ad9d6a27f2e372d9b787a5908049e94c679b18a2f92ea4a8170fef149102cd5",
+    "remote-guardian.py": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549"
+  },
+  "prior_source_files": {
+    "component.py": "845fc61b2aa1c6b89daaece718540de70496f33981c21cf9e907fc33d7f1f774",
+    "parent-arm.py": "1bff32a335e49ab5e56669c35df5b608fe8bf736213d3976b1f1c5be6ee18622",
+    "remote-guardian.py": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549"
+  },
+  "default_cpu": {
+    "status": "CPU_SOURCE_AND_REFERENCE_PASS",
+    "GPU_initialized": false,
+    "GPU_run": false,
+    "source_pins": {
+      "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+      "srt/layers/linear.py": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47",
+      "srt/layers/quantization/unquant.py": "9f071f09eba9522e8d2b3e26fa0f12c0a6564da22b8062d5c8a12df9db4202bb"
+    },
+    "native_cases_required": 12,
+    "timing_groups_required": 16,
+    "timed_operation": "TORCH_MM_LAYOUT_CONTROL",
+    "layout_transform": "w.t().contiguous().t()",
+    "raw_weight_values_must_match": true,
+    "numerical_identity_is_not_asserted": true,
+    "reference": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic",
+    "largest_two_BF16_weights_bytes": 105119744,
+    "largest_FP32_weight_reference_bytes": 105119744,
+    "pressure_bytes": 268435456,
+    "native_status": "NOT_RUN",
+    "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim."
+  },
+  "GPU_initialized": false,
+  "native_run": false,
+  "frozen": false,
+  "prior_gpu_result": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-layout-v1/gpu.json",
+    "sha256": "21b8431b3ce49b6239ff5597a98ad20188a13b891c0c9e33eade184963226700"
+  }
+}
