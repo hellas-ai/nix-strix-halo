@@ -1,0 +1,202 @@
+{
+  "PMC_profiler_reset": false,
+  "actual_PM4_backend": "UNASSESSED",
+  "bindings": {
+    "HIP_ELF": null,
+    "HIP_ELF_SHA256": null,
+    "build_and_installed_CPU_receipt": null,
+    "effective_configuration": null,
+    "expected_capture_keys_per_rank": null,
+    "launcher": null,
+    "namespace": null,
+    "native_helper_deployed_path": null,
+    "owned_parent_and_outer_manifest": null,
+    "private_identity_namespace_and_target_UID_GID": null,
+    "quality_RID_salt_adapter": null,
+    "quality_dataset_and_ordinary_output_seal": null,
+    "quality_policy_manifest": null,
+    "root_reviewed_execution_adapter": null,
+    "runtime": null,
+    "source_correspondence_receipt": null,
+    "staging_receipt": null,
+    "timing_driver_and_manifest": null
+  },
+  "cohort_order": [
+    "14k-c1",
+    "14k-c4",
+    "long-c1",
+    "long-c4"
+  ],
+  "cohorts": [
+    {
+      "active_tokens_64_page_bound": 14784,
+      "expected_live_bs": 1,
+      "label": "14k-c1",
+      "prompt_tokens": [
+        14500
+      ]
+    },
+    {
+      "active_tokens_64_page_bound": 38400,
+      "expected_live_bs": 4,
+      "label": "14k-c4",
+      "prompt_tokens": [
+        14500,
+        7586,
+        7586,
+        7586
+      ]
+    },
+    {
+      "active_tokens_64_page_bound": 115264,
+      "expected_live_bs": 1,
+      "label": "long-c1",
+      "prompt_tokens": [
+        114998
+      ]
+    },
+    {
+      "active_tokens_64_page_bound": 138880,
+      "expected_live_bs": 4,
+      "label": "long-c4",
+      "prompt_tokens": [
+        114998,
+        7583,
+        7583,
+        7583
+      ]
+    }
+  ],
+  "common_environment": {
+    "GLM_CONTEXT_LENGTH": "131072",
+    "GLM_CUDA_GRAPH": "1",
+    "GLM_EXTRA_ARGS": "--prefill-decode-interval 4 --cuda-graph-bs-decode 1 2 3 4",
+    "GLM_MAX_REQUESTS": "4",
+    "GLM_MAX_TOTAL_TOKENS": "196608",
+    "GLM_MEMORY_FRACTION": "0.83",
+    "GLM_PM4": "1",
+    "GLM_PREFILL_CHUNK": "1024",
+    "GLM_RADIX_CACHE": "1",
+    "GLM_UNIT": "glm53-serve",
+    "NCCL_MAX_NCHANNELS": "4",
+    "NCCL_MIN_NCHANNELS": "4",
+    "SGLANG_DSV41_MSAR": "1",
+    "SGLANG_DSV41_MSAR_PROXY_CPU": "auto",
+    "SGLANG_GLM53_ADAPTIVE_PREFILL": "0",
+    "SGLANG_GLM53_BF16_SHADOW_MIN_M": "16",
+    "SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC": "0",
+    "SGLANG_GLM53_FORCE_DECODE_REFERENCE": "0",
+    "SGLANG_GLM53_FUSED_QKVBFG": "1",
+    "SGLANG_GLM53_GRAPH_TIMING": "1",
+    "SGLANG_GLM53_GRAPH_TIMING_EVERY": "32",
+    "SGLANG_GLM53_GRAPH_TIMING_SLOTS": "8",
+    "SGLANG_GLM53_HIP_PARALLEL_SPEC_SAMPLING": "0",
+    "SGLANG_GLM53_HIP_SPEC_SAMPLING": "1",
+    "SGLANG_GLM53_INDEXER_16K_GRAPH": "0",
+    "SGLANG_GLM53_KDA_NOSYNC": "1",
+    "SGLANG_GLM53_LAYER_INPUT_CAPTURE": "0",
+    "SGLANG_GLM53_LIVE_ROWS": "1",
+    "SGLANG_GLM53_MHC_COMBINE_NORM": "1",
+    "SGLANG_GLM53_MHC_PREFILL": "1",
+    "SGLANG_GLM53_MHC_SINGLE_PART": "1",
+    "SGLANG_GLM53_MOE_GEMV_MAX_ROWS": "16",
+    "SGLANG_GLM53_MOE_GROUPED": "1",
+    "SGLANG_GLM53_MOE_SKIP_ZERO_ROUTES": "1",
+    "SGLANG_GLM53_MOE_WMMA": "1",
+    "SGLANG_GLM53_MTP_VERIFY_WIDTHS": "4,4,2,2",
+    "SGLANG_GLM53_PHASE_CLOCK": "0",
+    "SGLANG_GLM53_PHASE_CLOCK_COHORT": "whole",
+    "SGLANG_GLM53_PHASE_CLOCK_EVERY": "64",
+    "SGLANG_GLM53_PREFILL_GEOMETRY_TRACE": "0",
+    "SGLANG_GLM53_ROUTER_GEMV": "1",
+    "SGLANG_GLM53_ROUTER_GEMV_MAX_ROWS": "32",
+    "SGLANG_GLM53_SPARSE_MLA_RDNA": "1",
+    "SGLANG_GLM53_WMMA_GEMV": "1",
+    "SGLANG_GLM53_WMMA_GEMV_MAX_ROWS": "32",
+    "SGLANG_GLM53_WMMA_GEMV_MIN_ROWS": "1",
+    "SGLANG_GLM53_WMMA_GEMV_TUNED": "1",
+    "SGLANG_GLM53_WMMA_PAD_WEIGHTS": "1",
+    "SGLANG_ROCM_TRITON_RMSNORM": "1",
+    "SPT_NOENV": "1"
+  },
+  "deadline_components_seconds": {
+    "all_node_clock_brackets": 160,
+    "all_static_quality_requests": 1200,
+    "all_timing_resets_warms_and_requests": 2400,
+    "four_all_node_identity_dropin_snapshots": 480,
+    "four_all_rank_graph_phase_harvests_and_transport": 1600,
+    "four_fixed_publication_graces": 120,
+    "four_independent_chat_checks": 240,
+    "four_independent_readiness_attempts": 2400,
+    "four_independent_remote_owned_cleanups": 360,
+    "four_independent_removals": 1440,
+    "four_lane_owned_aggregates": 480,
+    "four_private_namespace_and_launch_preparations": 720,
+    "four_startups": 2880,
+    "four_strict_idle_checks": 120,
+    "outer_owned_aggregate_and_lease_close": 120,
+    "stage_and_preflight": 720,
+    "two_fixed_sampled_law_arms": 900
+  },
+  "max_new_tokens": 256,
+  "native_load_GPU_network_fleet_lease_or_child_opened": false,
+  "no_request_retry": true,
+  "only_observer_mode_difference": "SGLANG_GLM53_PHASE_CLOCK",
+  "ordinary_EOS_incomplete_is_invalid": true,
+  "outer_seconds": 16460,
+  "perturbation": {
+    "common_committed_token_throughput_regression_limit": 0.05,
+    "drift_outcome": "INCONCLUSIVE",
+    "median_graph_event_regression_limit": 0.05,
+    "missing_coverage_outcome": "INVALID",
+    "same_mode_drift_limit": 0.05,
+    "subtract_clock_fit": false
+  },
+  "phase_cohort": "whole",
+  "phase_order": [
+    "OFF",
+    "ON",
+    "ON",
+    "OFF"
+  ],
+  "prefill_and_warm_samples_excluded": true,
+  "quality": {
+    "exact_generated_prefix_points": 12,
+    "finite_sampled_law_is_global_model_law_proof": false,
+    "full_raw_rows": 24,
+    "full_vector_acceptance_policy": null,
+    "helpers_pinned": true,
+    "incomplete_or_unstable_law_is_failure": true,
+    "old_protocol_cadence1_is_current_policy": false,
+    "prefixes_per_arm": 5,
+    "quality_RID_salt_adapter": null,
+    "required_new_cadence": 4,
+    "rounds_per_prefix": 1024,
+    "sampled_law_arms": [
+      0,
+      1
+    ],
+    "static_after_prefill": 310,
+    "static_scores": 320,
+    "thresholds": {
+      "absolute_cap": 0.02,
+      "absolute_floor": 0.002,
+      "mean_cap": 0.005,
+      "mean_floor": 0.0005
+    }
+  },
+  "raw_queried_rate_only": true,
+  "same_request_ID_source": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-requests-v1/data/requests.json",
+    "sha256": "bee754a4e36d232c985f7f406515e2d3ead465029da3f5a931daa93f0e0bc8b9"
+  },
+  "samples_required_per_cohort_rank": 2,
+  "schema": "GLM53_WHOLE_PHASE_ARM_CPU_HANDOFF_V1",
+  "status": "UNBOUND_SOURCE_HANDOFF_NOT_RUNNABLE",
+  "timing_requests_per_phase": {
+    "measured_peers": 10,
+    "native_batches": 4,
+    "sequential_warms": 10
+  },
+  "total_unique_request_RIDs": 80
+}
