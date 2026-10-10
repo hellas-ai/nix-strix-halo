@@ -1,0 +1,55 @@
+{
+  "schema": "GLM53_FP8_BLOCK_N_OFFLINE_QUALIFICATION_V1",
+  "status": "CPU_COMPILER_STRUCTURAL_AUDIT_AND5_TESTS_PASS_NATIVE_UNTESTED",
+  "live_actions": false,
+  "source_pins": {
+    "lib/bench/experiments/glm53-fp8-blockn-offline.py": "a5586f557335cdc7a867dbde9444f210b8eeede81f59a5d7e92e1dad2c8d02b1",
+    "lib/bench/experiments/audit-fp8-blockn-offline.py": "312a38dd9a230bec00ed2eaeeedda88a29284bf2983a530a2e5670618046737e",
+    "lib/bench/experiments/test-audit-fp8-blockn-offline.py": "03acd0939792ad7bd953087b9c50bcf2c2208e0e06ffaa16db3901a3dfe809e1"
+  },
+  "compile_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/compile.json",
+    "sha256": "878bbc579cc5fc74bcfb7e4f8fa65e674ddf2cc7a670fdf484fc8a346e42b31e",
+    "copied_compile_source_sha256": "a5586f557335cdc7a867dbde9444f210b8eeede81f59a5d7e92e1dad2c8d02b1"
+  },
+  "feasibility": {
+    "repository_path": "lib/bench/results/glm53-fp8-blockn-offline-feasibility.json",
+    "campaign_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-offline-feasibility-v2.json",
+    "sha256": "53ae60564425961e81ba74b1a4865aeb19858ddfa3c78203c94045542a7d523f"
+  },
+  "CPU_tests": {
+    "count": 5,
+    "status": "PASS",
+    "scope": "Actual saved IR/ISA mutation/reproducibility; no Torch/Triton imports in auditor/tests"
+  },
+  "no_runtime_handle_source_boundary": {
+    "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/compiler/compiler.py",
+    "sha256": "6cc51bd06f1ccf592e052560d0f2f786eabb8ec1d333b1fa224f5eb38684e6a8",
+    "explicit_target_bypass_lines": [
+      231,
+      232
+    ],
+    "lazy_runtime_handles_constructor_line": 409,
+    "device_access_in_init_handles_line": 462,
+    "probe_access": ".asm only; launch/runtime handles not accessed",
+    "GPU_initialized_false": "asserted after each compilation in actual executed source"
+  },
+  "native_fixture_frozen": false,
+  "selected_candidate": {
+    "BLOCK_N": 4,
+    "KG": 16,
+    "gather": false,
+    "baseline_BLOCK_N": 2
+  },
+  "deferred_candidates": [
+    1,
+    8
+  ],
+  "scope": "Structural source/IR/LLIR/ISA feasibility only. No native numerical equality, timing, achieved occupancy or hardware traffic evidence.",
+  "initial_offline_v1": "All emitted artifacts and original source preserved; report serialization failed with AttributeError due str path. Only completed offline-v2 receipt supplies this qualification.",
+  "limits": [
+    "LDS address equivalence not fully symbolically proven",
+    "No GPU/API/SSH/model/service/installed/default action",
+    "No physical DRAM, roofline percentage, fleet-exclusivity or full-model claim"
+  ]
+}

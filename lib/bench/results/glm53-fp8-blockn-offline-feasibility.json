@@ -1,0 +1,756 @@
+{
+  "schema": "GLM53_FP8_BLOCK_N_OFFLINE_FEASIBILITY_V1",
+  "status": "STRUCTURAL_CONTRACTS_PRESERVED_NATIVE_UNTESTED",
+  "live_actions": false,
+  "GPU_initialized": false,
+  "artifacts": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2",
+  "compile_receipt_sha256": "878bbc579cc5fc74bcfb7e4f8fa65e674ddf2cc7a670fdf484fc8a346e42b31e",
+  "compile_source_sha256": "a5586f557335cdc7a867dbde9444f210b8eeede81f59a5d7e92e1dad2c8d02b1",
+  "original_source_sha256": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+  "records": [
+    {
+      "BLOCK_N": 1,
+      "ir": {
+        "dot_extent": 128,
+        "dot_axis": 2,
+        "dot_K_layout": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>",
+        "group_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "KG": 16,
+        "loop_trips": 2,
+        "serial_accumulator_steps_per_trip": 16,
+        "output_layouts": {
+          "#blocked": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [1, 0]}>",
+          "#blocked1": "#ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>",
+          "#blocked2": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [0, 1, 2]}>",
+          "#blocked3": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [0, 1]}>",
+          "#blocked4": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>"
+        },
+        "scope": "Source/TTGIR logical reduction structure; not native bitwise equivalence"
+      },
+      "LLVM": {
+        "dot_products_per_loop": 16,
+        "dot_adds_per_loop": 112,
+        "adds_per_dot": 7,
+        "warp_DPP_sequence": [
+          [
+            "280",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "276",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "274",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "273",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "interwarp_DPP_sequence": [
+          [
+            "354",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "353",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "ordered_scale_multiply_dot_multiply_add_steps": 16,
+        "accumulator_previous_value_is_left_operand": true,
+        "origin_instruction_counts": {
+          "(57, 23):fmul": 16,
+          "(57, 16):fadd": 112,
+          "(57, 16):bitcast": 96,
+          "(57, 16):load": 4,
+          "(70, 23):bitcast": 128,
+          "(70, 23):fadd": 64,
+          "(74, 27):fmul": 16,
+          "(74, 20):fmul": 16,
+          "(74, 13):fadd": 16
+        },
+        "scope": "Lowering structure/masks/counts and serial accumulator validated; LDS-address equivalence not fully symbolically proven; native exactness still required"
+      },
+      "ISA": {
+        "main_body": {
+          "VALU_bundles": 667,
+          "SALU_instructions": 106,
+          "LDS_instructions": 13,
+          "VMEM_load_instructions": 34,
+          "scratch_instructions": 0
+        },
+        "trip_count": 2,
+        "main_body_counts_times2": {
+          "VALU_bundles": 1334,
+          "SALU_instructions": 212,
+          "LDS_instructions": 26,
+          "VMEM_load_instructions": 68,
+          "scratch_instructions": 0
+        },
+        "static_bundle_counts_per_output": {
+          "VALU_bundles": 1334.0,
+          "SALU_instructions": 212.0,
+          "LDS_instructions": 26.0,
+          "VMEM_load_instructions": 68.0,
+          "scratch_instructions": 0.0
+        },
+        "VMEM_opcode_counts": {
+          "buffer_load_u8": 32,
+          "buffer_load_b32": 2
+        },
+        "accumulator_FMAs_per_trip": 16,
+        "dot_FMAs_per_trip": 16,
+        "scope": "Static main-body instructions with two trips, normalized by tile outputs; predicates/wave execution and dynamic traffic are unmeasured"
+      },
+      "compiler": {
+        "codeLenInByte": 6732,
+        "NumVgprs": 88,
+        "TotalNumSgprs": 59,
+        "VGPRBlocks": 10,
+        "SGPRBlocks": 0,
+        "NumVGPRsForWavesPerEU": 88,
+        "NumSGPRsForWavesPerEU": 59,
+        "Occupancy": 16
+      },
+      "metadata": {
+        "vgpr_count": 88,
+        "sgpr_count": 59,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "private_segment_fixed_size": 0,
+        "group_segment_fixed_size": 0
+      },
+      "dynamic_shared_bytes": 128,
+      "compiler_metadata_pin": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/compiler-cache/FECQATYOMKKQYJXX2WPDV7FBEOC3JSZOVXV6FWQU7IXS6KFVRFQA/_gfx1151_fp8_moe_gemv.json",
+        "sha256": "e50cc8b7c55c72e72c2fceb0b0ce2c6f4fd0e3ae206346c12ed8da11988b27b4"
+      },
+      "artifacts": {
+        "blockn1.s": "5ed410cc058795e81488349aeaf5dab19dc7cbef19ba714a8de6d55079390bb4",
+        "blockn1.ttgir": "e2e47ecd67f6fc91795cd9648d133807ffa18e3407b5e9c08e370673abf2681a",
+        "blockn1.ttir": "620b615854a51e5922890bbd8689dfb54fdaa9cef3cc595e026545ae54565760",
+        "blockn1.llir": "f60079cb2eb8b729e0b4226311b8ba34f91da30a609faa76389696c30b64fa45"
+      },
+      "logical_geometry": {
+        "workgroups_per_route": 1024,
+        "weight_bytes_per_workgroup": 4096,
+        "weight_bytes_per_route": 4194304,
+        "activation_bytes_per_workgroup": 4096,
+        "activation_reads_bytes_per_route_before_cache": 4194304,
+        "scope": "Logical array reads and workgroups; not DRAM transactions or measured cache traffic"
+      }
+    },
+    {
+      "BLOCK_N": 2,
+      "ir": {
+        "dot_extent": 128,
+        "dot_axis": 2,
+        "dot_K_layout": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>",
+        "group_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "KG": 16,
+        "loop_trips": 2,
+        "serial_accumulator_steps_per_trip": 16,
+        "output_layouts": {
+          "#blocked": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [2, 16], warpsPerCTA = [1, 4], order = [1, 0]}>",
+          "#blocked1": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [1, 0]}>",
+          "#blocked2": "#ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>",
+          "#blocked3": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [0, 1, 2]}>",
+          "#blocked4": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [0, 1]}>",
+          "#blocked5": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>"
+        },
+        "scope": "Source/TTGIR logical reduction structure; not native bitwise equivalence"
+      },
+      "LLVM": {
+        "dot_products_per_loop": 32,
+        "dot_adds_per_loop": 224,
+        "adds_per_dot": 7,
+        "warp_DPP_sequence": [
+          [
+            "280",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "276",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "274",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "273",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "interwarp_DPP_sequence": [
+          [
+            "354",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "353",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "ordered_scale_multiply_dot_multiply_add_steps": 16,
+        "accumulator_previous_value_is_left_operand": true,
+        "origin_instruction_counts": {
+          "(57, 23):fmul": 32,
+          "(57, 16):fadd": 224,
+          "(57, 16):bitcast": 192,
+          "(57, 16):load": 8,
+          "(70, 23):bitcast": 128,
+          "(70, 23):fadd": 64,
+          "(74, 27):fmul": 16,
+          "(74, 20):fmul": 16,
+          "(74, 13):fadd": 16
+        },
+        "scope": "Lowering structure/masks/counts and serial accumulator validated; LDS-address equivalence not fully symbolically proven; native exactness still required"
+      },
+      "ISA": {
+        "main_body": {
+          "VALU_bundles": 993,
+          "SALU_instructions": 188,
+          "LDS_instructions": 57,
+          "VMEM_load_instructions": 50,
+          "scratch_instructions": 0
+        },
+        "trip_count": 2,
+        "main_body_counts_times2": {
+          "VALU_bundles": 1986,
+          "SALU_instructions": 376,
+          "LDS_instructions": 114,
+          "VMEM_load_instructions": 100,
+          "scratch_instructions": 0
+        },
+        "static_bundle_counts_per_output": {
+          "VALU_bundles": 993.0,
+          "SALU_instructions": 188.0,
+          "LDS_instructions": 57.0,
+          "VMEM_load_instructions": 50.0,
+          "scratch_instructions": 0.0
+        },
+        "VMEM_opcode_counts": {
+          "buffer_load_u8": 16,
+          "global_load_u8": 32,
+          "buffer_load_b32": 1,
+          "global_load_b32": 1
+        },
+        "accumulator_FMAs_per_trip": 16,
+        "dot_FMAs_per_trip": 32,
+        "scope": "Static main-body instructions with two trips, normalized by tile outputs; predicates/wave execution and dynamic traffic are unmeasured"
+      },
+      "compiler": {
+        "codeLenInByte": 10168,
+        "NumVgprs": 102,
+        "TotalNumSgprs": 54,
+        "VGPRBlocks": 12,
+        "SGPRBlocks": 0,
+        "NumVGPRsForWavesPerEU": 102,
+        "NumSGPRsForWavesPerEU": 54,
+        "Occupancy": 12
+      },
+      "metadata": {
+        "vgpr_count": 102,
+        "sgpr_count": 54,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "private_segment_fixed_size": 0,
+        "group_segment_fixed_size": 0
+      },
+      "dynamic_shared_bytes": 128,
+      "compiler_metadata_pin": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.json",
+        "sha256": "d0065315e71b6a7a94071c857e41c19a8113ed3f24d3fe976fd661e1cb6e11b1"
+      },
+      "artifacts": {
+        "blockn2.s": "090403169c2aa207fec7de3e6c2330dfdb7be4fe4e533d94263b7bb50ce0231e",
+        "blockn2.ttgir": "65ac82f84b03a4aa4695c2d72712c84f445164652cc1dc0168731f141b66036f",
+        "blockn2.ttir": "0ec73781563ef40d621807d70975c0f275b672d23722d00b6a495c38453d2ce9",
+        "blockn2.llir": "e228a1330520fe9b9a2742e3bcff185b7d6a824a79c29bc51fbf1870e8414885"
+      },
+      "logical_geometry": {
+        "workgroups_per_route": 512,
+        "weight_bytes_per_workgroup": 8192,
+        "weight_bytes_per_route": 4194304,
+        "activation_bytes_per_workgroup": 4096,
+        "activation_reads_bytes_per_route_before_cache": 2097152,
+        "scope": "Logical array reads and workgroups; not DRAM transactions or measured cache traffic"
+      }
+    },
+    {
+      "BLOCK_N": 4,
+      "ir": {
+        "dot_extent": 128,
+        "dot_axis": 2,
+        "dot_K_layout": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>",
+        "group_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "KG": 16,
+        "loop_trips": 2,
+        "serial_accumulator_steps_per_trip": 16,
+        "output_layouts": {
+          "#blocked": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [2, 16], warpsPerCTA = [2, 2], order = [1, 0]}>",
+          "#blocked1": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [1, 0]}>",
+          "#blocked2": "#ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>",
+          "#blocked3": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [0, 1, 2]}>",
+          "#blocked4": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [0, 1]}>",
+          "#blocked5": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>"
+        },
+        "scope": "Source/TTGIR logical reduction structure; not native bitwise equivalence"
+      },
+      "LLVM": {
+        "dot_products_per_loop": 64,
+        "dot_adds_per_loop": 448,
+        "adds_per_dot": 7,
+        "warp_DPP_sequence": [
+          [
+            "280",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "276",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "274",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "273",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "interwarp_DPP_sequence": [
+          [
+            "354",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "353",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "ordered_scale_multiply_dot_multiply_add_steps": 16,
+        "accumulator_previous_value_is_left_operand": true,
+        "origin_instruction_counts": {
+          "(57, 23):fmul": 64,
+          "(57, 16):fadd": 448,
+          "(57, 16):bitcast": 384,
+          "(57, 16):load": 16,
+          "(70, 23):bitcast": 128,
+          "(70, 23):fadd": 64,
+          "(74, 27):fmul": 16,
+          "(74, 20):fmul": 16,
+          "(74, 13):fadd": 16
+        },
+        "scope": "Lowering structure/masks/counts and serial accumulator validated; LDS-address equivalence not fully symbolically proven; native exactness still required"
+      },
+      "ISA": {
+        "main_body": {
+          "VALU_bundles": 1713,
+          "SALU_instructions": 270,
+          "LDS_instructions": 81,
+          "VMEM_load_instructions": 82,
+          "scratch_instructions": 0
+        },
+        "trip_count": 2,
+        "main_body_counts_times2": {
+          "VALU_bundles": 3426,
+          "SALU_instructions": 540,
+          "LDS_instructions": 162,
+          "VMEM_load_instructions": 164,
+          "scratch_instructions": 0
+        },
+        "static_bundle_counts_per_output": {
+          "VALU_bundles": 856.5,
+          "SALU_instructions": 135.0,
+          "LDS_instructions": 40.5,
+          "VMEM_load_instructions": 41.0,
+          "scratch_instructions": 0.0
+        },
+        "VMEM_opcode_counts": {
+          "buffer_load_u8": 16,
+          "global_load_u8": 64,
+          "global_load_b32": 1,
+          "buffer_load_b32": 1
+        },
+        "accumulator_FMAs_per_trip": 16,
+        "dot_FMAs_per_trip": 64,
+        "scope": "Static main-body instructions with two trips, normalized by tile outputs; predicates/wave execution and dynamic traffic are unmeasured"
+      },
+      "compiler": {
+        "codeLenInByte": 16492,
+        "NumVgprs": 127,
+        "TotalNumSgprs": 58,
+        "VGPRBlocks": 15,
+        "SGPRBlocks": 0,
+        "NumVGPRsForWavesPerEU": 127,
+        "NumSGPRsForWavesPerEU": 58,
+        "Occupancy": 10
+      },
+      "metadata": {
+        "vgpr_count": 127,
+        "sgpr_count": 58,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "private_segment_fixed_size": 0,
+        "group_segment_fixed_size": 0
+      },
+      "dynamic_shared_bytes": 256,
+      "compiler_metadata_pin": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/compiler-cache/ECP57C3CKADUUFKZ2VGDHBLJ5EGBZARYLBVO55S6ML3RAPWTRB3A/_gfx1151_fp8_moe_gemv.json",
+        "sha256": "3eec50f73356085529ee98ad3f99e671959e25647dfd990adb367734c2b839ff"
+      },
+      "artifacts": {
+        "blockn4.s": "60c831627bb4a9d25993480bd9626b7248fc4539df7231c08aea7d235cde37db",
+        "blockn4.ttgir": "fbf7392ecfcd6e9ba0ce3cfdf8a83ae1b0aec4284e2b83ee6de89ec3410ca650",
+        "blockn4.ttir": "4683e0d65fafb1e5aa97a464c143adc858bf106d79c9ce03fca28dc56b71ad1c",
+        "blockn4.llir": "7d13afc0f38f3202bb468921427c01675decac8d2407e218f8215675d2bf2661"
+      },
+      "logical_geometry": {
+        "workgroups_per_route": 256,
+        "weight_bytes_per_workgroup": 16384,
+        "weight_bytes_per_route": 4194304,
+        "activation_bytes_per_workgroup": 4096,
+        "activation_reads_bytes_per_route_before_cache": 1048576,
+        "scope": "Logical array reads and workgroups; not DRAM transactions or measured cache traffic"
+      }
+    },
+    {
+      "BLOCK_N": 8,
+      "ir": {
+        "dot_extent": 128,
+        "dot_axis": 2,
+        "dot_K_layout": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>",
+        "group_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "KG": 16,
+        "loop_trips": 2,
+        "serial_accumulator_steps_per_trip": 16,
+        "output_layouts": {
+          "#blocked": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [2, 16], warpsPerCTA = [4, 1], order = [1, 0]}>",
+          "#blocked1": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [1, 0]}>",
+          "#blocked2": "#ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>",
+          "#blocked3": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [0, 1, 2]}>",
+          "#blocked4": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [0, 1]}>",
+          "#blocked5": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>"
+        },
+        "scope": "Source/TTGIR logical reduction structure; not native bitwise equivalence"
+      },
+      "LLVM": {
+        "dot_products_per_loop": 128,
+        "dot_adds_per_loop": 896,
+        "adds_per_dot": 7,
+        "warp_DPP_sequence": [
+          [
+            "280",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "276",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "274",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "273",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "interwarp_DPP_sequence": [
+          [
+            "354",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "353",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "ordered_scale_multiply_dot_multiply_add_steps": 16,
+        "accumulator_previous_value_is_left_operand": true,
+        "origin_instruction_counts": {
+          "(57, 23):fmul": 128,
+          "(57, 16):fadd": 896,
+          "(57, 16):bitcast": 768,
+          "(57, 16):load": 32,
+          "(70, 23):bitcast": 128,
+          "(70, 23):fadd": 64,
+          "(74, 27):fmul": 16,
+          "(74, 20):fmul": 16,
+          "(74, 13):fadd": 16
+        },
+        "scope": "Lowering structure/masks/counts and serial accumulator validated; LDS-address equivalence not fully symbolically proven; native exactness still required"
+      },
+      "ISA": {
+        "main_body": {
+          "VALU_bundles": 3189,
+          "SALU_instructions": 489,
+          "LDS_instructions": 129,
+          "VMEM_load_instructions": 146,
+          "scratch_instructions": 0
+        },
+        "trip_count": 2,
+        "main_body_counts_times2": {
+          "VALU_bundles": 6378,
+          "SALU_instructions": 978,
+          "LDS_instructions": 258,
+          "VMEM_load_instructions": 292,
+          "scratch_instructions": 0
+        },
+        "static_bundle_counts_per_output": {
+          "VALU_bundles": 797.25,
+          "SALU_instructions": 122.25,
+          "LDS_instructions": 32.25,
+          "VMEM_load_instructions": 36.5,
+          "scratch_instructions": 0.0
+        },
+        "VMEM_opcode_counts": {
+          "global_load_u8": 128,
+          "buffer_load_u8": 16,
+          "global_load_b32": 1,
+          "buffer_load_b32": 1
+        },
+        "accumulator_FMAs_per_trip": 16,
+        "dot_FMAs_per_trip": 128,
+        "scope": "Static main-body instructions with two trips, normalized by tile outputs; predicates/wave execution and dynamic traffic are unmeasured"
+      },
+      "compiler": {
+        "codeLenInByte": 29332,
+        "NumVgprs": 220,
+        "TotalNumSgprs": 102,
+        "VGPRBlocks": 27,
+        "SGPRBlocks": 0,
+        "NumVGPRsForWavesPerEU": 220,
+        "NumSGPRsForWavesPerEU": 102,
+        "Occupancy": 6
+      },
+      "metadata": {
+        "vgpr_count": 220,
+        "sgpr_count": 102,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "private_segment_fixed_size": 0,
+        "group_segment_fixed_size": 0
+      },
+      "dynamic_shared_bytes": 512,
+      "compiler_metadata_pin": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/compiler-cache/PQ4T6P2UHBDDX5AFD7FVGNXYRJ6463BF5Q6KSMLC7NQ3A2QWD6SA/_gfx1151_fp8_moe_gemv.json",
+        "sha256": "92fe84088f6d7e211919ef26e60eb406e1a3caec91cd4ab47f33835206b50036"
+      },
+      "artifacts": {
+        "blockn8.s": "b067851b39071ee0079a7df9ff30d0806b5965edaa11602c3708647cbb226267",
+        "blockn8.ttgir": "ee4fc7622f4975ba7cc3544a1f4c7a9a24d1d2bf26ce91cdbacdd0df357a9665",
+        "blockn8.ttir": "f58fa386ecb60a815a2948e4563b2d8aa57d7c555222db968c22e59b568cd516",
+        "blockn8.llir": "fc63eeff288f96909b6e43818ebaf523e89c2a324b6fbff06adf881e46d95cb1"
+      },
+      "logical_geometry": {
+        "workgroups_per_route": 128,
+        "weight_bytes_per_workgroup": 32768,
+        "weight_bytes_per_route": 4194304,
+        "activation_bytes_per_workgroup": 4096,
+        "activation_reads_bytes_per_route_before_cache": 524288,
+        "scope": "Logical array reads and workgroups; not DRAM transactions or measured cache traffic"
+      }
+    }
+  ],
+  "recommendation": {
+    "first_candidate_BLOCK_N": 4,
+    "KG": 16,
+    "gather": false,
+    "reason": "Halves workgroups and logical repeated activation reads versus2; preserves inspected dot128 and serial group structure, no spills, smaller resource increase than8.",
+    "deferred_BLOCK_N1": "Doubles workgroups and logical activation reads; larger static main-body work per output despite lower register count.",
+    "deferred_BLOCK_N8": "220VGPRs, compiler occupancy6 and29332-byte code; limited extra normalized instruction savings versus4. Not proven slower; do not advance before4.",
+    "native_gate": "Direct original2 versus original4 finite and NaN-bit exactness before captured timing; declared source/IR checks are not generated native bit proof"
+  },
+  "limits": [
+    "No GPU/native timing or achieved occupancy",
+    "LDS-address equivalence not fully symbolically proven",
+    "Logical/read instruction counts are not physical DRAM or hardware ceiling",
+    "No official288-expert routing capture, model quality, fleet isolation or performance claim"
+  ]
+}
