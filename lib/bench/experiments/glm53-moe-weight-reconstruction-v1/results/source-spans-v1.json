@@ -1,0 +1,124 @@
+{
+  "baseline_runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "checkpoint_reference": {
+    "archived_header_receipt_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/roofline-audit/checkpoint-headers.json.zst",
+    "archived_header_receipt_sha256": "b12b9a105aedf2a4454ab8768fb7b69bea74b3cbec76254000ceb3da36562b08",
+    "official_revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+    "scope": "historical provenance; runtime plan hashes actual local header bytes directly"
+  },
+  "functions": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": {
+      "methods": {
+        "_gfx1151_fp8_moe_gemv": {
+          "end_line": 861,
+          "line": 802
+        }
+      },
+      "sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded"
+    },
+    "kernels/ops/quantization/fp8_kernel.py": {
+      "methods": {
+        "is_fp8_fnuz": {
+          "end_line": 129,
+          "line": 125
+        }
+      },
+      "sha256": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152"
+    },
+    "srt/layers/moe/fused_moe_triton/layer.py": {
+      "methods": {
+        "_copy_weight_view_before_h2d": {
+          "end_line": 137,
+          "line": 125
+        },
+        "_load_w13": {
+          "end_line": 766,
+          "line": 684
+        },
+        "_map_global_expert_id_to_local_expert_id": {
+          "end_line": 977,
+          "line": 969
+        },
+        "_maybe_copy_weight_view_before_h2d": {
+          "end_line": 145,
+          "line": 140
+        },
+        "_weight_loader_impl": {
+          "end_line": 1375,
+          "line": 1133
+        },
+        "make_expert_params_mapping": {
+          "end_line": 1626,
+          "line": 1601
+        },
+        "weight_loader": {
+          "end_line": 1052,
+          "line": 979
+        }
+      },
+      "sha256": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932"
+    },
+    "srt/layers/quantization/fp8.py": {
+      "methods": {
+        "apply": {
+          "end_line": 2938,
+          "line": 2634
+        },
+        "create_fp8_moe_weight_": {
+          "end_line": 1499,
+          "line": 1219
+        },
+        "get_triton_quant_info": {
+          "end_line": 2585,
+          "line": 2565
+        },
+        "process_weights_after_loading_block_quant": {
+          "end_line": 1885,
+          "line": 1533
+        }
+      },
+      "sha256": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c"
+    },
+    "srt/layers/quantization/fp8_utils.py": {
+      "methods": {
+        "requant_block_scale_ue8m0_for_deepgemm": {
+          "end_line": 1611,
+          "line": 1580
+        }
+      },
+      "sha256": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787"
+    },
+    "srt/models/glm5_next.py": {
+      "methods": {
+        "load_weights": {
+          "end_line": 1651,
+          "line": 1420
+        }
+      },
+      "sha256": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8"
+    },
+    "srt/runtime_context.py": {
+      "methods": {
+        "derive_parallel_widths": {
+          "end_line": 187,
+          "line": 152
+        }
+      },
+      "sha256": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+    }
+  },
+  "historical_rank_mapping": {
+    "line": 12,
+    "live_mapping_attested": false,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v4/guards/glm_rank.sh",
+    "ranks": {
+      "0": "strix-3",
+      "1": "strix-4",
+      "2": "strix-2",
+      "3": "strix-1"
+    },
+    "sha256": "117978949a886efa85adc25e3ddee8143db9feb58d57fca4c995d4e19027019c"
+  },
+  "schema": "GLM53_MOE_WEIGHT_SOURCE_SPANS_V1",
+  "status": "SOURCE_CPU_PROVENANCE_ONLY"
+}

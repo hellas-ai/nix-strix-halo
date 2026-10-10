@@ -1,0 +1,1204 @@
+{
+  "checkpoint": {
+    "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "geometry": {
+      "first_k_dense_replace": 3,
+      "hidden_size": 4096,
+      "moe_intermediate_size": 2048,
+      "n_routed_experts": 288,
+      "num_hidden_layers": 45
+    },
+    "index_sha256": "3c3f40366a53c3fd7974b4eab7881a365a98c2a4329150befebab99fe7c18b05",
+    "quantization": {
+      "activation_scheme": "dynamic",
+      "fmt": "e4m3",
+      "quant_method": "fp8",
+      "weight_block_size": [
+        128,
+        128
+      ]
+    }
+  },
+  "gpu_initialized": false,
+  "live_weight_attested": false,
+  "numerical_equivalence_attested": false,
+  "plan_sha256": "05db80211232dadb02038c9fe421eebf10d4be263f28dc570284633a503ca345",
+  "probes": [
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 3,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 918379304,
+          "bytes": 2097152,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "gate",
+          "sha256": "973bb814d66db6d4fbdb6470fb306c5d2b9fccb68708f3b62abc978a1f86d491",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            0,
+            512
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 363048,
+          "bytes": 512,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "gate",
+          "sha256": "16655d12a7a92182d09cae376571b61c7e029c27a7760e5c26d660dea729b249",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            0,
+            4
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 926767912,
+          "bytes": 2097152,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "up",
+          "sha256": "d23e9faef0b3c3214e1f6688a6f5f7e9e376fb8222d663bee4c03b4494ed4bcb",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            0,
+            512
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 365096,
+          "bytes": 512,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "up",
+          "sha256": "f23ac75ad9aa43bb5cba6830ac29faf96dcd4d0a70dce3553dd36211e5de19b0",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            0,
+            4
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 0,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "9abd35fad426299afef914a49279e2212fbae9edf7292e4daa793f6f5fad1524",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "76a8ebaa84a400c784e7c656a8acb64db8fb7de779859cc54b1c745aab029b4a",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 3,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 920476456,
+          "bytes": 2097152,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "gate",
+          "sha256": "9010249c8cdc11641df157955c13c544fa72669ab03dc853325162e2e2ccb0d8",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            512,
+            1024
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 363560,
+          "bytes": 512,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "gate",
+          "sha256": "a5f3d84e64b8acb35d7ea92e400e5f2355ecacd839f0db22c92b81652b2830b0",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            4,
+            8
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 928865064,
+          "bytes": 2097152,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "up",
+          "sha256": "bc38913dca6825f80e3ab3849e19f6de59e0e4aed73cb95b69844a4b187b3424",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            512,
+            1024
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 365608,
+          "bytes": 512,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "up",
+          "sha256": "42d2b8cd416a3846becea8af3b63bbc13c0c25075ca34dd27cd25348a895479a",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            4,
+            8
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 1,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "aadc68f293744e99ae051ac785131006aa3de5ed83a7c3492f0c561ba1aa0bac",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "d83b1b9be1302ce30faec2df0b9bfcf4b2ee563ba499cbbc10c1d80dd2b37d93",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 3,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 922573608,
+          "bytes": 2097152,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "gate",
+          "sha256": "702b332ffdd7b295a33b6fdc257069d76c499db41f77ccd2cab899331a6e26f3",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            1024,
+            1536
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 364072,
+          "bytes": 512,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "gate",
+          "sha256": "8c3075fdcf76c28877c479d194e99e179251c663817bfde9b6726205c63668ad",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            8,
+            12
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 930962216,
+          "bytes": 2097152,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "up",
+          "sha256": "c68d3dfb2ecf029ea407d9d3afc2f4ac49320a99f33eecdfd81d601aafccb06b",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            1024,
+            1536
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 366120,
+          "bytes": 512,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "up",
+          "sha256": "6d044427f8e5692bef6a160cf33be46c3b9eeb5089117fcc3db69800e0b80397",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            8,
+            12
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 2,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "877d19ce0f5c41983f57de55997c6b8f5dfbdd24fc6a3b96ed48115bdc159c30",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "8f6ee1181edff02f20a08d8a70d4e5faec694ccbb789120074b8b7a0e328e3b3",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 3,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 924670760,
+          "bytes": 2097152,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "gate",
+          "sha256": "dbcc60825a0c656b122ce41d17b5fd827382dddb48cffae405e3cb6144a1f6a0",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            1536,
+            2048
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 364584,
+          "bytes": 512,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "gate",
+          "sha256": "4493d0fb8569661ca76726df2e0f273b5f07a9073716ac947abf8f6ae64d4878",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            12,
+            16
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 933059368,
+          "bytes": 2097152,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "up",
+          "sha256": "4ebb6d59823779a464f26de75953b64b4eb9b651dbbf371d2a6e68a6ebe36867",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            1536,
+            2048
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 366632,
+          "bytes": 512,
+          "header_sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99",
+          "output_half": "up",
+          "sha256": "6ae96b99de3ade4e70d256b42fc3e9e6f6adc85152ad6a7d3cfe6ee87848622b",
+          "shard": "model-00031-of-00062.safetensors",
+          "source_rows": [
+            12,
+            16
+          ],
+          "tensor": "model.language_model.layers.3.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 3,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "917b9bfb378f9bb20091262f7beec2419542ece75c1a21bb56b99f745a0850b7",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "ea2399f2217483a564b900f6f39e2bcb5c55edd8591c275ad5a6b0db7cc88166",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 24,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 3988184224,
+          "bytes": 2097152,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "gate",
+          "sha256": "4c2d279f483d4e0870be1c311903e029bb7ae2f5eaa94eadd613c03eec9ddecb",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            0,
+            512
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 1140384,
+          "bytes": 512,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "gate",
+          "sha256": "c1cba29fc27a95877c974cc1f305c06dd597ebb21a1f2e91d9627835263109b3",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            0,
+            4
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 3996572832,
+          "bytes": 2097152,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "up",
+          "sha256": "0b302fc1961a372932c58a1ce3f010c9613ff9aee507d13c0eba09241c6a13fa",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            0,
+            512
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 1142432,
+          "bytes": 512,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "up",
+          "sha256": "7d74cd4e6de44fbdffc0832a44eb628f60af41b7b60cab00bfe535bb332ef888",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            0,
+            4
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 0,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "0adbe465a9359fe1932da8bf5c1f71ddba03a7e27709efd1f1a02fddc459020e",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "71917344edb4096a1c192abd46f7df2051df87e144b68e107659e167032dd424",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 24,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 3990281376,
+          "bytes": 2097152,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "gate",
+          "sha256": "69811bcfbc8558e8dd6e7f58306afcd50ab1dad625516e694dc0ca4666d6318d",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            512,
+            1024
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 1140896,
+          "bytes": 512,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "gate",
+          "sha256": "1ccf690be8c54d2b88628aaa821e81bd4afbb9419cbb9ba06214c1e93da76719",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            4,
+            8
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 3998669984,
+          "bytes": 2097152,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "up",
+          "sha256": "89f2d51dcbcc44f2734b058175c20f34ed3b9543f1991a93af5318495e27931c",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            512,
+            1024
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 1142944,
+          "bytes": 512,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "up",
+          "sha256": "c9f19260bae7938b2fb830af3ee7c1f3243e6593647cce0c8a94212198360ed3",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            4,
+            8
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 1,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "023c56437d250471fe07f44df4a0bd2b784175d4a0e8f14b4b7cd3de65b00352",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "d5bae53d7b3fdae819af1bad0f47224dbd34d1dfab80454c4c315ec35054092a",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 24,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 3992378528,
+          "bytes": 2097152,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "gate",
+          "sha256": "52223a33bf357f772dda91418a5f48cd6aea091d4e4a98d47a834bc4744ba083",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            1024,
+            1536
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 1141408,
+          "bytes": 512,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "gate",
+          "sha256": "58964e38915e5c5e9c6906409a7c5e9a4e1e571a53c87f7140b231dc96cfc890",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            8,
+            12
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 4000767136,
+          "bytes": 2097152,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "up",
+          "sha256": "c46e2830ad8ade39f4cbb19e7d088cb1490775013a11ad5d77814f94acdc1701",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            1024,
+            1536
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 1143456,
+          "bytes": 512,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "up",
+          "sha256": "6c69a5eb5ff9cb723ec2f46ea9e108c86373f218aeffaaab2181d42b73f16b62",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            8,
+            12
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 2,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "9dabce51e11fb5570a985b737adcfc80e62363dcc415a0dbf71896efc1ae3ed6",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "e50b5a36609774b6a50007eaff9142a97aab72bf564421cc6482941fd40d5193",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 24,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 3994475680,
+          "bytes": 2097152,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "gate",
+          "sha256": "dcdaf0f8b9f1d70224f22a3f1680847f6d9b3c7cb69d495907b719df2f1b5d26",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            1536,
+            2048
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 1141920,
+          "bytes": 512,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "gate",
+          "sha256": "c63b98a1dfcc8ad273327f8507969a7b1258e9df9ef62bb594a839c5107ba5fe",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            12,
+            16
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 4002864288,
+          "bytes": 2097152,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "up",
+          "sha256": "e474fe3b698685c9a4950f2532ef63ffc9a37b21fe8d15d38f08af26d2151a78",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            1536,
+            2048
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 1143968,
+          "bytes": 512,
+          "header_sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020",
+          "output_half": "up",
+          "sha256": "f29cfcbefc521e09fe84f28578a64d101d7fc849efe01ebfa58669681b6add69",
+          "shard": "model-00022-of-00062.safetensors",
+          "source_rows": [
+            12,
+            16
+          ],
+          "tensor": "model.language_model.layers.24.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 3,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "3f8c98ba42392af07db3e8994b5f63f5a40da1aed7163e2b48688aca5857a631",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "e9f1dd0ac8a472b95ec999c2b94593ab716188c91c054d2fd0d535984f50b569",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 44,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 3157712032,
+          "bytes": 2097152,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "gate",
+          "sha256": "baba6f72df90ed63470fb9d9a1dcd6bd7beff57e3d64fc87443f8d7fbd4c0ec3",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            0,
+            512
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 937632,
+          "bytes": 512,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "gate",
+          "sha256": "2450e733a11684ccf059522c5de01f6c047b7efd02f26a89cae6b32806dc36fd",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            0,
+            4
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 3166100640,
+          "bytes": 2097152,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "up",
+          "sha256": "3425833d819938bfe6234d1e8f258e4385448d8a2a18acb408926c2bc7b11cd5",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            0,
+            512
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 939680,
+          "bytes": 512,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "up",
+          "sha256": "0dac5ce48c061f0ea9810dda13313aeda8c0999f6ff7c2dd2e50b99a9dec4c01",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            0,
+            4
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 0,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "37559803c06420458113e2a52451d34a64e7282be4b9f20cbe4aa5d748bef873",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "074ef8c4487f7a8c0f4d51bb3446da7c731f269d52ede823466bffe24abb19f0",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 44,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 3159809184,
+          "bytes": 2097152,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "gate",
+          "sha256": "16ab1d46fa86f76451f3de41d74390b533b3c9f8beacca3e12beff6c8c1a5827",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            512,
+            1024
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 938144,
+          "bytes": 512,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "gate",
+          "sha256": "0453611df1d0b88d46d8806dae12e4070650b1e376d93b76812f093333cf08e8",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            4,
+            8
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 3168197792,
+          "bytes": 2097152,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "up",
+          "sha256": "852a7f1560cc9700760c5ea8612f7d9079d42d23603bfe10687f1d2ced2fc78a",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            512,
+            1024
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 940192,
+          "bytes": 512,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "up",
+          "sha256": "f3da5058f111b8baf950caa727480c196d2fb822c6f063bcc10abcd4c20dfc6f",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            4,
+            8
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 1,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "8566b31645565ce946767b96aac112880a75121930e042b55340c3a3f608275f",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "24af53ebd3df32e7335b5a4980c00b04ab3355b1c65057ae69526ab1ce7f6b10",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 44,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 3161906336,
+          "bytes": 2097152,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "gate",
+          "sha256": "a474e2f9ce85444b1bebbc0e07b728e3741eaef7e47d3db117dfee28330cc7c7",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            1024,
+            1536
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 938656,
+          "bytes": 512,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "gate",
+          "sha256": "80a0b44e829da43dddbc61ea891811d879a1c979f30f8032b9000347f38a7e9c",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            8,
+            12
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 3170294944,
+          "bytes": 2097152,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "up",
+          "sha256": "b349d24fc116bb1befc582009b0804ea559affc2aa756c419f09e7fe62d63987",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            1024,
+            1536
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 940704,
+          "bytes": 512,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "up",
+          "sha256": "9d036fba9fda16a742a4b026d6d2967a968f76c3d5ceae068aaff594d4f14961",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            8,
+            12
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 2,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "3e3d72bf8fd86b0d01410dca6bfc61e25251e0e541c8a0e76ff5346af0224015",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "4f97ecc9fa732021b8e120e9ccd1c96d766839d613e5a5e14fd55a8787176724",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    },
+    {
+      "expert_ids": [
+        0
+      ],
+      "layer": 44,
+      "live_weight_attested": false,
+      "numerical_equivalence_attested": false,
+      "payload_bytes_read": 4195328,
+      "ranges": [
+        {
+          "absolute_offset": 3164003488,
+          "bytes": 2097152,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "gate",
+          "sha256": "d6ec45266bb0dc1cfe2216701f56d450b0220437904a78b3e58527ff0e9b33be",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            1536,
+            2048
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.gate_proj.weight"
+        },
+        {
+          "absolute_offset": 939168,
+          "bytes": 512,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "gate",
+          "sha256": "a22b8906416b740670639ab304d1db8b0d62a0607073b887a76e3c00d0edeaf7",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            12,
+            16
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.gate_proj.weight_scale_inv"
+        },
+        {
+          "absolute_offset": 3172392096,
+          "bytes": 2097152,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "up",
+          "sha256": "5cc91fca5b9a30ead25073c6013cdf23bcdb6a38c79b0cda8fe7e8e1f53aa7d1",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            1536,
+            2048
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.up_proj.weight"
+        },
+        {
+          "absolute_offset": 941216,
+          "bytes": 512,
+          "header_sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5",
+          "output_half": "up",
+          "sha256": "a18e6876916f53cafb242f9d27f922204f254482aa201004aea65fb6d777c4b6",
+          "shard": "model-00053-of-00062.safetensors",
+          "source_rows": [
+            12,
+            16
+          ],
+          "tensor": "model.language_model.layers.44.mlp.experts.0.up_proj.weight_scale_inv"
+        }
+      ],
+      "rank": 3,
+      "scales": {
+        "bytes": 1024,
+        "dtype": "F32_LE",
+        "sha256": "86d82e2effad1ac030ad0547843c46e0acf6c05417f98d80fc4fcce927ac6acf",
+        "shape": [
+          1,
+          8,
+          32
+        ],
+        "strides": [
+          256,
+          32,
+          1
+        ]
+      },
+      "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V1",
+      "status": "CHECKPOINT_RANGES_RECONSTRUCTED",
+      "tp_size": 4,
+      "weight": {
+        "bytes": 4194304,
+        "dtype": "F8_E4M3",
+        "sha256": "570bbe568177e77e624d4c0e40601c2d13ece59c8db60538c269c41b394e6b40",
+        "shape": [
+          1,
+          1024,
+          4096
+        ],
+        "strides": [
+          4194304,
+          4096,
+          1
+        ]
+      }
+    }
+  ],
+  "python": {
+    "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+  },
+  "schema": "GLM53_MOE_WEIGHT_LOCAL_RANGE_PROBES_V1",
+  "scripts": {
+    "probe-local-ranges.py": "43571de47e193eb1fccb2601f8822b72519bb19247252c89a1fe9ca2f308c062",
+    "reconstruct.py": "96aee633cd92aee148ca48ff91bdf6f59247284c409c42b79e6903d46fe8e2af"
+  },
+  "source_cpu_only": true,
+  "status": "PASS_CHECKPOINT_RANGE_READS",
+  "total_payload_bytes_read": 50343936
+}

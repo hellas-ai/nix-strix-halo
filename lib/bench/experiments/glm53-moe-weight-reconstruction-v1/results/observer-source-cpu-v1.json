@@ -1,0 +1,81 @@
+{
+  "checkpoint_payload_read": false,
+  "gpu_initialized": false,
+  "live_weight_attested": false,
+  "native_gpu_imports_forbidden": true,
+  "negative_controls": [
+    "rank_-1",
+    "rank_4",
+    "rank_True",
+    "experts_[]",
+    "experts_[1, 0]",
+    "experts_[0, 0]",
+    "experts_[288]",
+    "experts_[True]",
+    "experts_[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]",
+    "scope_tp_size_int",
+    "scope_tp_size_float",
+    "scope_aiter_int",
+    "scope_runner_backend_str",
+    "scope_aiter_bool",
+    "scope_expert_location_metadata_dict",
+    "scope_load_up_first_bool",
+    "gate_up_order",
+    "scale_transpose",
+    "source_drift",
+    "tensor_dtype_F8_E4M3FNUZ",
+    "tensor_shape_[4096, 2048]",
+    "tensor_data_offsets_[-1, 8388607]",
+    "tensor_data_offsets_[0, 8388607]",
+    "tensor_data_offsets_[True, 8388609]",
+    "duplicate_header_key",
+    "truncated_header",
+    "path_escape"
+  ],
+  "numerical_equivalence_attested": false,
+  "plan_sha256": "05db80211232dadb02038c9fe421eebf10d4be263f28dc570284633a503ca345",
+  "python": {
+    "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+  },
+  "range_fixture": {
+    "actual_shapes_all_four_ranks": true,
+    "all_fn_byte_codes_preserved": true,
+    "header_corruption_refused": true,
+    "nonfinite_scale_refused": true,
+    "scope": "synthetic payloads under exact real model/index metadata; no numerical comparison"
+  },
+  "schema": "GLM53_MOE_WEIGHT_RECONSTRUCTION_CPU_V1",
+  "scripts": {
+    "prepare-plan.py": "7fdbe756b7a5cafb38f7c70fb5654c79991743ae4f8ede2dcdb6a57dd5b6ebf2",
+    "probe-local-ranges.py": "43571de47e193eb1fccb2601f8822b72519bb19247252c89a1fe9ca2f308c062",
+    "reconstruct.py": "96aee633cd92aee148ca48ff91bdf6f59247284c409c42b79e6903d46fe8e2af",
+    "test-reconstruction.py": "0abece62ee3c7f01133c3b06e242cef52b1666c8d492097624d044b0795d4b6e"
+  },
+  "source_checks": {
+    "actual_block_postload_noop": true,
+    "actual_copy_view_flag_off": true,
+    "actual_create_weights_layout": true,
+    "actual_ep1_outer_loader_and_mapping": true,
+    "actual_gfx_fnuz_predicate": true,
+    "actual_loader_all_four_tp_ranks_gate_and_scale": true,
+    "actual_mapping": true,
+    "actual_triton_quant_info_identity": true,
+    "actual_weight_loader_impl_weight_and_block_scale": true,
+    "scope": "AST-extracted installed bodies; lazy CPU buffers and mocked nonselected backends, no torch import"
+  },
+  "source_pins": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+    "kernels/ops/quantization/fp8_kernel.py": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+    "srt/distributed/parallel_state.py": "e6841d98a48cce6e211527fdc3b905dcd00f5aaf6b35be8b73a7e7b5417bc7b0",
+    "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+    "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "6ec5374d76b0c0a60767c9cc57695ba91d8039c7e5a579da4d9476b8a9c28b8c",
+    "srt/layers/moe/utils.py": "b643498fc7278e1431cd82cec099113dfb9cfe38a9ac167fac62491de961170f",
+    "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+    "srt/layers/quantization/fp8_utils.py": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+    "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+    "srt/models/glm5_next.py": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce",
+    "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+  },
+  "status": "PASS_SOURCE_CPU"
+}
