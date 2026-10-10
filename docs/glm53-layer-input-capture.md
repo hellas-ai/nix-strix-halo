@@ -291,3 +291,28 @@ commands cleaned to zero; the four production identities stayed unchanged,
 seven idle counters were zero and EX remained held until cleanup. The staged
 archive is `lib/bench/results/glm53-layer-input-runtime-stage-v2.json`.
 Actual activation capture remains pending under a fresh v2 arm.
+The v2 arm/supervisor are separate adapters over the pinned, unchanged v1
+sources. They bind runtime
+`/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20`
+and launcher `/nix/store/2cnkjdyi0rq67h1cs59kpy61mci9885h-glm53-serve`
+(bin SHA `3e5b9df618835c43028eb0ebb5b5796cf6d2fe4407ee7eb704dfff9eda3c01a4`).
+Local checks cover15 producer/context files plus both topology sources; staging
+requires21 verified files per rank. `STAGE_SHA=None` intentionally blocks
+execution before the outer opens a lease. Root must fill it from the completed
+`codex-glm53-layer-input-runtime-stage-v2/result.json` and update the supervisor's
+parent source hash. The inherited reader/check/seal/window/limits and3600-second
+ownership/restoration body are unchanged; fresh v2 namespaces replace v1.
+
+```sh
+python3 -B lib/bench/test-glm53-layer-input-capture-v2.py
+python3 -B lib/bench/glm53-layer-input-capture-arm-v2.py
+python3 -B lib/bench/glm53-layer-input-capture-supervisor-v2.py
+```
+
+These default commands are CPU/local-only and open no lease or child. Two
+focused tests cover the unbound-stage refusal, exact CLI/paths and unchanged
+execute body, using explicitly constructed stage-shaped CPU data for the
+positive binding and wrong-launcher/missing-topology negatives. After actual
+staging is bound, root may run the v2 supervisor with the pinned standard
+Python command above and `--run`; no live retry is authorized by this source
+preparation alone.
