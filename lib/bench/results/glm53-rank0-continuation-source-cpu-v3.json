@@ -1,0 +1,119 @@
+{
+  "created_UTC_ns": 1791636414981164839,
+  "documentation": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/docs/glm53-rank0-continuation-v3.md",
+    "sha256": "3fec4bd81b81dc431700dd7fa7d2e884987b5acb126268bd00620982966eb372"
+  },
+  "full_diff": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-continuation-controller-v3.diff",
+    "sha256": "7dd30b595ce719b279366b54638c25eb25c2dc9aa85f62be174efa9a17fd13d4"
+  },
+  "limits": {
+    "SSH_API_GPU_service_or_authorization_actions": false,
+    "actual_new_boot_measured": false,
+    "foreign_Claude_left_running": true,
+    "new_preflight_or_health_qualified": false,
+    "numerics_performance_or_fleet_exclusivity_claim": false,
+    "remote_modes_executed": false,
+    "same_open_EX_description_continuity": "ROOT_OWNED"
+  },
+  "observation_contract": {
+    "actual_node_and_ticket_deadline_caps_unchanged": true,
+    "consecutive_complete_zero_error_cohorts_required": 2,
+    "failed_rows_and_errors_retained": true,
+    "fatal_identity_config_source_foreign_and_nonretryable_errors_unchanged": true,
+    "global_maximum_complete_or_partial_cohorts": 8,
+    "global_window_seconds": 120,
+    "new_gate_collectors": [
+      "reboot-final-read anchored to completed stop",
+      "prepared-final-read under expected boots/config",
+      "final-health-read under expected boots/config or pinned abort-before baseline"
+    ],
+    "no_sleep_or_mutation_retry_added": true,
+    "per_node_maximum_samples": 8,
+    "per_node_window_seconds_maximum": 10
+  },
+  "previous_controller": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-continuation-controller-v2.py",
+    "sha256": "8c3c5121690e8dc70cfa780f6ec2150d88b1f6c0a38cc20f4a9b3fec3d6e9aad",
+    "unchanged": true
+  },
+  "schema": "GLM53_RANK0_CONTINUATION_SOURCE_CPU_V3",
+  "source": {
+    "byte_identical_G_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-continuation-controller-v3.py",
+    "lines": 696,
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/glm53-rank0-continuation-v3.py",
+    "sha256": "cfd9507ce746f214dcb0d7366b8e0172438212d1087391e3319c7a6c369f54e0"
+  },
+  "source_reuse": {
+    "added_functions": [],
+    "approval_packet_keys": 7,
+    "byte_exact_unchanged_functions": {
+      "Controller.__init__": "3ac436f64822aa9cb2f1bbd99b02156c425ea348edef83f1d383b8361a3898f1",
+      "Controller.all_snapshots": "98031d797f1dae53d7e6605acba91a8a83275327b76553df478f04f08863c08e",
+      "Controller.budget": "a09ef6f2ee6da636fa1997274508a6da2a2e203efc1cceb5757819436959c9c0",
+      "Controller.final_cleanup": "95d72cf5334d887b51db947527af58d97084e6319256d78d106761bc1bce2459",
+      "Controller.owned": "6ce01c2b3089168304c473f7cd7314b813f7008323951f5fa84f4417674bc087",
+      "Controller.remote": "664e9df4bce420458666193dc4072fc99e8d2fd2d8ed2da3d1563573709c3a24",
+      "Controller.stopped": "e0c0cccf3212a3ad1cc3db045e0b0460993da0c1e3d51987fbd23b024971e3f3",
+      "actual_new_boot": "5082ad25661759b64c40c91ea21519022c23cd726fbaa99b2767277568fc9c73",
+      "clean_stopped": "8d7af3dcffc5a71a449c17b7a1aa16bff5605cb93f532b49c824699eab11037d",
+      "client_scope": "8461b5e6740fbf257e76c65a6ee5dcb3cb982024ce59b645b76bbc7f4c9836d1",
+      "clients": "631b5999da0685d19a3fc73c3584367b8cfdf65d9e32ee2ef5311cc3802dd2ae",
+      "command": "872b6c3773e8ebfc6513300705ace4da6bc1b223d62e83d7fe8fe7ff76aeb238",
+      "digest": "5a4ee1934c1ff181edf1df267e7f63489c109e8c39864f05e7775fb6ed7f820a",
+      "entry_cohort": "5ebe2313ddec4a40db47af8e3e36f1e7c0179cd4be0d932f54847ce7270d6397",
+      "equivalent": "f4ac63ab0777af3dadbad2393f1efb3e80f0d44a1254d879bf2b5144a3531e75",
+      "failed_attempt": "325064db8e6c1b2b349efaf6d5a0c9f412e8f67baf4fd4d67692ca8719ee90d7",
+      "fresh": "0adc2e90d2bbe10be631160d77f6c06938d4012f15e82fda2299bb4f84387f71",
+      "load": "10cec4d1b5ad3c3af773e54f557df6d206feaca8ce47f66590d0c86530aafd7a",
+      "main": "b352015b7add8f03d23ef3c7b604788ec49b9bea754e121a80d1ff7bed7d3301",
+      "need": "a86c9b6700d4b85f693f6ddb954e84ccc8eb7100ba173a553f5460e477c62e43",
+      "node": "55a43b03b6cfb475295bd5faf6aede3fcda03ce58e2ecaec09dbcf58aba44e3f",
+      "preflight": "e419f4864e6f2018276b2716ea7cd72f0611c29ea3d23ba7dce1c4ba94ca7994",
+      "proc": "ce22510858c509a0520e382d195b702661d45e8ca11aac8a1bd03c805682b26f",
+      "read": "af0cfd9c36580d13505d5d7a777f48fd535bdfb46a897ad9056bec0dfa09e13c",
+      "safe_record": "2c9fe7e1ff190b56a73c362c7a76a0cff4274aaee05452015b032975c8b01289",
+      "sha": "404ce9dfdfaa3cab437678ee6ecd5af4bcf925a4eaa5ffd5b11c53c4555ba9ab",
+      "snapshot": "00c5a0c8a003a4531c88a11da508d6d5281a4ffb05ab51ebf62790b9364b6e3d",
+      "stable_cohorts": "3df56ea72680a15c3bf7bf42bb9042ee3e134b22af1b3af866657e8dc1bfb867",
+      "stop_cohort": "082235b5b4e5a030fb1d352901df25bdab31b4a1972890ad878b2e3be9629592",
+      "support": "acec0d470a24c624ef3e62f06a11cd4091f156f8d50ed5da25bcb7a06105a586",
+      "ticket": "fe5dcc775e779b4443143433989e0f44a571421fc42b21a023f0a84dc79b0918",
+      "worker": "23e92ae23c69f01b6523a37bcbd9bce50e8640b0001e7b02816e18af42489f11"
+    },
+    "changed_functions": [
+      "local_plan",
+      "observed_pair",
+      "mutation_pair",
+      "approved",
+      "run"
+    ],
+    "remote_namespace": "/run/glm53-rank0-continuation-v3",
+    "single_original_mutation_command_sequences_preserved": true
+  },
+  "status": "FINITE_EIGHT_OBSERVATION_DELTA_AND_SIX_FOCUSED_LOCAL_GUARDS_PASS_REMOTE_UNEXECUTED",
+  "tests": {
+    "actual_returncode": 0,
+    "actual_selected_test_count": 6,
+    "argv": [
+      "/etc/profiles/per-user/grw/bin/python3",
+      "-B",
+      "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-continuation-v3.py",
+      "ObservationalGuards.test_actual_exhaustion_and_nonretryable_errors_never_accept_or_add_samples",
+      "NodeObservationalGuards.test_actual_worker_exhaustion_errors_and_identity_changes_never_issue_command",
+      "SamplingMaximumEightGuards",
+      "FinalSamplingWiringGuards"
+    ],
+    "begin_UTC_ns": 1791636414738717307,
+    "end_UTC_ns": 1791636414981164839,
+    "final_actual_run_failure_guard": "FINAL_COLLECTOR_FAIL_STILL_OWNED_CLOSURE_ATTEMPTED_NO_HEALTH_OR_NEWBOOT_PASS",
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-continuation-v3.py",
+    "sha256": "14e124dce5ec641c8cb14962784e510bd430fa2af8e6860c25e16ff886f6d338",
+    "stderr_bytecount": 1306,
+    "stderr_sha256": "2bbc6ce60df44361f35b723903960ee56f0550b2c4ced9a95bed7e93e53eabd1",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "systemctl_network_and_outer_ownership_boundaries": "STUBBED_LOCAL_FIXTURES_ONLY",
+    "unrelated_inherited_suite_rerun": false
+  }
+}
