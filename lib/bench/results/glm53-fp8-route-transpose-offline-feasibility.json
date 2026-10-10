@@ -1,0 +1,702 @@
+{
+  "schema": "GLM53_FP8_ROUTE_TRANSPOSE_OFFLINE_FEASIBILITY_V1",
+  "status": "AXES_ONLY_SOURCE_AND_COMPLETE_IR_CONTRACTS_NATIVE_UNTESTED",
+  "artifacts": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-offline-v1",
+  "compile_receipt_sha256": "9e721d997795d36264efc0a2b4c61e9ddc344ff611fcfbd8fc7bde8be8972a59",
+  "compile_script_sha256": "acfdaaf083f6e485fe993711f0b317682318f3b595a53071fe1bae79c5ca5a9f",
+  "source_contract_sha256": "44b231a2ffa5382d8f6280acb9883d28a5da7febe7ab5248e7a90c23a06c4ae2",
+  "reviewed_IR_ISA_auditor_sha256": "312a38dd9a230bec00ed2eaeeedda88a29284bf2983a530a2e5670618046737e",
+  "source_contract": {
+    "status": "EXACT_TWO_AXIS_SOURCE_CHANGE_ONLY",
+    "original_sha256": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate_sha256": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258",
+    "baseline_axes": {
+      "N": 0,
+      "route": 1
+    },
+    "candidate_axes": {
+      "N": 1,
+      "route": 0
+    },
+    "FN_decoder_BF16_store_scale_clamp_masks_dot128_ascending_groups": "Unchanged complete AST and source bytes except the two program-ID integers",
+    "native_equivalence": "UNMEASURED",
+    "scheduling_order_or_cache_benefit": "UNMEASURED"
+  },
+  "complete_IR": [
+    {
+      "level": "ttir",
+      "status": "COMPLETE_IR_EQUAL_AFTER_ONLY_AXIS_FILENAME_NORMALIZATION",
+      "normalized_sha256": "3d0f98caab232ee18408c7fb7c6f9dc94b6f20766ec8fc52e471b577434a8ca6"
+    },
+    {
+      "level": "ttgir",
+      "status": "COMPLETE_IR_EQUAL_AFTER_ONLY_AXIS_FILENAME_NORMALIZATION",
+      "normalized_sha256": "849c0e899af869c55cf7e3ec31ec9a9c766aabf154b42f63b2d5d89c21bafe14"
+    },
+    {
+      "level": "llir",
+      "status": "COMPLETE_IR_EQUAL_AFTER_ONLY_AXIS_FILENAME_NORMALIZATION",
+      "normalized_sha256": "57a6e5069ac117e73720155de8e267c39b8769efc2911f232668e58935203b3e"
+    }
+  ],
+  "records": [
+    {
+      "lane": "baseline",
+      "compiler": {
+        "codeLenInByte": 10168,
+        "NumVgprs": 102,
+        "TotalNumSgprs": 54,
+        "VGPRBlocks": 12,
+        "SGPRBlocks": 0,
+        "NumVGPRsForWavesPerEU": 102,
+        "NumSGPRsForWavesPerEU": 54,
+        "Occupancy": 12
+      },
+      "metadata": {
+        "vgpr_count": 102,
+        "sgpr_count": 54,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "private_segment_fixed_size": 0,
+        "group_segment_fixed_size": 0
+      },
+      "dynamic_shared_bytes": 128,
+      "TTGIR": {
+        "dot_extent": 128,
+        "dot_axis": 2,
+        "dot_K_layout": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>",
+        "group_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "KG": 16,
+        "loop_trips": 2,
+        "serial_accumulator_steps_per_trip": 16,
+        "output_layouts": {
+          "#blocked": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [2, 16], warpsPerCTA = [1, 4], order = [1, 0]}>",
+          "#blocked1": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [1, 0]}>",
+          "#blocked2": "#ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>",
+          "#blocked3": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [0, 1, 2]}>",
+          "#blocked4": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [0, 1]}>",
+          "#blocked5": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>"
+        },
+        "scope": "Source/TTGIR logical reduction structure; not native bitwise equivalence"
+      },
+      "LLVM": {
+        "dot_products_per_loop": 32,
+        "dot_adds_per_loop": 224,
+        "adds_per_dot": 7,
+        "warp_DPP_sequence": [
+          [
+            "280",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "276",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "274",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "273",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "interwarp_DPP_sequence": [
+          [
+            "354",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "353",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "ordered_scale_multiply_dot_multiply_add_steps": 16,
+        "accumulator_previous_value_is_left_operand": true,
+        "origin_instruction_counts": {
+          "(57, 23):fmul": 32,
+          "(57, 16):fadd": 224,
+          "(57, 16):bitcast": 192,
+          "(57, 16):load": 8,
+          "(70, 23):bitcast": 128,
+          "(70, 23):fadd": 64,
+          "(74, 27):fmul": 16,
+          "(74, 20):fmul": 16,
+          "(74, 13):fadd": 16
+        },
+        "scope": "Lowering structure/masks/counts and serial accumulator validated; LDS-address equivalence not fully symbolically proven; native exactness still required"
+      },
+      "ISA": {
+        "main_body": {
+          "VALU_bundles": 993,
+          "SALU_instructions": 188,
+          "LDS_instructions": 57,
+          "VMEM_load_instructions": 50,
+          "scratch_instructions": 0
+        },
+        "trip_count": 2,
+        "main_body_counts_times2": {
+          "VALU_bundles": 1986,
+          "SALU_instructions": 376,
+          "LDS_instructions": 114,
+          "VMEM_load_instructions": 100,
+          "scratch_instructions": 0
+        },
+        "static_bundle_counts_per_output": {
+          "VALU_bundles": 993.0,
+          "SALU_instructions": 188.0,
+          "LDS_instructions": 57.0,
+          "VMEM_load_instructions": 50.0,
+          "scratch_instructions": 0.0
+        },
+        "VMEM_opcode_counts": {
+          "buffer_load_u8": 16,
+          "global_load_u8": 32,
+          "buffer_load_b32": 1,
+          "global_load_b32": 1
+        },
+        "accumulator_FMAs_per_trip": 16,
+        "dot_FMAs_per_trip": 32,
+        "scope": "Static main-body instructions with two trips, normalized by tile outputs; predicates/wave execution and dynamic traffic are unmeasured"
+      },
+      "whole_function_static_instruction_counts": {
+        "VALU_bundles": 1072,
+        "SALU_instructions": 282,
+        "LDS_instructions": 58,
+        "VMEM_load_instructions": 50,
+        "scratch_instructions": 0
+      },
+      "artifacts": {
+        "baseline.s": "402eda0d8dc39b257385c016cf292f6b2b6ca7eabd1273577f5dd1faca6f6b2e",
+        "baseline.ttgir": "849c0e899af869c55cf7e3ec31ec9a9c766aabf154b42f63b2d5d89c21bafe14",
+        "baseline.ttir": "3d0f98caab232ee18408c7fb7c6f9dc94b6f20766ec8fc52e471b577434a8ca6",
+        "baseline.llir": "57a6e5069ac117e73720155de8e267c39b8769efc2911f232668e58935203b3e"
+      },
+      "compiler_metadata_pin": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-offline-v1/compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.json",
+        "sha256": "d0065315e71b6a7a94071c857e41c19a8113ed3f24d3fe976fd661e1cb6e11b1"
+      }
+    },
+    {
+      "lane": "transposed",
+      "compiler": {
+        "codeLenInByte": 10168,
+        "NumVgprs": 102,
+        "TotalNumSgprs": 52,
+        "VGPRBlocks": 12,
+        "SGPRBlocks": 0,
+        "NumVGPRsForWavesPerEU": 102,
+        "NumSGPRsForWavesPerEU": 52,
+        "Occupancy": 12
+      },
+      "metadata": {
+        "vgpr_count": 102,
+        "sgpr_count": 52,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "private_segment_fixed_size": 0,
+        "group_segment_fixed_size": 0
+      },
+      "dynamic_shared_bytes": 128,
+      "TTGIR": {
+        "dot_extent": 128,
+        "dot_axis": 2,
+        "dot_K_layout": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>",
+        "group_order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "KG": 16,
+        "loop_trips": 2,
+        "serial_accumulator_steps_per_trip": 16,
+        "output_layouts": {
+          "#blocked": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [2, 16], warpsPerCTA = [1, 4], order = [1, 0]}>",
+          "#blocked1": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [1, 0]}>",
+          "#blocked2": "#ttg.blocked<{sizePerThread = [1], threadsPerWarp = [32], warpsPerCTA = [4], order = [0]}>",
+          "#blocked3": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [0, 1, 2]}>",
+          "#blocked4": "#ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 4], order = [0, 1]}>",
+          "#blocked5": "#ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 1, 4], order = [2, 1, 0]}>"
+        },
+        "scope": "Source/TTGIR logical reduction structure; not native bitwise equivalence"
+      },
+      "LLVM": {
+        "dot_products_per_loop": 32,
+        "dot_adds_per_loop": 224,
+        "adds_per_dot": 7,
+        "warp_DPP_sequence": [
+          [
+            "280",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "276",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "274",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "273",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "interwarp_DPP_sequence": [
+          [
+            "354",
+            "15",
+            "15",
+            "true"
+          ],
+          [
+            "353",
+            "15",
+            "15",
+            "true"
+          ]
+        ],
+        "ordered_scale_multiply_dot_multiply_add_steps": 16,
+        "accumulator_previous_value_is_left_operand": true,
+        "origin_instruction_counts": {
+          "(57, 23):fmul": 32,
+          "(57, 16):fadd": 224,
+          "(57, 16):bitcast": 192,
+          "(57, 16):load": 8,
+          "(70, 23):bitcast": 128,
+          "(70, 23):fadd": 64,
+          "(74, 27):fmul": 16,
+          "(74, 20):fmul": 16,
+          "(74, 13):fadd": 16
+        },
+        "scope": "Lowering structure/masks/counts and serial accumulator validated; LDS-address equivalence not fully symbolically proven; native exactness still required"
+      },
+      "ISA": {
+        "main_body": {
+          "VALU_bundles": 993,
+          "SALU_instructions": 188,
+          "LDS_instructions": 57,
+          "VMEM_load_instructions": 50,
+          "scratch_instructions": 0
+        },
+        "trip_count": 2,
+        "main_body_counts_times2": {
+          "VALU_bundles": 1986,
+          "SALU_instructions": 376,
+          "LDS_instructions": 114,
+          "VMEM_load_instructions": 100,
+          "scratch_instructions": 0
+        },
+        "static_bundle_counts_per_output": {
+          "VALU_bundles": 993.0,
+          "SALU_instructions": 188.0,
+          "LDS_instructions": 57.0,
+          "VMEM_load_instructions": 50.0,
+          "scratch_instructions": 0.0
+        },
+        "VMEM_opcode_counts": {
+          "buffer_load_u8": 16,
+          "global_load_u8": 32,
+          "buffer_load_b32": 1,
+          "global_load_b32": 1
+        },
+        "accumulator_FMAs_per_trip": 16,
+        "dot_FMAs_per_trip": 32,
+        "scope": "Static main-body instructions with two trips, normalized by tile outputs; predicates/wave execution and dynamic traffic are unmeasured"
+      },
+      "whole_function_static_instruction_counts": {
+        "VALU_bundles": 1072,
+        "SALU_instructions": 282,
+        "LDS_instructions": 58,
+        "VMEM_load_instructions": 50,
+        "scratch_instructions": 0
+      },
+      "artifacts": {
+        "transposed.s": "2a8940da69a8534eda60dfffdad7763334d05f4b8ee48eee814be57e27ceac7a",
+        "transposed.ttgir": "76035d29f19123699e8a7bbefe245c3b4ce96281af1f55b83d89ab89f2e5f034",
+        "transposed.ttir": "f8d267f7f3710f12cad5ffe81456a8886ac0e22dcd31b3e93b1ded7ed2789915",
+        "transposed.llir": "6c7d9aae8099b4f2092c3ee99854aa1855a5c57d120e55ef5fe413e4b4a1dcfa"
+      },
+      "compiler_metadata_pin": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-offline-v1/compiler-cache/ARGJAZTC5ILGRCLEOQFTPGGESD4GB2GRMSFXNXSAT6D7R5ICWMHA/_gfx1151_fp8_moe_gemv.json",
+        "sha256": "30076cf9761ebcc69e8b04beecac3409d7fbb8da269b7fca56a3771827dd5cef"
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "n": 128,
+      "routes": 8,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        64,
+        8
+      ],
+      "candidate_grid": [
+        8,
+        64
+      ],
+      "workgroups": 512,
+      "output_elements": 1024,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 128,
+      "routes": 16,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        64,
+        16
+      ],
+      "candidate_grid": [
+        16,
+        64
+      ],
+      "workgroups": 1024,
+      "output_elements": 2048,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 128,
+      "routes": 32,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        64,
+        32
+      ],
+      "candidate_grid": [
+        32,
+        64
+      ],
+      "workgroups": 2048,
+      "output_elements": 4096,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 128,
+      "routes": 64,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        64,
+        64
+      ],
+      "candidate_grid": [
+        64,
+        64
+      ],
+      "workgroups": 4096,
+      "output_elements": 8192,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 256,
+      "routes": 8,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        128,
+        8
+      ],
+      "candidate_grid": [
+        8,
+        128
+      ],
+      "workgroups": 1024,
+      "output_elements": 2048,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 256,
+      "routes": 16,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        128,
+        16
+      ],
+      "candidate_grid": [
+        16,
+        128
+      ],
+      "workgroups": 2048,
+      "output_elements": 4096,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 256,
+      "routes": 32,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        128,
+        32
+      ],
+      "candidate_grid": [
+        32,
+        128
+      ],
+      "workgroups": 4096,
+      "output_elements": 8192,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 256,
+      "routes": 64,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        128,
+        64
+      ],
+      "candidate_grid": [
+        64,
+        128
+      ],
+      "workgroups": 8192,
+      "output_elements": 16384,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 1024,
+      "routes": 8,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        512,
+        8
+      ],
+      "candidate_grid": [
+        8,
+        512
+      ],
+      "workgroups": 4096,
+      "output_elements": 8192,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 1024,
+      "routes": 16,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        512,
+        16
+      ],
+      "candidate_grid": [
+        16,
+        512
+      ],
+      "workgroups": 8192,
+      "output_elements": 16384,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 1024,
+      "routes": 32,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        512,
+        32
+      ],
+      "candidate_grid": [
+        32,
+        512
+      ],
+      "workgroups": 16384,
+      "output_elements": 32768,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 1024,
+      "routes": 64,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        512,
+        64
+      ],
+      "candidate_grid": [
+        64,
+        512
+      ],
+      "workgroups": 32768,
+      "output_elements": 65536,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 4096,
+      "routes": 8,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        2048,
+        8
+      ],
+      "candidate_grid": [
+        8,
+        2048
+      ],
+      "workgroups": 16384,
+      "output_elements": 32768,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 4096,
+      "routes": 16,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        2048,
+        16
+      ],
+      "candidate_grid": [
+        16,
+        2048
+      ],
+      "workgroups": 32768,
+      "output_elements": 65536,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 4096,
+      "routes": 32,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        2048,
+        32
+      ],
+      "candidate_grid": [
+        32,
+        2048
+      ],
+      "workgroups": 65536,
+      "output_elements": 131072,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    },
+    {
+      "n": 4096,
+      "routes": 64,
+      "BLOCK_N": 2,
+      "baseline_grid": [
+        2048,
+        64
+      ],
+      "candidate_grid": [
+        64,
+        2048
+      ],
+      "workgroups": 131072,
+      "output_elements": 262144,
+      "disjoint_output_addresses": true,
+      "input_alias_limit": "Permutation independence assumes C does not alias any read input; native fixture uses separate outputs"
+    }
+  ],
+  "GPU_initialized": false,
+  "Triton_driver_selected": false,
+  "live_actions": false,
+  "native_equivalence": "UNMEASURED",
+  "performance": "UNMEASURED",
+  "recommendation": "Bounded original BN2 versus axis-transposed BN2 native95 and captured16-group control; gather OFF and KG16 remain separate unchanged variables",
+  "unchanged_logical_work": {
+    "tile_outputs": 2,
+    "workgroups_per_route": 512,
+    "weight_bytes_per_route": 4194304,
+    "scope": "N1024/K4096 logical weights/workgroups; not physical transactions"
+  },
+  "limits": [
+    "SGPR54\u219252 compiler allocation difference is not a measured bottleneck or performance cause",
+    "No hardware workgroup dispatch order, cache locality, dynamic traffic or occupancy claim",
+    "Compile covers one declared compact-scale/skipOFF gate-up specialization; native95 covers other required masks/strides and shapes",
+    "Permutation independence requires nonaliasing outputs versus read inputs",
+    "Complete normalized IR equality is not actual native bit equality or timing",
+    "No installed/runtime/default change, full-model numerical quality, end-to-end gain or physical roofline"
+  ]
+}

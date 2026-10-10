@@ -1,0 +1,23 @@
+{
+  "schema": "GLM53_FP8_ROUTE_TRANSPOSE_OFFLINE_QUALIFICATION_V1",
+  "status": "PASS_7_SOURCE_AND_SAVED_IR_TESTS_NATIVE_UNTESTED",
+  "tests": 7,
+  "files": {
+    "lib/bench/experiments/glm53-fp8-route-transposed-kernel.py": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258",
+    "lib/bench/experiments/glm53-fp8-route-transpose-contract.py": "44b231a2ffa5382d8f6280acb9883d28a5da7febe7ab5248e7a90c23a06c4ae2",
+    "lib/bench/experiments/glm53-fp8-route-transpose-offline.py": "acfdaaf083f6e485fe993711f0b317682318f3b595a53071fe1bae79c5ca5a9f",
+    "lib/bench/experiments/audit-fp8-route-transpose-offline.py": "a6cccae3493e38ae56487f96350a26b02617d4ad3015f45acaddc45663f62df2",
+    "lib/bench/experiments/test-audit-fp8-route-transpose-offline.py": "ee54a8b9eea9ece04d1c255ed1c69f3d2e554e10f5d6d9b175f5f4337d6ff717",
+    "lib/bench/results/glm53-fp8-route-transpose-offline-feasibility.json": "848f8e2f3b6121d8cefbdfe00adb42f331c4e6b89d997630af5a395382141342"
+  },
+  "Torch_imported_by_audit_tests": false,
+  "Triton_imported_by_audit_tests": false,
+  "actual_compile_device_initialization": false,
+  "actual_compile_driver_selection": false,
+  "new_GPU_run": false,
+  "live_fleet_actions": false,
+  "source_freeze": false,
+  "runtime_changes": false,
+  "performance": "UNMEASURED",
+  "source_scope": "Exactly two integer program-ID changes; complete IR equality only after declared axis/debug-filename normalization"
+}
