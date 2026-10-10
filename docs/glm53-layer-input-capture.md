@@ -356,3 +356,27 @@ The preserved failure archive is
 `lib/bench/results/glm53-layer-input-capture-failed-v2.json`. It does not
 attribute a model arithmetic, GPU, NIC or collective fault. A representation
 fix requires a fresh build, stage and v3 activation namespace.
+
+Fresh v3 stage/arm/supervisor adapters reuse the pinned root v2 source bodies.
+They leave runtime, launcher, launcher/plan/build/stage hashes unbound and
+refuse execution before ownership. Stage count22 comprises the unchanged15
+producer/context files, two topology sources, one separately recorded
+`srt/managers/schedule_batch.py` request-metadata source and four native/launcher/
+Python pins. The fresh review-plan path is
+`experiments/glm53-layer-input-capture-plan-v3.json`; the build receipt is
+`results/glm53-layer-input-capture-build-v3.json` with schema
+`GLM53_LAYER_INPUT_CAPTURE_BUILD_V3` and
+`request_metadata.actual_installed_source_pins` matching the plan's
+`request_metadata_source_sha256` map. The existing reader, requests, seals,
+windows, thresholds, capture limits and restoration remain unchanged.
+
+Root first fills the arm's actual build/runtime/launcher/plan bindings and
+refreshes stage `ARM_SHA`, then runs staging in its existing dedicated owned
+process. After successful staging, root fills `STAGE_SHA` and refreshes the
+supervisor's `PARENT_SHA`. Stage and capture namespaces are fresh v3 labels;
+the stage's1000-second and capture's3600-second bounds are unchanged. Historical
+v1/v2 sources and failed runs remain intact. Two focused CPU tests exercise
+all three unbound local plans/refusals, inherited CLI/bounds/source pins, the
+stage run's sole result-schema replacement and exact stage-row file sets.
+No build, staging, activation or numerical qualification is implied by these
+source-only adapters.
