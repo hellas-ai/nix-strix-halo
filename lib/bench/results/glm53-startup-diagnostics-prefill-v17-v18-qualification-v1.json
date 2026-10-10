@@ -1,0 +1,46 @@
+{
+  "GPU_initialized": false,
+  "GPU_state_or_model_completion_proven": false,
+  "actual_new_tests": 7,
+  "archive_sha256": "dd61c76f9f43f16552cd575b0908cd6fc6a3256e2c080a5df4d8ff812b3c1a67",
+  "base_dependency_sha256": "88f6cb030ecccbabe1d88942b96909ac38363606e24967685b22050db83a8644",
+  "base_script_sha256": "8a1bd468d2518f8a83a521fa70b2d8bb98197e70fdb1fb110a936658f9b9f925",
+  "cause_assigned": null,
+  "checks": {
+    "returncode": 0,
+    "stderr_sha256": "af5d1f61eb1ec0fec5da8a57adbc17dce9eba58653307d01d8a5e842819b3210",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_sha256": "68992755aee144a7d9e5aa402d217c150487b3e10cfc13a1084a1dce164f7106",
+    "tests": 7
+  },
+  "empty_environment_proves_disabled_flags": false,
+  "limits": [
+    "CPU windows are per-process, sequential and node-local; no overlap sum or synchronized cross-host rate claim",
+    "Empty selected environment dictionaries do not establish disabled flags; process-title changes can alter the proc environment region",
+    "Mapped filenames/file hashes bind selected library files, not mapped-page integrity or complete runtime/source equivalence",
+    "Nonblocking Python snapshots can be inconsistent and do not provide native stacks, GPU completion or root-cause attribution",
+    "Target pause/locals/native/subprocess requests are absent from the pinned CLI; this audit does not independently observe every observer-internal syscall"
+  ],
+  "live_calls": false,
+  "loaded_runtime_complete_attested": false,
+  "local_cleanup_pairs": {
+    "v17": 4,
+    "v18": 4
+  },
+  "process_cpu_ticks_are_main_thread_attribution": false,
+  "production_health_PASS": false,
+  "receipt": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/startup-diagnostics-prefill-v17-v18-review-v1.json",
+  "receipt_sha256": "dd61c76f9f43f16552cd575b0908cd6fc6a3256e2c080a5df4d8ff812b3c1a67",
+  "remote_aggregate_exports": {
+    "v17": 4,
+    "v18": 4
+  },
+  "saved_file_counts": {
+    "v17": 22,
+    "v18": 22
+  },
+  "schema": "GLM53_STARTUP_V17_V18_PREFILL_QUALIFICATION_V1",
+  "signals_or_service_actions": false,
+  "source_script_sha256": "2c2ff871c9dc7f157e812c05079788312ef3af116e4fd6ae41fd3dfb5e6a676b",
+  "status": "PASS_SAVED_SOURCE_CPU_METADATA_ONLY"
+}

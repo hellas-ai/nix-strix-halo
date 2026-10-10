@@ -93,3 +93,51 @@ one of those operations as the cause or prove device communication complete.
 The source pins, log fragments and sampled ancestry supply a bounded
 diagnostic lead; production health and the actual loaded runtime remain
 unqualified. All earlier incomplete collections are preserved.
+
+V17 session `85126` completed with four projected process observations. The
+four scheduler processes accumulated 63, 63, 91 and 71 user CPU ticks over
+their respective 0.62924, 0.63674, 0.91325 and 0.71438 second windows, with
+`HZ=100` and zero system-tick increments. These `/proc/PID/stat` counters
+cover all threads in each process and exclude child-process CPU. They show
+approximately one user CPU per scheduler during independent node-local
+windows; they do not attribute that activity to the sampled main thread.
+
+All four schedulers report the same selected HIP, HSA, Torch HIP and RCCL
+library filenames and file hashes. Their selected environment dictionaries
+are empty, which does not establish that flags were disabled. The launchers
+retain the selected `DS41_PM4_CLR`, `DS41_PM4_ROCR` and device-zero metadata.
+These projections attest selected file names and bytes, rather than mapped
+page integrity, complete loaded-code identity or a vendor-specific cause.
+
+V18 session `57703` completed nonblocking, projected Python stack collection
+for each launcher and its distributed-begin child. Launchers are sampled in
+`engine._wait_for_scheduler_ready`. Rank 0's child is at NSR
+`GroupCoordinator.__init__`, `parallel_state.py:386`, the device
+`torch.ones` allocation. The other three children are at Torch
+`distributed_c10d.py:2169`, the `ProcessGroupGloo` constructor, reached from
+NSR's CPU-group creation at line 401. This is a sampled WORLD-group
+initialization asymmetry. Python frames do not identify the native operation
+consuming CPU or prove a GPU, PM4, HIP or collective-library cause. The
+nonblocking snapshots may be inconsistent; their positive wall timestamps
+and bounded monotonic capture durations do not attest synchronized clocks.
+
+The independent v17/v18 receipt
+`dd61c76f9f43f16552cd575b0908cd6fc6a3256e2c080a5df4d8ff812b3c1a67`
+binds both 22-file inventories, stable service PID/birth/boot/parent
+identities, source and selected-library pins, four local ownership/cleanup
+pairs and four exported remote aggregate-zero certificates per run. Seven
+CPU controls exercise the actual source projection on synthetic environment
+files and reject corrupted identity, timing, source pins or stronger scope
+claims. The auditor reads saved files only; collector modules are not
+imported or executed. Production health, model readiness, numerical and
+performance qualification remain unproven, with no cause assigned.
+
+Reproduce the saved audit from the repository with a fresh absolute output
+outside completed runs and frozen bundles:
+
+```sh
+python3 -B lib/bench/fp8-route-transpose-wrapper/audit-startup-observation-v17-v18.py \
+  --completed-v17-session 85126 --completed-v18-session 57703 \
+  --out /tmp/glm53-startup-v17-v18-independent-new.json
+python3 -B lib/bench/fp8-route-transpose-wrapper/test-audit-startup-observation-v17-v18.py
+```
