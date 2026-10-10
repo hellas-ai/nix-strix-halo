@@ -1,0 +1,102 @@
+# Saved v4: projection placement and recurrent-history boundaries
+
+The completed v4 capture localizes two differences. It does not establish their
+cause or qualify model numerics. The supplemental stdlib-only reproducer is
+`lib/bench/glm53-layer-capture-projection-audit-v4.py`; its result binds the
+original completed receipt, all four saved binary/record hashes, the installed
+h6 source and checkpoint headers. It reads local saved bytes only. It does not
+load Torch, native code, or a model, and does not contact the fleet.
+
+This is the diagnostic v4 lane: saved expected-env SHA
+`b7b469c2840f29fd2fe3fc6d7cdaf3735d63cabe2afc2f2047331cd0bfc6675c`
+has adaptive0, forced-decode-reference1, fused-QKVBFG1 and KDA-NOSYNC1.
+Its PM4 environment value1 does not attest the actual replay backend. This
+archive is not an ordinary uninstrumented OMP or capture-disabled control.
+
+At absolute position1023, the cold and aligned cases have prefix0, M1024 and
+physical row1023. The original seed has prefix576, M1024 and physical row447.
+The packed seed has prefix576, M448 and physical row447. Both seed QKV rows and
+both seed core rows are identical on every rank. Consequently, M1024 versus
+M448 alone does not explain the observed split: the original M1024 seed already
+has the packed result. These calls have different complete operands and row
+placement. Equal matrix dimensions are not an identical invocation.
+
+All sampled layer0 attention-input, residual, h_res and h_post fields match.
+The BF16 attention-input row also has the same hash across all four ranks.
+The first sampled QKV difference changes just3/9/5/4 of6144 elements on
+ranks0/1/2/3. The maximum absolute differences are respectively
+3.814697265625e-6, .001953125, .00390625 and3.0517578125e-5. Most differing
+elements are adjacent BF16 values, but rank1 includes36/49 ordered-value steps
+and rank2 includes2/3 steps. Thus a universal one-ULP explanation is unsupported.
+Beta, forget and norm-gate rows are bitexact at this boundary.
+
+The source places this sample before convolution and recurrent-state lookup
+(`glm5_next.py:562`). The fused projection is selected by the saved
+`SGLANG_GLM53_FUSED_QKVBFG=1` and is consistent with the observed output
+stride6416:6144 local QKV,16 beta,256 repeated f/g-a channels. The official
+config excludes the fused module from FP8 conversion; `fp8.py:379` selects
+`UnquantizedLinearMethod`, and `linear.py:1782` calls its apply method.
+`unquant.py:500` uses `F.linear` after its alternate-backend guards. No FP8
+activation quantizer, FP8 weight decoder or BF16-shadow threshold occurs on this
+source-selected path. The saved metadata does not include the actual selected
+BLAS kernel/solution, pointers, loaded-weight digest or every backend override;
+this is source selection evidence, not a GPU-kernel attestation.
+
+A checkpoint-conditioned exact reference checks all21 changed channels.
+For segmentQ/K/V, local channel within2048 maps to checkpoint row
+`rank*2048+channel`, using separate BF168192×4096 tensors. It sums products of
+the captured BF164096-wide row and header-pinned BF16 checkpoint row as exact
+dyadic rationals, then rounds to nearest-even BF16 with exact comparisons.
+Cold is correctly rounded in4/21 changed channels; seed/packed in13/21.
+Cold is closer to the exact dot in5/21; seed/packed in16/21. Neither result is a
+universal exact-sum oracle. The checkpoint row bytes and loader map are pinned,
+but executed weight bytes are uncaptured. This reference therefore does not
+prove a native reduction method, weight integrity, or model-error cause.
+
+At position1276, all four cases execute M253, prefix1024 and physical row252.
+The sampled input and all four projection fields match. Cold and aligned-cache
+core rows are bitexact. Branch-cache and packed-cache core rows match each other,
+but differ from cold in109/95/116/40 of2048 elements on ranks0/1/2/3; maximum
+absolute differences are9.5367431640625e-7,3.814697265625e-6,
+1.9073486328125e-6 and4.76837158203125e-7. Cache slot numbers differ by lifecycle,
+as expected; recorded indices alone do not establish the bytes read from them.
+
+`kda_backend.py:839` constructs the core input through conv history and
+`kda_triton.py:237` passes the state pool and selected slots into chunk KDA.
+The recorded row does not include preceding suffix projection rows, convolution
+output/history or initial FP32 state. `kda.py:1100` uses chunks64; the known
+intra fusion condition is B×chunks×heads≤256 (`kda.py:1148`). For these observed
+single-peer shapes,1024/448/253 imply16/7/4 chunks and256/112/64 CTAs. All stay
+on the same source-derived selector side; native flags were not recorded.
+`chunk_delta_h.py:149` reads the initial FP32 state, and casts it for dot products
+at213; the core readout also casts chunk states in `kda.py:840`. Arithmetic
+partition/history effects and incorrect state/copy contents remain separable
+hypotheses; the saved bytes do not choose between them.
+
+The capture performs2992 blocking D2H packets per rank. The writer makes a
+contiguous byte view and immediate consuming-stream copy before later mutation
+(`glm53_layer_input_capture.py:180`–196); the saved field/packet hashes validate
+what was exported. There is no paired capture-disabled numerical measurement.
+It cannot establish absence of timing-sensitive interference or prove what the
+uninstrumented execution would produce.
+
+The smallest useful next projection component is the existing BF16 F.linear
+control, with the captured input row and original row-contiguous layer0 fused
+weights: place the identical row at447 and1023 inside the *same* M1024 call,
+and at447 in M448. Retain fixed pointer/layout/weight and per-call solution
+metadata if available, repeated-call results and the exact CPU references.
+Changing unrelated rows separately tests row-context dependence. This isolates
+projection placement/reduction from KDA state without modifying model math;
+it still does not reproduce the uncaptured full model GEMM automatically.
+
+To discriminate the cached-core mechanisms, a separate focused layer0 capture
+would need all253 suffix QKV/gate/beta rows, conv history and FP32 selected
+initial state *before mutation*, plus tracked-depth1024 state before donation
+and the addressed restored state. One FP32 state is16×128×128×4=1MiB;
+conv history is3×6144×2=36KiB; raw suffix operands are about4MiB/case. The old
+64MiB all-layer row budget is already nearly full, so this would require a fresh
+focused budget, not extra fields appended to v4. Cloned operands/state and the
+existing Extend-versus-Generic/FP64 component distinguish arithmetic from state
+content; the KDA output path reuses V storage (`kda.py:1184`), so each replay
+must get independent Q/K/V storage. Such collection/execution remains a
+prospective root-owned measurement. No live work or causal PASS is implied.
