@@ -26,6 +26,17 @@ spec = importlib.util.spec_from_file_location(
 policy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(policy)
 
+# 0063 adds a default-off guard to the actual cache donation method. Keep its
+# real installed module in the AST namespace rather than replacing the guard.
+geometry = None
+geometry_path = package / "managers/glm53_prefill_geometry_trace.py"
+if geometry_path.exists():
+    spec = importlib.util.spec_from_file_location("installed_glm53_geometry", geometry_path)
+    geometry = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = geometry
+    spec.loader.exec_module(geometry)
+    assert not geometry.ENABLED, "Adaptive CPU fixture requires the geometry trace disabled"
+
 
 def method(path, name, namespace):
     tree = ast.parse((package / path).read_text())
@@ -248,10 +259,13 @@ class AdaptivePrefill(unittest.TestCase):
                   _alloc_mamba_slot=lambda: torch.tensor([99]), insert=insert,
                   match_prefix=lambda params: NS(device_indices=torch.arange(7168), last_device_node=node),
                   dec_lock_ref=lambda node: None, inc_lock_ref=lambda node: None)
-        cache = method("mem_cache/mamba_radix_cache.py", "cache_unfinished_req", {
+        namespace = {
             "torch": torch, "InsertParams": NS, "MatchPrefixParams": NS,
             "RadixKey": lambda tokens, extra, **kwargs: NS(tokens=tokens, extra=extra, **kwargs),
-        })
+        }
+        if geometry is not None:
+            namespace["glm53_geometry"] = geometry
+        cache = method("mem_cache/mamba_radix_cache.py", "cache_unfinished_req", namespace)
         cache(tree, req, chunked=True)
         self.assertEqual(len(inserted), 1)
         self.assertEqual(len(inserted[0].key.tokens), 7168)
