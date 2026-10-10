@@ -170,7 +170,8 @@ context files, including mHC/linear dtype sources. The generated diagnostic
 can therefore be added declaratively to that consumer's existing package
 patch list without rebasing these hunks. This is a local file comparison,
 not a loaded-runtime or fleet attestation; the MSAR dependency is a separate
-variable. No package build has been run for this diagnostic.
+variable. The subsequent diagnostic build and four-host staging are recorded
+below; native collection remains a separate qualification step.
 
 ## Prepared actual-model collection
 
@@ -198,7 +199,7 @@ finally lease closure. One static lane gets3600 seconds, including the existing
 archive collection. The parent execute body changes only by one setup call;
 restoration removes99 and returns to the current declarative production unit.
 
-The exact original36 requests,28 HTTP calls, NORMAL/A/B phases, scores32/full4,
+The exact original36 requests,28 HTTP calls, A/B phases, scores32/full4,
 seal `3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b`,
 forced positive-DECODE coverage and numerical floors/caps remain unchanged.
 The uniform capture environment selects only the seven exact A-scores RIDs and
@@ -235,3 +236,17 @@ saved host chronology, parent/outer command binding and one-call execute delta,
 archive freshness/hash/offset/finite failures, and independently separated
 prefix/tail localization. Small constructed tensor bytes in those tests are
 explicitly CPU fixtures, never native activation evidence.
+
+The first actual collection exited1 before creating activation files. All four
+rank journals bind the exception to the installed `prepare` hook at line69:
+`ParallelState` has no `moe_tp_size` attribute. The client disconnect is a
+symptom of that diagnostic API error. Production restoration passed exact42
+with `stop`, seven integer-zero idle counters, unchanged boots/drop-ins and
+cleanup of11 parent commands plus the one outer parent, with EX retained until
+cleanup. The failed run remains immutable. The independently checked receipt
+is `lib/bench/results/glm53-layer-input-capture-failed-v1.json`
+(`c31f586e2936247e011035d44b3217cd6a170bd56c72940df9c0be87313fd3e4`).
+The corrected bounded journal collector is
+`lib/bench/glm53-layer-input-failure-journal-v3.py`; its terminal run collected
+all four filtered journals without changing production. No numerical or
+performance conclusion follows from the failed capture.
