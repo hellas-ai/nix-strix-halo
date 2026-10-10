@@ -65,7 +65,8 @@ def plan():
                 for group in original['execution_groups'] if any(label in labels for label in group)],
                 aliases=ALIASES, counts=COUNTS, parser_sha256=PARSER_SHA,
                 original_sha256=ORIGINAL_SHA, threshold_policy=load('numeric_policy', FORCED, FORCED_SHA).threshold_policy(),
-                max_collection_seconds=600, http_requests=dict(static=54, adaptive=36),
+                max_collection_seconds=600, request_rows=dict(static=54, adaptive=36),
+                generate_http_calls=dict(static=48, adaptive=32),
                 positive_positions_per_pass=dict(scores=186, full=18),
                 full_vector_points=(1, 3), full_vector_pass_budget=24,
                 scope='Cached depth is checked; actual checkpoint tensor contents are not inspected. Positive mode requires separate per-rank hook coverage. No sampled-law or full-vector PASS.')

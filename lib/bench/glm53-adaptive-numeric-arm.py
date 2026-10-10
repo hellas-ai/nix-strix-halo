@@ -67,7 +67,7 @@ def launch_argv(src, env):
 
 
 NUMERIC = G / 'codex/adaptive-numeric-check-v1.py'
-NUMERIC_SHA = '9be52676a1674b1ef22479e2734a5a6c342a6be2a7d5c8a68fd9dbaba8578ddd'
+NUMERIC_SHA = '81ceddec875da9b043f1dbd2aa48f0aa72409d9db44f42ea481111cd238584aa'
 
 
 def measurement_argv(src, out):

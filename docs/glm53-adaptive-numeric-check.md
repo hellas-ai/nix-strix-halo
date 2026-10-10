@@ -21,8 +21,9 @@ or the exact interior chunk chronology.
 Static NORMAL durably seals all output IDs before any forced pass. Warm targets
 then follow their corresponding cold target's IDs, so each compared conditional
 prefix is identical. Static A/B and adaptive A/B each capture 32 outputs for
-scores and 4 for full vectors. The static lane makes 54 requests and the adaptive
-lane 36. Each collection is bounded 600s within the owned 900s measurement; each
+scores and 4 for full vectors. The static lane submits 54 request rows through
+48 generate calls; the adaptive lane submits 36 rows through 32 calls. Each
+collection is bounded 600s within the owned 900s measurement; each
 restoring parent has the existing 3000s outer bound.
 
 The existing finite/aligned logprob parser is reused. Every prescribed position
