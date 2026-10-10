@@ -57,3 +57,28 @@ Only the root may review, stage via `prepare`, bind and seal this source, copy
 the runtime closure and run the existing owned parent under the campaign lease.
 Native bit outcomes, capture support, performance and full-model quality remain
 unmeasured.
+
+Root reviewed and froze `G/codex/bf16-layout-fixture-v1` with manifest SHA
+`7dc05dac6b787aa7d6cdb7b4242c4a3635ed8a84ddbc5e12e126d00a8f695e2e`.
+The bound parent SHA is
+`bb055e819a5e0c5d686870c84afc366512787e918dbc4ccfc814ad13407d5096`.
+The source parent above retains its unbound placeholders; the frozen copy binds
+the reviewed helper and plan. No fleet staging or GPU run occurred while freezing.
+
+`lib/bench/glm53-bf16-layout-supervisor.py` reuses the dense component's EX lease,
+owned runtime copy, bounded parent, independent health checks and owned cleanup.
+It additionally requires exit zero and complete `gpu.json` evidence: 18 native
+cases, six complete captured-call controls, 24 raw timing groups, fresh changed-input
+outputs, fixed pointers/canaries and the memory bound. Cross-layout differences
+are retained; they do not qualify an arithmetic or model-quality change.
+The focused CPU refusal checks are in
+`lib/bench/test-glm53-bf16-layout-supervisor.py`.
+
+Once four-rank production health is restored, the future root invocation is:
+
+```sh
+/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B \
+  lib/bench/glm53-bf16-layout-supervisor.py --run
+```
+
+Omitting `--run` reads the local plan without a lock, child or fleet operation.

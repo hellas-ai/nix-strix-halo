@@ -1,0 +1,49 @@
+{
+  "schema": "GLM53_BF16_LAYOUT_FROZEN_CPU_V1",
+  "status": "FROZEN_CPU_PASS_GPU_NOT_RUN",
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/bf16-layout-fixture-v1",
+  "manifest_sha256": "7dc05dac6b787aa7d6cdb7b4242c4a3635ed8a84ddbc5e12e126d00a8f695e2e",
+  "helper_sha256": "845fc61b2aa1c6b89daaece718540de70496f33981c21cf9e907fc33d7f1f774",
+  "plan_sha256": "7ed394738d4e7414d7df848049035f43013366056d33aa117384ad7b0ffdcb1c",
+  "parent_sha256": "bb055e819a5e0c5d686870c84afc366512787e918dbc4ccfc814ad13407d5096",
+  "supervisor_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/bf16-layout-supervisor-v1.py",
+  "supervisor_sha256": "40d8cc867e016d6a4879f27e65f81a5e4d5b7e7c0a1e1870ae3e11e737b1894b",
+  "local_plan": {
+    "status": "LOCAL_PLAN_ONLY",
+    "source_sha256": "40d8cc867e016d6a4879f27e65f81a5e4d5b7e7c0a1e1870ae3e11e737b1894b",
+    "lanes": [
+      "codex-bf16-layout-v1"
+    ],
+    "seconds_per_parent": 2100,
+    "lease_or_child_opened": false,
+    "GPU_run": false,
+    "model_quality": "UNASSESSED",
+    "physical_roofline": "UNASSESSED"
+  },
+  "cpu_refusals": {
+    "status": "PASS_CPU_RECEIPT_REFUSALS",
+    "refused": [
+      "incomplete_native",
+      "duplicate_native",
+      "missing_output_comparisons",
+      "empty_reference_metrics",
+      "missing_changed_input",
+      "partial_call_capture",
+      "missing_timing_group",
+      "nonfinite_timing",
+      "boolean_timing",
+      "memory_at_limit",
+      "quality_claim",
+      "unsupported_capture"
+    ],
+    "cross_layout_output_differences_allowed_without_quality_claim": true,
+    "GPU_run": false,
+    "lease_or_child_opened": false
+  },
+  "source_component_commit": "bb75ab5b",
+  "parent_only_rebinds_helper_plan_constants": true,
+  "GPU_initialized": false,
+  "fleet_staging": false,
+  "native_performance": "UNMEASURED",
+  "full_model_quality": "UNASSESSED"
+}
