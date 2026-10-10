@@ -4,8 +4,14 @@ The bounded candidate is a direct activation-scale lookup in the per-route
 expert gate/up vector kernel. It removes a masked reduction that extracts one
 scalar without changing the 128-element FP32 dot, FP8 widening, scale-product
 association, ascending group accumulation, route handling, or final BF16 cast.
-It is an experiment outside the package; defaults and installed sources are
-unchanged. No GPU timing or model result is claimed.
+It remains an experiment outside the package; defaults and installed sources
+are unchanged. The [native v5 control](glm53-fp8-scale-native-fixture.md) and
+[captured-event v1 control](glm53-fp8-scale-graph-fixture.md) have now completed.
+Both passed all 47 declared original/candidate numerical comparisons. Captured
+timings show a routing-dependent benefit: shared8 M4 improves by a paired
+median 85.04 microseconds warm, while distinct32 M4 has no clear gain and
+distinct64 M8 tends slower. These component results do not qualify model
+quality, performance or physical roofline.
 
 The reviewed installed packages are `96558ww9zkpjw9igr00m6lhabva6xjj2` and
 `zm7d3v2fi4wn4xswc0b5pxsj8wy896gx`. The relevant dense, grouped expert,
@@ -18,7 +24,9 @@ scale with `sum(where(groups == g, scales_a, 0))`. Gate/up has 16 groups in
 each of two K-loop iterations. The candidate gathers element `g` directly
 and retains an addition of positive zero when KG > 1. That addition preserves
 the masked sum's signed-zero behavior in source and the tested interpreter.
-Native exceptional-value behavior still requires qualification.
+The completed native controls matched non-NaN bits and NaN positions/payloads,
+including the declared exceptional-scale cases. The offline preparation
+receipt below retains its original pending status as historical evidence.
 
 The installed grouped policy starts gate/up at 24 rows, so the ordinary vector
 path remains relevant to decode and shorter verify batches. The October 9
@@ -71,25 +79,25 @@ use explicit gfx1151 compilation, enforce installed-source hashes and refuse
 to overwrite an output directory. The compact receipt is
 [`glm53-fp8-scale-gather-candidate.json`](../lib/bench/results/glm53-fp8-scale-gather-candidate.json).
 
-## Required qualification
+## Qualification and remaining model work
 
-1. Native extraction and projection checks must require exact non-NaN bits
-   against the installed kernel, matching NaN locations and separately record
-   payloads. Include all 256 FN codes, FP32 scale edge patterns, BF16 rounding
+1. The completed native and captured controls required exact non-NaN bits
+   against the installed kernel, matching NaN locations and separately recording
+   payloads. Coverage included all 256 FN codes, FP32 scale edge patterns, BF16 rounding
    ties, cancellation, KG boundaries, strided scales, repeated experts,
-   invalid routes and graph replay after input/scale changes. Keep the FP64
-   reference error separate from original/candidate equality. A deliberately
-   wrong scale index must fail.
-2. Warm both kernels before paired GPU-event timings. Measure M=1/2/4/8,
-   then 16/23 if warranted, with uniform and repeated-expert routes and
-   identical data. A first bounded fixture can densely map at most 64 selected
-   experts into a 256 MiB FP8 weight allocation plus a 256 MiB read-only flush;
-   generate byte weights directly, avoiding a full FP32 temporary. This
-   limits memory below 1 GiB but does not reproduce the entire 288-expert
-   allocation. Measure actual peak memory. Keep warm-cache and flushed trials
-   distinct; do not time compilation, reference copies or flushes as kernel
-   work. Report distributions and duplicate-control noise, not a predicted
-   speedup from instruction counts.
+   invalid routes and graph replay after input/scale changes. They kept the FP64
+   reference error separate from original/candidate equality. The deliberately
+   wrong scale index was rejected. See their archives for the exact coverage.
+2. The completed timing control warmed both kernels and measured M=1/2/4/8
+   with distinct and repeated-expert routes and identical data. M=16/23 remain
+   prospective if warranted. The bounded fixture densely mapped 64 selected
+   experts into a 256 MiB FP8 weight allocation plus a 256 MiB read-only pressure
+   buffer. Byte-generated weights avoided a full FP32 temporary. Both
+   measured allocated/reserved peaks stayed below 1 GiB. This does not reproduce
+   the entire 288-expert allocation. Warm-cache and pressure trials remain
+   separate, with compilation, reference copies and pressure work outside the
+   timed event pair. Raw distributions, duplicate controls and graph topology
+   receipts accompany the captured results.
 3. Only after native exactness and repeatable benefit, prepare a default-off
    gate/up-only constexpr branch for N=1024/K=4096. Preserve the existing
    dispatcher, grouped threshold and generic fallback. Compare one-setting
@@ -98,10 +106,9 @@ to overwrite an output directory. The compact receipt is
    unresolved, report control noise and deltas rather than infer numerical
    quality from matching greedy tokens or component tests.
 
-The minimum new measurement is paired unprofiled event timing of the exact
-installed and candidate gate/up kernels with the native equality cases.
-Ranking model impact additionally needs actual dense/expert dispatch counts
-and durations from the current package. Sum interval unions within one rank;
+The component equality and captured timing controls are complete for their
+declared geometry. Ranking model impact still needs actual dense/expert dispatch
+counts and durations from the current package. Sum interval unions within one rank;
 do not add overlapped spans or infer LPDDR traffic from logical reads.
 Future live work remains root-owned and must use the campaign's exclusive
 slot, strict idle gates, bounded owned-child cleanup and restoration checks.
