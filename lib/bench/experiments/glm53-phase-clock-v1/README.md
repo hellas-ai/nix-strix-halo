@@ -1,6 +1,9 @@
 This is an **unapplied, default-OFF source proposal**, anchored to the exact ixij
-runtime in source-pins.json. It is not in a Nix patch list, has not been compiled,
-and has no native, model, numerical, PM4, or performance qualification. The six
+runtime in source-pins.json. It is not in a Nix patch list and has no whole-model,
+numerical, PM4, or performance qualification. The native helper was compiled
+offline; the first standalone v2 calibration exited1 at2048 markers because
+its predeclared containment guard failed. See the v2 calibration README and
+`lib/bench/results/glm53-phase-clock-calibration-failed-v2.json`. The six
 CPU groups exercise actual source bodies/dispatch with CPU stubs and the slot
 protocol; they do not run HIP or import Torch. Historical OMP measurements were
 HIP-event graph spans, not a full-model wall-clock ring trace.
@@ -111,6 +114,23 @@ brackets. Compare normal request timings with tracing OFF and ON in balanced ord
 to expose launch/export perturbation. Native calibration and model observer
 correctness/quality are separate gates. Root owns the lease, commands, source
 freeze, typed journal transfer, exact42+stop/idle verification and restoration.
+
+The initial whole-model attribution should use existing0038 whole-graph events
+and host submission fields first. Source review counts at least283 high-level
+intervals/566 stamp launches in this full proposal, before dense/routed leaves,
+DSA, collectives and checkpoint wrappers. The completed empty512 cohort's raw
+medians were2.820us without stamps,877.772us with stamps/control0 and930.611us
+with stamps/control1. These standalone costs do not predict model overhead, but
+sampling cadence cannot remove their captured launches. A later finer observer
+should filter unselected wrappers before reserving pairs or stamping, initially
+selecting fixed representative KDA/routed/DSA layers in separate small cohorts
+and comparing whole-request tracing OFF/ON. Representative-layer measurements
+do not establish totals across the model.
+
+C1/C4 shapes do not independently multiply registry capacity: pair keys use
+phase/layer/ordinal/actual stream, and the installed runner shares one global
+capture stream. Capacity is the union across shape-dependent paths and streams;
+exact native model inventory is still unobserved.
 
 Local checks:
 
