@@ -1,0 +1,24 @@
+{
+  "GPU_or_RDMA_initialization": false,
+  "actual_local_plan_source_pins": 24,
+  "actual_local_plan_total_pins": 28,
+  "build_receipt_sha256": "0607e15804a0df266b63f17556103a9b745596bb050ae899895324c1be43a09b",
+  "command": "python3 -B lib/bench/test-glm53-phase-observer-runtime-stage-v1.py -v",
+  "external_marker_ELF_HIP_output_identity_live_qualification": "UNBOUND",
+  "fleet_staging_or_activation_performed": false,
+  "lease_or_child_opened": false,
+  "observed_exit": 0,
+  "observed_test_elapsed_seconds": 0.031,
+  "qualification_scope": "Package/source staging preparation only; no live marker/timing/numerical/model qualification",
+  "reviewed_stage_source_sha256": "7f81ee4190eb1b9e83824502aa0c5baccd4ce5f598036ff30249511453bfb25c",
+  "run_body_changes": "Only result schema/status strings; restoring them reproduces exact reviewed source",
+  "schema": "GLM53_PHASE_OBSERVER_STAGE_SOURCE_CPU_V1",
+  "source_sha256": {
+    "docs/glm53-phase-observer-qualification.md": "2b1aeb15227a524a9c8cfa32a9223081a2e276a1dbcbbd8769fc71f273e946fa",
+    "lib/bench/glm53-phase-observer-runtime-stage-v1.py": "2ea185d855237ad240e47410ef5006b5ca92e164a3ab06dc56f472f451b7590a",
+    "lib/bench/test-glm53-phase-observer-runtime-stage-v1.py": "7af1e187e2325899ded926f6a1a54229b7eb0cf109ef4397f26d87353b990366"
+  },
+  "status": "PASS_SOURCE_LOCAL_CPU_ONLY",
+  "test_groups": 4,
+  "unbound_wrong_build_true_boolean_and_integer_zero_negatives": "PASS"
+}

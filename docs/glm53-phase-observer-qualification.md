@@ -41,3 +41,20 @@ prove physical GPU busy time or DRAM traffic. The existing strict timestamp
 calibration failure is preserved. No empirical clock correction, model
 performance improvement or hardware-roofline qualification follows from this
 CPU package build.
+
+The source-only staging adapter is
+`lib/bench/glm53-phase-observer-runtime-stage-v1.py`. Its default invocation
+prints a local plan and opens no lease or child. An explicit root-owned `--run`
+uses the reviewed v2 stage body without changing its owned execution, snapshot,
+strict idle, cleanup or retained-EX checks; only result schema/status labels
+change. The adapter binds the successful receipt above and checks all 24 source
+files plus the launcher, native MSAR, MSCCL++ and Python (28 files per host).
+Its fresh label is `codex-glm53-phase-observer-runtime-stage-v1`, with the
+existing 1000-second root outer envelope.
+
+Four focused local CPU groups pass: unbound/wrong build refusal before owned
+operations, exact reused execution body, actual 24+4 package pins, and strict
+boolean/integer-zero domains. No staging was performed by these checks. The
+external marker ELF/HIP provider, private output, scheduler identities and live
+qualification remain explicitly unbound; successful package copying alone
+would not qualify phase timing or activate the observer.
