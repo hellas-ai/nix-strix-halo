@@ -16,16 +16,17 @@ SUPPORT = G / 'codex/serial-prefix-control-v4-supervisor-root-v2.py'
 SUPPORT_SHA = 'd6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95'
 PYTHON = '/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3'
 RESTORED = G / 'runs/codex-serial-prefix-control-v5'
-OUT = G / 'runs/codex-independent-kernel-controls-v1'
+OUT = G / 'runs/codex-independent-kernel-controls-v2'
+ROUTE_RUNTIME = '/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20'
 LANES = (
     ('route', G / 'prefill/codex/fp8-route-transpose-graph-fixture-v1',
      'b954155bd0d77764614c968b5d1a0c8ffc1206544d39a10baf0a09370da61e3f',
      '82703f4fc8cd541f39b740bdbddbf5576a303f72209f664d0e3f0e6473c45803',
-     'codex-fp8-route-transpose-restored-v1'),
+     'codex-fp8-route-transpose-restored-v2'),
     ('carry', G / 'codex/fp8-fn-carry-fixture-v1',
      '297a02751a509e0b60f0c7f39118dc665f3969c5cc6467ce464eae0d48ef81cd',
      '4b4b1a376890f1b70c86c62b1e4d80a2f75d66bd9053400dc5ff6b6dfd851f42',
-     'codex-fp8-fn-carry-restored-v1'),
+     'codex-fp8-fn-carry-restored-v2'),
 )
 
 
@@ -74,6 +75,18 @@ def run(h):
         S.durable(OUT / 'lease-acquired.json', first)
         def cancelled(*_): raise InterruptedError('Independent component parent interrupted')
         saved = {s: signal.signal(s, cancelled) for s in (signal.SIGTERM, signal.SIGINT)}
+        output = hashlib.sha256()
+        copy_argv = ['nix-copy-closure', '--to', 'strix-3', ROUTE_RUNTIME]
+        child = S.Owned(copy_argv, None, owned, 'route-runtime-copy', O, output.update, inherited_fds=(fd,))
+        try:
+            end = time.monotonic() + 720
+            while (copy_code := child.peek()) is None:
+                h.need(time.monotonic() < end, 'RUNTIME_COPY_DEADLINE'); time.sleep(.1)
+        finally:
+            closing, child = child, None; closing.close()
+            S.durable(OUT / 'runtime-copy-output-summary.json', {'sha256': output.hexdigest(), 'raw_text_persisted': False})
+        h.zero(h.read(owned / 'route-runtime-copy-cleanup.json'))
+        h.need(copy_code == 0, 'EXACT_ROUTE_RUNTIME_COPY')
         for name, fixture, manifest, parent, label in LANES:
             h.need(h.sha(fixture / 'manifest.json') == manifest and h.sha(fixture / 'parent-arm.py') == parent
                    and h.sha(__file__) == initial['source_sha256'], 'COMPONENT_PREEXEC_PINS')
@@ -93,7 +106,7 @@ def run(h):
             h.zero(h.read(owned / (name + '-cleanup.json')))
             lane = G / 'runs' / label; value = h.read(lane / 'parent-result.json'); remote = h.read(lane / 'remote-result.json')
             h.need(code == value['exit'] == remote['fixture_exit'] and value['failures'] == []
-                   and all(v is True for v in value['checks'].values()) and remote['execution']['status'] == 'COMPLETED'
+                   and all(v is True for v in value['checks'].values()) and remote['execution_status'] == 'COMPLETED'
                    and remote['cleanup']['status'] == 'PASS' and remote['cleanup']['remaining_owned_descendants'] == [], 'COMPONENT_COMPLETION_AND_HEALTH')
             h.need(all(h.read(lane / n) == production for n in ('before.json', 'after.json', 'after-chat.json')), 'FOUR_PRODUCTION_IDENTITIES_UNCHANGED')
             chat = h.read(lane / 'production-chat.json')['choices']
