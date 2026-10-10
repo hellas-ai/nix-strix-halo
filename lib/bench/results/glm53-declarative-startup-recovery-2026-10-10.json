@@ -379,6 +379,17 @@
     "cause": "UNDETERMINED; no new strix-2 boot identity observable",
     "result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-post-fix-current-readonly-v1/result.json",
     "result_sha256": "36de8e3ae5a7e285fa3ce7004d120f319894a631f0bc45c48cdc842066f574a5",
-    "note": "The earlier recovery PASS is historical. Current unavailability followed it; missing-awk startup failure has not recurred on the reachable fixed peers."
+    "note": "The earlier recovery PASS is historical. Current unavailability followed it; missing-awk startup failure has not recurred on the reachable fixed peers.",
+    "neighbors": {
+      "checked_utc": "2026-10-10T15:39:58.647891+00:00",
+      "trex_fabric": "FAILED",
+      "trex_lan": "INCOMPLETE",
+      "router_lan": "STALE",
+      "router_lan_mac": "84:47:09:68:79:a6",
+      "router_fabric_entry_present": false,
+      "result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-post-fix-neighbors-readonly-v1/result.json",
+      "result_sha256": "fa042ac05a70bd6c881281cfbda092faaaa978784ac51e7b50f9db4fe378c991",
+      "interpretation": "No current neighbor resolution from Trex. Router STALE LAN entry is historical; no new boot/fault evidence establishes the cause."
+    }
   }
 }
