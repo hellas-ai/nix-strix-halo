@@ -1,0 +1,47 @@
+{
+  "controls": [
+    "unlisted legacy variable removed",
+    "explicit legacy MSAR kept",
+    "observer kept without KEEP membership"
+  ],
+  "exact_shell_blocks": [
+    "dropin Environment and KEEP construction",
+    "rank legacy-variable filter",
+    "packaged launcher export/PM4 selection"
+  ],
+  "missing_capture_cause": "UNASSIGNED; no environment-dropping source path demonstrated",
+  "module_import_getenv_source_proven": true,
+  "observer_plan_value_sha256": "4381afdecf407bf9ce6ec2766a7720b8d4900222e6a15dbc237639df6d40583b",
+  "schema": "GLM53_MOE_OBSERVER_ENV_SOURCE_REPRO_V1",
+  "serving_scheduler_environment_readback": "UNAVAILABLE",
+  "source_sha256": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/adaptive-numeric-arm-v1.py": "95a233b2fc6fb29124df03d47b7a80436e21964ce58eb3c4410579f896dcd20c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/glm53-startup-ops-v1.py": "dac6077f8197146cc8562ab750f6795d335f0fafaff7056fa96b0a3ae77a32a0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v1/expected-env.json": "ec62ed99c06441f56a6f49377280c901724816fb7cbaf93f56ae5c926560f0fb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v1/parent-arm.py": "c9b4861538e851526e18a4ca4d18595f039c505308674f015816d6e95b5e56f1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v1/src/glm_arm.sh": "c4e5a4d66e2c551d3fb97afdc36fe3c59999e99c3eb40474aefd4ba6b643963f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v1/src/glm_rank.sh": "22759ae97f0d4b26273454a6f05ea8de9f446e60e8f5e38f8b5141080cf2ca30",
+    "/nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin/bash": "58256e0bb8fe5c7661eea40900c1e8fc960316ff7bd401b05ef7fcdf28398c1f",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/..sglang-python-wrapped-wrapped": "fd2a2a534f114ae7bf204944337ef612a424e8b281496dcf1e012fc8c22cc427",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/..sglang-wrapped-wrapped": "418ed53145dc07d2d899f835e324fa89b6b49f57735059193e4415f5fd3ecf92",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-python-wrapped": "f7f24233bebd4bb17d826fdd0f686a079c66b3f88d6cc8a45f434efb1b65c364",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-python-wrapped_": "c262580fa61f39f5e5b9dbe2effc55763b1c216a2c27144a283a3c4721879d91",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-wrapped": "8c97fc06dfe94b9bf8ed6f7eb77ffd0c949532e701b38c0cd35fe8f3eadacc3a",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-wrapped_": "0ae0d6227afce1dc1313851c079bdc571f2c8256a748739d1fd27b68d84a5bfc",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/sglang": "d3e94cfbb9518c02472e98c9ea89c537fe5e6bbb420183bb33ea52e5f8fccc99",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/sglang-python": "7584b8cc6d6f550c3de8ab88785fdc221dae1eef9c24ece30566d9526a7d275d",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_moe_decode_operands.py": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+    "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap/sitecustomize.py": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28",
+    "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94",
+    "/nix/store/vibfqh6226242gcipjqr2jqzqn81xc39-glm53-serve/bin/glm53-serve": "6bc69c395d07c97f63300f61c4489cd925963ee078acf60a50bb907485375dbd"
+  },
+  "status": "PASS_SCOPED_SOURCE_PROPAGATION",
+  "unexecuted": [
+    "systemd application",
+    "whole launchers",
+    "PM4 bootstrap",
+    "native/Python runtime wrappers",
+    "scheduler/producer import",
+    "network/GPU"
+  ]
+}
