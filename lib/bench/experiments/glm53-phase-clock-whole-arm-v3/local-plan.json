@@ -1,0 +1,140 @@
+{
+  "GPU_native_library_network_Nix_build_child_or_lease_opened": false,
+  "PM4_backend": "UNASSESSED",
+  "actual_timing_numeric_sampled_law_or_full_model_qualified": false,
+  "bindings": {
+    "installed_source_correspondence": null,
+    "launcher": null,
+    "loaded_configuration": null,
+    "owned_parent_outer_actual_lease": null,
+    "private_identity_PID_birth_boot_namespace": null,
+    "provider_path_sha256": null,
+    "quality_dataset_output_seals": null,
+    "quality_ledger_manifest": null,
+    "root_execution_adapter": null,
+    "runtime": null,
+    "staging": null,
+    "timing_driver_manifest": null
+  },
+  "clock": "Raw queried rate only; no empirical fit correction",
+  "deadline_components_seconds": {
+    "all_node_clock_brackets": 160,
+    "all_static_quality_requests": 1200,
+    "all_timing_resets_warms_and_requests": 3600,
+    "four_all_node_identity_dropin_snapshots": 480,
+    "four_all_rank_graph_phase_harvests_and_transport": 1600,
+    "four_fixed_publication_graces": 120,
+    "four_independent_chat_checks": 240,
+    "four_independent_readiness_attempts": 2400,
+    "four_independent_remote_owned_cleanups": 360,
+    "four_independent_removals": 1440,
+    "four_lane_owned_aggregates": 480,
+    "four_private_namespace_and_launch_preparations": 720,
+    "four_startups": 2880,
+    "four_strict_idle_checks": 120,
+    "outer_owned_aggregate_and_lease_close": 120,
+    "stage_and_preflight": 720,
+    "two_fixed_sampled_law_arms": 900
+  },
+  "outer_wall_seconds": 17660,
+  "phase_cadence": 4,
+  "phase_order": [
+    "OFF0",
+    "ON1",
+    "ON2",
+    "OFF3"
+  ],
+  "prefill_decode_interval": 4,
+  "quality_schedule": [
+    {
+      "phase": 0,
+      "steps": [
+        "collect scores/full and self references",
+        "screen/select fixed four anchors",
+        "confirm/freeze OFF0 laws",
+        "draw C1/C4",
+        "seal output IDs before ON1"
+      ]
+    },
+    {
+      "phase": 1,
+      "steps": [
+        "collect scores/full; seal own output IDs",
+        "confirm fixed OFF0-selected anchors/freeze ON1 laws",
+        "draw C1/C4"
+      ]
+    },
+    {
+      "phase": 2,
+      "steps": [
+        "collect scores/full; seal own output IDs"
+      ]
+    },
+    {
+      "phase": 3,
+      "steps": [
+        "collect scores/full and self references",
+        "replay ON1 scores/full plus12 own-prefix points",
+        "replay ON2 scores/full plus12 own-prefix points",
+        "calibrate both OFF controls and assess both ON arms"
+      ]
+    }
+  ],
+  "required_before_numeric_assessment": [
+    "Exact source/config/provider/identity/lifecycle binding",
+    "All generated suffix IDs and full traces sealed before respective forced references",
+    "Both OFF control phase labels independently bound to owned ledgers/loaded settings",
+    "No candidate-dependent anchor replacement or threshold widening",
+    "Node phase publication bracket covers every sampled forward, including quality and warmups; narrower timing windows exclude them",
+    "Any missed fixed quality/timing deadline makes completed arm invalid; independent restoration still attempted"
+  ],
+  "schema": "GLM53_WHOLE_CLOCK_QUALITY_BUDGET_SOURCE_V3",
+  "source_quality": {
+    "HTTP_payload_delta": [
+      "rid",
+      "cache_salt"
+    ],
+    "adapter": "/mnt/Home/src/nix-strix-halo-glm53-vk/lib/bench/experiments/glm53-phase-clock-whole-arm-v3/quality_adapter.py",
+    "deduplicated_warm_and_generation_salt_domain": "Original prompt hash per corpus/phase",
+    "diagnostic_ignore_eos": "Existing quality helper exact-count diagnostics only; timing stays ordinaryEOS",
+    "full": "24 raw vectors and all12 exact generated-prefix points (positions1,3;6cases)",
+    "full_cutoff_ties_or_zero_margin_control": "INCONCLUSIVE",
+    "full_normalization_tolerance": 0.001,
+    "full_policy": "Both OFF self controls; .002/.0005 floors,.02/.005 caps; TV<=tanh(calibrated full-LP bound); equal reconstructed support and greedy agreement",
+    "helper_AST_changes": 0,
+    "law_budget_semantics": "Distinct fixed180s C1 and270s C4 deadlines in phases0/1, no borrowing",
+    "sampled_law": "Existing fixed5prefixes\u00d71024requests, two arms0/1, fixed180+270s each; incomplete fails",
+    "scores": "320 outputs,310 after prefill; existing chosen-logprob controls unchanged",
+    "static_quality_absolute_lane_caps_seconds": [
+      300,
+      250,
+      150,
+      500
+    ],
+    "static_quality_budget_semantics": "Four distinct absolute phase deadlines; sum1200 active cap, no borrowing",
+    "validation_body_calls_allocate_RIDs": false
+  },
+  "status": "UNBOUND_SOURCE_PROPOSAL_NOT_RUNNABLE",
+  "timing": {
+    "hard_absolute_process_timeout_required": true,
+    "inputs": "Same v2 exact ID derivative; no new tokenizer/corpus",
+    "lane_anchor": "After startup and phase quality gates, immediately before first timing idle/reset",
+    "max_new_tokens": 256,
+    "new_semantics": "Four distinct fixed900s absolute lane deadlines; unused time not borrowed",
+    "ordinary_EOS": true,
+    "original_shared_absolute_2400_is_feasible": false,
+    "per_lane_collection_seconds": 900,
+    "perturbation": {
+      "common_committed_token_throughput_regression_limit": 0.05,
+      "drift_outcome": "INCONCLUSIVE",
+      "median_graph_event_regression_limit": 0.05,
+      "missing_coverage_outcome": "INVALID",
+      "same_mode_drift_limit": 0.05,
+      "subtract_clock_fit": false
+    },
+    "reason": "Absolute deadline runs through interleaved startups/restoration; it cannot pause",
+    "result_dependent_extension_retry_or_replacement": false,
+    "samples_required_per_ON_rank_cohort": 2,
+    "total_active_collection_cap_seconds": 3600
+  }
+}
