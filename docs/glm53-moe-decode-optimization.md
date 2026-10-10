@@ -117,3 +117,18 @@ copy before the unchanged hooks, and the old v2 negative controls still lose
 the packet. The experimental Nix package now selects v3 and its stronger
 installed CPU gate. Its plan pins 24 runtime files, including both unchanged
 copy-path modules. These source checks do not qualify a live capture or speedup.
+
+The v3 runtime subsequently built in root session 96313 (terminal exit 0).
+The independent build receipt is
+`lib/bench/results/glm53-moe-decode-observer-build-v2.json`, SHA256
+`57681128f9c3cda58fe3ae47147fa410e21b66a7de8f2e3e08d0ed567d036c32`.
+The actual installed producer gate passed eight groups and all 16 copied
+forwards; the separate installed reader check also passed (session 35375,
+exit 0). All 24 source pins match. The complete 3740-file Python inventory
+differs from the earlier observer only by the declared packet field in
+`forward_batch_info.py`. The runtime is
+`/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20`,
+with launcher `/nix/store/fwd550rb4369f244b4dlkv445zky3cz6-glm53-serve`.
+Actual logs, tool chunks and source correspondence are archived under
+`glm53-campaign/codex/moe-observer-build-v2`. No live operand capture follows
+from this successful package build.
