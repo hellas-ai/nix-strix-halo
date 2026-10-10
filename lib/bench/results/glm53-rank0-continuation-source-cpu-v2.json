@@ -1,0 +1,120 @@
+{
+  "created_UTC_ns": 1791635802001030688,
+  "documentation": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/docs/glm53-rank0-continuation-v2.md",
+    "sha256": "6334f1edf5c2f6db88985089599dd56dc81dd90404c0cadb34e6dbb1ef641433"
+  },
+  "full_diff": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-continuation-controller-v2.diff",
+    "sha256": "d8e77a889f2d3dbd2682a8c415f31fcb5925dd009f424ed49a635db13f6f354a"
+  },
+  "limits": {
+    "SSH_API_GPU_service_or_authorization_actions": false,
+    "actual_new_boot_measured": false,
+    "foreign_Claude_left_running": true,
+    "new_preflight_or_health_qualified": false,
+    "numerics_performance_or_fleet_exclusivity_claim": false,
+    "remote_modes_executed": false,
+    "same_open_EX_description_continuity": "ROOT_OWNED"
+  },
+  "observation_contract": {
+    "consecutive_complete_zero_error_cohorts_required": 2,
+    "errors_preserved_not_waived": true,
+    "expected_retained_before_execution_entry_observation": true,
+    "global_maximum_complete_or_partial_cohorts": 3,
+    "global_window_seconds": 120,
+    "identity_boot_source_config_and_foreign_client_changes_fatal": true,
+    "mutation_command_retries": false,
+    "only_retryable_scan_error": "positive integer FD_DISAPPEARED",
+    "per_node_maximum_samples": 3,
+    "per_node_window_limited_by_actual_published_node_deadline_and_ticket": true,
+    "per_node_window_seconds_maximum": 10,
+    "snapshot_actions_single_read": true
+  },
+  "previous_controller": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-continuation-controller-v1.py",
+    "sha256": "86f998353d883782b22f3f405c0c40d4073a69e2796eff12265a998209eca3d4",
+    "unchanged": true
+  },
+  "schema": "GLM53_RANK0_CONTINUATION_SOURCE_CPU_V2",
+  "source": {
+    "byte_identical_G_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-continuation-controller-v2.py",
+    "lines": 695,
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/glm53-rank0-continuation-v2.py",
+    "sha256": "8c3c5121690e8dc70cfa780f6ec2150d88b1f6c0a38cc20f4a9b3fec3d6e9aad"
+  },
+  "source_reuse": {
+    "added_functions": [
+      "observed_pair",
+      "mutation_pair"
+    ],
+    "approval_packet_keys": 7,
+    "byte_exact_unchanged_functions": {
+      "Controller.all_snapshots": "98031d797f1dae53d7e6605acba91a8a83275327b76553df478f04f08863c08e",
+      "Controller.budget": "a09ef6f2ee6da636fa1997274508a6da2a2e203efc1cceb5757819436959c9c0",
+      "Controller.final_cleanup": "95d72cf5334d887b51db947527af58d97084e6319256d78d106761bc1bce2459",
+      "Controller.owned": "6ce01c2b3089168304c473f7cd7314b813f7008323951f5fa84f4417674bc087",
+      "Controller.stopped": "e0c0cccf3212a3ad1cc3db045e0b0460993da0c1e3d51987fbd23b024971e3f3",
+      "actual_new_boot": "5082ad25661759b64c40c91ea21519022c23cd726fbaa99b2767277568fc9c73",
+      "clean_stopped": "8d7af3dcffc5a71a449c17b7a1aa16bff5605cb93f532b49c824699eab11037d",
+      "clients": "631b5999da0685d19a3fc73c3584367b8cfdf65d9e32ee2ef5311cc3802dd2ae",
+      "command": "872b6c3773e8ebfc6513300705ace4da6bc1b223d62e83d7fe8fe7ff76aeb238",
+      "digest": "5a4ee1934c1ff181edf1df267e7f63489c109e8c39864f05e7775fb6ed7f820a",
+      "equivalent": "f4ac63ab0777af3dadbad2393f1efb3e80f0d44a1254d879bf2b5144a3531e75",
+      "failed_attempt": "325064db8e6c1b2b349efaf6d5a0c9f412e8f67baf4fd4d67692ca8719ee90d7",
+      "fresh": "0adc2e90d2bbe10be631160d77f6c06938d4012f15e82fda2299bb4f84387f71",
+      "load": "10cec4d1b5ad3c3af773e54f557df6d206feaca8ce47f66590d0c86530aafd7a",
+      "main": "b352015b7add8f03d23ef3c7b604788ec49b9bea754e121a80d1ff7bed7d3301",
+      "need": "a86c9b6700d4b85f693f6ddb954e84ccc8eb7100ba173a553f5460e477c62e43",
+      "proc": "ce22510858c509a0520e382d195b702661d45e8ca11aac8a1bd03c805682b26f",
+      "read": "af0cfd9c36580d13505d5d7a777f48fd535bdfb46a897ad9056bec0dfa09e13c",
+      "run": "a94690030e030303ea6c52b2c77c84c4be277a267fd9cf37c2fe949cf8489cf8",
+      "safe_record": "2c9fe7e1ff190b56a73c362c7a76a0cff4274aaee05452015b032975c8b01289",
+      "sha": "404ce9dfdfaa3cab437678ee6ecd5af4bcf925a4eaa5ffd5b11c53c4555ba9ab",
+      "snapshot": "00c5a0c8a003a4531c88a11da508d6d5281a4ffb05ab51ebf62790b9364b6e3d",
+      "stop_cohort": "082235b5b4e5a030fb1d352901df25bdab31b4a1972890ad878b2e3be9629592",
+      "support": "acec0d470a24c624ef3e62f06a11cd4091f156f8d50ed5da25bcb7a06105a586",
+      "ticket": "fe5dcc775e779b4443143433989e0f44a571421fc42b21a023f0a84dc79b0918"
+    },
+    "changed_functions": [
+      "local_plan",
+      "worker",
+      "node",
+      "Controller.__init__",
+      "Controller.remote",
+      "client_scope",
+      "entry_cohort",
+      "stable_cohorts",
+      "preflight",
+      "approved"
+    ],
+    "remote_namespace": "/run/glm53-rank0-continuation-v2",
+    "single_original_mutation_command_sequences_preserved": true
+  },
+  "status": "BOUNDED_READONLY_OBSERVATION_SOURCE_AND13_LOCAL_GUARDS_PASS_REMOTE_UNEXECUTED",
+  "tests": {
+    "actual_count": 13,
+    "actual_returncode": 0,
+    "argv": [
+      "/etc/profiles/per-user/grw/bin/python3",
+      "-B",
+      "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-continuation-v2.py"
+    ],
+    "begin_UTC_ns": 1791635801688898522,
+    "counts": {
+      "actual_worker_per_node_observations": 3,
+      "global_observations": 4,
+      "inherited_source_guards": 6
+    },
+    "end_UTC_ns": 1791635802001030688,
+    "inherited_test_source_sha256": "3152b225b4cacf77db8bcaedd00ef8b635b761d1687ab52213aba26991ae68b9",
+    "inherited_worker_observer": "STUBBED_TO_RETAIN_ORIGINAL_FINAL_GUARD_SCOPE",
+    "new_worker_observer": "ACTUAL_SOURCE_EXECUTED_WITH_SNAPSHOT_AND_TICKET_BOUNDARIES_MOCKED",
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-continuation-v2.py",
+    "sha256": "e4daa50e5dd8f5d8afa88cf95956eff275292469f68633559178004322b6ccff",
+    "stderr_bytecount": 2515,
+    "stderr_sha256": "dc09746b38fa9eac1f39920b9c0b1b12c00c07f03e58dba12b2d034fb953cfe8",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "systemctl_calls": "STUBBED_AND_ORIGINAL_COMMAND_LISTS_ASSERTED"
+  }
+}
