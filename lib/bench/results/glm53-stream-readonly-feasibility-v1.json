@@ -1,0 +1,124 @@
+{
+  "schema": "GLM53_STREAM_READONLY_FEASIBILITY_V1",
+  "status": "READONLY_PMU_ABSENT_SOURCE_READY_NATIVE_UNTESTED",
+  "query": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-pmu-fabric-readonly-v1",
+    "result_sha256": "a16b0799f31870a9d0da04bc4626b3de7d1e906b9a92509d2b241e06708284a5",
+    "source_sha256": "bce6b0b7ea499a32880c94cf4934d81b20866479e7f1be6ded45a80a3e633e45",
+    "owned_cleanup_sha256": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+    "one_owned_SSH_per_host": true,
+    "GPU_PMC_perf_module_reset_service_mutations": false,
+    "hosts": {
+      "strix-1": {
+        "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+        "captured_utc": "2026-10-10T16:19:39.360786+00:00",
+        "DF_or_UMC_PMUs": [],
+        "PFC3": "on",
+        "reconcile_timer": {
+          "ActiveState": "active",
+          "LoadState": "loaded",
+          "SubState": "waiting",
+          "Unit": "roce-qos-reconcile.service"
+        },
+        "DSCP_app_display": "FIXED_AF31_PRIORITY3_SHA_MATCH",
+        "app_stdout_sha256": "9e10cd4793a7bef66d0e3c6d11ff7dd8d9fe75c2fce282d66cbfb7a0e67b7f09"
+      },
+      "strix-2": {
+        "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+        "captured_utc": "2026-10-10T16:19:39.731665+00:00",
+        "DF_or_UMC_PMUs": [],
+        "PFC3": "on",
+        "reconcile_timer": {
+          "ActiveState": "active",
+          "LoadState": "loaded",
+          "SubState": "waiting",
+          "Unit": "roce-qos-reconcile.service"
+        },
+        "DSCP_app_display": "UNQUALIFIED_NAMED_OUTPUT",
+        "app_stdout_sha256": "fcd9793165d5a627ba8e1ad77f45f63685d2f41b0438a3f2a490f402fa9d732b"
+      },
+      "strix-3": {
+        "boot": "90fda3bd-5eae-4daf-a87a-b177a2b2fa61",
+        "captured_utc": "2026-10-10T16:19:40.088755+00:00",
+        "DF_or_UMC_PMUs": [],
+        "PFC3": "on",
+        "reconcile_timer": {
+          "ActiveState": "active",
+          "LoadState": "loaded",
+          "SubState": "waiting",
+          "Unit": "roce-qos-reconcile.service"
+        },
+        "DSCP_app_display": "FIXED_AF31_PRIORITY3_SHA_MATCH",
+        "app_stdout_sha256": "9e10cd4793a7bef66d0e3c6d11ff7dd8d9fe75c2fce282d66cbfb7a0e67b7f09"
+      },
+      "strix-4": {
+        "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+        "captured_utc": "2026-10-10T16:19:40.483400+00:00",
+        "DF_or_UMC_PMUs": [],
+        "PFC3": "on",
+        "reconcile_timer": {
+          "ActiveState": "active",
+          "LoadState": "loaded",
+          "SubState": "waiting",
+          "Unit": "roce-qos-reconcile.service"
+        },
+        "DSCP_app_display": "FIXED_AF31_PRIORITY3_SHA_MATCH",
+        "app_stdout_sha256": "9e10cd4793a7bef66d0e3c6d11ff7dd8d9fe75c2fce282d66cbfb7a0e67b7f09"
+      }
+    },
+    "DSCP_parser_limit": "Original numeric matcher false does NOT establish mapping absence. Three exact known named-output hashes match AF31:3; strix2 longer app output remains unqualified. No second query."
+  },
+  "stream_source": {
+    "path": "lib/bench/glm53-stream-only.py",
+    "sha256": "9b956baed231b23cc01a6a68f0c028a4050cc08274fd0f28ed544f2eeb2c995b",
+    "CPU_check": {
+      "status": "PASS_LOCAL_CONFIGURATION_AND_REFERENCE_CHECK",
+      "script_sha256": "9b956baed231b23cc01a6a68f0c028a4050cc08274fd0f28ed544f2eeb2c995b",
+      "primary_maximum_bytes": 805306368,
+      "patterns": [
+        {
+          "variant": 0,
+          "alternating_checksums": [
+            0.5,
+            -1.5
+          ],
+          "sha256": "4282f85a34b2c2b6b7da8a7df9ba233ab32d2209780d86cb34f59f2e2466aa80"
+        },
+        {
+          "variant": 1,
+          "alternating_checksums": [
+            -1.25,
+            1.0
+          ],
+          "sha256": "eb0ac5a2baf40db15a654d42b1c7aed98a738d66ba6df0c22027dc5b3f76bfcb"
+        },
+        {
+          "variant": 2,
+          "alternating_checksums": [
+            1.25,
+            -0.75
+          ],
+          "sha256": "47b6ca73a073618288dbce671f5f54bc6fb37b3bbe79b9dade9bb782a594db56"
+        }
+      ],
+      "NaN_wrong_value_length_and_swapped_tiles_rejected": true,
+      "torch_or_triton_imported": false,
+      "native_memory_timing_or_correctness_qualified": false
+    },
+    "CPU_check_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/stream-only-local-check-v3.json",
+    "CPU_check_sha256": "6989c3ca4a53210c66d762215c18519842ab0bf111516dc98f2b98ec6c88b329",
+    "CPU_check_source_sha256": "df1b30b1b50b255a88eac7bf4fbeb4f35f95e615ad5bbc4a50c9c8aa377d2711"
+  },
+  "OMP_smallest_changes": [
+    "Session SERVE h3\u2192jf8 and ENV_SOURCE/SHA\u2192current adaptive numeric fixture; runtime ixij unchanged, forced reference/geometry/cache-depth0.",
+    "Keep exact115K/3agents/4turns measurement argv; cadence4 graph buckets1/2/3/4.",
+    "Existing graph timing every32/slots8; four bounded owned node-filtered journal reads before restore using numeric_graph_timing filter, trusted journalPID, boot and node-local measurement bounds.",
+    "Current declarative y217 restoration already follows remove99; no50/path/oldlauncher writes."
+  ],
+  "limits": [
+    "No safe exposed CPU DF/UMC physical-byte counter on any currently queried node.",
+    "Historical228GB/s uses3GiB working set; new add uses768MiB and read512MiB, so it is a refreshed proxy with changed geometry.",
+    "No GPU run, native compiler/cache policy, timing or observed memory bound qualification yet.",
+    "Useful bytes/event intervals remain distinct from physical LPDDR and full-model critical path."
+  ]
+}
