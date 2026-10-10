@@ -24,3 +24,23 @@ comparison permits changes solely inside `clients()`; CLI, ownership,
 approval, reboot, cleanup, configuration and health guards retain their
 v1 bytes. V2 has not been invoked remotely by its author. A new actual
 read-only preflight remains necessary before any authorization or mutation.
+
+Root subsequently ran the v2 read-only preflight in
+`G/runs/codex-rank0-preflight-recovery-v2-20261010T0359Z`. It completed
+`PASS_PREFLIGHT_AND_OWNED_CLOSURE`, result SHA
+`5863646b46b8a3d0c28ec2c89e4616829efde716071e55860ac2340705a34215`.
+Both four-host cohorts retained their original boots, main PID/birth,
+command, declared environment, base fragment, source and benign50 hashes.
+The nine visible GPU clients belonged to production cgroups and each scan
+reported zero errors. Eight exported remote zero aggregates and the local
+child receipts passed. The independent saved audit is
+`glm53-rank0-readonly-preflight-v2-vk-independent-v1.json`, SHA
+`284a701362cc11f27a5afbffa1cb0af8f3269550450b9544471a4fbd79b8f7aa`.
+
+The root lease holder keeps one actual EX description open while awaiting
+the explicit one-strix-3 reboot decision. No approval packet or service
+mutation has been created. Its pending state is not final owned closure or
+production health. Root's request and concrete bounds are archived in
+`glm53-rank0-recovery-root-review-pending-v2.json`; that receipt records
+approval as pending. The earlier failed v1 preflight and its cleanup remain
+separately archived, with no result promoted from its first snapshots.

@@ -1,0 +1,780 @@
+{
+  "actual_preflight_AST_saved_replay": {
+    "error_sha256": "f7b678ebb523310050b4dd4403c5e959311e3bb63cc8679f0136846429d9f48e",
+    "failure": "PREFLIGHT_GPU_CLIENT_PROOF",
+    "snapshot_calls": 1,
+    "writes": 0
+  },
+  "auditor_sha256": "eda8cf12255fa27abf851b68c558acba16560366b96ae65f1c586a4ecf98987a",
+  "cleanup": {
+    "all_saved_zero": true,
+    "local_aggregates": 2,
+    "local_child_pairs": 5,
+    "node_individual_ledgers_exported": false,
+    "remote_exported_aggregates": 4
+  },
+  "holder_result": {
+    "approval_or_authorization_created": false,
+    "cleanup": {
+      "aggregate": {
+        "anchor_reservation_claim": "NOT_ASSERTED",
+        "remaining_owned_descendants": [],
+        "scope": "aggregate prior birth identities and this controllers adopted children",
+        "status": "PASS"
+      },
+      "individual_children": [
+        "preflight"
+      ],
+      "owner_cleanup_bijection": true
+    },
+    "explicit_unlock_performed": false,
+    "failure": {
+      "sha256": "a656f0e9e11317e16e12715e8f6d27ccc5a137152960f895ee0a43e05604ac44",
+      "type": "ValueError"
+    },
+    "fleet_exclusive": false,
+    "foreign_or_service_PID_seeded": false,
+    "holder_fd_closed_after_cleanup_attempt": true,
+    "lease_id": "7d63ef2d-a55b-40a9-bb1d-45a2eca6da22",
+    "numerical_or_performance_qualified": false,
+    "status": "HOLDER_ERROR"
+  },
+  "inventories": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-recovery-v1-20261010T0355Z": {
+      "controller-owner.json": {
+        "bytes": 442,
+        "sha256": "d8cc404fb3bc6757bbc0ccdaf6f9e26eca10bcba128899cc589e0b3fcc8fe891"
+      },
+      "controller-source.py": {
+        "bytes": 40987,
+        "sha256": "ca4047ab32adfefa103babd95792108460ba9454d58df0871f05d751f9410533"
+      },
+      "lease-acquired.json": {
+        "bytes": 293,
+        "sha256": "dfe25a517cfd3ca1b3533b1deb8d5c3696878e38f47377d885d009f8d54927ed"
+      },
+      "lease-preflight.json": {
+        "bytes": 193,
+        "sha256": "aa7535a34291c1264c56f3062e10224f6275764df1ffdb819f9a4a888ac3ed11"
+      },
+      "owned-zero-and-retained-lease.json": {
+        "bytes": 470,
+        "sha256": "c2ea0a16ed75d6a4f45d9a07f8aba7bc398777b9b6c939494e0671cae008fdab"
+      },
+      "owned/preflight-cleanup.json": {
+        "bytes": 93,
+        "sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8"
+      },
+      "owned/preflight-descendants.json": {
+        "bytes": 148,
+        "sha256": "c3041eed4c26de233f291361cf35ea440138424e0a2a2d5011207460e8b26c3b"
+      },
+      "owned/preflight-output.jsonl": {
+        "bytes": 121,
+        "sha256": "e8a026e43193fc5bcbaa5fa1baefddd5f5a090e1dc6783cf7ae7991d746e5c5b"
+      },
+      "owned/preflight-owner.json": {
+        "bytes": 308,
+        "sha256": "e6ef73a04429d436684682fbea2d90544bb53c793a2a4dca8dd2346fe7d13093"
+      },
+      "owned/preflight-stderr-summary.json": {
+        "bytes": 152,
+        "sha256": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9"
+      },
+      "result.json": {
+        "bytes": 710,
+        "sha256": "118cbdb0d85e90d34de29b5e542173c2283ee3c24adee665883c3e350ba13d41"
+      },
+      "source-plan.json": {
+        "bytes": 1478,
+        "sha256": "8a0550f845c45165ba0f47a2e1c380afdf24a4ab176c74685c000b30de71239d"
+      }
+    },
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-recovery-v1-20261010T0355Z": {
+      "cleanup.json": {
+        "bytes": 1584,
+        "sha256": "5962c8000fa63fa2f7dd8ac172dd3462e111edf243b584b46fe2d85bd5f711b8"
+      },
+      "contexts/001-strix-1-snapshot.cancel.json": {
+        "bytes": 112,
+        "sha256": "111169ee8a039643afde20f4a9cadf804cff279508ce15746291ccf4b6fe4393"
+      },
+      "contexts/001-strix-1-snapshot.json": {
+        "bytes": 637,
+        "sha256": "11970b04be5ec0295adfe79a655a93c34271ffc145a7e031c5229cc1cea25475"
+      },
+      "contexts/002-strix-2-snapshot.cancel.json": {
+        "bytes": 112,
+        "sha256": "80753f33f19282e177a315dff4651d78bcc24b47140e7670c9ec89cbee5bfbf5"
+      },
+      "contexts/002-strix-2-snapshot.json": {
+        "bytes": 637,
+        "sha256": "703e5efd685cb7462c03b483e546e35a5e769b477bc77f0ff4f93853afe96fe7"
+      },
+      "contexts/003-strix-3-snapshot.cancel.json": {
+        "bytes": 112,
+        "sha256": "455a06b1cba4dcd8724af94ade209f38c2bbd2004d3d80223abb893735db204b"
+      },
+      "contexts/003-strix-3-snapshot.json": {
+        "bytes": 637,
+        "sha256": "b364f1a51610f23789198d642d90e6fbb58ed3d122a5f6458b035fc14b37d4d2"
+      },
+      "contexts/004-strix-4-snapshot.cancel.json": {
+        "bytes": 112,
+        "sha256": "20a8e95a84184a720d1dd867a6818e4671f7130f8a138f48e10a1c007e3aa1bd"
+      },
+      "contexts/004-strix-4-snapshot.json": {
+        "bytes": 637,
+        "sha256": "29502ff780fb61b12bd7f05b1bddec78b821353ec4f05753070dd13114faba5f"
+      },
+      "controller-owner.json": {
+        "bytes": 483,
+        "sha256": "5594ebbd9ea5844c66ad0f5182b755343ec255e86937b4146fda724ffcef8fa1"
+      },
+      "local-plan.json": {
+        "bytes": 2027,
+        "sha256": "fb6f2064a9dcaa267c1bfdb6ac41713b2b92a9233f7b454b79e81c3dc08bacc3"
+      },
+      "owned/001-strix-1-snapshot-cleanup.json": {
+        "bytes": 93,
+        "sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8"
+      },
+      "owned/001-strix-1-snapshot-descendants.json": {
+        "bytes": 60,
+        "sha256": "bfa2bfc925472b1ce84b4d5da6c79ac9300021fc73ff78b7c344b617d7e5b547"
+      },
+      "owned/001-strix-1-snapshot-output.jsonl": {
+        "bytes": 3071,
+        "sha256": "98a082b65ba95e67a841ca16cc1816c5da6bbde4dcbbd2868b022e3794b45ecd"
+      },
+      "owned/001-strix-1-snapshot-owner.json": {
+        "bytes": 308,
+        "sha256": "53795e4709252d59c971348786c24c7f1a8dc175684b82fff3d46c557d98bb75"
+      },
+      "owned/001-strix-1-snapshot-stderr-summary.json": {
+        "bytes": 152,
+        "sha256": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9"
+      },
+      "owned/002-strix-2-snapshot-cleanup.json": {
+        "bytes": 93,
+        "sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8"
+      },
+      "owned/002-strix-2-snapshot-descendants.json": {
+        "bytes": 60,
+        "sha256": "46a7ea81e28c20ffae0b18b1219a4af195a24a7216eeb4597ddb42668d5268d2"
+      },
+      "owned/002-strix-2-snapshot-output.jsonl": {
+        "bytes": 3083,
+        "sha256": "579f1ec97a5b3f48c8d3458f5cb91161965a59d56dc126dd0715db48e21bcee4"
+      },
+      "owned/002-strix-2-snapshot-owner.json": {
+        "bytes": 308,
+        "sha256": "52214385706dd40ec99054633aed0cef3231cbf83468d46d9a52f9cab46913d1"
+      },
+      "owned/002-strix-2-snapshot-stderr-summary.json": {
+        "bytes": 152,
+        "sha256": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9"
+      },
+      "owned/003-strix-3-snapshot-cleanup.json": {
+        "bytes": 93,
+        "sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8"
+      },
+      "owned/003-strix-3-snapshot-descendants.json": {
+        "bytes": 60,
+        "sha256": "25dda39fff81c2d7bb38ead9d0d8f676c37eaf40f674497db03036cda8bbcb27"
+      },
+      "owned/003-strix-3-snapshot-output.jsonl": {
+        "bytes": 3376,
+        "sha256": "c7404d79ec4c75a3575d9d76cff8f34c1a13e7d3c61052dbdc7e15c60303d880"
+      },
+      "owned/003-strix-3-snapshot-owner.json": {
+        "bytes": 308,
+        "sha256": "4db10ada7f4847ada9acddb0d80f8463412b61303263bacee0af3336cb854fee"
+      },
+      "owned/003-strix-3-snapshot-stderr-summary.json": {
+        "bytes": 152,
+        "sha256": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9"
+      },
+      "owned/004-strix-4-snapshot-cleanup.json": {
+        "bytes": 93,
+        "sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8"
+      },
+      "owned/004-strix-4-snapshot-descendants.json": {
+        "bytes": 60,
+        "sha256": "f0c33a36acb62e1cc5f2a7a152dc83d5e32ab0193e8d56db8b7368581cea4883"
+      },
+      "owned/004-strix-4-snapshot-output.jsonl": {
+        "bytes": 3071,
+        "sha256": "06c871181568fcdfb6ad757b9e70d31dc1b4a72a6c9136e9ce957b2f8cac8327"
+      },
+      "owned/004-strix-4-snapshot-owner.json": {
+        "bytes": 308,
+        "sha256": "67e6cdd4b6ed2a92e156e2997d2a3315631d4b6519e2fbf7b2a7e6a8a9d3fab4"
+      },
+      "owned/004-strix-4-snapshot-stderr-summary.json": {
+        "bytes": 152,
+        "sha256": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9"
+      },
+      "result.json": {
+        "bytes": 730,
+        "sha256": "6969ca7fc70827105bf9d1ffcee6846f0136171e1c1e96edace391e88d20e40e"
+      },
+      "source.py": {
+        "bytes": 40987,
+        "sha256": "ca4047ab32adfefa103babd95792108460ba9454d58df0871f05d751f9410533"
+      }
+    }
+  },
+  "lease_evidence": {
+    "aggregate": {
+      "anchor_reservation_claim": "NOT_ASSERTED",
+      "remaining_owned_descendants": [],
+      "scope": "aggregate prior birth identities and this controllers adopted children",
+      "status": "PASS"
+    },
+    "individual_children": [
+      "preflight"
+    ],
+    "lease": {
+      "device": 41,
+      "inherited_fd": 4,
+      "inode": 114051952,
+      "same_open_description_EX": true,
+      "separate_shared_and_exclusive_opens_blocked": true
+    },
+    "lease_id": "7d63ef2d-a55b-40a9-bb1d-45a2eca6da22",
+    "owner_cleanup_bijection": true
+  },
+  "preflight_result": {
+    "checks": {
+      "owned_closure": true,
+      "readonly_preflight": false,
+      "support_source_unchanged": true
+    },
+    "controller_source_sha256": "ca4047ab32adfefa103babd95792108460ba9454d58df0871f05d751f9410533",
+    "failures": [
+      {
+        "error_sha256": "f7b678ebb523310050b4dd4403c5e959311e3bb63cc8679f0136846429d9f48e",
+        "phase": "readonly_preflight",
+        "type": "ValueError"
+      }
+    ],
+    "fleet_exclusive": false,
+    "foreign_Claude_left_running": true,
+    "mode": "preflight",
+    "no_automatic_further_reboot_or_restart": true,
+    "numerical_or_performance_qualified": false,
+    "production_health_qualified": false,
+    "reboot_hosts": [],
+    "runtime_default_thresholds_changed": false,
+    "status": "FAIL_PREFLIGHT"
+  },
+  "saved_file_count": 45,
+  "schema": "glm53-rank0-preflight-failure-vk-independent-v1",
+  "scope": {
+    "actual_self_FD_artifact_live_cause_proved": false,
+    "approval_or_mutation_recorded": false,
+    "audit_remote_or_device_or_process_actions": false,
+    "fleet_exclusivity_claim": false,
+    "full_loaded_runtime_attestation": false,
+    "health_or_numerical_or_performance_qualified": false,
+    "repeated_snapshot_stability_proved": false
+  },
+  "snapshots": {
+    "strix-1": {
+      "GPU": {
+        "FD_directories_read": 498,
+        "GPU_clients": [
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 1606596,
+              "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+              "pid": 740110,
+              "ppid": 740109
+            },
+            "role": "PRODUCTION_CGROUP"
+          },
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 1607260,
+              "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+              "pid": 740442,
+              "ppid": 740110
+            },
+            "role": "PRODUCTION_CGROUP"
+          }
+        ],
+        "complete_GPU_exclusivity_claim": false,
+        "device_opens": false,
+        "proc_read_errors": {
+          "FD_DISAPPEARED": 1
+        },
+        "process_directories": 498,
+        "processes_gone_before_read": 0
+      },
+      "PATH_value_sha256": "dbeb3fa28a4a27a7fd6d4da1a2cdd4949445fa8aea3838fd55be6ffb54e0dee0",
+      "active_state": "active",
+      "base_fragment": {
+        "path": "/nix/store/8iqiqlqvz0v3vyj4zb37sra6nqzdvl9s-unit-glm53-serve.service/glm53-serve.service",
+        "sha256": "4228523af93fe178688b12cdcc693d40805d329889baa117e062333c6a9ebb82"
+      },
+      "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+      "capture_UTC_ns": 1791604489572194543,
+      "cgroup_processes": [
+        {
+          "birth": 1606596,
+          "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+          "pid": 740109,
+          "ppid": 1
+        },
+        {
+          "birth": 1606596,
+          "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+          "pid": 740110,
+          "ppid": 740109
+        },
+        {
+          "birth": 1607260,
+          "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+          "pid": 740441,
+          "ppid": 740110
+        },
+        {
+          "birth": 1607260,
+          "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+          "pid": 740442,
+          "ppid": 740110
+        }
+      ],
+      "command": {
+        "flock_path": "/nix/store/mqvbf0flamqaq9c3ihb496aahag897n0-util-linux-2.42.3-bin/bin/flock",
+        "host_arg_sha256": "80238d9f896950afa9b3d43f060b4a9174158c1e611c527577aa364e6b472b50",
+        "launcher": "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve",
+        "normalized_sha256": "02c545bd700b3c6e5811a61855c76335f9263db5640ec1fa6f9af48f369d1051",
+        "rank": 3
+      },
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ],
+      "environment_sha256": "6c5908929c4ec4228bda8c0c515022063f92d090952e4f1083b6002945a86a52",
+      "environment_without_PATH_sha256": "c317dd3b0113520c8e3dfef9493ea6e456c114bf90898bc8b68ac4f5861c163b",
+      "host": "strix-1",
+      "main": {
+        "birth": 1606596,
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "pid": 740109,
+        "ppid": 1
+      },
+      "raw_environment_or_commands_persisted": false,
+      "restart_count": 0,
+      "source_is_complete_runtime_attestation": false,
+      "source_pins": {
+        "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve": "528acc561584a09bcf6261a18a281dab795a7fb7c88d8d9e82309f8ce1cbd96f",
+        "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/bin/sglang-python": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52",
+        "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+      },
+      "sub_state": "running"
+    },
+    "strix-2": {
+      "GPU": {
+        "FD_directories_read": 495,
+        "GPU_clients": [
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 5591933,
+              "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+              "pid": 2515324,
+              "ppid": 2515318
+            },
+            "role": "PRODUCTION_CGROUP"
+          },
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 5592607,
+              "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+              "pid": 2515650,
+              "ppid": 2515324
+            },
+            "role": "PRODUCTION_CGROUP"
+          }
+        ],
+        "complete_GPU_exclusivity_claim": false,
+        "device_opens": false,
+        "proc_read_errors": {
+          "FD_DISAPPEARED": 1
+        },
+        "process_directories": 495,
+        "processes_gone_before_read": 0
+      },
+      "PATH_value_sha256": "dbeb3fa28a4a27a7fd6d4da1a2cdd4949445fa8aea3838fd55be6ffb54e0dee0",
+      "active_state": "active",
+      "base_fragment": {
+        "path": "/nix/store/4vsiqdmvkz42gq59zwvyhid42n5yqnr4-unit-glm53-serve.service/glm53-serve.service",
+        "sha256": "7d2e27d0bf903af1abeaed2253243bef38b39bf58c9011801ed4db7001158dd5"
+      },
+      "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+      "capture_UTC_ns": 1791604490107187051,
+      "cgroup_processes": [
+        {
+          "birth": 5591933,
+          "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+          "pid": 2515318,
+          "ppid": 1
+        },
+        {
+          "birth": 5591933,
+          "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+          "pid": 2515324,
+          "ppid": 2515318
+        },
+        {
+          "birth": 5592607,
+          "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+          "pid": 2515649,
+          "ppid": 2515324
+        },
+        {
+          "birth": 5592607,
+          "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+          "pid": 2515650,
+          "ppid": 2515324
+        }
+      ],
+      "command": {
+        "flock_path": "/nix/store/mqvbf0flamqaq9c3ihb496aahag897n0-util-linux-2.42.3-bin/bin/flock",
+        "host_arg_sha256": "f6cc9f319c778e2d0c57ccecd5d631fcb6403fd248d0f1156b123c4be468ead1",
+        "launcher": "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve",
+        "normalized_sha256": "2b19fa217ca56f7d9d29d2a6cdb0d31f0d677e363a7ac1f31d51ba087fa62c8d",
+        "rank": 2
+      },
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ],
+      "environment_sha256": "1c1df52298931fd43caa177fb49ceb273d85fd7bc54d80e8447d413128ae4291",
+      "environment_without_PATH_sha256": "24e06ca9d2f2f66184416132b4a7d791495d3738687d1291a091237d0fe58ec1",
+      "host": "strix-2",
+      "main": {
+        "birth": 5591933,
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "pid": 2515318,
+        "ppid": 1
+      },
+      "raw_environment_or_commands_persisted": false,
+      "restart_count": 0,
+      "source_is_complete_runtime_attestation": false,
+      "source_pins": {
+        "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve": "528acc561584a09bcf6261a18a281dab795a7fb7c88d8d9e82309f8ce1cbd96f",
+        "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/bin/sglang-python": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52",
+        "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+      },
+      "sub_state": "running"
+    },
+    "strix-3": {
+      "GPU": {
+        "FD_directories_read": 493,
+        "GPU_clients": [
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 2547827,
+              "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+              "pid": 1151389,
+              "ppid": 1151388
+            },
+            "role": "PRODUCTION_CGROUP"
+          },
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 2548789,
+              "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+              "pid": 1151855,
+              "ppid": 1151389
+            },
+            "role": "PRODUCTION_CGROUP"
+          },
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 2549242,
+              "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+              "pid": 1152061,
+              "ppid": 1151389
+            },
+            "role": "PRODUCTION_CGROUP"
+          }
+        ],
+        "complete_GPU_exclusivity_claim": false,
+        "device_opens": false,
+        "proc_read_errors": {
+          "FD_DISAPPEARED": 2
+        },
+        "process_directories": 493,
+        "processes_gone_before_read": 0
+      },
+      "PATH_value_sha256": "dbeb3fa28a4a27a7fd6d4da1a2cdd4949445fa8aea3838fd55be6ffb54e0dee0",
+      "active_state": "active",
+      "base_fragment": {
+        "path": "/nix/store/wfz1ra9h52d1wkk845mng0fhj1nqm9rq-unit-glm53-serve.service/glm53-serve.service",
+        "sha256": "10ed9a2a8f55d6486b49da9ddc42c107e00e6d13a0859c6a514fd8b30af991e6"
+      },
+      "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+      "capture_UTC_ns": 1791604490697044816,
+      "cgroup_processes": [
+        {
+          "birth": 2547827,
+          "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+          "pid": 1151388,
+          "ppid": 1
+        },
+        {
+          "birth": 2547827,
+          "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+          "pid": 1151389,
+          "ppid": 1151388
+        },
+        {
+          "birth": 2548789,
+          "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+          "pid": 1151854,
+          "ppid": 1151389
+        },
+        {
+          "birth": 2548789,
+          "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+          "pid": 1151855,
+          "ppid": 1151389
+        },
+        {
+          "birth": 2549242,
+          "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+          "pid": 1152061,
+          "ppid": 1151389
+        }
+      ],
+      "command": {
+        "flock_path": "/nix/store/mqvbf0flamqaq9c3ihb496aahag897n0-util-linux-2.42.3-bin/bin/flock",
+        "host_arg_sha256": "d406eb35b4b211f2d3b7b4a88340323a4a97decb51dc307723f5ab453049fab8",
+        "launcher": "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve",
+        "normalized_sha256": "bef6de9f9717c372994be5fe9e7093fb1e373f28a538469968de7a53e8035727",
+        "rank": 0
+      },
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ],
+      "environment_sha256": "afc085de949748c138d749eb881527f5085a8f1542d77054a1c79babfbb10fff",
+      "environment_without_PATH_sha256": "4cf066530fa80d3da0e8bc3db7c6e93054119c39d0505727edeef9bb47561f9b",
+      "host": "strix-3",
+      "main": {
+        "birth": 2547827,
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "pid": 1151388,
+        "ppid": 1
+      },
+      "raw_environment_or_commands_persisted": false,
+      "restart_count": 0,
+      "source_is_complete_runtime_attestation": false,
+      "source_pins": {
+        "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve": "528acc561584a09bcf6261a18a281dab795a7fb7c88d8d9e82309f8ce1cbd96f",
+        "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/bin/sglang-python": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52",
+        "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+      },
+      "sub_state": "running"
+    },
+    "strix-4": {
+      "GPU": {
+        "FD_directories_read": 524,
+        "GPU_clients": [
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 1433216,
+              "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+              "pid": 690809,
+              "ppid": 690808
+            },
+            "role": "PRODUCTION_CGROUP"
+          },
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 1434190,
+              "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+              "pid": 691300,
+              "ppid": 690809
+            },
+            "role": "PRODUCTION_CGROUP"
+          }
+        ],
+        "complete_GPU_exclusivity_claim": false,
+        "device_opens": false,
+        "proc_read_errors": {
+          "FD_DISAPPEARED": 1
+        },
+        "process_directories": 524,
+        "processes_gone_before_read": 0
+      },
+      "PATH_value_sha256": "dbeb3fa28a4a27a7fd6d4da1a2cdd4949445fa8aea3838fd55be6ffb54e0dee0",
+      "active_state": "active",
+      "base_fragment": {
+        "path": "/nix/store/rm4m8aw5fbms52lg3iynr9jn19i2pc7z-unit-glm53-serve.service/glm53-serve.service",
+        "sha256": "3f8a85794ac9923cb42e55f96f629abb72745fb65bd1ae8a2d7042c68682d824"
+      },
+      "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+      "capture_UTC_ns": 1791604491324421409,
+      "cgroup_processes": [
+        {
+          "birth": 1433216,
+          "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+          "pid": 690808,
+          "ppid": 1
+        },
+        {
+          "birth": 1433216,
+          "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+          "pid": 690809,
+          "ppid": 690808
+        },
+        {
+          "birth": 1434190,
+          "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+          "pid": 691299,
+          "ppid": 690809
+        },
+        {
+          "birth": 1434190,
+          "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+          "pid": 691300,
+          "ppid": 690809
+        }
+      ],
+      "command": {
+        "flock_path": "/nix/store/mqvbf0flamqaq9c3ihb496aahag897n0-util-linux-2.42.3-bin/bin/flock",
+        "host_arg_sha256": "3bbbc25ea588d008319924c858b1ad97bad6ae46420cec55d7aee3ca022477f3",
+        "launcher": "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve",
+        "normalized_sha256": "5e4dc32f84717f7a55787a94a324078eae78c90c8ae774cbfe29c191b7007a59",
+        "rank": 1
+      },
+      "dropins": [
+        {
+          "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+          "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+        }
+      ],
+      "environment_sha256": "19d151044858a6542f496b6d9dae4d08168f213ccce65caa01fb7d3f75dbf12c",
+      "environment_without_PATH_sha256": "f8b74c566279dd7fba819e281b5236104d0c07c1507df45d41e467b2d93d510a",
+      "host": "strix-4",
+      "main": {
+        "birth": 1433216,
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "pid": 690808,
+        "ppid": 1
+      },
+      "raw_environment_or_commands_persisted": false,
+      "restart_count": 0,
+      "source_is_complete_runtime_attestation": false,
+      "source_pins": {
+        "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve": "528acc561584a09bcf6261a18a281dab795a7fb7c88d8d9e82309f8ce1cbd96f",
+        "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/bin/sglang-python": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52",
+        "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+      },
+      "sub_state": "running"
+    }
+  },
+  "source_and_binary_pins": {
+    "controller": "ca4047ab32adfefa103babd95792108460ba9454d58df0871f05d751f9410533",
+    "local_python": {
+      "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+      "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+    },
+    "production_source": {
+      "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve": "528acc561584a09bcf6261a18a281dab795a7fb7c88d8d9e82309f8ce1cbd96f",
+      "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/bin/sglang-python": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52",
+      "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+    },
+    "support": {
+      "src/owned.py": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7",
+      "src/ownership.py": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4",
+      "src/transport.py": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    },
+    "support_manifest": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549",
+    "wrapper": "91cab64d4b2eb496e6ff79b00192c46ce75fbfe60c6304ab0206251bcaf1e235"
+  },
+  "source_locations": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-recovery-controller-v1.py": {
+      "functions": {
+        "clients": {
+          "end_line": 105,
+          "start_line": 80
+        },
+        "preflight": {
+          "end_line": 432,
+          "start_line": 420
+        },
+        "snapshot": {
+          "end_line": 144,
+          "start_line": 107
+        }
+      },
+      "sha256": "ca4047ab32adfefa103babd95792108460ba9454d58df0871f05d751f9410533"
+    },
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-recovery-lease-holder-root-v1.py": {
+      "functions": {
+        "hold": {
+          "end_line": 277,
+          "start_line": 169
+        },
+        "owned_zero": {
+          "end_line": 163,
+          "start_line": 148
+        },
+        "source_plan": {
+          "end_line": 87,
+          "start_line": 68
+        }
+      },
+      "sha256": "91cab64d4b2eb496e6ff79b00192c46ce75fbfe60c6304ab0206251bcaf1e235"
+    }
+  },
+  "status": "PASS_SAVED_FAILURE_AND_CLEANUP_AUDIT_PREFLIGHT_NOT_QUALIFIED"
+}

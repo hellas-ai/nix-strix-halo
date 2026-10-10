@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "SH_not_upgraded": true,
+    "actual_same_open_EX_accepted": true,
+    "cancel_ticket_refused_before_mutation": true,
+    "changed_launcher_refused": true,
+    "dynamic_ExecStart_fields_do_not_change_normalized_command": true,
+    "expired_ticket_refused_before_mutation": true,
+    "failed_tombstone_cannot_qualify_closure": true,
+    "foreign_open_refused": true,
+    "multiple_commands_refused": true,
+    "nonempty_service_cgroup_refused": true,
+    "nonzero_client_refused": true,
+    "other_host_reboot_refused": true,
+    "proc_error_refused": true,
+    "sole_strix3_reboot_mocked_call": true,
+    "tombstone_failure_still_other_stage_and_local_cleanup": true,
+    "unlocked_refused": true,
+    "wrong_rank_refused": true
+  },
+  "controller": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/glm53-rank0-recovery.py",
+    "sha256": "ca4047ab32adfefa103babd95792108460ba9454d58df0871f05d751f9410533"
+  },
+  "production_file_pins": [
+    {
+      "path": "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve",
+      "sha256": "528acc561584a09bcf6261a18a281dab795a7fb7c88d8d9e82309f8ce1cbd96f"
+    },
+    {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/bin/sglang-python",
+      "sha256": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52"
+    },
+    {
+      "path": "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh",
+      "sha256": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+    }
+  ],
+  "review_limits": [
+    "Root must retain the same open exclusive lease across preflight, approval and execution; same lock inode alone does not prove across-invocation continuity.",
+    "Normalization attests fixed production command plus current environment/base/drop-in file hashes, not complete loaded runtime or physical GPU health.",
+    "Zero-client procfs observations remain bounded/race-limited, with disappearance and read errors handled by the source guards; they do not prove fleet exclusivity.",
+    "A partial failure is preserved and does not trigger a repeated reboot/start. Independent final observations/cleanup are attempted; successful restoration is not inferred.",
+    "Cancellation matches exact private source/context/hash argv, uses exact boot/birth pidfd signals and records actual scans. Historical anchor reservation is explicitly not asserted.",
+    "No user reboot authorization or live approval is implied by this source/CPU receipt."
+  ],
+  "reviewer": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/vk-review-rank0-recovery-v1.py",
+    "sha256": "d88a5c9e424fe603fb53d4cc348876f0075351bbb021760b60cd05bdf6fd2a27"
+  },
+  "schema": "glm53-rank0-recovery-independent-source-v1",
+  "scope": {
+    "controller_CLI_node_or_live_modes_not_executed": true,
+    "only_private_temporary_lock_actual_flock": true,
+    "remote_network_GPU_service_or_foreign_signals": false,
+    "systemctl_and_reboot_calls_mocked_only": true
+  },
+  "source_findings": [],
+  "status": "PASS_SOURCE_LOCAL_GUARDS_ONLY_NOT_LIVE_APPROVAL",
+  "support_manifest": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/manifest.json",
+    "sha256": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549"
+  },
+  "support_pins": [
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/transport.py",
+      "sha256": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/owned.py",
+      "sha256": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/ownership.py",
+      "sha256": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4"
+    }
+  ]
+}

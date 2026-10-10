@@ -1,0 +1,77 @@
+{
+  "GPU_queries_or_counters_or_service_mutations": false,
+  "all_four_GLM_units_stop_then_original_configuration_start": true,
+  "approval_received": false,
+  "approval_requested": true,
+  "authorization_or_decision_or_approved_packet_created": false,
+  "bounds_seconds": {
+    "independent_chat": 60,
+    "new_boot": 360,
+    "outer": 2100,
+    "ready": 600,
+    "stop": 350,
+    "strict_idle": 30
+  },
+  "controller_source": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-recovery-controller-root-v2.py",
+    "sha256": "e05b69c27e0e5166db8b61f0ac54cb4ee30dc5c24029f81d4db42bc341957678"
+  },
+  "created_UTC_ns": 1791605029657756486,
+  "foreign_Claude_left_running": true,
+  "independent_proofs": {
+    "rank0-preflight-failure-vk-independent-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-preflight-failure-vk-independent-v1.json",
+      "sha256": "fa4b711cd334fe3708dea7b3fb8872ed1a4bc6f4442923c6d83c2a9cc92b3f19"
+    },
+    "rank0-readonly-preflight-v2-vk-independent-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-readonly-preflight-v2-vk-independent-v1.json",
+      "sha256": "284a701362cc11f27a5afbffa1cb0af8f3269550450b9544471a4fbd79b8f7aa"
+    },
+    "rank0-recovery-vk-independent-source-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-recovery-vk-independent-source-v1.json",
+      "sha256": "ea2905a539a73df5402acdf92e0317546ead534b25f67da0a902aec7e40df79f"
+    }
+  },
+  "lease_holder": {
+    "actual_open_EX_retained": true,
+    "final_owned_cleanup_or_lease_close_claimed": false,
+    "lease_id": "f377329f-683c-4ee0-a1ec-8b495e8b7f6d",
+    "owner": {
+      "birth": 165137685,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "controller_sha256": "e05b69c27e0e5166db8b61f0ac54cb4ee30dc5c24029f81d4db42bc341957678",
+      "gate": "No child executes before this durable root identity",
+      "lease_id": "f377329f-683c-4ee0-a1ec-8b495e8b7f6d",
+      "pgid": 3803024,
+      "pid": 3803024,
+      "ppid": 4146568,
+      "session": 3803024,
+      "source_sha256": "91cab64d4b2eb496e6ff79b00192c46ce75fbfe60c6304ab0206251bcaf1e235",
+      "state": "R"
+    },
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-recovery-v2-20261010T0359Z",
+    "state": "PENDING_EXPLICIT_USER_DECISION"
+  },
+  "preflight": {
+    "completed_result_sha256": "5863646b46b8a3d0c28ec2c89e4616829efde716071e55860ac2340705a34215",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-recovery-v2-20261010T0359Z/preflight.json",
+    "sha256": "2378415e02d45b574c7a38e06ead19ca20e34cb5527ca3347cdb3a64749fab5f"
+  },
+  "production_health_or_roofline_qualified": false,
+  "question_text": "May I perform one orderly reboot of strix-3 to recover its stalled GPU? Preflight passed on all four nodes. I\u2019ll stop GLM, reboot strix-3 once, restore the same TP4 configuration, and verify model responses. The separate Claude session will keep running. Approval is needed because rebooting strix-3 interrupts any other workloads on that host.",
+  "reboot_hosts": [
+    "strix-3"
+  ],
+  "root_worktree_source_review": {
+    "all_eight_saved_snapshots_checked": true,
+    "clients_only_AST_delta_and_compile_pin_checked": true,
+    "full_v1_plus_exact_clients_only_v2_delta_read": true
+  },
+  "runtime_threshold_or_numerical_policy_changed": false,
+  "schema": "GLM53_RANK0_RECOVERY_ROOT_REVIEW_PENDING_APPROVAL_V2",
+  "status": "SOURCE_AND_READONLY_PREFLIGHT_REVIEWED_USER_APPROVAL_PENDING",
+  "wrapper_source": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-recovery-lease-holder-root-v1.py",
+    "sha256": "91cab64d4b2eb496e6ff79b00192c46ce75fbfe60c6304ab0206251bcaf1e235"
+  }
+}
