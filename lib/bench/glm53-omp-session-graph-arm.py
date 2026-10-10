@@ -35,7 +35,7 @@ HOSTS = ('strix-1', 'strix-2', 'strix-3', 'strix-4')
 SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', '-o', 'ControlMaster=no', '-o', 'ControlPath=none']
 SERVE_BIN_SHA = '18f7024b657d9f35523392ed441d059eafc65b53be87f2daaa09fd9260b53237'
 JOURNAL = Path(__file__).with_name('glm53-omp-graph-journal.py')
-JOURNAL_SHA = 'f5acc726533b72d4acf2e991a77d8bbcd53a0af81cadf89da7858145e7d6391e'
+JOURNAL_SHA = '2f3c181063712d29a9679414927db85a95a54a0519c7a4b1f93cd5ab04ff067e'
 SOURCE_PINS = {
     'glm53-session-check.py': 'ef8b7476d70c7e9fb42a9d363bd733a1f7a7bc743ec0100041207437182f3925',
     'glm53-api-check.py': 'a8bbacd654559f83c9770c305cb38ab17bfbeee0c25e94d7df43801a622ea0ef',

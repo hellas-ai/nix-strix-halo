@@ -63,7 +63,8 @@ def identity():
             assert fields[0]!='Z'
             birth=int(fields[19])
             env=dict(value.split('=',1) for value in Path(f'/proc/{pid}/environ').read_bytes().decode().split('\\0') if '=' in value)
-            assert env.get('SGLANG_CACHE_NUMERICS_ID')==RUNTIME
+            cache_id=RUNTIME+('-pm4' if EXPECTED.get('GLM_PM4')=='1' else '')
+            assert env.get('SGLANG_CACHE_NUMERICS_ID')==cache_id
             checked={key:value for key,value in EXPECTED.items() if key.startswith('SGLANG_') or key in
                      ('GLM_PM4','GLM_CUDA_GRAPH','SPT_NOENV','NCCL_MIN_NCHANNELS','NCCL_MAX_NCHANNELS')}
             assert all(env.get(key)==value for key,value in checked.items())
