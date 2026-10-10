@@ -1,0 +1,97 @@
+{
+  "GPU_or_network_or_service_actions": false,
+  "actual_frozen_transport_verify_executed": true,
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v4",
+  "changed_B3_files": [
+    "expected-env.json",
+    "guards/glm_arm.sh",
+    "installed_cpu_receipt.json",
+    "launcher-provenance.json",
+    "plan.json",
+    "root_review_receipt.json",
+    "source_binary_correspondence.json"
+  ],
+  "complete_inventory_matches": true,
+  "listed_files": 53,
+  "manifest_sha256": "14409b4f95a1c864363da0081182119012c1f7ee422034e3fd616a9a5483ef70",
+  "plan_sha256": "839714402ef0db59c9118144591594855575047b3dd37edefa8ede187f818abe",
+  "quality_trace_numeric_or_performance_qualified": false,
+  "root_review": {
+    "GPU_execution": false,
+    "GPU_initialized": false,
+    "actual_future_cache_class_observed": false,
+    "candidate_manifest_sha256": "ae6ed4946e9eb3a5f8bc94328707337a51e9ff342eb42db1dbb82ecd1bc0a650",
+    "candidate_preparation_sha256": "acf3f826787450bca95c2d9ccc2d55431f0b4bcae0c9757ccaf1d11add4edb70",
+    "checker_sha256": "71289ee437e9cfa1c1f13f553d624472c275ea2816c3c72b6173aec3b2b78e1f",
+    "deployed": false,
+    "historical_B3_root_review_preserved": true,
+    "installed_cpu_receipt_sha256": "326655a78089f5194c51b03f0fe01c8ce0a9decc0f812cc4ce6b8eb308e1ca10",
+    "launcher_sha256": "e4b0eabe315742dc349fdfde8cd453b2ad9d30402ddd724695821d8be9656fe0",
+    "limits": [
+      "Source/CPU binding permits the reviewed control experiment; it does not qualify its result.",
+      "The exclusive lease coordinates participating controllers; foreign fleet activity remains possible."
+    ],
+    "model_quality_pass": false,
+    "numerical_control_pass": false,
+    "original_numeric_policy_dataset_phase_order_RIDs_bounds_and_restoration_preserved": true,
+    "proof_dependencies": {
+      "correspondence": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-package-correspondence-root-v1.json",
+        "sha256": "2976d5b9c257e2a8bec2bbb5f12726181a4f30b644bed4f93be85f3ae5b08dbf"
+      },
+      "historical_cache_class": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-serial-prefix-control-v3-diagnostic-v9/result.json",
+        "sha256": "cbe9aae300744efab0cb89ab4757fa02047b73684a34aee8783cf1d07cdf8a7d"
+      },
+      "independent": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-package-correspondence-vk-independent-source-v1.json",
+        "sha256": "1a93d0f6896a52186950c75eaf9d4a8fa1bb4912b882503fad6d6f2e3e20722d"
+      },
+      "installed_cpu": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-geometry-installed-built-output-root-v1.json",
+        "sha256": "326655a78089f5194c51b03f0fe01c8ce0a9decc0f812cc4ce6b8eb308e1ca10"
+      }
+    },
+    "rebuilt_MSAR_ELF_byte_identity": false,
+    "rebuilt_MSAR_host_and_gfx1151_text_rodata_identity": true,
+    "reviewed_root_revision": "21027f048c3f604e186dc1d27db83a24c27ca07b",
+    "root_review": "Primary agent read the complete migration preparer, tests, scope receipt and candidate deltas; earlier actual installed CPU and complete package audits are separately bound.",
+    "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+    "runtime_source_inventory": {
+      "srt/distributed/parallel_state.py": "e6841d98a48cce6e211527fdc3b905dcd00f5aaf6b35be8b73a7e7b5417bc7b0",
+      "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+      "srt/managers/glm53_prefill_geometry_trace.py": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d",
+      "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+      "srt/managers/scheduler.py": "086b32124457eaf0d357b8e592e8602770dcf42d6a08641d82e38679d10ae0ea",
+      "srt/managers/scheduler_components/batch_result_processor.py": "7d7e18962fbb52508d9e44bcb7c27f7dfbdfd2209d51ca9b5ccc73c820e01307",
+      "srt/managers/scheduler_components/request_receiver.py": "245bbca67d02b18b334a2ddd6f2c2d21a0dd4cd57d86d7082e612fa026b8fa8a",
+      "srt/managers/tp_worker.py": "bbeea9cc0ee8be7927496cd3f8fd8e3ee47aa7f305a8ab4a960bc710ddbc4c7e",
+      "srt/managers/utils.py": "1efac9c70fc03a4c6a6af054bbbcd21ef22f9384be6665673dd4be73b5ee3091",
+      "srt/mem_cache/base_prefix_cache.py": "23576c065e16f806f7df0c1b26af71a543ad186eeea47b4a0c00c4068d3515b0",
+      "srt/mem_cache/common.py": "f19e6a19231e93246abcf0e9adde94e0cda0e68bb03fb91e3891a819d61eeb09",
+      "srt/mem_cache/mamba_radix_cache.py": "fe0e157f56deb12deef6ee5b926f2b6391fd59b6739058b5b4d71e05aa80f7d1",
+      "srt/mem_cache/memory_pool.py": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+      "srt/mem_cache/radix_cache.py": "150818b0a4eaa05171ca2e485698fa455608c13ee6b07f3945ac2095fa294de3",
+      "srt/mem_cache/registry.py": "a7f03456d406529d734ebeded7840b894b58f8eb193c048629f2f0e53b51acba",
+      "srt/mem_cache/unified_cache/components/mamba.py": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+      "srt/mem_cache/unified_radix_cache.py": "4f2ea48f6db04b835b3e0994f5f7aebd05d49841cca744a74798d7ea2876fe76",
+      "srt/model_executor/forward_batch_info.py": "9029c42bcac8e16d342a43a7fa59258544200e353fdb833958ed64d87554eb7d",
+      "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+      "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+      "srt/sampling/sampling_batch_info.py": "0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d"
+    },
+    "runtime_wrapper_sha256": "aedbf48ba5e09e30328f9b85a804fdd8d907c230125e3aac48a80cf658ce14e9",
+    "sampled_law_pass": false,
+    "schema": "glm53-serial-prefix-0064-root-binding-review-v1",
+    "serial_runtime_source_binding": "PASS_ROOT_INDEPENDENT_REVIEW",
+    "serve": "/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve",
+    "status": "ROOT_PASS_SOURCE_CPU_INCREMENTAL_BINDING_REVIEW",
+    "trace_completeness_qualified": false,
+    "whole_build_revision_claim": false
+  },
+  "root_review_receipt_sha256": "d6f597f80aeb9d345e14703459bdef2b11d9ee1064a2caeb6738afffa8215768",
+  "schema": "glm53-serial-prefix-0064-root-freeze-v1",
+  "source_freezer_sha256": "06300e497b9b27f752d247b2cde3482da54d1fac0e7d72a2ca4e1b6406c583e4",
+  "source_pins": 21,
+  "status": "PASS_ROOT_SOURCE_FREEZE_FROZEN_VERIFY"
+}
