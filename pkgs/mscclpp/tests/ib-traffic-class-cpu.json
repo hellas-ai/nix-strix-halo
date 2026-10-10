@@ -1,0 +1,102 @@
+{
+  "CXX_ABI": "Env gains a public field; rebuild C++ consumers",
+  "C_ABI": "Unchanged",
+  "GPU_RDMA_or_package_build": false,
+  "QP_assignment": "Source-checked only; no ibv_modify_qp execution",
+  "actual_Env_cpp_used": true,
+  "actual_generic_error_methods_used": true,
+  "compiler": "/nix/store/061ybr50r1m2jnvih4vvpgmgwb37df3r-gcc-wrapper-12.2.0/bin/c++",
+  "compiler_sha256": "a740f0bf40f72ce10a799cd946941438278320c97c529410c1aa58e6ff96a3e8",
+  "constructor_cases": [
+    {
+      "cached_once": true,
+      "expected_value": 0,
+      "input_class": "UNSET",
+      "status": "ACCEPT",
+      "value": 0
+    },
+    {
+      "cached_once": true,
+      "expected_value": 0,
+      "input_class": "VALID",
+      "status": "ACCEPT",
+      "value": 0
+    },
+    {
+      "cached_once": true,
+      "expected_value": 106,
+      "input_class": "VALID",
+      "status": "ACCEPT",
+      "value": 106
+    },
+    {
+      "cached_once": true,
+      "expected_value": 255,
+      "input_class": "VALID",
+      "status": "ACCEPT",
+      "value": 255
+    },
+    {
+      "cached_once": true,
+      "expected_value": 106,
+      "input_class": "VALID",
+      "status": "ACCEPT",
+      "value": 106
+    },
+    {
+      "expected_value": null,
+      "input_class": "INVALID",
+      "status": "REJECT_INVALID_USAGE"
+    },
+    {
+      "expected_value": null,
+      "input_class": "INVALID",
+      "status": "REJECT_INVALID_USAGE"
+    },
+    {
+      "expected_value": null,
+      "input_class": "INVALID",
+      "status": "REJECT_INVALID_USAGE"
+    },
+    {
+      "expected_value": null,
+      "input_class": "INVALID",
+      "status": "REJECT_INVALID_USAGE"
+    }
+  ],
+  "logger_macro_only_stubbed": true,
+  "package_source_sha256": "ef61bb959d830914404595eb0c842bead40cda7644f182a7800018cba4900c11",
+  "parser": {
+    "all_byte_values": 256,
+    "invalid_cases": 28,
+    "leading_zero_cases": 4,
+    "status": "PASS_ACTUAL_PARSER",
+    "unset": 1
+  },
+  "patched_source": {
+    "include/mscclpp/env.hpp": "a6a0b9fa92993d49e331486bcd839907647fbff5f1571e3243f060637b5b304b",
+    "src/core/env.cpp": "3205dfcccd7c5d37f9250a620fd003bc49a91dd2255fe80a9dde2cac1e901b01",
+    "src/core/ib.cc": "23874c17176cd42bcc48879a97800b42ba0fc58ee14acb340886705f2291c660"
+  },
+  "patches": {
+    "0001-rocm-host-memory-for-ib-gfx1151.patch": "66105250f462a73f83679c93d597332bd63aeb6712e6b40cccd9fe66ffe5c261",
+    "0002-ib-traffic-class-env.patch": "aec817bd096fc1029a3f9f9f36e64ed9407fd179f74bc8769c913a3e875e5f7b"
+  },
+  "scope": "No GPU/RDMA initialization, network, services, package build, or existing runtime fixtures modified.",
+  "status": "PASS_PATCH_APPLICATION_AND_ACTUAL_CPU_PARSER",
+  "upstream_pins": {
+    "CMakeLists.txt": "32e03e06ab5c99acddf316b3b762415d2c0224d8379964ab96074a1d92553bff",
+    "include/mscclpp/core.hpp": "9bdf0045e54166d2f300d1a72a0341aea68abc18ee0ecc7ab9940bcaf62b4fc1",
+    "include/mscclpp/env.hpp": "2b225ddddb359734f46d643789b0a29ec9122f0bdfa91f2af0e4ffd49869feaf",
+    "include/mscclpp/errors.hpp": "0ac256131003a82137224a786f203f3f8ede169a6e95b21b60d58a7615628d41",
+    "src/core/env.cpp": "262c2ce984c713d7462e0de07743913134f373f9950ca28111888aecabf30e11",
+    "src/core/errors.cc": "9bd8df5f72c7c1f13f59d035314946d08d7babab41e421cc2fd6e940440f5791",
+    "src/core/gpu_utils.cc": "dbe1c03055302b9596e0da0fbbfa8c6f5d30757005b5baece75d3ebd0e6f00c7",
+    "src/core/ib.cc": "3cc6bd43895778edb92d12479ffa200aa198b38c392c78fcd388ee4c2eb23fb1"
+  },
+  "upstream_source": "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source",
+  "validation_source": {
+    "check-ib-traffic-class.py": "a1469869a21e49516cf9d3b3f617200990d9bdbcc4924ffd86b21bdb15139a51",
+    "ib-traffic-class.cpp": "1e331b083e707ad1db2fc8c79fa55dfdc6888ab2cd826c2894e03bd3bec0bb05"
+  }
+}

@@ -26,7 +26,10 @@ stdenv.mkDerivation {
     rev = "v0.9.0";
     hash = "sha256-2a0iSKPDLsl44LZYwCYy4X3tKZ1XicS7KMBNukfRFLk=";
   };
-  patches = [ ./0001-rocm-host-memory-for-ib-gfx1151.patch ];
+  patches = [
+    ./0001-rocm-host-memory-for-ib-gfx1151.patch
+    ./0002-ib-traffic-class-env.patch
+  ];
   nativeBuildInputs = [
     cmake
     pkg-config
