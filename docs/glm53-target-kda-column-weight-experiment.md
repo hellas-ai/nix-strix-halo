@@ -46,10 +46,15 @@ fusion, another dtype/shape or AITER can reduce the eligible count.
 The completed small-M component gave 16–17% faster complete Torch-mm calls
 at M1 and about 12% at M4/M16, while cross-layout BF16 outputs differed.
 Changing weight stride applies at every row count and may change BLAS
-kernel selection/reduction order during prefill. The separate unfrozen
-`lib/bench/experiments/bf16-layout-prefill` derivative must first measure
-M32/128/512/1024. Rows above 1024 remain uncovered; adaptive prefill and
-its cache/chunk geometry are a separate qualification scope.
+kernel selection/reduction order during prefill. Root completed the separate
+larger-M component on 2026-10-10; see
+[the native results](../lib/bench/results/glm53-bf16-layout-prefill-native-2026-10-10.json).
+Column layout was faster at M32/512/1024, but slower at M128 by 2–4% across
+all four groups, with no faster pair. All tested complete calls captured one
+library kernel in each layout. This is a mixed component result, requiring
+workload-level measurement; it does not qualify blanket dispatch or model
+quality. Rows above 1024 remain uncovered; adaptive prefill and its
+cache/chunk geometry are a separate qualification scope.
 
 After the component evidence, a model trial must toggle only this flag
 against the same source/runtime/configuration and use the existing static

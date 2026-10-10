@@ -1,5 +1,10 @@
-This is an unsealed standalone component proposal; no runtime edit, native run,
-GPU initialization, closure build or fixture freeze has occurred.
+This source proposal remains unbound; root froze and completed a separate
+native fixture on 2026-10-10. The model runtime is unchanged. The committed
+result is `lib/bench/results/glm53-dense-quant-widen-native-2026-10-10.json`.
+All 112 cases passed three exact quantizer/scales/output bit comparisons,
+along with the exhaustive 256-code half probe. Timings improved at the large
+6144x4096 shape, while several smaller pressure cases were neutral or slower.
+The component is not a full-model performance or numerical qualification.
 
 The original `_per_token_group_quant_8bit` is extracted exactly from ixij's
 fp8_kernel.py. The candidate replaces only its final pointer-inferred FP8 cast
