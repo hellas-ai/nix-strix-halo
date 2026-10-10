@@ -38,3 +38,15 @@ Checkpoint reconstruction must reproduce captured baseline C bit for bit
 before timing the route-axis candidate. Balanced component trials and model
 quality/OMP throughput checks remain prerequisites for promotion. Physical
 DRAM traffic and the hardware roofline remain unqualified.
+
+The reviewed request arm is now bound in separate `arm-bound-v1` and
+`supervisor-bound-v1` files, preserving the unbound source proposals. Their
+bodies match the reviewed originals exactly except the six build/stage/namespace
+bindings and outer parent path/hash. Binding evidence is
+`lib/bench/results/glm53-moe-operand-capture-bindings-v1.json`. Root checked
+the actual build/stage hashes,26 local source/binary pins, fresh namespaces,+assembled candidate environment and6600-second outer without a live call.
+Five focused CPU groups also passed, including the actual execute preparation
+prefix: the previous copy order fails and the corrected order loads the copied
+request fixture. The enlarged outer covers5534 seconds of command, idle and
+cleanup allowances plus1066 seconds of setup headroom. Collection is a single
+root-owned lane; successful HTTP requests alone do not qualify its captures.
