@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused CPU contracts; no native capture/equality claim."""
 import ast
+from array import array
 import builtins
 import copy
 from dataclasses import replace
@@ -27,6 +28,83 @@ P=load('capture_source_plan',HERE/'glm53-layer-input-capture-plan.py')
 
 
 class CaptureContracts(unittest.TestCase):
+    def test_actual_CPU_array_producers_and_preserved_failed_prepare(self):
+        source=(P.PACKAGE/'srt/managers/schedule_batch.py').read_text()
+        self.assertEqual(P.sha(source),P.REQUEST_METADATA_PINS['srt/managers/schedule_batch.py'])
+        tree=ast.parse(source)
+        self.assertTrue(any(isinstance(n,ast.ImportFrom) and n.module=='array'
+            and any(a.name=='array' for a in n.names) for n in tree.body))
+        req=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='Req')
+        init=next(n for n in req.body if isinstance(n,ast.FunctionDef) and n.name=='__init__')
+        ids_arg=next(a for a in init.args.args if a.arg=='origin_input_ids')
+        self.assertEqual(ast.unparse(ids_arg.annotation),'array[int]')
+        assignment=next(n for n in init.body if isinstance(n,ast.Assign)
+            and ast.unparse(n.targets[0])=='self.origin_input_ids')
+        self.assertEqual(ast.unparse(assignment.value),'origin_input_ids')
+        # Execute the exact request assignment and tokenizer's CPU conversion,
+        # without importing either manager's Torch/distributed dependencies.
+        tokenizer=(P.PACKAGE/'srt/managers/tokenizer_manager.py').read_text()
+        self.assertEqual(P.sha(tokenizer),'562a26cdc052ae7f98a194477e70e0277d41c1d08a18c81f5e0fd02ff48b75c5')
+        convert=next(n for n in ast.walk(ast.parse(tokenizer)) if isinstance(n,ast.AnnAssign)
+            and isinstance(n.target,ast.Name) and n.target.id=='input_ids_arr')
+        value,_=P.plan(Path('/tmp/capture-array-source-cpu-only'))
+        body=next(r for r in value['cases'] if len(r['positions'])==2)
+        request_helper=P.load('capture_array_real_requests',P.REQUEST_HELPER,P.REQUEST_SHA)
+        parser=request_helper.load('capture_array_parser',request_helper.PARSER,request_helper.M.PARSER_SHA)
+        row=next(r for r in request_helper.plan()['requests'] if r['label']==body['label'])
+        _,payload=request_helper.body(row,'scores','A','0',request_helper.sealed(),parser)
+        namespace={'array':array,'input_ids':payload['input_ids']}
+        exec(compile(ast.unparse(ast.fix_missing_locations(ast.Assign(targets=[convert.target],value=convert.value))),
+            '<actual-tokenizer-array-conversion>','exec'),namespace)
+        self.assertEqual(namespace['input_ids_arr'].typecode,'q')
+        current=load('capture_array_current',P.HELPER);current.ENABLED=True;current._plan=value
+        old_path=Path('/nix/store/nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py')
+        self.assertEqual(P.sha(old_path.read_bytes()),'a2e282626c2f9139edfd27afe40ad3083c5728a80b8b97f2957c9b3b9a818b7c')
+        old=load('capture_array_preserved_failure',old_path);old.ENABLED=True;old._plan=value
+        ps=load('capture_array_actual_parallelstate',P.PACKAGE/'srt/distributed/parallel_state_wrapper.py').ParallelState.trivial(tp_size=4,attn_tp_size=4)
+        runner=NS(ps=ps,model_config=NS(hf_text_config=NS(mhc=True,hidden_size=4096,num_hidden_layers=45,hc_mult=4),dtype='torch.bfloat16'))
+        mode=NS(is_decode=lambda:False,is_extend=lambda:True,is_target_verify=lambda:False)
+        for ids in (namespace['input_ids_arr'],array('i',payload['input_ids'])):
+            request=NS(rid=payload['rid'],cache_salt=payload['cache_salt'],
+                kv=NS(req_pool_idx=1,mamba_last_track_seqlen=None,mamba_last_track_idx=0),mamba_branching_seqlen=None)
+            namespace.update(self=request,origin_input_ids=ids)
+            exec(compile(ast.unparse(assignment),'<actual-Req-origin-assignment>','exec'),namespace)
+            self.assertIs(request.origin_input_ids,ids)
+            batch=NS(reqs=[request],decoding_reqs=[],spec_algorithm=NS(is_none=lambda:True))
+            forward=NS(forward_mode=mode,spec_info=None,can_run_tbo=False,extend_prefix_lens_cpu=[0],
+                extend_seq_lens_cpu=[1024],extend_num_tokens=1024,input_ids=ids[:1024])
+            with self.assertRaisesRegex(TypeError,'Object of type array is not JSON serializable'):
+                old.prepare(batch,forward,runner)
+            packet=current.prepare(batch,forward,runner)
+            self.assertEqual(packet['peers'][0]['origin_sha256'],body['origin_input_ids_sha256'])
+            self.assertEqual(current.digest(current.cpu_integer_sequence(ids[:1024])),value['semantic_prefix1024_sha256'])
+            self.assertEqual(current.digest(packet),P.digest(packet))
+            self.assertIsNone(current._writer)
+            changed=array(ids.typecode,ids);changed[0]+=1;request.origin_input_ids=changed
+            with self.assertRaises(AssertionError):current.prepare(batch,forward,runner)
+        kv=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='ReqKvInfo')
+        fields={n.target.id:ast.unparse(n.annotation) for n in kv.body if isinstance(n,ast.AnnAssign)}
+        for name in ('req_pool_idx','mamba_last_track_idx','mamba_last_track_seqlen'):
+            self.assertEqual(fields[name],'Optional[int]')
+        # Property semantics are sourced from the already-pinned ForwardBatch.
+        forward_tree=ast.parse(P.patched_sources()[1]['srt/model_executor/forward_batch_info.py'])
+        prop=next(n for n in ast.walk(forward_tree) if isinstance(n,ast.FunctionDef) and n.name=='can_run_tbo')
+        self.assertEqual([ast.unparse(d) for d in prop.decorator_list],['property'])
+        self.assertEqual(ast.unparse(prop.body[0]),'return self.tbo_split_seq_index is not None')
+
+    def test_CPU_token_canonicalization_refuses_noninteger_and_device_objects(self):
+        obj=load('capture_array_domains',P.HELPER)
+        ids=[0,1,154879]
+        for values in (ids,tuple(ids),array('i',ids),array('q',ids)):
+            self.assertEqual(obj.cpu_integer_sequence(values),ids)
+            self.assertEqual(obj.digest(obj.cpu_integer_sequence(values)),P.digest(ids))
+        class DevicePoison:
+            def __iter__(self):raise AssertionError('device iteration forbidden')
+            def __int__(self):raise AssertionError('device scalar conversion forbidden')
+        for values in ([True],[1.5],array('d',[1.0]),'1',DevicePoison(),[DevicePoison()]):
+            with self.assertRaises(AssertionError):obj.cpu_integer_sequence(values)
+        self.assertNotIn('torch',sys.modules);self.assertNotIn('triton',sys.modules)
+
     def test_prepare_with_installed_parallelstate_and_exact_selected_request_metadata(self):
         path=P.PACKAGE/'srt/distributed/parallel_state_wrapper.py'
         self.assertEqual(P.sha(path.read_bytes()),P.TOPOLOGY_PINS['srt/distributed/parallel_state_wrapper.py'])
@@ -55,7 +133,7 @@ class CaptureContracts(unittest.TestCase):
         mode=NS(is_decode=lambda:False,is_extend=lambda:True,is_target_verify=lambda:False)
         def inputs(label,start,end):
             body=requests[label]
-            req=NS(rid=body['rid'],origin_input_ids=body['input_ids'],cache_salt=body['cache_salt'],
+            req=NS(rid=body['rid'],origin_input_ids=array('q',body['input_ids']),cache_salt=body['cache_salt'],
                 kv=NS(req_pool_idx=1,mamba_last_track_seqlen=1024 if start else None,mamba_last_track_idx=0),
                 mamba_branching_seqlen=None)
             batch=NS(reqs=[req],decoding_reqs=[],spec_algorithm=NS(is_none=lambda:True))

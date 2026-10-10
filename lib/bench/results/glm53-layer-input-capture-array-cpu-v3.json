@@ -1,0 +1,37 @@
+{
+  "CPU_test_groups": 6,
+  "GPU_capture_and_numerical_quality": "PENDING",
+  "Torch_Triton_library_network_calls": false,
+  "Writer_and_all_existing_helpers_AST_unchanged_except_prepare": true,
+  "actual_tokenizer_array_type": "q",
+  "canonical_hash_matches_sealed_JSON_list": true,
+  "changed_ID_refused": true,
+  "fleet_lease_build_actions": false,
+  "future_staging_files_per_host": 22,
+  "installed_source_files": 18,
+  "installed_source_gate": "PASS temporary patched source tree; not a Nix/package build",
+  "model_hook_sources_unchanged": true,
+  "native_array_types": [
+    "i",
+    "q"
+  ],
+  "noninteger_and_device_objects_refused": true,
+  "numeric_cases_and_budgets_unchanged": true,
+  "preserved_failed_producer_sha256": "a2e282626c2f9139edfd27afe40ad3083c5728a80b8b97f2957c9b3b9a818b7c",
+  "reproduced_exception_sha256": "ba75016e7b87d5a1a1ae6dbe178a5b9fa668b06e84d1bae7fa950f31dbdd8555",
+  "request_metadata_source_sha256": {
+    "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa"
+  },
+  "schema": "GLM53_LAYER_INPUT_CAPTURE_CPU_ARRAY_V3",
+  "source_pins": {
+    "/mnt/Home/src/nix-strix-halo-glm53-capture-cpu-fix/lib/bench/experiments/glm53-layer-input-capture.py": "5ce2768cbb00b4d16889e9471f280a51dcdbc0defe51fcacb5b465d8feaaf9ab",
+    "lib/bench/experiments/glm53-layer-input-capture-plan-v3.json": "17cb3bd17d01c649753b8c67e1154ddf055d50437864bf3132b0d680e691f1d6",
+    "lib/bench/experiments/glm53-layer-input-capture-v3.patch": "92ddc038eada06a45221d593b7235de6270cca9b8d48f0e2ba648e42fcd0f7e4",
+    "lib/bench/glm53-layer-input-capture-plan.py": "3300c8387f3a84ba601b5ae6b37904a39b0ebd66d6dd25b309d3b412ee586402",
+    "lib/bench/test-glm53-layer-input-capture.py": "185b22a08ee7ae90e892482568f3b73a7f8f63f0f920882bc1cbff3de079db25",
+    "pkgs/sglang/glm53/default.nix": "6607e663a5f3bf964f35ef54d9dc765523da4ded54b2406401da97b181cde1a0",
+    "pkgs/sglang/glm53/tests/test-layer-input-capture-installed.py": "a3c8c30c7d899db9e539ec580517ddc051d3489582f8e7cb1c086d94a0a61fed"
+  },
+  "status": "PASS_SOURCE_CPU_ONLY",
+  "tokenizer_CPU_array_source_sha256": "562a26cdc052ae7f98a194477e70e0277d41c1d08a18c81f5e0fd02ff48b75c5"
+}

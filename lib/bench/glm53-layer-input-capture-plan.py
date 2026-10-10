@@ -42,6 +42,9 @@ TOPOLOGY_PINS = {
     'srt/distributed/parallel_state_wrapper.py': '910ac5af01eb34f2c2a5abf4699f5a40f637989d727bb3beb657e68e7ed72e8b',
     'srt/runtime_context.py': '434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00',
 }
+REQUEST_METADATA_PINS = {
+    'srt/managers/schedule_batch.py': '4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa',
+}
 
 
 def sha(value):
@@ -93,6 +96,7 @@ def patched_sources():
     assert {name:sha(text) for name,text in original.items()} == PINS
     assert {name:sha((PACKAGE/name).read_bytes()) for name in CONTEXT_PINS} == CONTEXT_PINS
     assert {name:sha((PACKAGE/name).read_bytes()) for name in TOPOLOGY_PINS} == TOPOLOGY_PINS
+    assert {name:sha((PACKAGE/name).read_bytes()) for name in REQUEST_METADATA_PINS} == REQUEST_METADATA_PINS
     patched = {}
     for name, text in original.items():
         text = once(text, 'from sglang.srt.environ import envs\n',
@@ -167,6 +171,7 @@ def plan(capture_root):
         sealed_output_ids_sha256=helper.SEAL_SHA, request_helper_sha256=REQUEST_SHA,
         original_source_sha256=PINS, context_source_sha256=CONTEXT_PINS,
         topology_guard_sources_sha256=TOPOLOGY_PINS,
+        request_metadata_source_sha256=REQUEST_METADATA_PINS,
         topology_guard_contract='Actual ParallelState fields TP4, EP1, MoE-DP1, CP1; installed derive_parallel_widths gives MoE-TP4. No moe_tp_size attribute is read. Source/CPU contract pins are separate from producer-written context hashes.',
         applied_source_sha256={name:sha(text) for name,text in patched.items()}, unapplied_patch_sha256=sha(diff),
         model_config_path=str(MODEL), model_config_sha256=MODEL_SHA,

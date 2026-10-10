@@ -7,6 +7,8 @@ import hashlib
 import json
 import math
 import os
+from array import array
+from numbers import Integral
 from pathlib import Path
 import struct
 import sys
@@ -22,6 +24,13 @@ _plan = None
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def cpu_integer_sequence(values):
+    """Canonical CPU token IDs; never coerce a device tensor or truncate floats."""
+    assert isinstance(values, (list, tuple, array)), 'Expected a CPU integer sequence'
+    assert all(isinstance(value, Integral) and not isinstance(value, bool) for value in values)
+    return [int(value) for value in values]
 
 
 def load_plan():
@@ -82,7 +91,7 @@ def prepare(batch, forward, runner):
     assert tokens == forward.extend_num_tokens == len(forward.input_ids)
     peers = []
     for i, (req, case) in enumerate(zip(batch.reqs, cases, strict=True)):
-        origin = req.origin_input_ids
+        origin = cpu_integer_sequence(req.origin_input_ids)
         origin_sha = digest(origin)
         salt_sha = hashlib.sha256(req.cache_salt.encode()).hexdigest() if isinstance(req.cache_salt, str) else None
         if case is not None:
