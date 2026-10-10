@@ -1,8 +1,14 @@
 # Prospective KDA partition control on the existing safe-gate fixture
 
-This is a local source audit and experiment proposal, not an implemented GPU
-fixture or an assignment of the model bridge's numerical cause. It changes no
-runtime, model or frozen fixture. The 20 source pins in reviewed safe-gate-v4
+This is a local source audit and experiment proposal. The first target72
+control has since been implemented and completed separately; its
+[source, results and saved-data audit](../glm53-kda-crossover/README.md) preserve
+the declared scope. All five valid target outputs/final states matched exactly,
+including the observed fusion crossover and sequence/slot permutation. Extend
+still differed from Generic at token 1. These synthetic observations do not
+assign the model bridge's numerical cause; other lengths and partition controls
+below remain prospective. This audit changes no runtime, model or frozen fixture.
+The 20 source pins in reviewed safe-gate-v4
 all match the current zm7 package byte for byte, including KDA/conv kernels,
 metadata, schedule_batch and model code. The existing synthetic trained
 parameter slices and causal reference can therefore be reused in a separately
@@ -63,7 +69,9 @@ same gated product, but use different FP32 exponent arguments and reduction
 contexts. Recompute is also either folded into the solve CTA or reads a
 stored BF16 inverse in a separate launch (`chunk_intra.py:984–1070`). Peer
 changes can therefore select a different target arithmetic path without
-proving state/index corruption. Native numerical effects remain unmeasured.
+proving state/index corruption. The completed target72 control found no target
+difference across this crossover for its fixed synthetic inputs. Native effects
+for other inputs, lengths and model execution remain unmeasured.
 
 Extend normalizes Q/K then materializes BF16; default scale is128**-.5.
 Raw beta becomes FP32 sigmoid, safe gate has lower_bound−5, and gate cumsum
