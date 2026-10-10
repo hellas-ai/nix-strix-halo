@@ -80,14 +80,32 @@ what was exported. There is no paired capture-disabled numerical measurement.
 It cannot establish absence of timing-sensitive interference or prove what the
 uninstrumented execution would produce.
 
-The smallest useful next projection component is the existing BF16 F.linear
-control, with the captured input row and original row-contiguous layer0 fused
-weights: place the identical row at447 and1023 inside the *same* M1024 call,
-and at447 in M448. Retain fixed pointer/layout/weight and per-call solution
-metadata if available, repeated-call results and the exact CPU references.
-Changing unrelated rows separately tests row-context dependence. This isolates
-projection placement/reduction from KDA state without modifying model math;
-it still does not reproduce the uncaptured full model GEMM automatically.
+The owned projection placement control subsequently completed in actual root
+session83531, exit0, using the reviewed ixij runtime and its pinned Torch/HIP
+provider. The independent receipt is
+`lib/bench/results/glm53-bf16-projection-placement-actual-v1.json`, SHA256
+`bb37d9897484683b708da32593d08187fd1012fd6ae256ae75090059403964aa`.
+It ran32 BF16 F.linear calls, serially testing all four original fused checkpoint
+shards on strix-3, with an identical captured input row repeated throughout each
+M1024/M448 input. All48 selected output rows are retained:615936 bytes, SHA256
+`a51d860bf158f63971fad2fee8e12e1c97dd23d7f2ffa2b00a3d07ca5996e991`.
+
+Inside every M1024 call, rows447 and1023 differ by3/9/5/4 BF16 elements across
+the four shards. Row447 matches between M1024 and M448 in all16 comparisons.
+Every repeated same-geometry call is bitexact. This reproduces stable
+row-placement dependence within one call, without original temporal input
+differences or recurrent-state lookup. The explicit raw comparison against the
+original cold/seed samples is the next saved-byte check. Actual allocated and
+reserved Torch peaks remained below1GiB (157450240/169869312 bytes). Loaded
+HIP identity matched before/after, while model-loaded weights and the actual
+BLAS solution remain unobserved. Other GEMM rows repeat the captured row;
+the original full temporal GEMM is not reconstructed.
+
+All19 normal and two outer cleanup receipts passed. Root independently checked
+absence of22 recorded local births and three remote births. Four production
+PID/birth/boot/drop-in identities remained unchanged; exact untrimmed42/stop,
+seven integer-zero idle counters and the retained same-open EX closure passed.
+This is a numerical component collection, not a timing or model-quality pass.
 
 To discriminate the cached-core mechanisms, a separate focused layer0 capture
 would need all253 suffix QKV/gate/beta rows, conv history and FP32 selected
