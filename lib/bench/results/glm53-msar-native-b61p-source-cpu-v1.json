@@ -1,0 +1,407 @@
+{
+  "ELF_dynamic_tables": {
+    "baseline.so": {
+      "dynamic_sha256": "24dfd9314681af4057f77d4a45c236038251e41b984e6e285086ce65a31264a3",
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/baseline.so",
+      "sha256": "6a463554ccf722bd5df901529ab0998fb9829e4d3713944575cdce56b439030c"
+    },
+    "libmscclpp": {
+      "dynamic_sha256": "783fe044f40e6e4970119e52d114ad7343b5eb601300d8ab14e317658a184088",
+      "path": "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0/lib/libmscclpp.so.0",
+      "sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30"
+    },
+    "one-shot-delay.so": {
+      "dynamic_sha256": "89098fe1276c3607c3493e7ac5a1de5fb750d3f1bd6080c369f6d481827c1e49",
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/one-shot-delay.so",
+      "sha256": "e0d2f160d1aa9a10416cfe76e3609124df882d09a3d8645329a8b17000774dce"
+    },
+    "one-shot.so": {
+      "dynamic_sha256": "97ffacf58e20626204145f58e1dc1a717734977677b0a0325d201a5f44e3b8b3",
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/one-shot.so",
+      "sha256": "fb0136770c021ef85a0c631d2dae3193685ccc55ea3e585d2e95a8049dae3107"
+    },
+    "paired-native": {
+      "dynamic_sha256": "9e8e7b8d30137661ab1906a2a8038b01339e04409350bbef371018ee2e11490e",
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/paired-native",
+      "sha256": "bf6b35e2e4b85c6f40c6e79f5ff7819e308143a6f83f66e72574c91c48105591"
+    }
+  },
+  "GPU_initialized": false,
+  "affinity": {
+    "ABBA_core_swap_required": true,
+    "actual_proxy_tids_required": true,
+    "distinct_physical_package_core_pairs_required": true,
+    "full_SMT_siblings_reserved": true,
+    "host_wide_exclusivity": "UNASSESSED",
+    "only_self_threads_moved": true
+  },
+  "comparison_host_copies_max_bytes": 16777216,
+  "compile_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/compile-receipt.json",
+    "sha256": "6c71c981eace5df36654d4f399c3f98bccda28b11df2276fabba05e3f8fa28b2",
+    "status": "PASS_CPU_COMPILE_ONLY"
+  },
+  "compile_sources": {
+    "baseline.hip.cpp": "1d7371504dbb811eafb02181b222ef5078879d76cbf0570158d53a3703eb8ff1",
+    "build-local.py": "34a5971b36ff8c5cd8f06a3e36c3939c18b0a79adaf173d98689627c5af6435d",
+    "library-profile.json": "37757641175b68bcb13f811634213063d717d52990b8eb50a8c39fa7c9a0d1f9",
+    "one-shot.hip.cpp": "72b3245443c2e1c2354d90f97a43806b2c8e6a37bcd32988033c4037b1627293",
+    "paired-native.hip.cpp": "03e758f55799c4de041903961a63d5bdbb4d971db6fc6ad0bff4307d949f6060",
+    "proxy-affinity.h": "7cd494a8506e87cb81c0bab5953276bf1a02bca6c37e943065129ac48a264fb7"
+  },
+  "compiler": {
+    "path": "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/bin/therock-hip-clang++",
+    "sha256": "c60984186d2be08a5b56ba322a0e5a5c7038285ba6fc30d37b8cdd4c328dc7ab"
+  },
+  "docs_sha256": "dea49275c8ed1593efb1c8a085f004635455ac9a2578e916d4165d21f5f33a9a",
+  "expected_native_comparisons_per_rank_per_phase": 260,
+  "expected_typed_records": {
+    "delayed": 16,
+    "normal": 144
+  },
+  "explicit_buffer_and_staging_bytes_per_rank": 10485768,
+  "fleet_calls_performed": false,
+  "frozen": false,
+  "generated_outputs_executed": false,
+  "header_pins": {
+    "include/mscclpp/algorithm.hpp": "89b63e2b13b7f8d05671358a1e7ca056c7a6668e512a3f455ab4c64e00a7047d",
+    "include/mscclpp/assert_device.hpp": "5a7d0c60fc0a7a4169e870faa23b55ebf07bf59e9052afcf42eba8b0dad1ee74",
+    "include/mscclpp/atomic_device.hpp": "347738a793bee08316b1388e55ae7462d83b17f3c5e44e8f167c1bef0046b492",
+    "include/mscclpp/concurrency_device.hpp": "8b55739b10e62471da9a38019f5c946616df802f2050369c2c492eb8a8748b8e",
+    "include/mscclpp/copy_device.hpp": "edea6aae4bbd0d7b05c67c9e1184c2d59a02dda7c4c798edff84fee1da0b163d",
+    "include/mscclpp/core.hpp": "9bdf0045e54166d2f300d1a72a0341aea68abc18ee0ecc7ab9940bcaf62b4fc1",
+    "include/mscclpp/device.hpp": "ece3253fa87173713fde30a6abe271d6a5a5ac13c69efa06c5b8a72dd03bb2cf",
+    "include/mscclpp/env.hpp": "a6a0b9fa92993d49e331486bcd839907647fbff5f1571e3243f060637b5b304b",
+    "include/mscclpp/errors.hpp": "0ac256131003a82137224a786f203f3f8ede169a6e95b21b60d58a7615628d41",
+    "include/mscclpp/executor.hpp": "96a5eb637436c6ab23b52e0a99dac67e2eb563ca6f22635929b4bc2872ac2d84",
+    "include/mscclpp/ext/collectives/algorithm_collection_builder.hpp": "0f376eb9a120abdb5745ef0cc806bdc87e9e7708c5deaeb73ef11e666aac5683",
+    "include/mscclpp/ext/nccl/nccl.h": "7cf601500171a5f40457e4e1aabc66807f367736e13a07cc3e450339925f02b1",
+    "include/mscclpp/fifo.hpp": "3a9c18b6853ad4bcdd420181d061bd80712811cba6f3c47ef5fd3357e23802bb",
+    "include/mscclpp/fifo_device.hpp": "a3dd6935d45b1bfdd41a9f2682a9ccc4214f2cf695d05816e25b7aa2651749c4",
+    "include/mscclpp/gpu.hpp": "4441d7df891ba9843fbe0446e424aeca8e20a506e3353f3460fc265d6d799277",
+    "include/mscclpp/gpu_data_types.hpp": "1450a1fa9b0eaba9d3813fc33c71a8e5a5464dd17b585da9818df5fc64b225d7",
+    "include/mscclpp/gpu_utils.hpp": "0fc907a7c9ad5b51d272b2149d850b885400e6ace376a25f465ba77c4f55bc25",
+    "include/mscclpp/memory_channel.hpp": "9479c71cf40a73d6c8592076f414b0492cde2e422793f4f28bbf45b41355a708",
+    "include/mscclpp/memory_channel_device.hpp": "bba866984ec30188bfa9b66d8e8fe67cec976c7e09d1e9e4397c9aab03757bfb",
+    "include/mscclpp/npkit/npkit.hpp": "755cf3da38f823e5163da2af263521f2c29bef3800dc27ac179d80098799ba05",
+    "include/mscclpp/npkit/npkit_event.hpp": "2c3e87a44ab840d239c1b157c87f91cf8e58f8983768eea9eb6263597abf602c",
+    "include/mscclpp/npkit/npkit_struct.hpp": "b2a55bc49032151dd965e0880fe2a9fc3a1652504c09df94635153d584a53960",
+    "include/mscclpp/numa.hpp": "560147557a0a4f3a5d55590fcd07ed6b89e0db521aeeee5e6f1cadb773ce9ebf",
+    "include/mscclpp/packet_device.hpp": "631bdf50b56c42689856c13aea950d7f243902823bbc5f80fb9bbd9493dcf1c7",
+    "include/mscclpp/poll_device.hpp": "99699d4e335bab8edbe6509aa464c69cf5246a5e095f42f93dde0a232988b17e",
+    "include/mscclpp/port_channel.hpp": "7ff3913869c3f4e5d2e902fbd9dbedc328458ebfc9708558eca1d25c65362fac",
+    "include/mscclpp/port_channel_device.hpp": "aa954d3699a05318dbe79953f7645f871634956c5d2df1dbbf74c0cfc032dfa8",
+    "include/mscclpp/proxy.hpp": "c32d98d6dd6490f87714d114614f6d98d3d965d5bf5c876ee01c7b2dbc3d260c",
+    "include/mscclpp/semaphore.hpp": "4e4dbf52e93d975cb823474ffb45c3b15ea1210106e98ac8770cbbe33ba560c1",
+    "include/mscclpp/semaphore_device.hpp": "bc54a01b6f33db35d6c0eaf990af93818cc9688e95188b95ae467783cffafd7a",
+    "include/mscclpp/switch_channel.hpp": "844c670d97a239b2549fbc250c5499e4d917c9f421af8b788c1da6a48ee276cd",
+    "include/mscclpp/switch_channel_device.hpp": "9511d16db3e871aeae73a9d46421893bd6c0aa5df481c87a9fd6707cc6f1523c",
+    "include/mscclpp/utils.hpp": "de4bf381044bb69044aa4ed049f529b1c8fa059a78bd500f94ba3f573b62e557",
+    "include/mscclpp/version.hpp": "559dad1436918ddb4be7fdfcd48b753f58d28602bbea5f8f7772b7c37cf14c93",
+    "include/mscclpp/version.hpp.in": "e882148078b98a7eb8012374c50d1e7eb827e1f39fa354625d269cb4c5c7df15"
+  },
+  "lease_acquired": false,
+  "library_build_profile": {
+    "derivation": "/nix/store/4f5hkn8a333nq85z1iznd6mb2rzshlql-mscclpp-gfx1151-0.9.0.drv",
+    "derivation_sha256": "c0d331051287c69079b060eeaf85f6a1739d3066e9911f2f07c1e5334fe29816",
+    "library": "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0",
+    "library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+    "patches": {
+      "/nix/store/1xdpwwhwhwwy0a2r03yj9fqj9wxk445j-0003-bootstrap-pollerr-so-error.patch": "24865b246d96277a6d18ff0005c3b8e940549f19fee80a164230010ceebe7992",
+      "/nix/store/94rav97bs3ci0rjnp6i2w9jjsiwfll2c-0002-ib-traffic-class-env.patch": "aec817bd096fc1029a3f9f9f36e64ed9407fd179f74bc8769c913a3e875e5f7b",
+      "/nix/store/d6ip5awd5qd32xvq1mxbi9pr59im4bkl-0004-bootstrap-retry-nonblocking.patch": "8b5807c0134aca0219b8a03062f1035078543cfd1d759a6e4a0a19a6f7a8651d",
+      "/nix/store/n5mq8crwcmfa2lsz67pcbzqwm9x6d0mc-0001-rocm-host-memory-for-ib-gfx1151.patch": "66105250f462a73f83679c93d597332bd63aeb6712e6b40cccd9fe66ffe5c261"
+    },
+    "source": "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source"
+  },
+  "manifest_created": false,
+  "memory_scope": "Source-derived explicit allocations only; driver/events/graphs/FIFO metadata excluded; physical peak unmeasured",
+  "model_proxy_policy_source": {
+    "method": "_place_proxy",
+    "model_equivalence": "UNASSESSED",
+    "path": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/dsv41_msar.py",
+    "sha256": "acf682e8f7d226b6aefac1e4cb564572bb3a1df2a2be26570a291f66f249a4b6"
+  },
+  "model_quality": "UNASSESSED",
+  "native_bit_correctness": "UNASSESSED",
+  "normal_timing_rows": 64,
+  "original_frozen_sources": {
+    "baseline.hip.cpp": "fbfc86e322dd0c2a09b3ae7ed56ddea7af93b6ff2fb815ec9869788fe288fb09",
+    "bootstrap-parent-v3.py": "afc8dc903368abfdeb319bf1515b3dcd3e35d58be9770f416391806c1a489b94",
+    "bootstrap-supervisor-v3.py": "80986b3c470f6183168be5049d2e643db58296d5667b181c7356222203242d74",
+    "one-shot.hip.cpp": "738c8ea2db16ecb8ecb74b4062f23c7e6661667c714f16156e63da2586d193a0",
+    "paired-native.hip.cpp": "c5ebe53c01d3e5de60b0e6e04a433d604c9499f9a088f011787298b1ff406ff1",
+    "remote-guardian.py": "c02f9b4934152abdf4a6fc07044653cb47c500df0e6d902778fc3b2c09691e58"
+  },
+  "output_ELF_pins": {
+    "baseline.so": "6a463554ccf722bd5df901529ab0998fb9829e4d3713944575cdce56b439030c",
+    "one-shot-delay.so": "e0d2f160d1aa9a10416cfe76e3609124df882d09a3d8645329a8b17000774dce",
+    "one-shot.so": "fb0136770c021ef85a0c631d2dae3193685ccc55ea3e585d2e95a8049dae3107",
+    "paired-native": "bf6b35e2e4b85c6f40c6e79f5ff7819e308143a6f83f66e72574c91c48105591"
+  },
+  "performance": "UNMEASURED",
+  "phases": [
+    "normal",
+    "delayed"
+  ],
+  "physical_roofline": "UNASSESSED",
+  "producer_sources": {
+    "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source/src/core/bootstrap/bootstrap.cc": "e3ac6e17411c9e4cff020ca96a3d88cf9244d0a90a624e4b9ffe8737dc768612",
+    "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source/src/core/bootstrap/socket.cc": "0cd7aa43f7d888ff6f52ad0a739e7ad17b72522eedaa9682e560a0e844784dcd",
+    "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source/src/core/env.cpp": "262c2ce984c713d7462e0de07743913134f373f9950ca28111888aecabf30e11",
+    "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source/src/core/errors.cc": "9bd8df5f72c7c1f13f59d035314946d08d7babab41e421cc2fd6e940440f5791",
+    "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source/src/core/unix_socket.cc": "b2e59c87ff8b77194f6a3dfb5cdccd4c66546ebc8fef7336f38c6285c2189181"
+  },
+  "reuse": {
+    "actual_parent_collector_concurrent_ownership_snapshot_AST_equal": true,
+    "collective_source_after_removing_only_bench_environment_observers_byte_equal": true,
+    "guardian_source_byte_equal_except_numeric_cap_40_to_160": true
+  },
+  "schema": "GLM53_MSAR_NATIVE_B61P_SOURCE_CPU_PREPARATION_V1",
+  "source_files": {
+    "baseline.hip.cpp": "1d7371504dbb811eafb02181b222ef5078879d76cbf0570158d53a3703eb8ff1",
+    "build-local.py": "34a5971b36ff8c5cd8f06a3e36c3939c18b0a79adaf173d98689627c5af6435d",
+    "library-profile.json": "37757641175b68bcb13f811634213063d717d52990b8eb50a8c39fa7c9a0d1f9",
+    "one-shot.hip.cpp": "72b3245443c2e1c2354d90f97a43806b2c8e6a37bcd32988033c4037b1627293",
+    "outer.py": "cf5b846c31801be8781ad2e2ddf9816ecd92c7b1da93ad034093f3da28d87ba0",
+    "paired-native.hip.cpp": "03e758f55799c4de041903961a63d5bdbb4d971db6fc6ad0bff4307d949f6060",
+    "parent.py": "82eb4ff199f2951547263b04465de3a117d562ccca9ef04f8af0bd8bc82f25ff",
+    "proxy-affinity.h": "7cd494a8506e87cb81c0bab5953276bf1a02bca6c37e943065129ac48a264fb7",
+    "records.py": "2be33a99f78bf18aa07e82bacab8082c479e086f129c7b1b8b53df285d9df8e9",
+    "remote-guardian.py": "278a1ef19bfe31736e83068c3881ba600afd73f8d73f0d5d512a4ba5ca3a7e75"
+  },
+  "source_outer_plan": {
+    "child_or_lease_opened": false,
+    "compile_receipt_sha256": "6c71c981eace5df36654d4f399c3f98bccda28b11df2276fabba05e3f8fa28b2",
+    "external_pins": {
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/glm53-startup-ops-v1.py": "dac6077f8197146cc8562ab750f6795d335f0fafaff7056fa96b0a3ae77a32a0",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/baseline.so": "6a463554ccf722bd5df901529ab0998fb9829e4d3713944575cdce56b439030c",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/compile-receipt.json": "6c71c981eace5df36654d4f399c3f98bccda28b11df2276fabba05e3f8fa28b2",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/one-shot-delay.so": "e0d2f160d1aa9a10416cfe76e3609124df882d09a3d8645329a8b17000774dce",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/one-shot.so": "fb0136770c021ef85a0c631d2dae3193685ccc55ea3e585d2e95a8049dae3107",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/paired-native": "bf6b35e2e4b85c6f40c6e79f5ff7819e308143a6f83f66e72574c91c48105591",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-v4-supervisor-root-v2.py": "d6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py": "82703f4fc8cd541f39b740bdbddbf5576a303f72209f664d0e3f0e6473c45803",
+      "/nix/store/4f5hkn8a333nq85z1iznd6mb2rzshlql-mscclpp-gfx1151-0.9.0.drv": "c0d331051287c69079b060eeaf85f6a1739d3066e9911f2f07c1e5334fe29816",
+      "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0/lib/libmscclpp.so.0": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30"
+    },
+    "guardian_sha256": "278a1ef19bfe31736e83068c3881ba600afd73f8d73f0d5d512a4ba5ca3a7e75",
+    "lease_owner": "PINNED_PARENT",
+    "manifest_sha256": null,
+    "ops_sha256": "dac6077f8197146cc8562ab750f6795d335f0fafaff7056fa96b0a3ae77a32a0",
+    "outer_label": "codex-msar-native-b61p-v1-supervisor",
+    "parent_plan": {
+      "binary_paths": {
+        "baseline.so": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/baseline.so",
+        "one-shot-delay.so": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/one-shot-delay.so",
+        "one-shot.so": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/one-shot.so",
+        "paired-native": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/paired-native"
+      },
+      "binary_pins": {
+        "baseline.so": "6a463554ccf722bd5df901529ab0998fb9829e4d3713944575cdce56b439030c",
+        "one-shot-delay.so": "e0d2f160d1aa9a10416cfe76e3609124df882d09a3d8645329a8b17000774dce",
+        "one-shot.so": "fb0136770c021ef85a0c631d2dae3193685ccc55ea3e585d2e95a8049dae3107",
+        "paired-native": "bf6b35e2e4b85c6f40c6e79f5ff7819e308143a6f83f66e72574c91c48105591"
+      },
+      "bootstrap_compile_receipt_sha256": null,
+      "bootstrap_library": null,
+      "bootstrap_source": "/mnt/Home/src/nixos-config/network.nix",
+      "bootstrap_source_sha256": "1137b8e1a121ab0a2d1c9854ea46fc4749b56cfcc1da9f500b944af91d387881",
+      "bootstraps": {
+        "delayed": [
+          "cx5fabric0:192.168.25.103:58623",
+          "cx5fabric0:192.168.25.103:58624"
+        ],
+        "normal": [
+          "cx5fabric0:192.168.25.103:58621",
+          "cx5fabric0:192.168.25.103:58622"
+        ],
+        "normal256": [
+          "cx5fabric0:192.168.25.103:58625",
+          "cx5fabric0:192.168.25.103:58626"
+        ]
+      },
+      "build_receipt_sha256": "6c71c981eace5df36654d4f399c3f98bccda28b11df2276fabba05e3f8fa28b2",
+      "cpu_bootstrap_only": false,
+      "health_source_sha256": "82703f4fc8cd541f39b740bdbddbf5576a303f72209f664d0e3f0e6473c45803",
+      "lease_or_child_opened": false,
+      "live_actions_performed": false,
+      "native_library": {
+        "path": "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0/lib/libmscclpp.so.0",
+        "sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30"
+      },
+      "native_shapes": {
+        "dtypes": [
+          "bf16",
+          "f32"
+        ],
+        "hidden": 6144,
+        "max_payload_bytes": 131072,
+        "rows": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "out": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-native-b61p-v1",
+      "ownership_pins": {
+        "src/owned.py": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7",
+        "src/ownership.py": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4",
+        "src/transport.py": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+      },
+      "phases": [
+        "normal",
+        "delayed"
+      ],
+      "rank_hosts": [
+        "strix-3",
+        "strix-4",
+        "strix-2",
+        "strix-1"
+      ],
+      "schema": "GLM53_MSAR_NATIVE_PARENT_V1",
+      "seconds_per_concurrent_phase": 350,
+      "seconds_per_rank": 300,
+      "sources": {
+        "library-profile.json": "37757641175b68bcb13f811634213063d717d52990b8eb50a8c39fa7c9a0d1f9",
+        "parent.py": "82eb4ff199f2951547263b04465de3a117d562ccca9ef04f8af0bd8bc82f25ff",
+        "proxy-affinity.h": "7cd494a8506e87cb81c0bab5953276bf1a02bca6c37e943065129ac48a264fb7",
+        "records.py": "2be33a99f78bf18aa07e82bacab8082c479e086f129c7b1b8b53df285d9df8e9",
+        "remote-guardian.py": "278a1ef19bfe31736e83068c3881ba600afd73f8d73f0d5d512a4ba5ca3a7e75"
+      },
+      "status": "LOCAL_PLAN_ONLY",
+      "support_sha256": "d6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95",
+      "timing_order": "ABBA with core assignment swapped for second BA; model equivalence UNASSESSED",
+      "traffic_class": {
+        "on_wire_classification": "UNASSESSED",
+        "readback": "both actual env()->ibTrafficClass; dladdr/realpath binds env library",
+        "requested": 106
+      },
+      "variant_receipt_sha256": null,
+      "whole_parent_outer_bound_seconds": 3000
+    },
+    "parent_sha256": "82eb4ff199f2951547263b04465de3a117d562ccca9ef04f8af0bd8bc82f25ff",
+    "schema": "GLM53_MSAR_NATIVE_B61P_SUPERVISOR_PLAN_V1",
+    "source_sha256": "cf5b846c31801be8781ad2e2ddf9816ecd92c7b1da93ad034093f3da28d87ba0",
+    "status": "LOCAL_ONLY_PLAN",
+    "whole_parent_bound_seconds": 3000
+  },
+  "source_parent_plan": {
+    "binary_paths": {
+      "baseline.so": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/baseline.so",
+      "one-shot-delay.so": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/one-shot-delay.so",
+      "one-shot.so": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/one-shot.so",
+      "paired-native": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-b61p-offline-build-v2/paired-native"
+    },
+    "binary_pins": {
+      "baseline.so": "6a463554ccf722bd5df901529ab0998fb9829e4d3713944575cdce56b439030c",
+      "one-shot-delay.so": "e0d2f160d1aa9a10416cfe76e3609124df882d09a3d8645329a8b17000774dce",
+      "one-shot.so": "fb0136770c021ef85a0c631d2dae3193685ccc55ea3e585d2e95a8049dae3107",
+      "paired-native": "bf6b35e2e4b85c6f40c6e79f5ff7819e308143a6f83f66e72574c91c48105591"
+    },
+    "bootstrap_compile_receipt_sha256": null,
+    "bootstrap_library": null,
+    "bootstrap_source": "/mnt/Home/src/nixos-config/network.nix",
+    "bootstrap_source_sha256": "1137b8e1a121ab0a2d1c9854ea46fc4749b56cfcc1da9f500b944af91d387881",
+    "bootstraps": {
+      "delayed": [
+        "cx5fabric0:192.168.25.103:58623",
+        "cx5fabric0:192.168.25.103:58624"
+      ],
+      "normal": [
+        "cx5fabric0:192.168.25.103:58621",
+        "cx5fabric0:192.168.25.103:58622"
+      ],
+      "normal256": [
+        "cx5fabric0:192.168.25.103:58625",
+        "cx5fabric0:192.168.25.103:58626"
+      ]
+    },
+    "build_receipt_sha256": "6c71c981eace5df36654d4f399c3f98bccda28b11df2276fabba05e3f8fa28b2",
+    "cpu_bootstrap_only": false,
+    "health_source_sha256": "82703f4fc8cd541f39b740bdbddbf5576a303f72209f664d0e3f0e6473c45803",
+    "lease_or_child_opened": false,
+    "live_actions_performed": false,
+    "native_library": {
+      "path": "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0/lib/libmscclpp.so.0",
+      "sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30"
+    },
+    "native_shapes": {
+      "dtypes": [
+        "bf16",
+        "f32"
+      ],
+      "hidden": 6144,
+      "max_payload_bytes": 131072,
+      "rows": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "out": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-native-b61p-v1",
+    "ownership_pins": {
+      "src/owned.py": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7",
+      "src/ownership.py": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4",
+      "src/transport.py": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    },
+    "phases": [
+      "normal",
+      "delayed"
+    ],
+    "rank_hosts": [
+      "strix-3",
+      "strix-4",
+      "strix-2",
+      "strix-1"
+    ],
+    "schema": "GLM53_MSAR_NATIVE_PARENT_V1",
+    "seconds_per_concurrent_phase": 350,
+    "seconds_per_rank": 300,
+    "sources": {
+      "library-profile.json": "37757641175b68bcb13f811634213063d717d52990b8eb50a8c39fa7c9a0d1f9",
+      "parent.py": "82eb4ff199f2951547263b04465de3a117d562ccca9ef04f8af0bd8bc82f25ff",
+      "proxy-affinity.h": "7cd494a8506e87cb81c0bab5953276bf1a02bca6c37e943065129ac48a264fb7",
+      "records.py": "2be33a99f78bf18aa07e82bacab8082c479e086f129c7b1b8b53df285d9df8e9",
+      "remote-guardian.py": "278a1ef19bfe31736e83068c3881ba600afd73f8d73f0d5d512a4ba5ca3a7e75"
+    },
+    "status": "LOCAL_PLAN_ONLY",
+    "support_sha256": "d6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95",
+    "timing_order": "ABBA with core assignment swapped for second BA; model equivalence UNASSESSED",
+    "traffic_class": {
+      "on_wire_classification": "UNASSESSED",
+      "readback": "both actual env()->ibTrafficClass; dladdr/realpath binds env library",
+      "requested": 106
+    },
+    "variant_receipt_sha256": null,
+    "whole_parent_outer_bound_seconds": 3000
+  },
+  "staging_performed": false,
+  "status": "PASS_SOURCE_CPU_AND_OFFLINE_COMPILE_ONLY",
+  "tests": {
+    "command": [
+      "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+      "-B",
+      "lib/bench/test-glm53-msar-native-b61p-v1.py"
+    ],
+    "groups_passed": 4,
+    "path": "lib/bench/test-glm53-msar-native-b61p-v1.py",
+    "scope": [
+      "actual schema/order/TC/core-swap positive and eleven negatives",
+      "actual all-rank close/fetch failure continuation",
+      "exact normalized collective sources and guardian cap-only delta",
+      "actual local default and missing-manifest run refusal"
+    ],
+    "sha256": "9201c0052313880c57edfa020837488410539c4b3692fe54f63fa4a0614570e8"
+  },
+  "traffic_class": {
+    "TC0_vs_TC106_comparison": "NOT_PERFORMED",
+    "actual_native_readback_required": true,
+    "env_symbol_library_realpath_match_required": true,
+    "library_ELF_sha256_independently_checked_before_launch": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+    "on_wire_classification": "UNASSESSED",
+    "requested": 106
+  }
+}
