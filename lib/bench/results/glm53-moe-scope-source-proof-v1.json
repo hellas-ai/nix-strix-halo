@@ -1,0 +1,225 @@
+{
+  "contract_correction": {
+    "loaded_object_state": "UNATTESTED; require all192 captured baseline C bitwise matches before candidates",
+    "old_metadata_none": "Incorrect for GLM nondraft even with EPLB false",
+    "reload_absence": "UNATTESTED; successful weight update may omit weight_version",
+    "replace_with": "Trivial identity transform hypothesis, source/config-derived"
+  },
+  "directly_observed": {
+    "all_four_scheduler_aiter_env": "0",
+    "complete_saved_structure": [
+      {
+        "rank": 0,
+        "records": 2818,
+        "transfers": 784
+      },
+      {
+        "rank": 1,
+        "records": 2818,
+        "transfers": 784
+      },
+      {
+        "rank": 2,
+        "records": 2818,
+        "transfers": 784
+      },
+      {
+        "rank": 3,
+        "records": 2818,
+        "transfers": 784
+      }
+    ],
+    "exact_source_generated_dropin_sha256": "5fa2ba7f82f9817b43f5afd4fbb5bdd87bf887c6525eb11a5a9bc7ef55c3a480",
+    "identities_before_after_equal": true,
+    "selected_server_info": {
+      "attention_backend": "dsa",
+      "cpu_offload_gb": 0,
+      "disable_cuda_graph": true,
+      "dp_size": 1,
+      "dtype": "bfloat16",
+      "enable_eplb": false,
+      "enable_memory_saver": false,
+      "enable_mixed_chunk": false,
+      "enable_torch_compile": false,
+      "enable_two_batch_overlap": false,
+      "ep_size": 1,
+      "load_format": "auto",
+      "lora_paths": null,
+      "model_path": "/models/GLM-5.3-Flash-FP8",
+      "moe_runner_backend": "triton",
+      "pp_size": 1,
+      "quantization": null,
+      "tp_size": 4,
+      "weight_version": "default"
+    }
+  },
+  "launch_source_derived": {
+    "basis": "Pinned launchers plus fixed source-generated dropin hash observed before/after; not direct runtime-object readback",
+    "defaults": {
+      "elastic_ep_backend": null,
+      "elastic_ep_rejoin": false,
+      "ep_join_mode": null,
+      "ep_num_redundant_experts": 0,
+      "init_expert_location": "trivial",
+      "offload_group_size": -1
+    },
+    "expert_mapping": "TRIVIAL_IDENTITY",
+    "extra_args": "--prefill-decode-interval 4",
+    "global_metadata": "NON_NONE",
+    "offloader": "NoopOffloader"
+  },
+  "limits": [
+    "Observed endpoint/config and source launch correspondence do not prove absence of transient external mutation",
+    "Reader structure proves saved layout/branch/producer identity; it does not compare checkpoint reconstruction numerically",
+    "No GPU/library/lease/network actions; no model, graph, performance or loaded-weight identity claim"
+  ],
+  "pins": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/candidate-selected-server-info-v2.json": "a8a731566a1d57b3c53f11638cba596963a52f1f9b6e432dc887ecc6b98aa6e2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-after-strix-1.json": "6022b165e7a1fefcceabc0ac132eb5e5de86374ecf0510302452ab0fcabc141a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-after-strix-2.json": "cd75a53215d69abaae0aea6606a82135b14d507da3c1b9ae3c57470385b3485f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-after-strix-3.json": "8765a73c2579033cd4d2c5e5388e411b4d2ee21d47368ce3aff9c2a362fc1ddb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-after-strix-4.json": "4478021a63ada3d5fb41dbd802a2a6e33fe8455bab5f38f9cb265433ac46ad8c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-before-strix-1.json": "6022b165e7a1fefcceabc0ac132eb5e5de86374ecf0510302452ab0fcabc141a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-before-strix-2.json": "cd75a53215d69abaae0aea6606a82135b14d507da3c1b9ae3c57470385b3485f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-before-strix-3.json": "8765a73c2579033cd4d2c5e5388e411b4d2ee21d47368ce3aff9c2a362fc1ddb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-before-strix-4.json": "4478021a63ada3d5fb41dbd802a2a6e33fe8455bab5f38f9cb265433ac46ad8c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/captures/rank-0/operands.bin": "d16a37e5545a739088d64e6887676aa010fce33ba466f77ad6af8d007f53ea35",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/captures/rank-0/records.jsonl": "0fc9d1726853914ef407cc01b465142327790e39174a7bda170b6acd340770cd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/captures/rank-1/operands.bin": "d736b2120f9e282162d3247a7d129ecab6e39ca4d52fb2bf93a23d0dfe409da3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/captures/rank-1/records.jsonl": "e0b96eceb9c598091930da2f662fa234c4138b2fe6417507349cb59f78ab4d1f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/captures/rank-2/operands.bin": "08991b39958fe590b3b475e4caf4bb1f6c2ce4fc34779198126004440573594b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/captures/rank-2/records.jsonl": "14bb649ecd1eb6d097a72958bc12f3df87593fed21034cb8f103ae83f1dbd4ed",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/captures/rank-3/operands.bin": "91c3af0c15555e798097515cb77a7585c46e7b9d0a9cdf7025b5e746bf4a26f1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/captures/rank-3/records.jsonl": "7203fd7a24781964dc20d099f3e0b9013842e3788674253076358dc4f73d5a1a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/expected-env.json": "b973e15d8f93a6ab4564ac73fd1396e0136fd693737e346e772a11ea3b9d8232",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/operand-structure-checked.json": "d7d0d2fc5a3fb69973f60200319f3ac1803842a53abbdc3ea6507f5e2d33e9a1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/parent-arm.py": "3b376daf7dbbd3096a338b3501e2b078c47bcc4150d8cd5b004bf92252c94862",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/producer-identities.json": "3cb50333892f218795f51fb0588c7e7f7dfbffc9d2556ab1370d08fc691659e7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/source-sha256.json": "c681cb95b773abb836289a42f3a045b28c88cae23c9fe0a15c3aa2c09f58781f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/src/glm_arm.sh": "c4e5a4d66e2c551d3fb97afdc36fe3c59999e99c3eb40474aefd4ba6b643963f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/src/glm_rank.sh": "22759ae97f0d4b26273454a6f05ea8de9f446e60e8f5e38f8b5141080cf2ca30",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/exec_.py": "2b7de0829d9032b123d26c5cdbeb6ba18fc68e32a0c62b673fd33304b871534d",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/parallel_hook.py": "91bd691c52cdf23343bc244877d95c3edabe62f1ca1e543d2de16c0bbaf306cd",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/http_server.py": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/eplb/expert_location.py": "40c0a2b679f0093ef4b3dbf47a10eb25f6c59207c2c6db9f65629d7e053b6887",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/topk.py": "31927149260fb559d204dd3c4a61a45414d29d577a733bdab0ef25a7921c8b59",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/utils.py": "b643498fc7278e1431cd82cec099113dfb9cfe38a9ac167fac62491de961170f",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/quantization/base_config.py": "869005da2075dd4983e3526a66c04e324c92e6c266864043db7200906bbec1a6",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_moe_decode_operands.py": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/tokenizer_manager.py": "562a26cdc052ae7f98a194477e70e0277d41c1d08a18c81f5e0fd02ff48b75c5",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner_components/weight_updater.py": "957af66d52c8324f58c40c5041c53a34063f5c8bf95694a11642bb0a959adbef",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/models/glm5_next.py": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/utils/offloader.py": "d8da36b1689f440526b737295e48af7678e0a1ad46af5107908eea72dd9b88c9",
+    "/nix/store/fwd550rb4369f244b4dlkv445zky3cz6-glm53-serve/bin/glm53-serve": "625923dd1b0c6b83fd5ef954d32b4b8045bf19a6409c36e4e1b5105fc887af5d",
+    "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+  },
+  "runtime": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "schema": "GLM53_MOE_SCOPE_SOURCE_PROOF_AND_GAPS_V1",
+  "script_sha256": "fe6c2a77bd706915d91e37dc89f197e799a890d9a026149497ceeca61a7f59f5",
+  "source_controls": {
+    "actual_nondraft_trivial_metadata_publication": true,
+    "actual_offloader_cpu_zero_group_positive_counterexample": true,
+    "actual_topk_identity_remap_skip_and_three_negatives": true,
+    "scope": "AST-extracted methods, CPU dependency surrogates; no live object/tensor attestation"
+  },
+  "status": "PARTIAL_SCOPE_PROOF_NOT_LIVE_OBJECT_READBACK",
+  "traits": {
+    "aiter": {
+      "basis": "All four scheduler before/after SGLANG_USE_AITER hashes equal literal0",
+      "kind": "OBSERVED_ENV"
+    },
+    "architecture": {
+      "basis": "Complete producer semantic/dispatch records under pinned prepare/before_kernel assertions; architecture scope follows gfx1151 dispatch",
+      "kind": "CAPTURED"
+    },
+    "deepgemm": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "expert_location_mapping": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "expert_storage_rank": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "fp4": {
+      "basis": "FP8 checkpoint/config selection plus captured FN/F32 block128 storage and pinned actual transform/dispatch branch",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "fused_shared_experts": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "hip_int4": {
+      "basis": "FP8 checkpoint/config selection plus captured FN/F32 block128 storage and pinned actual transform/dispatch branch",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "is_transposed": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "load_up_first": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "loaded_object_state": {
+      "basis": "No completed historical mutation ledger or loaded-object readback; direct192-output reconstruction test remains required",
+      "kind": "UNATTESTED"
+    },
+    "moe_dp_size": {
+      "basis": "Complete producer semantic/dispatch records under pinned prepare/before_kernel assertions; architecture scope follows gfx1151 dispatch",
+      "kind": "CAPTURED"
+    },
+    "moe_ep_size": {
+      "basis": "Complete producer semantic/dispatch records under pinned prepare/before_kernel assertions; architecture scope follows gfx1151 dispatch",
+      "kind": "CAPTURED"
+    },
+    "moe_tp_size": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "mxfp8": {
+      "basis": "FP8 checkpoint/config selection plus captured FN/F32 block128 storage and pinned actual transform/dispatch branch",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "num_local_routed": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "online_reload": {
+      "basis": "No completed historical mutation ledger or loaded-object readback; direct192-output reconstruction test remains required",
+      "kind": "UNATTESTED"
+    },
+    "padded_loading": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "parameter_offload": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "presharded": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    },
+    "runner_backend": {
+      "basis": "Selected /server_info moe_runner_backend=triton",
+      "kind": "OBSERVED_CONFIG"
+    },
+    "tp_size": {
+      "basis": "Complete producer semantic/dispatch records under pinned prepare/before_kernel assertions; architecture scope follows gfx1151 dispatch",
+      "kind": "CAPTURED"
+    },
+    "triton_kernels": {
+      "basis": "Pinned GLM/Fp8/FusedMoE caller and loader, selected topology/backend, and exact observed dropin/launch source; not object readback",
+      "kind": "SOURCE_CONFIG_DERIVED"
+    }
+  }
+}
