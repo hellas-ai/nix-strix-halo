@@ -1,0 +1,24 @@
+{
+  "actual_bindings_in_source": null,
+  "actual_test_exit": 0,
+  "actual_test_groups": 5,
+  "baseline_progress_records": 96,
+  "caller_seconds": 10200,
+  "candidate_progress_records": 5280,
+  "command": "python3 -B lib/bench/experiments/glm53-moe-replay-parent-v4/test.py",
+  "component_source_sha256": "6311ed279a90ff6ab5456aa9ce19a55e47497b538ce3b2547474a9b4736d8230",
+  "component_unbound_plan_sha256": "3b72fd2ab754deaafa93c485fedb50d2321ac1d0faf09814e22970321cb8e33e",
+  "graph_native_executed": false,
+  "native_seconds": 450,
+  "physical_roofline_model_or_causal_claim": false,
+  "positive_controller_aggregate_unchanged": true,
+  "schema": "GLM53_MOE_REPLAY_GRAPH_PARENT_CPU_V1",
+  "source_pins": {
+    "parent.py": "d3acab679dbb4f551cc8c0608a32f4833019f0b8a913b2a7f758c6ed4ddc324a",
+    "remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "supervisor.py": "50b6869baa56b017532d0e698ee1fbc1fd58ac172f3c1ffaf31c72ba31403425",
+    "test.py": "663f9577021578f993ef66fac8f003a47931537308fc95f6b6baccd3b4f2039a"
+  },
+  "status": "PASS_FOCUSED_SOURCE_CPU_ONLY"
+}
