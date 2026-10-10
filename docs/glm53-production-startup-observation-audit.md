@@ -57,3 +57,39 @@ cleanup certificates and process observations remain missing. Three added
 CPU checks reject altered failure classes/locations, raw content, and absent
 completion. The v12 receipt is
 `bbbeb32623c7222d2d36081a51caebeca619cfa3700ab031581e162584d29307`.
+
+V13 session `40412` completed with four process observations, four exported
+remote aggregate-zero certificates, and four local cleanup pairs. Its 22-file
+inventory binds 17 sampled service processes with stable recovery unit
+PID/birth/boot identities. Each launcher advertises the `nsr2b0ff...` runtime
+in argv, not `96558`. Returned sockets include established connections to
+distributed port `51041`, but no API `31041` listener in the captured TCP
+scope. Wait-label classification records nonempty unrecognized labels as
+`OTHER_HASHED`; no sampled task is classified `UNAVAILABLE_EMPTY`. Threads,
+socket ownership and argv paths do not attest loaded libraries, GPU work or
+model state, and this collection is not atomic. Five CPU controls validate
+identity, ancestry, histogram/hash scope and socket holder/port negatives.
+The independent v13 receipt is
+`41514d3d1df4b291a843b210973d36a02cbcdf8eef0b395183135a8021a46165`.
+
+V14 session `21603` collected source-pinned log milestones in the longer
+fixed window ending `03:01:20 UTC`. Each `configuration_logged` PID matches
+the v13 NSR launcher, and each `distributed_begin` PID matches its sampled
+child. Begin messages occur `02:34:42.929570–02:34:51.592799 UTC`. These
+positive messages demonstrate INFO journal routing for those milestones;
+the earlier v10 filters had omitted them. No distributed-end, weight-load,
+or graph-capture milestone is selected afterward. This narrows the observed
+progress boundary without proving which operation blocked or excluding a
+later logging change. The 24 saved files, four local cleanup pairs and four
+remote aggregate exports are verified, with three additional CPU controls.
+The v14 receipt is
+`723e0e7133a1776871f85aa194350370a018280548dd38e24ec28200a06cd451`.
+
+In the corresponding local NSR source, `init_torch_distributed` brackets
+backend and memory setup, group creation, conditional device collective
+prewarm/synchronization, optional gated launch, and distributed pre-model
+memory measurement and balance checks. Socket establishment cannot identify
+one of those operations as the cause or prove device communication complete.
+The source pins, log fragments and sampled ancestry supply a bounded
+diagnostic lead; production health and the actual loaded runtime remain
+unqualified. All earlier incomplete collections are preserved.

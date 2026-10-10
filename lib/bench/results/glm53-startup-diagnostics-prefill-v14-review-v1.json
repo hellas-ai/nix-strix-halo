@@ -1,0 +1,391 @@
+{
+  "NSR_stage_source_pins": {
+    "literal_log_fragments": {
+      "decode_graph_batches": [
+        "srt/model_executor/runner/decode_cuda_graph_runner.py",
+        "Capturing batches ("
+      ],
+      "distributed_begin": [
+        "srt/distributed/bootstrap.py",
+        "Init torch distributed begin."
+      ],
+      "distributed_end": [
+        "srt/distributed/bootstrap.py",
+        "Init torch distributed ends."
+      ],
+      "weight_load_begin": [
+        "srt/model_executor/model_runner.py",
+        "Load weight begin."
+      ],
+      "weight_load_end": [
+        "srt/model_executor/model_runner.py",
+        "Load weight end."
+      ]
+    },
+    "loaded_runtime_attested": false,
+    "node_read_pins": {
+      "srt/distributed/bootstrap.py": "e1d3bd98f34c42c2e3969f5c3413ef1ec8bb8e16f0ca82d2b4b664842f8d1786",
+      "srt/model_executor/model_runner.py": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372",
+      "srt/model_executor/runner/decode_cuda_graph_runner.py": "55892739b9c577ae43a60d5d31eac53f81e2b4aeca57ef5368b9c881117889d8"
+    },
+    "runtime_path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20"
+  },
+  "cause_assigned": null,
+  "inventory": {
+    "controller-owner.json": "fbad09deb13ec69c21e0309fc7cd8d4ebc40b2f02adce36b392234aa03a06821",
+    "local-aggregate-cleanup.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+    "owned/strix-1-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-1-descendants.json": "318f5fbf7f26e7cbe3eb9b4ec040594178a02618e8ccce547f2e70543bd840fd",
+    "owned/strix-1-output.jsonl": "07aa3259f24f24e9af976b92216b57fe28d05e8c024bf8767de67789a10ec051",
+    "owned/strix-1-owner.json": "6a5788fd3afc7c69db8d5a213cad34f6d6bb865c1c6a4a6611b0a06fdd2aa212",
+    "owned/strix-1-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "owned/strix-2-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-2-descendants.json": "24f96012bab9777a0fc30fb7647d61566f92a5bd7035b56688d8c0c79fede7b7",
+    "owned/strix-2-output.jsonl": "ebe1ebdec41e0f2a3c452a7122b9b7155227623ffed213fa8249f8677f1612b3",
+    "owned/strix-2-owner.json": "1143aa15a6a57e32c67a83070bb4d9d3f9f217f5d649dd2a093ccbd19d315521",
+    "owned/strix-2-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "owned/strix-3-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-3-descendants.json": "ef5d703a03dc93f9e48fd10f68e042684791d0edcdc93b10c9a291e859e5c707",
+    "owned/strix-3-output.jsonl": "8faceff46fac923463cd7ed4034d1f5060cde3d93a3c17d4c70028a5fc47bfbb",
+    "owned/strix-3-owner.json": "c31cb32e207054a8a96d6609690937e1e43f19dc37a34ba83813dcb29f7e48e5",
+    "owned/strix-3-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "owned/strix-4-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-4-descendants.json": "60caf13532bf612620da899131253e5469c2f94fe1eeb5ed8bc309c4f9ee3019",
+    "owned/strix-4-output.jsonl": "fbc11febc75b6fb3e20798afbdabd82da4b5a3cd3f4cf53f054d3ef709e53f2b",
+    "owned/strix-4-owner.json": "83d52d345e10906677facf3d8dba43f6a213e2183729ddcd0e422e87c9706816",
+    "owned/strix-4-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "plan.json": "150d2b5e50b03f777d98167c4114fa0a8ef7889e719d22bc5975b579a82655bf",
+    "result.json": "e13c0998344fad2bb882551f9ef8f07c4d1f33df35adba01458cb05476dfe75e"
+  },
+  "inventory_files": 24,
+  "limits": [
+    "Milestone INFO journal routing is positively observed; earlier v10 selected patterns omitted these messages",
+    "No later selected milestone through fixed end time does not identify the blocked operation or rule out logging changes",
+    "PID/boot association uses stable saved service ancestry; raw log text, loaded maps and runtime call stacks were not captured",
+    "Established TCP sockets do not establish completion of device collectives, Gloo groups or model loading"
+  ],
+  "local_owner_cleanup_pairs": {
+    "strix-1": {
+      "birth": 164796154,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3572288": 164796154
+      },
+      "owner_sha256": "6a5788fd3afc7c69db8d5a213cad34f6d6bb865c1c6a4a6611b0a06fdd2aa212",
+      "pid": 3572288
+    },
+    "strix-2": {
+      "birth": 164796210,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3572292": 164796210
+      },
+      "owner_sha256": "1143aa15a6a57e32c67a83070bb4d9d3f9f217f5d649dd2a093ccbd19d315521",
+      "pid": 3572292
+    },
+    "strix-3": {
+      "birth": 164796268,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3572344": 164796268
+      },
+      "owner_sha256": "c31cb32e207054a8a96d6609690937e1e43f19dc37a34ba83813dcb29f7e48e5",
+      "pid": 3572344
+    },
+    "strix-4": {
+      "birth": 164796326,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3572352": 164796326
+      },
+      "owner_sha256": "83d52d345e10906677facf3d8dba43f6a213e2183729ddcd0e422e87c9706816",
+      "pid": 3572352
+    }
+  },
+  "observations": {
+    "strix-1": {
+      "INFO_journal_routing_observed_for_milestones": true,
+      "journal_bytes": 58021,
+      "journal_lines": 28,
+      "later_completion_milestones_selected": false,
+      "milestones": {
+        "configuration_logged": {
+          "matched_saved_identity": {
+            "birth": 1606596,
+            "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+            "pgid": 740109,
+            "pid": 740110,
+            "ppid": 740109,
+            "session": 740109,
+            "state": "S"
+          },
+          "message_sha256": "c51dcc7568d88298637c2d5a73d68855d6769d80f9d8ffa2a696332780183e2b",
+          "pid": 740110,
+          "tags": [
+            "configuration_logged"
+          ],
+          "timestamp_us": 1791599672573668
+        },
+        "distributed_begin": {
+          "matched_saved_identity": {
+            "birth": 1607260,
+            "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+            "pgid": 740109,
+            "pid": 740442,
+            "ppid": 740110,
+            "session": 740109,
+            "state": "S"
+          },
+          "message_sha256": "25dc0a213450d50d95e06b130bb26e083ef3cb857e0cc74705ba9b62528067b6",
+          "pid": 740442,
+          "tags": [
+            "distributed_begin"
+          ],
+          "timestamp_us": 1791599682929570
+        }
+      },
+      "production_loaded_runtime_attested": false,
+      "selected_event_counts": {
+        "configuration_logged": 1,
+        "distributed_begin": 1,
+        "unit_started": 1,
+        "unit_stopped": 1,
+        "unit_stopping": 1
+      },
+      "unit_main": {
+        "birth": 1606596,
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "pgid": 740109,
+        "pid": 740109,
+        "ppid": 1,
+        "session": 740109,
+        "state": "S"
+      }
+    },
+    "strix-2": {
+      "INFO_journal_routing_observed_for_milestones": true,
+      "journal_bytes": 58042,
+      "journal_lines": 28,
+      "later_completion_milestones_selected": false,
+      "milestones": {
+        "configuration_logged": {
+          "matched_saved_identity": {
+            "birth": 5591933,
+            "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+            "pgid": 2515318,
+            "pid": 2515324,
+            "ppid": 2515318,
+            "session": 2515318,
+            "state": "S"
+          },
+          "message_sha256": "2b397d8893a30c94374f028c8e8260d1c794aba0a9e01d422a03caf632722e15",
+          "pid": 2515324,
+          "tags": [
+            "configuration_logged"
+          ],
+          "timestamp_us": 1791599672663639
+        },
+        "distributed_begin": {
+          "matched_saved_identity": {
+            "birth": 5592607,
+            "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+            "pgid": 2515318,
+            "pid": 2515650,
+            "ppid": 2515324,
+            "session": 2515318,
+            "state": "S"
+          },
+          "message_sha256": "e2599fd47ef70c94beef15690949b6be382670ca19a60fafd6f0b2dae6648d25",
+          "pid": 2515650,
+          "tags": [
+            "distributed_begin"
+          ],
+          "timestamp_us": 1791599683013954
+        }
+      },
+      "production_loaded_runtime_attested": false,
+      "selected_event_counts": {
+        "configuration_logged": 1,
+        "distributed_begin": 1,
+        "unit_started": 1,
+        "unit_stopped": 1,
+        "unit_stopping": 1
+      },
+      "unit_main": {
+        "birth": 5591933,
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "pgid": 2515318,
+        "pid": 2515318,
+        "ppid": 1,
+        "session": 2515318,
+        "state": "S"
+      }
+    },
+    "strix-3": {
+      "INFO_journal_routing_observed_for_milestones": true,
+      "journal_bytes": 102531,
+      "journal_lines": 48,
+      "later_completion_milestones_selected": false,
+      "milestones": {
+        "configuration_logged": {
+          "matched_saved_identity": {
+            "birth": 2547827,
+            "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+            "pgid": 1151388,
+            "pid": 1151389,
+            "ppid": 1151388,
+            "session": 1151388,
+            "state": "S"
+          },
+          "message_sha256": "63b149e31d2904fa90398d08aa650eca4e3a91163b28d4f193efc2d110fb1bdb",
+          "pid": 1151389,
+          "tags": [
+            "configuration_logged"
+          ],
+          "timestamp_us": 1791599675563418
+        },
+        "distributed_begin": {
+          "matched_saved_identity": {
+            "birth": 2548789,
+            "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+            "pgid": 1151388,
+            "pid": 1151855,
+            "ppid": 1151389,
+            "session": 1151388,
+            "state": "R"
+          },
+          "message_sha256": "a7afb10b59c1f7362b7b949b2fe5ae0cca045eb90c7b015e0194454f92e1984e",
+          "pid": 1151855,
+          "tags": [
+            "distributed_begin"
+          ],
+          "timestamp_us": 1791599691592799
+        }
+      },
+      "production_loaded_runtime_attested": false,
+      "selected_event_counts": {
+        "configuration_logged": 1,
+        "distributed_begin": 1,
+        "unit_started": 1,
+        "unit_stopped": 1,
+        "unit_stopping": 1
+      },
+      "unit_main": {
+        "birth": 2547827,
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "pgid": 1151388,
+        "pid": 1151388,
+        "ppid": 1,
+        "session": 1151388,
+        "state": "S"
+      }
+    },
+    "strix-4": {
+      "INFO_journal_routing_observed_for_milestones": true,
+      "journal_bytes": 58009,
+      "journal_lines": 28,
+      "later_completion_milestones_selected": false,
+      "milestones": {
+        "configuration_logged": {
+          "matched_saved_identity": {
+            "birth": 1433216,
+            "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+            "pgid": 690808,
+            "pid": 690809,
+            "ppid": 690808,
+            "session": 690808,
+            "state": "S"
+          },
+          "message_sha256": "2385d7aeabb31a4409065c19d8b5c1818760a0715e4958f4fa11487e52667623",
+          "pid": 690809,
+          "tags": [
+            "configuration_logged"
+          ],
+          "timestamp_us": 1791599675682023
+        },
+        "distributed_begin": {
+          "matched_saved_identity": {
+            "birth": 1434190,
+            "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+            "pgid": 690808,
+            "pid": 691300,
+            "ppid": 690809,
+            "session": 690808,
+            "state": "S"
+          },
+          "message_sha256": "4523497789606fac802e2a1e993cae0c4da023ddd1bc00633c0e9a49b43c8bcd",
+          "pid": 691300,
+          "tags": [
+            "distributed_begin"
+          ],
+          "timestamp_us": 1791599690891051
+        }
+      },
+      "production_loaded_runtime_attested": false,
+      "selected_event_counts": {
+        "configuration_logged": 1,
+        "distributed_begin": 1,
+        "unit_started": 1,
+        "unit_stopped": 1,
+        "unit_stopping": 1
+      },
+      "unit_main": {
+        "birth": 1433216,
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "pgid": 690808,
+        "pid": 690808,
+        "ppid": 1,
+        "session": 690808,
+        "state": "S"
+      }
+    }
+  },
+  "production_health_PASS": false,
+  "production_loaded_runtime_attested": false,
+  "remote_aggregate_zero_exports": 4,
+  "result_sha256": "e13c0998344fad2bb882551f9ef8f07c4d1f33df35adba01458cb05476dfe75e",
+  "root_reported_completion": {
+    "authority": "Explicit parent completion message",
+    "exit": 0,
+    "session": 21603
+  },
+  "schema": "GLM53_STARTUP_V14_PREFILL_MILESTONE_REVIEW_V1",
+  "source_boundary": {
+    "bootstrap": {
+      "last_line": 172,
+      "line": 70,
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/bootstrap.py",
+      "sha256": "e9f295d0c86d2a98e193a2750ea0cda9e0c2ac068c953a404ae9835dba0d5fce"
+    },
+    "completed_operation_inside_boundary_proven": null,
+    "included_conditional_operations": [
+      "Backend and available-memory setup",
+      "Distributed and model-parallel group initialization",
+      "Conditional device collective prewarm and synchronization",
+      "Optional gated-launch wait",
+      "Distributed pre-model memory measurement/reduction and balance checks"
+    ]
+  },
+  "source_citation": {
+    "last_line": 138,
+    "line": 49,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-diagnose-serial-v3-v14.py",
+    "sha256": "46879071a0495bc3b87ff17ff6d6215225cce8ecc4ef87c4daa821efecc19aa7"
+  },
+  "source_pin": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-diagnose-serial-v3-v14.py",
+    "sha256": "495b548d4942a13bce2547b816a1a7fd21ff6d84c4d0a92216b62e401b2ae7e3"
+  },
+  "source_script_sha256": "e8b92e19a954c6765df49b04202e8d97001076c32fad669a2e502111570bf296",
+  "status": "AUDITED_DISTRIBUTED_BEGIN_MILESTONES_COMPLETION_UNOBSERVED_CAUSE_UNASSIGNED",
+  "this_audit": {
+    "GPU_initialized": false,
+    "live_calls": false,
+    "services_or_signals": false
+  },
+  "v13_audit_sha256": "41514d3d1df4b291a843b210973d36a02cbcdf8eef0b395183135a8021a46165"
+}

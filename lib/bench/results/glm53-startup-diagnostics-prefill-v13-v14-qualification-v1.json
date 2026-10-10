@@ -1,0 +1,56 @@
+{
+  "GPU_initialized": false,
+  "GPU_state_or_model_completion_proven": false,
+  "actual_new_tests": 8,
+  "base_script_sha256": "88f6cb030ecccbabe1d88942b96909ac38363606e24967685b22050db83a8644",
+  "cause_assigned": false,
+  "checks": {
+    "13": {
+      "returncode": 0,
+      "stderr_sha256": "26baff2e754a0f1186efc36d75a61768d9ddbfbf07550d96d92480e394c9e7ca",
+      "test_sha256": "2b42f0ced1dac51a323e271159bdf423d42913cd35addd9d38e2e017cce62a88",
+      "tests": 5
+    },
+    "14": {
+      "returncode": 0,
+      "stderr_sha256": "2cf360517e005e61b1188e036393f2c93d4e9f59b84a260b531424adb1c6b92f",
+      "test_sha256": "40ec6e8e48d12ad8689f0796818d46c7cdaee315bd66c4b03d0b7401477e687c",
+      "tests": 3
+    }
+  },
+  "limits": [
+    "Positive INFO milestones correct the prior filter gap",
+    "No later milestone identifies a blocked operation",
+    "argv runtime paths and kernel wait labels are metadata rather than device/model state",
+    "No edits to completed run evidence or previous receipts"
+  ],
+  "live_calls": false,
+  "loaded_runtime_attested": false,
+  "local_cleanup_pairs": {
+    "v13": 4,
+    "v14": 4
+  },
+  "pins": {
+    "13": {
+      "receipt": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/startup-diagnostics-prefill-v13-review-v1.json",
+      "receipt_sha256": "41514d3d1df4b291a843b210973d36a02cbcdf8eef0b395183135a8021a46165",
+      "script_sha256": "8a1bd468d2518f8a83a521fa70b2d8bb98197e70fdb1fb110a936658f9b9f925"
+    },
+    "14": {
+      "receipt": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/startup-diagnostics-prefill-v14-review-v1.json",
+      "receipt_sha256": "723e0e7133a1776871f85aa194350370a018280548dd38e24ec28200a06cd451",
+      "script_sha256": "e8b92e19a954c6765df49b04202e8d97001076c32fad669a2e502111570bf296"
+    }
+  },
+  "production_health_PASS": false,
+  "remote_aggregate_exports": {
+    "v13": 4,
+    "v14": 4
+  },
+  "schema": "GLM53_STARTUP_V13_V14_PREFILL_QUALIFICATION_V1",
+  "signals_or_service_actions": false,
+  "status": "PASS_SAVED_SOURCE_CPU_METADATA_ONLY",
+  "v13_sampled_processes": 17,
+  "v13_saved_files": 22,
+  "v14_saved_files": 24
+}

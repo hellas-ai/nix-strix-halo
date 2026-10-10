@@ -1,0 +1,924 @@
+{
+  "NSR_local_source_context": {
+    "citations": {
+      "device_prewarm": {
+        "last_line": 325,
+        "line": 312,
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/bootstrap.py",
+        "sha256": "da62791fbfcc6dd12f9806a7b191b45f1fc051dcbf76183b13a75d8bb5db355d"
+      },
+      "distributed_begin": {
+        "last_line": 172,
+        "line": 70,
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/bootstrap.py",
+        "sha256": "e9f295d0c86d2a98e193a2750ea0cda9e0c2ac068c953a404ae9835dba0d5fce"
+      },
+      "logger_configuration": {
+        "last_line": 2445,
+        "line": 2406,
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/utils/common.py",
+        "sha256": "39a5f590b23b2d68b26dd2a72690a33bad1f4f955bfd23f5198311f0a3a12856"
+      },
+      "model_load": {
+        "last_line": 1295,
+        "line": 1162,
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py",
+        "sha256": "f7a76ac5bbbf75a44e5ca4aa6e59185aa52bec7c0d8edbe85ddc320c90103898"
+      },
+      "scheduler_configuration": {
+        "last_line": 5787,
+        "line": 5722,
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py",
+        "sha256": "c17d255c23c86db058cf4a1660928e741f08903e2157dd3f62b091bf3d52f94a"
+      },
+      "scheduler_process": {
+        "last_line": 5914,
+        "line": 5823,
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py",
+        "sha256": "ae7a6ce47f97f0d796c1fcccfe138ef1627f7a8177ce6184e793b5b0d82b5979"
+      }
+    },
+    "conditional_logging_hypothesis": "INFO log begins before distributed group initialization in this local NSR source; default basicConfig writes stderr, custom logging configuration can replace it. Actual effective handler/level/fd routing not observed.",
+    "conditional_progress_hypothesis": "Established TCP distributed sockets do not prove the later device one-element all-reduce/synchronize completed or weights loaded.",
+    "files": {
+      "bootstrap": {
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/bootstrap.py",
+        "sha256": "e1d3bd98f34c42c2e3969f5c3413ef1ec8bb8e16f0ca82d2b4b664842f8d1786"
+      },
+      "logger": {
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/utils/common.py",
+        "sha256": "52eedc9338c5d2565434d265858b5d47bcc67156d38353a5b218e91df7620e45"
+      },
+      "model_runner": {
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py",
+        "sha256": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372"
+      },
+      "scheduler": {
+        "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py",
+        "sha256": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a"
+      }
+    },
+    "production_loaded_library_or_state_attestation": false,
+    "startup_stall_cause": null
+  },
+  "base_auditor_sha256": "88f6cb030ecccbabe1d88942b96909ac38363606e24967685b22050db83a8644",
+  "cause_assigned": null,
+  "inventory": {
+    "controller-owner.json": "a0e4216116470d54d3995a866e05bc2297e57f66633c64f1d14612d7a3cc1751",
+    "owned/strix-1-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-1-descendants.json": "c3da203244e0b84d5ab19244ec6766445bb176357e3708e00817cf95ff4e70fc",
+    "owned/strix-1-output.jsonl": "e49188484d01905bf588080adc84faed532e9961c6aa43462f5530d4f900633f",
+    "owned/strix-1-owner.json": "a0bef839c2b01cd899314dcf4d4e5e5093c3a303d4120259cee2b52ed063a25b",
+    "owned/strix-1-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "owned/strix-2-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-2-descendants.json": "3e5a88c1d17aa1474e694ab5ae5adf675831d336eb9cb526261efe91258b8713",
+    "owned/strix-2-output.jsonl": "9718c680867bd1f10bf3c0c40a69f4b77c1455e21b12233fae258d740eaad7b9",
+    "owned/strix-2-owner.json": "67e6c217dd9f6aaa76c633f2718c51c1be29aad59f61ebc2fb88429097d7ffdc",
+    "owned/strix-2-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "owned/strix-3-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-3-descendants.json": "9832af0206e76aaf7ff86648e074320cb6878dbc7ea1b8223455ffad8a645bd4",
+    "owned/strix-3-output.jsonl": "e8074de621347155fd1d0c51eb20d5f70463cca1f4fb71b7aa3b1d69c0df98ca",
+    "owned/strix-3-owner.json": "fb71acac6825363a1804c5d11541b3fdcb8d75f89c1028b2c480fc50edb5f9ac",
+    "owned/strix-3-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "owned/strix-4-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-4-descendants.json": "1cfdf9efc11360000c99f9712c04e68264fd22acc8b256c50efafe7093b8e5a7",
+    "owned/strix-4-output.jsonl": "c146002a91fb3c9cc712443a2faa9531af5d15d0c89c8c192427ecadf5da2c81",
+    "owned/strix-4-owner.json": "b5e7952c239670d8df91aa796615fd608fb7d15dbd9ca6f4291750ba115fa5eb",
+    "owned/strix-4-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "result.json": "3c693d070c1e6a41cd0c51dfeeaebefb5ab417fd8a20feac5173d1b9adf8cfb2"
+  },
+  "inventory_files": 22,
+  "limits": [
+    "Process/thread/socket collection is non-atomic; no global listener or complete transport claim",
+    "OTHER_HASHED wait labels were nonempty in v13; their raw text and meaning remain unobserved",
+    "Task R/S and KFD wait labels do not establish model progress or GPU work completion",
+    "NSR runtime path comes from argv, not loaded-library maps or a model-state attestation",
+    "Logging handler/level/fd routing remains unknown; no source-supported hypothesis is assigned as a cause"
+  ],
+  "local_owner_cleanup_pairs": {
+    "strix-1": {
+      "birth": 164778785,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3555753": 164778785
+      },
+      "owner_sha256": "a0bef839c2b01cd899314dcf4d4e5e5093c3a303d4120259cee2b52ed063a25b",
+      "pid": 3555753
+    },
+    "strix-2": {
+      "birth": 164778840,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3555783": 164778840
+      },
+      "owner_sha256": "67e6c217dd9f6aaa76c633f2718c51c1be29aad59f61ebc2fb88429097d7ffdc",
+      "pid": 3555783
+    },
+    "strix-3": {
+      "birth": 164778896,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3555858": 164778896
+      },
+      "owner_sha256": "fb71acac6825363a1804c5d11541b3fdcb8d75f89c1028b2c480fc50edb5f9ac",
+      "pid": 3555858
+    },
+    "strix-4": {
+      "birth": 164778958,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3555896": 164778958
+      },
+      "owner_sha256": "b5e7952c239670d8df91aa796615fd608fb7d15dbd9ca6f4291750ba115fa5eb",
+      "pid": 3555896
+    }
+  },
+  "observations": {
+    "strix-1": {
+      "API31041_listener_in_returned_records": false,
+      "OTHER_HASHED_threads": 2,
+      "TCP_connections_to_dist_port": [
+        {
+          "local": {
+            "address_sha256": "9b95d72b055485dceafa25188e6a13253f460de81d281b5dddd80f6e94ba87a3",
+            "host_role": "OTHER_HASHED",
+            "port": 46252
+          },
+          "pids": [
+            740442
+          ],
+          "remote": {
+            "address_sha256": "9a1b8c71fdf9678f2fa6d42bddda3110f4c1be67c245f567f9f11d15ff21b722",
+            "host_role": "strix-3",
+            "port": 51041
+          },
+          "state": "ESTABLISHED",
+          "table": "tcp6"
+        }
+      ],
+      "UNAVAILABLE_EMPTY_threads": 0,
+      "argv_runtime_path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+      "process_count": 4,
+      "process_rows": [
+        {
+          "argv_sha256": "911723098fbb3111457d3b9cbf631417a18de0254df746532755794676c106d7",
+          "identity": {
+            "birth": 1606596,
+            "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+            "pgid": 740109,
+            "pid": 740109,
+            "ppid": 1,
+            "session": 740109,
+            "state": "S"
+          },
+          "role": "OTHER_HASHED",
+          "rss_pages": 727,
+          "runtime_paths": [],
+          "thread_states": {
+            "S": 1
+          },
+          "thread_wait_channels": {
+            "do_wait": 1
+          },
+          "threads": 1,
+          "unrecognized_wait_channel_sha256_counts": {},
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        },
+        {
+          "argv_sha256": "156b948268db2b8f2dd2fc5c47be73f18e42381cb0c04bdf14ebbd521821673f",
+          "identity": {
+            "birth": 1606596,
+            "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+            "pgid": 740109,
+            "pid": 740110,
+            "ppid": 740109,
+            "session": 740109,
+            "state": "S"
+          },
+          "role": "python3.13",
+          "rss_pages": 392153,
+          "runtime_paths": [
+            "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20"
+          ],
+          "thread_states": {
+            "S": 12
+          },
+          "thread_wait_channels": {
+            "OTHER_HASHED": 1,
+            "futex_do_wait": 9,
+            "kfd_wait_on_events": 2
+          },
+          "threads": 12,
+          "unrecognized_wait_channel_sha256_counts": {
+            "5b6ddf07289b6a2d72eff060cd5cd7ed3ad3198070c7387fb510d1435a4793bd": 1
+          },
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {
+            "--nnodes": 4,
+            "--node-rank": 3,
+            "--tp-size": 4,
+            "dist_init": {
+              "address_sha256": "04e19e4fea55d6e2201be0097f424dd75ed7809c6db10608f3ddaecad08f33f6",
+              "peer": "strix-3",
+              "port": 51041
+            }
+          }
+        },
+        {
+          "argv_sha256": "617e3bbb01496c2e2162da86748dbe7da20892ef915f8fc8abd0fd2fbb7e179f",
+          "identity": {
+            "birth": 1607260,
+            "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+            "pgid": 740109,
+            "pid": 740441,
+            "ppid": 740110,
+            "session": 740109,
+            "state": "S"
+          },
+          "role": "python3.13",
+          "rss_pages": 29513,
+          "runtime_paths": [],
+          "thread_states": {
+            "S": 1
+          },
+          "thread_wait_channels": {
+            "anon_pipe_read": 1
+          },
+          "threads": 1,
+          "unrecognized_wait_channel_sha256_counts": {},
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        },
+        {
+          "argv_sha256": "6aaefeeeea6b4bc1cfda95331dc7380ad9e7863a5fe93bdbda0585b1bf707796",
+          "identity": {
+            "birth": 1607260,
+            "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+            "pgid": 740109,
+            "pid": 740442,
+            "ppid": 740110,
+            "session": 740109,
+            "state": "S"
+          },
+          "role": "OTHER_HASHED",
+          "rss_pages": 522110,
+          "runtime_paths": [],
+          "thread_states": {
+            "R": 1,
+            "S": 48
+          },
+          "thread_wait_channels": {
+            "0": 1,
+            "OTHER_HASHED": 1,
+            "do_epoll_wait": 1,
+            "futex_do_wait": 45,
+            "kfd_wait_on_events": 1
+          },
+          "threads": 49,
+          "unrecognized_wait_channel_sha256_counts": {
+            "5b6ddf07289b6a2d72eff060cd5cd7ed3ad3198070c7387fb510d1435a4793bd": 1
+          },
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        }
+      ],
+      "returned_TCP_listeners": [
+        {
+          "local": {
+            "address_sha256": "557c913d3aea219c4b41e2658ba0f6ed04e17e650cd641c6f3cc03f7a26eba29",
+            "host_role": "OTHER_HASHED",
+            "port": 36317
+          },
+          "pids": [
+            740442
+          ],
+          "remote": {
+            "address_sha256": "7e071fd9b023ed8f18458a73613a0834f6220bd5cc50357ba3493c6040a9ea8c",
+            "host_role": "ANY",
+            "port": 0
+          },
+          "state": "LISTEN",
+          "table": "tcp"
+        }
+      ],
+      "unit_main": {
+        "birth": 1606596,
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "pgid": 740109,
+        "pid": 740109,
+        "ppid": 1,
+        "session": 740109,
+        "state": "S"
+      }
+    },
+    "strix-2": {
+      "API31041_listener_in_returned_records": false,
+      "OTHER_HASHED_threads": 2,
+      "TCP_connections_to_dist_port": [
+        {
+          "local": {
+            "address_sha256": "93b33baa8263b97d28cfc3a4f351c6b93970666d463e06bd88640b6226bc44cb",
+            "host_role": "OTHER_HASHED",
+            "port": 46186
+          },
+          "pids": [
+            2515650
+          ],
+          "remote": {
+            "address_sha256": "9a1b8c71fdf9678f2fa6d42bddda3110f4c1be67c245f567f9f11d15ff21b722",
+            "host_role": "strix-3",
+            "port": 51041
+          },
+          "state": "ESTABLISHED",
+          "table": "tcp6"
+        }
+      ],
+      "UNAVAILABLE_EMPTY_threads": 0,
+      "argv_runtime_path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+      "process_count": 4,
+      "process_rows": [
+        {
+          "argv_sha256": "52d6151cfc5de931ce2341f2010a5fda2effe8946301376c466cf01b8763ab3c",
+          "identity": {
+            "birth": 5591933,
+            "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+            "pgid": 2515318,
+            "pid": 2515318,
+            "ppid": 1,
+            "session": 2515318,
+            "state": "S"
+          },
+          "role": "OTHER_HASHED",
+          "rss_pages": 614,
+          "runtime_paths": [],
+          "thread_states": {
+            "S": 1
+          },
+          "thread_wait_channels": {
+            "do_wait": 1
+          },
+          "threads": 1,
+          "unrecognized_wait_channel_sha256_counts": {},
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        },
+        {
+          "argv_sha256": "d416e46223aaffdc0ca0e85e2ed8e92a02ffc600fc5fc9e18ee5ea2210803188",
+          "identity": {
+            "birth": 5591933,
+            "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+            "pgid": 2515318,
+            "pid": 2515324,
+            "ppid": 2515318,
+            "session": 2515318,
+            "state": "S"
+          },
+          "role": "python3.13",
+          "rss_pages": 330335,
+          "runtime_paths": [
+            "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20"
+          ],
+          "thread_states": {
+            "S": 12
+          },
+          "thread_wait_channels": {
+            "OTHER_HASHED": 1,
+            "futex_do_wait": 9,
+            "kfd_wait_on_events": 2
+          },
+          "threads": 12,
+          "unrecognized_wait_channel_sha256_counts": {
+            "5b6ddf07289b6a2d72eff060cd5cd7ed3ad3198070c7387fb510d1435a4793bd": 1
+          },
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {
+            "--nnodes": 4,
+            "--node-rank": 2,
+            "--tp-size": 4,
+            "dist_init": {
+              "address_sha256": "04e19e4fea55d6e2201be0097f424dd75ed7809c6db10608f3ddaecad08f33f6",
+              "peer": "strix-3",
+              "port": 51041
+            }
+          }
+        },
+        {
+          "argv_sha256": "617e3bbb01496c2e2162da86748dbe7da20892ef915f8fc8abd0fd2fbb7e179f",
+          "identity": {
+            "birth": 5592607,
+            "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+            "pgid": 2515318,
+            "pid": 2515649,
+            "ppid": 2515324,
+            "session": 2515318,
+            "state": "S"
+          },
+          "role": "python3.13",
+          "rss_pages": 13863,
+          "runtime_paths": [],
+          "thread_states": {
+            "S": 1
+          },
+          "thread_wait_channels": {
+            "anon_pipe_read": 1
+          },
+          "threads": 1,
+          "unrecognized_wait_channel_sha256_counts": {},
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        },
+        {
+          "argv_sha256": "4a2aea051260a07b4d8edfe35df4b6e5236401def8d3f884cf1064600549f7a7",
+          "identity": {
+            "birth": 5592607,
+            "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+            "pgid": 2515318,
+            "pid": 2515650,
+            "ppid": 2515324,
+            "session": 2515318,
+            "state": "S"
+          },
+          "role": "OTHER_HASHED",
+          "rss_pages": 446599,
+          "runtime_paths": [],
+          "thread_states": {
+            "R": 1,
+            "S": 48
+          },
+          "thread_wait_channels": {
+            "0": 1,
+            "OTHER_HASHED": 1,
+            "do_epoll_wait": 1,
+            "futex_do_wait": 45,
+            "kfd_wait_on_events": 1
+          },
+          "threads": 49,
+          "unrecognized_wait_channel_sha256_counts": {
+            "5b6ddf07289b6a2d72eff060cd5cd7ed3ad3198070c7387fb510d1435a4793bd": 1
+          },
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        }
+      ],
+      "returned_TCP_listeners": [
+        {
+          "local": {
+            "address_sha256": "8309e3ebf00150f70001fa5ad08aff8f6a4fe5f426533e5aab14f12590ec83ec",
+            "host_role": "OTHER_HASHED",
+            "port": 43951
+          },
+          "pids": [
+            2515650
+          ],
+          "remote": {
+            "address_sha256": "7e071fd9b023ed8f18458a73613a0834f6220bd5cc50357ba3493c6040a9ea8c",
+            "host_role": "ANY",
+            "port": 0
+          },
+          "state": "LISTEN",
+          "table": "tcp"
+        }
+      ],
+      "unit_main": {
+        "birth": 5591933,
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "pgid": 2515318,
+        "pid": 2515318,
+        "ppid": 1,
+        "session": 2515318,
+        "state": "S"
+      }
+    },
+    "strix-3": {
+      "API31041_listener_in_returned_records": false,
+      "OTHER_HASHED_threads": 2,
+      "TCP_connections_to_dist_port": [
+        {
+          "local": {
+            "address_sha256": "9a1b8c71fdf9678f2fa6d42bddda3110f4c1be67c245f567f9f11d15ff21b722",
+            "host_role": "OTHER_HASHED",
+            "port": 45506
+          },
+          "pids": [
+            1151855
+          ],
+          "remote": {
+            "address_sha256": "9a1b8c71fdf9678f2fa6d42bddda3110f4c1be67c245f567f9f11d15ff21b722",
+            "host_role": "OTHER_HASHED",
+            "port": 51041
+          },
+          "state": "ESTABLISHED",
+          "table": "tcp6"
+        }
+      ],
+      "UNAVAILABLE_EMPTY_threads": 0,
+      "argv_runtime_path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+      "process_count": 5,
+      "process_rows": [
+        {
+          "argv_sha256": "8c16786f64ffe27f3fb623436dd5ac305acd07d51e95e2728ae37e68859fd448",
+          "identity": {
+            "birth": 2547827,
+            "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+            "pgid": 1151388,
+            "pid": 1151388,
+            "ppid": 1,
+            "session": 1151388,
+            "state": "S"
+          },
+          "role": "OTHER_HASHED",
+          "rss_pages": 567,
+          "runtime_paths": [],
+          "thread_states": {
+            "S": 1
+          },
+          "thread_wait_channels": {
+            "do_wait": 1
+          },
+          "threads": 1,
+          "unrecognized_wait_channel_sha256_counts": {},
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        },
+        {
+          "argv_sha256": "7f0b3c45f23b4cf5c8272d148400536b211926aad48d2c27b7e7a7d6165280b9",
+          "identity": {
+            "birth": 2547827,
+            "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+            "pgid": 1151388,
+            "pid": 1151389,
+            "ppid": 1151388,
+            "session": 1151388,
+            "state": "S"
+          },
+          "role": "python3.13",
+          "rss_pages": 474747,
+          "runtime_paths": [
+            "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20"
+          ],
+          "thread_states": {
+            "S": 47
+          },
+          "thread_wait_channels": {
+            "OTHER_HASHED": 1,
+            "do_epoll_wait": 3,
+            "futex_do_wait": 41,
+            "kfd_wait_on_events": 2
+          },
+          "threads": 47,
+          "unrecognized_wait_channel_sha256_counts": {
+            "5b6ddf07289b6a2d72eff060cd5cd7ed3ad3198070c7387fb510d1435a4793bd": 1
+          },
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {
+            "--nnodes": 4,
+            "--node-rank": 0,
+            "--tp-size": 4,
+            "dist_init": {
+              "address_sha256": "04e19e4fea55d6e2201be0097f424dd75ed7809c6db10608f3ddaecad08f33f6",
+              "peer": "OTHER_HASHED",
+              "port": 51041
+            }
+          }
+        },
+        {
+          "argv_sha256": "617e3bbb01496c2e2162da86748dbe7da20892ef915f8fc8abd0fd2fbb7e179f",
+          "identity": {
+            "birth": 2548789,
+            "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+            "pgid": 1151388,
+            "pid": 1151854,
+            "ppid": 1151389,
+            "session": 1151388,
+            "state": "S"
+          },
+          "role": "python3.13",
+          "rss_pages": 17352,
+          "runtime_paths": [],
+          "thread_states": {
+            "S": 1
+          },
+          "thread_wait_channels": {
+            "anon_pipe_read": 1
+          },
+          "threads": 1,
+          "unrecognized_wait_channel_sha256_counts": {},
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        },
+        {
+          "argv_sha256": "6f68b1911dea48d8f912041b1aaa739c49c427d7927b7da98b235e8e92294d0d",
+          "identity": {
+            "birth": 2548789,
+            "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+            "pgid": 1151388,
+            "pid": 1151855,
+            "ppid": 1151389,
+            "session": 1151388,
+            "state": "R"
+          },
+          "role": "OTHER_HASHED",
+          "rss_pages": 475914,
+          "runtime_paths": [],
+          "thread_states": {
+            "R": 1,
+            "S": 49
+          },
+          "thread_wait_channels": {
+            "0": 1,
+            "do_epoll_wait": 4,
+            "futex_do_wait": 43,
+            "kfd_wait_on_events": 2
+          },
+          "threads": 50,
+          "unrecognized_wait_channel_sha256_counts": {},
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        },
+        {
+          "argv_sha256": "dda35ff6aee95dadb10c81115983229d00bb15a30dd48927a615af0a58bc1ee9",
+          "identity": {
+            "birth": 2549242,
+            "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+            "pgid": 1151388,
+            "pid": 1152061,
+            "ppid": 1151389,
+            "session": 1151388,
+            "state": "S"
+          },
+          "role": "OTHER_HASHED",
+          "rss_pages": 438909,
+          "runtime_paths": [],
+          "thread_states": {
+            "S": 15
+          },
+          "thread_wait_channels": {
+            "OTHER_HASHED": 1,
+            "do_epoll_wait": 3,
+            "futex_do_wait": 9,
+            "kfd_wait_on_events": 2
+          },
+          "threads": 15,
+          "unrecognized_wait_channel_sha256_counts": {
+            "5b6ddf07289b6a2d72eff060cd5cd7ed3ad3198070c7387fb510d1435a4793bd": 1
+          },
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        }
+      ],
+      "returned_TCP_listeners": [
+        {
+          "local": {
+            "address_sha256": "84e0c0eafaa95a34c293f278ac52e45ce537bab5e752a00e6959a13ae103b65a",
+            "host_role": "ANY",
+            "port": 51041
+          },
+          "pids": [
+            1151855
+          ],
+          "remote": {
+            "address_sha256": "84e0c0eafaa95a34c293f278ac52e45ce537bab5e752a00e6959a13ae103b65a",
+            "host_role": "ANY",
+            "port": 0
+          },
+          "state": "LISTEN",
+          "table": "tcp6"
+        }
+      ],
+      "unit_main": {
+        "birth": 2547827,
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "pgid": 1151388,
+        "pid": 1151388,
+        "ppid": 1,
+        "session": 1151388,
+        "state": "S"
+      }
+    },
+    "strix-4": {
+      "API31041_listener_in_returned_records": false,
+      "OTHER_HASHED_threads": 2,
+      "TCP_connections_to_dist_port": [
+        {
+          "local": {
+            "address_sha256": "6ab9833641aa62568ee50f139aaca72a5efbe3e5fe90bb6c3c167733a3e6f1a7",
+            "host_role": "OTHER_HASHED",
+            "port": 57826
+          },
+          "pids": [
+            691300
+          ],
+          "remote": {
+            "address_sha256": "9a1b8c71fdf9678f2fa6d42bddda3110f4c1be67c245f567f9f11d15ff21b722",
+            "host_role": "OTHER_HASHED",
+            "port": 51041
+          },
+          "state": "ESTABLISHED",
+          "table": "tcp6"
+        }
+      ],
+      "UNAVAILABLE_EMPTY_threads": 0,
+      "argv_runtime_path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+      "process_count": 4,
+      "process_rows": [
+        {
+          "argv_sha256": "a157d7dd193f843671a04b15ae471e195bbd4dd43edd0e2e67d19c1f02565646",
+          "identity": {
+            "birth": 1433216,
+            "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+            "pgid": 690808,
+            "pid": 690808,
+            "ppid": 1,
+            "session": 690808,
+            "state": "S"
+          },
+          "role": "OTHER_HASHED",
+          "rss_pages": 615,
+          "runtime_paths": [],
+          "thread_states": {
+            "S": 1
+          },
+          "thread_wait_channels": {
+            "do_wait": 1
+          },
+          "threads": 1,
+          "unrecognized_wait_channel_sha256_counts": {},
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        },
+        {
+          "argv_sha256": "c584ef421ed730edf4187eb59a80ba5b05698d221b061865b96709f10b6196b8",
+          "identity": {
+            "birth": 1433216,
+            "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+            "pgid": 690808,
+            "pid": 690809,
+            "ppid": 690808,
+            "session": 690808,
+            "state": "S"
+          },
+          "role": "python3.13",
+          "rss_pages": 356223,
+          "runtime_paths": [
+            "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20"
+          ],
+          "thread_states": {
+            "S": 12
+          },
+          "thread_wait_channels": {
+            "OTHER_HASHED": 1,
+            "futex_do_wait": 9,
+            "kfd_wait_on_events": 2
+          },
+          "threads": 12,
+          "unrecognized_wait_channel_sha256_counts": {
+            "5b6ddf07289b6a2d72eff060cd5cd7ed3ad3198070c7387fb510d1435a4793bd": 1
+          },
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {
+            "--nnodes": 4,
+            "--node-rank": 1,
+            "--tp-size": 4,
+            "dist_init": {
+              "address_sha256": "04e19e4fea55d6e2201be0097f424dd75ed7809c6db10608f3ddaecad08f33f6",
+              "peer": "OTHER_HASHED",
+              "port": 51041
+            }
+          }
+        },
+        {
+          "argv_sha256": "617e3bbb01496c2e2162da86748dbe7da20892ef915f8fc8abd0fd2fbb7e179f",
+          "identity": {
+            "birth": 1434190,
+            "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+            "pgid": 690808,
+            "pid": 691299,
+            "ppid": 690809,
+            "session": 690808,
+            "state": "S"
+          },
+          "role": "python3.13",
+          "rss_pages": 19035,
+          "runtime_paths": [],
+          "thread_states": {
+            "S": 1
+          },
+          "thread_wait_channels": {
+            "anon_pipe_read": 1
+          },
+          "threads": 1,
+          "unrecognized_wait_channel_sha256_counts": {},
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        },
+        {
+          "argv_sha256": "d13dc55eb8e4cd2b003a0b1b1e2103b9c6e03f747dea08ee2690af80165c25d1",
+          "identity": {
+            "birth": 1434190,
+            "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+            "pgid": 690808,
+            "pid": 691300,
+            "ppid": 690809,
+            "session": 690808,
+            "state": "S"
+          },
+          "role": "OTHER_HASHED",
+          "rss_pages": 490576,
+          "runtime_paths": [],
+          "thread_states": {
+            "R": 1,
+            "S": 48
+          },
+          "thread_wait_channels": {
+            "0": 1,
+            "OTHER_HASHED": 1,
+            "do_epoll_wait": 1,
+            "futex_do_wait": 45,
+            "kfd_wait_on_events": 1
+          },
+          "threads": 49,
+          "unrecognized_wait_channel_sha256_counts": {
+            "5b6ddf07289b6a2d72eff060cd5cd7ed3ad3198070c7387fb510d1435a4793bd": 1
+          },
+          "wait_channel_scope": "Kernel wait label snapshot only; empty values marked unavailable, unrecognized labels hashed; no causal assignment",
+          "whitelisted_topology_args": {}
+        }
+      ],
+      "returned_TCP_listeners": [
+        {
+          "local": {
+            "address_sha256": "b1c42b4a6d651600de5a1d715ae623e862332922561e823f53b953e62d79f9d3",
+            "host_role": "OTHER_HASHED",
+            "port": 36357
+          },
+          "pids": [
+            691300
+          ],
+          "remote": {
+            "address_sha256": "7e071fd9b023ed8f18458a73613a0834f6220bd5cc50357ba3493c6040a9ea8c",
+            "host_role": "ANY",
+            "port": 0
+          },
+          "state": "LISTEN",
+          "table": "tcp"
+        }
+      ],
+      "unit_main": {
+        "birth": 1433216,
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "pgid": 690808,
+        "pid": 690808,
+        "ppid": 1,
+        "session": 690808,
+        "state": "S"
+      }
+    }
+  },
+  "preserved_v12_audit_sha256": "bbbeb32623c7222d2d36081a51caebeca619cfa3700ab031581e162584d29307",
+  "production_health_PASS": false,
+  "production_runtime_loaded_attestation": false,
+  "remote_aggregate_zero_exports": 4,
+  "result_sha256": "3c693d070c1e6a41cd0c51dfeeaebefb5ab417fd8a20feac5173d1b9adf8cfb2",
+  "root_reported_completion": {
+    "authority": "Explicit parent completion message",
+    "exit": 0,
+    "session": 40412
+  },
+  "schema": "GLM53_STARTUP_V13_PREFILL_REVIEW_V1",
+  "source_citations": {
+    "main": {
+      "last_line": 109,
+      "line": 98,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-startup-v13.py",
+      "sha256": "1012f070df3461c60a14e2c6022de86800104a0ff143dddbff4717efe20214ba"
+    },
+    "node": {
+      "last_line": 97,
+      "line": 83,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-startup-v13.py",
+      "sha256": "b724b794590b734093dba696f9234398f9535c77e6159f53da8202c73e2ff092"
+    },
+    "query": {
+      "last_line": 82,
+      "line": 22,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-startup-v13.py",
+      "sha256": "8459ef35d19ec665cce0d7ee2b5b41632aff01f817ba653fbdbf374976ad4fa0"
+    }
+  },
+  "source_pin": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-startup-v13.py",
+    "sha256": "ba8e45da2614b889c42b85f627ce5e78ae0aeca3596974767207c6b88832a9fa"
+  },
+  "source_script_sha256": "8a1bd468d2518f8a83a521fa70b2d8bb98197e70fdb1fb110a936658f9b9f925",
+  "status": "AUDITED_READONLY_METADATA_NO_PRODUCTION_HEALTH_OR_CAUSE",
+  "this_audit": {
+    "GPU_initialized": false,
+    "live_calls": false,
+    "services_or_signals": false
+  }
+}
