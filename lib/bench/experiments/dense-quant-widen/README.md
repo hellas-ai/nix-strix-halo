@@ -49,3 +49,17 @@ This proposal applies to non-prequantized BF16 input; fused prequantized
 callers would keep their existing path. It makes no model, physical DRAM,
 roofline, achieved occupancy or unconditional speed claim. Existing serial
 control policy and original thresholds would remain the later model gate.
+`offline.py` compiles both quantizers with the pinned ixij `sglang-python`, an
+explicit gfx1151/wave32 target, BLOCK128/one warp/one stage, and trapped GPU
+initialization/device/driver selection. The saved compile is
+`G/codex/dense-quant-widen-offline-v1` (result SHA
+`2fdbe7a6111a5e32cd2ac7153ec0da263b3cffc32596345c15b84c4aec403e93`).
+Original→candidate code1596→1604B, VALU bundles192→196, SALU70→64
+(delay48→41), VGPR19→19, SGPR19→18, compiler static occupancy16→16.
+Both have zero shared/LDS/spills/scratch. Reduction and division opcode counts
+are unchanged; the output store widens b32→b64. The carry uses integer
+sign-extract, packed add/XOR/shift and raw integer stores; no new half arithmetic
+is emitted. Quantization itself has no static speedup claim. The proposed gain
+is removing repeated X conversion in WMMA, subject to the complete captured
+pipeline measurement and exact native gates. These counts do not establish
+executed cycles, achieved occupancy, native bit identity or physical traffic.
