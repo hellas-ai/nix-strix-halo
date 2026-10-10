@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "GPU_initialized": false,
+    "cpu_tests": 10,
+    "live_calls": false,
+    "python_executable": "/etc/profiles/per-user/grw/bin/python3",
+    "returncode": 0,
+    "stderr_sha256": "60e291d5e85029a70ef915e595c7b96f6fda1c75b55125b52a054dde491bbc91",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test_file": "lib/bench/fp8-route-transpose-wrapper/test-audit-serial-v3-recovery.py",
+    "test_sha256": "3c938177b493766f08f8493f05660173bcb7074dc8e8d43d5d314885ad5b12d5"
+  },
+  "final_audit": {
+    "B3_support_source_files": 42,
+    "local_pairs": 23,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/production-after-serial-v3-prefill-final-v1.json",
+    "prior_invalid_serial_pinned_files": 441,
+    "remote_query_pairs": 8,
+    "saved_files": 279,
+    "sha256": "ec3076a1257be554f75506bdfc1997c9f9078b91cd04e5f9f23d4ef9593a7ef1",
+    "worker_aggregates": 6
+  },
+  "fleet_exclusive": false,
+  "health_PASS": false,
+  "idle_failure_evidence": {
+    "all_error_sha256": "4223a4d05de45a7f692465a8a75ba1f6dfd0cbad7c632f55025f909cc8a92f4b",
+    "cause_assigned": false,
+    "counter_zero_proven": false,
+    "error_type": "URLError",
+    "records": 120
+  },
+  "independent_root_final": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/production-after-serial-v3-recovery-root-final-v1.json",
+    "same_inventory_snapshots_checks_failures": true,
+    "sha256": "354066ef86ff747e9f14c7be7449a22663ba62fb864756f1d1f5827c67f6a0cd"
+  },
+  "limits": [
+    "Active saved systemd units do not prove healthy inference",
+    "Immutable B3 support attestation does not attest production runtime",
+    "No new model requests, signals, service actions, GPU initialization, or completed-run edits"
+  ],
+  "numerical_pass": false,
+  "performance_pass": false,
+  "preliminary_source_only_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/production-after-serial-v3-prefill-source-review-v1.json",
+    "scope": "Unchanged; no final recovery assertion",
+    "sha256": "1b5c69547310c252d7236b4b0b2af027bb7e16ae98f18bcaf51902cf7dfeac4a"
+  },
+  "production_restored": false,
+  "root_observed_completion": {
+    "authority": "Explicit parent message; no live scan",
+    "exit": 1,
+    "session": 63466
+  },
+  "runtime_attested": false,
+  "schema": "GLM53_PRODUCTION_AFTER_SERIAL_V3_PREFILL_QUALIFICATION_V1",
+  "source": {
+    "campaign_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-audit-production-after-serial-v3-recovery-v1.py",
+    "campaign_copy_sha256": "3aae9543c2427152d35cbfd45f4824314026facdc7c0622dfc3ac542b8b54b59",
+    "repo_relative": "lib/bench/fp8-route-transpose-wrapper/audit-serial-v3-recovery.py",
+    "sha256": "3aae9543c2427152d35cbfd45f4824314026facdc7c0622dfc3ac542b8b54b59"
+  },
+  "status": "PASS_SOURCE_SAVED_AUDIT_AND_CPU_CHECKS_RECOVERY_FAILED"
+}
