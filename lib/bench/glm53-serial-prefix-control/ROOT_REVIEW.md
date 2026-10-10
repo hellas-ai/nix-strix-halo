@@ -89,3 +89,12 @@ snapshots, stable boots/benign drop-ins and99 absence pass. The private41-source
 bundle retains its exact inventory with no generated cache. V2 remains
 preserved and invalid despite successful restoration; the metadata contract
 must be corrected and independently qualified in a fresh bundle.
+
+The [independent v2 saved audit](results/serial-control-v2-vk-independent-final-audit.json),
+SHA256 `e56f97a3428bd7e79e74dc1bf121038fee72a53e7681e6eff3e2d7758d9c8083`,
+rechecks all408 saved files, the exact41-source freeze, all59 local cleanup
+pairs and24 remote certificates, and all16 typed configuration frames. It
+independently reproduces the startup schema failure from the installed pure
+producer functions. Boots and drop-ins stayed stable; service PID/births
+changed through the owned restart and restored production passed exact42,
+stop and strict idle. This saved audit supplies no numerical qualification.

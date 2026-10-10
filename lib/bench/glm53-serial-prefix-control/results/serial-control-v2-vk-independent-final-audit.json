@@ -1,0 +1,1901 @@
+{
+  "C4_qualified": false,
+  "NEXTN_qualified": false,
+  "PM4_backend_attested": false,
+  "actual_source_attestation": {
+    "PM4_backend_attested": false,
+    "checker_sha256": "71289ee437e9cfa1c1f13f553d624472c275ea2816c3c72b6173aec3b2b78e1f",
+    "installed_cpu_receipt_sha256": "250bdc404811b07ebd0c207e46494a9bb99374759e01e8e701e16f9c2bc098a6",
+    "manifest_sha256": "f85f2f6b0d83bf572131f64b8796ed10e95340ba00ba8f3c64899619145ee288",
+    "root_review_receipt_sha256": "1faa6e83dee45fbf23684134d02b50672f4b93501901955327217ce0118e61da",
+    "runtime": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20",
+    "runtime_source_inventory": {
+      "srt/distributed/parallel_state.py": "e6841d98a48cce6e211527fdc3b905dcd00f5aaf6b35be8b73a7e7b5417bc7b0",
+      "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+      "srt/managers/glm53_prefill_geometry_trace.py": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d",
+      "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+      "srt/managers/scheduler.py": "086b32124457eaf0d357b8e592e8602770dcf42d6a08641d82e38679d10ae0ea",
+      "srt/managers/scheduler_components/batch_result_processor.py": "7d7e18962fbb52508d9e44bcb7c27f7dfbdfd2209d51ca9b5ccc73c820e01307",
+      "srt/managers/scheduler_components/request_receiver.py": "245bbca67d02b18b334a2ddd6f2c2d21a0dd4cd57d86d7082e612fa026b8fa8a",
+      "srt/managers/tp_worker.py": "bbeea9cc0ee8be7927496cd3f8fd8e3ee47aa7f305a8ab4a960bc710ddbc4c7e",
+      "srt/managers/utils.py": "1efac9c70fc03a4c6a6af054bbbcd21ef22f9384be6665673dd4be73b5ee3091",
+      "srt/mem_cache/mamba_radix_cache.py": "fe0e157f56deb12deef6ee5b926f2b6391fd59b6739058b5b4d71e05aa80f7d1",
+      "srt/mem_cache/memory_pool.py": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+      "srt/model_executor/forward_batch_info.py": "9029c42bcac8e16d342a43a7fa59258544200e353fdb833958ed64d87554eb7d",
+      "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+      "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+      "srt/sampling/sampling_batch_info.py": "0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d"
+    },
+    "serve": "/nix/store/i03zhxwxvbdd45g3hmvpdmy61q1wkh2s-glm53-serve",
+    "source_binary_correspondence": {
+      "rebuilt_ELF_byte_identity": false,
+      "rebuilt_MSAR_host_and_gfx1151_text_and_rodata_identity": true,
+      "receipt_sha256": "e1543115c08c1f8ece76331aaeff9d5597989d59712e20f0b7663ac4a107bca5",
+      "scope": "Exact installed Python source and scoped compiled text/rodata correspondence; no execution or numerical qualification",
+      "status": "PASS_COMPLETE_SOURCE_CORRESPONDENCE"
+    },
+    "whole_build_revision_claim": false
+  },
+  "aggregate_cleanup": {
+    "anchor_reservation_claim": "NOT_ASSERTED",
+    "controller_birth_identity_checked": true,
+    "controller_owner_sha256": "4d1c7bd8e6409c9d92683593387a633556a98c406f57ef66537568c73ec93f18",
+    "remaining_owned_descendants": [],
+    "scope": "aggregate prior birth identities and this controllers adopted children",
+    "status": "PASS"
+  },
+  "analysis_source_sha256": "f461247d2d4385cf29120033d6493b3735539a8256f17aaec28df21f6f948269",
+  "assessment_present": false,
+  "collection_started": false,
+  "controller_owner_sha256": "4d1c7bd8e6409c9d92683593387a633556a98c406f57ef66537568c73ec93f18",
+  "fleet_exclusive": false,
+  "frozen": {
+    "exact41_plus_manifest": true,
+    "files": {
+      "bridge/src/lib/bench/glm53-forced-reference-arm-v2.py": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+      "bridge/src/lib/bench/glm53-generated-prefix-check.py": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a",
+      "bridge/src/lib/bench/glm53-indexer-boundary-smoke.py": "5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef",
+      "bridge/src/lib/bench/glm53-numeric-control-arm.py": "c425ae73f7d7ace735ed71707db4ac923d85009dc00c2cb476774ef7cad11382",
+      "bridge/src/lib/bench/glm53-quality-arm.py": "2e3e18967151a820e8088d6e9f88ea3d5a65b9d0fa187790ce02bd4c24d4c59d",
+      "bridge/src/pkgs/sglang/glm53/tests/spec-graph-http-smoke.py": "5023660f3a1b381466a041b7cf0a1390bca23b69c1ee9d43003f711a4e0644ee",
+      "checker.py": "71289ee437e9cfa1c1f13f553d624472c275ea2816c3c72b6173aec3b2b78e1f",
+      "expected-env.json": "446e257ba84e03461b5fbab3f5218383b09a365df231be65446e42c4f5117473",
+      "guards/CLUSTER_NOTES.md": "cfb0d950a5f3d795f110a1a16f4a16916e540524153618bf587d8c942cf261fa",
+      "guards/glm_arm.sh": "6c3b3f8275425f7e054c8e07f57fec9f094fe5a8bef03c6d40cfebd13756c0da",
+      "guards/glm_rank.sh": "117978949a886efa85adc25e3ddee8143db9feb58d57fca4c995d4e19027019c",
+      "installed_cpu_receipt.json": "250bdc404811b07ebd0c207e46494a9bb99374759e01e8e701e16f9c2bc098a6",
+      "launcher-provenance.json": "7e61f030d2930e4f3bc2ab5ef46fd947d4e20c18071de29f99d86b31e878f749",
+      "plan.json": "25b6ecc6e4997f735805ec7d092411fcfe6ed994c6518a36bb1a4d1c00ed5e9b",
+      "root_review_receipt.json": "1faa6e83dee45fbf23684134d02b50672f4b93501901955327217ce0118e61da",
+      "snapshot.py": "b12329c5f8716eb7027f2ec5064dc5958577e5908b74569b460481171bae4a35",
+      "source_binary_correspondence.json": "e1543115c08c1f8ece76331aaeff9d5597989d59712e20f0b7663ac4a107bca5",
+      "src/ADAPTER.md": "740a7b25c2b0ce9b9844c638e934da5fc92f235e24f3d714351d7a4b74a62403",
+      "src/README.md": "7c1896a79e83698573a8922aedf96d9e1a3a168d571b33a53cc210358e8ae6a9",
+      "src/driver.py": "079b171203de4ee9b03e74b0a38faeb0e727f2465024e86d535d3e1d3291bb9a",
+      "src/geometry.py": "ec344294d5fad9be7fa90df6cde1b4159ec193e645a94d6047a66206f1567303",
+      "src/lib/bench/glm53-forced-reference-arm-v2.py": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+      "src/lib/bench/glm53-generated-prefix-check.py": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a",
+      "src/lib/bench/glm53-indexer-boundary-smoke.py": "5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef",
+      "src/lib/bench/glm53-numeric-control-arm.py": "c425ae73f7d7ace735ed71707db4ac923d85009dc00c2cb476774ef7cad11382",
+      "src/lib/bench/glm53-quality-arm.py": "2e3e18967151a820e8088d6e9f88ea3d5a65b9d0fa187790ce02bd4c24d4c59d",
+      "src/node-query.py": "4fa5adbdaccb64de9e9dd5000ef4a07eea66345d71eda76ea366600badcad0c6",
+      "src/owned.py": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7",
+      "src/ownership.py": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4",
+      "src/parent.py": "eed0c80a9185caf6e949c0530d13bdd9e43922b0df49f8becb3ade47f30a327a",
+      "src/pkgs/sglang/glm53/tests/spec-graph-http-smoke.py": "5023660f3a1b381466a041b7cf0a1390bca23b69c1ee9d43003f711a4e0644ee",
+      "src/prepare-adapter.py": "b82557dc528728aae1353eed32be071f831a517beb7e9db4925b185fc394c7d7",
+      "src/qualify-adapter.py": "9fa09b5ff4e6f2f9b43fe5c5483fcad837d6a876f4b03e88c50c14996d390727",
+      "src/test-adapter.py": "59442aba2fd8e1ba78b8a8a84d60028cda0c1e4105ae96cc5348fe5e93c9d54b",
+      "src/test-driver.py": "a16c2f9b13ebd2b0de1419742e98a7c51a60fe86fe6abeaacb86167115a554ea",
+      "src/test-geometry.py": "5859bbae2b8ac28a79b64a777b4a32b9b9a53821ceeb3743cf4361bb3b69dc08",
+      "src/test-parent.py": "74a688cc2daf0e8c6f5712591867d1b83ab8b55725f83b32a05e2a9a3629d215",
+      "src/test-wire-two-hop.py": "58c379ace93bbcc053a7e2516ab800940192b762e3024a8635f47be6fd9b26b7",
+      "src/transport.py": "f15ea71aa275d5e3075a1b7db725683f6bd3dcccf9c803386e9c132bd13b58e8",
+      "src/wire.py": "75166b0209c0d603d516329cab1cece95e338f525176a84ee196b06c61428880",
+      "trace_source_receipt.json": "155d85b0c4419efcbdd4f00f91e7b8874276c7a4ba59691817e22146db85e717"
+    },
+    "manifest_sha256": "f85f2f6b0d83bf572131f64b8796ed10e95340ba00ba8f3c64899619145ee288",
+    "no_caches": true,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v2",
+    "plan_sha256": "25b6ecc6e4997f735805ec7d092411fcfe6ed994c6518a36bb1a4d1c00ed5e9b",
+    "source_pins_unchanged": true
+  },
+  "health": {
+    "after": {
+      "strix-1": {
+        "active": true,
+        "birth": 1313946,
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "dropins": [
+          {
+            "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+            "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+          }
+        ],
+        "pid": 614253
+      },
+      "strix-2": {
+        "active": true,
+        "birth": 5299282,
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "dropins": [
+          {
+            "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+            "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+          }
+        ],
+        "pid": 2374786
+      },
+      "strix-3": {
+        "active": true,
+        "birth": 2255177,
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "dropins": [
+          {
+            "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+            "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+          }
+        ],
+        "pid": 1021765
+      },
+      "strix-4": {
+        "active": true,
+        "birth": 1140566,
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "dropins": [
+          {
+            "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+            "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+          }
+        ],
+        "pid": 560614
+      }
+    },
+    "all_four_active": true,
+    "before": {
+      "strix-1": {
+        "active": true,
+        "birth": 1175089,
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "dropins": [
+          {
+            "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+            "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+          }
+        ],
+        "pid": 554641
+      },
+      "strix-2": {
+        "active": true,
+        "birth": 5160425,
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "dropins": [
+          {
+            "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+            "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+          }
+        ],
+        "pid": 2315235
+      },
+      "strix-3": {
+        "active": true,
+        "birth": 2116319,
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "dropins": [
+          {
+            "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+            "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+          }
+        ],
+        "pid": 960050
+      },
+      "strix-4": {
+        "active": true,
+        "birth": 1001710,
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "dropins": [
+          {
+            "path": "/run/systemd/system/glm53-serve.service.d/50-path.conf",
+            "sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a"
+          }
+        ],
+        "pid": 498673
+      }
+    },
+    "boots_and_exact_benign50_stable": true,
+    "initial_final_strict_seven_key_idle": true,
+    "no99": true,
+    "ready_and_independent_chat42_stop": true,
+    "service_PID_births_changed_after_owned_restart": true
+  },
+  "inherited_EX": {
+    "device": 41,
+    "inherited_fd": 3,
+    "inode": 114051952,
+    "same_open_description_EX": true,
+    "separate_shared_and_exclusive_opens_blocked": true
+  },
+  "limitations": [
+    "All16 typed node frames passed, but aggregate loaded-configuration completion failed at startup metadata; this is an invalid control rather than numerical FAIL.",
+    "No ordinary/forced collection or assessment/traces exist; no numerical conclusion is available.",
+    "CPU reproduction uses synthetic startup durations solely to reproduce schema/hash, not measured server startup timing.",
+    "Exact source correspondence is scoped to the existing reviewed package; no new build, live execution or global compute-equivalence claim.",
+    "Restoration changes service PID/birth; stable boots and exact50/no99 plus active/chat/idle are the saved health conclusion.",
+    "Lease and receipts attest owned work/cleanup; they do not establish fleet exclusivity."
+  ],
+  "local_owner_cleanup_pairs": [
+    {
+      "argv_sha256": "317d3d6b80d95d8b4d11e5ed0fdae9ac74d0f595bd6b14a909c70aca468f28ed",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310934,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930554,
+        "pid": 2930554,
+        "ppid": 2930194,
+        "session": 2930554,
+        "state": "R"
+      },
+      "owner_sha256": "11008ff0059c7fbf5642804cfdaef9e927f4936ef1e744e64f454b1f89eba503",
+      "stem": "candidate-install-start"
+    },
+    {
+      "argv_sha256": "241e0a6bef2c3f477b0b0c83b14941f8bd25e61bdd1bcb5b93338eb4cbd834c7",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329627,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949692,
+        "pid": 2949692,
+        "ppid": 2949370,
+        "session": 2949692,
+        "state": "R"
+      },
+      "owner_sha256": "491bd61eca767c2e6f30c3abd26878b7446c9c1325bfd101cb1888e11df32437",
+      "stem": "configuration-strix-1-1643296274099473"
+    },
+    {
+      "argv_sha256": "2b70ca15312cf064296cf3fcc1062d63d2acb61169a8fa130fbbae758fb9301a",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329678,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949769,
+        "pid": 2949769,
+        "ppid": 2949370,
+        "session": 2949769,
+        "state": "R"
+      },
+      "owner_sha256": "45d297fc8fb52699ed5bf275484c1ba2658bd7da8d75528c70e229706f6fed2c",
+      "stem": "configuration-strix-1-1643296274099473.launch-stop-1643296785124405"
+    },
+    {
+      "argv_sha256": "8e9ecafab244632cc9eab9486cae9263492aa0e29fa0d107442a4d03e33fd80e",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329527,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949614,
+        "pid": 2949614,
+        "ppid": 2949370,
+        "session": 2949614,
+        "state": "R"
+      },
+      "owner_sha256": "706953202b3f3edb4fc1b01bf6fd03b4b8e93aedda09dbe06f2961264d318ae5",
+      "stem": "configuration-strix-2-1643295276099123"
+    },
+    {
+      "argv_sha256": "2da8f41757751fbdf3c98e55f89b835f12c68ff56bd8b22d5fcae1b7dfbe655a",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329577,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949668,
+        "pid": 2949668,
+        "ppid": 2949370,
+        "session": 2949668,
+        "state": "R"
+      },
+      "owner_sha256": "63f5d22e969a5ab4eb451a13826d0c04ab2f7e878bfb764c903b60842fb783c9",
+      "stem": "configuration-strix-2-1643295276099123.launch-stop-1643295778941308"
+    },
+    {
+      "argv_sha256": "ab512f292f0d6f9dc2784400ba59cec2fb89a2f6e4a51d492218433e54004a19",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329286,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949377,
+        "pid": 2949377,
+        "ppid": 2949370,
+        "session": 2949377,
+        "state": "R"
+      },
+      "owner_sha256": "d6d83c3df818fe2ef935d8c3a09ce5259d5fac8b48fba16ec29768e351530c52",
+      "stem": "configuration-strix-3-1643292863457260"
+    },
+    {
+      "argv_sha256": "00eff19562220191e82d6e27955d24a53500bdb2ffd743c19ae4bef2d046306b",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329345,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949449,
+        "pid": 2949449,
+        "ppid": 2949370,
+        "session": 2949449,
+        "state": "R"
+      },
+      "owner_sha256": "f2d33d8b15acb4b71877198e3f0084565763394b39f07a4d69e7aa4abe3a1563",
+      "stem": "configuration-strix-3-1643292863457260.launch-stop-1643293452633325"
+    },
+    {
+      "argv_sha256": "b61dbeba6ac8becac341c1164dcb46c5f031bd3dc0c9fca572c4550b227e4709",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329403,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949483,
+        "pid": 2949483,
+        "ppid": 2949370,
+        "session": 2949483,
+        "state": "R"
+      },
+      "owner_sha256": "274fc11d87acc36d72f237bb069c2eb07674e44472d9841adcd06d3063a050c8",
+      "stem": "configuration-strix-4-1643294028754671"
+    },
+    {
+      "argv_sha256": "a64650bf72c864d12897875e95266fa97f133356f985c9b0dd2df83756491b01",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329461,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949558,
+        "pid": 2949558,
+        "ppid": 2949370,
+        "session": 2949558,
+        "state": "R"
+      },
+      "owner_sha256": "c956727e89ffe09d99903644c3f00d61ecf0aabd2799e9b54c272f45fbeeaf1c",
+      "stem": "configuration-strix-4-1643294028754671.launch-stop-1643294613653905"
+    },
+    {
+      "argv_sha256": "9c5f6dbf24e9181342bfd6aa547c4cabbc97abb3dd7a1aaf02a9894572ab1578",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330900,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950976,
+        "pid": 2950976,
+        "ppid": 2949370,
+        "session": 2950976,
+        "state": "R"
+      },
+      "owner_sha256": "720aeb028a7882872f3f1988e4110478cf1bd8c854812f2f32a9eb6dba2df90f",
+      "stem": "flags-strix-1-1643309000371488"
+    },
+    {
+      "argv_sha256": "a7c985dfe8b4cd4b6bafbbfa779980e8cb2cbb0c554f8a78a34cd261fa93a71b",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330954,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2951050,
+        "pid": 2951050,
+        "ppid": 2949370,
+        "session": 2951050,
+        "state": "R"
+      },
+      "owner_sha256": "47a9e41c9e75df61100c7815e0f3c7b4327087a6f741337445038c800ab3c661",
+      "stem": "flags-strix-1-1643309000371488.launch-stop-1643309546642905"
+    },
+    {
+      "argv_sha256": "907f0ed91dbd43d359e2e9aaca62afb21e5af78f17e313b12aca368ef60146c7",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330687,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950767,
+        "pid": 2950767,
+        "ppid": 2949370,
+        "session": 2950767,
+        "state": "R"
+      },
+      "owner_sha256": "557fcae2643243c0e86f47ebcac8b3f2e4ff5c47019956d1a21a1a0bd05899fd",
+      "stem": "flags-strix-2-1643306874042566"
+    },
+    {
+      "argv_sha256": "2059b2e7c4832178714d33a0b7e5ed7926da888332388a75da6f9f29e29f0846",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330742,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950843,
+        "pid": 2950843,
+        "ppid": 2949370,
+        "session": 2950843,
+        "state": "R"
+      },
+      "owner_sha256": "86c57bd5c4ca8bc8090e65eef21d209d84897b5e22b36391d434dd26fdcb6ca9",
+      "stem": "flags-strix-2-1643306874042566.launch-stop-1643307429390355"
+    },
+    {
+      "argv_sha256": "ce163c0f9dc61af51e2bdc3f63ead6042f6d75f23bb39a26c6efdb333589755d",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330198,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950274,
+        "pid": 2950274,
+        "ppid": 2949370,
+        "session": 2950274,
+        "state": "R"
+      },
+      "owner_sha256": "7863b9c2c822e611cfa1577184d06f23a34efb508feaa0b5c88037bcd547697d",
+      "stem": "flags-strix-3-1643301977091367"
+    },
+    {
+      "argv_sha256": "31d51cd614b18b5aa1c91ac500a1305388fabaacde1bae6aad666ea630306a9e",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330254,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950310,
+        "pid": 2950310,
+        "ppid": 2949370,
+        "session": 2950310,
+        "state": "R"
+      },
+      "owner_sha256": "13ac34ca37aba3703fa5d7863683b054d83ac2a1507f8938a9b8866a4ebdc355",
+      "stem": "flags-strix-3-1643301977091367.launch-stop-1643302545653963"
+    },
+    {
+      "argv_sha256": "17117b2d450236a1dd4b95d927ab8c2230ea9b469b0c77c99c5459ffff9d9249",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330442,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950505,
+        "pid": 2950505,
+        "ppid": 2949370,
+        "session": 2950505,
+        "state": "R"
+      },
+      "owner_sha256": "ebb84ffdc919222a33be4092210d8b24147ef8934f5382aeeb9aa8129da038e0",
+      "stem": "flags-strix-4-1643304425513845"
+    },
+    {
+      "argv_sha256": "2881b3a6d02bd5676e60f821ab0bb73d873269c8546a51aaa21e0e1484f561e0",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330501,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950625,
+        "pid": 2950625,
+        "ppid": 2949370,
+        "session": 2950625,
+        "state": "R"
+      },
+      "owner_sha256": "11c02adb0508ca02eb610ff9609894d647894ec4ef31130be847c877e3e4efba",
+      "stem": "flags-strix-4-1643304425513845.launch-stop-1643305010384023"
+    },
+    {
+      "argv_sha256": "bc37eb3046eee0dd0f3e51628b66dd128bfa6c627a83c463aeaa949a163410de",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330083,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950171,
+        "pid": 2950171,
+        "ppid": 2949370,
+        "session": 2950171,
+        "state": "R"
+      },
+      "owner_sha256": "f05681b5e634ac264645a6ff5e0b95d23a9a23cba2da7fa655c5dacb9e28e027",
+      "stem": "mapping-strix-1-1643300832518955"
+    },
+    {
+      "argv_sha256": "ed47a8f4ad32e5db8caac2abf7f90f9a1a0429b4439f36f5d710620e47a094ae",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330140,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950199,
+        "pid": 2950199,
+        "ppid": 2949370,
+        "session": 2950199,
+        "state": "R"
+      },
+      "owner_sha256": "76b6592ab608d13e772d2fa0d664d000ceee4d47bb79cb601769ff30d0ea44b7",
+      "stem": "mapping-strix-1-1643300832518955.launch-stop-1643301407705497"
+    },
+    {
+      "argv_sha256": "12e35de23bc01e6d1cfa5da675c5cfb15afc1006764cbec12064eb435b9cab76",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329977,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950069,
+        "pid": 2950069,
+        "ppid": 2949370,
+        "session": 2950069,
+        "state": "R"
+      },
+      "owner_sha256": "51de3574b03fe1de77b948b41d7cd276cf7187c8f2d94505d165116540d34702",
+      "stem": "mapping-strix-2-1643299769298372"
+    },
+    {
+      "argv_sha256": "bc42318b5c3954156210530059db1c605460e9519d4f2b629633d04362a97a52",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330026,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950096,
+        "pid": 2950096,
+        "ppid": 2949370,
+        "session": 2950096,
+        "state": "R"
+      },
+      "owner_sha256": "24b313d366f062eb752483b1553e26eaae710b7d42da1e493cafc3898c7d7a25",
+      "stem": "mapping-strix-2-1643299769298372.launch-stop-1643300261037088"
+    },
+    {
+      "argv_sha256": "eb7ced87dfaaf1a374564d6c9da728de27c1a82a61687e7549b628af430f2ab6",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329731,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949791,
+        "pid": 2949791,
+        "ppid": 2949370,
+        "session": 2949791,
+        "state": "R"
+      },
+      "owner_sha256": "897c391d5e72c6c9beebc1450aac7d9b8fb39c00afecb6ab341859136d7d5914",
+      "stem": "mapping-strix-3-1643297307376913"
+    },
+    {
+      "argv_sha256": "90d1ba7270e817d30d64e46db15560866db73afeba5a964f0a4ffd765c53e5ea",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329788,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949877,
+        "pid": 2949877,
+        "ppid": 2949370,
+        "session": 2949877,
+        "state": "R"
+      },
+      "owner_sha256": "32bc68ad682c6f54a8844d45b1bce8ebf4077b3e08174fb897f8d017bc51cccc",
+      "stem": "mapping-strix-3-1643297307376913.launch-stop-1643297888494549"
+    },
+    {
+      "argv_sha256": "9d7f7fc6fcfbe95344d2a54276eecbcdee4333f5fc592e78358d844ef82aa948",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329855,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949956,
+        "pid": 2949956,
+        "ppid": 2949370,
+        "session": 2949956,
+        "state": "R"
+      },
+      "owner_sha256": "680d26f6f6d395a1456f4026aed1e2b0ac158677dc34f00fb866b5c989db56c3",
+      "stem": "mapping-strix-4-1643298557216696"
+    },
+    {
+      "argv_sha256": "b43d77781bf91c1429d22aa2e8bd971193d244aa3e0f52fa951ae864c7f7039c",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329912,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949985,
+        "pid": 2949985,
+        "ppid": 2949370,
+        "session": 2949985,
+        "state": "R"
+      },
+      "owner_sha256": "60db124703db6baa731318561682565ad1514ad258bdad9f2efee462da06930b",
+      "stem": "mapping-strix-4-1643298557216696.launch-stop-1643299122798222"
+    },
+    {
+      "argv_sha256": "fbaf0b26d14a7d6118b81d48e764300b943b3b7d505ecb6f12e1d28059fbeb3b",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164331188,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2951267,
+        "pid": 2951267,
+        "ppid": 2930194,
+        "session": 2951267,
+        "state": "R"
+      },
+      "owner_sha256": "812cd019bd1e6989fa1239b7e67d5b6f537a51103616aaddadf1b6630ff70bd7",
+      "stem": "production-remove"
+    },
+    {
+      "argv_sha256": "eb6fdd19db2c2e6c18f451a5d2c99ff2e77d91a169adbe6ea5844cdbc964e7c3",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310447,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930236,
+        "pid": 2930236,
+        "ppid": 2930229,
+        "session": 2930236,
+        "state": "R"
+      },
+      "owner_sha256": "6ecdf9a3843c43dc91dd80ea804d63ea0e302ae53b6433d670fe4d9475e2606f",
+      "stem": "snapshot-strix-1-1643104471630505"
+    },
+    {
+      "argv_sha256": "178d56995c4b8d808b06fd16a1b111ad8aab06abdd1d45d70684e753ff9c5800",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310505,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930274,
+        "pid": 2930274,
+        "ppid": 2930229,
+        "session": 2930274,
+        "state": "R"
+      },
+      "owner_sha256": "f6a2f6e5135a5eb3dce04cff7a5739a714c14e17df40c46ae78b31112ed052c1",
+      "stem": "snapshot-strix-1-1643104471630505.launch-stop-1643105050475104"
+    },
+    {
+      "argv_sha256": "ca4789713f639426186128c663a6595092f32bbdbea3a646d64020f92996fc6f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355616,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965519,
+        "pid": 2965519,
+        "ppid": 2965516,
+        "session": 2965519,
+        "state": "R"
+      },
+      "owner_sha256": "4b4abbc4c933aeb0c66fc00bbc9dd542fb860e5d43291805e33429e242f93036",
+      "stem": "snapshot-strix-1-1643556162479951"
+    },
+    {
+      "argv_sha256": "aef23d737b3a72ff47a02658d9edf9e31deb905b5e9243f37aa2462a5a9782d9",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355672,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965546,
+        "pid": 2965546,
+        "ppid": 2965516,
+        "session": 2965546,
+        "state": "R"
+      },
+      "owner_sha256": "af604687461b18a840b2e40297bf7d3699a91d15926e79008caaa9c0c02f8030",
+      "stem": "snapshot-strix-1-1643556162479951.launch-stop-1643556725548028"
+    },
+    {
+      "argv_sha256": "96dc8761ef2076c40f927e95d0a82acaa3717ec8a10cda2431bf1d05bdbd14b7",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310554,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930302,
+        "pid": 2930302,
+        "ppid": 2930229,
+        "session": 2930302,
+        "state": "R"
+      },
+      "owner_sha256": "4abd09f55486241b7eda3a2ddc90d96adbfe09bafdc8bc104e9a6af24a94ea53",
+      "stem": "snapshot-strix-2-1643105537441864"
+    },
+    {
+      "argv_sha256": "e5e66eda19bd31b8a7c7b12c3a32c56db953eab8c2c8c1c933ceebdf75ffc9d7",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310603,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930332,
+        "pid": 2930332,
+        "ppid": 2930229,
+        "session": 2930332,
+        "state": "R"
+      },
+      "owner_sha256": "0fbd13c87b11ea81a79282b980e770f98bb0d38289d74501667f3edcaa3cc10d",
+      "stem": "snapshot-strix-2-1643105537441864.launch-stop-1643106033840047"
+    },
+    {
+      "argv_sha256": "383dd7d61281299b5402a2418d76259e6ee22c6060d8048b94e95d7a15344816",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355727,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965549,
+        "pid": 2965549,
+        "ppid": 2965516,
+        "session": 2965549,
+        "state": "R"
+      },
+      "owner_sha256": "21479c6075ebad11f097c1663e0af36ab80e4f769bbf101ed00c8978b394c747",
+      "stem": "snapshot-strix-2-1643557269921249"
+    },
+    {
+      "argv_sha256": "e92c415d16b22bbf97b78d7e4a3d91f3c668cae25ad1f14f7d9f4ab113a5eb1d",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355783,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965585,
+        "pid": 2965585,
+        "ppid": 2965516,
+        "session": 2965585,
+        "state": "R"
+      },
+      "owner_sha256": "4d1e56e06aeaf3714a3a579cb20ba72ec4bd4f6f2e2a1d77e180c73c7f430395",
+      "stem": "snapshot-strix-2-1643557269921249.launch-stop-1643557834929243"
+    },
+    {
+      "argv_sha256": "27a6057cf85211c4f01abba0aff27160ae56faf6f9550488e6bf140414222fcf",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310653,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930366,
+        "pid": 2930366,
+        "ppid": 2930229,
+        "session": 2930366,
+        "state": "R"
+      },
+      "owner_sha256": "d64c62f3f04003eda08dc805279c8ea0b73e0df7e610f1439c7eb42df40d1af8",
+      "stem": "snapshot-strix-3-1643106531304653"
+    },
+    {
+      "argv_sha256": "9a0f3e0a58001c5ae21f2baa94870cf0f00b364e8e58fc189b731d5c54fdfa8c",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310709,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930398,
+        "pid": 2930398,
+        "ppid": 2930229,
+        "session": 2930398,
+        "state": "R"
+      },
+      "owner_sha256": "4e85c03e33a7c87ecdb0cb3bfa2672190f997ef91be52653ca397912cd7b4c47",
+      "stem": "snapshot-strix-3-1643106531304653.launch-stop-1643107097390212"
+    },
+    {
+      "argv_sha256": "c6cdb3534d35cf9117b8d590c8fc794072e17cb000a45f93ad58389b9a326f96",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355832,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965589,
+        "pid": 2965589,
+        "ppid": 2965516,
+        "session": 2965589,
+        "state": "R"
+      },
+      "owner_sha256": "e1335d0eef49aad7907d175d1696adcbf80d88b561815373c93dd299a5a00b56",
+      "stem": "snapshot-strix-3-1643558322276514"
+    },
+    {
+      "argv_sha256": "e76be8540dee18002394a358e7a8aebaeb767003fc47b702822afc0eb842047b",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355888,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965617,
+        "pid": 2965617,
+        "ppid": 2965516,
+        "session": 2965617,
+        "state": "R"
+      },
+      "owner_sha256": "363d44b1aed3c7ff3eedcc3e8af7a3d834c15441d678627672e37139343364a5",
+      "stem": "snapshot-strix-3-1643558322276514.launch-stop-1643558884956603"
+    },
+    {
+      "argv_sha256": "2344ba3f09792b640fea64aba57ca2f89a4b0bed028f7a82bbd3a486ab089af5",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310767,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930425,
+        "pid": 2930425,
+        "ppid": 2930229,
+        "session": 2930425,
+        "state": "R"
+      },
+      "owner_sha256": "1c5ffda3d302145dc46dfcd3cc63cce5f1d673484bc8f4222062e93a3a1458e8",
+      "stem": "snapshot-strix-4-1643107671166766"
+    },
+    {
+      "argv_sha256": "ebfc48178df61e9f38cb13792b808e0dc55c4c1ad2e2511604db9fd356fce8c0",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310832,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930483,
+        "pid": 2930483,
+        "ppid": 2930229,
+        "session": 2930483,
+        "state": "R"
+      },
+      "owner_sha256": "130a8458b69e8838ad6e4e1a5f8f35fc99c0c4a76cfb676cabcba053b1300368",
+      "stem": "snapshot-strix-4-1643107671166766.launch-stop-1643108321069361"
+    },
+    {
+      "argv_sha256": "deb7e4ba28e9001a90819c1a388100a1c199905d1863706c86330dfc62752448",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355952,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965626,
+        "pid": 2965626,
+        "ppid": 2965516,
+        "session": 2965626,
+        "state": "R"
+      },
+      "owner_sha256": "02e1f229cc3382545c3930fce049bb80bea3e0cc131c66bf836f6c2e673bd9b5",
+      "stem": "snapshot-strix-4-1643559525353614"
+    },
+    {
+      "argv_sha256": "a3ff664bb3718ca52a86a446702a7de48fc0f3fc7c1c08fb7688b7432987061c",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164356016,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965657,
+        "pid": 2965657,
+        "ppid": 2965516,
+        "session": 2965657,
+        "state": "R"
+      },
+      "owner_sha256": "b999ab90fc13520ca51c98f006b4e60b9f3a99483acbe2c630d6d2492179f5d7",
+      "stem": "snapshot-strix-4-1643559525353614.launch-stop-1643560169699428"
+    },
+    {
+      "argv_sha256": "8cd5b521e3a6715c527666c116c9a479b1c21e815372d4dc62846536c4f5e39b",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164331008,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2951081,
+        "pid": 2951081,
+        "ppid": 2949370,
+        "session": 2951081,
+        "state": "R"
+      },
+      "owner_sha256": "6e3eb17ac8138b6e4308a1352edee784e5307984b51c7a0a35beb6c3645b323d",
+      "stem": "sources-strix-1-1643310082105442"
+    },
+    {
+      "argv_sha256": "2067960b2486d011d871b53c9aacb5e55ec00313394c869d66d349d153b2161a",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164331062,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2951156,
+        "pid": 2951156,
+        "ppid": 2949370,
+        "session": 2951156,
+        "state": "R"
+      },
+      "owner_sha256": "e3033d7834382120241ff7e35b581a9d75c14807122b7814012ab1284885a5bd",
+      "stem": "sources-strix-1-1643310082105442.launch-stop-1643310624658862"
+    },
+    {
+      "argv_sha256": "06d83c0f7e390476fc58313d6175d22eae7ccc5104f7405c50afe1e94188c502",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330797,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950878,
+        "pid": 2950878,
+        "ppid": 2949370,
+        "session": 2950878,
+        "state": "R"
+      },
+      "owner_sha256": "0e5506eb3083b673aa8c04fe28d0f55db9c27d04fcdecda2a6f191f71b67514e",
+      "stem": "sources-strix-2-1643307971916027"
+    },
+    {
+      "argv_sha256": "7ee7e6be805cdbf8d6f9c0682dc86b49d4c3b7d3e565ed813cf936abe0f7627a",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330845,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950949,
+        "pid": 2950949,
+        "ppid": 2949370,
+        "session": 2950949,
+        "state": "R"
+      },
+      "owner_sha256": "bcdfdaee4a71cd0f4424d0dbfa8ecbe143ecd23ac60f8d9b10d6b55cd4933f85",
+      "stem": "sources-strix-2-1643307971916027.launch-stop-1643308456374266"
+    },
+    {
+      "argv_sha256": "805406bef32ab16d4d34e84afd398087c969f3a5f892b129468e2af6221f05be",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330319,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950391,
+        "pid": 2950391,
+        "ppid": 2949370,
+        "session": 2950391,
+        "state": "R"
+      },
+      "owner_sha256": "da871343bc0058dd941517772323470bd3b46ee68471da1ab6cb5a81c1d9631f",
+      "stem": "sources-strix-3-1643303196952900"
+    },
+    {
+      "argv_sha256": "1aefc7137314b84264f461b63ea2f8b085d3c21a71b34b3fa0fd08f7c92aa42c",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330377,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950461,
+        "pid": 2950461,
+        "ppid": 2949370,
+        "session": 2950461,
+        "state": "R"
+      },
+      "owner_sha256": "bf6f17318503279ccbfd2f6b4b78dff7dc370814bd3f80876ebf45d6b0dc901b",
+      "stem": "sources-strix-3-1643303196952900.launch-stop-1643303773279024"
+    },
+    {
+      "argv_sha256": "f6f5a48f840f6ed0004b136215dd9318047528295b73ab7593c2663f5964e164",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330566,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950653,
+        "pid": 2950653,
+        "ppid": 2949370,
+        "session": 2950653,
+        "state": "R"
+      },
+      "owner_sha256": "8fd1623e6991316c584229cd83e822eb216d077db7f1ba315e90b9c5e6e9fbe5",
+      "stem": "sources-strix-4-1643305665710982"
+    },
+    {
+      "argv_sha256": "1d853fcb412c6f428737f83a7af78a762303fc9bb0642d03e9efd7c2539ada01",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164330623,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2950736,
+        "pid": 2950736,
+        "ppid": 2949370,
+        "session": 2950736,
+        "state": "R"
+      },
+      "owner_sha256": "a0f385b137ae06274ac8dd83e9560663196c8d282f95f3d798185a87c645962d",
+      "stem": "sources-strix-4-1643305665710982.launch-stop-1643306236261603"
+    },
+    {
+      "argv_sha256": "38c23cad2d040896ae969e280da9648f972e4d1508075bf6f8a2d09f9c56ccb5",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355351,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965450,
+        "pid": 2965450,
+        "ppid": 2930194,
+        "session": 2965450,
+        "state": "R"
+      },
+      "owner_sha256": "96b8a2b467921de9df40bd572e78555e098a4b586c6434af08939b696b3f1bf8",
+      "stem": "worker-chat-production-chat"
+    },
+    {
+      "argv_sha256": "913355f51a0a3ce4800025504abcf75ec347c42d3d83d853fb813bc65ed50e4f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164337809,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2955549,
+        "pid": 2955549,
+        "ppid": 2930194,
+        "session": 2955549,
+        "state": "R"
+      },
+      "owner_sha256": "555a2877d4e5e0fd656a4a88ff3c212f2715e8fdaa2d742a129205d73e936603",
+      "stem": "worker-chat-production-ready"
+    },
+    {
+      "argv_sha256": "ed6e6e2e0a23215de30a4b347e0d798e5fbc06edc0b969fdb121fed8b130c134",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164331158,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2951250,
+        "pid": 2951250,
+        "ppid": 2930194,
+        "session": 2951250,
+        "state": "R"
+      },
+      "owner_sha256": "287b4bbd50700b61465df73cf9a7553d99c2f141947764fbf60dd7f0440c2955",
+      "stem": "worker-cleanup-queries-remote-cleanup-stage-1643311580425074"
+    },
+    {
+      "argv_sha256": "d1e5884190e37e03008ac199ba1f8f661928cac229431f0aca4809ee27f78587",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164356121,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965689,
+        "pid": 2965689,
+        "ppid": 2930194,
+        "session": 2965689,
+        "state": "R"
+      },
+      "owner_sha256": "49e9605b678dbb2758dec3b42c120171a5389bc5c04e602621a0a8faf2556034",
+      "stem": "worker-cleanup-queries-remote-cleanup-stage-1643561214073454"
+    },
+    {
+      "argv_sha256": "0723189135ad5abed04b4b416ffbc479693059cc5bc43834db660db4d5a52a3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164329276,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2949370,
+        "pid": 2949370,
+        "ppid": 2930194,
+        "session": 2949370,
+        "state": "R"
+      },
+      "owner_sha256": "46227169dd2bf98b4c33a401c86f99c798dc02efec9ee7d8074d71bf5b1579d6",
+      "stem": "worker-configuration-configuration-stage-1643292767647028"
+    },
+    {
+      "argv_sha256": "e55810626e3d20fe837d334af3400d686c839abc687d321f527d327f47e452f4",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310407,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930207,
+        "pid": 2930207,
+        "ppid": 2930194,
+        "session": 2930207,
+        "state": "R"
+      },
+      "owner_sha256": "1e33a39bf4008dd0fc76ca23fdfc8cfd91d129ec304250846f6889610cfe305a",
+      "stem": "worker-idle-idle-stage-1643104072484704"
+    },
+    {
+      "argv_sha256": "a1d98f707e979fa8a29fca16a9ad79f279365d27c90f4c8ff67a6c6212cf0d44",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355576,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965511,
+        "pid": 2965511,
+        "ppid": 2930194,
+        "session": 2965511,
+        "state": "R"
+      },
+      "owner_sha256": "9b325d330db90e4ffe764eec0a1f2cc728350c7ce90530ba7c289141e9bec812",
+      "stem": "worker-idle-idle-stage-1643555767017087"
+    },
+    {
+      "argv_sha256": "d1036fa470a1fcf9dcbc0b8dde44d39aa0bb0045433dd85b97e484bcefdbd23c",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164310439,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2930229,
+        "pid": 2930229,
+        "ppid": 2930194,
+        "session": 2930229,
+        "state": "R"
+      },
+      "owner_sha256": "5d271c96b2641d61976bf212d65991118a0053990d978d665749dd9a6bc4ce68",
+      "stem": "worker-snapshot-snapshot-stage-1643104390528510"
+    },
+    {
+      "argv_sha256": "51964f9c60e4beaba9f807feb97e784680430b04e9fee1000c94a7fa20cb48df",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "identity": {
+        "birth": 164355608,
+        "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+        "pgid": 2965516,
+        "pid": 2965516,
+        "ppid": 2930194,
+        "session": 2965516,
+        "state": "R"
+      },
+      "owner_sha256": "1025e12b3716b01281b0d013c0c1691ff1ff4c13f58fce205eb6bcdc6fa123e6",
+      "stem": "worker-snapshot-snapshot-stage-1643556085111867"
+    }
+  ],
+  "model_quality_pass": false,
+  "numerical_cohort_qualified": false,
+  "parent_result": {
+    "C4_qualified": false,
+    "NEXTN_qualified": false,
+    "failures": [
+      {
+        "error_sha256": "195795b1886a9fbadc62ffc96b2fc0614c79d96d5e20aebb0d35cd531f9adfc3",
+        "error_type": "ValueError",
+        "phase": "collection-or-assessment"
+      }
+    ],
+    "fleet_exclusive": false,
+    "launch_attempted": true,
+    "model_quality_pass": false,
+    "numeric_cohort_pass": false,
+    "numeric_cohort_status": null,
+    "per_layer_dispatch_attested": false,
+    "physical_remapping_attested": false,
+    "qualified_completed_control": false,
+    "restoration_checks_attempted_independently": true,
+    "sampling_law_pass": false,
+    "scope": "Observed metadata and fixed serial numerical cohort",
+    "state_contents_attested": false,
+    "status": "INVALID_SERIAL_CONTROL"
+  },
+  "remote_queries": {
+    "all16_configuration_mapping_flags_sources_pass": true,
+    "all_exact_boot_birth_only_zero": true,
+    "all_four_host_coverage": true,
+    "count": 24,
+    "kind_counts": {
+      "configuration": 4,
+      "flags": 4,
+      "mapping": 4,
+      "snapshot": 8,
+      "sources": 4
+    },
+    "model_signals": false,
+    "receipts": [
+      {
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "7daccc9b03c7986c90991097b9ee8aec1f6074f7925787d32b258eb1833a9e50",
+        "host": "strix-1",
+        "kind": "configuration",
+        "launch_sha256": "acd8b179aad10d5f8efee5cd5f66db1d07ec9f77b00ce591e547a4146fd1728e",
+        "query_sha256": "08be930fd95df1737e1ee97bd2db2889635dc1b7f09a0d1d80f3eb4021e64666",
+        "stem": "configuration-strix-1-1643296274099473",
+        "typed_frame_sha256": "3d2b365b05f3384f91f41eef883335f1b8e6fc84868a07682ee823aa1b16c1c2"
+      },
+      {
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "02588f9962fd895b0600e7f0df6a79e87cf384aaed6c3aba4ae88001573eee88",
+        "host": "strix-2",
+        "kind": "configuration",
+        "launch_sha256": "6c96f2466edce158a20fe9c22a8eb97357ace7f42638e3544f2bababb13ba985",
+        "query_sha256": "0ec3cf982d224827011354998eda5aa983ef4603453b74120aa66e69c40d0655",
+        "stem": "configuration-strix-2-1643295276099123",
+        "typed_frame_sha256": "d1209759838a058ce782a71477270d463a29e9e8fa8d43c6e5174ca5761018b3"
+      },
+      {
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "7b1c35010b94c76a6cc9674e7dfc78740914ee76b7cc2ed43b81ae5e06ff7c37",
+        "host": "strix-3",
+        "kind": "configuration",
+        "launch_sha256": "9e41cb3ad97a886758645f69ad0192b6f52b13b2c2faf2675d6c1b043b9c7643",
+        "query_sha256": "f15f5bfab54ed318da3e4ae95a880d06987a3f055e8e47cc86224fd05924117e",
+        "stem": "configuration-strix-3-1643292863457260",
+        "typed_frame_sha256": "f16f5cd6d8287704ce9ef4925c85e11af5c2bd386765ed05c041e2df4ce54f5a"
+      },
+      {
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "b01fdbe6d204cc512745192aba6849216dfcfbdf6e9a7dfab9b93f6ef63d72b8",
+        "host": "strix-4",
+        "kind": "configuration",
+        "launch_sha256": "73bd538fd1ac1deb4dfcc4281995d4f728b1b0ef1c8e5c2324a4ee88b9c37b2f",
+        "query_sha256": "518c13de26942ee134e53d716cf89b86caff76e9d3ad8eb7837168e267c63b79",
+        "stem": "configuration-strix-4-1643294028754671",
+        "typed_frame_sha256": "705280d8460c0add583a5b80ff3c4369a38830f87c6c8bf7c3710ae6db8bb7a4"
+      },
+      {
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "7daccc9b03c7986c90991097b9ee8aec1f6074f7925787d32b258eb1833a9e50",
+        "host": "strix-1",
+        "kind": "flags",
+        "launch_sha256": "e4bcaf1590b2b4b81ef31e49f3c7ab165cbe9325206497e5f439ec22a9c2dd8c",
+        "query_sha256": "2667c70155ede942eb8ef7e4d0bcc869b5375d460872f9a5e001091e8ef6cb85",
+        "stem": "flags-strix-1-1643309000371488",
+        "typed_frame_sha256": "5733298f490229bd69e7cfeb136854f0d57ed5a5bef2fdd4915a97a787013085"
+      },
+      {
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "02588f9962fd895b0600e7f0df6a79e87cf384aaed6c3aba4ae88001573eee88",
+        "host": "strix-2",
+        "kind": "flags",
+        "launch_sha256": "274cbbf17eda3871159e778a96ed715b80b93932b8f15b936415c4832b67afa8",
+        "query_sha256": "eb83f347b740988dbfead8aaf5e93b384caa4eaace85317d3a889bbe2130937b",
+        "stem": "flags-strix-2-1643306874042566",
+        "typed_frame_sha256": "5733298f490229bd69e7cfeb136854f0d57ed5a5bef2fdd4915a97a787013085"
+      },
+      {
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "7b1c35010b94c76a6cc9674e7dfc78740914ee76b7cc2ed43b81ae5e06ff7c37",
+        "host": "strix-3",
+        "kind": "flags",
+        "launch_sha256": "b0705b44c0f81bcd744d39277de0501803735f2e2ae0788c1313919a7ed2ac87",
+        "query_sha256": "a74f664e7eed4d3115956e42b1a632768caa8ff7fe59ef90bc9f22e8cebe0d94",
+        "stem": "flags-strix-3-1643301977091367",
+        "typed_frame_sha256": "5733298f490229bd69e7cfeb136854f0d57ed5a5bef2fdd4915a97a787013085"
+      },
+      {
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "b01fdbe6d204cc512745192aba6849216dfcfbdf6e9a7dfab9b93f6ef63d72b8",
+        "host": "strix-4",
+        "kind": "flags",
+        "launch_sha256": "a221ef6287e213449f372996bc7dc5d0f67df4f14b98b7c5391d4757447324b4",
+        "query_sha256": "ef991bfd5bc0b1f0610b39c096e53af6d5b85b977e710bf4219d41ea4c7b3b5c",
+        "stem": "flags-strix-4-1643304425513845",
+        "typed_frame_sha256": "5733298f490229bd69e7cfeb136854f0d57ed5a5bef2fdd4915a97a787013085"
+      },
+      {
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "7daccc9b03c7986c90991097b9ee8aec1f6074f7925787d32b258eb1833a9e50",
+        "host": "strix-1",
+        "kind": "mapping",
+        "launch_sha256": "fa342e3f4b0258c08b46466b8132a3db3a24cdfd3622852c56445f7bc68d5942",
+        "query_sha256": "970fce7dff0b963a1fba17f695aeeed8796d2e1c9c6c827ae680492ea8dbc0ba",
+        "stem": "mapping-strix-1-1643300832518955",
+        "typed_frame_sha256": "1a4e612b25f9c3762aa30b48f7843b3d6cae4f1338a8dc2e6fc740fe3373a58a"
+      },
+      {
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "02588f9962fd895b0600e7f0df6a79e87cf384aaed6c3aba4ae88001573eee88",
+        "host": "strix-2",
+        "kind": "mapping",
+        "launch_sha256": "4b2e3be0f994fbbe7ae49e2bb83de32ef28a3e7ff279dde9d93c71bb1d781209",
+        "query_sha256": "e6c0ff49216faabe78dfca94c543b382b25e1ef2cb2d860f6507d09c43ace10a",
+        "stem": "mapping-strix-2-1643299769298372",
+        "typed_frame_sha256": "1a4e612b25f9c3762aa30b48f7843b3d6cae4f1338a8dc2e6fc740fe3373a58a"
+      },
+      {
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "7b1c35010b94c76a6cc9674e7dfc78740914ee76b7cc2ed43b81ae5e06ff7c37",
+        "host": "strix-3",
+        "kind": "mapping",
+        "launch_sha256": "3363085cf8048679252cc61f1ab7e4664e0d7dc1b75609561377521ba6a14714",
+        "query_sha256": "17647110f5c1759d3b7940a81a1015df123b881593d1d2ea19ea7916f4af9773",
+        "stem": "mapping-strix-3-1643297307376913",
+        "typed_frame_sha256": "1a4e612b25f9c3762aa30b48f7843b3d6cae4f1338a8dc2e6fc740fe3373a58a"
+      },
+      {
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "b01fdbe6d204cc512745192aba6849216dfcfbdf6e9a7dfab9b93f6ef63d72b8",
+        "host": "strix-4",
+        "kind": "mapping",
+        "launch_sha256": "c9d72801698862c11af956a8467fda1e359e24803e1edef248c60ac1fed9d28e",
+        "query_sha256": "178316396bfc32330a6c169ecc77bb659a53276dfd7a023310f6794c0d482e7e",
+        "stem": "mapping-strix-4-1643298557216696",
+        "typed_frame_sha256": "1a4e612b25f9c3762aa30b48f7843b3d6cae4f1338a8dc2e6fc740fe3373a58a"
+      },
+      {
+        "boot": null,
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "387c1320bb688457363fe02c0e1329d85fe01bbdb0ab4c6672476939154739ab",
+        "host": "strix-1",
+        "kind": "snapshot",
+        "launch_sha256": "437d709ce5d0e18d370bce62b01021c60ae9876639bbb55f7ce42f83930cb6f6",
+        "query_sha256": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+        "stem": "snapshot-strix-1-1643104471630505",
+        "typed_frame_sha256": "3f4c6e953b7572a4f3c96bbbbd89877acbb8d9be3fc26120812c09a2744e53aa"
+      },
+      {
+        "boot": null,
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "387c1320bb688457363fe02c0e1329d85fe01bbdb0ab4c6672476939154739ab",
+        "host": "strix-1",
+        "kind": "snapshot",
+        "launch_sha256": "a746239407df39562f093054ea0a2eafb662da8e355ddf18e0f99877837b8fea",
+        "query_sha256": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+        "stem": "snapshot-strix-1-1643556162479951",
+        "typed_frame_sha256": "e8a7b3afed8c574e81de3947274827506e22ce8d9d288bcb4cf53ee79ae31742"
+      },
+      {
+        "boot": null,
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "3222f795bf6adf7ad48724ca49c36db937ee36836313fd241a676a53e21e09f0",
+        "host": "strix-2",
+        "kind": "snapshot",
+        "launch_sha256": "7a8fbe7b64ae946a9e42c238fda7db46d555a0229193141b70b4d92b3a40b322",
+        "query_sha256": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+        "stem": "snapshot-strix-2-1643105537441864",
+        "typed_frame_sha256": "b49536b42f695a4cb93e797a3a3bc5edd8683ddd68fea1b7232d63bb8e7de4dc"
+      },
+      {
+        "boot": null,
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "3222f795bf6adf7ad48724ca49c36db937ee36836313fd241a676a53e21e09f0",
+        "host": "strix-2",
+        "kind": "snapshot",
+        "launch_sha256": "03ea0e4fd6f80b7579477b33995545562eea271a693dd1cafdb6244281314a18",
+        "query_sha256": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+        "stem": "snapshot-strix-2-1643557269921249",
+        "typed_frame_sha256": "2c969e97c0f53e1c59cca621d5e269cd69e2558345dd0d099dd0b78c1b4622a0"
+      },
+      {
+        "boot": null,
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "13d3889715a91b8d54f6480c1b01ca6703b07ff10e15047af56085dcd94c03fa",
+        "host": "strix-3",
+        "kind": "snapshot",
+        "launch_sha256": "932db6e28d4085024296ecd295222557f4ef7b5b659e7090267db6aff86219e2",
+        "query_sha256": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+        "stem": "snapshot-strix-3-1643106531304653",
+        "typed_frame_sha256": "d8eb4415c1db404be27e993686ac5f9a62705e66c87c17ce73861c3af9fbdd62"
+      },
+      {
+        "boot": null,
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "13d3889715a91b8d54f6480c1b01ca6703b07ff10e15047af56085dcd94c03fa",
+        "host": "strix-3",
+        "kind": "snapshot",
+        "launch_sha256": "fed20e86092bc9a56bb2526ba34cd045da5c1c353330a2728ae89d3a8eeb0fb3",
+        "query_sha256": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+        "stem": "snapshot-strix-3-1643558322276514",
+        "typed_frame_sha256": "cd2f4e1cc731e0417b60e9bae9be457b7db26b802450106b743f8f566421b808"
+      },
+      {
+        "boot": null,
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "79fdc06e57c2a8fdf38a121f42fb64cb6f7eb227eb384ae543f3eaecb5899f5d",
+        "host": "strix-4",
+        "kind": "snapshot",
+        "launch_sha256": "e21c2d1f5681fd625e9770e9792981d3faf78d40ddcec111a79b5850b418bb5e",
+        "query_sha256": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+        "stem": "snapshot-strix-4-1643107671166766",
+        "typed_frame_sha256": "3e00916fa766fd4403ade26f0f5ec2fe868b39ab2bb4f94de15880566a6e2583"
+      },
+      {
+        "boot": null,
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "79fdc06e57c2a8fdf38a121f42fb64cb6f7eb227eb384ae543f3eaecb5899f5d",
+        "host": "strix-4",
+        "kind": "snapshot",
+        "launch_sha256": "b3fd8cbd1a7dd48ca39354a225590140c6f9d3e79f1299b11bf98445501362b0",
+        "query_sha256": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+        "stem": "snapshot-strix-4-1643559525353614",
+        "typed_frame_sha256": "7bcbbbf4a7929e4996ac6d530b9c1b48dbadd0310ad12542752051617b126de7"
+      },
+      {
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "7daccc9b03c7986c90991097b9ee8aec1f6074f7925787d32b258eb1833a9e50",
+        "host": "strix-1",
+        "kind": "sources",
+        "launch_sha256": "97e3002d94504651da65bab0160eca0b9d5c287ed9c030af744d4a9e25d8ac75",
+        "query_sha256": "94445c361283928cecc77fe1bf6dd18e30e0a237e7c63bfe80aaa540c05f0d27",
+        "stem": "sources-strix-1-1643310082105442",
+        "typed_frame_sha256": "cc0a651395cc55d93558c8aea44ccd5b9c94f4d4f05c816b150d66e5524184f5"
+      },
+      {
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "02588f9962fd895b0600e7f0df6a79e87cf384aaed6c3aba4ae88001573eee88",
+        "host": "strix-2",
+        "kind": "sources",
+        "launch_sha256": "f0a60ec1b778dcc59b3657db13f353416e8cc422e1a561af43c2e3bbe509db5a",
+        "query_sha256": "ec5117e19856e4c2cc109257e3cd2a7c95c245f5528e4ba4f2c6f6cffbbf4eab",
+        "stem": "sources-strix-2-1643307971916027",
+        "typed_frame_sha256": "b266b292d734597a5039fe0e21d7aba6e912d871350db2b8a8f13457106b35ce"
+      },
+      {
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "7b1c35010b94c76a6cc9674e7dfc78740914ee76b7cc2ed43b81ae5e06ff7c37",
+        "host": "strix-3",
+        "kind": "sources",
+        "launch_sha256": "6cfef879551625c64e903520a26fe54f78085eebb815e0f190cf19b5d2142dc0",
+        "query_sha256": "d657dc181efb5dc9a106ef6cafcf18ae27a747f84736338d6bce5dd34a3f888f",
+        "stem": "sources-strix-3-1643303196952900",
+        "typed_frame_sha256": "42321c5cf123e1c94684aeaca516cf2fd47140d047501d1f2757c01885e0978c"
+      },
+      {
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "cleanup_sha256": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+        "context_sha256": "b01fdbe6d204cc512745192aba6849216dfcfbdf6e9a7dfab9b93f6ef63d72b8",
+        "host": "strix-4",
+        "kind": "sources",
+        "launch_sha256": "953ff819d0057cd665f2650e661033bb63400566bfe83fc973049fe874b117c3",
+        "query_sha256": "1e05e86c7d57fcfecb0c4f09a13c0759f759add1c60cbc44841a665462f0feaf",
+        "stem": "sources-strix-4-1643305665710982",
+        "typed_frame_sha256": "bc2273f9ad6370713f9e7f8e8d9a0975c5c3dd38b4ab50c5b740ec1b45e2d027"
+      }
+    ]
+  },
+  "root_receipts": {
+    "final": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-v2-root-final-audit.json",
+      "sha256": "a8b96c45b0a2efc7006aa6557c8690256f3016d33c67406081bfd13fa0028532"
+    },
+    "startup_repro": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-v2-startup-failure-root-repro.json",
+      "sha256": "c377dba711161cd2776e7c5a919ca7a1bb534c0ade3c4260053c151a9708294c"
+    }
+  },
+  "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-serial-prefix-control-v2",
+  "run_inventory": {
+    "count": 408,
+    "files": {
+      "controller-owner.json": "4d1c7bd8e6409c9d92683593387a633556a98c406f57ef66537568c73ec93f18",
+      "idle-stage-1643104072484704.json": "28a86fd5135f7c203302282bd843a45696e7ffc3ca2de3590867f742594ebef8",
+      "idle-stage-1643555767017087.json": "28a86fd5135f7c203302282bd843a45696e7ffc3ca2de3590867f742594ebef8",
+      "idle/1643104156634438-1.json": "28a86fd5135f7c203302282bd843a45696e7ffc3ca2de3590867f742594ebef8",
+      "idle/1643555861826345-1.json": "28a86fd5135f7c203302282bd843a45696e7ffc3ca2de3590867f742594ebef8",
+      "local-aggregate-cleanup.json": "88b8499c76edfd4d70014c5b21988c7b8364d8d62fcc8c401e9ad052b10db392",
+      "owned/candidate-install-start-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/candidate-install-start-descendants.json": "5677c9af453021aec1fb429ab81f18ee08ea65a9cdb9d1a5aec0f6da2fb8052a",
+      "owned/candidate-install-start-output.jsonl": "695df9d959c65ddfe3d38093e73bb34cc74d24c0b17ec740f7cb893191976c5c",
+      "owned/candidate-install-start-owner.json": "11008ff0059c7fbf5642804cfdaef9e927f4936ef1e744e64f454b1f89eba503",
+      "owned/candidate-install-start-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/configuration-strix-1-1643296274099473-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/configuration-strix-1-1643296274099473-descendants.json": "63aea64c65bc39739efe7ee7897aadfd41592b4fb3c6253bf977497f50f0b394",
+      "owned/configuration-strix-1-1643296274099473-output.jsonl": "3d2b365b05f3384f91f41eef883335f1b8e6fc84868a07682ee823aa1b16c1c2",
+      "owned/configuration-strix-1-1643296274099473-owner.json": "491bd61eca767c2e6f30c3abd26878b7446c9c1325bfd101cb1888e11df32437",
+      "owned/configuration-strix-1-1643296274099473-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/configuration-strix-1-1643296274099473.launch-stop-1643296785124405-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/configuration-strix-1-1643296274099473.launch-stop-1643296785124405-descendants.json": "622336ce72582c1f3ab96b5d94104222815d32d579e0c3b47aa7d9b496fa2055",
+      "owned/configuration-strix-1-1643296274099473.launch-stop-1643296785124405-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/configuration-strix-1-1643296274099473.launch-stop-1643296785124405-owner.json": "45d297fc8fb52699ed5bf275484c1ba2658bd7da8d75528c70e229706f6fed2c",
+      "owned/configuration-strix-1-1643296274099473.launch-stop-1643296785124405-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/configuration-strix-2-1643295276099123-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/configuration-strix-2-1643295276099123-descendants.json": "e028e4cc544d0d93a420d53ae76dd32bdaebdaed41e67fea5aaaca58bb8f7030",
+      "owned/configuration-strix-2-1643295276099123-output.jsonl": "d1209759838a058ce782a71477270d463a29e9e8fa8d43c6e5174ca5761018b3",
+      "owned/configuration-strix-2-1643295276099123-owner.json": "706953202b3f3edb4fc1b01bf6fd03b4b8e93aedda09dbe06f2961264d318ae5",
+      "owned/configuration-strix-2-1643295276099123-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/configuration-strix-2-1643295276099123.launch-stop-1643295778941308-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/configuration-strix-2-1643295276099123.launch-stop-1643295778941308-descendants.json": "5bc0e400abca3b56b9069378daff0b3ce8ec5528e69cb8a5eb3046ab50ea0927",
+      "owned/configuration-strix-2-1643295276099123.launch-stop-1643295778941308-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/configuration-strix-2-1643295276099123.launch-stop-1643295778941308-owner.json": "63f5d22e969a5ab4eb451a13826d0c04ab2f7e878bfb764c903b60842fb783c9",
+      "owned/configuration-strix-2-1643295276099123.launch-stop-1643295778941308-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/configuration-strix-3-1643292863457260-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/configuration-strix-3-1643292863457260-descendants.json": "6312bfbcc9d200b8dea196dacde025272b328ec252981a63164287d81085f326",
+      "owned/configuration-strix-3-1643292863457260-output.jsonl": "f16f5cd6d8287704ce9ef4925c85e11af5c2bd386765ed05c041e2df4ce54f5a",
+      "owned/configuration-strix-3-1643292863457260-owner.json": "d6d83c3df818fe2ef935d8c3a09ce5259d5fac8b48fba16ec29768e351530c52",
+      "owned/configuration-strix-3-1643292863457260-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/configuration-strix-3-1643292863457260.launch-stop-1643293452633325-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/configuration-strix-3-1643292863457260.launch-stop-1643293452633325-descendants.json": "c16f98bb847d0796de177fbb40a3883c4800ebf247a65d05a2c09317e00d222a",
+      "owned/configuration-strix-3-1643292863457260.launch-stop-1643293452633325-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/configuration-strix-3-1643292863457260.launch-stop-1643293452633325-owner.json": "f2d33d8b15acb4b71877198e3f0084565763394b39f07a4d69e7aa4abe3a1563",
+      "owned/configuration-strix-3-1643292863457260.launch-stop-1643293452633325-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/configuration-strix-4-1643294028754671-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/configuration-strix-4-1643294028754671-descendants.json": "e442a120c31b05aa965a33a7948c0fc998777d67ed08f56394280d6bca08cafb",
+      "owned/configuration-strix-4-1643294028754671-output.jsonl": "705280d8460c0add583a5b80ff3c4369a38830f87c6c8bf7c3710ae6db8bb7a4",
+      "owned/configuration-strix-4-1643294028754671-owner.json": "274fc11d87acc36d72f237bb069c2eb07674e44472d9841adcd06d3063a050c8",
+      "owned/configuration-strix-4-1643294028754671-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/configuration-strix-4-1643294028754671.launch-stop-1643294613653905-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/configuration-strix-4-1643294028754671.launch-stop-1643294613653905-descendants.json": "2c58bd1f0e0f26febc4ee488ecd1454a580a811f69d38b686d5bc53dae7a3ae7",
+      "owned/configuration-strix-4-1643294028754671.launch-stop-1643294613653905-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/configuration-strix-4-1643294028754671.launch-stop-1643294613653905-owner.json": "c956727e89ffe09d99903644c3f00d61ecf0aabd2799e9b54c272f45fbeeaf1c",
+      "owned/configuration-strix-4-1643294028754671.launch-stop-1643294613653905-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/flags-strix-1-1643309000371488-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/flags-strix-1-1643309000371488-descendants.json": "f4dcd17d6f3dc5e20530b97fb5a42f1a12ff2b7121e20e1a91020f68e66136d5",
+      "owned/flags-strix-1-1643309000371488-output.jsonl": "5733298f490229bd69e7cfeb136854f0d57ed5a5bef2fdd4915a97a787013085",
+      "owned/flags-strix-1-1643309000371488-owner.json": "720aeb028a7882872f3f1988e4110478cf1bd8c854812f2f32a9eb6dba2df90f",
+      "owned/flags-strix-1-1643309000371488-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/flags-strix-1-1643309000371488.launch-stop-1643309546642905-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/flags-strix-1-1643309000371488.launch-stop-1643309546642905-descendants.json": "94e06b515ff2e0c4b9f3c0aa307be0c60e15ff296fde0355b157d2f72ca83d90",
+      "owned/flags-strix-1-1643309000371488.launch-stop-1643309546642905-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/flags-strix-1-1643309000371488.launch-stop-1643309546642905-owner.json": "47a9e41c9e75df61100c7815e0f3c7b4327087a6f741337445038c800ab3c661",
+      "owned/flags-strix-1-1643309000371488.launch-stop-1643309546642905-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/flags-strix-2-1643306874042566-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/flags-strix-2-1643306874042566-descendants.json": "a616ba14025d68ac5c1d2d99aec438d5652f32f9b4d3de8063930e669fa6eb2f",
+      "owned/flags-strix-2-1643306874042566-output.jsonl": "5733298f490229bd69e7cfeb136854f0d57ed5a5bef2fdd4915a97a787013085",
+      "owned/flags-strix-2-1643306874042566-owner.json": "557fcae2643243c0e86f47ebcac8b3f2e4ff5c47019956d1a21a1a0bd05899fd",
+      "owned/flags-strix-2-1643306874042566-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/flags-strix-2-1643306874042566.launch-stop-1643307429390355-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/flags-strix-2-1643306874042566.launch-stop-1643307429390355-descendants.json": "5bd703cb448dc64037d020d3715c37f57dff2376bb2c72e87b57627d3e99f0c5",
+      "owned/flags-strix-2-1643306874042566.launch-stop-1643307429390355-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/flags-strix-2-1643306874042566.launch-stop-1643307429390355-owner.json": "86c57bd5c4ca8bc8090e65eef21d209d84897b5e22b36391d434dd26fdcb6ca9",
+      "owned/flags-strix-2-1643306874042566.launch-stop-1643307429390355-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/flags-strix-3-1643301977091367-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/flags-strix-3-1643301977091367-descendants.json": "58760d917000037cd28d6428eb32bf536a1a832bc8ec37c10734097d31680e78",
+      "owned/flags-strix-3-1643301977091367-output.jsonl": "5733298f490229bd69e7cfeb136854f0d57ed5a5bef2fdd4915a97a787013085",
+      "owned/flags-strix-3-1643301977091367-owner.json": "7863b9c2c822e611cfa1577184d06f23a34efb508feaa0b5c88037bcd547697d",
+      "owned/flags-strix-3-1643301977091367-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/flags-strix-3-1643301977091367.launch-stop-1643302545653963-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/flags-strix-3-1643301977091367.launch-stop-1643302545653963-descendants.json": "d19ddd7b0bdb923de9d65f6104d5ee45893ac0753a8f142b33997a7ce1d93eec",
+      "owned/flags-strix-3-1643301977091367.launch-stop-1643302545653963-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/flags-strix-3-1643301977091367.launch-stop-1643302545653963-owner.json": "13ac34ca37aba3703fa5d7863683b054d83ac2a1507f8938a9b8866a4ebdc355",
+      "owned/flags-strix-3-1643301977091367.launch-stop-1643302545653963-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/flags-strix-4-1643304425513845-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/flags-strix-4-1643304425513845-descendants.json": "a8c8067bd902843d8c022ccd72c5f7f1493df8af18a4bfc90e38d12d4cd848e8",
+      "owned/flags-strix-4-1643304425513845-output.jsonl": "5733298f490229bd69e7cfeb136854f0d57ed5a5bef2fdd4915a97a787013085",
+      "owned/flags-strix-4-1643304425513845-owner.json": "ebb84ffdc919222a33be4092210d8b24147ef8934f5382aeeb9aa8129da038e0",
+      "owned/flags-strix-4-1643304425513845-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/flags-strix-4-1643304425513845.launch-stop-1643305010384023-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/flags-strix-4-1643304425513845.launch-stop-1643305010384023-descendants.json": "e6a6086a14d1c0fac3435e7193d48aa5378d5718fd2cfff184d593bd7dc541a2",
+      "owned/flags-strix-4-1643304425513845.launch-stop-1643305010384023-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/flags-strix-4-1643304425513845.launch-stop-1643305010384023-owner.json": "11c02adb0508ca02eb610ff9609894d647894ec4ef31130be847c877e3e4efba",
+      "owned/flags-strix-4-1643304425513845.launch-stop-1643305010384023-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/mapping-strix-1-1643300832518955-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/mapping-strix-1-1643300832518955-descendants.json": "567b223c1c2a9f3bfa517b0e721086adabffcd109b7d9ca0d26f3f77a17f034f",
+      "owned/mapping-strix-1-1643300832518955-output.jsonl": "1a4e612b25f9c3762aa30b48f7843b3d6cae4f1338a8dc2e6fc740fe3373a58a",
+      "owned/mapping-strix-1-1643300832518955-owner.json": "f05681b5e634ac264645a6ff5e0b95d23a9a23cba2da7fa655c5dacb9e28e027",
+      "owned/mapping-strix-1-1643300832518955-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/mapping-strix-1-1643300832518955.launch-stop-1643301407705497-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/mapping-strix-1-1643300832518955.launch-stop-1643301407705497-descendants.json": "798b57201de8f65404ac893b70dc7c1de945bda4bb8a059d13cfbc6228db547b",
+      "owned/mapping-strix-1-1643300832518955.launch-stop-1643301407705497-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/mapping-strix-1-1643300832518955.launch-stop-1643301407705497-owner.json": "76b6592ab608d13e772d2fa0d664d000ceee4d47bb79cb601769ff30d0ea44b7",
+      "owned/mapping-strix-1-1643300832518955.launch-stop-1643301407705497-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/mapping-strix-2-1643299769298372-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/mapping-strix-2-1643299769298372-descendants.json": "04bd40aa6098a2001c334fca649cceeabce416fe189af14ad6b78ac95f47da39",
+      "owned/mapping-strix-2-1643299769298372-output.jsonl": "1a4e612b25f9c3762aa30b48f7843b3d6cae4f1338a8dc2e6fc740fe3373a58a",
+      "owned/mapping-strix-2-1643299769298372-owner.json": "51de3574b03fe1de77b948b41d7cd276cf7187c8f2d94505d165116540d34702",
+      "owned/mapping-strix-2-1643299769298372-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/mapping-strix-2-1643299769298372.launch-stop-1643300261037088-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/mapping-strix-2-1643299769298372.launch-stop-1643300261037088-descendants.json": "ae8b8a417681c25c1d943254969d2a0361a34c6757497d1b068a43d6463ee7b9",
+      "owned/mapping-strix-2-1643299769298372.launch-stop-1643300261037088-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/mapping-strix-2-1643299769298372.launch-stop-1643300261037088-owner.json": "24b313d366f062eb752483b1553e26eaae710b7d42da1e493cafc3898c7d7a25",
+      "owned/mapping-strix-2-1643299769298372.launch-stop-1643300261037088-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/mapping-strix-3-1643297307376913-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/mapping-strix-3-1643297307376913-descendants.json": "3f678a48f4f370e9e7ebb1c1caadb9b5c5672d93fa4ec7c127e81f52988f09b9",
+      "owned/mapping-strix-3-1643297307376913-output.jsonl": "1a4e612b25f9c3762aa30b48f7843b3d6cae4f1338a8dc2e6fc740fe3373a58a",
+      "owned/mapping-strix-3-1643297307376913-owner.json": "897c391d5e72c6c9beebc1450aac7d9b8fb39c00afecb6ab341859136d7d5914",
+      "owned/mapping-strix-3-1643297307376913-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/mapping-strix-3-1643297307376913.launch-stop-1643297888494549-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/mapping-strix-3-1643297307376913.launch-stop-1643297888494549-descendants.json": "e6b4e742e78599f840ea02dc63a8951556e1ac1a7cca62837b8490c3b49e97eb",
+      "owned/mapping-strix-3-1643297307376913.launch-stop-1643297888494549-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/mapping-strix-3-1643297307376913.launch-stop-1643297888494549-owner.json": "32bc68ad682c6f54a8844d45b1bce8ebf4077b3e08174fb897f8d017bc51cccc",
+      "owned/mapping-strix-3-1643297307376913.launch-stop-1643297888494549-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/mapping-strix-4-1643298557216696-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/mapping-strix-4-1643298557216696-descendants.json": "43a1d332e7c922f29ab0e95cb7003ce3787eec33eda8f60673ac308d299307ff",
+      "owned/mapping-strix-4-1643298557216696-output.jsonl": "1a4e612b25f9c3762aa30b48f7843b3d6cae4f1338a8dc2e6fc740fe3373a58a",
+      "owned/mapping-strix-4-1643298557216696-owner.json": "680d26f6f6d395a1456f4026aed1e2b0ac158677dc34f00fb866b5c989db56c3",
+      "owned/mapping-strix-4-1643298557216696-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/mapping-strix-4-1643298557216696.launch-stop-1643299122798222-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/mapping-strix-4-1643298557216696.launch-stop-1643299122798222-descendants.json": "99917f4acdc2a281d653ee25a33c195a9b8299a83a0bca6623dc611e43fa8d76",
+      "owned/mapping-strix-4-1643298557216696.launch-stop-1643299122798222-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/mapping-strix-4-1643298557216696.launch-stop-1643299122798222-owner.json": "60db124703db6baa731318561682565ad1514ad258bdad9f2efee462da06930b",
+      "owned/mapping-strix-4-1643298557216696.launch-stop-1643299122798222-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/production-remove-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/production-remove-descendants.json": "b2285bd05ab8f3f9c0642e301cad02213dec041d6e98cd388379d10cc5babb8d",
+      "owned/production-remove-output.jsonl": "208832ef7cd92599465846eb621b0a854c0b19e8fe2066a3b55ae867dda1d8e4",
+      "owned/production-remove-owner.json": "812cd019bd1e6989fa1239b7e67d5b6f537a51103616aaddadf1b6630ff70bd7",
+      "owned/production-remove-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-1-1643104471630505-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-1-1643104471630505-descendants.json": "e2479ec7b3fea602d698ae8748753c016d1c1cac2cba2fc4b5fd4c6c0c982950",
+      "owned/snapshot-strix-1-1643104471630505-output.jsonl": "3f4c6e953b7572a4f3c96bbbbd89877acbb8d9be3fc26120812c09a2744e53aa",
+      "owned/snapshot-strix-1-1643104471630505-owner.json": "6ecdf9a3843c43dc91dd80ea804d63ea0e302ae53b6433d670fe4d9475e2606f",
+      "owned/snapshot-strix-1-1643104471630505-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-1-1643104471630505.launch-stop-1643105050475104-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-1-1643104471630505.launch-stop-1643105050475104-descendants.json": "bd6b029d2e3f9a08460ac00fcede391622ae797d02ea43cfbeb0c0623adfa204",
+      "owned/snapshot-strix-1-1643104471630505.launch-stop-1643105050475104-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/snapshot-strix-1-1643104471630505.launch-stop-1643105050475104-owner.json": "f6a2f6e5135a5eb3dce04cff7a5739a714c14e17df40c46ae78b31112ed052c1",
+      "owned/snapshot-strix-1-1643104471630505.launch-stop-1643105050475104-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-1-1643556162479951-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-1-1643556162479951-descendants.json": "4cdbdbe7d9bd1baa8467a225c9b428948d0cbfa3ae7f16ce26ae86724b19edef",
+      "owned/snapshot-strix-1-1643556162479951-output.jsonl": "e8a7b3afed8c574e81de3947274827506e22ce8d9d288bcb4cf53ee79ae31742",
+      "owned/snapshot-strix-1-1643556162479951-owner.json": "4b4abbc4c933aeb0c66fc00bbc9dd542fb860e5d43291805e33429e242f93036",
+      "owned/snapshot-strix-1-1643556162479951-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-1-1643556162479951.launch-stop-1643556725548028-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-1-1643556162479951.launch-stop-1643556725548028-descendants.json": "7a1062ec076ac5730a04bd29b2a612ecea2193e5e552c2fa5d8515400a757210",
+      "owned/snapshot-strix-1-1643556162479951.launch-stop-1643556725548028-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/snapshot-strix-1-1643556162479951.launch-stop-1643556725548028-owner.json": "af604687461b18a840b2e40297bf7d3699a91d15926e79008caaa9c0c02f8030",
+      "owned/snapshot-strix-1-1643556162479951.launch-stop-1643556725548028-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-2-1643105537441864-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-2-1643105537441864-descendants.json": "ac5026a7c315bb12331c86de801f96ab9a98eb5477540ed3e532d793828c3278",
+      "owned/snapshot-strix-2-1643105537441864-output.jsonl": "b49536b42f695a4cb93e797a3a3bc5edd8683ddd68fea1b7232d63bb8e7de4dc",
+      "owned/snapshot-strix-2-1643105537441864-owner.json": "4abd09f55486241b7eda3a2ddc90d96adbfe09bafdc8bc104e9a6af24a94ea53",
+      "owned/snapshot-strix-2-1643105537441864-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-2-1643105537441864.launch-stop-1643106033840047-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-2-1643105537441864.launch-stop-1643106033840047-descendants.json": "35debcc6d54cbd0f5bd847a6bd44654ae3bede1a175df33d107ab005a1cbc359",
+      "owned/snapshot-strix-2-1643105537441864.launch-stop-1643106033840047-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/snapshot-strix-2-1643105537441864.launch-stop-1643106033840047-owner.json": "0fbd13c87b11ea81a79282b980e770f98bb0d38289d74501667f3edcaa3cc10d",
+      "owned/snapshot-strix-2-1643105537441864.launch-stop-1643106033840047-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-2-1643557269921249-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-2-1643557269921249-descendants.json": "3d607e2e46b5b6b67bb2e11a7f1d8f602e25549a9105f9755c344c9b21f0e3a0",
+      "owned/snapshot-strix-2-1643557269921249-output.jsonl": "2c969e97c0f53e1c59cca621d5e269cd69e2558345dd0d099dd0b78c1b4622a0",
+      "owned/snapshot-strix-2-1643557269921249-owner.json": "21479c6075ebad11f097c1663e0af36ab80e4f769bbf101ed00c8978b394c747",
+      "owned/snapshot-strix-2-1643557269921249-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-2-1643557269921249.launch-stop-1643557834929243-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-2-1643557269921249.launch-stop-1643557834929243-descendants.json": "3177659146d0634acc0a9f71412f5b6d694d34c15047d709b5e35ea1e53c3276",
+      "owned/snapshot-strix-2-1643557269921249.launch-stop-1643557834929243-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/snapshot-strix-2-1643557269921249.launch-stop-1643557834929243-owner.json": "4d1e56e06aeaf3714a3a579cb20ba72ec4bd4f6f2e2a1d77e180c73c7f430395",
+      "owned/snapshot-strix-2-1643557269921249.launch-stop-1643557834929243-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-3-1643106531304653-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-3-1643106531304653-descendants.json": "495eeb5923a0af17af78c3d36ec0b2001e5b77c4a44099b39925e5320af83d82",
+      "owned/snapshot-strix-3-1643106531304653-output.jsonl": "d8eb4415c1db404be27e993686ac5f9a62705e66c87c17ce73861c3af9fbdd62",
+      "owned/snapshot-strix-3-1643106531304653-owner.json": "d64c62f3f04003eda08dc805279c8ea0b73e0df7e610f1439c7eb42df40d1af8",
+      "owned/snapshot-strix-3-1643106531304653-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-3-1643106531304653.launch-stop-1643107097390212-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-3-1643106531304653.launch-stop-1643107097390212-descendants.json": "1ea13eaecc17f5ee7ae75acbbf0fdaa7577f09cda2d18f8733705ccd725cd7cd",
+      "owned/snapshot-strix-3-1643106531304653.launch-stop-1643107097390212-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/snapshot-strix-3-1643106531304653.launch-stop-1643107097390212-owner.json": "4e85c03e33a7c87ecdb0cb3bfa2672190f997ef91be52653ca397912cd7b4c47",
+      "owned/snapshot-strix-3-1643106531304653.launch-stop-1643107097390212-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-3-1643558322276514-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-3-1643558322276514-descendants.json": "bc2c338776e7dcf815fb34e508ec54563a6ee7380dc23652aefbdd689ae925d3",
+      "owned/snapshot-strix-3-1643558322276514-output.jsonl": "cd2f4e1cc731e0417b60e9bae9be457b7db26b802450106b743f8f566421b808",
+      "owned/snapshot-strix-3-1643558322276514-owner.json": "e1335d0eef49aad7907d175d1696adcbf80d88b561815373c93dd299a5a00b56",
+      "owned/snapshot-strix-3-1643558322276514-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-3-1643558322276514.launch-stop-1643558884956603-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-3-1643558322276514.launch-stop-1643558884956603-descendants.json": "e6dc6f9d81b6baeea0158b9ed1149b2a16335338238d4aa72e4155a5e3b92935",
+      "owned/snapshot-strix-3-1643558322276514.launch-stop-1643558884956603-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/snapshot-strix-3-1643558322276514.launch-stop-1643558884956603-owner.json": "363d44b1aed3c7ff3eedcc3e8af7a3d834c15441d678627672e37139343364a5",
+      "owned/snapshot-strix-3-1643558322276514.launch-stop-1643558884956603-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-4-1643107671166766-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-4-1643107671166766-descendants.json": "f737a6e26850a177c8739791b5c2769ffd43d0f26d0dac9bcbbe557a3f9e975d",
+      "owned/snapshot-strix-4-1643107671166766-output.jsonl": "3e00916fa766fd4403ade26f0f5ec2fe868b39ab2bb4f94de15880566a6e2583",
+      "owned/snapshot-strix-4-1643107671166766-owner.json": "1c5ffda3d302145dc46dfcd3cc63cce5f1d673484bc8f4222062e93a3a1458e8",
+      "owned/snapshot-strix-4-1643107671166766-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-4-1643107671166766.launch-stop-1643108321069361-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-4-1643107671166766.launch-stop-1643108321069361-descendants.json": "7b400660b97d93abfa201edd022efa859982c5378f3b7a849bdaed4c374a13e3",
+      "owned/snapshot-strix-4-1643107671166766.launch-stop-1643108321069361-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/snapshot-strix-4-1643107671166766.launch-stop-1643108321069361-owner.json": "130a8458b69e8838ad6e4e1a5f8f35fc99c0c4a76cfb676cabcba053b1300368",
+      "owned/snapshot-strix-4-1643107671166766.launch-stop-1643108321069361-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-4-1643559525353614-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-4-1643559525353614-descendants.json": "45c51adc2cc780d828bb16e69ae73607e6dc1ca1ad2bf33805f33d1a830455eb",
+      "owned/snapshot-strix-4-1643559525353614-output.jsonl": "7bcbbbf4a7929e4996ac6d530b9c1b48dbadd0310ad12542752051617b126de7",
+      "owned/snapshot-strix-4-1643559525353614-owner.json": "02e1f229cc3382545c3930fce049bb80bea3e0cc131c66bf836f6c2e673bd9b5",
+      "owned/snapshot-strix-4-1643559525353614-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/snapshot-strix-4-1643559525353614.launch-stop-1643560169699428-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/snapshot-strix-4-1643559525353614.launch-stop-1643560169699428-descendants.json": "a742a1b6e65b884367b0810f9cc64780364b06e798aa0348b3d18648fa9375fd",
+      "owned/snapshot-strix-4-1643559525353614.launch-stop-1643560169699428-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/snapshot-strix-4-1643559525353614.launch-stop-1643560169699428-owner.json": "b999ab90fc13520ca51c98f006b4e60b9f3a99483acbe2c630d6d2492179f5d7",
+      "owned/snapshot-strix-4-1643559525353614.launch-stop-1643560169699428-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/sources-strix-1-1643310082105442-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/sources-strix-1-1643310082105442-descendants.json": "ee724218d8bcf26cc5a3a4bbf60fc58a65203bddd786b21be2705234c13753e0",
+      "owned/sources-strix-1-1643310082105442-output.jsonl": "cc0a651395cc55d93558c8aea44ccd5b9c94f4d4f05c816b150d66e5524184f5",
+      "owned/sources-strix-1-1643310082105442-owner.json": "6e3eb17ac8138b6e4308a1352edee784e5307984b51c7a0a35beb6c3645b323d",
+      "owned/sources-strix-1-1643310082105442-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/sources-strix-1-1643310082105442.launch-stop-1643310624658862-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/sources-strix-1-1643310082105442.launch-stop-1643310624658862-descendants.json": "b7e91472e60bed6e6b1a87e48284962d9d66deb35bcc46712a3ca8618658f3ca",
+      "owned/sources-strix-1-1643310082105442.launch-stop-1643310624658862-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/sources-strix-1-1643310082105442.launch-stop-1643310624658862-owner.json": "e3033d7834382120241ff7e35b581a9d75c14807122b7814012ab1284885a5bd",
+      "owned/sources-strix-1-1643310082105442.launch-stop-1643310624658862-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/sources-strix-2-1643307971916027-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/sources-strix-2-1643307971916027-descendants.json": "a9cf5316104614a6196a5e1c1fdde35b7672144263f82c7e86ba04b7e9801781",
+      "owned/sources-strix-2-1643307971916027-output.jsonl": "b266b292d734597a5039fe0e21d7aba6e912d871350db2b8a8f13457106b35ce",
+      "owned/sources-strix-2-1643307971916027-owner.json": "0e5506eb3083b673aa8c04fe28d0f55db9c27d04fcdecda2a6f191f71b67514e",
+      "owned/sources-strix-2-1643307971916027-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/sources-strix-2-1643307971916027.launch-stop-1643308456374266-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/sources-strix-2-1643307971916027.launch-stop-1643308456374266-descendants.json": "9b236e0949845425c5230d478b4c8e7fbf8858553211dfc143d1e487f8e14f9e",
+      "owned/sources-strix-2-1643307971916027.launch-stop-1643308456374266-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/sources-strix-2-1643307971916027.launch-stop-1643308456374266-owner.json": "bcdfdaee4a71cd0f4424d0dbfa8ecbe143ecd23ac60f8d9b10d6b55cd4933f85",
+      "owned/sources-strix-2-1643307971916027.launch-stop-1643308456374266-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/sources-strix-3-1643303196952900-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/sources-strix-3-1643303196952900-descendants.json": "5e0982f067df2e573542ab4a7bfb4cb60e2d0b2a994329dd0b6d5ef1e118599e",
+      "owned/sources-strix-3-1643303196952900-output.jsonl": "42321c5cf123e1c94684aeaca516cf2fd47140d047501d1f2757c01885e0978c",
+      "owned/sources-strix-3-1643303196952900-owner.json": "da871343bc0058dd941517772323470bd3b46ee68471da1ab6cb5a81c1d9631f",
+      "owned/sources-strix-3-1643303196952900-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/sources-strix-3-1643303196952900.launch-stop-1643303773279024-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/sources-strix-3-1643303196952900.launch-stop-1643303773279024-descendants.json": "a24f91f8cf9774c6258d70b1f1ef68e636755e68094e3541cf60c29a479998dc",
+      "owned/sources-strix-3-1643303196952900.launch-stop-1643303773279024-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/sources-strix-3-1643303196952900.launch-stop-1643303773279024-owner.json": "bf6f17318503279ccbfd2f6b4b78dff7dc370814bd3f80876ebf45d6b0dc901b",
+      "owned/sources-strix-3-1643303196952900.launch-stop-1643303773279024-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/sources-strix-4-1643305665710982-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/sources-strix-4-1643305665710982-descendants.json": "610adf6fcbd52786fcb0b814f4c56f41222e7dc3ef225716e2653ea60e4794cd",
+      "owned/sources-strix-4-1643305665710982-output.jsonl": "bc2273f9ad6370713f9e7f8e8d9a0975c5c3dd38b4ab50c5b740ec1b45e2d027",
+      "owned/sources-strix-4-1643305665710982-owner.json": "8fd1623e6991316c584229cd83e822eb216d077db7f1ba315e90b9c5e6e9fbe5",
+      "owned/sources-strix-4-1643305665710982-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/sources-strix-4-1643305665710982.launch-stop-1643306236261603-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/sources-strix-4-1643305665710982.launch-stop-1643306236261603-descendants.json": "515d603052e282ae20401b3bab2399e10ac5a93abd4b046dca20113491d9bd9f",
+      "owned/sources-strix-4-1643305665710982.launch-stop-1643306236261603-output.jsonl": "f01d6194335f4a4fc19e9c400b8160882804bbac36cc064214ae077099046042",
+      "owned/sources-strix-4-1643305665710982.launch-stop-1643306236261603-owner.json": "a0f385b137ae06274ac8dd83e9560663196c8d282f95f3d798185a87c645962d",
+      "owned/sources-strix-4-1643305665710982.launch-stop-1643306236261603-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/worker-chat-production-chat-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/worker-chat-production-chat-descendants.json": "538b9773c48ed3a543b1a17ccffefe42eb17115937f28738bc0cb6e40fa9560c",
+      "owned/worker-chat-production-chat-owner.json": "96b8a2b467921de9df40bd572e78555e098a4b586c6434af08939b696b3f1bf8",
+      "owned/worker-chat-production-chat-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/worker-chat-production-ready-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/worker-chat-production-ready-descendants.json": "0ce6d937295427c43c771115e09946c74ff63fe89273a6f880664fc5d13fabaf",
+      "owned/worker-chat-production-ready-owner.json": "555a2877d4e5e0fd656a4a88ff3c212f2715e8fdaa2d742a129205d73e936603",
+      "owned/worker-chat-production-ready-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/worker-cleanup-queries-remote-cleanup-stage-1643311580425074-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/worker-cleanup-queries-remote-cleanup-stage-1643311580425074-descendants.json": "fa39819d480d9ebfc15c47a5cc21db21929f7662fe1fbf300153fa9bbaa25144",
+      "owned/worker-cleanup-queries-remote-cleanup-stage-1643311580425074-owner.json": "287b4bbd50700b61465df73cf9a7553d99c2f141947764fbf60dd7f0440c2955",
+      "owned/worker-cleanup-queries-remote-cleanup-stage-1643311580425074-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/worker-cleanup-queries-remote-cleanup-stage-1643561214073454-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/worker-cleanup-queries-remote-cleanup-stage-1643561214073454-descendants.json": "dbf95fc16c33612f9969d9bef32c0a3f42f25d03631adf4ba6189c2583fa748d",
+      "owned/worker-cleanup-queries-remote-cleanup-stage-1643561214073454-owner.json": "49e9605b678dbb2758dec3b42c120171a5389bc5c04e602621a0a8faf2556034",
+      "owned/worker-cleanup-queries-remote-cleanup-stage-1643561214073454-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/worker-configuration-configuration-stage-1643292767647028-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/worker-configuration-configuration-stage-1643292767647028-descendants.json": "4ce60ec0826fa638933e55d9b8a17b515d46e5a6013675b0fd0ad6c4bc661826",
+      "owned/worker-configuration-configuration-stage-1643292767647028-output.jsonl": "c682da82ac0d1671a8f22cbe28d4e5312adcfb0721233980a200e8808cfadb17",
+      "owned/worker-configuration-configuration-stage-1643292767647028-owner.json": "46227169dd2bf98b4c33a401c86f99c798dc02efec9ee7d8074d71bf5b1579d6",
+      "owned/worker-configuration-configuration-stage-1643292767647028-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/worker-idle-idle-stage-1643104072484704-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/worker-idle-idle-stage-1643104072484704-descendants.json": "c98729b693929ab7acc18f490283b2f03a158bbad10e0de28784825f6cde89fb",
+      "owned/worker-idle-idle-stage-1643104072484704-owner.json": "1e33a39bf4008dd0fc76ca23fdfc8cfd91d129ec304250846f6889610cfe305a",
+      "owned/worker-idle-idle-stage-1643104072484704-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/worker-idle-idle-stage-1643555767017087-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/worker-idle-idle-stage-1643555767017087-descendants.json": "ae3839a6e7ddb749551801b875733df86f794d6d59d5587a0bf5a8a24e776903",
+      "owned/worker-idle-idle-stage-1643555767017087-owner.json": "9b325d330db90e4ffe764eec0a1f2cc728350c7ce90530ba7c289141e9bec812",
+      "owned/worker-idle-idle-stage-1643555767017087-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/worker-snapshot-snapshot-stage-1643104390528510-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/worker-snapshot-snapshot-stage-1643104390528510-descendants.json": "d4d450ebcda2fabac4d0e6a6c24913aff5ea640b7096f49edfbc870b1887bb43",
+      "owned/worker-snapshot-snapshot-stage-1643104390528510-owner.json": "5d271c96b2641d61976bf212d65991118a0053990d978d665749dd9a6bc4ce68",
+      "owned/worker-snapshot-snapshot-stage-1643104390528510-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "owned/worker-snapshot-snapshot-stage-1643556085111867-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owned/worker-snapshot-snapshot-stage-1643556085111867-descendants.json": "85b46ba363666eae6cc85b60adedfe265af5d5c758d61e8ff73611a33e6a9816",
+      "owned/worker-snapshot-snapshot-stage-1643556085111867-owner.json": "1025e12b3716b01281b0d013c0c1691ff1ff4c13f58fce205eb6bcdc6fa123e6",
+      "owned/worker-snapshot-snapshot-stage-1643556085111867-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+      "parent-result.json": "cb8b04abc4fc56904754a4b0a38e0aaf31bfc6f166849659c366d97b434a4210",
+      "production-chat.json": "6fcb83bc2498fb4b2ccfe6c6eb482746247badf6aa4aff7f02ef5844792a7178",
+      "production-ready.json": "6fcb83bc2498fb4b2ccfe6c6eb482746247badf6aa4aff7f02ef5844792a7178",
+      "queries/configuration-strix-1-1643296274099473.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/configuration-strix-1-1643296274099473.context.json": "7daccc9b03c7986c90991097b9ee8aec1f6074f7925787d32b258eb1833a9e50",
+      "queries/configuration-strix-1-1643296274099473.launch.json": "acd8b179aad10d5f8efee5cd5f66db1d07ec9f77b00ce591e547a4146fd1728e",
+      "queries/configuration-strix-1-1643296274099473.py": "08be930fd95df1737e1ee97bd2db2889635dc1b7f09a0d1d80f3eb4021e64666",
+      "queries/configuration-strix-2-1643295276099123.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/configuration-strix-2-1643295276099123.context.json": "02588f9962fd895b0600e7f0df6a79e87cf384aaed6c3aba4ae88001573eee88",
+      "queries/configuration-strix-2-1643295276099123.launch.json": "6c96f2466edce158a20fe9c22a8eb97357ace7f42638e3544f2bababb13ba985",
+      "queries/configuration-strix-2-1643295276099123.py": "0ec3cf982d224827011354998eda5aa983ef4603453b74120aa66e69c40d0655",
+      "queries/configuration-strix-3-1643292863457260.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/configuration-strix-3-1643292863457260.context.json": "7b1c35010b94c76a6cc9674e7dfc78740914ee76b7cc2ed43b81ae5e06ff7c37",
+      "queries/configuration-strix-3-1643292863457260.launch.json": "9e41cb3ad97a886758645f69ad0192b6f52b13b2c2faf2675d6c1b043b9c7643",
+      "queries/configuration-strix-3-1643292863457260.py": "f15f5bfab54ed318da3e4ae95a880d06987a3f055e8e47cc86224fd05924117e",
+      "queries/configuration-strix-4-1643294028754671.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/configuration-strix-4-1643294028754671.context.json": "b01fdbe6d204cc512745192aba6849216dfcfbdf6e9a7dfab9b93f6ef63d72b8",
+      "queries/configuration-strix-4-1643294028754671.launch.json": "73bd538fd1ac1deb4dfcc4281995d4f728b1b0ef1c8e5c2324a4ee88b9c37b2f",
+      "queries/configuration-strix-4-1643294028754671.py": "518c13de26942ee134e53d716cf89b86caff76e9d3ad8eb7837168e267c63b79",
+      "queries/flags-strix-1-1643309000371488.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/flags-strix-1-1643309000371488.context.json": "7daccc9b03c7986c90991097b9ee8aec1f6074f7925787d32b258eb1833a9e50",
+      "queries/flags-strix-1-1643309000371488.launch.json": "e4bcaf1590b2b4b81ef31e49f3c7ab165cbe9325206497e5f439ec22a9c2dd8c",
+      "queries/flags-strix-1-1643309000371488.py": "2667c70155ede942eb8ef7e4d0bcc869b5375d460872f9a5e001091e8ef6cb85",
+      "queries/flags-strix-2-1643306874042566.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/flags-strix-2-1643306874042566.context.json": "02588f9962fd895b0600e7f0df6a79e87cf384aaed6c3aba4ae88001573eee88",
+      "queries/flags-strix-2-1643306874042566.launch.json": "274cbbf17eda3871159e778a96ed715b80b93932b8f15b936415c4832b67afa8",
+      "queries/flags-strix-2-1643306874042566.py": "eb83f347b740988dbfead8aaf5e93b384caa4eaace85317d3a889bbe2130937b",
+      "queries/flags-strix-3-1643301977091367.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/flags-strix-3-1643301977091367.context.json": "7b1c35010b94c76a6cc9674e7dfc78740914ee76b7cc2ed43b81ae5e06ff7c37",
+      "queries/flags-strix-3-1643301977091367.launch.json": "b0705b44c0f81bcd744d39277de0501803735f2e2ae0788c1313919a7ed2ac87",
+      "queries/flags-strix-3-1643301977091367.py": "a74f664e7eed4d3115956e42b1a632768caa8ff7fe59ef90bc9f22e8cebe0d94",
+      "queries/flags-strix-4-1643304425513845.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/flags-strix-4-1643304425513845.context.json": "b01fdbe6d204cc512745192aba6849216dfcfbdf6e9a7dfab9b93f6ef63d72b8",
+      "queries/flags-strix-4-1643304425513845.launch.json": "a221ef6287e213449f372996bc7dc5d0f67df4f14b98b7c5391d4757447324b4",
+      "queries/flags-strix-4-1643304425513845.py": "ef991bfd5bc0b1f0610b39c096e53af6d5b85b977e710bf4219d41ea4c7b3b5c",
+      "queries/mapping-strix-1-1643300832518955.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/mapping-strix-1-1643300832518955.context.json": "7daccc9b03c7986c90991097b9ee8aec1f6074f7925787d32b258eb1833a9e50",
+      "queries/mapping-strix-1-1643300832518955.launch.json": "fa342e3f4b0258c08b46466b8132a3db3a24cdfd3622852c56445f7bc68d5942",
+      "queries/mapping-strix-1-1643300832518955.py": "970fce7dff0b963a1fba17f695aeeed8796d2e1c9c6c827ae680492ea8dbc0ba",
+      "queries/mapping-strix-2-1643299769298372.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/mapping-strix-2-1643299769298372.context.json": "02588f9962fd895b0600e7f0df6a79e87cf384aaed6c3aba4ae88001573eee88",
+      "queries/mapping-strix-2-1643299769298372.launch.json": "4b2e3be0f994fbbe7ae49e2bb83de32ef28a3e7ff279dde9d93c71bb1d781209",
+      "queries/mapping-strix-2-1643299769298372.py": "e6c0ff49216faabe78dfca94c543b382b25e1ef2cb2d860f6507d09c43ace10a",
+      "queries/mapping-strix-3-1643297307376913.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/mapping-strix-3-1643297307376913.context.json": "7b1c35010b94c76a6cc9674e7dfc78740914ee76b7cc2ed43b81ae5e06ff7c37",
+      "queries/mapping-strix-3-1643297307376913.launch.json": "3363085cf8048679252cc61f1ab7e4664e0d7dc1b75609561377521ba6a14714",
+      "queries/mapping-strix-3-1643297307376913.py": "17647110f5c1759d3b7940a81a1015df123b881593d1d2ea19ea7916f4af9773",
+      "queries/mapping-strix-4-1643298557216696.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/mapping-strix-4-1643298557216696.context.json": "b01fdbe6d204cc512745192aba6849216dfcfbdf6e9a7dfab9b93f6ef63d72b8",
+      "queries/mapping-strix-4-1643298557216696.launch.json": "c9d72801698862c11af956a8467fda1e359e24803e1edef248c60ac1fed9d28e",
+      "queries/mapping-strix-4-1643298557216696.py": "178316396bfc32330a6c169ecc77bb659a53276dfd7a023310f6794c0d482e7e",
+      "queries/snapshot-strix-1-1643104471630505.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/snapshot-strix-1-1643104471630505.context.json": "387c1320bb688457363fe02c0e1329d85fe01bbdb0ab4c6672476939154739ab",
+      "queries/snapshot-strix-1-1643104471630505.launch.json": "437d709ce5d0e18d370bce62b01021c60ae9876639bbb55f7ce42f83930cb6f6",
+      "queries/snapshot-strix-1-1643104471630505.py": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+      "queries/snapshot-strix-1-1643556162479951.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/snapshot-strix-1-1643556162479951.context.json": "387c1320bb688457363fe02c0e1329d85fe01bbdb0ab4c6672476939154739ab",
+      "queries/snapshot-strix-1-1643556162479951.launch.json": "a746239407df39562f093054ea0a2eafb662da8e355ddf18e0f99877837b8fea",
+      "queries/snapshot-strix-1-1643556162479951.py": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+      "queries/snapshot-strix-2-1643105537441864.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/snapshot-strix-2-1643105537441864.context.json": "3222f795bf6adf7ad48724ca49c36db937ee36836313fd241a676a53e21e09f0",
+      "queries/snapshot-strix-2-1643105537441864.launch.json": "7a8fbe7b64ae946a9e42c238fda7db46d555a0229193141b70b4d92b3a40b322",
+      "queries/snapshot-strix-2-1643105537441864.py": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+      "queries/snapshot-strix-2-1643557269921249.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/snapshot-strix-2-1643557269921249.context.json": "3222f795bf6adf7ad48724ca49c36db937ee36836313fd241a676a53e21e09f0",
+      "queries/snapshot-strix-2-1643557269921249.launch.json": "03ea0e4fd6f80b7579477b33995545562eea271a693dd1cafdb6244281314a18",
+      "queries/snapshot-strix-2-1643557269921249.py": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+      "queries/snapshot-strix-3-1643106531304653.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/snapshot-strix-3-1643106531304653.context.json": "13d3889715a91b8d54f6480c1b01ca6703b07ff10e15047af56085dcd94c03fa",
+      "queries/snapshot-strix-3-1643106531304653.launch.json": "932db6e28d4085024296ecd295222557f4ef7b5b659e7090267db6aff86219e2",
+      "queries/snapshot-strix-3-1643106531304653.py": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+      "queries/snapshot-strix-3-1643558322276514.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/snapshot-strix-3-1643558322276514.context.json": "13d3889715a91b8d54f6480c1b01ca6703b07ff10e15047af56085dcd94c03fa",
+      "queries/snapshot-strix-3-1643558322276514.launch.json": "fed20e86092bc9a56bb2526ba34cd045da5c1c353330a2728ae89d3a8eeb0fb3",
+      "queries/snapshot-strix-3-1643558322276514.py": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+      "queries/snapshot-strix-4-1643107671166766.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/snapshot-strix-4-1643107671166766.context.json": "79fdc06e57c2a8fdf38a121f42fb64cb6f7eb227eb384ae543f3eaecb5899f5d",
+      "queries/snapshot-strix-4-1643107671166766.launch.json": "e21c2d1f5681fd625e9770e9792981d3faf78d40ddcec111a79b5850b418bb5e",
+      "queries/snapshot-strix-4-1643107671166766.py": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+      "queries/snapshot-strix-4-1643559525353614.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/snapshot-strix-4-1643559525353614.context.json": "79fdc06e57c2a8fdf38a121f42fb64cb6f7eb227eb384ae543f3eaecb5899f5d",
+      "queries/snapshot-strix-4-1643559525353614.launch.json": "b3fd8cbd1a7dd48ca39354a225590140c6f9d3e79f1299b11bf98445501362b0",
+      "queries/snapshot-strix-4-1643559525353614.py": "390a8dd2ca5756f317985fadbed92972c23151c1e7fc8447b92faee79d79310c",
+      "queries/sources-strix-1-1643310082105442.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/sources-strix-1-1643310082105442.context.json": "7daccc9b03c7986c90991097b9ee8aec1f6074f7925787d32b258eb1833a9e50",
+      "queries/sources-strix-1-1643310082105442.launch.json": "97e3002d94504651da65bab0160eca0b9d5c287ed9c030af744d4a9e25d8ac75",
+      "queries/sources-strix-1-1643310082105442.py": "94445c361283928cecc77fe1bf6dd18e30e0a237e7c63bfe80aaa540c05f0d27",
+      "queries/sources-strix-2-1643307971916027.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/sources-strix-2-1643307971916027.context.json": "02588f9962fd895b0600e7f0df6a79e87cf384aaed6c3aba4ae88001573eee88",
+      "queries/sources-strix-2-1643307971916027.launch.json": "f0a60ec1b778dcc59b3657db13f353416e8cc422e1a561af43c2e3bbe509db5a",
+      "queries/sources-strix-2-1643307971916027.py": "ec5117e19856e4c2cc109257e3cd2a7c95c245f5528e4ba4f2c6f6cffbbf4eab",
+      "queries/sources-strix-3-1643303196952900.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/sources-strix-3-1643303196952900.context.json": "7b1c35010b94c76a6cc9674e7dfc78740914ee76b7cc2ed43b81ae5e06ff7c37",
+      "queries/sources-strix-3-1643303196952900.launch.json": "6cfef879551625c64e903520a26fe54f78085eebb815e0f190cf19b5d2142dc0",
+      "queries/sources-strix-3-1643303196952900.py": "d657dc181efb5dc9a106ef6cafcf18ae27a747f84736338d6bce5dd34a3f888f",
+      "queries/sources-strix-4-1643305665710982.cleanup.json": "378fe69c9b8ea5761ffa80746c79cccc056b9bd4d85260947d6345853d2dd037",
+      "queries/sources-strix-4-1643305665710982.context.json": "b01fdbe6d204cc512745192aba6849216dfcfbdf6e9a7dfab9b93f6ef63d72b8",
+      "queries/sources-strix-4-1643305665710982.launch.json": "953ff819d0057cd665f2650e661033bb63400566bfe83fc973049fe874b117c3",
+      "queries/sources-strix-4-1643305665710982.py": "1e05e86c7d57fcfecb0c4f09a13c0759f759add1c60cbc44841a665462f0feaf",
+      "remote-cleanup-stage-1643311580425074.json": "57fce16166770154adf958f2b9e7f2d13961ff1d328f51dfcfb7130fae114a21",
+      "remote-cleanup-stage-1643561214073454.json": "57fce16166770154adf958f2b9e7f2d13961ff1d328f51dfcfb7130fae114a21",
+      "snapshot-attempts-1643108876548863.json": "6fa6ebfd2afb1f79cc77abc565af89089840b5fb64616a0eee4b2bc286a05c29",
+      "snapshot-attempts-1643560805378579.json": "1896548d6deab3d754bf44f123280a6deb8362594296b51307096c5eea815be1",
+      "snapshot-stage-1643104390528510.json": "028be1cec26c6e090db517568bfb04f96d5469cbb211dff70dcd71bb94f57b53",
+      "snapshot-stage-1643556085111867.json": "cf6b4d4b9b1ecbbf9cefca6fc08bf7fc06a7145e35095d17a96b730a6aa552f2",
+      "source-plan.json": "25b6ecc6e4997f735805ec7d092411fcfe6ed994c6518a36bb1a4d1c00ed5e9b",
+      "worker-chat-aggregate-1643553285143827.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+      "worker-chat-aggregate-1643555557351924.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+      "worker-cleanup-queries-aggregate-1643311664176469.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+      "worker-cleanup-queries-aggregate-1643561292841399.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+      "worker-configuration-aggregate-1643311174837813.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+      "worker-idle-aggregate-1643104157841570.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+      "worker-idle-aggregate-1643555862838648.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+      "worker-snapshot-aggregate-1643108877436197.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14",
+      "worker-snapshot-aggregate-1643560806208444.json": "6fb2d2403a11165f126fb1887870bb30fc72bd8ea00939b7cc48b3d88a29eb14"
+    },
+    "root_inventory_exact_match": true
+  },
+  "sampling_law_pass": false,
+  "saved_traces_present": false,
+  "schema": "GLM53_SERIAL_PREFIX_CONTROL_V2_VK_INDEPENDENT_SAVED_AUDIT_V1",
+  "startup_failure": {
+    "actual_dict_fields": [
+      "cuda_graph",
+      "kv_cache_allocation",
+      "load_weight",
+      "scheduler_e2e",
+      "tokenizer_e2e"
+    ],
+    "actual_producer_functions": [
+      "empty_graph_time_usage",
+      "build_scheduler_startup_time",
+      "aggregate_scheduler_startup_times",
+      "build_engine_startup_time"
+    ],
+    "encoded_failure_bytes": 144,
+    "encoded_failure_sha256": "9cf1b5dcf467d5e47f5b535cd1cd0f9fc72e9e503e248db39ec237d59c9cc839",
+    "error_code": "SERVER_STRING_TYPE",
+    "error_type": "ValueError",
+    "exact_immutable_quality_snapshot": true,
+    "graph_fields": [
+      "decode",
+      "draft_decode",
+      "draft_extend",
+      "draft_prefill",
+      "prefill",
+      "target_verify"
+    ],
+    "preserved_server_safe_rejects_dict": true,
+    "root_repro_exact_match": true,
+    "saved_file_sha256": "c682da82ac0d1671a8f22cbe28d4e5312adcfb0721233980a200e8808cfadb17",
+    "saved_redacted_frame": {
+      "bytes": 144,
+      "kind": "redacted",
+      "sha256": "9cf1b5dcf467d5e47f5b535cd1cd0f9fc72e9e503e248db39ec237d59c9cc839"
+    },
+    "scalar_positive_control": true,
+    "source_pins": {
+      "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/http_server.py": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7",
+      "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/graph_memory_usage.py": "e98c9a6d7c4af6eff1302e0a592cd1724098b043cbd47cdb0c25780d3058ae9b",
+      "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/observability/startup_time.py": "930118e13fd1ceeaf4dd78a31533eff4a474bf63bd5e53a7958933431d49e87a"
+    },
+    "synthetic_positive_CPU_durations_only": true
+  },
+  "status": "INDEPENDENTLY_AUDITED_INVALID_STARTUP_SCHEMA_CONTROL_PRODUCTION_RESTORED",
+  "this_audit": {
+    "GPU_initialized": false,
+    "GPU_run": false,
+    "SSH_API_services": false,
+    "device_compile": false,
+    "hardware_counters": false,
+    "new_freeze": false,
+    "saved_reads_and_CPU_functions_only": true,
+    "signals": false
+  }
+}
