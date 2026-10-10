@@ -397,5 +397,12 @@ The fresh runtime is `v9qq6lj0i3ypcwn7hydlm1756j6470ay` and launcher
 `3672668875a334e75f1c27654b4dd21d21c7fa302c9fa0c77d0f290f92dddd39`.
 The staging adapter pins a frozen build-bound arm copy in campaign/codex;
 later binding the capture stage result does not alter that staging source.
-Four-host staging is executing; activation and numerical localization remain
-unverified.
+Four-host staging completed (session84952, exit0), with22 pins verified on
+each host, sixteen zero-descendant command closures, unchanged production
+identities, seven idle counters at zero and the same exclusive descriptor
+retained through cleanup. The actual stage result SHA is
+`41478d244d0602aab7010cf0baa49b18ddf7798d72db6c45a48cd7b1d9d6a768`;
+its independently verified archive is
+`lib/bench/results/glm53-layer-input-runtime-stage-v3.json`.
+The capture arm now binds this completed stage; activation and numerical
+localization remain unverified.
