@@ -404,5 +404,30 @@ retained through cleanup. The actual stage result SHA is
 `41478d244d0602aab7010cf0baa49b18ddf7798d72db6c45a48cd7b1d9d6a768`;
 its independently verified archive is
 `lib/bench/results/glm53-layer-input-runtime-stage-v3.json`.
-The capture arm now binds this completed stage; activation and numerical
-localization remain unverified.
+The capture arm bound this completed stage and ran as session60437. It reached
+strict candidate idle, then failed during the first marked prefill. All four
+ranks retain six records and69785 payload bytes: source, forward metadata,
+semantic token/position rows, layer entry, attention input and KDA projection
+rows. Root independently verified every retained field's binary payload hash.
+There is no completion record and no numerical localization qualification.
+
+Production restoration completed before the actual outer terminal exit1:
+exact42/stop, seven idle integer-zero counters, unchanged four boots and empty
+dropins, eleven parent command closures plus one outer closure with zero owned
+descendants. The exclusive descriptor remained held through cleanup and closed
+before terminal return. Production PIDs changed during the expected restart.
+
+Fresh read-only journal-v5 session33321 exited0 over the actual completed
+window1791664285..1791664911, with twelve zero-descendant closures and unchanged
+restored production identities. Every rank has the same source-bound trace:
+`kda_backend.forward_extend` line817, producer `cache_metadata` line292, then
+`Writer.append` line181 and bare `AssertionError`. Line181 asserts positive
+uint8 tensor size. An empty metadata tensor therefore reached the writer; the
+specific field was not retained by the failed append. Startup import warnings
+and intentional restart SIGKILL messages are separate from this exception.
+
+The preserved archive is
+`lib/bench/results/glm53-layer-input-capture-failed-v3.json` at SHA
+`b9f3dcf98212c6367d5cf988047e241c0986cb1190d8d6a48b1eeb8b9feafb5a`.
+A fresh default-off writer fix must distinguish present empty metadata from
+absent tensors while preserving row, dtype, device and payload bounds.

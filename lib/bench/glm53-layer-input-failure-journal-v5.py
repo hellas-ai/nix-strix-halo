@@ -11,8 +11,9 @@ import sys
 sys.dont_write_bytecode=True
 PREVIOUS=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/glm53-layer-input-failure-journal-v4.py')
 PREVIOUS_SHA='ab1887c41d48ac7490d4f2f6c1057531232510eb15d1afec8e248cfa4c21b6c9'
-# Root binds the actual v3 launch-owner through terminal restoration timestamps.
-SINCE,UNTIL=None,None
+# Actual v3 launch owner mtime 1791664285.140229 through terminal parent
+# result mtime 1791664910.9342675, bracketed with floor/ceil.
+SINCE,UNTIL=1791664285,1791664911
 MAX_WINDOW_SECONDS=3600
 
 
