@@ -93,6 +93,16 @@ HTTP/SSH, and owned fake CPU children including successful/escaped survivors,
 partial-copy failure, timeout and node-side output redaction. No GPU/API/SSH
 action is part of preparation or these tests.
 
+**Wrapper qualification runs from the bound frozen copy**, for example
+`python3 -B G/codex/kda-crossover-fixture-v3/test-parent-guardian.py`.
+Its20 tests verify the actual frozen parent/guardian and plan/helper pins.
+Running that test file directly from the repository instead loads the
+unbound parent template: the three main-parent cases intentionally cannot
+pass its checksum assertions while `__HELPER_SHA__`/`__PLAN_SHA__` remain
+unbound. Such template failures do not reproduce the frozen qualification.
+The14 helper tests may also run locally, but the sealed CPU receipt records
+both suites executed from the frozen v3 copy with bytecode writes disabled.
+
 The reviewed prospective copy is
 `G/codex/kda-crossover-fixture-v3`, with34 CPU tests passing and no unlisted
 files. Earlier v1/v2 preparation directories are superseded; v3 is the only
