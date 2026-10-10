@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prospective REPORT_ONLY native clock diagnostic; unbound execution is refused."""
+"""REPORT_ONLY native clock diagnostic bound to the reviewed frozen fixture."""
 import hashlib
 import importlib.util
 import json
@@ -15,8 +15,8 @@ G = Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign')
 BASE = G/'codex/bf16-layout-prefill-supervisor-v1.py'
 BASE_SHA = 'f6eb35857c6865199263474a48b843456b998146d79e365bdc775f253c270aac'
 FIXTURE = G/'codex/phase-clock-rate-diagnostic-fixture-v1'
-MANIFEST_SHA = None
-PARENT_SHA = None
+MANIFEST_SHA = '9e15d685062c85d516e6d79a880b1d6d566ffdbf74127ee3e94c9df052c61c34'
+PARENT_SHA = 'a2d9b3705d9638e79c0b4f37b3ee0cb4b1d601d698694c1e02fe83673491a38c'
 LABEL = 'codex-phase-clock-rate-diagnostic-v1'
 COUNTS = (2, 512, 2048, 4096)
 CAPTURE_COUNTS = (0, *COUNTS)

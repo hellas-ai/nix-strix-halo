@@ -92,7 +92,8 @@ class Tests(unittest.TestCase):
         self.assertGreater(self.report['rate_diagnostic']['queried_rate_assessment_counts']['timed_disagreements'],0)
 
     def test_unbound_refusal_precedes_support_and_lease(self):
-        with patch.object(validator,'load',side_effect=AssertionError('support import forbidden')):
+        with patch.object(validator,'MANIFEST_SHA',None),patch.object(validator,'PARENT_SHA',None),\
+             patch.object(validator,'load',side_effect=AssertionError('support import forbidden')):
             with self.assertRaisesRegex(validator.InvalidDiagnostic,'UNBOUND_SOURCE_ONLY_NO_LEASE'):validator.supervisor()
 
     def test_raw_assessment_fit_and_scope_corruptions_refused(self):
