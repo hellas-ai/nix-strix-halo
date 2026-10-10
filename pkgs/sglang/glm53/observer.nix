@@ -1,5 +1,4 @@
 {
-  lib,
   gnugrep,
   patch,
   pythonPackages,
