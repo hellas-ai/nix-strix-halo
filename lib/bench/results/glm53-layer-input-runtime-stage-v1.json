@@ -1,0 +1,99 @@
+{
+  "GPU_or_RDMA_initialization": false,
+  "actual_EX_retention_and_closure": "PASS_TERMINAL_REVIEWED_STAGE",
+  "actual_root_tool_exit": 0,
+  "after": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/after.json",
+    "sha256": "b657d433924dd95b34b9a2dfee49a6a0cb8c9561c16bc972a0029c0c683c5a88"
+  },
+  "before": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/before.json",
+    "sha256": "b657d433924dd95b34b9a2dfee49a6a0cb8c9561c16bc972a0029c0c683c5a88"
+  },
+  "lease_acquired": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/lease-acquired.json",
+    "sha256": "29af809258143b8be2e3fd5391b750e76dd4026747c3f57eade5085043696696"
+  },
+  "model_capture": "PENDING",
+  "model_quality": "UNASSESSED",
+  "owned_zero": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/owned-zero.json",
+    "sha256": "19227daa6a19c11a9899bcb998c7195a78d5fd45c618081c5c10a54ea70cb9ec"
+  },
+  "parent_owned_children": 16,
+  "production_identity": {
+    "strix-1": {
+      "birth": 990188,
+      "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+      "dropins": [],
+      "pid": 430935
+    },
+    "strix-2": {
+      "birth": 829479,
+      "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+      "dropins": [],
+      "pid": 355284
+    },
+    "strix-3": {
+      "birth": 445793,
+      "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+      "dropins": [],
+      "pid": 200789
+    },
+    "strix-4": {
+      "birth": 990670,
+      "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+      "dropins": [],
+      "pid": 444347
+    }
+  },
+  "result": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/result.json",
+    "sha256": "37b954c42e8c5d36bfa61b72a107f1a5994d0a67eec7c8b184f234469b39837e"
+  },
+  "schema": "GLM53_LAYER_INPUT_RUNTIME_STAGE_SAVED_V1",
+  "serving_changes": false,
+  "source": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-layer-input-runtime-stage-v1.py",
+    "sha256": "9e2251b6f650bceff78c0a4a224b7f9a719fe5ea5a3c300c9c9140a1ce24975e"
+  },
+  "source_plan": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/source-plan.json",
+    "sha256": "701a6de8c69d3e6f48d8c3fad86d815a9675eacd0d788f5caffbb4b1255f1622"
+  },
+  "status": "PASS_FOUR_HOST_NIX_CLOSURE_STAGE",
+  "verified_hosts": {
+    "strix-1": {
+      "all_match": true,
+      "pin_count": 19,
+      "receipt": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/runtime-verified-strix-1.json",
+        "sha256": "6f217be2a26ea994a71f629dc86144c5f8c6fc25812777d8d8c75ae3925faee3"
+      }
+    },
+    "strix-2": {
+      "all_match": true,
+      "pin_count": 19,
+      "receipt": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/runtime-verified-strix-2.json",
+        "sha256": "6f217be2a26ea994a71f629dc86144c5f8c6fc25812777d8d8c75ae3925faee3"
+      }
+    },
+    "strix-3": {
+      "all_match": true,
+      "pin_count": 19,
+      "receipt": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/runtime-verified-strix-3.json",
+        "sha256": "6f217be2a26ea994a71f629dc86144c5f8c6fc25812777d8d8c75ae3925faee3"
+      }
+    },
+    "strix-4": {
+      "all_match": true,
+      "pin_count": 19,
+      "receipt": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-layer-input-runtime-stage-v1/runtime-verified-strix-4.json",
+        "sha256": "6f217be2a26ea994a71f629dc86144c5f8c6fc25812777d8d8c75ae3925faee3"
+      }
+    }
+  }
+}
