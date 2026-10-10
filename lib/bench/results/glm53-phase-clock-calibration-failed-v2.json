@@ -1,0 +1,302 @@
+{
+  "HIP_ELF_sha256": "1a8bcd00d05cce36bebcf4acf30289f36f6562ec532e9c618c42e9bd2d90ed05",
+  "HIP_identity_symbols": 29,
+  "PM4_retention": "UNASSESSED",
+  "actual_fixture_terminal_exit": 1,
+  "actual_outer_terminal_exit": 1,
+  "actual_outer_tool_session_id": 32842,
+  "actual_parent_terminal_exit": 1,
+  "captured_topologies": 6,
+  "completed_enabled_chains": 24,
+  "completed_raw_replays": 98,
+  "empirical_complete_clock_qualification": "FAILED",
+  "empty_control_subtracted": false,
+  "evidence_root": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-calibration-v2",
+  "evidence_sha256": {
+    "after-chat.json": "df3fac8cdd35d62447b486f9dd144962910a517e6c7e0416cae9a02272b685db",
+    "after.json": "df3fac8cdd35d62447b486f9dd144962910a517e6c7e0416cae9a02272b685db",
+    "before.json": "df3fac8cdd35d62447b486f9dd144962910a517e6c7e0416cae9a02272b685db",
+    "failure.json": "fa2c1118dc9ce8c15a6ee194100e8cc04fdb156bcc1f1ee0eb24d8f0e1522630",
+    "gpu.json": "67972e68c1323fba99ef49e8636d22e4c8dfbc18c0c1f3e26f84a5ddd24f2e9f",
+    "idle-after-chat.json": "445ead905cc05090642b004d8b955e88f76ba63450e24e0d5e73d77b8246f587",
+    "lock-attestation.json": "e2d6726990028526dd91de516704f7fbda949f762cf32b4629fd42309b9d5d03",
+    "parent-result.json": "5161ca4e9cb7a74458ec5102661bed9d0b356629ad15e942e8abdaa7680240aa",
+    "production-chat.json": "5feea851b2dcadfd717fa41217fa18f37067a00b9a19bdc3ee5f89a409f1b68f",
+    "remote-result.json": "07a82373629f67bfa00450b24705ef9f05bfa716e33d32de425eef9b024d0090"
+  },
+  "failure": {
+    "error_type": "ClockAgreementError",
+    "failed_raw_record": {
+      "chain_elapsed_us": 3711.612062919547,
+      "clock_agreement": {
+        "accepted": false,
+        "chain_elapsed_us": 3711.612062919547,
+        "chain_to_graph_ratio": 1.0006494813250635,
+        "contained": false,
+        "containment_allowance_us": 1.0,
+        "graph_elapsed_us": 3709.203004837036,
+        "native_clock_khz": 99810,
+        "policy": {
+          "containment_RTC_ticks": 2,
+          "containment_floor_us": 1.0,
+          "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+          "ratio_max": 1.05,
+          "ratio_min": 0.8,
+          "ratio_min_marker_nodes": 512
+        },
+        "status": "FAIL_EMPIRICAL_CLOCK_AGREEMENT",
+        "two_sided_ratio_accepted": true,
+        "two_sided_ratio_required": true
+      },
+      "complete_stream_operation_us": 3814.0790462493896,
+      "empty_control_subtracted": false,
+      "event_completed_before_read": true,
+      "graph_elapsed_us": 3709.203004837036,
+      "host_enqueue_ns": 146125,
+      "marker_nodes": 2048,
+      "mode": "flag_enabled",
+      "payload_kernel": false,
+      "ticks": {
+        "count": 2048,
+        "first": 1008537052300,
+        "last": 1008537422756,
+        "strictly_increasing": true,
+        "ticks_sha256": "45c5979689c8f062ccaabc52abb8b4353747567b5278a5e4ea21fb21b25246ed",
+        "unused_endpoints_zero": true
+      },
+      "transport_enabled": true
+    },
+    "failure_stage": "TIMING",
+    "stage_context": {
+      "marker_nodes": 2048,
+      "mode": "flag_enabled",
+      "name": "TIMING",
+      "payload_kernel": false,
+      "rep": 0
+    }
+  },
+  "frozen_manifest_sha256": "df286fa3e1403ba99e2b4a1aaf521618c8f9125bf36838cea03d0b13f6eed138",
+  "hardware_roofline": "UNASSESSED",
+  "health": {
+    "EX_retained_until_cleanup_and_closed": true,
+    "exact42_stop": true,
+    "four_production_identities_unchanged": true,
+    "parent_and_outer_owned_commands_zero": 21,
+    "remote_owned_descendants_zero": true,
+    "seven_idle_integer_zeros": true
+  },
+  "model_performance": "UNASSESSED",
+  "model_quality": "UNASSESSED",
+  "outer_evidence_sha256": {
+    "lease-acquired.json": "29af809258143b8be2e3fd5391b750e76dd4026747c3f57eade5085043696696",
+    "owned-zero-and-retained-lease.json": "15ed2184b227579faf2c64b16c29070f0b50a78992a2717891bef75d184d8a70",
+    "result.json": "8358afc72cbc28f2c93f7bac6c808ecdc13402c95789807ee9a45ba912a6b127",
+    "source-plan.json": "91aa449408b2bcadf7db55e4f0b180240eb6662ac625cc08e28a0b2bfb99a58c"
+  },
+  "outer_root": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-calibration-v2-supervisor",
+  "overrun_us": 2.40905808251091,
+  "ownership": {
+    "outer:clock-owner.json": {
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owner_sha256": "b39b5179949be6414f5cfeb85a40f66325593c5f1a65730858e1fbe5fed04cd3"
+    },
+    "outer:layout-runtime-copy-owner.json": {
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "owner_sha256": "a05b724a2f9977f1577d8c12b62e8bdc6e52c8fde033232b46db2fcd5c782d33"
+    },
+    "parent:after-chat-strix-1.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "35ace159ba2fd62c75a4d8f152ef9f90f621faf549dff25949c407ba0790bfa7"
+    },
+    "parent:after-chat-strix-2.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "e53163e56146ff49fd0a25f55710e65f6b21f955737d5b6dfdf8dfcb68c659d1"
+    },
+    "parent:after-chat-strix-3.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "84f2fcfa366fa815d492576248647abc0133754f34bdc600e1aafac659c6ac7d"
+    },
+    "parent:after-chat-strix-4.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "1d096391494aabc39548eecd0a9f259c16c5f9ed3e8724827c6f5b58186e8bd9"
+    },
+    "parent:after-strix-1.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "581b65f3bbcb25b55078136325615b3a7f64011b7d425500154ac6f02322d273"
+    },
+    "parent:after-strix-2.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "66073caa06a32e77f597479a8f78540f45bd1c062e4d494881d0f285f80236b8"
+    },
+    "parent:after-strix-3.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "9acc6b53032bf00767802099d8ca4ac5b34968a24b2816c32867bfb59b2ee8b3"
+    },
+    "parent:after-strix-4.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "368189ba4dd7bf36fa02a3f1ed71c85f35768d9be97a0a22471493964ee663dc"
+    },
+    "parent:before-strix-1.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "1c64abe93137aef2ecca425df599d86ffffb9cb0451ea413b595a961ebf443db"
+    },
+    "parent:before-strix-2.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "d48a5e010c7217c2bae55b58d36e1e5560a06a2cf23e25f63ef607916755029c"
+    },
+    "parent:before-strix-3.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "ad73d64e6c40e9ba1f4d5ca1566958c0e619815b990f5fa94274ffefea832ee8"
+    },
+    "parent:before-strix-4.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "cc84160840dda614c0616fe0774abab6454a9adf8053ea3b9193afb7905e6e51"
+    },
+    "parent:copy-evidence.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "d16bb19ea51e835aec58912dd4aabccae2085cd9bd8420e35383b16baa7b08ca"
+    },
+    "parent:copy-fixture.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "54ecc3bdd7aff6a8e0753c4e2d70e8fbb2093a36a857ebadd6d1bb5944d4b341"
+    },
+    "parent:copy-guardian.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "b27a08d5fd1c825a494032f1c0a042caf77f7ddd6d2d4367e18d42123babf7fb"
+    },
+    "parent:remote-cleanup.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "2359feb23264d218f7042b61bf95d9c83af264b9c60bf92e8bb8807ffd97ef62"
+    },
+    "parent:remote-guardian-hash.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "026323c9b489e61a5791cbcec264c755ee3019ba12efde9c8645a96c006f59ff"
+    },
+    "parent:remote-launch.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "2e13ab6f53a3231ae28c49075658ba22add6897079847e76759f77139aaa5181"
+    },
+    "parent:remote-mkdir.log.owner.json": {
+      "cleanup_sha256": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+      "owner_sha256": "26d731e2e89021ace6559b334426176264a46398d7bc7e68e6724d37b68645b9"
+    }
+  },
+  "per_marker_constant_inferred": false,
+  "physical_clock_precision": "UNASSESSED",
+  "queried_native_clock_khz": 99810,
+  "raw_graph_medians": [
+    {
+      "complete_balanced_group": true,
+      "marker_nodes": 0,
+      "modes": {
+        "flag_disabled": {
+          "median_complete_stream_operation_us": 10.379500221461058,
+          "median_graph_us": 2.79999990016222,
+          "records": 8
+        },
+        "flag_enabled": {
+          "median_complete_stream_operation_us": 10.399500373750925,
+          "median_graph_us": 2.79999990016222,
+          "records": 8
+        },
+        "trace_disabled": {
+          "median_complete_stream_operation_us": 12.119000311940908,
+          "median_graph_us": 2.8199999360367656,
+          "records": 8
+        }
+      },
+      "payload_kernel": false,
+      "raw_record_count": 24
+    },
+    {
+      "complete_balanced_group": true,
+      "marker_nodes": 2,
+      "modes": {
+        "flag_disabled": {
+          "median_complete_stream_operation_us": 16.959499567747116,
+          "median_graph_us": 6.380000151693821,
+          "records": 8
+        },
+        "flag_enabled": {
+          "median_complete_stream_operation_us": 78.55749875307083,
+          "median_graph_us": 6.5795001573860645,
+          "records": 8
+        },
+        "trace_disabled": {
+          "median_complete_stream_operation_us": 11.579499579966068,
+          "median_graph_us": 2.7994998963549733,
+          "records": 8
+        }
+      },
+      "payload_kernel": false,
+      "raw_record_count": 24
+    },
+    {
+      "complete_balanced_group": true,
+      "marker_nodes": 128,
+      "modes": {
+        "flag_disabled": {
+          "median_complete_stream_operation_us": 232.7120006084442,
+          "median_graph_us": 223.8529995083809,
+          "records": 8
+        },
+        "flag_enabled": {
+          "median_complete_stream_operation_us": 283.4109961986542,
+          "median_graph_us": 236.2925037741661,
+          "records": 8
+        },
+        "trace_disabled": {
+          "median_complete_stream_operation_us": 10.979500133544207,
+          "median_graph_us": 2.839999971911311,
+          "records": 8
+        }
+      },
+      "payload_kernel": false,
+      "raw_record_count": 24
+    },
+    {
+      "complete_balanced_group": true,
+      "marker_nodes": 512,
+      "modes": {
+        "flag_disabled": {
+          "median_complete_stream_operation_us": 887.4920010566711,
+          "median_graph_us": 877.7720034122467,
+          "records": 8
+        },
+        "flag_enabled": {
+          "median_complete_stream_operation_us": 987.7884984016418,
+          "median_graph_us": 930.6110143661499,
+          "records": 8
+        },
+        "trace_disabled": {
+          "median_complete_stream_operation_us": 11.96000026538968,
+          "median_graph_us": 2.8199999360367656,
+          "records": 8
+        }
+      },
+      "payload_kernel": false,
+      "raw_record_count": 24
+    },
+    {
+      "complete_balanced_group": false,
+      "marker_nodes": 2048,
+      "modes": {
+        "flag_disabled": {
+          "median_complete_stream_operation_us": 3696.403980255127,
+          "median_graph_us": 3655.8849811553955,
+          "records": 1
+        },
+        "trace_disabled": {
+          "median_complete_stream_operation_us": 25.87899938225746,
+          "median_graph_us": 2.79999990016222,
+          "records": 1
+        }
+      },
+      "payload_kernel": false,
+      "raw_record_count": 2
+    }
+  ],
+  "schema": "GLM53_PHASE_CLOCK_CALIBRATION_FAILED_V2",
+  "source_sha256": "34928878b500d0a18c77260e9780f2603cf7db94fecd4325104ddb79dfd4035c",
+  "status": "PRESERVED_INCOMPLETE_NATIVE_CALIBRATION"
+}

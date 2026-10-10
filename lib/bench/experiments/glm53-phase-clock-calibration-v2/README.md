@@ -1,9 +1,10 @@
-This is the unexecuted v2 standalone calibration proposal. It preserves commit
+This is the v2 standalone calibration source proposal. It preserves commit
 68efddf6 and the prepared phase-clock-calibration-fixture-v1. The prospective
 path is G/codex/phase-clock-calibration-fixture-v2; plan and bundle schemas are
 GLM53_PHASE_CLOCK_CALIBRATION_PLAN_V2 and
-GLM53_PHASE_CLOCK_CALIBRATION_BUNDLE_V2. Parent helper/plan pins remain unbound,
-so this source cannot launch a fleet arm. No preparation or freeze was performed.
+GLM53_PHASE_CLOCK_CALIBRATION_BUNDLE_V2. This source parent keeps its helper/plan
+pins unbound. Root separately prepared and froze the bound bundle under that
+path, then executed the first native attempt described below.
 
 The native source/ELF, original PhaseClock manager, captured-event inspector,
 initialization/progress helpers and ownership/restoration machinery are reused.
@@ -58,3 +59,23 @@ python3 -B lib/bench/experiments/glm53-phase-clock-calibration-v2/component.py
 Root owns any later preparation, immutable binding, native execution and
 whole-model disabled/enabled perturbation measurement. Native clock and event
 semantics are unqualified until that execution completes.
+
+The first native attempt completed with exit1 at empty2048/rep0/flag-enabled.
+The reported rate was99810kHz. Its completed native endpoints gave3711.6121us
+against a completed HIP-event interval of3709.2030us: ratio1.0006495 passed,
+but the2.4091us overrun exceeded the predeclared1us containment allowance.
+The original policy and failed measurement remain unchanged. Six instantiated
+topologies,98 completed replay rows and24 accepted enabled chains survive;
+the failed numeric row is separately retained. All29 dependency-resolved HIP
+API symbols bound to the expected Wheel ELF. This is incomplete calibration,
+with no complete clock, payload, four-slot or model qualification.
+
+All four production identities stayed unchanged, exact42/stop and seven idle
+zeros passed, and19 parent commands plus two outer commands cleaned to zero
+before the EX description closed. Root independently checked the raw files and
+terminal session32842. The receipt is
+`lib/bench/results/glm53-phase-clock-calibration-failed-v2.json`.
+For the complete empty512 cohort, median graph spans were2.820us without
+markers,877.772us with markers/control0 and930.611us with markers/control1.
+These raw graph costs describe this standalone control only; no per-marker
+constant is subtracted or applied to the model.

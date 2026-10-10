@@ -272,4 +272,22 @@ capture budget or numerical threshold. Four producer/source CPU groups pass.
 The old runtime, staged receipt, frozen sources and failed lane remain
 unchanged. Rebuild/restage and a fresh arm's explicit runtime/launcher/plan/
 stage/label bindings are required; the old arm's plan pin refuses the new
-review plan. No rebuilt or native qualification is claimed for this fix.
+review plan. Fresh build and staging evidence are recorded below.
+
+Root subsequently rebuilt the corrected producer with Nix (actual terminal
+session13475, exit0). Installed capture/context checks passed. Comparing3739
+installed Python files with the failed0qbaj runtime found only the producer
+changed; its guard also uses the exact two installed topology sources. The
+fresh runtime is `nn8f5jpxwwcvvrijhy41n8bxxrrzipmx-sglang-rocm-gfx1151-0.5.20`
+and launcher is `2cnkjdyi0rq67h1cs59kpy61mci9885h-glm53-serve`.
+The native MSAR C++ source stays identical but its rebuilt ELF differs, so no
+binary identity or model qualification is inferred. The build receipt is
+`lib/bench/results/glm53-layer-input-capture-build-v2.json`.
+
+Fresh staging completed on all four hosts (terminal session66503, exit0).
+Each host verified21 pins:15 producer/context files, two topology files,
+launcher, native MSAR, MSCCL++ library and the controller Python. Sixteen owned
+commands cleaned to zero; the four production identities stayed unchanged,
+seven idle counters were zero and EX remained held until cleanup. The staged
+archive is `lib/bench/results/glm53-layer-input-runtime-stage-v2.json`.
+Actual activation capture remains pending under a fresh v2 arm.
