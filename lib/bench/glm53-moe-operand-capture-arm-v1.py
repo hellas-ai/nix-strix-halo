@@ -24,7 +24,7 @@ RUNTIME=SERVE=SERVE_BIN_SHA=BUILD_SHA=STAGE_SHA=CAPTURE_ROOT=None
 BUILD=ROOT_BENCH/'results/glm53-moe-decode-observer-build-v1.json'
 STAGE=G/'runs/codex-glm53-moe-observer-runtime-stage-v1/result.json'
 RANKS={'strix-3':0,'strix-4':1,'strix-2':2,'strix-1':3}
-SECONDS=4800
+SECONDS=6600
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def load(name,p):
@@ -212,7 +212,7 @@ def arm(label):
         for host,rank in RANKS.items():
             dest=out/(name+'-'+host+'.json')
             code=inspect.getsource(identity_query)+'\nidentity_query('+repr(str(dest))+','+str(rank)+')\n'
-            run([*parent.SSH,host,shlex.join(['sudo','-n',parent.PYTHON,'-B','-c',code])],name+'-'+host+'.jsonl',10)
+            run([*parent.SSH,host,shlex.join(['sudo','-n',parent.PYTHON,'-B','-c',code])],name+'-'+host+'.jsonl',15)
             rows[host]=json.loads(dest.read_bytes())
         identities(rows);return rows
     def before_capture(run):
@@ -244,11 +244,12 @@ def arm(label):
     source=inspect.getsource(parent.execute)
     replacements={
       "        before = snapshot('before')\n":"        before = snapshot('before')\n        assert snapshot('before-repeat') == before, 'INITIAL_PRODUCTION_IDENTITY_CHANGED'\n",
-      '    for source in (helper.ORIGINAL, helper.PARSER, helper.FORCED):\n':'    for source in helper.SOURCE_ASSETS:\n',
-      '    expected = candidate_env(args.adaptive)\n':'    prepare_capture(out,args)\n    expected = candidate_env(args.adaptive)\n',
+      '    for source in (helper.ORIGINAL, helper.PARSER, helper.FORCED):\n        shutil.copy2(source, src / source.name)\n':'    # Pinned request assets were copied before the helper module load.\n',
+      "    helper = module('adaptive_numeric_helper', src / 'numeric-check.py')\n":"    prepare_capture(out,args)\n    helper = module('adaptive_numeric_helper', src / 'numeric-check.py')\n",
       "        support.wait_idle(out / 'idle-candidate.json')\n":"        support.wait_idle(out / 'idle-candidate.json')\n        before_capture(run)\n",
       "'session.jsonl', 900)":"'session.jsonl', 2400)",
       "out / 'forced-coverage.json'":"out / 'operand-structure-checked.json'",
+      "            checks['same_four_boots_and_dropins'] = True\n":"            assert snapshot('after-repeat') == after, 'FINAL_PRODUCTION_IDENTITY_CHANGED'\n            checks['same_four_boots_and_dropins'] = True\n",
       "            checks['restored_strict_idle'] = True\n":"            assert snapshot('after-idle') == after, 'FINAL_IDLE_IDENTITY_CHANGED'\n            checks['restored_strict_idle'] = True\n",
 }
     changed=source
@@ -262,8 +263,11 @@ def local_plan():
     return dict(status='LOCAL_PLAN_ONLY',**binding_status(),source_pins=PINS,fixture_sha256=FIXTURE_SHA,
       producer_plan=value,requests=requests,runtime=RUNTIME,launcher=SERVE,stage_sha256=STAGE_SHA,
       outer_seconds=SECONDS,launch_seconds=720,request_seconds=2400,fetch_seconds_per_rank=45,reader_seconds=180,
-      removal_seconds=360,restoration_seconds=600,identity_seconds_per_host=10,identity_rounds=2,
-      production_snapshot_rounds=4,production_snapshot_seconds_per_host=12,rank_map=RANKS,
+      removal_seconds=360,restoration_seconds=600,identity_seconds_per_host=15,identity_rounds=2,
+      production_snapshot_rounds=5,production_snapshot_seconds_per_host=12,rank_map=RANKS,
+      lifecycle_idle_seconds=50,owned_command_maximum=36,owned_cleanup_seconds_per_command=19,
+      primary_plus_idle_and_cleanup_envelope_seconds=5534,setup_headroom_seconds=1066,
+      hard_deadline_scope="Outer enforces6600s; filesystem setup has no universal duration guarantee",
       independent_expected_producer_identities='Required before/after through serving cgroups',
       original_production_PIDs_may_change_during_restart=True,final_identity_repeat_required=True,
       source_only_no_lease_child_GPU_HTTP_SSH_service=True,numerical_graph_performance='UNASSESSED')

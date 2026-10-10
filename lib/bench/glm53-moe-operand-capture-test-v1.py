@@ -81,6 +81,49 @@ class Controls(unittest.TestCase):
             self.assertEqual(sum(p['stream'] for p in calls),1)
             self.assertEqual(json.loads((Path(d)/'session-long.json').read_bytes())['status'],'FAILED_REQUESTS')
 
+    def test_actual_execute_prefix_asset_order(self):
+        build=json.loads(A.BUILD.read_bytes());stage=json.loads(A.STAGE.read_bytes())
+        observed=[]
+        def prefix(parent,source,args):
+            function=ast.parse(source).body[0]
+            end=next(i for i,n in enumerate(function.body) if isinstance(n,ast.Expr)
+              and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Attribute)
+              and isinstance(n.value.func.value,ast.Name) and n.value.func.value.id=='helper'
+              and n.value.func.attr=='plan')
+            # This is the complete actual prefix, not hand-ordered setup calls.
+            function.body=function.body[:end+1]
+            namespace=dict(parent.__dict__);namespace['G']=A.G
+            original_load=namespace['module']
+            def load_with_only_lock_stub(name,path):
+                value=original_load(name,path)
+                if path==parent.LOCK_SOURCE:
+                    value.lock_attested=lambda:observed.append('CPU_LOCK_ATTESTATION') or {'CPU_only':True}
+                return value
+            namespace['module']=load_with_only_lock_stub
+            exec(compile(ast.fix_missing_locations(ast.Module(body=[function],type_ignores=[])),
+              '<actual-assembled-execute-setup-prefix>','exec'),namespace)
+            namespace['execute'](args)
+        with tempfile.TemporaryDirectory(prefix='glm53-MoE-actual-prefix-CPU-') as d:
+            for lane in ('original','corrected'):
+                root=Path(d)/lane;root.mkdir();(root/'runs').mkdir()
+                with patch.multiple(A,G=root,RUNTIME=build['runtime'],SERVE=build['launcher'],
+                  SERVE_BIN_SHA=build['launcher_script']['sha256'],BUILD_SHA=A.sha(A.BUILD),STAGE_SHA=A.sha(A.STAGE),
+                  CAPTURE_ROOT=str(root/'runs/codex-moe-operands-raw-v1-cpu'),ASSETS=A.ROOT_BENCH/'experiments/glm53-moe-decode-operands-v2'):
+                    # Actual completed build/stage source checks, no mocked stage.
+                    parent=A.arm('codex-moe-operand-capture-v1-cpu')
+                    args=NS(label='codex-moe-operand-capture-v1-cpu',adaptive='0')
+                    if lane=='original':
+                        with self.assertRaises(FileNotFoundError):prefix(parent,parent.reused_execute_original,args)
+                    else:
+                        prefix(parent,parent.reused_execute_source,args)
+                        out=root/'runs'/args.label
+                        helper=A.load('actual_prefix_loaded_helper',out/'src/numeric-check.py')
+                        self.assertEqual(helper.FIXTURE,out/'src/requests.json')
+                        self.assertEqual(helper.VALIDATOR,out/'src/prepare.py')
+                        self.assertEqual(helper.plan()['warmups'],10)
+                        self.assertTrue((out/'operand-plan.json').is_file())
+        self.assertEqual(observed,['CPU_LOCK_ATTESTATION']*2)
+
     def test_rank_identity_and_saved_reader_failure(self):
         boot='11111111-1111-4111-8111-111111111111'
         rows={h:dict(schema='GLM53_MOE_CANDIDATE_IDENTITY_V1',rank=n,boot=boot,main_pid=10+n,main_birth=20+n,
@@ -111,7 +154,7 @@ class Controls(unittest.TestCase):
         self.assertIn('S.aggregate_cleanup(O)',outer.reused_run_source)
         self.assertIn('closing.close()',outer.reused_run_source)
         self.assertIn('owners == certs',outer.reused_run_source)
-        self.assertEqual(outer.SECONDS,4800)
+        self.assertEqual(outer.SECONDS,6600)
         before=A.RUNTIME,A.SERVE,A.CAPTURE_ROOT
         with tempfile.TemporaryDirectory(prefix='glm53-MoE-bind-CPU-') as d:
             root=Path(d);(root/'runs').mkdir()

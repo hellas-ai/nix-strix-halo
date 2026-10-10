@@ -1,0 +1,64 @@
+{
+  "GPU_HTTP_SSH_fleet_lease_staging_or_build_actions": false,
+  "bindings": {
+    "binding_pending": true,
+    "unbound_fields": [
+      "RUNTIME",
+      "SERVE",
+      "SERVE_BIN_SHA",
+      "BUILD_SHA",
+      "STAGE_SHA",
+      "CAPTURE_ROOT"
+    ]
+  },
+  "envelope": {
+    "cleanup_seconds_per_command": 19,
+    "lifecycle_idle_seconds": 50,
+    "owned_commands": 36,
+    "primary_identity_snapshot_seconds": 4800,
+    "primary_idle_cleanup_seconds": 5534,
+    "setup_margin_seconds": 1066,
+    "universal_filesystem_duration_claim": false
+  },
+  "exact_entrypoint_setup_order": {
+    "corrected_execute_prefix": "helper.plan loads exact adjacent requests.json and prepare.py",
+    "legacy_source_copy_loop": "Removed; exact assets already copied before helper load",
+    "mock_scope": "Lock attestation only; actual source/manifest/copy operations and actual local build/stage pins",
+    "original_execute_prefix": "FileNotFoundError before fixture assets"
+  },
+  "fixture_sha256": "bee754a4e36d232c985f7f406515e2d3ead465029da3f5a931daa93f0e0bc8b9",
+  "numerical_graph_model_performance_equivalence": "UNASSESSED",
+  "predecessor_capture_v4_sha256": "9b198f561debd73cf3b3b8d4ae1d185633a8a7845dbbccdf147e9c899b7c02af",
+  "predecessor_numeric_arm_sha256": "95a233b2fc6fb29124df03d47b7a80436e21964ce58eb3c4410579f896dcd20c",
+  "predecessor_receipt_sha256": "083b0a83d3a016e21c8ff41a1c7b92f8858094ad3e50b06f61b62c769f2b2a3b",
+  "predecessor_stage_v4_sha256": "1c7c4bb5cc606a19420b80e58ab00498450b08b07f898039afc5b8da74b4b5ac",
+  "schema": "GLM53_MOE_OPERAND_CAPTURE_PROPOSAL_CPU_V2",
+  "source_asset_sha256": {
+    "build-plan.json": "a8fbec2e2f3313bd1cab4af58879aecbaea038d22fc6832d9ea6b061bed6d272",
+    "plan.json": "1abb75fc0893df9e191b2d4482fe4923a4428c6c8368c189da1ac00f7b61d022",
+    "producer.patch": "408da61cd0465c825d0171c3df03254a2663ab6710bbb5a34c14175474da5e1c",
+    "producer.py": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+    "read-operands.py": "3d8e897ad2cc9b6cc3a6633efbe406ec250f4493eece02d788fa730636902661",
+    "runtime-plan-unbound.json": "933599f4ed9ba4d17fbb7dc2ab20ec1e0c51719461f7e6e30e9f6e52f7959d23"
+  },
+  "source_sha256": {
+    "lib/bench/glm53-moe-operand-capture-arm-v1.py": "2b8772fed9908c4a744bdb3c3916f3c54f929a88b6f4bb516749c917604f6b3c",
+    "lib/bench/glm53-moe-operand-capture-supervisor-v1.py": "96c99968d24564f2e26a8272e94347ba8def37f5cf91703812ac494826f67893",
+    "lib/bench/glm53-moe-operand-capture-test-v1.py": "99d69f7eb168cdd19f8f6bffc784591d1b0ab1d70ddeaa5fa47eb905e4a19316",
+    "lib/bench/glm53-moe-operand-capture-v1.md": "d5148d0894f2eba25beab03b1930db00177888a83c52e48e04edd7d61f1f259d",
+    "lib/bench/glm53-moe-operand-requests-v1.py": "1ddea75f01c60bdf10f306c1ff41f16f0d82614625aebc5f8f087a4e816a15a9"
+  },
+  "status": "PASS_SOURCE_AND_FIVE_FOCUSED_CPU_GROUPS_NATIVE_UNTESTED",
+  "tests": {
+    "HTTP_responses": "CPU protocol surrogates only; no native/device equality claim",
+    "actual_built_source_hash_check_files": 26,
+    "actual_execute_prefix_original_failure_then_corrected_success": true,
+    "actual_last_exit": 0,
+    "actual_saved_reader_incomplete_rejection": true,
+    "command": "python3 -B lib/bench/glm53-moe-operand-capture-test-v1.py",
+    "groups": 5,
+    "includes_real_copied_request_helper": true,
+    "live_health_receipt_emitted": false
+  },
+  "typed_whole_bound_seconds": 6600
+}
