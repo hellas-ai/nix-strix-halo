@@ -53,7 +53,7 @@ def fresh_output(path,bundle=None):
     path=plain_path(path)
     if path.exists(): raise RuntimeError('Fresh output path required')
     if not path.parent.is_dir(): raise RuntimeError('Existing output parent directory required')
-    protected=[ORIGIN,ORIGIN.with_name('fp8-scale-graph-fixture-v1'),ORIGIN.with_name('fp8-scale-native-fixture-v5'),OFFLINE,
+    protected=[ORIGIN,ORIGIN.with_name('fp8-scale-graph-fixture-v1'),ORIGIN.with_name('fp8-scale-native-fixture-v5'),
                ORIGIN.with_name('fp8-blockn-offline-v2'),Path('/nix/store')]
     if bundle is not None: protected.append(Path(os.path.abspath(bundle)))
     if any(path==root or root in path.parents for root in protected):
