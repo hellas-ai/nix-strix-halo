@@ -519,17 +519,19 @@ def server_safe(value):
 def journal_archive_source(bundle, scheduler, boot, archive, expected_rids):
     config = {'checker': str(bundle / 'checker.py'), 'pid': scheduler['pid'], 'birth': scheduler['birth'],
         'boot': boot, 'rank': scheduler['rank'], 'archive': str(archive), 'rids': expected_rids}
-    return 'CONFIG=' + repr(config) + '\n' + '''import hashlib,importlib.util,json,os,subprocess
+    return 'CONFIG=' + repr(config) + '\n' + '''import hashlib,importlib.util,json,os,subprocess,sys
+sys.dont_write_bytecode=True
 from pathlib import Path
 def birth():return int(Path('/proc/'+str(CONFIG['pid'])+'/stat').read_text().rsplit(')',1)[1].split()[19])
 assert birth()==CONFIG['birth'] and Path('/proc/sys/kernel/random/boot_id').read_text().strip()==CONFIG['boot']
 spec=importlib.util.spec_from_file_location('strict_trace',CONFIG['checker']);checker=importlib.util.module_from_spec(spec);spec.loader.exec_module(checker)
-child=subprocess.Popen(['journalctl','-u','glm53-serve.service','--no-pager','-o','json','_BOOT_ID='+CONFIG['boot'].replace('-',''),'_PID='+str(CONFIG['pid'])],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
+child=subprocess.Popen(['journalctl','--all','-u','glm53-serve.service','--no-pager','-o','json','_BOOT_ID='+CONFIG['boot'].replace('-',''),'_PID='+str(CONFIG['pid'])],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
 records=[];seen=0
 try:
  for raw in child.stdout:
   seen+=len(raw.encode());assert seen<=128*1024*1024
   envelope=json.loads(raw);assert envelope['_BOOT_ID']==CONFIG['boot'].replace('-','') and int(envelope['_PID'])==CONFIG['pid'];message=envelope.get('MESSAGE','')
+  if not isinstance(message,str):continue
   if 'GLM53_PREFILL_GEOMETRY ' not in message:continue
   row=json.loads(message.split('GLM53_PREFILL_GEOMETRY ',1)[1]);records.append(row)
   assert len(records)<=20000
@@ -548,7 +550,8 @@ print(json.dumps({'trace_archive':dict(path=str(path),sha256=hashlib.sha256(path
 
 def transfer_source(bundle, descriptor, expected_rids):
     config = {'checker': str(bundle / 'checker.py'), 'descriptor': descriptor, 'rids': expected_rids}
-    return 'CONFIG=' + repr(config) + '\n' + '''import hashlib,importlib.util,json
+    return 'CONFIG=' + repr(config) + '\n' + '''import hashlib,importlib.util,json,sys
+sys.dont_write_bytecode=True
 from pathlib import Path
 d=CONFIG['descriptor'];path=Path(d['path']);raw=path.read_bytes()
 assert len(raw)==d['bytes'] and hashlib.sha256(raw).hexdigest()==d['sha256']
