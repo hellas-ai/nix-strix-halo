@@ -1,0 +1,151 @@
+{
+  "CPU_mocked_actual_query_checks": {
+    "comment_header_total_not_parsed_control": true,
+    "complex_known_symbols_unknown_DSOs_and_unparsed_lines_hash_only": true,
+    "exact_record_and_report_flags_and_six_identity_checks": true,
+    "kernel_rows_refused_before_export": true,
+    "known_safe_symbol_identifiers_only": true,
+    "no_observer_process_fleet_or_GPU_actions": true
+  },
+  "GPU_or_retained_PM4_execution_attested": false,
+  "causal_assignment": null,
+  "complete_runtime_or_loaded_code_correspondence_attested": false,
+  "findings": [],
+  "inputs": [
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-native-CPU-v19.py",
+      "sha256": "271b7174c006b53c4f94aed2abc4adfb900610de76443bbaa9e91f2f974bc1bd"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-production-startup-native-CPU-v19/result.json",
+      "sha256": "55d95d2c9f964031871019011978064bba363a66568dbf92c66d6dcbc0702785"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-production-startup-stack-v16/result.json",
+      "sha256": "0f7edf3825b5e7f9ab2dc33dec5feab6b1a2e056cf7095fa3e86e1dc709d3c58"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-production-startup-observation-v17/result.json",
+      "sha256": "3782f580b5723e95d13554007c588e6a919d5337cb23c45c3f37430407465d50"
+    },
+    {
+      "path": "/nix/store/4abhg06h0n7vr1l94kkiifbf3ayzj74r-perf-linux-7.2.8/bin/perf",
+      "sha256": "a02e1961c711e80417b203efdcd0469446ecc6d34e24f0d0f30305e0bf5c193f"
+    }
+  ],
+  "limits": [
+    "Displayed report rows only: headers were not retained/parsed, percent-limit can suppress rows, and unparsed callchain/header details are hash-only.",
+    "Sample percentage is report self overhead, not the fraction of GPU time or whole-process/fleet CPU use.",
+    "Actual mapped-library file pin and basename role came from prior v17; complete runtime or loaded-code correspondence is not attested.",
+    "No existing raw data/report was fetched or decoded here; detailed remote ownership and actual raw-file modes remain unexported.",
+    "Source/query-body tests used virtual paths, fake identity reads and mocked record/report commands; no sampling or live operations."
+  ],
+  "mapped_HSA_basename_unique_prior_file_pin_locally_matches": {
+    "node_read_file_sha256": "cc1fbfe9110e1ccff42daf9e1ecdff70383464926057f8b4e90dce11e4d1f3a3",
+    "path": "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1/lib/libhsa-runtime64.so.1.21.0",
+    "role": "HSA_RUNTIME"
+  },
+  "numerical_or_roofline_qualified": false,
+  "observed_displayed_self_overhead_rows": [
+    {
+      "binary_name_sha256": "929d594f238d61adeee291256b609a351901e4f05ac681816d33af1c01e52d28",
+      "binary_role": "HSA_RUNTIME",
+      "sample_percent": 100.0,
+      "samples": 49,
+      "symbol_sha256": "45f89761d6d646cd6f3303d319e416cb3638d4f89810f911189f33c43a90a2cc"
+    }
+  ],
+  "ownership": {
+    "local_aggregate": {
+      "anchor_reservation_claim": "NOT_ASSERTED",
+      "remaining_owned_descendants": [],
+      "scope": "aggregate prior birth identities and this controllers adopted children",
+      "status": "PASS"
+    },
+    "local_gated_owner_cleanup_pairs": 1,
+    "private_umask_077_intent_source_checked_actual_modes_not_exported": true,
+    "remote_exported_aggregate": {
+      "anchor_reservation_claim": "NOT_ASSERTED",
+      "remaining_owned_descendants": [],
+      "scope": "aggregate prior birth identities and this controllers adopted children",
+      "status": "PASS"
+    },
+    "remote_individual_record_report_query_ledgers": "NOT_EXPORTED_UNASSESSED",
+    "target_PIDs_are_read_only_not_cleanup_known_entries_by_source": true
+  },
+  "production_health_qualified": false,
+  "raw_data": {
+    "raw_data_bytes": 154172,
+    "raw_data_exported": false,
+    "raw_data_node_path": "/run/glm53-startup-native-CPU-v19/strix-3/perf-owned/CPU-userspace.data",
+    "raw_data_retained_in_private_owned_node_namespace": true,
+    "raw_data_sha256": "375cf8c35f6843aae7881b6ee6a65093f754438b224642a6505bbe09060e101e",
+    "raw_report_persisted": false
+  },
+  "reviewer": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/vk-audit-production-native-CPU-v19.py",
+    "sha256": "3d52a5f2d8d581c2bc49177ec3e7d6d0a4f901f634a52b80475673328a5c1c07"
+  },
+  "safe_conclusion": "The displayed main-thread user-space CPU-clock row contains 49 HSA-runtime samples and reported self overhead 100.00%. This locates sampled CPU instruction work, not GPU utilization, total runtime wall time or a cause of startup delay.",
+  "sampling_scope": {
+    "event": "cpu-clock:u",
+    "frequency": 49,
+    "only_main_TID_no_inheritance": true,
+    "report_percent_limit": 1,
+    "report_self_overhead_no_children_sort_dso_symbol": true,
+    "requested_seconds": 1,
+    "total_or_lost_sample_headers_attested": false,
+    "unparsed_noncomment_hashes": 19,
+    "user_space_frame_pointer_callchains_not_DWARF_bytes": true
+  },
+  "saved_inventory": {
+    "controller-owner.json": {
+      "bytes": 238,
+      "sha256": "806011d6f58d595119564f44ce8796cc27ec07136140b3f99aa937c721b5e09f"
+    },
+    "owned/strix-3-cleanup.json": {
+      "bytes": 93,
+      "sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8"
+    },
+    "owned/strix-3-descendants.json": {
+      "bytes": 60,
+      "sha256": "7c69d8449cb460538d7712017cc9a2952a827cdce4f7c5ecb52a041f6b4cd5df"
+    },
+    "owned/strix-3-output.jsonl": {
+      "bytes": 3053,
+      "sha256": "01a58d345ff22568240fe7995b57dadc72740d56fd4bac9cf8844b057c845521"
+    },
+    "owned/strix-3-owner.json": {
+      "bytes": 308,
+      "sha256": "c76bd86212020764b619494bda831bb6299f274a9feb559f7dc79abfba613e9d"
+    },
+    "owned/strix-3-stderr-summary.json": {
+      "bytes": 152,
+      "sha256": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9"
+    },
+    "result.json": {
+      "bytes": 3731,
+      "sha256": "55d95d2c9f964031871019011978064bba363a66568dbf92c66d6dcbc0702785"
+    }
+  },
+  "schema": "glm53-production-native-CPU-v19-independent-v1",
+  "status": "PASS_SAVED_CPU_OBSERVER_SOURCE_SCOPE_AUDIT_CAUSE_UNASSIGNED",
+  "target_identity": {
+    "birth": 2548789,
+    "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+    "pgid": 1151388,
+    "pid": 1151855,
+    "ppid": 1151389,
+    "session": 1151388,
+    "state": "R"
+  },
+  "unit_main": {
+    "birth": 2547827,
+    "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+    "pgid": 1151388,
+    "pid": 1151388,
+    "ppid": 1,
+    "session": 1151388,
+    "state": "S"
+  }
+}

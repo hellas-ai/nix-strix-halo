@@ -141,3 +141,38 @@ python3 -B lib/bench/fp8-route-transpose-wrapper/audit-startup-observation-v17-v
   --out /tmp/glm53-startup-v17-v18-independent-new.json
 python3 -B lib/bench/fp8-route-transpose-wrapper/test-audit-startup-observation-v17-v18.py
 ```
+
+V19's one-second CPU software-clock sample targeted only rank 0's scheduler
+main TID. V21 decoded the same retained data into 49 identical 18-frame
+callchains. The leaf is ROCr `InterruptSignal::WaitRelaxed`, reached through
+`BlitKernel::SubmitLinearCopyCommand`, executable freezing and HIP program
+loading. This places the sampled host wait in executable-loading copy
+completion before the requested device fill kernel launches. It does not
+measure GPU progress or identify the initiating fault. V20's incomplete
+decode remains preserved; V21 compacted identical chains to fit the owned
+reader's line bound. The independent receipts are archived as
+`glm53-production-native-CPU-v19-vk-independent-v1.json` and
+`glm53-production-native-CPU-decode-v20-v21-vk-independent-v1.json`.
+
+V24 groups the fixed, boot-filtered 02:09–03:24 UTC kernel window by message
+SHA. Only strix-3 exports AMDGPU/KFD groups: 90 page-fault records, 90
+fault-status records, and four records carrying both MES-failure tags.
+Those two tags count the same four messages. No problem PID or ring was
+extracted, and no GPU-reset group was selected. V23 found nine device-FD
+holders matching known production identities, with no exported other-client
+or proc-error records. This non-atomic snapshot does not establish ongoing
+exclusivity. The 70 saved files, 12 local ownership/cleanup pairs and 12
+exported remote zero aggregates are bound in
+`glm53-production-diagnostics-v22-v23-v24-vk-independent-v1.json`; detailed
+remote query ledgers remain unexported.
+
+The exact prepared ROCr source review binds the selected HSA library and
+the observed stack. This synchronous `DmaCopy` uses a utility-queue compute
+blit and waits for its completion; `HSA_ENABLE_SDMA` does not select this
+path. Executable freezing uses that copy when large BAR is unavailable or
+the segment exceeds the code-copy threshold. Actual integrated-device,
+large-BAR and segment-mapping state were not observed. Raising the threshold
+has no effect when large BAR is unavailable. The source receipt
+`glm53-hsa-executable-copy-source-review-v1.json` records these conditions
+without changing runtime settings. Production health and initiating
+software or device cause remain unqualified.

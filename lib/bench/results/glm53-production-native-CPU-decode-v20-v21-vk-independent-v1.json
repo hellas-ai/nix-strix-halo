@@ -1,0 +1,293 @@
+{
+  "CPU_actual_AST_controls": {
+    "actual_nested_receive_fragmentation_control": true,
+    "address_and_unknown_DSO_fields_not_exported": true,
+    "changed_birth_refused_before_commands": true,
+    "comment_total_or_loss_headers_not_attested": true,
+    "compaction_counts_and_distinct_chain_preservation": true,
+    "complete_source_delta_compaction_plus_namespace_only": true,
+    "exact_flags_raw_SHA_before_after_four_identity_checks": true,
+    "kernel_row_and_33_frames_refused": true,
+    "no_process_network_GPU_or_new_sampling": true,
+    "query_captures_report_and_script_only_no_record": true,
+    "unknown_script_line_hash_only": true
+  },
+  "causal_assignment": null,
+  "findings": [],
+  "inputs": [
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-decode-production-native-CPU-v20.py",
+      "sha256": "c8094356d088374a5561f15b401f1e6efde85b5373385f0a46a8f41b0f120381"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-decode-production-native-CPU-v21.py",
+      "sha256": "dc8933f49253c6dca71cd2128790f82363ca31823af7ce447edf66e6fae2a0dd"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-production-startup-native-CPU-v19/result.json",
+      "sha256": "55d95d2c9f964031871019011978064bba363a66568dbf92c66d6dcbc0702785"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-production-startup-observation-v17/result.json",
+      "sha256": "3782f580b5723e95d13554007c588e6a919d5337cb23c45c3f37430407465d50"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/production-native-CPU-v19-vk-independent-v1.json",
+      "sha256": "a50b8a93df1bb8bb375b2c4150a84658395499fad7f370de623ba66de22bdeb1"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-native-CPU-v19.py",
+      "sha256": "271b7174c006b53c4f94aed2abc4adfb900610de76443bbaa9e91f2f974bc1bd"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-diagnose-serial-v3-v9.py",
+      "sha256": "7a03c8e1ea2a05b9aab25912c5479637d8f426ffd057fd79c283602efabb78e5"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/owned.py",
+      "sha256": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7"
+    }
+  ],
+  "limits": [
+    "No raw perf data or raw report was fetched here, no new sampling, and no arguments, signal values, queue or copy addresses are available.",
+    "Parsed frame-pointer chains and displayed flat row only; event headers, total/lost samples and unwinding completeness are not independently attested.",
+    "Two intermediate frames remain hash-only; complete call-stack/source/library-load correspondence is not established.",
+    "Library roles use unique prior mapped paths/basenames and actual pinned files. Source symbols do not establish physical GPU progress or kernel execution.",
+    "V20 output-size cause has a direct actual-parser reproduction, but detailed saved node query ledger/exit status was not exported and has not been independently read.",
+    "Exported zero aggregate and local child receipts are scoped ownership evidence, not proof of unexported individual remote ledgers or production health."
+  ],
+  "numeric_model_or_roofline_qualified": false,
+  "ownership_scope": {
+    "individual_node_query_and_report_script_ledgers": "NOT_EXPORTED_UNASSESSED",
+    "local_aggregate_zero_each": true,
+    "local_gated_owner_cleanup_pairs": 2,
+    "target_ID_read_only_not_added_to_cleanup_known_by_source": true,
+    "v20_remote_aggregate_not_exported": true,
+    "v21_remote_exported_aggregate_zero": true
+  },
+  "physical_GPU_or_retained_PM4_execution_attested": false,
+  "production_health_qualified": false,
+  "reviewer": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/vk-audit-production-native-CPU-decode-v20-v21.py",
+    "sha256": "7e2074ef8a411fc6625016d2b8bcf1a2bf710ab312b121cf4612ed66ed640cc2"
+  },
+  "safe_conclusion": "All 49 parsed frame-pointer chains from the existing one-second main-thread user CPU-clock sample are identical. Their sampled leaf is InterruptSignal::WaitRelaxed, with HSA signal wait, BlitKernel::SubmitLinearCopyCommand and executable freeze callers under HIP program loading and hipLaunchKernel. This locates a sampled host wait during startup; why the waited-for operation has not completed is unassigned.",
+  "saved_run_inventories": {
+    "v20": {
+      "controller-owner.json": {
+        "bytes": 238,
+        "sha256": "4e7a6e3559fda3316f94369d8d68619d18a7c2251a7dfebe33cb21e3b21b3908"
+      },
+      "owned/strix-3-cleanup.json": {
+        "bytes": 93,
+        "sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8"
+      },
+      "owned/strix-3-descendants.json": {
+        "bytes": 60,
+        "sha256": "e4dcd63e278ebb669196ebb32032360b0ac982c324faf2b4ca63b214e7c87f13"
+      },
+      "owned/strix-3-output.jsonl": {
+        "bytes": 233,
+        "sha256": "ec60b2a9e58022fdfaa4754473e9ce348a4f617c6c52ea9fb2ad221c0440f972"
+      },
+      "owned/strix-3-owner.json": {
+        "bytes": 308,
+        "sha256": "ee236c3e835d861295b992e6cdd1e041610e88b1fc6256cc15cbf9ad92725cf6"
+      },
+      "owned/strix-3-stderr-summary.json": {
+        "bytes": 152,
+        "sha256": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9"
+      },
+      "result.json": {
+        "bytes": 717,
+        "sha256": "353a66f76fd56ae655eed387a9013cad980d69a63554c5bef46bdc7eb229e12c"
+      }
+    },
+    "v21": {
+      "controller-owner.json": {
+        "bytes": 238,
+        "sha256": "0986347fa199ac616137cd4117762628625b61c1de3e384d26958c6e7192eca9"
+      },
+      "owned/strix-3-cleanup.json": {
+        "bytes": 93,
+        "sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8"
+      },
+      "owned/strix-3-descendants.json": {
+        "bytes": 60,
+        "sha256": "e656fe9d07f90d609c0addbecb03d87cbe3f3d04cf995de66a488389c3d309e8"
+      },
+      "owned/strix-3-output.jsonl": {
+        "bytes": 6433,
+        "sha256": "026ce622c67d0aac9da541a92c48c694a043160aef7e75565d36ea781b69ca44"
+      },
+      "owned/strix-3-owner.json": {
+        "bytes": 308,
+        "sha256": "7005fc7f5021c12179675dfd1913e5feb826b8ffb11a88a848d956c8d9e983c5"
+      },
+      "owned/strix-3-stderr-summary.json": {
+        "bytes": 152,
+        "sha256": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9"
+      },
+      "result.json": {
+        "bytes": 7034,
+        "sha256": "d75ba0b0381279f36f42530d9968771ca7ca7443cf2801c6c1377ce2ee4d23d5"
+      }
+    }
+  },
+  "schema": "glm53-production-native-CPU-decode-independent-v1",
+  "status": "PASS_SAVED_DECODE_SOURCE_SCOPE_AUDIT_CAUSE_UNASSIGNED",
+  "v20_observed": {
+    "MAX_LINE_cause": "CONDITIONAL_SOURCE_REPRODUCTION_NOT_NODE_QUERY_LEDGER_PROOF",
+    "Owned_MAX_LINE_bytes": 65536,
+    "accepted_values": 0,
+    "actual_saved_v21_decode_line_bytes": 6232,
+    "node_query_individual_ledger_exported": false,
+    "reconstructed_from_v21_compaction_old_line_bytes": 246061,
+    "reconstructed_old_fragment_count": 4,
+    "remote_aggregate_exported": false,
+    "saved_node_failure_is_len_values_assertion": true,
+    "status": "INCOMPLETE_EXISTING_CPU_DECODE"
+  },
+  "v21_observed": {
+    "compacted_chain_occurrences": [
+      {
+        "frames": [
+          {
+            "binary_name_sha256": "1497ff55bae0f4c971aae8a53c8f1ff3d8ea2d9d21b5ecab26bef156fa7724af",
+            "binary_role": "HSA_RUNTIME",
+            "symbol": "_ZN4rocr4core15InterruptSignal11WaitRelaxedE22hsa_signal_condition_tlm16hsa_wait_state_t",
+            "symbol_sha256": "2b65a68f29a40232364638a59baf2afb95d9c70e6c269344edefef80ae6c4b3e"
+          },
+          {
+            "binary_name_sha256": "1497ff55bae0f4c971aae8a53c8f1ff3d8ea2d9d21b5ecab26bef156fa7724af",
+            "binary_role": "HSA_RUNTIME",
+            "symbol": "_ZN4rocr4core15InterruptSignal11WaitAcquireE22hsa_signal_condition_tlm16hsa_wait_state_t",
+            "symbol_sha256": "873e3be81ef4637f4a24435e5df4ac90b0c6002a72d5d97ebf0f1c1f9c9aafc9"
+          },
+          {
+            "binary_name_sha256": "1497ff55bae0f4c971aae8a53c8f1ff3d8ea2d9d21b5ecab26bef156fa7724af",
+            "binary_role": "HSA_RUNTIME",
+            "symbol": "_ZN4rocr3HSA25hsa_signal_wait_scacquireE12hsa_signal_s22hsa_signal_condition_tlm16hsa_wait_state_t",
+            "symbol_sha256": "4ebab650231ef5d5f10d68e210147e5b5e4bfb101b1ea746dd7b2327cddd3633"
+          },
+          {
+            "binary_name_sha256": "1497ff55bae0f4c971aae8a53c8f1ff3d8ea2d9d21b5ecab26bef156fa7724af",
+            "binary_role": "HSA_RUNTIME",
+            "symbol": "_ZN4rocr3AMD10BlitKernel23SubmitLinearCopyCommandEPvPKvm",
+            "symbol_sha256": "767e7b01d7ffca8c3e72db76240e87f2e8d0a377690852f998864aa8e883eb82"
+          },
+          {
+            "binary_name_sha256": "1497ff55bae0f4c971aae8a53c8f1ff3d8ea2d9d21b5ecab26bef156fa7724af",
+            "binary_role": "HSA_RUNTIME",
+            "symbol": "_ZN4rocr12_GLOBAL__N_112RegionMemory6FreezeEv",
+            "symbol_sha256": "78e520aa5c0de485ca43d125294c2ad2c475248a7219e0ed49e976735d4c9a2a"
+          },
+          {
+            "binary_name_sha256": "1497ff55bae0f4c971aae8a53c8f1ff3d8ea2d9d21b5ecab26bef156fa7724af",
+            "binary_role": "HSA_RUNTIME",
+            "symbol": "_ZN4rocr3amd3hsa6loader14ExecutableImpl6FreezeEPKc",
+            "symbol_sha256": "1bb2f970b2eb1f2a46dee80b3ad707acb9b645cfe243c72a96473a2e30ff624a"
+          },
+          {
+            "binary_name_sha256": "1497ff55bae0f4c971aae8a53c8f1ff3d8ea2d9d21b5ecab26bef156fa7724af",
+            "binary_role": "HSA_RUNTIME",
+            "symbol": "_ZN4rocr3amd3hsa6loader16AmdHsaCodeLoader16FreezeExecutableEPNS2_10ExecutableEPKc",
+            "symbol_sha256": "975d409c9044449b93f204973778a150d2a96e7ed0021813d966fa319b0d18cb"
+          },
+          {
+            "binary_name_sha256": "1497ff55bae0f4c971aae8a53c8f1ff3d8ea2d9d21b5ecab26bef156fa7724af",
+            "binary_role": "HSA_RUNTIME",
+            "symbol": "_ZN4rocr3HSA21hsa_executable_freezeE16hsa_executable_sPKc",
+            "symbol_sha256": "c775b7eac6e5d425d9c9e5c38508f8f17488af04860084c8247cd3f46e26d23d"
+          },
+          {
+            "binary_name_sha256": "cf2cae2d429d6f3e2dc4782e65ef89b20dedfc7554394cd7f7f044099b05c890",
+            "binary_role": "OTHER_HASHED",
+            "symbol_sha256": "f544ec26268240ae5d4b28fac71fb49f3a93ffacecb03a288d56a4530960d1f2"
+          },
+          {
+            "binary_name_sha256": "ac257baa317ffa46b9a5e8a65e6469c855ae0eaa57dde90b8d1f89210b2ea8fc",
+            "binary_role": "HIP_RUNTIME",
+            "symbol": "_ZN3amd6device7Program4loadEv",
+            "symbol_sha256": "0ec5b6e6412eb59eac82d7e4b998389b5e6b6c83289a570eb3a63a54df518b64"
+          },
+          {
+            "binary_name_sha256": "ac257baa317ffa46b9a5e8a65e6469c855ae0eaa57dde90b8d1f89210b2ea8fc",
+            "binary_role": "HIP_RUNTIME",
+            "symbol": "_ZN3amd7Program4loadERKSt6vectorIPNS_6DeviceESaIS3_EE",
+            "symbol_sha256": "cead515175c4cb8574972c05f60bd3b58698dfe57e3fada51d86243c0131e94c"
+          },
+          {
+            "binary_name_sha256": "ac257baa317ffa46b9a5e8a65e6469c855ae0eaa57dde90b8d1f89210b2ea8fc",
+            "binary_role": "HIP_RUNTIME",
+            "symbol": "_ZN3hip13FatBinaryInfo12BuildProgramEi",
+            "symbol_sha256": "e1d26ad097141ab45a87216072a7fc811fa886c80dd85c694abecdc488cf9618"
+          },
+          {
+            "binary_name_sha256": "ac257baa317ffa46b9a5e8a65e6469c855ae0eaa57dde90b8d1f89210b2ea8fc",
+            "binary_role": "HIP_RUNTIME",
+            "symbol": "_ZN3hip8Function11GetStatFuncEPP18ihipModuleSymbol_ti",
+            "symbol_sha256": "0f4ed055c56068606dab8405e744c16c5a5a8e356bc68064561ed2717d8b32a6"
+          },
+          {
+            "binary_name_sha256": "ac257baa317ffa46b9a5e8a65e6469c855ae0eaa57dde90b8d1f89210b2ea8fc",
+            "binary_role": "HIP_RUNTIME",
+            "symbol": "_ZN3hip6StatCO7GetFuncEPP18ihipModuleSymbol_tPKvi",
+            "symbol_sha256": "ed457e29bf0509b23a4efa2eee392125e706ec9201c4471d07750f5c732e58c5"
+          },
+          {
+            "binary_name_sha256": "ac257baa317ffa46b9a5e8a65e6469c855ae0eaa57dde90b8d1f89210b2ea8fc",
+            "binary_role": "HIP_RUNTIME",
+            "symbol": "_ZN3hip16ihipLaunchKernelEPKv4dim3S2_PPvmP12ihipStream_tP11ihipEvent_tS8_iS2_PKN3amd21DynDataPrefetchConfigE",
+            "symbol_sha256": "8c83dfba0aeb44cde9e71f5f97ec6fa03ec46afb339b1058ec04dc70b21b4b0e"
+          },
+          {
+            "binary_name_sha256": "ac257baa317ffa46b9a5e8a65e6469c855ae0eaa57dde90b8d1f89210b2ea8fc",
+            "binary_role": "HIP_RUNTIME",
+            "symbol": "_ZN3hip22hipLaunchKernel_commonEPKv4dim3S2_PPvmP12ihipStream_tS2_PKN3amd21DynDataPrefetchConfigE",
+            "symbol_sha256": "e77589c8497105ba26c06e89d829c0f120f5c9838942c1a63854b7d3bded63d6"
+          },
+          {
+            "binary_name_sha256": "ac257baa317ffa46b9a5e8a65e6469c855ae0eaa57dde90b8d1f89210b2ea8fc",
+            "binary_role": "HIP_RUNTIME",
+            "symbol": "_ZN3hip15hipLaunchKernelEPKv4dim3S2_PPvmP12ihipStream_t",
+            "symbol_sha256": "e4a82eae509cf75a98049b52e36fd5bd92c696e9f91243ceca4e3fc5057622c0"
+          },
+          {
+            "binary_name_sha256": "cf2cae2d429d6f3e2dc4782e65ef89b20dedfc7554394cd7f7f044099b05c890",
+            "binary_role": "OTHER_HASHED",
+            "symbol_sha256": "2dde2931890f6a1af81b0e824391847e36c7da48627669e6cd232119b0004a88"
+          }
+        ],
+        "sample_occurrences": 49
+      }
+    ],
+    "distinct_parsed_chains": 1,
+    "existing_data_sha256": "375cf8c35f6843aae7881b6ee6a65093f754438b224642a6505bbe09060e101e",
+    "flat_self_overhead_rows": [
+      {
+        "binary_name_sha256": "929d594f238d61adeee291256b609a351901e4f05ac681816d33af1c01e52d28",
+        "binary_role": "HSA_RUNTIME",
+        "sample_percent": 100.0,
+        "samples": 49,
+        "symbol": "_ZN4rocr4core15InterruptSignal11WaitRelaxedE22hsa_signal_condition_tlm16hsa_wait_state_t  -      -",
+        "symbol_sha256": "45f89761d6d646cd6f3303d319e416cb3638d4f89810f911189f33c43a90a2cc"
+      }
+    ],
+    "frames_per_chain": 18,
+    "parsed_chain_count": 49,
+    "report_symbol_hash_includes_trailing_columns": true,
+    "script_frame_symbol_plain_mangled": true,
+    "target_identity": {
+      "birth": 2548789,
+      "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+      "pgid": 1151388,
+      "pid": 1151855,
+      "ppid": 1151389,
+      "session": 1151388,
+      "state": "R"
+    },
+    "unparsed_report_lines": 0,
+    "unparsed_script_lines": 0
+  }
+}

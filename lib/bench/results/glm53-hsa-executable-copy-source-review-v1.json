@@ -1,0 +1,372 @@
+{
+  "addressability": {
+    "strix3_Integrated": "NOT_ATTESTED_BY_THESE_INPUTS",
+    "strix3_LargeBarEnabled": "NOT_DIRECTLY_OBSERVED",
+    "strix3_current_segment_CPU_mapping": "NOT_OBSERVED",
+    "sysfs_gap": "KFD numeric memory heaps may show PUBLIC/PRIVATE capability; Integrated is enriched by libdrm GPU-info FUSION bit rather than that sysfs parser. CPU visibility alone is insufficient for this largeBAR branch."
+  },
+  "base_source": "/nix/store/bnsprmrbzsp72n2mc30d2lwija6mzx44-source",
+  "inputs": {
+    "kernel_window_v24": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-serial-prefix-control-v3-diagnostic-v24/result.json",
+      "sha256": "d2431ac795f52f28448ec3b498c0721dba57703eaf12e098f0e31e5a7de2466f"
+    },
+    "native_CPU_v19": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-production-startup-native-CPU-v19/result.json",
+      "sha256": "55d95d2c9f964031871019011978064bba363a66568dbf92c66d6dcbc0702785"
+    },
+    "same_data_decode_v21": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-production-startup-native-CPU-v21/result.json",
+      "sha256": "d75ba0b0381279f36f42530d9968771ca7ca7443cf2801c6c1377ce2ee4d23d5"
+    }
+  },
+  "installed_library": {
+    "path": "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1/lib/libhsa-runtime64.so.1.21.0",
+    "sha256": "cc1fbfe9110e1ccff42daf9e1ecdff70383464926057f8b4e90dce11e4d1f3a3"
+  },
+  "observed": {
+    "CPU_samples": 49,
+    "actual_threshold_environment": "UNASSESSED_NOT_IN_V17_WHITELIST",
+    "current_operation": "HIP_EXECUTABLE_SEGMENT_GPU_COPY_COMPLETION_WAIT",
+    "gpu_copy_segment_size": "UNOBSERVED",
+    "identical_frame_pointer_chains": 49,
+    "initiating_software_cause": "UNASSIGNED",
+    "particular_segment_is_code_vs_data": "UNOBSERVED"
+  },
+  "post_preparation_patches": [
+    {
+      "path": "/nix/store/biqlkb11izw8xamdpvmx99lqjscd1gvl-scratchless-preserve-tmpring.patch",
+      "scope": "GRAPH_ENCODER_AND_GRAPH_COMMAND_LIST_ONLY",
+      "sha256": "1eba5a0fd74fd025e04667133bdd9fdf47b2a1f0bac78328c15aef3f85e22102"
+    },
+    {
+      "path": "/nix/store/xksgwyv71wrd6rzvljd0h21z1rhbna5b-rocr-pm4-dispatch-ptr.patch",
+      "scope": "GRAPH_ENCODER_AND_GRAPH_COMMAND_LIST_ONLY",
+      "sha256": "091f901ac15962e61f4f36a512ff1e51050f0b97ffa0953b9c6dd8fada29bb52"
+    }
+  ],
+  "prepared_source": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source",
+  "queue_scope": {
+    "SDMA_knob": "DOES_NOT_SELECT_SYNCHRONOUS_GpuAgent_DmaCopy",
+    "backport_delta": "GetGraphScratchState plus zero-initialized retained-scratch count and async-reclaim guard/lock ordering; no changed loader/blit/signal/threshold/largeBAR source among checked files",
+    "blit": "ORDINARY_KERNEL_DISPATCH_AQL_ON_QUEUE_UTILITY",
+    "guarantee": "SOURCE_ORDER_AND_FILE_CORRESPONDENCE_ONLY_NOT_LOADED_STATE_OR_NONINTERFERENCE_PROOF",
+    "later_code_cache": "UTILITY_ExecutePM4_ONLY_AFTER_COPY_RETURNS"
+  },
+  "queue_source_delta_blocks": {
+    "core/inc/amd_aql_queue.h": [
+      {
+        "added_sha256": "1b0759f80de698c89049e5090cbe816a20a38f870cb40ba28173335d177ec8ca",
+        "base_span": [
+          45,
+          44
+        ],
+        "operation": "insert",
+        "prepared_span": [
+          45,
+          46
+        ],
+        "removed_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "added_sha256": "660adbe3b5540f49212fd3025bf9efdeead0abe6856de2b18a51ee18e76b8c5f",
+        "base_span": [
+          250,
+          249
+        ],
+        "operation": "insert",
+        "prepared_span": [
+          252,
+          256
+        ],
+        "removed_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "added_sha256": "ffee4bbd1fcf6246999dc8f230848714fc0146cfe265c5d9ce8df562957b27a3",
+        "base_span": [
+          378,
+          377
+        ],
+        "operation": "insert",
+        "prepared_span": [
+          385,
+          387
+        ],
+        "removed_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      }
+    ],
+    "core/runtime/amd_aql_queue.cpp": [
+      {
+        "added_sha256": "a883950034c9a3fb62692668f89ab0f9972d63e043faae5966f71bd13227a71d",
+        "base_span": [
+          777,
+          776
+        ],
+        "operation": "insert",
+        "prepared_span": [
+          777,
+          818
+        ],
+        "removed_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "added_sha256": "52e8148c15e31876f357b2c92b95c70e66f169ebed6b9fe9f89bffcb42b77bae",
+        "base_span": [
+          888,
+          887
+        ],
+        "operation": "insert",
+        "prepared_span": [
+          930,
+          934
+        ],
+        "removed_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "added_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "base_span": [
+          893,
+          894
+        ],
+        "operation": "delete",
+        "prepared_span": [
+          940,
+          939
+        ],
+        "removed_sha256": "41e3146c4ab7919608d48e2d0974985507c25553aae2a62101c8761189ef7b0f"
+      }
+    ]
+  },
+  "recovery_options": [
+    {
+      "guarantee": "RECOVERY_INTERVENTION_NOT_CAUSE_PROOF",
+      "option": "ROOT_COORDINATED_BOUNDED_PRODUCTION_PROCESS_RESTART",
+      "purpose": "Recreate process-owned ROCr/KFD queues under unchanged configuration"
+    },
+    {
+      "guarantee": "NEW_BOOT_REQUIRES_FRESH_ATTESTATION_OLD_SAME_BOOT_RESTORATION_STAYS_FAILED",
+      "option": "ROOT_REVIEWED_HOST_RECOVERY_IF_DEVICE_PROGRESS_STILL_FAILS",
+      "purpose": "Escalate persistent MES/device state after exact owned cleanup and retained diagnostics"
+    }
+  ],
+  "scope": {
+    "GPU_calls": false,
+    "fleet_calls": false,
+    "foreign_Claude_changed": false,
+    "new_sampling": false,
+    "numerical_or_roofline_claim": false,
+    "package_execution": false,
+    "package_imports": false,
+    "service_changes": false,
+    "source_binary_scope": "Pinned ELF and Nix derivation/prepared-source provenance; not a rebuild or arbitrary loaded-code/memory attestation"
+  },
+  "source_inventory": {
+    "core/inc/amd_aql_queue.h": {
+      "base_byte_equal": false,
+      "base_sha256": "18ec021937e59aa90a803a111d7f43cb5f35be664c733921b18ec0af096be85d",
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_aql_queue.h",
+      "sha256": "c379082eaa968243187d99f04f9ffc3befb93cd025ade7c7bc6944bbe91a03ec"
+    },
+    "core/runtime/amd_aql_queue.cpp": {
+      "base_byte_equal": false,
+      "base_sha256": "1baa8c4bd61d8728298ed6ca261103ee5c0fa4ba9c82081e907102f1b7c8a2c6",
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_aql_queue.cpp",
+      "sha256": "9c72cd0aed183e1aab4f3fc4644f9d612e1a5461a82aaf65bd291318b20baecd"
+    },
+    "core/runtime/amd_blit_kernel.cpp": {
+      "base_byte_equal": true,
+      "base_sha256": "3e1fec2aee57ea796c10f786f03adb5d476ab93e5aacee7f7d0a3cf5862e9358",
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_blit_kernel.cpp",
+      "sha256": "3e1fec2aee57ea796c10f786f03adb5d476ab93e5aacee7f7d0a3cf5862e9358"
+    },
+    "core/runtime/amd_gpu_agent.cpp": {
+      "base_byte_equal": true,
+      "base_sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7",
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+      "sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7"
+    },
+    "core/runtime/amd_loader_context.cpp": {
+      "base_byte_equal": true,
+      "base_sha256": "9d0d050ee4c9d291eb01cd2f8af4f88a15df00205ba044e2aacfff441e42d546",
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_loader_context.cpp",
+      "sha256": "9d0d050ee4c9d291eb01cd2f8af4f88a15df00205ba044e2aacfff441e42d546"
+    },
+    "core/runtime/interrupt_signal.cpp": {
+      "base_byte_equal": true,
+      "base_sha256": "01a953b90f828caec7c6cbe4032fe77cca69049378935c90ac9dffe0174a821f",
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/interrupt_signal.cpp",
+      "sha256": "01a953b90f828caec7c6cbe4032fe77cca69049378935c90ac9dffe0174a821f"
+    },
+    "core/util/flag.h": {
+      "base_byte_equal": true,
+      "base_sha256": "6be8153d03cc9ee232c870e64c83dae6c82068e78027554ca992f15edd1d45a9",
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/util/flag.h",
+      "sha256": "6be8153d03cc9ee232c870e64c83dae6c82068e78027554ca992f15edd1d45a9"
+    }
+  },
+  "source_sha256": "dbae737e0609ed52caab5f0a797cfba29af1076646d09c12d4fe6d6969ea62b6",
+  "source_spans": {
+    "Integrated_producer": {
+      "first_line": 1091,
+      "last_line": 1099,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/libhsakmt/src/topology.c",
+      "source_sha256": "04de124aac580871b03808c7837192ce88656858ae93a3b32926e754afea2b4a",
+      "span_sha256": "5a8b96bf74febd58137820c92ee71f71fe44fed21f4ecee1b1c0d9e7ed59c8ac"
+    },
+    "abort_default": {
+      "first_line": 288,
+      "last_line": 289,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/util/flag.h",
+      "source_sha256": "6be8153d03cc9ee232c870e64c83dae6c82068e78027554ca992f15edd1d45a9",
+      "span_sha256": "db01faf5e64df38a97f5e3d2674d0cfc271126e7cc575b308d2dfb2d0692e242"
+    },
+    "active_poll": {
+      "first_line": 138,
+      "last_line": 198,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/interrupt_signal.cpp",
+      "source_sha256": "01a953b90f828caec7c6cbe4032fe77cca69049378935c90ac9dffe0174a821f",
+      "span_sha256": "47e04cfb29f040b745861003f546fb0b8668d976a7976c580cbb3f795170108b"
+    },
+    "copy_completion_wait": {
+      "first_line": 612,
+      "last_line": 648,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_blit_kernel.cpp",
+      "source_sha256": "3e1fec2aee57ea796c10f786f03adb5d476ab93e5aacee7f7d0a3cf5862e9358",
+      "span_sha256": "b34247bc14ab20b954746fa8fdb4199fefbe53ebc748e3c2ceb5d307040507c4"
+    },
+    "freeze_branch": {
+      "first_line": 347,
+      "last_line": 371,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_loader_context.cpp",
+      "source_sha256": "9d0d050ee4c9d291eb01cd2f8af4f88a15df00205ba044e2aacfff441e42d546",
+      "span_sha256": "33e21ece735cd77da2f73f9da506ae4d4934fefddedc343b504124de0aa629fa"
+    },
+    "host_access_flags": {
+      "first_line": 95,
+      "last_line": 101,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_memory_region.cpp",
+      "source_sha256": "699c94746272e10d8e4c1a9c9582ab61d4d6779bfda0c6408dff8b69d03db3ad",
+      "span_sha256": "e45e562c5ee8eb5fb98555fbb4d083831290057a882322c75cd84cd6227429e4"
+    },
+    "largeBAR_initial": {
+      "first_line": 129,
+      "last_line": 129,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+      "source_sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7",
+      "span_sha256": "011af834d0775c44b0ffa991541ad41d599ded06dfbe338834296106793f5f88"
+    },
+    "largeBAR_predicate": {
+      "first_line": 263,
+      "last_line": 269,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+      "source_sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7",
+      "span_sha256": "1690ce4f68ea20767191cd69e92a94106df022ebf7a6ae01f09a48abd08bf614"
+    },
+    "later_utility_cache_invalidation": {
+      "first_line": 3407,
+      "last_line": 3418,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+      "source_sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7",
+      "span_sha256": "5543c5f23a448e9736270502eeb9dd8c50018210235aa97a63ae3361200b5e8c"
+    },
+    "ordinary_AQL_publication": {
+      "first_line": 880,
+      "last_line": 931,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_blit_kernel.cpp",
+      "source_sha256": "3e1fec2aee57ea796c10f786f03adb5d476ab93e5aacee7f7d0a3cf5862e9358",
+      "span_sha256": "fd2828e1717d95ecd366d4cfa3ffd2fbb63234ab95f373b1d3b030f19ae0fd19"
+    },
+    "synchronous_copy_select": {
+      "first_line": 1109,
+      "last_line": 1111,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+      "source_sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7",
+      "span_sha256": "31e2f715683ab2e67b10e199bcbf0f75694d6be07237b30980354f494240c467"
+    },
+    "threshold_parse": {
+      "first_line": 333,
+      "last_line": 334,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/util/flag.h",
+      "source_sha256": "6be8153d03cc9ee232c870e64c83dae6c82068e78027554ca992f15edd1d45a9",
+      "span_sha256": "604c8472e7a3bedf04d2249c89d1e68088f57a59db6c73d97901579f77eab22f"
+    },
+    "threshold_storage": {
+      "first_line": 630,
+      "last_line": 630,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/util/flag.h",
+      "source_sha256": "6be8153d03cc9ee232c870e64c83dae6c82068e78027554ca992f15edd1d45a9",
+      "span_sha256": "5c3dd50a15bb3fbb5573f1f221e33758fc14ce63c3ed6f3173255e0d16e9928b"
+    },
+    "utility_compute_blit": {
+      "first_line": 987,
+      "last_line": 1003,
+      "path": "/nix/store/splxq772p3c4wrdx9p981y8nrw3zq3qf-rocm-10-sdk-pm4-prepared-source/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+      "source_sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7",
+      "span_sha256": "f53b31889462680c5201542e24618b6acdad61fc4c5ed282c2863c0052041520"
+    }
+  },
+  "status": "PASS_LOCAL_SOURCE_REVIEW_ONLY",
+  "threshold": {
+    "Integrated_true_effect": "NO_BYPASS_AT_ANY_THRESHOLD",
+    "applies_when": "Runtime::Load calls Flag::Refresh; does not rewrite the current process flag",
+    "comparison": "SEGMENT_BYTES_STRICTLY_GREATER",
+    "default_bytes": 1048576,
+    "name": "HSA_CO_DMACOPY_SIZE",
+    "negative_overflow_or_malformed_values": "DO_NOT_USE",
+    "prospective_safe_decimal_domain": [
+      0,
+      2147483647
+    ],
+    "source_parse": "atoi_to_size_t_without_validation",
+    "truth_table": [
+      {
+        "Integrated": true,
+        "LargeBarEnabled": false,
+        "gpu_region_freeze": "COMPUTE_BLIT_COPY",
+        "link_hops": 1,
+        "segment_bytes": 16,
+        "threshold_bytes": 1048576
+      },
+      {
+        "Integrated": true,
+        "LargeBarEnabled": false,
+        "gpu_region_freeze": "COMPUTE_BLIT_COPY",
+        "link_hops": 1,
+        "segment_bytes": 16,
+        "threshold_bytes": 2147483647
+      },
+      {
+        "Integrated": false,
+        "LargeBarEnabled": true,
+        "gpu_region_freeze": "CPU_MEMCPY",
+        "link_hops": 1,
+        "segment_bytes": 1048576,
+        "threshold_bytes": 1048576
+      },
+      {
+        "Integrated": false,
+        "LargeBarEnabled": true,
+        "gpu_region_freeze": "COMPUTE_BLIT_COPY",
+        "link_hops": 1,
+        "segment_bytes": 1048577,
+        "threshold_bytes": 1048576
+      },
+      {
+        "Integrated": false,
+        "LargeBarEnabled": true,
+        "gpu_region_freeze": "CPU_MEMCPY",
+        "link_hops": 1,
+        "segment_bytes": 1048577,
+        "threshold_bytes": 16777216
+      },
+      {
+        "Integrated": false,
+        "LargeBarEnabled": false,
+        "gpu_region_freeze": "COMPUTE_BLIT_COPY",
+        "link_hops": 0,
+        "segment_bytes": 16,
+        "threshold_bytes": 16777216
+      }
+    ]
+  }
+}
