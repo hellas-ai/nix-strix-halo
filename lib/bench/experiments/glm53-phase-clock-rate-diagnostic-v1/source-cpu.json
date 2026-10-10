@@ -1,0 +1,188 @@
+{
+  "GPU_initialized": false,
+  "calibration": "NOT_QUALIFIED_REPORT_ONLY",
+  "component_delta_scope": [
+    "count and chronological balanced schedule",
+    "predeclared affine training/held-out cohort summaries",
+    "queried-rate disagreements retained as raw observations",
+    "report-only schema/status/bindings",
+    "capture_group count list only"
+  ],
+  "exact_reuse": {
+    "CPU_stub_source_sha256": "c67bf8983ac53d1b492ba1fd5265d539e191389606627ef6ef40e4e84dbbdbe3",
+    "Timer_constructor_AST_unchanged": true,
+    "native_ELF_sha256": "8aa9d28ce32b0d764512ec0db8ca7ef60f7b7b00b895ebcb719b095b11347d55",
+    "native_compile_receipt_sha256": "832abc3dbc8ae309e2d903fc54064f450addf61c1b5644a374d079c953c11426",
+    "native_source_sha256": "62a79d6c8ab3197fe6dcb60bf705c6d703a0250d595dbf4dd3504f326c5716ab",
+    "parent_delta_scope": "prospective bundle path/schema and report interpretation text",
+    "parent_functions_AST_unchanged_except": [
+      "main",
+      "verify_manifest"
+    ],
+    "remote_guardian_byte_identical": true,
+    "unchanged_component_functions_AST": [
+      "HIP_identity",
+      "HIP_mappings",
+      "inspect",
+      "ticks_gate",
+      "wait",
+      "HiddenCompletion",
+      "clock_agreement",
+      "publish_topology"
+    ]
+  },
+  "fleet_actions": false,
+  "focused_CPU": {
+    "actual_paths": [
+      "Timer.submit",
+      "backpressure",
+      "measurement_schedule",
+      "diagnostic_summary",
+      "source_cpu"
+    ],
+    "command": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/test_source.py",
+    "controls": [
+      "1000x high/low rate disagreements retained and publications drained",
+      "four backpressure disagreements retained; fifth drop",
+      "fixed balanced chronological repetition/count/mode schedule",
+      "independent affine truth and held-out/later-cohort residuals",
+      "missing/duplicate points and bad endpoints refused",
+      "frozen v2 inventory, exact queried-rate policy and lifetime preserved"
+    ],
+    "groups": 6,
+    "status": "PASS"
+  },
+  "frozen": false,
+  "lease_acquired": false,
+  "library_loaded": false,
+  "model_quality": "UNASSESSED",
+  "native_run": false,
+  "physical_busy_or_DRAM": "UNASSESSED",
+  "prepared": false,
+  "preserved_frozen_v2_manifest_sha256": "df286fa3e1403ba99e2b4a1aaf521618c8f9125bf36838cea03d0b13f6eed138",
+  "prospective_fit_policy": {
+    "corrected_timestamps": false,
+    "equation": "graph_us = intercept_us + slope_us_per_RTC_tick * tick_delta",
+    "later_counts": [
+      2,
+      512,
+      2048
+    ],
+    "later_reps": [
+      2,
+      3
+    ],
+    "long_held_out_count": 4096,
+    "numerical_or_physical_qualification": false,
+    "training_counts": [
+      2,
+      512,
+      2048
+    ],
+    "training_payload": false,
+    "training_reps": [
+      0,
+      1
+    ]
+  },
+  "publication_inventory": {
+    "backpressure_enabled": 4,
+    "busy_drop": 1,
+    "clock_records": 1133,
+    "sample_parts": 1096,
+    "scope": "completed publication only; not clock calibration",
+    "timed_enabled": 32
+  },
+  "queried_rate_policy": {
+    "containment_RTC_ticks": 2,
+    "containment_floor_us": 1.0,
+    "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+    "ratio_max": 1.05,
+    "ratio_min": 0.8,
+    "ratio_min_marker_nodes": 512
+  },
+  "retained_PM4": "UNASSESSED",
+  "schema": "GLM53_PHASE_CLOCK_RATE_DIAGNOSTIC_SOURCE_CPU_V1",
+  "source_chain_evidence": {
+    "file": "v2-saved-rate-evidence.json",
+    "historical_fit": "24 earlier v2 observations; retrospective; not prospective training",
+    "loaded_HSA_ELF_identity": "NOT_ARCHIVED_IN_V2",
+    "physical_clock_precision": "UNASSESSED",
+    "sha256": "b619321473e1e6001799f9b82946e2ea283ab2a3ac0ef474a1c1889523232c17",
+    "stock_CLR_ROCr_to_loaded_wheel_ELF": "UNASSESSED"
+  },
+  "source_cpu": {
+    "GPU_initialized": false,
+    "GPU_run": false,
+    "calibration": "NOT_QUALIFIED_REPORT_ONLY",
+    "captured_graphs_required": 10,
+    "clock_policy": {
+      "containment_RTC_ticks": 2,
+      "containment_floor_us": 1.0,
+      "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+      "ratio_max": 1.05,
+      "ratio_min": 0.8,
+      "ratio_min_marker_nodes": 512
+    },
+    "counts": [
+      2,
+      512,
+      2048,
+      4096
+    ],
+    "failure_stages": [
+      "INITIALIZE",
+      "CAPTURE",
+      "TIMING",
+      "CONTROL",
+      "COVERAGE",
+      "FINALIZE"
+    ],
+    "fit_policy": {
+      "corrected_timestamps": false,
+      "equation": "graph_us = intercept_us + slope_us_per_RTC_tick * tick_delta",
+      "later_counts": [
+        2,
+        512,
+        2048
+      ],
+      "later_reps": [
+        2,
+        3
+      ],
+      "long_held_out_count": 4096,
+      "numerical_or_physical_qualification": false,
+      "training_counts": [
+        2,
+        512,
+        2048
+      ],
+      "training_payload": false,
+      "training_reps": [
+        0,
+        1
+      ]
+    },
+    "modes": [
+      "trace_disabled",
+      "flag_disabled",
+      "flag_enabled"
+    ],
+    "native_clock": "UNASSESSED",
+    "repetitions": 4,
+    "report_only": true,
+    "scope": "REPORT_ONLY standalone native-HIP clock-domain diagnostic; marker launches occur on every replay. Raw graph and whole stream-operation spans retain event/graph/transport overhead. Queried-rate disagreements retained; no corrected timestamps or calibration qualification. No constant subtraction, PM4 retention, model correctness/performance, physical busy/DRAM claim.",
+    "status": "CPU_SOURCE_AND_REFERENCE_PASS",
+    "timed_records_required": 96,
+    "timing_groups_required": 8
+  },
+  "source_inventory": {
+    "README.md": "0bdab53d7718434ed267a0742464f36b5ef4ec9953552533ada6306d4643e5db",
+    "component.py": "511e6a0ae9f7ba2a3b15471b01708121aaab11a901f301ae7c0fc131a22541c3",
+    "parent-arm.py": "5db33b0a2c76c03dbdbe86bf27c31d16a4d02440c0d57c352897921c7d21ca35",
+    "remote-guardian.py": "f5405654e04928827b035ff6f1e0680b25f58918af6a495b0ea108a477b4ab21",
+    "test_source.py": "5e1d24d8db6e250642e246c487254c88d8b3a17291afc1f2181d4179893b5e2a",
+    "v2-saved-rate-evidence.json": "b619321473e1e6001799f9b82946e2ea283ab2a3ac0ef474a1c1889523232c17"
+  },
+  "status": "PASS_SOURCE_CPU_NATIVE_UNEXECUTED"
+}

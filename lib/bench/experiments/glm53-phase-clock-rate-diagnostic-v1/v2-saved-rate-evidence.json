@@ -1,0 +1,359 @@
+{
+  "failed_record": {
+    "chain_elapsed_us": 3711.612062919547,
+    "clock_agreement": {
+      "accepted": false,
+      "chain_elapsed_us": 3711.612062919547,
+      "chain_to_graph_ratio": 1.0006494813250635,
+      "contained": false,
+      "containment_allowance_us": 1.0,
+      "graph_elapsed_us": 3709.203004837036,
+      "native_clock_khz": 99810,
+      "policy": {
+        "containment_RTC_ticks": 2,
+        "containment_floor_us": 1.0,
+        "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+        "ratio_max": 1.05,
+        "ratio_min": 0.8,
+        "ratio_min_marker_nodes": 512
+      },
+      "status": "FAIL_EMPIRICAL_CLOCK_AGREEMENT",
+      "two_sided_ratio_accepted": true,
+      "two_sided_ratio_required": true
+    },
+    "complete_stream_operation_us": 3814.0790462493896,
+    "empty_control_subtracted": false,
+    "event_completed_before_read": true,
+    "graph_elapsed_us": 3709.203004837036,
+    "host_enqueue_ns": 146125,
+    "marker_nodes": 2048,
+    "mode": "flag_enabled",
+    "payload_kernel": false,
+    "ticks": {
+      "count": 2048,
+      "first": 1008537052300,
+      "last": 1008537422756,
+      "strictly_increasing": true,
+      "ticks_sha256": "45c5979689c8f062ccaabc52abb8b4353747567b5278a5e4ea21fb21b25246ed",
+      "unused_endpoints_zero": true
+    },
+    "transport_enabled": true
+  },
+  "fleet_actions": false,
+  "inputs": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-calibration-fixture-v2/manifest.json": "df286fa3e1403ba99e2b4a1aaf521618c8f9125bf36838cea03d0b13f6eed138",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-calibration-v2/failure.json": "fa2c1118dc9ce8c15a6ee194100e8cc04fdb156bcc1f1ee0eb24d8f0e1522630",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-calibration-v2/gpu.json": "67972e68c1323fba99ef49e8636d22e4c8dfbc18c0c1f3e26f84a5ddd24f2e9f"
+  },
+  "library_loaded_by_this_analysis": false,
+  "loaded_HIP_ELF": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7",
+  "loaded_HIP_ELF_sha256": "1a8bcd00d05cce36bebcf4acf30289f36f6562ec532e9c618c42e9bd2d90ed05",
+  "loaded_HSA_ELF_identity": "NOT_ARCHIVED_BY_V2",
+  "native_run_by_this_analysis": false,
+  "primary_links": {
+    "event_resolution": "https://rocm.docs.amd.com/projects/HIP/en/latest/.doxygen/docBin/html/group___event.html",
+    "upstream_ROCr_agent": "https://github.com/ROCm/rocm-systems/blob/6b0e43f341195e203754e08f850e437ff2fc09f9/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+    "wall_clock_API": "https://rocm.docs.amd.com/projects/HIP/en/docs-7.1.0/how-to/hip_cpp_language_extensions.html"
+  },
+  "queried_wall_clock_khz": 99810,
+  "retrospective_fit": {
+    "definition": "graph_us = intercept_us + slope_us_per_RTC_tick * tick_delta",
+    "effective_khz_diagnostic": 99995.40965168954,
+    "excluded_failed_2048_prediction_us": 3709.474990334106,
+    "excluded_failed_2048_residual_us": -0.2719854970700908,
+    "intercept_us": 4.744930320389358,
+    "points": 24,
+    "residual_us_RMS": 0.06301576675616759,
+    "residual_us_range": [
+      -0.13641375152417368,
+      0.14257952795185247
+    ],
+    "scope": "EXPLANATORY_FIT_ONLY_NOT_PROSPECTIVE_TRAINING_OR_PHYSICAL_CALIBRATION",
+    "slope_us_per_RTC_tick": 0.010000459055903311
+  },
+  "schema": "GLM53_PHASE_CLOCK_V2_SAVED_RATE_EVIDENCE_V1",
+  "source_to_loaded_ELF_correspondence": "UNASSESSED_FOR_STOCK_CLR_ROCr_IMPLEMENTATION_FILES",
+  "sources": [
+    {
+      "line_numbers": [
+        225,
+        226
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/hipamd/src/hip_device_runtime.cpp",
+      "role": "HIP_attribute",
+      "sha256": "d6549af74f914f2fa45f7269d26dc7b3a1b6dba05a12f8a228af7e2d936c7465"
+    },
+    {
+      "line_numbers": [
+        1162,
+        1168
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/rocclr/device/rocm/rocdevice.cpp",
+      "role": "CLR_cached_HSA_rate",
+      "sha256": "fba3bbc350cd038592d02351b9844b570ac8e8755afcce481e23ff0d34599420"
+    },
+    {
+      "line_numbers": [
+        727,
+        728
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_gpu_agent.h",
+      "role": "ROCr_nominal_rate",
+      "sha256": "f3903dc05e3f2312241d3c29f3283380c108d8ac0ff49c7f1236beb358f0f66a"
+    },
+    {
+      "line_numbers": [
+        249,
+        260
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+      "role": "ROCr_cached_node_rate",
+      "sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7"
+    },
+    {
+      "line_numbers": [
+        1099,
+        1099
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/libhsakmt/src/topology.c",
+      "role": "driver_reported_counter_rate",
+      "sha256": "04de124aac580871b03808c7837192ce88656858ae93a3b32926e754afea2b4a"
+    },
+    {
+      "line_numbers": [
+        83,
+        148
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/hipamd/src/hip_event.cpp",
+      "role": "HIP_event_timestamp_difference",
+      "sha256": "7833be9f60643c12d4f00982202b8c51c9d8ebada00f9d1f9c63f10ec123d7e6"
+    },
+    {
+      "line_numbers": [
+        339,
+        348
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/rocclr/device/rocm/rocvirtual.cpp",
+      "role": "CLR_HSA_dispatch_timestamps",
+      "sha256": "007ee011b2c1a58d705657513eb148d20fae826e07287175fcc0fcbff4fe440d"
+    },
+    {
+      "line_numbers": [
+        3135,
+        3205
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+      "role": "ROCr_system_domain_translation",
+      "sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7"
+    },
+    {
+      "line_numbers": [
+        3686,
+        3687
+      ],
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/include/hip/hip_runtime_api.h",
+      "role": "loaded_HIP_header_event_resolution",
+      "sha256": "eedd1d07748a1fce0bea08c1f3c41ce8150b1c7c5cc7058e6605d178aa5773e7"
+    }
+  ],
+  "status": "V2_FAIL_PRESERVED_RETROSPECTIVE_EXPLANATION_ONLY",
+  "successful_empty_raw_points": [
+    {
+      "first_tick": 1008524306064,
+      "graph_elapsed_us": 6.75999978557229,
+      "last_tick": 1008524306260,
+      "marker_nodes": 2,
+      "queried_rate_chain_us": 1.9637310890692314,
+      "rep": 0
+    },
+    {
+      "first_tick": 1008524628604,
+      "graph_elapsed_us": 6.599000189453363,
+      "last_tick": 1008524628780,
+      "marker_nodes": 2,
+      "queried_rate_chain_us": 1.7633503656948202,
+      "rep": 1
+    },
+    {
+      "first_tick": 1008525063548,
+      "graph_elapsed_us": 6.680000107735395,
+      "last_tick": 1008525063748,
+      "marker_nodes": 2,
+      "queried_rate_chain_us": 2.003807233744114,
+      "rep": 2
+    },
+    {
+      "first_tick": 1008525212660,
+      "graph_elapsed_us": 6.560000125318766,
+      "last_tick": 1008525212840,
+      "marker_nodes": 2,
+      "queried_rate_chain_us": 1.8034265103697025,
+      "rep": 3
+    },
+    {
+      "first_tick": 1008525589052,
+      "graph_elapsed_us": 6.519000045955181,
+      "last_tick": 1008525589236,
+      "marker_nodes": 2,
+      "queried_rate_chain_us": 1.8435026550445848,
+      "rep": 4
+    },
+    {
+      "first_tick": 1008525705768,
+      "graph_elapsed_us": 6.479999981820583,
+      "last_tick": 1008525705944,
+      "marker_nodes": 2,
+      "queried_rate_chain_us": 1.7633503656948202,
+      "rep": 5
+    },
+    {
+      "first_tick": 1008526077340,
+      "graph_elapsed_us": 6.599999964237213,
+      "last_tick": 1008526077528,
+      "marker_nodes": 2,
+      "queried_rate_chain_us": 1.883578799719467,
+      "rep": 6
+    },
+    {
+      "first_tick": 1008526193484,
+      "graph_elapsed_us": 6.519999820739031,
+      "last_tick": 1008526193664,
+      "marker_nodes": 2,
+      "queried_rate_chain_us": 1.8034265103697025,
+      "rep": 7
+    },
+    {
+      "first_tick": 1008526981540,
+      "graph_elapsed_us": 238.07300627231598,
+      "last_tick": 1008527004860,
+      "marker_nodes": 128,
+      "queried_rate_chain_us": 233.64392345456366,
+      "rep": 0
+    },
+    {
+      "first_tick": 1008527167936,
+      "graph_elapsed_us": 236.11299693584442,
+      "last_tick": 1008527191076,
+      "marker_nodes": 128,
+      "queried_rate_chain_us": 231.84049694419397,
+      "rep": 1
+    },
+    {
+      "first_tick": 1008527560312,
+      "graph_elapsed_us": 236.11199855804443,
+      "last_tick": 1008527583452,
+      "marker_nodes": 128,
+      "queried_rate_chain_us": 231.84049694419397,
+      "rep": 2
+    },
+    {
+      "first_tick": 1008527683292,
+      "graph_elapsed_us": 236.1930012702942,
+      "last_tick": 1008527706432,
+      "marker_nodes": 128,
+      "queried_rate_chain_us": 231.84049694419397,
+      "rep": 3
+    },
+    {
+      "first_tick": 1008528061860,
+      "graph_elapsed_us": 236.31300032138824,
+      "last_tick": 1008528085020,
+      "marker_nodes": 128,
+      "queried_rate_chain_us": 232.04087766756837,
+      "rep": 4
+    },
+    {
+      "first_tick": 1008528184536,
+      "graph_elapsed_us": 236.27300560474396,
+      "last_tick": 1008528207688,
+      "marker_nodes": 128,
+      "queried_rate_chain_us": 231.96072537821863,
+      "rep": 5
+    },
+    {
+      "first_tick": 1008528564932,
+      "graph_elapsed_us": 236.4320009946823,
+      "last_tick": 1008528588096,
+      "marker_nodes": 128,
+      "queried_rate_chain_us": 232.08095381224325,
+      "rep": 6
+    },
+    {
+      "first_tick": 1008528685124,
+      "graph_elapsed_us": 236.31200194358826,
+      "last_tick": 1008528708280,
+      "marker_nodes": 128,
+      "queried_rate_chain_us": 232.0008015228935,
+      "rep": 7
+    },
+    {
+      "first_tick": 1008530143332,
+      "graph_elapsed_us": 929.7699928283691,
+      "last_tick": 1008530235828,
+      "marker_nodes": 512,
+      "queried_rate_chain_us": 926.7207694619777,
+      "rep": 0
+    },
+    {
+      "first_tick": 1008530398172,
+      "graph_elapsed_us": 930.6110143661499,
+      "last_tick": 1008530490752,
+      "marker_nodes": 512,
+      "queried_rate_chain_us": 927.5623685001503,
+      "rep": 1
+    },
+    {
+      "first_tick": 1008531027672,
+      "graph_elapsed_us": 930.7309985160828,
+      "last_tick": 1008531120260,
+      "marker_nodes": 512,
+      "queried_rate_chain_us": 927.6425207895,
+      "rep": 2
+    },
+    {
+      "first_tick": 1008531271784,
+      "graph_elapsed_us": 929.8909902572632,
+      "last_tick": 1008531364308,
+      "marker_nodes": 512,
+      "queried_rate_chain_us": 927.0013024747019,
+      "rep": 3
+    },
+    {
+      "first_tick": 1008531924688,
+      "graph_elapsed_us": 930.2510023117065,
+      "last_tick": 1008532017240,
+      "marker_nodes": 512,
+      "queried_rate_chain_us": 927.2818354874261,
+      "rep": 4
+    },
+    {
+      "first_tick": 1008532130292,
+      "graph_elapsed_us": 930.9700131416321,
+      "last_tick": 1008532222912,
+      "marker_nodes": 512,
+      "queried_rate_chain_us": 927.9631299468991,
+      "rep": 5
+    },
+    {
+      "first_tick": 1008532690900,
+      "graph_elapsed_us": 930.9300184249878,
+      "last_tick": 1008532783500,
+      "marker_nodes": 512,
+      "queried_rate_chain_us": 927.7627492235247,
+      "rep": 6
+    },
+    {
+      "first_tick": 1008532882260,
+      "graph_elapsed_us": 930.6110143661499,
+      "last_tick": 1008532974848,
+      "marker_nodes": 512,
+      "queried_rate_chain_us": 927.6425207895,
+      "rep": 7
+    }
+  ],
+  "supported_hypothesis": "CACHED_NOMINAL_RTC_RATE_VS_HIP_SYSTEM_TIME_CONVERSION_SCALE_MISMATCH",
+  "upstream_source_revision": "6b0e43f341195e203754e08f850e437ff2fc09f9",
+  "v2_policy_changed": false,
+  "v2_qualified": false,
+  "which_clock_is_physically_accurate": "UNASSESSED"
+}
