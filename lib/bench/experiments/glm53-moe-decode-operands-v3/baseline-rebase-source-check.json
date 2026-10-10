@@ -1,0 +1,21 @@
+{
+  "added": [],
+  "arithmetic_graph_or_model_equivalence": "UNASSESSED",
+  "baseline": "/nix/store/v9qq6lj0i3ypcwn7hydlm1756j6470ay-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "baseline_inventory_sha256": "eedc95d338aab706b5c361c66ea7f4657e7356dc5af38571fa3386c9820faa5b",
+  "candidate": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "candidate_inventory_sha256": "9ec8c640096382b35155157cd96751d4fa2b0b1ba1636605ecf4d0fad4aced0d",
+  "changed": {
+    "srt/managers/glm53_layer_input_capture.py": {
+      "baseline": "5ce2768cbb00b4d16889e9471f280a51dcdbc0defe51fcacb5b465d8feaaf9ab",
+      "candidate": "f98d904d52ac8bed222bba6f865739e558c18a52917a920d78e17ba99eb82749"
+    }
+  },
+  "deleted": [],
+  "kernel_candidate_byte_identity": true,
+  "producer_byte_identity": true,
+  "python_file_count": 3739,
+  "runtime_source_pin_count": 24,
+  "schema": "GLM53_MOE_OPERAND_H6_BASELINE_REBASE_V3",
+  "status": "PASS_LOCAL_SOURCE_CORRESPONDENCE"
+}

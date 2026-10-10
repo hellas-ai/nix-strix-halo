@@ -1,0 +1,39 @@
+{
+  "CPU_source_assets": {
+    "check-eager-copy.py": "54eb290b1af503f512aded3380df30206f6d1287da756ad48bc548954adc7ea0",
+    "check-rebase.py": "803068a48f99eb50551272695a2a85715f8c78a33901bba38f66c8868b8a641b",
+    "check-v3-delta.py": "8a7048a631d3e20c3fa0d6a04a76f8d24ed56d1f0c85eddf6f49921cb1671f6d",
+    "gate-up-route-axis.py": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258",
+    "prepare-producer.py": "39e33c1fc54a91db4ac1ae47400bff68859f114ae692018721a3d484f6ce8c1c",
+    "producer.patch": "8de76e4a4876bdb359d0fc954e5099b90847d0b8c5fcab10c4152906858b1a96",
+    "producer.py": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+    "read-operands.py": "3d8e897ad2cc9b6cc3a6633efbe406ec250f4493eece02d788fa730636902661",
+    "source-plan.py": "86ae4199f73c3d8d6a9a52c77d718752b6667706c6716e59ccbe43fd27305ffd",
+    "test-producer.py": "f0f86f44ba44209f0c27a67250f3c42b44ea1431ccc7a91ded938460ff313a78",
+    "test-reader.py": "0c61479836b5ae199966e2d420cae15d46b2cb8f5588067132d98cbfafad7932",
+    "test-source-plan.py": "06ffb399c6d1bb186e20bca4b8effce5146b66ef4dd80770d1abf96ee15106c6"
+  },
+  "GPU_fleet_package_build_or_lease": false,
+  "baseline_and_installed_receipt_difference_keys": [
+    "installed_sandbox_external_reads_forbidden",
+    "source_mode"
+  ],
+  "functional_runtime_delta": "ForwardBatch Optional[dict] declaration only",
+  "future_stage_pin_count": 28,
+  "live_observer_enablement_and_native_capture": "UNASSESSED",
+  "producer_groups": 8,
+  "reader_corruption_controls": 25,
+  "receipts": {
+    "baseline-rebase-source-check.json": "5a6bfa92f63cc62733f14adadd78fbdd763b869adb5877c37dded084fb8dd9fc",
+    "cpu-producer-check.json": "f467b5e9212dc0ed072b5110c5ce8f5299b178309b4061899fd622534e77649c",
+    "cpu-producer-installed-surrogate-check.json": "b090afd8f420a5e949d8d73872ec049d13d556d658167d547fb13b6008cba5a1",
+    "cpu-reader-installed-surrogate-check.json": "b496ee311a93531e6b11d311f595d49fcba62e8c5f260a5a9d4117a03fe25387",
+    "cpu-source-check.json": "b70fe6fed23331a374ef1b17667e16c74e688f7d53905c5611d3feccaf7be9ec",
+    "cpu-v3-delta-check.json": "39b4c707c4828013bf0573b6511e704aad3609a6a6d20121f565dda47e721ab0"
+  },
+  "schema": "GLM53_MOE_DECLARED_FIELD_SOURCE_CPU_QUALIFICATION_V3",
+  "selected_registry_copied_forwards": 16,
+  "source_pin_count": 24,
+  "source_plan_groups": 3,
+  "status": "PASS_SOURCE_CPU_ONLY"
+}

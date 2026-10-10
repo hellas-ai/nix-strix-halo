@@ -1,0 +1,21 @@
+{
+  "GPU_or_network_or_package_build": false,
+  "baseline_runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "binding_status": "UNBOUND_SOURCE_ONLY",
+  "build_plan_sha256": "d14ff72fd50bdaa405da38d2d105f9da52ea41664a86252b05de482521c3bed6",
+  "changed_runtime_source": "srt/model_executor/forward_batch_info.py",
+  "exact_field": "glm53_moe_decode_operands: Optional[dict] = None",
+  "original_callbacks_producer_reader_and_numeric_source_bytes_preserved": true,
+  "original_v2_patch_sha256": "408da61cd0465c825d0171c3df03254a2663ab6710bbb5a34c14175474da5e1c",
+  "patch_sha256": "8de76e4a4876bdb359d0fc954e5099b90847d0b8c5fcab10c4152906858b1a96",
+  "prospective_total_stage_pins": 28,
+  "request_and_checkpoint_contract_preserved": true,
+  "runtime_plan_sha256": "ff3d8a97a7c7f930ee1d4fa952cbdea493ae8254f49b5ee3ca1a4adb7b76470e",
+  "runtime_source_pins": 24,
+  "schema": "GLM53_MOE_DECLARED_FIELD_SOURCE_DELTA_V3",
+  "status": "PASS_DECLARATION_ONLY_RUNTIME_DELTA",
+  "unchanged_added_source_pins": {
+    "srt/model_executor/cuda_graph_buffer_registry.py": "585bdcbff8153ea7d48650843095fdfa3f8c9a57d9e933001240302763a58995",
+    "srt/model_executor/runner/eager_runner.py": "9868a79ab6c7f637a88659caa6beba50006dba557ce916e65b940b13daf37683"
+  }
+}
