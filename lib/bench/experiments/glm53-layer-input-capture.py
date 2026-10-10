@@ -66,7 +66,11 @@ def prepare(batch, forward, runner):
     assert not batch.decoding_reqs and batch.spec_algorithm.is_none() and forward.spec_info is None
     assert runner.ps.tp_size == runner.ps.attn_tp_size == 4 and runner.ps.pp_size == 1
     assert runner.ps.dp_size == runner.ps.attn_dp_size == runner.ps.attn_dcp_size == 1
-    assert runner.ps.moe_tp_size == 4 and runner.ps.moe_ep_size == 1 and not forward.can_run_tbo
+    # ParallelState has EP/DP widths, not a moe_tp_size attribute. Installed
+    # derive_parallel_widths uses TP // EP // MoE-DP; TP4/EP1/DP1 gives MoE-TP4.
+    # CP1 also excludes the installed MOE_DP-to-ATTN_CP group alias.
+    assert runner.ps.moe_ep_size == runner.ps.moe_dp_size == runner.ps.attn_cp_size == 1
+    assert not forward.can_run_tbo
     config = runner.model_config.hf_text_config
     assert config.mhc and (config.hidden_size, config.num_hidden_layers, config.hc_mult) == (4096, 45, 4)
     assert str(runner.model_config.dtype) == 'torch.bfloat16'

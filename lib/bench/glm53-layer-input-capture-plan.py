@@ -38,6 +38,10 @@ CONTEXT_PINS = {
     'srt/mem_cache/unified_radix_cache.py': '4f2ea48f6db04b835b3e0994f5f7aebd05d49841cca744a74798d7ea2876fe76',
     'srt/mem_cache/glm53_cache_depth_diagnostic.py': 'df27aff75590bd629d92ae1af68c76fe53635e9326e94e36dbe1b8aa0f73ad07',
 }
+TOPOLOGY_PINS = {
+    'srt/distributed/parallel_state_wrapper.py': '910ac5af01eb34f2c2a5abf4699f5a40f637989d727bb3beb657e68e7ed72e8b',
+    'srt/runtime_context.py': '434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00',
+}
 
 
 def sha(value):
@@ -88,6 +92,7 @@ def patched_sources():
     original = {name:(PACKAGE/name).read_text() for name in PINS}
     assert {name:sha(text) for name,text in original.items()} == PINS
     assert {name:sha((PACKAGE/name).read_bytes()) for name in CONTEXT_PINS} == CONTEXT_PINS
+    assert {name:sha((PACKAGE/name).read_bytes()) for name in TOPOLOGY_PINS} == TOPOLOGY_PINS
     patched = {}
     for name, text in original.items():
         text = once(text, 'from sglang.srt.environ import envs\n',
@@ -161,6 +166,8 @@ def plan(capture_root):
         cases=rows, phase='A', kind='scores', semantic_prefix1024_sha256=digest(by_label[helper.COLD]['payload']['input_ids'][:1024]),
         sealed_output_ids_sha256=helper.SEAL_SHA, request_helper_sha256=REQUEST_SHA,
         original_source_sha256=PINS, context_source_sha256=CONTEXT_PINS,
+        topology_guard_sources_sha256=TOPOLOGY_PINS,
+        topology_guard_contract='Actual ParallelState fields TP4, EP1, MoE-DP1, CP1; installed derive_parallel_widths gives MoE-TP4. No moe_tp_size attribute is read. Source/CPU contract pins are separate from producer-written context hashes.',
         applied_source_sha256={name:sha(text) for name,text in patched.items()}, unapplied_patch_sha256=sha(diff),
         model_config_path=str(MODEL), model_config_sha256=MODEL_SHA,
         dimensions=dict(hidden=4096, hc_mult=4, widened_hidden=16384, local_kda_heads=16,

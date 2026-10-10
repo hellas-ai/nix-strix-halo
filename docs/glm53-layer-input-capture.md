@@ -237,6 +237,8 @@ archive freshness/hash/offset/finite failures, and independently separated
 prefix/tail localization. Small constructed tensor bytes in those tests are
 explicitly CPU fixtures, never native activation evidence.
 
+## First lane failure and topology correction
+
 The first actual collection exited1 before creating activation files. All four
 rank journals bind the exception to the installed `prepare` hook at line69:
 `ParallelState` has no `moe_tp_size` attribute. The client disconnect is a
@@ -250,3 +252,24 @@ The corrected bounded journal collector is
 `lib/bench/glm53-layer-input-failure-journal-v3.py`; its terminal run collected
 all four filtered journals without changing production. No numerical or
 performance conclusion follows from the failed capture.
+The corrected guard uses the real slotted `ParallelState` fields:
+TP4, EP1, MoE-DP1 and CP1. Installed `derive_parallel_widths` defines MoE-TP
+as TP divided by EP and MoE-DP; CP1 also excludes its MoE-DP/attention-CP
+group alias. No runtime import or fallback guess was introduced.
+The CPU test loads the exact installed dataclass, executes the two pure
+installed width functions and runs prepare with the seven original selected
+A-scores request bodies and eight sample windows. It reproduces the old
+missing-attribute failure, accepts the corrected shape, and rejects changed
+EP/DP/CP/TP or sealed prompt identity without importing Torch/Triton.
+
+Regenerated source pins are producer
+`a2e282626c2f9139edfd27afe40ad3083c5728a80b8b97f2957c9b3b9a818b7c`,
+patch `9c6e825c12f4fcf479e123bfcf7db4a4cd13ac6f25f8231fcb2edc8b244a01f4`,
+and review plan `570870148396d07f58027491e218ec7912abf808aed69dde0d3fb98b98b961fa`.
+The plan keeps15 producer/context pins and records two separately labeled
+CPU topology-source pins. It changes no case, tensor schema, arithmetic,
+capture budget or numerical threshold. Four producer/source CPU groups pass.
+The old runtime, staged receipt, frozen sources and failed lane remain
+unchanged. Rebuild/restage and a fresh arm's explicit runtime/launcher/plan/
+stage/label bindings are required; the old arm's plan pin refuses the new
+review plan. No rebuilt or native qualification is claimed for this fix.

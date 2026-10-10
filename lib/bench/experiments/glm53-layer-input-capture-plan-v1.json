@@ -1,7 +1,7 @@
 {
   "applied_source_sha256": {
     "srt/layers/attention/linear/kda_backend.py": "314aea6fa5b845db41aa91e953fc848c4d7427b3fe749083fba9a3f0a44241e6",
-    "srt/managers/glm53_layer_input_capture.py": "d617ca7e8f3daabfca0ef5782de6cf427e9936bdfa0a63d01df07679071de177",
+    "srt/managers/glm53_layer_input_capture.py": "a2e282626c2f9139edfd27afe40ad3083c5728a80b8b97f2957c9b3b9a818b7c",
     "srt/model_executor/forward_batch_info.py": "94165d7ee974180efc2a845e9847b8387fcb1c017564c54403fee58de6b1bc53",
     "srt/models/glm5_next.py": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8"
   },
@@ -205,5 +205,10 @@
   "scope": "Native samples are pending. Prefix1023 and target1276 are separate comparisons; numerical row differences localize but do not prove tail/logit causality. No timing/model-quality claim. Row samples cannot replay full GEMM/MoE or temporal KDA geometry.",
   "sealed_output_ids_sha256": "3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b",
   "semantic_prefix1024_sha256": "a20175b9ce4a8d3efdc0ee13feddd948d75de638385d83957b41b8a0146ad05a",
-  "unapplied_patch_sha256": "82b636a3eb216ef9045eb447c7b208f31075147afdf11a8aad5d8d8f9e0ce12f"
+  "topology_guard_contract": "Actual ParallelState fields TP4, EP1, MoE-DP1, CP1; installed derive_parallel_widths gives MoE-TP4. No moe_tp_size attribute is read. Source/CPU contract pins are separate from producer-written context hashes.",
+  "topology_guard_sources_sha256": {
+    "srt/distributed/parallel_state_wrapper.py": "910ac5af01eb34f2c2a5abf4699f5a40f637989d727bb3beb657e68e7ed72e8b",
+    "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+  },
+  "unapplied_patch_sha256": "9c6e825c12f4fcf479e123bfcf7db4a4cd13ac6f25f8231fcb2edc8b244a01f4"
 }
