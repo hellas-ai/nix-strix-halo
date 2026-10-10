@@ -1,0 +1,201 @@
+{
+  "all_four_rank_routes_identical": true,
+  "all_selected_topk_slots_nonzero_and_no_within_request_duplicates": true,
+  "analyzer": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-route-inventory-v2/analyze.py",
+    "sha256": "a838cb7c618f91a7e7d555216f6fc31a536c0d43af30c175834eebe34b71a213"
+  },
+  "cohorts": [
+    {
+      "active_slots_per_record": 8.0,
+      "cohort": "14k-c1",
+      "conditional_expert_storage_per_decode_forward_bytes": 2114445312.0,
+      "forward_layer_records_per_rank": 168,
+      "four_step_distinct_layer_expert_pairs": 987,
+      "four_step_union_reference_reduction_fraction": 0.265625,
+      "mean_distinct_experts_per_forward_layer": 8.0,
+      "no_cross_step_reuse_reference_pairs": 1344,
+      "original_totals": {
+        "cohort": "14k-c1",
+        "conditional_distinct_layer_expert_storage": {
+          "down_FP32_scale_bytes": 505344,
+          "down_FP8_weight_bytes": 2069889024,
+          "expert_references": 987,
+          "gate_up_FP32_scale_bytes": 1010688,
+          "gate_up_FP8_weight_bytes": 4139778048,
+          "total_bytes": 6211183104
+        },
+        "conditional_no_cross_step_reuse_reference": {
+          "down_FP32_scale_bytes": 688128,
+          "down_FP8_weight_bytes": 2818572288,
+          "expert_references": 1344,
+          "gate_up_FP32_scale_bytes": 1376256,
+          "gate_up_FP8_weight_bytes": 5637144576,
+          "total_bytes": 8457781248
+        },
+        "conditional_no_reuse_per_active_slot_reference": {
+          "down_FP32_scale_bytes": 688128,
+          "down_FP8_weight_bytes": 2818572288,
+          "expert_references": 1344,
+          "gate_up_FP32_scale_bytes": 1376256,
+          "gate_up_FP8_weight_bytes": 5637144576,
+          "total_bytes": 8457781248
+        },
+        "distinct_layer_expert_pairs_across_four_steps": 987,
+        "forward_layer_records": 168,
+        "shared_expert_count_summed_per_forward": 0,
+        "sum_active_slots": 1344,
+        "sum_per_forward_unique_experts": 1344
+      },
+      "within_batch_repeated_slot_fraction": 0.0
+    },
+    {
+      "active_slots_per_record": 32.0,
+      "cohort": "14k-c4",
+      "conditional_expert_storage_per_decode_forward_bytes": 5811578112.0,
+      "forward_layer_records_per_rank": 168,
+      "four_step_distinct_layer_expert_pairs": 2529,
+      "four_step_union_reference_reduction_fraction": 0.3153762858689767,
+      "mean_distinct_experts_per_forward_layer": 21.988095238095237,
+      "no_cross_step_reuse_reference_pairs": 3694,
+      "original_totals": {
+        "cohort": "14k-c4",
+        "conditional_distinct_layer_expert_storage": {
+          "down_FP32_scale_bytes": 1294848,
+          "down_FP8_weight_bytes": 5303697408,
+          "expert_references": 2529,
+          "gate_up_FP32_scale_bytes": 2589696,
+          "gate_up_FP8_weight_bytes": 10607394816,
+          "total_bytes": 15914976768
+        },
+        "conditional_no_cross_step_reuse_reference": {
+          "down_FP32_scale_bytes": 1891328,
+          "down_FP8_weight_bytes": 7746879488,
+          "expert_references": 3694,
+          "gate_up_FP32_scale_bytes": 3782656,
+          "gate_up_FP8_weight_bytes": 15493758976,
+          "total_bytes": 23246312448
+        },
+        "conditional_no_reuse_per_active_slot_reference": {
+          "down_FP32_scale_bytes": 2752512,
+          "down_FP8_weight_bytes": 11274289152,
+          "expert_references": 5376,
+          "gate_up_FP32_scale_bytes": 5505024,
+          "gate_up_FP8_weight_bytes": 22548578304,
+          "total_bytes": 33831124992
+        },
+        "distinct_layer_expert_pairs_across_four_steps": 2529,
+        "forward_layer_records": 168,
+        "shared_expert_count_summed_per_forward": 1392,
+        "sum_active_slots": 5376,
+        "sum_per_forward_unique_experts": 3694
+      },
+      "within_batch_repeated_slot_fraction": 0.31287202380952384
+    },
+    {
+      "active_slots_per_record": 8.0,
+      "cohort": "long-c1",
+      "conditional_expert_storage_per_decode_forward_bytes": 2114445312.0,
+      "forward_layer_records_per_rank": 168,
+      "four_step_distinct_layer_expert_pairs": 956,
+      "four_step_union_reference_reduction_fraction": 0.28869047619047616,
+      "mean_distinct_experts_per_forward_layer": 8.0,
+      "no_cross_step_reuse_reference_pairs": 1344,
+      "original_totals": {
+        "cohort": "long-c1",
+        "conditional_distinct_layer_expert_storage": {
+          "down_FP32_scale_bytes": 489472,
+          "down_FP8_weight_bytes": 2004877312,
+          "expert_references": 956,
+          "gate_up_FP32_scale_bytes": 978944,
+          "gate_up_FP8_weight_bytes": 4009754624,
+          "total_bytes": 6016100352
+        },
+        "conditional_no_cross_step_reuse_reference": {
+          "down_FP32_scale_bytes": 688128,
+          "down_FP8_weight_bytes": 2818572288,
+          "expert_references": 1344,
+          "gate_up_FP32_scale_bytes": 1376256,
+          "gate_up_FP8_weight_bytes": 5637144576,
+          "total_bytes": 8457781248
+        },
+        "conditional_no_reuse_per_active_slot_reference": {
+          "down_FP32_scale_bytes": 688128,
+          "down_FP8_weight_bytes": 2818572288,
+          "expert_references": 1344,
+          "gate_up_FP32_scale_bytes": 1376256,
+          "gate_up_FP8_weight_bytes": 5637144576,
+          "total_bytes": 8457781248
+        },
+        "distinct_layer_expert_pairs_across_four_steps": 956,
+        "forward_layer_records": 168,
+        "shared_expert_count_summed_per_forward": 0,
+        "sum_active_slots": 1344,
+        "sum_per_forward_unique_experts": 1344
+      },
+      "within_batch_repeated_slot_fraction": 0.0
+    },
+    {
+      "active_slots_per_record": 32.0,
+      "cohort": "long-c4",
+      "conditional_expert_storage_per_decode_forward_bytes": 7433596800.0,
+      "forward_layer_records_per_rank": 168,
+      "four_step_distinct_layer_expert_pairs": 2916,
+      "four_step_union_reference_reduction_fraction": 0.38285714285714284,
+      "mean_distinct_experts_per_forward_layer": 28.125,
+      "no_cross_step_reuse_reference_pairs": 4725,
+      "original_totals": {
+        "cohort": "long-c4",
+        "conditional_distinct_layer_expert_storage": {
+          "down_FP32_scale_bytes": 1492992,
+          "down_FP8_weight_bytes": 6115295232,
+          "expert_references": 2916,
+          "gate_up_FP32_scale_bytes": 2985984,
+          "gate_up_FP8_weight_bytes": 12230590464,
+          "total_bytes": 18350364672
+        },
+        "conditional_no_cross_step_reuse_reference": {
+          "down_FP32_scale_bytes": 2419200,
+          "down_FP8_weight_bytes": 9909043200,
+          "expert_references": 4725,
+          "gate_up_FP32_scale_bytes": 4838400,
+          "gate_up_FP8_weight_bytes": 19818086400,
+          "total_bytes": 29734387200
+        },
+        "conditional_no_reuse_per_active_slot_reference": {
+          "down_FP32_scale_bytes": 2752512,
+          "down_FP8_weight_bytes": 11274289152,
+          "expert_references": 5376,
+          "gate_up_FP32_scale_bytes": 5505024,
+          "gate_up_FP8_weight_bytes": 22548578304,
+          "total_bytes": 33831124992
+        },
+        "distinct_layer_expert_pairs_across_four_steps": 2916,
+        "forward_layer_records": 168,
+        "shared_expert_count_summed_per_forward": 568,
+        "sum_active_slots": 5376,
+        "sum_per_forward_unique_experts": 4725
+      },
+      "within_batch_repeated_slot_fraction": 0.12109375
+    }
+  ],
+  "complete_capture": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-operand-capture-actual-v2.json",
+    "sha256": "fcd57b2469659b0c61bf9f44d4f106736cbc630fa4bc362ce68fd8c80b38064d"
+  },
+  "forward_layer_records_per_rank": 672,
+  "full_inventory": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/route-inventory-actual.json",
+    "sha256": "d71a1fd45dd1fefbbd11ba297bae388a015ad9ddd3c1bc3972b2a968d0c135fe"
+  },
+  "native_module_resolution": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/native-module-resolution-actual.json",
+    "sha256": "bd0cf476172dcbea3ce93c78bd600c78acca87e347f713a813b1d1d785b3eae8"
+  },
+  "numerical_or_model_graph_or_performance_equivalence": "UNASSESSED",
+  "physical_DRAM_traffic_cache_residency_or_roofline": "UNASSESSED",
+  "ranks": 4,
+  "schema": "GLM53_MOE_ROUTE_INVENTORY_ACTUAL_V2",
+  "scope": "Conditional logical expert-storage/reference inventories; never physical DRAM traffic, bandwidth, roofline or speed",
+  "status": "PASS_COMPLETE_FOUR_RANK_SAVED_ROUTE_INVENTORY"
+}

@@ -154,6 +154,41 @@ configuration checks passed against independently read cgroup identities.
 The saved first-cohort archive is
 `lib/bench/results/glm53-moe-operand-capture-first-cohort-actual-v2.json`, SHA256
 `63a49e23775ce7157e2390e811c5c393c533860c3f195c5f786c0b92fd2896e4`.
-It records `PARTIAL_FIRST_COHORT_ONLY`; the remaining cohorts continue under
-the same collection deadline. Complete dataset validation, restoration,
-terminal cleanup and captured-C bitwise replay remain pending.
+That immutable receipt records `PARTIAL_FIRST_COHORT_ONLY`, at the point when
+the remaining cohorts were still running under the same collection deadline.
+
+The complete capture subsequently passed and session 86431 terminated with
+exit 0. The independent archive is
+`lib/bench/results/glm53-moe-operand-capture-actual-v2.json`, SHA256
+`fcd57b2469659b0c61bf9f44d4f106736cbc630fa4bc362ce68fd8c80b38064d`.
+Each rank contains 2818 records, 784 transfers and 3564480 payload bytes,
+covering all four cohorts and their four selected decode steps. Root repeated
+the complete reader on both original files and the fetched snapshot, verified
+byte identity, and matched each first-cohort prefix to its earlier saved hash.
+All 14 request intents and responses completed without errors. Both independent
+scheduler snapshots matched all 29 fixed configuration checks. Production was
+restored on the same four boots with empty drop-ins, exact `42`/`stop`, seven
+integer-zero idle counters and matching successful cleanup for all 41 parent
+commands plus the outer child. The retained EX closed before actual terminal.
+
+The actual saved route inventory also passed, with 672 forward/layer records
+per rank and identical observed routes across all four ranks. The compact
+receipt is `lib/bench/results/glm53-moe-route-inventory-actual-v2.json`, SHA256
+`013246e5b2b26328734ab5984f5f79711ed8a61b20142eddd97e978ffb1697c0`.
+The complete 27.96 MB inventory remains in the campaign artifact directory,
+hash-bound by that receipt. Every top-K slot was active and every request had
+eight distinct expert IDs. Actual sharing differs substantially by cohort:
+
+| Cohort | Active slots per layer | Mean distinct experts per layer | Repeated slots within batch | Conditional expert storage per decode forward/rank |
+| --- | ---: | ---: | ---: | ---: |
+| 14k C1 | 8 | 8 | 0% | 2.114 GB |
+| 14k C4 | 32 | 21.988 | 31.29% | 5.812 GB |
+| Long C1 | 8 | 8 | 0% | 2.114 GB |
+| Long C4 | 32 | 28.125 | 12.11% | 7.434 GB |
+
+The storage column sums each step's distinct experts across 42 layers and
+averages over four captured steps, using the pinned standard gate/up plus down
+weight/scale layout. It excludes fixed model weights. These are logical
+references, not measured DRAM reads or realized cache savings. Four-step unions
+are also saved, but no cross-step cache residency is claimed. Captured-C bitwise
+baseline replay, candidate performance and model quality remain unqualified.
