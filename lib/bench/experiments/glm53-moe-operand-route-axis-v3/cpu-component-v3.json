@@ -1,0 +1,49 @@
+{
+  "actual_writer_fixture": {
+    "groups": 8,
+    "payload_bytes_per_rank": 3564480
+  },
+  "native_gpu_imported_or_executed": false,
+  "negative_controls": [
+    "default_unbound_before_native_import",
+    "candidate_without_global_baseline",
+    "missing_identities",
+    "missing_scope_attestation",
+    "missing_native_environment",
+    "kernel_parameter_change",
+    "actual_changed_kernel_source",
+    "AITER_scope_refusal",
+    "old_readback_schema",
+    "reload_claim",
+    "metadata_none",
+    "derived_as_object_readback",
+    "omitted_unattested",
+    "incomplete_actual_capture",
+    "compact_ID_into_original_slot",
+    "wrong_compact_offset",
+    "activation_scale_alias",
+    "activation_scale_unbounded_span",
+    "duplicate_baseline_packet",
+    "nonfinite_baseline_count",
+    "missing_baseline_rank",
+    "any_baseline_bitdiff",
+    "stale_baseline_input_identity"
+  ],
+  "numerical_equivalence": "UNASSESSED",
+  "packets": 192,
+  "per_rank": 48,
+  "plan_sha256": "78ec341b4ac603b90f48897dbfc7e5c4d6fb8ba71ede8e6f8904760453848dd7",
+  "receipt_fixtures": "Ephemeral CPU schema fixtures, not native baseline results or root readbacks",
+  "schema": "GLM53_MOE_OPERAND_ROUTE_AXIS_COMPONENT_CPU_V2",
+  "source_address_proof": "C1/C4 output grids bijective; only two program-ID constants change; decoder AST identical",
+  "source_sha256": {
+    "baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "candidate-kernel.py": "c1345bacc3571e75c53431c1f87af34a992eef5da8ac1f6bcfa8d3341861373c",
+    "component.py": "c9dddfb66ebaefafd6d9686897b7cb043a7616f10b66ef9f29b58df428a788df",
+    "native.py": "1cb59daf9b4f1946dece6df07d3edc794213838390545dce38850e8f4e79f50c",
+    "prepare.py": "66172a31813f452372b3380d9ae2fefdc86c3575212d7c04f2645d6f2669627f",
+    "test-component.py": "3347667c62f0b2a57b23b631b5ac520441be5fd94c21965c493029334e2ed60b"
+  },
+  "status": "PASS_SOURCE_CPU_COMPONENT_PROTOCOL",
+  "working_tensor_upper_bound": 1481113856
+}

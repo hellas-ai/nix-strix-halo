@@ -1,0 +1,92 @@
+{
+  "bindings": {
+    "baseline_all_ranks": null,
+    "capture_plan": null,
+    "identities": null,
+    "native_environment": null,
+    "scope_attestation": null
+  },
+  "call": {
+    "BLOCK_N": 2,
+    "K": 4096,
+    "KG": 16,
+    "MUL_ROUTE": false,
+    "N": 1024,
+    "SKIP_ZERO_ROUTE": true,
+    "TOP_K": 8,
+    "num_stages": 1,
+    "num_warps": 4
+  },
+  "component_sources": {
+    "component.py": "c9dddfb66ebaefafd6d9686897b7cb043a7616f10b66ef9f29b58df428a788df",
+    "native.py": "1cb59daf9b4f1946dece6df07d3edc794213838390545dce38850e8f4e79f50c"
+  },
+  "dependencies": {
+    "candidate_prototype": {
+      "path": "glm53-moe-decode-operands-v3/gate-up-route-axis.py",
+      "sha256": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258"
+    },
+    "capture_template": {
+      "path": "glm53-moe-decode-operands-v3/runtime-plan-unbound.json",
+      "sha256": "ff3d8a97a7c7f930ee1d4fa952cbdea493ae8254f49b5ee3ca1a4adb7b76470e"
+    },
+    "producer": {
+      "path": "glm53-moe-decode-operands-v3/producer.py",
+      "sha256": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5"
+    },
+    "reader": {
+      "path": "glm53-moe-decode-operands-v3/read-operands.py",
+      "sha256": "3d8e897ad2cc9b6cc3a6633efbe406ec250f4493eece02d788fa730636902661"
+    },
+    "weight_loader": {
+      "path": "glm53-moe-weight-reconstruction-v3/reconstruct.py",
+      "sha256": "df3170a11fb28c6d30674d0ec265d0b5fb9fb77ee0b5407b59304086a0d0e545"
+    },
+    "weight_plan": {
+      "path": "glm53-moe-weight-reconstruction-v3/observer-plan.json",
+      "sha256": "cbba9ab2b79fe964cca61c2854dd2bd7396813215fcc102c31a09c2b739ace82"
+    }
+  },
+  "device_working_bytes_limit": 2147483648,
+  "full_expert_slots": 288,
+  "installed_sources": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+    "kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6"
+  },
+  "kernel_ast_sha256": {
+    "baseline": "1abd12fd3dc8478d63cc6f0c3e64f71100378c519265488054f1535888ee9fe6",
+    "candidate": "4871ed3e3b528ad96899c8bc1275d5507c1b966a10b7958367020cff561459ed",
+    "decoder": "2e4e6fd6fcb0225067986efb06089c2d733f69e22e37d087d7d0fc837b442d0d"
+  },
+  "kernel_modules": {
+    "baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "candidate-kernel.py": "c1345bacc3571e75c53431c1f87af34a992eef5da8ac1f6bcfa8d3341861373c"
+  },
+  "packets_per_rank": 48,
+  "runtime": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "schema": "GLM53_MOE_CAPTURED_ROUTE_AXIS_COMPONENT_V2",
+  "scope": "Eager gate/up component only; no OMP/model/graph/physical-DRAM equivalence",
+  "selected_layers": [
+    3,
+    24,
+    44
+  ],
+  "timing": {
+    "conditions": [
+      "warm",
+      "flush256MiB"
+    ],
+    "empty_event_pairs": 4,
+    "flush_bytes": 268435456,
+    "native_seconds_limit": 450,
+    "order": [
+      "A",
+      "B",
+      "B",
+      "A"
+    ],
+    "quartets_per_condition": 8,
+    "same_kernel_AA_pairs": 4,
+    "warmup_launches": 16
+  }
+}

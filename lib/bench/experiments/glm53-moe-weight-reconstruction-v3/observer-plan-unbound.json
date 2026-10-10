@@ -1,0 +1,173 @@
+{
+  "checkpoint": {
+    "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "geometry": {
+      "first_k_dense_replace": 3,
+      "hidden_size": 4096,
+      "moe_intermediate_size": 2048,
+      "n_routed_experts": 288,
+      "num_hidden_layers": 45
+    },
+    "index_sha256": "3c3f40366a53c3fd7974b4eab7881a365a98c2a4329150befebab99fe7c18b05",
+    "quantization": {
+      "activation_scheme": "dynamic",
+      "fmt": "e4m3",
+      "quant_method": "fp8",
+      "weight_block_size": [
+        128,
+        128
+      ]
+    }
+  },
+  "layers": [
+    3,
+    24,
+    44
+  ],
+  "max_selected_experts": 32,
+  "observer_rebase": {
+    "baseline_runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+    "build_receipt_sha256": null,
+    "capture_template_sha256": "ff3d8a97a7c7f930ee1d4fa952cbdea493ae8254f49b5ee3ca1a4adb7b76470e",
+    "expected_observer_source_sha256": {
+      "kernels/ops/attention/clamp_position.py": "c81d677bade616ca54dcddd52a07f6dd45ffc92fe693af33503f9169b8c65aa9",
+      "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+      "kernels/ops/moe/glm53_moe_grouped.py": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+      "kernels/ops/quantization/fp8_kernel.py": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+      "kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6",
+      "srt/distributed/parallel_state_wrapper.py": "910ac5af01eb34f2c2a5abf4699f5a40f637989d727bb3beb657e68e7ed72e8b",
+      "srt/environ.py": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8",
+      "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+      "srt/layers/moe/moe_runner/triton.py": "84f917798fe0fe9ac62351bb3c39858cd03834bda00d86aca294a6845afaac9c",
+      "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "6ec5374d76b0c0a60767c9cc57695ba91d8039c7e5a579da4d9476b8a9c28b8c",
+      "srt/layers/moe/token_dispatcher/base.py": "c9d4b8cd405f611507b22a372412079c9926b98d095e7a9eda71c29d350270c6",
+      "srt/layers/moe/token_dispatcher/standard.py": "07337519edb2dc17460a84c712e90b5be758af3c1cef7eab1797fa0d75bf8d42",
+      "srt/layers/moe/topk.py": "31927149260fb559d204dd3c4a61a45414d29d577a733bdab0ef25a7921c8b59",
+      "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+      "srt/managers/glm53_layer_input_capture.py": "f98d904d52ac8bed222bba6f865739e558c18a52917a920d78e17ba99eb82749",
+      "srt/managers/glm53_moe_decode_operands.py": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+      "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+      "srt/model_executor/cuda_graph_buffer_registry.py": "585bdcbff8153ea7d48650843095fdfa3f8c9a57d9e933001240302763a58995",
+      "srt/model_executor/forward_batch_info.py": "6551c076dfab502f8be8814891a747c80234f790d551564cddb42d23d86582cd",
+      "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+      "srt/model_executor/runner/eager_runner.py": "9868a79ab6c7f637a88659caa6beba50006dba557ce916e65b940b13daf37683",
+      "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+      "srt/models/glm5_next.py": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce",
+      "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+    },
+    "installed_helper_sha256": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+    "patch_sha256": "8de76e4a4876bdb359d0fc954e5099b90847d0b8c5fcab10c4152906858b1a96",
+    "weight_loader_and_postprocess_sources_unchanged": true
+  },
+  "provenance_limits": [
+    "source-selected transform contract, not runtime flag readback",
+    "header/index identity and selected payload hashes; whole shard payload not hashed",
+    "loaded weights and numerical equivalence require captured-C bitwise replay"
+  ],
+  "runtime": null,
+  "scale_shape_per_expert": [
+    8,
+    32
+  ],
+  "scale_strides": [
+    256,
+    32,
+    1
+  ],
+  "schema": "GLM53_MOE_GATE_UP_RECONSTRUCTION_V2",
+  "scope": {
+    "aiter": false,
+    "architecture": "gfx1151",
+    "deepgemm": false,
+    "expert_location_mapping": "TRIVIAL_IDENTITY_SOURCE_CONTRACT",
+    "expert_storage_rank": 0,
+    "fp4": false,
+    "fused_shared_experts": 0,
+    "hip_int4": false,
+    "is_transposed": false,
+    "load_up_first": false,
+    "loaded_object_state": "UNATTESTED",
+    "moe_dp_size": 1,
+    "moe_ep_size": 1,
+    "moe_tp_size": 4,
+    "mxfp8": false,
+    "num_local_routed": 288,
+    "online_reload": "UNATTESTED",
+    "padded_loading": false,
+    "parameter_offload": false,
+    "presharded": false,
+    "runner_backend": "triton",
+    "tp_size": 4,
+    "triton_kernels": false
+  },
+  "shards": {
+    "model-00022-of-00062.safetensors": {
+      "data_start": 178504,
+      "file_bytes": 5363915936,
+      "header_bytes": 178496,
+      "sha256": "128c40d31dce6b544d6280d4aefbaeb0552d6a9aa8f1fed35a3937d593aa5020"
+    },
+    "model-00023-of-00062.safetensors": {
+      "data_start": 180080,
+      "file_bytes": 5361809264,
+      "header_bytes": 180072,
+      "sha256": "871c1c3c2a8a81ca067e0aff80dd55d001c773967a91a006d3a51049333047cf"
+    },
+    "model-00024-of-00062.safetensors": {
+      "data_start": 174104,
+      "file_bytes": 5364342640,
+      "header_bytes": 174096,
+      "sha256": "78a5db16a33d90af3f6bf582f3df39f681e53045de45eae61e49aa5d59a412c5"
+    },
+    "model-00031-of-00062.safetensors": {
+      "data_start": 173008,
+      "file_bytes": 5364341544,
+      "header_bytes": 173000,
+      "sha256": "f2f2aa281c66fbe661b3f395e55e8f1f967a4e7ef3918d9d66492fdbb6fe2b99"
+    },
+    "model-00032-of-00062.safetensors": {
+      "data_start": 177800,
+      "file_bytes": 5363915232,
+      "header_bytes": 177792,
+      "sha256": "67485bc2afc3b6f4d38817de5427b4ea4db10d279e31f374c5e2844adab42c64"
+    },
+    "model-00053-of-00062.safetensors": {
+      "data_start": 178504,
+      "file_bytes": 5363915936,
+      "header_bytes": 178496,
+      "sha256": "65ece1f9c0b198e85f054d32bdd0fba9fde05c5e55f4a657290b47d4b725d9d5"
+    },
+    "model-00054-of-00062.safetensors": {
+      "data_start": 173736,
+      "file_bytes": 5364342272,
+      "header_bytes": 173728,
+      "sha256": "329f98939c47dd2e349dad9ac4bcd116f00e05a88faa003f5e6aded908a7fed3"
+    }
+  },
+  "source_pins": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+    "kernels/ops/quantization/fp8_kernel.py": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+    "srt/distributed/parallel_state.py": "e6841d98a48cce6e211527fdc3b905dcd00f5aaf6b35be8b73a7e7b5417bc7b0",
+    "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+    "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "6ec5374d76b0c0a60767c9cc57695ba91d8039c7e5a579da4d9476b8a9c28b8c",
+    "srt/layers/moe/utils.py": "b643498fc7278e1431cd82cec099113dfb9cfe38a9ac167fac62491de961170f",
+    "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+    "srt/layers/quantization/fp8_utils.py": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+    "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+    "srt/models/glm5_next.py": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce",
+    "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+  },
+  "storage_order": [
+    "gate_tp_rows",
+    "up_tp_rows"
+  ],
+  "weight_shape_per_expert": [
+    1024,
+    4096
+  ],
+  "weight_strides": [
+    4194304,
+    4096,
+    1
+  ]
+}

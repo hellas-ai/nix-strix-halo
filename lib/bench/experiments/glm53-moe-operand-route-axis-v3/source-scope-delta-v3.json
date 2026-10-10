@@ -1,0 +1,27 @@
+{
+  "all_capture_identity_environment_numerical_bindings": null,
+  "limits": "Source/CPU contract only; no real loaded-weight identity, numerical replay, GPU, model, graph or performance proof",
+  "native_and_both_kernels_byte_identical": true,
+  "numerical_and_timing_policies_identical": true,
+  "only_component_function_changed": "preflight",
+  "pins": {
+    "glm53-moe-operand-route-axis-v2/baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "glm53-moe-operand-route-axis-v2/candidate-kernel.py": "c1345bacc3571e75c53431c1f87af34a992eef5da8ac1f6bcfa8d3341861373c",
+    "glm53-moe-operand-route-axis-v2/component.py": "aa71fb2ed1a1c5d7cc145fc586c64e35b87c98c26e77f3229fb574efdb67ddb3",
+    "glm53-moe-operand-route-axis-v2/native.py": "1cb59daf9b4f1946dece6df07d3edc794213838390545dce38850e8f4e79f50c",
+    "glm53-moe-operand-route-axis-v2/plan-unbound.json": "9064079342ded614b87bbfd4cbd47e2becf0dc0a1d066a5580c3e56b23743c42",
+    "glm53-moe-operand-route-axis-v3/baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "glm53-moe-operand-route-axis-v3/candidate-kernel.py": "c1345bacc3571e75c53431c1f87af34a992eef5da8ac1f6bcfa8d3341861373c",
+    "glm53-moe-operand-route-axis-v3/component.py": "c9dddfb66ebaefafd6d9686897b7cb043a7616f10b66ef9f29b58df428a788df",
+    "glm53-moe-operand-route-axis-v3/native.py": "1cb59daf9b4f1946dece6df07d3edc794213838390545dce38850e8f4e79f50c",
+    "glm53-moe-operand-route-axis-v3/plan-unbound.json": "78ec341b4ac603b90f48897dbfc7e5c4d6fb8ba71ede8e6f8904760453848dd7",
+    "glm53-moe-weight-reconstruction-v2/observer-plan.json": "488c96f64d9dac29e8bf5166e71c50f622d9437087b8b5906eb0475b49603897",
+    "glm53-moe-weight-reconstruction-v2/reconstruct.py": "96aee633cd92aee148ca48ff91bdf6f59247284c409c42b79e6903d46fe8e2af",
+    "glm53-moe-weight-reconstruction-v3/observer-plan.json": "cbba9ab2b79fe964cca61c2854dd2bd7396813215fcc102c31a09c2b739ace82",
+    "glm53-moe-weight-reconstruction-v3/reconstruct.py": "df3170a11fb28c6d30674d0ec265d0b5fb9fb77ee0b5407b59304086a0d0e545"
+  },
+  "reconstruction_functions_ast_identical": true,
+  "schema": "GLM53_MOE_CONDITIONAL_SCOPE_DELTA_V1",
+  "script_sha256": "45e8054f2c7742b17961d65fe6dcbaeb14218a89818c5b182a91f7a1ebd99095",
+  "status": "PASS_SCOPE_ONLY_SOURCE_DELTA"
+}
