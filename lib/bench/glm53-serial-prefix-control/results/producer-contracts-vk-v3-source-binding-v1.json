@@ -1,0 +1,102 @@
+{
+  "audit_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-producer-contracts-vk-independent-v1.json",
+    "sha256": "fe880b499f64df9e5e08fac321d512b0dbc039f1f7e28303ba2db77ee582b316"
+  },
+  "auditor": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/vk-audit-serial-producer-contracts-v1.py",
+    "sha256": "56d64541143ad8c9092264c6a7e6f715ec41f8bfdd9d547686f94b2379959021"
+  },
+  "checker_sha256": "71289ee437e9cfa1c1f13f553d624472c275ea2816c3c72b6173aec3b2b78e1f",
+  "conclusions": [
+    "No additional concrete producer-contract mismatch found beyond the corrected startup/memory schema.",
+    "Cache success is actual HTTP200 plus exact prefix; failure remains HTTP400. Strict idle surrounds the ACK.",
+    "Tuple logprob/token ID ordering and cumulative rows survive actual conversion and JSON serialization.",
+    "Published startup durations are built at scheduler/engine startup; ordinary flush does not overwrite them. Request throughput is not in the whitelist.",
+    "Graph recapture can replace published graph-memory fields, and exact before/after equality deliberately rejects such a change.",
+    "Canonical JSONL bytes, archive SHA/size, full-chain checker and both wire hops are coherent; record loss is invalid.",
+    "Source sampler captures raw target logsoftmax before in-place temperature/softmax, forces committed IDs after sampling and before logprob gathering. CPU protocol tests do not execute those GPU computations."
+  ],
+  "entrypoint_body_scope": [
+    "installed.http_server.flush_cache",
+    "installed.http_server.generate_request",
+    "installed.tokenizer_manager.convert_logprob_style",
+    "installed.tokenizer_manager.add_logprob_to_meta_info",
+    "concrete.Adapter.generate",
+    "concrete.Adapter.reset",
+    "concrete.Adapter._configuration",
+    "concrete.Adapter._traces",
+    "concrete.journal_archive_source",
+    "concrete.transfer_source",
+    "concrete.wire.frame"
+  ],
+  "fleet_actions": false,
+  "frozen_bundle": {
+    "listed_files": 42,
+    "manifest_sha256": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3"
+  },
+  "immutable_bridge_producer_consumers_match_v2": true,
+  "live_qualification": false,
+  "model_quality_pass": false,
+  "new_freeze": false,
+  "numerical_control_pass": false,
+  "roofline_pass": false,
+  "sampling_law_pass": false,
+  "schema": "glm53-serial-producer-audit-frozen-v3-binding-v1",
+  "script": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/vk-bind-serial-producer-audit-v3.py",
+    "sha256": "47b550927da8a2c542c91ddc2552c9d19d39fe89e0f65f4f7cd4cd0e6c0a9eac"
+  },
+  "source_locations": {
+    "configuration": [
+      "installed:srt/entrypoints/http_server.py:259",
+      "installed:srt/managers/tokenizer_manager.py:824",
+      "installed:srt/managers/scheduler.py:739",
+      "installed:srt/managers/scheduler.py:5093",
+      "installed:srt/model_executor/model_runner.py:1088",
+      "installed:srt/model_executor/model_runner.py:1474",
+      "installed:srt/managers/scheduler.py:5060",
+      "frozen:src/transport.py:322",
+      "frozen:src/transport.py:465",
+      "frozen:src/parent.py:65"
+    ],
+    "generation": [
+      "installed:srt/entrypoints/http_server.py:918",
+      "installed:srt/managers/tokenizer_manager.py:2353",
+      "installed:srt/managers/tokenizer_manager.py:2661",
+      "installed:srt/managers/tokenizer_manager.py:2810",
+      "installed:srt/managers/tokenizer_manager.py:2886",
+      "frozen:src/transport.py:195",
+      "immutable:glm53-generated-prefix-check.py:116",
+      "frozen:src/driver.py:138"
+    ],
+    "raw_score_source_only": [
+      "installed:srt/layers/sampler.py:181",
+      "installed:srt/layers/sampler.py:210",
+      "installed:srt/layers/sampler.py:288",
+      "installed:srt/sampling/glm53_forced_decode_reference.py:103"
+    ],
+    "reset_ack": [
+      "installed:srt/entrypoints/http_server.py:990",
+      "frozen:src/transport.py:186",
+      "frozen:src/driver.py:264"
+    ],
+    "trace": [
+      "frozen:src/transport.py:375",
+      "frozen:src/transport.py:519",
+      "frozen:src/transport.py:549",
+      "frozen:src/wire.py:112",
+      "frozen:checker.py:41"
+    ]
+  },
+  "source_only": true,
+  "status": "PASS_EXACT_TESTED_SOURCE_BINDING",
+  "tested_frozen_sources": {
+    "driver.py": "079b171203de4ee9b03e74b0a38faeb0e727f2465024e86d535d3e1d3291bb9a",
+    "parent.py": "eed0c80a9185caf6e949c0530d13bdd9e43922b0df49f8becb3ade47f30a327a",
+    "test-server-info.py": "dbe95468b1f33794aa77b3a6c1494bacd3590dff986f973777d14beb96e55971",
+    "transport.py": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25",
+    "wire.py": "75166b0209c0d603d516329cab1cece95e338f525176a84ee196b06c61428880"
+  }
+}

@@ -127,3 +127,20 @@ v2 changes are the added producer test, metadata validator and its source
 qualification/documentation, plus the private guard path. Both historical
 bundles remain unchanged and invalid. No source-review launch blocker was
 found; this receipt contains no live or numerical conclusion.
+
+The independent [six-group producer/protocol audit](results/producer-contracts-vk-independent-v1.json),
+SHA256 `fe880b499f64df9e5e08fac321d512b0dbc039f1f7e28303ba2db77ee582b316`,
+executes the installed reset/generation endpoint and tokenizer conversion
+bodies with modeled manager data. Actual adapter, immutable parser and driver
+checks pass32 score rows and4 full154880-entry vectors, with reversed token
+indices and malformed alignment/count controls. Actual archive-to-transfer,
+both wire projections and the four-rank trace collector preserve canonical
+JSONL; missing records or closing reset are rejected. Configuration equality
+retains published startup/graph memory and excludes request usage fields.
+The [exact v3 source binding](results/producer-contracts-vk-v3-source-binding-v1.json),
+SHA256 `ee28a67d89e271a6c3968811a588a71753b9e0e5c8e1a1eb3cfe59686baef56e`,
+verifies all42 frozen files and those tested consumer bytes. All HTTP, SSH
+and journal inputs were mocked; no GPU scoring or numerical qualification
+is supplied. The root launcher pins these protocol source hashes directly
+alongside the three independent/frozen preconditions before its inherited
+exclusive-lock execution of the fresh v3 attempt.

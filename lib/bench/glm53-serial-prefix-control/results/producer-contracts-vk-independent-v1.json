@@ -1,0 +1,69 @@
+{
+  "GPU_initialized": false,
+  "auditor": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/vk-audit-serial-producer-contracts-v1.py",
+    "sha256": "56d64541143ad8c9092264c6a7e6f715ec41f8bfdd9d547686f94b2379959021"
+  },
+  "checker_sha256": "71289ee437e9cfa1c1f13f553d624472c275ea2816c3c72b6173aec3b2b78e1f",
+  "errors": 0,
+  "failures": 0,
+  "fleet_actions": false,
+  "http_ssh_journalctl": "MOCKED_ONLY",
+  "immutable_v2_bundle": {
+    "manifest_sha256": "f85f2f6b0d83bf572131f64b8796ed10e95340ba00ba8f3c64899619145ee288",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v2"
+  },
+  "installed_bodies_executed": [
+    "detokenize_logprob_tokens",
+    "detokenize_top_logprobs_tokens",
+    "add_logprob_to_meta_info",
+    "convert_logprob_style",
+    "_calculate_spec_decoding_metrics",
+    "http_server.flush_cache",
+    "http_server.generate_request"
+  ],
+  "installed_source": {
+    "srt/entrypoints/http_server.py": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7",
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/managers/io_struct.py": "cc4e6a88ddfeaa78fc4518990013859168d5bc141905cd66252f9d020aa86cd5",
+    "srt/managers/scheduler.py": "086b32124457eaf0d357b8e592e8602770dcf42d6a08641d82e38679d10ae0ea",
+    "srt/managers/scheduler_components/memory_usage.py": "82844af91ffed25cf1468ce3ee9afa4bf7d170432d6e7a3242971bb886848e40",
+    "srt/managers/tokenizer_control_mixin.py": "7fe003bb2d98e6cb417a43c3f98a78bd5a3b88f0593cac15c23b56168e019be4",
+    "srt/managers/tokenizer_manager.py": "562a26cdc052ae7f98a194477e70e0277d41c1d08a18c81f5e0fd02ff48b75c5",
+    "srt/managers/tp_worker.py": "bbeea9cc0ee8be7927496cd3f8fd8e3ee47aa7f305a8ab4a960bc710ddbc4c7e",
+    "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+    "srt/observability/startup_time.py": "930118e13fd1ceeaf4dd78a31533eff4a474bf63bd5e53a7958933431d49e87a",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5"
+  },
+  "limitations": [
+    "Modeled scheduler logprob values are CPU synthetic, not model numerical evidence.",
+    "Manager receive/communication objects and archive paths are modeled; no real server, SSH or journalctl executes.",
+    "This cannot establish live trace completeness, retained-PM4 replay, sampling law, state bytes, model quality or performance."
+  ],
+  "live_qualification": false,
+  "model_quality_pass": false,
+  "new_freeze": false,
+  "numerical_control_pass": false,
+  "original_v1_v2_modified": false,
+  "prospective_source": {
+    "driver.py": "079b171203de4ee9b03e74b0a38faeb0e727f2465024e86d535d3e1d3291bb9a",
+    "parent.py": "eed0c80a9185caf6e949c0530d13bdd9e43922b0df49f8becb3ade47f30a327a",
+    "test-server-info.py": "dbe95468b1f33794aa77b3a6c1494bacd3590dff986f973777d14beb96e55971",
+    "transport.py": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25",
+    "wire.py": "75166b0209c0d603d516329cab1cece95e338f525176a84ee196b06c61428880"
+  },
+  "roofline_pass": false,
+  "runtime": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20",
+  "sampling_law_pass": false,
+  "schema": "glm53-serial-producer-protocol-vk-independent-cpu-v1",
+  "source_findings": {
+    "cache_reset_ack": "Installed HTTP200 content prefix and failed HTTP400 are accepted/refused as designed; before/after idle remains required.",
+    "concrete_additional_producer_mismatch_found": false,
+    "configuration": "Published startup dict and rounded capacity/graph-memory fields remain in exact equality; per-request throughput/used tokens are excluded by immutable whitelist. No ordinary reset/request writer of startup durations found; graph recapture or source/config changes must invalidate.",
+    "generation": "Nonstream endpoint returns one final response; actual tokenizer append/detokenize bodies preserve (logprob,token_id,None), top3 and requested-ID vector rows. Parser and driver retain alignment/count/normalization gates.",
+    "trace": "Actual generated archive, transfer and _traces preserve canonical newline bytes across both wire hops and all four rank checker inventories. Closing-reset/record loss is refused."
+  },
+  "status": "PASS_LOCAL_CPU_PROTOCOL_CONTROLS",
+  "tests_run": 6,
+  "torch_imported": false
+}
