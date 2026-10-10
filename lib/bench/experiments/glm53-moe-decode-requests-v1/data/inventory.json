@@ -1,0 +1,52 @@
+{
+  "GPU_initialized": false,
+  "GPU_or_network_actions": false,
+  "cohorts": [
+    {
+      "active_tokens_64_page_bound": 14592,
+      "label": "14k-c1",
+      "tokens": [
+        14500
+      ]
+    },
+    {
+      "active_tokens_64_page_bound": 37632,
+      "label": "14k-c4",
+      "tokens": [
+        14500,
+        7586,
+        7586,
+        7586
+      ]
+    },
+    {
+      "active_tokens_64_page_bound": 115072,
+      "label": "long-c1",
+      "tokens": [
+        114998
+      ]
+    },
+    {
+      "active_tokens_64_page_bound": 138112,
+      "label": "long-c4",
+      "tokens": [
+        114998,
+        7583,
+        7583,
+        7583
+      ]
+    }
+  ],
+  "files": {
+    "prompts.json": {
+      "bytes": 1401241,
+      "sha256": "9f1c05097a1bcbac69062da9b85b18705394c7392d348743801228599d3986c8"
+    },
+    "requests.json": {
+      "bytes": 2878340,
+      "sha256": "bee754a4e36d232c985f7f406515e2d3ead465029da3f5a931daa93f0e0bc8b9"
+    }
+  },
+  "schema": "GLM53_MOE_DECODE_REQUEST_LOCAL_INVENTORY_V1",
+  "torch_imported": true
+}

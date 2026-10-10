@@ -1,0 +1,120 @@
+{
+  "CPU_tests": {
+    "checks": [
+      "Exact saved-ID hashes, actual pinned prompt/serialization assets, ordinary sampling, windows and token bounds; corruption/overlap/mismatched collector negatives.",
+      "Actual installed native GenerateReqInput dataclass normalization and extraction preserve explicit RID/salt lists; duplicate/short/type negatives and scalar-RID suffix control.",
+      "Actual producer validates peers while namespace unbound; CPU request metadata matches reversed peer order, ignores warm RIDs without counter changes, enforces four steps and rejects changed origins."
+    ],
+    "command": "python3 -B lib/bench/experiments/glm53-moe-decode-requests-v1/test-fixture.py",
+    "passed": 3
+  },
+  "OMP_manifest_sha256": "77cd6ce3844f517f40953a18511c93edf85dbcdade140d757f534df8afed14c3",
+  "cohorts": [
+    {
+      "active_tokens_64_page_bound": 14592,
+      "label": "14k-c1",
+      "tokens": [
+        14500
+      ]
+    },
+    {
+      "active_tokens_64_page_bound": 37632,
+      "label": "14k-c4",
+      "tokens": [
+        14500,
+        7586,
+        7586,
+        7586
+      ]
+    },
+    {
+      "active_tokens_64_page_bound": 115072,
+      "label": "long-c1",
+      "tokens": [
+        114998
+      ]
+    },
+    {
+      "active_tokens_64_page_bound": 138112,
+      "label": "long-c4",
+      "tokens": [
+        114998,
+        7583,
+        7583,
+        7583
+      ]
+    }
+  ],
+  "collector_source_commit": "62ec22f5363cfcf8c22de68386c591cefced241c",
+  "collector_source_sha256": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+  "data_pins": {
+    "inventory.json": "5c8acf8dc34d3e7080d8a6d4d2a75b3e79c9930a1ee1bbf6dcf105020b04f479",
+    "prompts.json": "9f1c05097a1bcbac69062da9b85b18705394c7392d348743801228599d3986c8",
+    "requests.json": "bee754a4e36d232c985f7f406515e2d3ead465029da3f5a931daa93f0e0bc8b9"
+  },
+  "exact_id_peer_count": 10,
+  "installed_source_objects": [
+    {
+      "end_line": 723,
+      "line": 708,
+      "name": "GenerateReqInput._normalize_rid",
+      "path": "srt/managers/io_struct.py",
+      "source_sha256": "88eec8e17ea505afbd22e1a9e2b21359dfba77970c7f3f5d7b2e07484a0e2d4a"
+    },
+    {
+      "end_line": 832,
+      "line": 815,
+      "name": "GenerateReqInput._normalize_cache_salt",
+      "path": "srt/managers/io_struct.py",
+      "source_sha256": "62bf5b815437eefa23d29b244f9699e026508d436546531982ffb9b18febe77e"
+    },
+    {
+      "end_line": 979,
+      "line": 886,
+      "name": "GenerateReqInput.__getitem__",
+      "path": "srt/managers/io_struct.py",
+      "source_sha256": "aa21757565091492fc15fab7f2ed9b53679a9a657b0df1d5515f8e2dab7ca97f"
+    },
+    {
+      "end_line": 1342,
+      "line": 938,
+      "name": "Req.__init__",
+      "path": "srt/managers/schedule_batch.py",
+      "source_sha256": "abc8d1dd827d90134e97a6e146bf9cd27291b3d9075e47dcbf6f75f5fc2b9471"
+    },
+    {
+      "end_line": 1665,
+      "line": 1603,
+      "name": "OpenAIServingChat._render_and_encode_chat_template",
+      "path": "srt/entrypoints/openai/serving_chat.py",
+      "source_sha256": "325befc417006646d026de1820fdcd4a88caa7e971090bb68a2d69b16d37af1d"
+    }
+  ],
+  "installed_source_pins": {
+    "srt/entrypoints/openai/protocol.py": "9125d49034cc3c5650bed2bb046b1bfaee2591478d689a7b35724dff92335971",
+    "srt/entrypoints/openai/serving_chat.py": "047e4391dc87816a62da34392eea9379fcb1f93025e70c3b327de8b596f59b09",
+    "srt/managers/io_struct.py": "cc4e6a88ddfeaa78fc4518990013859168d5bc141905cd66252f9d020aa86cd5",
+    "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa"
+  },
+  "lease_GPU_network_service_build_actions": false,
+  "native_API_CPU_scope": "Actual dataclass/method AST; external disabled hidden-state validator stub accepts only False. No full scheduler or device run.",
+  "numerical_or_performance_claim": false,
+  "runtime_namespace_bound": false,
+  "same_main_input_ids_C1_C4": true,
+  "schema": "GLM53_MOE_DECODE_REQUEST_CPU_CHECK_V1",
+  "scope": "Actual OMP initial-main and independent-review message assignments with actual SGLang HF render/encode. Fixed diagnostic nonces; no generated multi-turn history or frontend output grammar. Native ordinary sampling; no exact full-session equivalence.",
+  "selected_decode_forwards_prospective": 16,
+  "source_pins": {
+    "prepare.py": "3a6f0e10c372f4c687a0206723691d1546b3c943954579902801a74cd21afad8",
+    "test-fixture.py": "535725ddf00afdb877b24b066a8d15f57a799db0460998f627e203a8c45e2864"
+  },
+  "status": "SOURCE_AND_CPU_REQUEST_BINDINGS_PASS_NATIVE_UNTESTED",
+  "tokenization": {
+    "GPU_initialized": false,
+    "lazy_and_explicit_device_init_blocked": true,
+    "local_files_only": true,
+    "requests_or_model_runs": 0,
+    "torch_imported": true
+  },
+  "unselected_warmup_peer_count": 10
+}
