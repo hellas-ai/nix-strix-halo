@@ -29,3 +29,11 @@ A future native control should change only BLOCK_N and its corresponding grid, r
 Compilation used an explicit `hip/gfx1151/wave32` target and prohibited Torch GPU initialization/selection. The pinned Triton compiler chooses the active driver only when target is absent; its `CompiledKernel` constructor keeps runtime handles uninitialized while exposing saved IR. The probe reads `.asm` and does not access launch/runtime handles. The initial offline-v1 serialization failure and its emitted objects are preserved; the completed receipt and artifacts are in `artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2`.
 
 The [feasibility receipt](../lib/bench/results/glm53-fp8-blockn-offline-feasibility.json) pins every inspected IR/ISA and compiler metadata file. The [qualification receipt](../lib/bench/results/glm53-fp8-blockn-offline-qualification.json) binds compiler/auditor/test source and five CPU tests. There is no physical DRAM, roofline percentage, fleet isolation or full-model performance claim.
+
+Root independently read the compiler, auditor and mutation tests, reproduced
+all five CPU tests, and regenerated the complete feasibility receipt with
+identical SHA256 `53ae60564425961e81ba74b1a4865aeb19858ddfa3c78203c94045542a7d523f`.
+The [root source review](../lib/bench/results/glm53-fp8-blockn-root-source-review-v2.json)
+has SHA256 `0422b2e67fded21a8cd3028107aaa098507b0a7c3b045b0750fd4a21708fb986`.
+BLOCK_N4 remains a prospective component experiment; no native equality or
+performance result follows from this review.

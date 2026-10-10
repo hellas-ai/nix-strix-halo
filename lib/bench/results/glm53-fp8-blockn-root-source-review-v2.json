@@ -1,0 +1,55 @@
+{
+  "GPU_initialized": false,
+  "KG": 16,
+  "VGPR": [
+    88,
+    102,
+    127,
+    220
+  ],
+  "achieved_occupancy_measured": false,
+  "actual_cpu_tests": 5,
+  "candidate_BLOCK_N": 4,
+  "code_bytes": [
+    6732,
+    10168,
+    16492,
+    29332
+  ],
+  "compiler_no_handle_boundary_sha256": "6cc51bd06f1ccf592e052560d0f2f786eabb8ec1d333b1fa224f5eb38684e6a8",
+  "dynamic_shared_bytes": [
+    128,
+    128,
+    256,
+    512
+  ],
+  "feasibility_receipt": {
+    "byte_equal_author": true,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-root-feasibility-v2.json",
+    "sha256": "53ae60564425961e81ba74b1a4865aeb19858ddfa3c78203c94045542a7d523f"
+  },
+  "full_symbolic_LDS_equivalence": false,
+  "gather": false,
+  "live_actions": false,
+  "native_exactness": false,
+  "performance_gain_claim": false,
+  "physical_DRAM_measured": false,
+  "source_sha256": {
+    "lib/bench/experiments/audit-fp8-blockn-offline.py": "312a38dd9a230bec00ed2eaeeedda88a29284bf2983a530a2e5670618046737e",
+    "lib/bench/experiments/glm53-fp8-blockn-offline.py": "a5586f557335cdc7a867dbde9444f210b8eeede81f59a5d7e92e1dad2c8d02b1",
+    "lib/bench/experiments/test-audit-fp8-blockn-offline.py": "03acd0939792ad7bd953087b9c50bcf2c2208e0e06ffaa16db3901a3dfe809e1"
+  },
+  "static_group_segment_bytes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "static_occupancy": [
+    16,
+    12,
+    10,
+    6
+  ],
+  "status": "PASS_ROOT_SAVED_IR_AUDIT_AND_FIVE_MUTATION_TESTS_NATIVE_UNTESTED"
+}
