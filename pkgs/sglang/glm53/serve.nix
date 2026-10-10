@@ -2,7 +2,11 @@
   lib,
   writeShellApplication,
   runCommand,
+  bash,
+  coreutils,
+  gawk,
   gnugrep,
+  hostname,
   python3,
   sglang-glm53-rocm,
   therock-python-wheels,
@@ -31,6 +35,9 @@ let
 in
 writeShellApplication {
   name = "glm53-serve";
+  # The launcher and SGLang's ROCm capacity query must work with a minimal
+  # systemd PATH, without relying on the host's interactive environment.
+  runtimeInputs = [ bash coreutils gawk gnugrep hostname ];
   derivationArgs.wheelsCheck = wheelsCheck;
   text = ''
     rank=''${1:?usage: glm53-serve RANK [extra SGLang arguments]}
