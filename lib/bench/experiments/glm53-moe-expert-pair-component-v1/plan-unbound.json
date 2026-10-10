@@ -1,0 +1,210 @@
+{
+  "bindings": {
+    "baseline_all_ranks": null,
+    "capture_plan": null,
+    "identities": null,
+    "native_environment": null,
+    "scope_attestation": null
+  },
+  "call": {
+    "BLOCK_N": 2,
+    "K": 4096,
+    "KG": 16,
+    "MUL_ROUTE": false,
+    "N": 1024,
+    "SKIP_ZERO_ROUTE": true,
+    "TOP_K": 8,
+    "num_stages": 1,
+    "num_warps": 4
+  },
+  "compiler_evidence": {
+    "artifacts": [
+      "amdgcn",
+      "hsaco"
+    ],
+    "host_attributes": [
+      "n_regs",
+      "n_spills",
+      "shared",
+      "num_warps"
+    ],
+    "missing_values": "UNAVAILABLE",
+    "native_query": false,
+    "occupancy": "UNASSESSED",
+    "per_artifact_bytes_limit": 16777216,
+    "profiler": false,
+    "source": "Existing CompiledKernel launch result",
+    "specialization_bound": 12,
+    "timing_excluded": true,
+    "total_artifact_bytes_limit": 67108864
+  },
+  "component_sources": {
+    "call-adapter.py": "0e9c8a89985d41b77729588d3ab65a400dbda65d1eaa5fa60300bf2a8cf7899a",
+    "compiler-evidence.py": "2aff5599bd8cfc11ed57e5ad9a49591d91e751ecca518bad4a074d4da770fd6a",
+    "component.py": "e6bbb62f31a1ca2a39f65151a9e2339044870bb1eb464ebfdcef2d8f28b2bca8",
+    "graph-timer.py": "84a7be813aa6db180b3bb1928a771a91089f365f0be9edd0a5e9469b6592bf9c",
+    "launch.py": "8b24da6f4d42601bcc0cef3be5cf8df5a3a326537ba14c1b094d86fa7dc8ea91",
+    "native.py": "70afcc319bd923eb54b4c62a2c26ff11f4be158ee3a40b949bc4de02b943edfb",
+    "route-controls.py": "f63c1f535a135462e2be01b8ce77c4661a8e5c44e1421dc91eb755888326f262"
+  },
+  "dependencies": {
+    "capture_template": {
+      "path": "glm53-moe-decode-operands-v3/runtime-plan-unbound.json",
+      "sha256": "ff3d8a97a7c7f930ee1d4fa952cbdea493ae8254f49b5ee3ca1a4adb7b76470e"
+    },
+    "producer": {
+      "path": "glm53-moe-decode-operands-v3/producer.py",
+      "sha256": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5"
+    },
+    "reader": {
+      "path": "glm53-moe-decode-operands-v3/read-operands.py",
+      "sha256": "3d8e897ad2cc9b6cc3a6633efbe406ec250f4493eece02d788fa730636902661"
+    },
+    "reviewed_graph_plan": {
+      "path": "glm53-moe-operand-route-axis-v4/plan-unbound.json",
+      "sha256": "3b72fd2ab754deaafa93c485fedb50d2321ac1d0faf09814e22970321cb8e33e"
+    },
+    "reviewed_pair_contract": {
+      "path": "glm53-moe-expert-pair-v1/api-contract.json",
+      "sha256": "63f2e02eb10c265f9bcc9bc1c6e18fd6c5a0cc16f91e50cff236584883af40b8"
+    },
+    "weight_loader": {
+      "path": "glm53-moe-weight-reconstruction-v3/reconstruct.py",
+      "sha256": "df3170a11fb28c6d30674d0ec265d0b5fb9fb77ee0b5407b59304086a0d0e545"
+    },
+    "weight_plan": {
+      "path": "glm53-moe-weight-reconstruction-v3/observer-plan.json",
+      "sha256": "cbba9ab2b79fe964cca61c2854dd2bd7396813215fcc102c31a09c2b739ace82"
+    }
+  },
+  "device_working_bytes_limit": 2147483648,
+  "full_expert_slots": 288,
+  "graph_api_sources": [
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/graphs.py",
+      "sha256": "2d803ca9636b8b30c796368d0e5c2de6866b3c056444270ded6e73e912c7eaef"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/streams.py",
+      "sha256": "28d90fd68be59e8dd9a30d230e7df6f61a4b020e6e2da9fa89839691a1cfced5"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/include/c10/hip/HIPEvent.h",
+      "sha256": "3b547c854f73d2721c04f4316702ec1d8123897e7048d20e4968cba63072f3fa"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/include/hip/hip_runtime_api.h",
+      "sha256": "eedd1d07748a1fce0bea08c1f3c41ce8150b1c7c5cc7058e6605d178aa5773e7"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/runtime/jit.py",
+      "sha256": "38b8151fcceec1a0210a696775b7c64d7fac5e9b69eee2dda7e93c1e2a377509"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/compiler/compiler.py",
+      "sha256": "6cc51bd06f1ccf592e052560d0f2f786eabb8ec1d333b1fa224f5eb38684e6a8"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/backends/amd/compiler.py",
+      "sha256": "cc3802d4d64f406a2f3d666d50bba5208c97b5c3cd7a2b8126ed5149b7d44703"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7",
+      "sha256": "1a8bcd00d05cce36bebcf4acf30289f36f6562ec532e9c618c42e9bd2d90ed05"
+    }
+  ],
+  "graph_events": {
+    "enable_timing": true,
+    "event_record_nodes": 2,
+    "external": true,
+    "final_output_sentinel_overwritten": true,
+    "intermediate_outputs": "UNOBSERVED",
+    "keep_graph": true,
+    "kernel_nodes_per_repeat16": {
+      "A": 16,
+      "B_C1": 16,
+      "B_C4": 32,
+      "empty": 0
+    },
+    "linear_topology_required": true,
+    "logical_calls_per_graph": 16,
+    "read_each_replay_before_reuse": true,
+    "simultaneous_graphs_max": 3
+  },
+  "installed_sources": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+    "kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6"
+  },
+  "kernel_ast_sha256": {
+    "baseline": "1abd12fd3dc8478d63cc6f0c3e64f71100378c519265488054f1535888ee9fe6",
+    "candidate": "d6712e915214167c40ffd5d86af34bad20771908dc907e4b58ca1289043c0990",
+    "decoder": "2e4e6fd6fcb0225067986efb06089c2d733f69e22e37d087d7d0fc837b442d0d",
+    "metadata": "afd4e10a55c495dac425a5792556f354348790ece88e00a955eb43bce41c771f"
+  },
+  "kernel_modules": {
+    "baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "pair-kernel.py": "620705b6bb6711e47b148671560593cac49a63c36b641d69f4ab536c9826af02"
+  },
+  "packets_per_rank": 48,
+  "pairing": {
+    "C1": "UNCHANGED_BASELINE_NO_METADATA",
+    "CPU_route_discovery_for_launch": false,
+    "GPU_metadata_each_logical_call": true,
+    "fresh_weight_operands_per_packet": true,
+    "fresh_workspace_per_packet": true,
+    "intermediate_pair_maps": "UNOBSERVED",
+    "metadata_D2H_after_event_consumption": true,
+    "metadata_and_projection_same_stream": true,
+    "metadata_final_map_checked": true,
+    "original_expert_slots": 288,
+    "original_route_slots_C4": 32,
+    "workspace_bytes": 256,
+    "workspace_dtype": "int32",
+    "workspace_shape": [
+      32,
+      2
+    ]
+  },
+  "runtime": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "schema": "GLM53_MOE_CAPTURED_EXPERT_PAIR_COMPONENT_V1",
+  "scope": "Captured gate/up component only. C4 B is one logical call comprising GPU pairing then projection; repeat16 has32 kernel nodes, C1 B and A have16. Candidate whole graph span/16 is a logical-call average, not one kernel busy time. Final pair bytes are read and validated after event consumption. No loaded-weight/model/OMP/physical-DRAM equivalence; intermediate outputs/maps unobserved.",
+  "selected_layers": [
+    3,
+    24,
+    44
+  ],
+  "synthetic_route_controls": {
+    "captured_C_or_model_equivalence": false,
+    "cases": [
+      "invalid_zero_signed_zero",
+      "odd3_even4",
+      "all_same_expert",
+      "interleaved_experts"
+    ],
+    "inactive_slots_positive_zero": true,
+    "output_sentinel": true,
+    "packet": "First selected C4 packet perrank after captured correctness cohorts",
+    "reference": "Original baseline on cloned routes",
+    "resident_experts_only": true,
+    "timed": false
+  },
+  "timing": {
+    "conditions": [
+      "warm",
+      "flush256MiB"
+    ],
+    "empty_event_pairs": 4,
+    "flush_bytes": 268435456,
+    "graph_repeat_count": 16,
+    "native_seconds_limit": 450,
+    "order": [
+      "A",
+      "B",
+      "B",
+      "A"
+    ],
+    "quartets_per_condition": 8,
+    "same_kernel_AA_pairs": 4,
+    "warmup_graph_replays": 16
+  }
+}

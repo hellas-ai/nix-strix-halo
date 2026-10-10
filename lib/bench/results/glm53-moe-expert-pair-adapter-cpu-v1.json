@@ -1,0 +1,91 @@
+{
+  "GPU_initialized": false,
+  "capture_file_pins": {
+    "0": {
+      "operands.bin": "d16a37e5545a739088d64e6887676aa010fce33ba466f77ad6af8d007f53ea35",
+      "records.jsonl": "0fc9d1726853914ef407cc01b465142327790e39174a7bda170b6acd340770cd"
+    },
+    "1": {
+      "operands.bin": "d736b2120f9e282162d3247a7d129ecab6e39ca4d52fb2bf93a23d0dfe409da3",
+      "records.jsonl": "e0b96eceb9c598091930da2f662fa234c4138b2fe6417507349cb59f78ab4d1f"
+    },
+    "2": {
+      "operands.bin": "08991b39958fe590b3b475e4caf4bb1f6c2ce4fc34779198126004440573594b",
+      "records.jsonl": "14bb649ecd1eb6d097a72958bc12f3df87593fed21034cb8f103ae83f1dbd4ed"
+    },
+    "3": {
+      "operands.bin": "91c3af0c15555e798097515cb77a7585c46e7b9d0a9cdf7025b5e746bf4a26f1",
+      "records.jsonl": "7203fd7a24781964dc20d099f3e0b9013842e3788674253076358dc4f73d5a1a"
+    }
+  },
+  "capture_inputs": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/operand-plan.json": "cef8da227a31fb42375743a9e29f43410240e547176c0e60e4a21587cdbcbd01",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/producer-identities.json": "3cb50333892f218795f51fb0588c7e7f7dfbffc9d2556ab1370d08fc691659e7"
+  },
+  "component_sources": {
+    "baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "call-adapter.py": "0e9c8a89985d41b77729588d3ab65a400dbda65d1eaa5fa60300bf2a8cf7899a",
+    "compiler-evidence.py": "2aff5599bd8cfc11ed57e5ad9a49591d91e751ecca518bad4a074d4da770fd6a",
+    "component.py": "e6bbb62f31a1ca2a39f65151a9e2339044870bb1eb464ebfdcef2d8f28b2bca8",
+    "graph-timer.py": "84a7be813aa6db180b3bb1928a771a91089f365f0be9edd0a5e9469b6592bf9c",
+    "launch.py": "8b24da6f4d42601bcc0cef3be5cf8df5a3a326537ba14c1b094d86fa7dc8ea91",
+    "native.py": "70afcc319bd923eb54b4c62a2c26ff11f4be158ee3a40b949bc4de02b943edfb",
+    "pair-kernel.py": "620705b6bb6711e47b148671560593cac49a63c36b641d69f4ab536c9826af02",
+    "prepare.py": "3c330015558a297f74f556c557023f19308f2ede24bd0d3767b5e8f3df9557bf",
+    "route-controls.py": "f63c1f535a135462e2be01b8ce77c4661a8e5c44e1421dc91eb755888326f262",
+    "test-adapter.py": "4c69b004a88a7ebb03dccd9dd6cd8e76d756916f9747f2cc8de29d4c4bfd57df"
+  },
+  "groups": {
+    "actual_192_route_packets_integer_metadata_and_expected_evidence": [
+      {
+        "C1": 24,
+        "C4": 24,
+        "rank": 0
+      },
+      {
+        "C1": 24,
+        "C4": 24,
+        "rank": 1
+      },
+      {
+        "C1": 24,
+        "C4": 24,
+        "rank": 2
+      },
+      {
+        "C1": 24,
+        "C4": 24,
+        "rank": 3
+      }
+    ],
+    "actual_launch_graph_check_measure_bodies_32_16_0_nodes_and_post_span_D2H": "PASS",
+    "actual_parent_5284_progress_96_groups_metadata_controls_topology_and_loss_refusals": "PASS",
+    "actual_returned_compile_proxy_attributes_bounded_artifacts_and_unknowns": "PASS",
+    "candidate_average_stale_metadata_old_topology_and_completion_refusals": "PASS",
+    "cloned_resident_route_controls_exact_domains_no_CPU_projection_oracle": "PASS",
+    "exact_kernels_baseline_packets_lifecycle_and_unbound_policy": "PASS",
+    "signed_zero_padding_odd_ownership_stale_and_domain_refusals": "PASS"
+  },
+  "limits": [
+    "Fake handles/graph bookkeeping and integer route metadata only; projection math not executed.",
+    "Artificial report markers exercise strict schemas only; they are not captured-C GPU matches.",
+    "Global192 captured baseline, eager candidate, graph-final candidate comparisons remain live prerequisites.",
+    "Per-span final pair map only; intermediate maps and outputs unobserved."
+  ],
+  "native_libraries_loaded": false,
+  "numerical_gpu_equivalence": "UNASSESSED",
+  "parent_sources": {
+    "parent.py": "a1dc64ed67056785c11630dadc9a788c646717f45915724f698481a2e13faa4e",
+    "remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049"
+  },
+  "plan_sha256": "3bb0de9987195a31dc40b0900548f43f0f19c0c447edf57d20d5ba90d2c91536",
+  "schema": "GLM53_MOE_EXPERT_PAIR_ADAPTER_CPU_V1",
+  "status": "PASS_CPU_SOURCE_AND_BOOKKEEPING_ONLY",
+  "test_dependencies": {
+    "/mnt/Home/src/nix-strix-halo-glm53-moe-scope/lib/bench/experiments/glm53-moe-expert-pair-v1/test-pairing.py": "6e32dced2390be804260d6ce15ceaed4571a11f8cb7616a267b602029c238a00",
+    "/mnt/Home/src/nix-strix-halo-glm53-moe-scope/lib/bench/experiments/glm53-moe-operand-route-axis-v4/plan-unbound.json": "3b72fd2ab754deaafa93c485fedb50d2321ac1d0faf09814e22970321cb8e33e",
+    "/mnt/Home/src/nix-strix-halo-glm53-moe-scope/lib/bench/experiments/glm53-moe-operand-route-axis-v4/test-graph-delta.py": "e7f318052baf2320a24655e5a9b1a0c8017d741e9a91f260ac2234e33d81719e",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-replay-parent-v4/parent.py": "d3acab679dbb4f551cc8c0608a32f4833019f0b8a913b2a7f758c6ed4ddc324a"
+  }
+}
