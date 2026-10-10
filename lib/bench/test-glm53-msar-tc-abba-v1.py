@@ -113,16 +113,73 @@ def main():
         parsed,unknown=N.parse(' NIC statistics:\n tx_prio3_bytes: 123\n rx_prio0_discards: 7\n secret_unknown: 4\n')
         assert parsed=={'tx_prio3_bytes':123,'rx_prio0_discards':7} and len(unknown)==64
         refuses(lambda:N.parse('tx_prio3_bytes: 1\ntx_prio3_bytes: 2'))
-        row={'schema':'GLM53_MSAR_TC_NIC_COUNTERS_V1','interface':'cx5fabric0','boot':boot,
-            'tool_sha256':'a'*64,'exit':0,'counters':parsed,'missing_keys':sorted(set(N.KEYS)-set(parsed)),'unknown_lines_sha256':unknown}
+        # Use actual saved DCB JSON, including iproute2's third literal-space
+        # member in DSCP rows. The pause fixture covers ethtool's fixed labels.
+        archived=G/'runs/codex-glm53-after-wake-readonly-v1/004-strix-3-qos-output.json'
+        q=json.loads(archived.read_text())['records'][0]
+        observed={'pfc':N.pfc(q['pfc']),'dscp_prio':N.app(q['apps']),
+            'pause':N.pause('Pause parameters for cx5fabric0:\nAutonegotiate: off\nRX: off\nTX: off\n')}
+        info=lambda name:{'path':'/nix/store/'+'a'*32+'-fixture/bin/'+name,'sha256':'a'*64}
+        command={'exit':0,'stdout_bytes':1,'stderr_bytes':0,'stdout_sha256':'b'*64,'stderr_sha256':'c'*64}
+        row={'schema':'GLM53_MSAR_TC_NIC_COUNTERS_POLICY_V2','interface':'cx5fabric0','boot':boot,
+            'tool_sha256':'a'*64,'exit':0,'counters':parsed,'missing_keys':sorted(set(N.KEYS)-set(parsed)),
+            'unknown_lines_sha256':unknown,'policy':observed,'tools':{name:info(name) for name in ('ethtool','dcb')},
+            'commands':{name:dict(command) for name in ('counters','pfc','app','pause')}}
         assert N.validate(row)==row
         bad=copy.deepcopy(row);bad['counters']['tx_prio3_bytes']=True;refuses(lambda:N.validate(bad))
         source=(D/'parent.py').read_text()
         assert source.index("counters(lane,'before')")<source.index("active[key] = S.Owned")<source.index("counters(lane,'after')")<source.index("('chat42',")
+        assert "values=ssh(host,['sudo','-n',PYTHON,'-B','-c'" in source
         checks.append('fixed_readonly_NIC_schema_duplicates_boolean_refusal_phase_before_chat_bracket')
-    result={'schema':'GLM53_MSAR_TC_CPU_GUARDS_V1','status':'PASS_CPU_SOURCE_AND_MOCK_CONTRACTS',
+        for key,value in (('pfc_cap',True),('delay',float('nan')),('macsec_bypass',0)):
+            bad=copy.deepcopy(q['pfc']);bad[key]=value;refuses(lambda:N.pfc(bad))
+        bad=copy.deepcopy(q['pfc']);bad['prio_pfc'][3]=False;refuses(lambda:N.pfc(bad))
+        for value in ({'dscp_prio':[[26,2]]},{'dscp_prio':[[26,3],[26,2]]},
+            {'dscp_prio':[[26,3],[26,3]]},{'dscp_prio':[[True,3]]},{'dscp_prio':[[64,3]]},
+            {'dscp_prio':[[26,8]]},{'dscp_prio':[[26,3,'arbitrary']]}, {'unknown':[]}):
+            refuses(lambda:N.app(value))
+        assert N.app({'dscp_prio':[[26,3]]})==[[26,3]]
+        for text in ('Pause parameters for other:\nAutonegotiate: off\nRX: off\nTX: off',
+            'Pause parameters for cx5fabric0:\nAutonegotiate: off\nRX: on\nTX: off',
+            'Pause parameters for cx5fabric0:\nAutonegotiate: off\nRX: off\nTX: on',
+            'Pause parameters for cx5fabric0:\nAutonegotiate: off\nRX: off\nTX: off\nRX: off',
+            'Pause parameters for cx5fabric0:\nAutonegotiate: off\nRX: off\nTX: off\nRX negotiated: on',
+            'Pause parameters for cx5fabric0:\nAutonegotiate: off\nRX: 0\nTX: off'):
+            refuses(lambda:N.pause(text))
+        for mutate in (lambda r:r['tools']['dcb'].update(path='/tmp/dcb'),
+            lambda r:r['commands']['pfc'].update(stdout_bytes=True),
+            lambda r:r['commands']['app'].update(stdout_bytes=N.BOUND+1),
+            lambda r:r['policy']['pause'].update(tx=True)):
+            bad=copy.deepcopy(row);mutate(bad);refuses(lambda:N.validate(bad))
+        checks.append('saved_actual_DCB_schema_PFC3_DSCP26_global_pause_tool_domain_negative_controls')
+        with tempfile.TemporaryDirectory() as t:
+            base=Path(t)/'global';base.mkdir();package=Path(t)/'package/bin';package.mkdir(parents=True)
+            for name in ('ip','dcb','ethtool'):(package/name).write_text('fixture')
+            (base/'ip').symlink_to(package/'ip');(base/'ethtool').symlink_to(package/'ethtool')
+            assert N.tool_paths(base)['dcb']==package/'dcb'
+            (base/'dcb').symlink_to(package/'dcb');assert N.tool_paths(base)['dcb']==package/'dcb'
+        # Actual reader route, replacing all subprocess executions with saved
+        # numeric/policy bytes. Tool files are read locally; no NIC command runs.
+        seen=[]
+        payload={'counters':b'tx_prio3_bytes: 123\n','pfc':json.dumps(q['pfc']).encode(),
+            'app':json.dumps(q['apps']).encode(),
+            'pause':b'Pause parameters for cx5fabric0:\nAutonegotiate: off\nRX: off\nTX: off\n'}
+        def fake_run(argv,**kw):
+            assert kw['timeout']==5 and kw['stdout']==subprocess.PIPE and kw['stderr']==subprocess.PIPE
+            args=argv[1:]
+            key={('-S','cx5fabric0'):'counters',('-j','pfc','show','dev','cx5fabric0'):'pfc',
+                ('-j','app','show','dev','cx5fabric0'):'app',('--show-pause','cx5fabric0'):'pause'}[tuple(args)]
+            seen.append(key);return SimpleNamespace(returncode=0,stdout=payload[key],stderr=b'')
+        out=io.StringIO()
+        with patch.object(N.subprocess,'run',fake_run),contextlib.redirect_stdout(out):N.main()
+        actual=N.validate(json.loads(out.getvalue()))
+        assert seen==['counters','pfc','app','pause'] and actual['policy']==observed
+        assert all(actual['commands'][key]['stdout_sha256']==hashlib.sha256(raw).hexdigest() for key,raw in payload.items())
+        checks.append('actual_reader_four_readonly_routes_raw_hashes_tool_resolution_IP_sibling_fallback')
+    result={'schema':'GLM53_MSAR_TC_CPU_GUARDS_V2','status':'PASS_CPU_SOURCE_AND_MOCK_CONTRACTS',
         'checks':checks,'groups':len(checks),'sources':{n:sha(D/n) for n in sorted(candidate['files'])},
         'test_sha256':sha(__file__),'compile_receipt_sha256':candidate['compile_receipt_sha256'],
+        'saved_QoS_fixture':{'path':str(archived),'sha256':sha(archived)},
         'GPU_or_fleet_executed':False,'native_numerical_result':'UNASSESSED','performance':'UNMEASURED'}
     print(json.dumps(result,sort_keys=True,indent=2))
 if __name__=='__main__':main()

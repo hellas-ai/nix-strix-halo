@@ -7,8 +7,11 @@ environment, so each process sets the class before HIP initialization, `dlopen`,
 or either first `env()` call. Both handles report their actual cached class and
 the resolved library identity. TC106 is DSCP26 with ECN bits 2. The existing
 DSCP26→priority3 mapping, PFC3 and global-pause policy receive no writes or
-toggles from this fixture. Their continued external configuration remains an
-assumption of the comparison, rather than a packet-class claim from the getter.
+toggles from this fixture. With `--nic-counters`, each before/after snapshot also requires PFC priority3
+enabled, DSCP26 mapped to priority3, and global RX/TX pause off. All tools and
+the full observed policy must remain equal at every phase endpoint. These
+snapshots do not prove there was no transient policy change during a phase,
+and the QP getter does not prove on-wire classification.
 
 The checkpoint archive and ixij runtime source pins in `shape-profile.json`
 bind GLM's hidden4096: BF16 C1–C4 payloads 8192, 16384, 24576, 32768 bytes;
@@ -22,8 +25,13 @@ overhead is shared across classes and does not model production's one proxy.
 
 The optional `--nic-counters` reads fixed `rx/tx_prio0/3` bytes, packets,
 discards and pause counters immediately before/after each native phase and
-before the final chat42. Missing driver counters are explicit. Unknown output
-is hashed. A reset, wrap, tool change or boot change fails validation. These
+before the final chat42. Missing driver counters are explicit. DCB pfc/app show and ethtool
+`--show-pause` are read-only, bounded to five seconds per command with one MiB
+outputs. The reader uses the same `sudo -n` Python route as the production
+snapshot to avoid depending on unprivileged DCB netlink permissions. Actual
+resolved tool paths/byte hashes and all raw stdout/stderr hashes
+are retained; raw text is not. DCB falls back to the sibling of the resolved
+`ip` binary when it is not exported globally. Unknown counter output is hashed. A reset, wrap, tool change or boot change fails validation. These
 are NIC counters, not GPU counters. Shared physical ports and background
 traffic prevent exclusive attribution; deltas can corroborate classification
 but do not prove individual packets used a class or establish whole-model gain.
@@ -63,7 +71,7 @@ remains failed. No QoS service, serving configuration or foreign process is
 changed.
 
 The new bench compiled on CPU for gfx1151; generated outputs were not executed.
-The baseline `.so` is byte-identical to the proven b61p component output. Six
+The baseline `.so` is byte-identical to the proven b61p component output. Eight
 focused CPU groups exercise actual guardian callbacks/arguments, strict TC and
 shape schemas, unchanged cleanup AST, default no-child behavior and counter
 parsing. The saved compilation receipt is

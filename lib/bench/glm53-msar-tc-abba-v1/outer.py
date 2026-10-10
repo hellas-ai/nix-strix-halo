@@ -9,7 +9,7 @@ LABEL = 'codex-msar-tc-abba-v1'
 OUTER_LABEL = LABEL + '-supervisor'
 OPS = G / 'codex/glm53-startup-ops-v1.py'
 OPS_SHA = 'dac6077f8197146cc8562ab750f6795d335f0fafaff7056fa96b0a3ae77a32a0'
-PARENT_SHA = '8baa19f08e79ee3a2fd9bc0363990439a985770382609c5831f8b2c8754c5ed4'
+PARENT_SHA = 'fbfbac394449df1e4d339ad37039dbab4db31e743fccfa302f8fb9ab41e5149e'
 GUARDIAN_SHA = '9bd6affcec3007fcd41a29abd6099d8a5a91f269b220d3a4739e9040286d5e14'
 COMPILE = G/'codex/msar-tc-abba-offline-build-v1/compile-receipt.json'
 COMPILE_SHA = 'bb4b948d134847544c07b70d800c19ad5db77ed184a9b31f488d26fb6cddf6a2'
@@ -171,7 +171,10 @@ def parent_reports(P, plan):
             for host in HOSTS:
                 Rcounter.validate(first[host]);Rcounter.validate(last[host])
                 assert first[host]['boot']==last[host]['boot']==before[host]['boot']
-                assert first[host]['tool_sha256']==last[host]['tool_sha256']
+                assert first[host]['tools']==last[host]['tools']
+                assert first[host]['policy']==last[host]['policy']
+                reference=read(out/(next(iter(PHASE_TC))+'-nic-before.json'))[host]
+                assert first[host]['tools']==reference['tools'] and first[host]['policy']==reference['policy'],'CROSS_TC_POLICY_OR_TOOL_CHANGED'
                 expected[host]={k:last[host]['counters'][k]-first[host]['counters'][k]
                     for k in sorted(set(first[host]['counters'])&set(last[host]['counters']))}
                 assert all(v>=0 for v in expected[host].values())

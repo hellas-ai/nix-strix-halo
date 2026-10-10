@@ -100,7 +100,7 @@ def local_plan(args):
                          'on_wire_classification':'UNASSESSED'},
         'fixture_overhead':'second inactive proxy remains present, balanced across TC classes; not single-proxy model equivalence',
         'nic_counter_readonly':bool(getattr(args,'nic_counters',False)),
-        'qos_policy_changed':False,'qos_scope':'existing PFC3/DSCP26 mapping/global-pause policy retained; no QoS commands',
+        'qos_policy_changed':False,'qos_scope':'optional NIC brackets require PFC3 enabled, DSCP26 mapping to priority3 and global RX/TX pause off; read-only snapshots do not prove no transient change',
         'binary_pins':receipt['outputs'],'binary_paths':{n:str(BUILD/n) for n in FILES},
         'phases':list(PHASE_TC),'rank_hosts':list(HOSTS),'bootstrap_source':str(network),
         'bootstrap_source_sha256':sha(network),'bootstraps':BOOTSTRAPS,
@@ -215,14 +215,15 @@ def run(args):
         if not initial['nic_counter_readonly']:return
         parser=load('tc_counter_parser',HERE/'nic-counters.py');rows={}
         for host in HOSTS:
-            values=ssh(host,[PYTHON,'-B','-c',(HERE/'nic-counters.py').read_text()],seconds=15,parse=parser.validate)
+            values=ssh(host,['sudo','-n',PYTHON,'-B','-c',(HERE/'nic-counters.py').read_text()],seconds=25,parse=parser.validate)
             assert len(values)==1 and values[0]['boot']==before[host]['boot'],'NIC_COUNTER_BOOT_OR_SCHEMA'
             rows[host]=values[0]
         S.durable(out/(lane+'-nic-'+point+'.json'),rows)
         if point=='after':
             first=h.read(out/(lane+'-nic-before.json'));delta={}
             for host in HOSTS:
-                assert rows[host]['tool_sha256']==first[host]['tool_sha256'],'NIC_COUNTER_TOOL_CHANGED'
+                assert rows[host]['tools']==first[host]['tools'],'NIC_COUNTER_TOOL_CHANGED'
+                assert rows[host]['policy']==first[host]['policy'],'NIC_QOS_POLICY_CHANGED'
                 common=set(rows[host]['counters'])&set(first[host]['counters'])
                 delta[host]={key:rows[host]['counters'][key]-first[host]['counters'][key] for key in sorted(common)}
                 assert all(v>=0 for v in delta[host].values()),'NIC_COUNTER_RESET_OR_WRAP'
