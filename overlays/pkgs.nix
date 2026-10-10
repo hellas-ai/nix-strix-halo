@@ -365,7 +365,7 @@ let
         pythonPackages = final.${therockPythonConfig.packagesAttr};
         inherit (final) sglang-glm53-rocm;
         observerName = "moe-operands";
-        observerDirectory = ../lib/bench/experiments/glm53-moe-decode-operands-v2;
+        observerDirectory = ../lib/bench/experiments/glm53-moe-decode-operands-v3;
         observerPatchName = "producer.patch";
         observerTestName = "test-producer.py";
       };

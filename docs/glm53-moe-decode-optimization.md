@@ -106,3 +106,14 @@ cause. The next arm will explicitly clear and attest that variable along with
 its fixed observer/configuration allowlist. The producer correction will use a
 new source variant, preserving v2 and its failed actual run, and its installed
 CPU gate must exercise the actual eager-copy methods.
+
+The fresh `glm53-moe-decode-operands-v3` source variant is now integrated. Its
+only functional runtime change from v2 declares
+`ForwardBatch.glm53_moe_decode_operands: Optional[dict] = None`; producer,
+reader and numerical-kernel bytes are unchanged. Root repeated the source
+correspondence and producer checks: both actual eager-copy methods retain the
+same packet object, all 16 selected CPU surrogate forwards traverse the registry
+copy before the unchanged hooks, and the old v2 negative controls still lose
+the packet. The experimental Nix package now selects v3 and its stronger
+installed CPU gate. Its plan pins 24 runtime files, including both unchanged
+copy-path modules. These source checks do not qualify a live capture or speedup.
