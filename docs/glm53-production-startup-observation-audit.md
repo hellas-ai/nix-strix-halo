@@ -43,3 +43,17 @@ binds both completed run inventories, source/function pins, and explicit
 incomplete-observation limits. No SSH, API, GPU, service, or signal action was
 performed by this review. Production health and numerical/performance
 qualification remain false, with no cause assigned.
+
+V12 retained the same query AST and added hashed failure locations. Root
+session `42456` completed with exit 0 and an incomplete collection. Its four
+query receipts point to line 59, the strict wait-channel label assertion,
+followed by the node wrapper's child-exit assertion. This is a collector
+validation failure location. The rejected value was not persisted, so empty
+or unavailable labels cannot be distinguished from other nonmatching labels
+using these records. Failure precedes descriptor enumeration; it establishes
+neither a descriptor-cap failure nor a future successful cap check. All 22
+saved files and four local cleanup pairs are independently audited; remote
+cleanup certificates and process observations remain missing. Three added
+CPU checks reject altered failure classes/locations, raw content, and absent
+completion. The v12 receipt is
+`bbbeb32623c7222d2d36081a51caebeca619cfa3700ab031581e162584d29307`.

@@ -1,0 +1,223 @@
+{
+  "base_auditor_sha256": "88f6cb030ecccbabe1d88942b96909ac38363606e24967685b22050db83a8644",
+  "empty_wchan_observed_from_saved_evidence": false,
+  "fd_cap_failure_observed": false,
+  "fd_cap_pass_proven": false,
+  "inventory": {
+    "controller-owner.json": "782ead3518921c47c6e9a1a173ee4c81efffa310c80a48da09a828de13836936",
+    "owned/strix-1-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-1-descendants.json": "b9019635b0e569c4d051b53cc49b69ae4b755bccf367133cf4fd3d3f845d7f0b",
+    "owned/strix-1-output.jsonl": "06adbad85c92184f3e7c0420c9ba8f244bf5e69c085834af3ba7a17c76c22d58",
+    "owned/strix-1-owner.json": "abd05742b4d213037538a0d8f2227d628440cad2e71dac8d14589bab35be8070",
+    "owned/strix-1-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "owned/strix-2-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-2-descendants.json": "c3af804ed5e63655113da440d97f3462e0cc2ba5c5991495f2cb02770f0d3a31",
+    "owned/strix-2-output.jsonl": "06adbad85c92184f3e7c0420c9ba8f244bf5e69c085834af3ba7a17c76c22d58",
+    "owned/strix-2-owner.json": "6f32eb0366ce1b59011bc1c5b61d7e92b61b6f5e610064299279c4ecba143a2f",
+    "owned/strix-2-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "owned/strix-3-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-3-descendants.json": "c1bbf1d85fd4037e756f5d0d32d965549768f2c9466cd4128c3d8f96ad03bc03",
+    "owned/strix-3-output.jsonl": "06adbad85c92184f3e7c0420c9ba8f244bf5e69c085834af3ba7a17c76c22d58",
+    "owned/strix-3-owner.json": "2650f4980af47d577ac38f7395df153f7a0e04bcabb0209f3bbf579bb511f6f7",
+    "owned/strix-3-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "owned/strix-4-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "owned/strix-4-descendants.json": "febb7b2cd7ddbbd503538f9075a01b58a04f9f205d1e115b00b5afb5e0b25d9a",
+    "owned/strix-4-output.jsonl": "06adbad85c92184f3e7c0420c9ba8f244bf5e69c085834af3ba7a17c76c22d58",
+    "owned/strix-4-owner.json": "bf57de93957aff7fc6224b2ea20f6cbed861457a5c73a9cde3405dbf5bff6d3e",
+    "owned/strix-4-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "result.json": "cebba92158c1a2cc4b11e0d9c06ca234817e754777f7107d8e5751b16f58b425"
+  },
+  "inventory_files": 22,
+  "limits": [
+    "Failure location identifies a collector validation rejection, not the production startup cause",
+    "Rejected wchan text was not persisted: empty/unavailable and other nonmatching labels are not independently distinguished",
+    "Failure precedes fd enumeration; no observed fd-cap failure does not establish a future fd-cap pass",
+    "No service observations or remote aggregate cleanup exports were collected"
+  ],
+  "local_owner_cleanup_pairs": {
+    "strix-1": {
+      "birth": 164739232,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3513154": 164739232
+      },
+      "owner_sha256": "abd05742b4d213037538a0d8f2227d628440cad2e71dac8d14589bab35be8070",
+      "pid": 3513154
+    },
+    "strix-2": {
+      "birth": 164739280,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3513157": 164739280
+      },
+      "owner_sha256": "6f32eb0366ce1b59011bc1c5b61d7e92b61b6f5e610064299279c4ecba143a2f",
+      "pid": 3513157
+    },
+    "strix-3": {
+      "birth": 164739329,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3513168": 164739329
+      },
+      "owner_sha256": "2650f4980af47d577ac38f7395df153f7a0e04bcabb0209f3bbf579bb511f6f7",
+      "pid": 3513168
+    },
+    "strix-4": {
+      "birth": 164739385,
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+      "known_births": {
+        "3513197": 164739385
+      },
+      "owner_sha256": "bf57de93957aff7fc6224b2ea20f6cbed861457a5c73a9cde3405dbf5bff6d3e",
+      "pid": 3513197
+    }
+  },
+  "observation": {
+    "collection_failures": [
+      {
+        "error_sha256": "854e980492d073487423d5d1822d0d72b1cd2868e449a7390960bc9a8659715c",
+        "host": "strix-1",
+        "type": "AssertionError"
+      },
+      {
+        "error_sha256": "854e980492d073487423d5d1822d0d72b1cd2868e449a7390960bc9a8659715c",
+        "host": "strix-2",
+        "type": "AssertionError"
+      },
+      {
+        "error_sha256": "854e980492d073487423d5d1822d0d72b1cd2868e449a7390960bc9a8659715c",
+        "host": "strix-3",
+        "type": "AssertionError"
+      },
+      {
+        "error_sha256": "854e980492d073487423d5d1822d0d72b1cd2868e449a7390960bc9a8659715c",
+        "host": "strix-4",
+        "type": "AssertionError"
+      }
+    ],
+    "exported_remote_cleanup_certificates": 0,
+    "missing_process_or_socket_records_are_absence_evidence": false,
+    "observed_service_nodes": 0,
+    "remote_zero_cleanup_proven_by_saved_records": false,
+    "status": "INCOMPLETE_READONLY_STARTUP_OBSERVATION"
+  },
+  "prior_audit_sha256": "8154b85e6b46d5f082df392c4050d8073449433b75d79cfe6ae01971bf801454",
+  "prior_v10_v11_inventories_preserved": true,
+  "production_health_PASS": false,
+  "production_runtime_attested": false,
+  "production_stall_cause": null,
+  "query_failure_proofs": {
+    "strix-1": {
+      "output_sha256": "06adbad85c92184f3e7c0420c9ba8f244bf5e69c085834af3ba7a17c76c22d58",
+      "receipt": {
+        "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "own_source_locations": [
+          {
+            "function": "<module>",
+            "line": 110
+          },
+          {
+            "function": "query",
+            "line": 59
+          }
+        ],
+        "type": "AssertionError"
+      }
+    },
+    "strix-2": {
+      "output_sha256": "06adbad85c92184f3e7c0420c9ba8f244bf5e69c085834af3ba7a17c76c22d58",
+      "receipt": {
+        "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "own_source_locations": [
+          {
+            "function": "<module>",
+            "line": 110
+          },
+          {
+            "function": "query",
+            "line": 59
+          }
+        ],
+        "type": "AssertionError"
+      }
+    },
+    "strix-3": {
+      "output_sha256": "06adbad85c92184f3e7c0420c9ba8f244bf5e69c085834af3ba7a17c76c22d58",
+      "receipt": {
+        "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "own_source_locations": [
+          {
+            "function": "<module>",
+            "line": 110
+          },
+          {
+            "function": "query",
+            "line": 59
+          }
+        ],
+        "type": "AssertionError"
+      }
+    },
+    "strix-4": {
+      "output_sha256": "06adbad85c92184f3e7c0420c9ba8f244bf5e69c085834af3ba7a17c76c22d58",
+      "receipt": {
+        "error_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "own_source_locations": [
+          {
+            "function": "<module>",
+            "line": 110
+          },
+          {
+            "function": "query",
+            "line": 59
+          }
+        ],
+        "type": "AssertionError"
+      }
+    }
+  },
+  "rejected_wchan_value_persisted": false,
+  "result_sha256": "cebba92158c1a2cc4b11e0d9c06ca234817e754777f7107d8e5751b16f58b425",
+  "root_reported_completion": {
+    "authority": "Explicit parent completion message",
+    "exit": 0,
+    "session": 42456
+  },
+  "schema": "GLM53_STARTUP_V12_PREFILL_FOLLOWUP_V1",
+  "source_citations": {
+    "main": {
+      "last_line": 105,
+      "line": 94,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-startup-v12.py",
+      "sha256": "fc8852b24348bba255f43e19d53d119ea4595d89efd05df15107d3c96fa0dbbe"
+    },
+    "node": {
+      "last_line": 93,
+      "line": 79,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-startup-v12.py",
+      "sha256": "227b3d1906da1d253ec13231328ad4b97cc3e2250da6340539285d6cde6a4682"
+    },
+    "query": {
+      "last_line": 78,
+      "line": 22,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-startup-v12.py",
+      "sha256": "b41beb4db94b3926d1562aa69d71dc7dcecb144d82b876a9db932920af0cbdc7"
+    }
+  },
+  "source_pin": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-observe-production-startup-v12.py",
+    "sha256": "951d5e5ec73de27d7106277f46c0817aca4a683b90d20bbb9115e5a39d576af5"
+  },
+  "source_query_AST_equal_v11": true,
+  "source_script_sha256": "a536a04588ff4c5f5639fe79ad07e6ca7e1ba05362e3c67362679dfd361fe6a0",
+  "status": "AUDITED_INCOMPLETE_V12_WCHAN_VALIDATION_FAILURE_NO_STARTUP_CAUSE",
+  "this_audit": {
+    "GPU_initialized": false,
+    "live_calls": false,
+    "services_or_signals": false
+  }
+}
