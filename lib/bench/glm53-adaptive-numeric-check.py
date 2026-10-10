@@ -236,7 +236,7 @@ def assess(directory, adaptive):
 def coverage(directory, journals):
     expected = json.loads((directory / 'expected-hook.json').read_bytes())
     ranks = {}
-    for rank, host in enumerate(('strix-1', 'strix-2', 'strix-3', 'strix-4')):
+    for host, rank in (('strix-3', 0), ('strix-4', 1), ('strix-2', 2), ('strix-1', 3)):
         journal = journals[host]; seen, pids = {}, set()
         assert journal['invalid_hook_sha256'] == []
         for row in journal['records']:
