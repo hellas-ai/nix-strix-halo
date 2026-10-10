@@ -68,3 +68,24 @@ SHA256 `8ff2b73303d756cbc74045aa1455ceb93c8801ae19751cf1ff58640774d2e485`,
 verifies its compiled code equals the listed wire source. All40 listed source
 pins and the cache remain intact. This supplement explains the extra artifact;
 it does not retroactively qualify the v1 inventory or numerical control.
+
+
+The completed v2 attempt is also **INVALID_SERIAL_CONTROL**, with no numerical
+or geometry collection. All16 configuration/mapping/flag/source queries pass
+both transport projections. The next configuration step rejects the runtime's
+structured `startup_time` dictionary because the adapter treats that field as
+a string/scalar. The [root source-producer reproduction](results/serial-control-v2-startup-failure-root-repro.json),
+SHA256 `c377dba711161cd2776e7c5a919ca7a1bb534c0ade3c4260053c151a9708294c`,
+executes the pinned startup producer definitions and immutable snapshot
+projection, then reproduces the exact saved144-byte failure envelope hash.
+It uses synthetic positive durations and performs no live request.
+
+The [root v2 final audit](results/serial-control-v2-root-final-audit.json), SHA256
+`a8b96c45b0a2efc7006aa6557c8690256f3016d33c67406081bfd13fa0028532`,
+pins408 saved files,59 local owner/cleanup pairs and24 remote query/cleanup
+pairs, all PASS with zero descendants. Production readiness and independent
+chat both return exact42 with stop; final seven-counter idle, all four active
+snapshots, stable boots/benign drop-ins and99 absence pass. The private41-source
+bundle retains its exact inventory with no generated cache. V2 remains
+preserved and invalid despite successful restoration; the metadata contract
+must be corrected and independently qualified in a fresh bundle.

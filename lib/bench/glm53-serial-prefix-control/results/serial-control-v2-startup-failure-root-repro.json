@@ -1,0 +1,57 @@
+{
+  "GPU_initialized": false,
+  "actual_producer_functions_CPU_called": [
+    "empty_graph_time_usage",
+    "build_scheduler_startup_time",
+    "aggregate_scheduler_startup_times",
+    "build_engine_startup_time"
+  ],
+  "exact_immutable_snapshot_function_used": true,
+  "exact_saved_failure_frame_reproduced": true,
+  "exact_saved_redacted_frame": {
+    "bytes": 144,
+    "kind": "redacted",
+    "sha256": "9cf1b5dcf467d5e47f5b535cd1cd0f9fc72e9e503e248db39ec237d59c9cc839"
+  },
+  "expected_error_code": "SERVER_STRING_TYPE",
+  "expected_error_type": "ValueError",
+  "live_actions": false,
+  "manifest_sha256": "f85f2f6b0d83bf572131f64b8796ed10e95340ba00ba8f3c64899619145ee288",
+  "numerical_collection_started": false,
+  "saved_failure_output_file": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-serial-prefix-control-v2/owned/worker-configuration-configuration-stage-1643292767647028-output.jsonl",
+  "saved_failure_sha256": "c682da82ac0d1671a8f22cbe28d4e5312adcfb0721233980a200e8808cfadb17",
+  "source_query_kind_counts": {
+    "configuration": 4,
+    "flags": 4,
+    "mapping": 4,
+    "snapshot": 8,
+    "sources": 4
+  },
+  "source_script_sha256": "dbd535bdaf778c5067ad36db47b63a0b50ef172245a8c981fe0c30764e5eb64e",
+  "startup_producer_source_pins": {
+    "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/http_server.py": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7",
+    "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/graph_memory_usage.py": "e98c9a6d7c4af6eff1302e0a592cd1724098b043cbd47cdb0c25780d3058ae9b",
+    "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/observability/startup_time.py": "930118e13fd1ceeaf4dd78a31533eff4a474bf63bd5e53a7958933431d49e87a"
+  },
+  "startup_time_schema": {
+    "cuda_graph_fields": [
+      "decode",
+      "draft_decode",
+      "draft_extend",
+      "draft_prefill",
+      "prefill",
+      "target_verify"
+    ],
+    "durations_in_this_reproduction": "synthetic positive CPU values; no measured durations",
+    "fields": [
+      "cuda_graph",
+      "kv_cache_allocation",
+      "load_weight",
+      "scheduler_e2e",
+      "tokenizer_e2e"
+    ]
+  },
+  "status": "EXACT_V2_STARTUP_SCHEMA_FAILURE_HASH_REPRODUCED_SOURCE_CPU_ONLY",
+  "transport_sha256": "f15ea71aa275d5e3075a1b7db725683f6bd3dcccf9c803386e9c132bd13b58e8",
+  "v2_bundle_modified": false
+}
