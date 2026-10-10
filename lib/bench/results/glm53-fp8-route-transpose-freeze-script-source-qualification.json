@@ -1,0 +1,70 @@
+{
+  "CPU_suite_counts": {
+    "test-graph.py": 11,
+    "test-native.py": 7,
+    "test-parent-guardian.py": 18,
+    "test-transpose.py": 16
+  },
+  "GPU_initialized": false,
+  "adapted_source_scripts": {
+    "root-audit-fp8-blockn-freeze-v1.py": "ca10a051dfc7ca15aa9d6afc7738474bb161762f21e42b1401ae2264a854864f",
+    "root-qualify-fp8-blockn-freeze-v1.py": "1c425caeb8b73c8498a4a9cef52fa5981823c812f684284d6c2c1473b634104d",
+    "root-seal-fp8-blockn-fixture-v1.py": "7d2470653d85eba89585d0bc05dd96058424bc8a8038b712103f534b79299af3"
+  },
+  "bridge_counted_in_frozen52": false,
+  "compile_performed": false,
+  "flat_CPU_asset_relocation": [
+    "FEASIBILITY",
+    "TRANSPOSED",
+    "CONTRACT"
+  ],
+  "freeze_created": false,
+  "frozen52_executed": false,
+  "live_actions": false,
+  "native_exactness": "UNMEASURED",
+  "numerical_or_runtime_helper_changes": false,
+  "parent_sealing_substitutions_only": [
+    "HELPER_SHA",
+    "PLAN_SHA"
+  ],
+  "prepare_executed": false,
+  "prospective_frozen_CPU_tests": 52,
+  "prospective_frozen_files": 23,
+  "root_draft_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-root-draft-review-v1.json",
+    "sha256": "4e947ae0a27e83fabd4c1e34ecda43b01ce9f91f62475e4bcf2d3bb6f5920b13"
+  },
+  "schema": "GLM53_FP8_ROUTE_TRANSPOSE_FREEZE_SCRIPT_SOURCE_QUALIFICATION_V1",
+  "scope": "Only three new script source copies and pure local source/guard tests. Root owns preparation, freezing, qualification, audit and any later live execution.",
+  "script_mains_executed": false,
+  "scripts": {
+    "lib/bench/fp8-route-transpose-wrapper/root-audit-freeze.py": {
+      "copy_sha256": "c8119153ddb628ff505be15209fc04351da7efbc4c08964beb1d6d4a61563228",
+      "root_review_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-audit-fp8-route-transpose-freeze-v1.py",
+      "sha256": "c8119153ddb628ff505be15209fc04351da7efbc4c08964beb1d6d4a61563228"
+    },
+    "lib/bench/fp8-route-transpose-wrapper/root-qualify-freeze.py": {
+      "copy_sha256": "835f36cd19100a117bf9893d8208001b3fd16b5d6737eaef05e39dbe28b5a7d9",
+      "root_review_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-qualify-fp8-route-transpose-freeze-v1.py",
+      "sha256": "835f36cd19100a117bf9893d8208001b3fd16b5d6737eaef05e39dbe28b5a7d9"
+    },
+    "lib/bench/fp8-route-transpose-wrapper/root-seal-fixture.py": {
+      "copy_sha256": "22395ad82d3efd991c3e65bfda4abec79791db37f076b9644f7df8176fe9690b",
+      "root_review_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-seal-fp8-route-transpose-fixture-v1.py",
+      "sha256": "22395ad82d3efd991c3e65bfda4abec79791db37f076b9644f7df8176fe9690b"
+    }
+  },
+  "seal_executed": false,
+  "source_target": "/mnt/Home/src/nix-strix-halo-glm53-roofline",
+  "status": "PASS9_SOURCE_GUARD_TESTS_PREPARATION_AND_FREEZE_NOT_RUN",
+  "tests": {
+    "count": 9,
+    "path": "lib/bench/fp8-route-transpose-wrapper/test-root-freeze-scripts.py",
+    "sha256": "fb2375f24d6de2e11021cf45fba32b5ab032feabc91f50f94f2c3ad9baab3006",
+    "status": "PASS",
+    "stderr_sha256": "be169b7d7648f4dc1c666eb19daa0da4dca7dbb725bd5c449ed54b7d2a36d22c",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timings": "UNMEASURED",
+  "unsealed_bridge_review_tests": 4
+}
