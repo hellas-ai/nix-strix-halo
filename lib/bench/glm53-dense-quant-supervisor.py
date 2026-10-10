@@ -15,12 +15,13 @@ G = Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign')
 SUPPORT = G / 'codex/serial-prefix-control-v4-supervisor-root-v2.py'
 SUPPORT_SHA = 'd6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95'
 PYTHON = '/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3'
-OUT = G / 'runs/codex-dense-quant-widen-v1-supervisor'
+OUT = G / 'runs/codex-dense-quant-widen-v2-supervisor'
+RUNTIME = '/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20'
 LANES = (
     ('dense', G / 'codex/dense-quant-widen-fixture-v1',
      '062a2ad9eda1d92c6fe815a660662fa87b55b1f82a007ba6d6819744b65155e6',
      '360134c93df58fbfa34735d81d05cc3133093ec34d027d1f23a63d18ed20ec3c',
-     'codex-dense-quant-widen-v1'),
+     'codex-dense-quant-widen-v2'),
 )
 
 
@@ -59,6 +60,18 @@ def run(h):
         S.durable(OUT / 'lease-acquired.json', first)
         def cancelled(*_): raise InterruptedError('Independent component parent interrupted')
         saved = {s: signal.signal(s, cancelled) for s in (signal.SIGTERM, signal.SIGINT)}
+        output = hashlib.sha256()
+        copy_argv = ['nix-copy-closure', '--to', 'strix-3', RUNTIME]
+        child = S.Owned(copy_argv, None, owned, 'dense-runtime-copy', O, output.update, inherited_fds=(fd,))
+        try:
+            end = time.monotonic() + 720
+            while (copy_code := child.peek()) is None:
+                h.need(time.monotonic() < end, 'RUNTIME_COPY_DEADLINE'); time.sleep(.1)
+        finally:
+            closing, child = child, None; closing.close()
+            S.durable(OUT / 'runtime-copy-output-summary.json', {'sha256': output.hexdigest(), 'raw_text_persisted': False})
+        h.zero(h.read(owned / 'dense-runtime-copy-cleanup.json'))
+        h.need(copy_code == 0, 'EXACT_RUNTIME_COPY')
         for name, fixture, manifest, parent, label in LANES:
             h.need(h.sha(fixture / 'manifest.json') == manifest and h.sha(fixture / 'parent-arm.py') == parent
                    and h.sha(__file__) == initial['source_sha256'], 'COMPONENT_PREEXEC_PINS')
