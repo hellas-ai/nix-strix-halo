@@ -48,3 +48,31 @@ this source preparation performs no live operations. Numerical interpretation
 requires the per-rank coverage file together with the numeric assessment and
 the original parent/outer restoration result. Later health cannot rewrite a
 failed original restoration.
+
+Root completed the new OFF/ON collection and independent restoration on
+2026-10-10. Both parents exited zero and restored production; both numerical
+assessments are `FAIL_BOUNDED_CHOSEN_ID_CHECK`. The combined archive is
+`lib/bench/results/glm53-adaptive-sealed-prefix-numerical-2026-10-10.json`,
+SHA `49fda5c0b55a88b46cca292c6d7ee308bbbd9e6be40c8d51b217f08d15e8e849`.
+The supervisor's `COMPLETE_OFF_ON_SESSION` denotes successful collection
+and restoration, with numerical equivalence explicitly unassessed.
+
+Static A/B and adaptive A/B repeat chosen-ID logprobs exactly. The resulting
+static chosen-ID limits remain `.002` maximum and `.0005` absolute mean NLL;
+neither arm widened them. Static cold/cached partial-1277 comparisons
+already exceed the limits: maximum positive-position difference `.093087`
+in scores and `.134817` in the full-vector pass. The same input/output IDs
+are used for every corresponding comparison. Static versus adaptive
+scores reach maximum `2.284065` on the cached append context, while the long
+7581 context stays below `.000607`. The append full-vector TV diagnostics
+also change substantially; no full-vector quality PASS is asserted.
+
+Both arms share sealed-ID SHA
+`3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b`.
+Every rank has all 444 prescribed reference records, including 408 positive
+DECODE positions. The only environment difference is adaptive 0/1. Both
+parents passed boot/drop-in restoration, exact `42`/`stop`, seven-zero idle
+and owned-zero cleanup under one actual EX session. Adaptive remains
+unpromoted. The static cached-prefix discrepancy must be isolated, and the
+source-level fused/unfused arithmetic differences investigated, before
+using this performance candidate as a qualified model configuration.

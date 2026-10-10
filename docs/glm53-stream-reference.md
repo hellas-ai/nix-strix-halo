@@ -11,8 +11,8 @@ final health checks are retained. The supervisor runs hosts sequentially under
 one EX lease and verifies the exact untrimmed `42` response with finish `stop`,
 seven integer-zero loads, unchanged identities across all lanes and owned cleanup.
 
-Root reviews the source and creates the fresh fixture locally; this agent has
-not prepared, staged or launched it. Using the integrated root worktree:
+Root reviewed and froze the source, then completed the four sequential lanes
+on 2026-10-10. The preparation and launch interface is:
 
 ```sh
 TASK_ROOT=/mnt/Home/src/nix-strix-halo-glm53-roofline
@@ -53,6 +53,27 @@ reduction arithmetic; its native code/cache policy is not yet qualified.
 These arrays are smaller than the historical three 1 GiB arrays used for 228 GB/s.
 The result is useful-byte throughput, not physical DRAM traffic or a hardware
 ceiling. No perf event, GPU PMC, profiler, reset, collective or full model runs.
+
+The completed archive is
+`lib/bench/results/glm53-stream-reference-native-2026-10-10.json`, SHA
+`616f90be51f3c938132cad896ac7ea69ad31fa95a64f7efdb0367f3fc307b812`.
+It retains all 480 raw event times, exact reference checks, independent
+validation and original parent/supervisor hashes. Per-variant useful GB/s:
+
+| Host | Read/read/write, three variants | Read-heavy, three variants |
+| --- | --- | --- |
+| strix-1 | 226.89 / 227.23 / 226.37 | 235.43 / 236.77 / 236.37 |
+| strix-2 | 229.37 / 229.32 / 229.22 | 239.10 / 239.00 / 238.78 |
+| strix-3 | 229.52 / 229.38 / 229.74 | 239.65 / 239.32 / 239.55 |
+| strix-4 | 229.20 / 229.00 / 229.15 | 238.32 / 237.99 / 238.05 |
+
+Every lane remained below 1 GiB peak Torch allocated/reserved memory
+(805516288/807403520 bytes). All four production PID/birth/boot identities
+were unchanged throughout the entire sequence; each parent returned exact
+`42`/`stop`, seven integer-zero idle fields, and local/remote owned-zero
+cleanup. One actual EX file description was retained through aggregate
+cleanup and closed afterward. These results refresh the conditional
+useful-byte reference; they do not turn it into a physical memory ceiling.
 
 For an OMP graph-span measurement, reuse the existing session parent's lifecycle
 and exact measurement argv. Its source still pins old h3; minimally update SERVE

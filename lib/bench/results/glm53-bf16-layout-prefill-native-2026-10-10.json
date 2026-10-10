@@ -1,0 +1,5485 @@
+{
+  "schema": "GLM53_BF16_LAYOUT_PREFILL_NATIVE_ARCHIVE_V1",
+  "status": "COMPLETE_BOUNDED_NATIVE_COMPONENT",
+  "source_receipt": {
+    "schema": "GLM53_BF16_LAYOUT_PREFILL_FROZEN_CPU_V1",
+    "status": "FROZEN_CPU_PASS_GPU_NOT_RUN",
+    "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/bf16-layout-prefill-fixture-v1",
+    "manifest_sha256": "8ec61f65fb64ddae790294cbd5aae157d671a3505b3ee214fb734fc9ad1baf48",
+    "helper_sha256": "4636b3e38dcb34aa44cc46fd70b7170b0f9c215022d40bd417fae05c0d6a4cc4",
+    "plan_sha256": "b3d167d174a3803657fc134f64b9888bfcb9cf53dd2f6ffc2d0fcf40640a859d",
+    "parent_sha256": "09d693ac44cc1138f133b1c6b9b0be7b8dd11e5a3d5b79f890a64a4e46225292",
+    "supervisor_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/bf16-layout-prefill-supervisor-v1.py",
+    "supervisor_sha256": "f6eb35857c6865199263474a48b843456b998146d79e365bdc775f253c270aac",
+    "test_sha256": "1756b56f1c587a94f7727e912d8f019d75abe043f2d874c47784e053093b7222",
+    "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+    "node": "strix-3",
+    "files": {
+      "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+      "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+      "cpu.json": "46108cfa7c5bd840847aa6dae5b49d57e1d2f636ea8980028f3f2e02770c21e2",
+      "graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+      "graph-v1-plan.json": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+      "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+      "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+      "parent-arm.py": "09d693ac44cc1138f133b1c6b9b0be7b8dd11e5a3d5b79f890a64a4e46225292",
+      "plan.json": "b3d167d174a3803657fc134f64b9888bfcb9cf53dd2f6ffc2d0fcf40640a859d",
+      "remote-guardian.py": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549",
+      "remote-helper.py": "4636b3e38dcb34aa44cc46fd70b7170b0f9c215022d40bd417fae05c0d6a4cc4"
+    },
+    "prior_bundle_manifest_sha256": "7dc05dac6b787aa7d6cdb7b4242c4a3635ed8a84ddbc5e12e126d00a8f695e2e",
+    "prior_supervisor_sha256": "40d8cc867e016d6a4879f27e65f81a5e4d5b7e7c0a1e1870ae3e11e737b1894b",
+    "support_sha256": "d6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95",
+    "identical_dependency_and_guardian_files": [
+      "baseline.py",
+      "candidate.py",
+      "graph-v1-helper.py",
+      "graph-v1-plan.json",
+      "native-v5-helper.py",
+      "native-v5-plan.json",
+      "remote-guardian.py"
+    ],
+    "parent_only_changed_function": [
+      "verify_manifest"
+    ],
+    "supervisor_only_changed_function": [
+      "validate_report"
+    ],
+    "supervisor_run_and_ownership_body_unchanged": true,
+    "parent_lifetime_health_and_ownership_bodies_unchanged": true,
+    "local_CPU_commands": [
+      "python3 -B lib/bench/glm53-bf16-layout-prefill-supervisor.py",
+      "python3 -B lib/bench/test-glm53-bf16-layout-prefill-supervisor.py"
+    ],
+    "focused_CPU_refusals": [
+      "incomplete_native",
+      "duplicate_native",
+      "missing_output_comparisons",
+      "empty_reference_metrics",
+      "missing_changed_input",
+      "partial_call_capture",
+      "missing_timing_group",
+      "nonfinite_timing",
+      "boolean_timing",
+      "memory_at_limit",
+      "quality_claim",
+      "unsupported_capture"
+    ],
+    "CPU_checks_passed": true,
+    "local_plan_only": true,
+    "native_cases": 12,
+    "timing_groups": 16,
+    "graph_shapes": 4,
+    "rows": [
+      32,
+      128,
+      512,
+      1024
+    ],
+    "GPU_initialized": false,
+    "GPU_run": false,
+    "lease_or_child_opened": false,
+    "fleet_staging": false,
+    "model_quality": "UNASSESSED",
+    "physical_roofline": "UNASSESSED"
+  },
+  "source_receipt_sha256": "65c34fd2feeb5c1ca20df5250e8c7a179a4d9cf3e8ed25ed3f1faa19e19a737e",
+  "supervisor_run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-layout-prefill-v1-supervisor",
+  "supervisor_result_sha256": "a1a1de51b36f1e7988319d351987642b5901c48b9c6680e5e679718e81c4c83c",
+  "supervisor_result": {
+    "cleanup": {
+      "aggregate": {
+        "anchor_reservation_claim": "NOT_ASSERTED",
+        "remaining_owned_descendants": [],
+        "scope": "aggregate prior birth identities and this controllers adopted children",
+        "status": "PASS"
+      },
+      "individual_children": [
+        "layout",
+        "layout-runtime-copy"
+      ],
+      "lease": {
+        "device": 41,
+        "inherited_fd": 4,
+        "inode": 114051952,
+        "same_open_description_EX": true,
+        "separate_shared_and_exclusive_opens_blocked": true
+      }
+    },
+    "failures": [],
+    "fd_closed_after_cleanup": true,
+    "model_quality": "UNASSESSED",
+    "physical_roofline": "UNASSESSED",
+    "results": [
+      {
+        "actual_parent_pid": 3298549,
+        "component_exit": 0,
+        "gpu_result_sha256": "c41192324cc92d8f7f9d53102166fa4655e77b06f00016d59c8d150be90e4b13",
+        "lane": "layout",
+        "out": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-layout-prefill-v1",
+        "parent_result_sha256": "0cc78b8a739a4ed65c5c0f05ca3377db20caa4028aa62ece90efbcd01a6baf8f",
+        "remote_result_sha256": "01961e8a38a348875102cb3e76e56ce56d1bb313c4ca980f8b5fe3d97ec0dccc"
+      }
+    ],
+    "status": "COMPLETE_INDEPENDENT_COMPONENTS"
+  },
+  "native_run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-layout-prefill-v1",
+  "health_and_ownership": {
+    "parent": {
+      "exit": 0,
+      "failures": [],
+      "checks": {
+        "unchanged_four_pid_birth_boots": true,
+        "exact_chat42": true,
+        "owned_cleanup_zero": true
+      },
+      "last_progress": {
+        "schema": "GLM53_FP8_SCALE_PROGRESS_V1",
+        "sequence": 72,
+        "event": "COMPLETE",
+        "stage": "bf16-layout-prefill",
+        "utc": "2026-10-10T17:05:55.388828+00:00",
+        "wall_time_ns": 1791651955388838108,
+        "host_elapsed_seconds": 34.12951350500043
+      },
+      "service_changed": false,
+      "caller_lock_required_until_return": true,
+      "gpu_numerics": "read gpu.json; exit3 is captured-event support rejection, not PASS"
+    },
+    "artifact_sha256": {
+      "gpu.json": "c41192324cc92d8f7f9d53102166fa4655e77b06f00016d59c8d150be90e4b13",
+      "parent-result.json": "0cc78b8a739a4ed65c5c0f05ca3377db20caa4028aa62ece90efbcd01a6baf8f",
+      "remote-result.json": "01961e8a38a348875102cb3e76e56ce56d1bb313c4ca980f8b5fe3d97ec0dccc",
+      "before.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+      "after.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+      "after-chat.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+      "production-chat.json": "132c59bfd756ab051e281c93fb2edf5875ca723efc62e0a72388a3a3cc5b1432",
+      "idle-after-chat.json": "15f1b55c97321028eb2cab4e5b3ae0f21c544d03e669d14759087257a4d39784"
+    },
+    "unchanged_four_rank_identities": {
+      "strix-1": {
+        "pid": 170462,
+        "birth": 414572,
+        "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+        "dropins": []
+      },
+      "strix-2": {
+        "pid": 105886,
+        "birth": 253861,
+        "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+        "dropins": []
+      },
+      "strix-3": {
+        "pid": 285456,
+        "birth": 661026,
+        "boot": "90fda3bd-5eae-4daf-a87a-b177a2b2fa61",
+        "dropins": []
+      },
+      "strix-4": {
+        "pid": 175444,
+        "birth": 415053,
+        "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+        "dropins": []
+      }
+    },
+    "exact42_stop": true,
+    "seven_idle_integer_zero": true
+  },
+  "native_report": {
+    "status": "BF16_LAYOUT_PREFILL_COMPLETE",
+    "correctness": [
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 32,
+        "pattern": "random",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "591e71dd412060fec03940910a368fb5ebf3438488fe5d2b4293a832182cca4c",
+          "candidate_bits_sha256": "591e71dd412060fec03940910a368fb5ebf3438488fe5d2b4293a832182cca4c"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "625d2e1deea569218ebf82d66631ada18dcd493e835f49140d15e0ebda759062",
+          "candidate_bits_sha256": "625d2e1deea569218ebf82d66631ada18dcd493e835f49140d15e0ebda759062"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 591,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "d4f01b2ab1242f2a971ecb16fbbab49fcc267e6bb3f58f4d9c6b6d720836359c",
+            "candidate_bits_sha256": "3bc42fb649c4ae76e6e7b1864ef93a4daaa4dc485128cb5383f1fde8a7040038"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 591,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "d4f01b2ab1242f2a971ecb16fbbab49fcc267e6bb3f58f4d9c6b6d720836359c",
+            "candidate_bits_sha256": "3bc42fb649c4ae76e6e7b1864ef93a4daaa4dc485128cb5383f1fde8a7040038"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "d4f01b2ab1242f2a971ecb16fbbab49fcc267e6bb3f58f4d9c6b6d720836359c",
+              "candidate_bits_sha256": "d4f01b2ab1242f2a971ecb16fbbab49fcc267e6bb3f58f4d9c6b6d720836359c"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "3bc42fb649c4ae76e6e7b1864ef93a4daaa4dc485128cb5383f1fde8a7040038",
+              "candidate_bits_sha256": "3bc42fb649c4ae76e6e7b1864ef93a4daaa4dc485128cb5383f1fde8a7040038"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 205312,
+              "elements": 205312,
+              "max_abs_finite_error": 0.015639781951904297,
+              "finite_relative_L2": 0.0016565413934812438,
+              "finite_reference_L2": 581.3795476813482,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 205312,
+              "elements": 205312,
+              "max_abs_finite_error": 0.015639781951904297,
+              "finite_relative_L2": 0.0016565445422341595,
+              "finite_reference_L2": 581.3795476813482,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 205312,
+              "elements": 205312,
+              "max_abs_finite_error": 0.015639781951904297,
+              "finite_relative_L2": 0.0016565413934812438,
+              "finite_reference_L2": 581.3795476813482,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 205312,
+              "elements": 205312,
+              "max_abs_finite_error": 0.015639781951904297,
+              "finite_relative_L2": 0.0016565445422341595,
+              "finite_reference_L2": 581.3795476813482,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              32,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              32,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 32,
+        "pattern": "cancellation",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "6a004b2a4743aed227a7e2aa8a9325afd4a901e53f9f03ebed8a613b5e67febd",
+          "candidate_bits_sha256": "6a004b2a4743aed227a7e2aa8a9325afd4a901e53f9f03ebed8a613b5e67febd"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "801bf43a5fa2d09c57a4c5654ac681914bf0bd652196bfdd4383f3291560bd26",
+          "candidate_bits_sha256": "801bf43a5fa2d09c57a4c5654ac681914bf0bd652196bfdd4383f3291560bd26"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 2080,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "ed029fbb62312062587e1685f035bd39b8e168400edced0ff91c42623e7f4159",
+            "candidate_bits_sha256": "49b89aab0c22fd7058b56425587c93c48e7ab50e294e5ef91c9cfd797139a15f"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 2080,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "ed029fbb62312062587e1685f035bd39b8e168400edced0ff91c42623e7f4159",
+            "candidate_bits_sha256": "49b89aab0c22fd7058b56425587c93c48e7ab50e294e5ef91c9cfd797139a15f"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "ed029fbb62312062587e1685f035bd39b8e168400edced0ff91c42623e7f4159",
+              "candidate_bits_sha256": "ed029fbb62312062587e1685f035bd39b8e168400edced0ff91c42623e7f4159"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "49b89aab0c22fd7058b56425587c93c48e7ab50e294e5ef91c9cfd797139a15f",
+              "candidate_bits_sha256": "49b89aab0c22fd7058b56425587c93c48e7ab50e294e5ef91c9cfd797139a15f"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 205312,
+              "elements": 205312,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 8.032319520297048e-06,
+              "finite_reference_L2": 8.975775414684014,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 205312,
+              "elements": 205312,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 7.148630725806998e-06,
+              "finite_reference_L2": 8.975775414684014,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 205312,
+              "elements": 205312,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 8.032319520297048e-06,
+              "finite_reference_L2": 8.975775414684014,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 205312,
+              "elements": 205312,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 7.148630725806998e-06,
+              "finite_reference_L2": 8.975775414684014,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              32,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              32,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 32,
+        "pattern": "signedzero_nonfinite",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 1,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "167446af377520a6949bf1a7cedb36061aff637930ec2f47988f8dacd6b80075",
+          "candidate_bits_sha256": "167446af377520a6949bf1a7cedb36061aff637930ec2f47988f8dacd6b80075"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 1,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "9917b94f0bbb252448da44a75dc12966d4a864af2bff86f9cecf934c9b1bec13",
+          "candidate_bits_sha256": "9917b94f0bbb252448da44a75dc12966d4a864af2bff86f9cecf934c9b1bec13"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 541,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 6447,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "44b8f73b10c986203d92420c60ff831e3adc3f9c02b955de3fcaf5c808fac115",
+            "candidate_bits_sha256": "fac6b388919eff263a9c6eecbc2d2d19c49d3a98ed78b323adb0a572c6268acc"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 541,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 6447,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "44b8f73b10c986203d92420c60ff831e3adc3f9c02b955de3fcaf5c808fac115",
+            "candidate_bits_sha256": "fac6b388919eff263a9c6eecbc2d2d19c49d3a98ed78b323adb0a572c6268acc"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 6447,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "44b8f73b10c986203d92420c60ff831e3adc3f9c02b955de3fcaf5c808fac115",
+              "candidate_bits_sha256": "44b8f73b10c986203d92420c60ff831e3adc3f9c02b955de3fcaf5c808fac115"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 6447,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "fac6b388919eff263a9c6eecbc2d2d19c49d3a98ed78b323adb0a572c6268acc",
+              "candidate_bits_sha256": "fac6b388919eff263a9c6eecbc2d2d19c49d3a98ed78b323adb0a572c6268acc"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 192450,
+              "elements": 205312,
+              "max_abs_finite_error": 0.015583992004394531,
+              "finite_relative_L2": 0.001663421031091874,
+              "finite_reference_L2": 560.3853235822081,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 192450,
+              "elements": 205312,
+              "max_abs_finite_error": 0.015583992004394531,
+              "finite_relative_L2": 0.0016634239925188746,
+              "finite_reference_L2": 560.3853235822081,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 192450,
+              "elements": 205312,
+              "max_abs_finite_error": 0.015583992004394531,
+              "finite_relative_L2": 0.001663421031091874,
+              "finite_reference_L2": 560.3853235822081,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 192450,
+              "elements": 205312,
+              "max_abs_finite_error": 0.015583992004394531,
+              "finite_relative_L2": 0.0016634239925188746,
+              "finite_reference_L2": 560.3853235822081,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              32,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              32,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 128,
+        "pattern": "random",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "fe6332043d230baf4bb427f559c164ebf57e19f9d77b4d261e4757cd196e2ef6",
+          "candidate_bits_sha256": "fe6332043d230baf4bb427f559c164ebf57e19f9d77b4d261e4757cd196e2ef6"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "37247ceab09330ec084d41496f58d6487929e21a8b510ceacbdcd4bed933d5b9",
+          "candidate_bits_sha256": "37247ceab09330ec084d41496f58d6487929e21a8b510ceacbdcd4bed933d5b9"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 2357,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "a826d358d9f991c2335774db722f7ca298c38d333ef318de1038b93da86cebb6",
+            "candidate_bits_sha256": "9fabf053d3c1c3eeb2dd2f9a0ea2e34a742528854f96dbee4c60c9ede4c2ec9d"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 2357,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "a826d358d9f991c2335774db722f7ca298c38d333ef318de1038b93da86cebb6",
+            "candidate_bits_sha256": "9fabf053d3c1c3eeb2dd2f9a0ea2e34a742528854f96dbee4c60c9ede4c2ec9d"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "a826d358d9f991c2335774db722f7ca298c38d333ef318de1038b93da86cebb6",
+              "candidate_bits_sha256": "a826d358d9f991c2335774db722f7ca298c38d333ef318de1038b93da86cebb6"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "9fabf053d3c1c3eeb2dd2f9a0ea2e34a742528854f96dbee4c60c9ede4c2ec9d",
+              "candidate_bits_sha256": "9fabf053d3c1c3eeb2dd2f9a0ea2e34a742528854f96dbee4c60c9ede4c2ec9d"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 821248,
+              "elements": 821248,
+              "max_abs_finite_error": 0.015612125396728516,
+              "finite_relative_L2": 0.001659767941747944,
+              "finite_reference_L2": 1159.2976054649769,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 821248,
+              "elements": 821248,
+              "max_abs_finite_error": 0.015612125396728516,
+              "finite_relative_L2": 0.0016597692694437455,
+              "finite_reference_L2": 1159.2976054649769,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 821248,
+              "elements": 821248,
+              "max_abs_finite_error": 0.015612125396728516,
+              "finite_relative_L2": 0.001659767941747944,
+              "finite_reference_L2": 1159.2976054649769,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 821248,
+              "elements": 821248,
+              "max_abs_finite_error": 0.015612125396728516,
+              "finite_relative_L2": 0.0016597692694437455,
+              "finite_reference_L2": 1159.2976054649769,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              128,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              128,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 128,
+        "pattern": "cancellation",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "f602d3288bcbead36704caaa9e76304162a5e3e484f7480011ee6f11ed8e7699",
+          "candidate_bits_sha256": "f602d3288bcbead36704caaa9e76304162a5e3e484f7480011ee6f11ed8e7699"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "ec1be3802737f7a8e9e1c07097bfc4e2232f91de2e3acd929b3f302d8360ef62",
+          "candidate_bits_sha256": "ec1be3802737f7a8e9e1c07097bfc4e2232f91de2e3acd929b3f302d8360ef62"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 9344,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": false,
+            "original_bits_sha256": "7c456c3fba3a386b637501880c5aa6b41c6a9d908b716ef7f33a3800af5a6d5c",
+            "candidate_bits_sha256": "16a62f9341b20a260a43416bc630d01692024543dc5a85b3527dceb4d8030d06"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 9344,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": false,
+            "original_bits_sha256": "7c456c3fba3a386b637501880c5aa6b41c6a9d908b716ef7f33a3800af5a6d5c",
+            "candidate_bits_sha256": "16a62f9341b20a260a43416bc630d01692024543dc5a85b3527dceb4d8030d06"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "7c456c3fba3a386b637501880c5aa6b41c6a9d908b716ef7f33a3800af5a6d5c",
+              "candidate_bits_sha256": "7c456c3fba3a386b637501880c5aa6b41c6a9d908b716ef7f33a3800af5a6d5c"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "16a62f9341b20a260a43416bc630d01692024543dc5a85b3527dceb4d8030d06",
+              "candidate_bits_sha256": "16a62f9341b20a260a43416bc630d01692024543dc5a85b3527dceb4d8030d06"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 821248,
+              "elements": 821248,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 8.335756917672754e-06,
+              "finite_reference_L2": 18.009128851728274,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 821248,
+              "elements": 821248,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 7.480270745107037e-06,
+              "finite_reference_L2": 18.009128851728274,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 821248,
+              "elements": 821248,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 8.335756917672754e-06,
+              "finite_reference_L2": 18.009128851728274,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 821248,
+              "elements": 821248,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 7.480270745107037e-06,
+              "finite_reference_L2": 18.009128851728274,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              128,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              128,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 128,
+        "pattern": "signedzero_nonfinite",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 1,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "7ca47ab5351f1bb9c982b9137a31619e74d1f85be71dc694a6a5cf0835606ae5",
+          "candidate_bits_sha256": "7ca47ab5351f1bb9c982b9137a31619e74d1f85be71dc694a6a5cf0835606ae5"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 1,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "4021daff9214c17bb3f251829a0d21a68298871d14021779ee2d21c22b8dc534",
+          "candidate_bits_sha256": "4021daff9214c17bb3f251829a0d21a68298871d14021779ee2d21c22b8dc534"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 2180,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 6543,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "38c6f4b0d4b93a045148f07bd1dc90dfc08b1dc98fd89e8035c662b0cda693dd",
+            "candidate_bits_sha256": "007b943f8f134912aeb0d434777b085033bcd42e0015cbc9707758aee23bd4d9"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 2180,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 6543,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "38c6f4b0d4b93a045148f07bd1dc90dfc08b1dc98fd89e8035c662b0cda693dd",
+            "candidate_bits_sha256": "007b943f8f134912aeb0d434777b085033bcd42e0015cbc9707758aee23bd4d9"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 6543,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "38c6f4b0d4b93a045148f07bd1dc90dfc08b1dc98fd89e8035c662b0cda693dd",
+              "candidate_bits_sha256": "38c6f4b0d4b93a045148f07bd1dc90dfc08b1dc98fd89e8035c662b0cda693dd"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 6543,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "007b943f8f134912aeb0d434777b085033bcd42e0015cbc9707758aee23bd4d9",
+              "candidate_bits_sha256": "007b943f8f134912aeb0d434777b085033bcd42e0015cbc9707758aee23bd4d9"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 808290,
+              "elements": 821248,
+              "max_abs_finite_error": 0.01566600799560547,
+              "finite_relative_L2": 0.001657161977141441,
+              "finite_reference_L2": 1145.4117728362469,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 808290,
+              "elements": 821248,
+              "max_abs_finite_error": 0.01563739776611328,
+              "finite_relative_L2": 0.0016571614098840227,
+              "finite_reference_L2": 1145.4117728362469,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 808290,
+              "elements": 821248,
+              "max_abs_finite_error": 0.01566600799560547,
+              "finite_relative_L2": 0.001657161977141441,
+              "finite_reference_L2": 1145.4117728362469,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 808290,
+              "elements": 821248,
+              "max_abs_finite_error": 0.01563739776611328,
+              "finite_relative_L2": 0.0016571614098840227,
+              "finite_reference_L2": 1145.4117728362469,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              128,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              128,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 512,
+        "pattern": "random",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "47a948d3459572ac9807b59158ac523456561fb151096e4c7db375247095d8f6",
+          "candidate_bits_sha256": "47a948d3459572ac9807b59158ac523456561fb151096e4c7db375247095d8f6"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "6ced1349ee62d22b7ca56c790c41400a979cb97b2a60881c0cf61d280be2c5c8",
+          "candidate_bits_sha256": "6ced1349ee62d22b7ca56c790c41400a979cb97b2a60881c0cf61d280be2c5c8"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 8900,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "086eec380f53edd47811b1c853cd1ff44d41c2df2a51474dfb4142d849d2d64c",
+            "candidate_bits_sha256": "4d2f4249ed6106091d97d68e1f7f301089fb3ef2595d152c329ffede9879be71"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 8900,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "086eec380f53edd47811b1c853cd1ff44d41c2df2a51474dfb4142d849d2d64c",
+            "candidate_bits_sha256": "4d2f4249ed6106091d97d68e1f7f301089fb3ef2595d152c329ffede9879be71"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "086eec380f53edd47811b1c853cd1ff44d41c2df2a51474dfb4142d849d2d64c",
+              "candidate_bits_sha256": "086eec380f53edd47811b1c853cd1ff44d41c2df2a51474dfb4142d849d2d64c"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "4d2f4249ed6106091d97d68e1f7f301089fb3ef2595d152c329ffede9879be71",
+              "candidate_bits_sha256": "4d2f4249ed6106091d97d68e1f7f301089fb3ef2595d152c329ffede9879be71"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 3284992,
+              "elements": 3284992,
+              "max_abs_finite_error": 0.01566600799560547,
+              "finite_relative_L2": 0.0016593830036677666,
+              "finite_reference_L2": 2318.840931658786,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 3284992,
+              "elements": 3284992,
+              "max_abs_finite_error": 0.01566600799560547,
+              "finite_relative_L2": 0.0016593833484380507,
+              "finite_reference_L2": 2318.840931658786,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 3284992,
+              "elements": 3284992,
+              "max_abs_finite_error": 0.01566600799560547,
+              "finite_relative_L2": 0.0016593830036677666,
+              "finite_reference_L2": 2318.840931658786,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 3284992,
+              "elements": 3284992,
+              "max_abs_finite_error": 0.01566600799560547,
+              "finite_relative_L2": 0.0016593833484380507,
+              "finite_reference_L2": 2318.840931658786,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              512,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              512,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 512,
+        "pattern": "cancellation",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "eb3f2302ef0135a8cc883c81f061f291bcea20fab0b46ee57c05e18b2ae9efec",
+          "candidate_bits_sha256": "eb3f2302ef0135a8cc883c81f061f291bcea20fab0b46ee57c05e18b2ae9efec"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "2af2d396f3f24a2b7c0db5a6b102aaa14f5e0ab1a84a523b70d3095db29fa644",
+          "candidate_bits_sha256": "2af2d396f3f24a2b7c0db5a6b102aaa14f5e0ab1a84a523b70d3095db29fa644"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 36224,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "086918d2959a672db620a7750ae2b14910f415c883cd33140da12c961b1b1d66",
+            "candidate_bits_sha256": "e5b1cd91370718099445633459d6348633ea62934fe7e5480e19228a27e9c2cc"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 36224,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "086918d2959a672db620a7750ae2b14910f415c883cd33140da12c961b1b1d66",
+            "candidate_bits_sha256": "e5b1cd91370718099445633459d6348633ea62934fe7e5480e19228a27e9c2cc"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "086918d2959a672db620a7750ae2b14910f415c883cd33140da12c961b1b1d66",
+              "candidate_bits_sha256": "086918d2959a672db620a7750ae2b14910f415c883cd33140da12c961b1b1d66"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "e5b1cd91370718099445633459d6348633ea62934fe7e5480e19228a27e9c2cc",
+              "candidate_bits_sha256": "e5b1cd91370718099445633459d6348633ea62934fe7e5480e19228a27e9c2cc"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 3284992,
+              "elements": 3284992,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 6.17956317887517e-06,
+              "finite_reference_L2": 36.548498835628465,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 3284992,
+              "elements": 3284992,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 8.077748934208518e-06,
+              "finite_reference_L2": 36.548498835628465,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 3284992,
+              "elements": 3284992,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 6.17956317887517e-06,
+              "finite_reference_L2": 36.548498835628465,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 3284992,
+              "elements": 3284992,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 8.077748934208518e-06,
+              "finite_reference_L2": 36.548498835628465,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              512,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              512,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 512,
+        "pattern": "signedzero_nonfinite",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 1,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "5874875bdd5de5788d38a47cdba5e07cddb574a4c0f49159a67b1b9515186521",
+          "candidate_bits_sha256": "5874875bdd5de5788d38a47cdba5e07cddb574a4c0f49159a67b1b9515186521"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 1,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "7caeafa3a1e698bc6a9672a6e4fe59ff8e30ee6a8a1234173c13b4682ee4792e",
+          "candidate_bits_sha256": "7caeafa3a1e698bc6a9672a6e4fe59ff8e30ee6a8a1234173c13b4682ee4792e"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 8732,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 6927,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "5196ee41becfe1e3a250c59bb1a996256d9867dcd65a43d94d1a984a55002ea0",
+            "candidate_bits_sha256": "f425c7846ec99705ff70c9117143da61f989f3d14c1ec0dc77a131c6d71c3297"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 8732,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 6927,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "5196ee41becfe1e3a250c59bb1a996256d9867dcd65a43d94d1a984a55002ea0",
+            "candidate_bits_sha256": "f425c7846ec99705ff70c9117143da61f989f3d14c1ec0dc77a131c6d71c3297"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 6927,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "5196ee41becfe1e3a250c59bb1a996256d9867dcd65a43d94d1a984a55002ea0",
+              "candidate_bits_sha256": "5196ee41becfe1e3a250c59bb1a996256d9867dcd65a43d94d1a984a55002ea0"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 6927,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "f425c7846ec99705ff70c9117143da61f989f3d14c1ec0dc77a131c6d71c3297",
+              "candidate_bits_sha256": "f425c7846ec99705ff70c9117143da61f989f3d14c1ec0dc77a131c6d71c3297"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 3271650,
+              "elements": 3284992,
+              "max_abs_finite_error": 0.015666484832763672,
+              "finite_relative_L2": 0.0016588809881634217,
+              "finite_reference_L2": 2306.32494888923,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 3271650,
+              "elements": 3284992,
+              "max_abs_finite_error": 0.015664100646972656,
+              "finite_relative_L2": 0.001658881251875535,
+              "finite_reference_L2": 2306.32494888923,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 3271650,
+              "elements": 3284992,
+              "max_abs_finite_error": 0.015666484832763672,
+              "finite_relative_L2": 0.0016588809881634217,
+              "finite_reference_L2": 2306.32494888923,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 3271650,
+              "elements": 3284992,
+              "max_abs_finite_error": 0.015664100646972656,
+              "finite_relative_L2": 0.001658881251875535,
+              "finite_reference_L2": 2306.32494888923,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              512,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              512,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 1024,
+        "pattern": "random",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "54f6bf29f94ad316fc37dc16b2c5ac593e099aad89ab59c85c94e637d350df5c",
+          "candidate_bits_sha256": "54f6bf29f94ad316fc37dc16b2c5ac593e099aad89ab59c85c94e637d350df5c"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "126bb168faa8c60fecd9d48c0041467da1c45d2ece6d689e8fffa35dfcdf8ecc",
+          "candidate_bits_sha256": "126bb168faa8c60fecd9d48c0041467da1c45d2ece6d689e8fffa35dfcdf8ecc"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 17816,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "49d4feb270c4c24e9a6585da17c491c81bd433c7712e569240889a6f0d294612",
+            "candidate_bits_sha256": "5b14e4f04d498530232f07b7cc00eca260a01718d091a0636272a9020d8096bd"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 17816,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "49d4feb270c4c24e9a6585da17c491c81bd433c7712e569240889a6f0d294612",
+            "candidate_bits_sha256": "5b14e4f04d498530232f07b7cc00eca260a01718d091a0636272a9020d8096bd"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "49d4feb270c4c24e9a6585da17c491c81bd433c7712e569240889a6f0d294612",
+              "candidate_bits_sha256": "49d4feb270c4c24e9a6585da17c491c81bd433c7712e569240889a6f0d294612"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "5b14e4f04d498530232f07b7cc00eca260a01718d091a0636272a9020d8096bd",
+              "candidate_bits_sha256": "5b14e4f04d498530232f07b7cc00eca260a01718d091a0636272a9020d8096bd"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 6569984,
+              "elements": 6569984,
+              "max_abs_finite_error": 0.015652179718017578,
+              "finite_relative_L2": 0.0016590772675303355,
+              "finite_reference_L2": 3280.761988900977,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 6569984,
+              "elements": 6569984,
+              "max_abs_finite_error": 0.015652179718017578,
+              "finite_relative_L2": 0.0016590773638342565,
+              "finite_reference_L2": 3280.761988900977,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 6569984,
+              "elements": 6569984,
+              "max_abs_finite_error": 0.015652179718017578,
+              "finite_relative_L2": 0.0016590772675303355,
+              "finite_reference_L2": 3280.761988900977,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 6569984,
+              "elements": 6569984,
+              "max_abs_finite_error": 0.015652179718017578,
+              "finite_relative_L2": 0.0016590773638342565,
+              "finite_reference_L2": 3280.761988900977,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              1024,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              1024,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 1024,
+        "pattern": "cancellation",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "8e593b83128fe2a06de31f172aaba7cba60ba116eac366a9a9c2918892c8f034",
+          "candidate_bits_sha256": "8e593b83128fe2a06de31f172aaba7cba60ba116eac366a9a9c2918892c8f034"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "d7fccb50c8220bb0148efda419c3d26138424a3fe59409c81a9e49b98681b01a",
+          "candidate_bits_sha256": "d7fccb50c8220bb0148efda419c3d26138424a3fe59409c81a9e49b98681b01a"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 96384,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "c96c8b45401db0b74f6a7b68c9388dd6a29766654c84f17cb3317542a80f892d",
+            "candidate_bits_sha256": "3c8040d069110a05cf60dc7c5b1878cdd72b2aa9f66c0b74ae68f2e3c2d00d40"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 96384,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "c96c8b45401db0b74f6a7b68c9388dd6a29766654c84f17cb3317542a80f892d",
+            "candidate_bits_sha256": "3c8040d069110a05cf60dc7c5b1878cdd72b2aa9f66c0b74ae68f2e3c2d00d40"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "c96c8b45401db0b74f6a7b68c9388dd6a29766654c84f17cb3317542a80f892d",
+              "candidate_bits_sha256": "c96c8b45401db0b74f6a7b68c9388dd6a29766654c84f17cb3317542a80f892d"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 0,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "3c8040d069110a05cf60dc7c5b1878cdd72b2aa9f66c0b74ae68f2e3c2d00d40",
+              "candidate_bits_sha256": "3c8040d069110a05cf60dc7c5b1878cdd72b2aa9f66c0b74ae68f2e3c2d00d40"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 6569984,
+              "elements": 6569984,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 5.073714756077469e-06,
+              "finite_reference_L2": 50.515613989940334,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 6569984,
+              "elements": 6569984,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 9.429410421350147e-06,
+              "finite_reference_L2": 50.515613989940334,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 6569984,
+              "elements": 6569984,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 5.073714756077469e-06,
+              "finite_reference_L2": 50.515613989940334,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 6569984,
+              "elements": 6569984,
+              "max_abs_finite_error": 1.9073486328125e-06,
+              "finite_relative_L2": 9.429410421350147e-06,
+              "finite_reference_L2": 50.515613989940334,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              1024,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              1024,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 1024,
+        "pattern": "signedzero_nonfinite",
+        "raw_weight_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 1,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "6224a398055a4b5595340bcab5a2325205d17286e1801b9d723cedd62562b986",
+          "candidate_bits_sha256": "6224a398055a4b5595340bcab5a2325205d17286e1801b9d723cedd62562b986"
+        },
+        "raw_input_bits": {
+          "accepted": true,
+          "bits_differing": 0,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 1,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "e6add1f9a095c9effc3f0bfc313f6aab247f61be08b985934fb9a6f4b8b936f4",
+          "candidate_bits_sha256": "e6add1f9a095c9effc3f0bfc313f6aab247f61be08b985934fb9a6f4b8b936f4"
+        },
+        "output_comparisons": {
+          "F_linear_cross_layout": {
+            "accepted": false,
+            "bits_differing": 17632,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 7439,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "fc9cda3a7a41ecb2f8c441e57d6dcc0929f4ef88fb9db1c46d098bd298687899",
+            "candidate_bits_sha256": "85856d0b8dae7902506588d7ac389978ce76caeda74ddab4a7aa842e18a5049f"
+          },
+          "mm_out_cross_layout": {
+            "accepted": false,
+            "bits_differing": 17632,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 7439,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "fc9cda3a7a41ecb2f8c441e57d6dcc0929f4ef88fb9db1c46d098bd298687899",
+            "candidate_bits_sha256": "85856d0b8dae7902506588d7ac389978ce76caeda74ddab4a7aa842e18a5049f"
+          },
+          "mm_out_vs_F_linear": [
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 7439,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "fc9cda3a7a41ecb2f8c441e57d6dcc0929f4ef88fb9db1c46d098bd298687899",
+              "candidate_bits_sha256": "fc9cda3a7a41ecb2f8c441e57d6dcc0929f4ef88fb9db1c46d098bd298687899"
+            },
+            {
+              "accepted": true,
+              "bits_differing": 0,
+              "nan_positions_exact": true,
+              "nan_payload_differing": 0,
+              "nan_count": 7439,
+              "signed_zeros_exact": true,
+              "original_bits_sha256": "85856d0b8dae7902506588d7ac389978ce76caeda74ddab4a7aa842e18a5049f",
+              "candidate_bits_sha256": "85856d0b8dae7902506588d7ac389978ce76caeda74ddab4a7aa842e18a5049f"
+            }
+          ]
+        },
+        "FP32_reference_errors": {
+          "F_linear": [
+            {
+              "common_finite_elements": 6556130,
+              "elements": 6569984,
+              "max_abs_finite_error": 0.015676498413085938,
+              "finite_relative_L2": 0.0016596187036333936,
+              "finite_reference_L2": 3263.1931777588416,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 6556130,
+              "elements": 6569984,
+              "max_abs_finite_error": 0.015660762786865234,
+              "finite_relative_L2": 0.0016596187264102252,
+              "finite_reference_L2": 3263.1931777588416,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ],
+          "mm_out": [
+            {
+              "common_finite_elements": 6556130,
+              "elements": 6569984,
+              "max_abs_finite_error": 0.015676498413085938,
+              "finite_relative_L2": 0.0016596187036333936,
+              "finite_reference_L2": 3263.1931777588416,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            },
+            {
+              "common_finite_elements": 6556130,
+              "elements": 6569984,
+              "max_abs_finite_error": 0.015660762786865234,
+              "finite_relative_L2": 0.0016596187264102252,
+              "finite_reference_L2": 3263.1931777588416,
+              "nan_positions_exact": true,
+              "positive_inf_positions_exact": true,
+              "negative_inf_positions_exact": true,
+              "finite_only_metrics": true,
+              "reference_scope": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic"
+            }
+          ]
+        },
+        "canaries_exact": true,
+        "input_weight_bits_unchanged_after_calls": true,
+        "numerical_policy": "OUTPUT_DIFFERENCES_REPORTED_NO_TOLERANCE_PASS",
+        "dispatch": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              1024,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              1024,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 1,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      }
+    ],
+    "timings": [
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 32,
+        "call_count": 1,
+        "cache_mode": "warm",
+        "baseline_candidate_pairs_us": [
+          [
+            263.11200857162476,
+            254.11200523376465
+          ],
+          [
+            264.15199041366577,
+            237.99200356006622
+          ],
+          [
+            262.87201046943665,
+            251.35201215744019
+          ],
+          [
+            266.9509947299957,
+            237.83299326896667
+          ],
+          [
+            266.59199595451355,
+            252.31200456619263
+          ],
+          [
+            266.0309970378876,
+            237.83299326896667
+          ],
+          [
+            263.7920081615448,
+            251.63200497627258
+          ],
+          [
+            263.9920115470886,
+            237.59299516677856
+          ],
+          [
+            263.0319893360138,
+            252.3519992828369
+          ],
+          [
+            263.43199610710144,
+            239.5929992198944
+          ],
+          [
+            267.8320109844208,
+            255.67200779914856
+          ],
+          [
+            264.7919952869415,
+            242.19200015068054
+          ],
+          [
+            266.35098457336426,
+            253.9919912815094
+          ],
+          [
+            265.79201221466064,
+            240.11200666427612
+          ],
+          [
+            267.2309875488281,
+            252.27200984954834
+          ],
+          [
+            268.39199662208557,
+            239.6319955587387
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            263.95198702812195,
+            264.75098729133606
+          ],
+          [
+            264.8719847202301,
+            262.9910111427307
+          ],
+          [
+            270.4319953918457,
+            265.9910023212433
+          ],
+          [
+            264.0720009803772,
+            264.831006526947
+          ]
+        ],
+        "empty_event_control_us": [
+          2.79999990016222,
+          2.79999990016222,
+          2.839999971911311,
+          2.91999988257885
+        ],
+        "median_paired_delta_us": -18.779486417770386,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          1,
+          1
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 32,
+        "call_count": 4,
+        "cache_mode": "warm",
+        "baseline_candidate_pairs_us": [
+          [
+            1048.4470129013062,
+            965.8100008964539
+          ],
+          [
+            1052.6870489120483,
+            945.4500079154968
+          ],
+          [
+            1048.846960067749,
+            960.4899883270264
+          ],
+          [
+            1049.5679378509521,
+            943.211019039154
+          ],
+          [
+            1045.5280542373657,
+            960.2900147438049
+          ],
+          [
+            1046.4869737625122,
+            950.5299925804138
+          ],
+          [
+            1047.4870204925537,
+            961.5299701690674
+          ],
+          [
+            1049.7280359268188,
+            948.6910104751587
+          ],
+          [
+            1045.8879470825195,
+            961.4909887313843
+          ],
+          [
+            1048.1669902801514,
+            948.4109878540039
+          ],
+          [
+            1041.8070554733276,
+            960.1709842681885
+          ],
+          [
+            1050.1680374145508,
+            948.8109946250916
+          ],
+          [
+            1051.2479543685913,
+            960.0110054016113
+          ],
+          [
+            1047.9270219802856,
+            948.1710195541382
+          ],
+          [
+            1044.4469451904297,
+            955.2500247955322
+          ],
+          [
+            1052.1680116653442,
+            948.0109810829163
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            1045.5280542373657,
+            1047.366976737976
+          ],
+          [
+            1046.167016029358,
+            1040.1270389556885
+          ],
+          [
+            1047.767996788025,
+            1042.3680543899536
+          ],
+          [
+            1039.9669408798218,
+            1046.2080240249634
+          ]
+        ],
+        "empty_event_control_us": [
+          2.839999971911311,
+          2.959999954327941,
+          2.79999990016222,
+          2.959999954327941
+        ],
+        "median_paired_delta_us": -93.59696507453918,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          4,
+          4
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 32,
+        "call_count": 1,
+        "cache_mode": "flushed256MiB",
+        "baseline_candidate_pairs_us": [
+          [
+            261.352002620697,
+            247.0729947090149
+          ],
+          [
+            266.7919993400574,
+            246.63199484348297
+          ],
+          [
+            264.67201113700867,
+            246.91200256347656
+          ],
+          [
+            266.83101058006287,
+            249.91299211978912
+          ],
+          [
+            269.27199959754944,
+            248.47300350666046
+          ],
+          [
+            264.15199041366577,
+            247.91200459003448
+          ],
+          [
+            267.2719955444336,
+            247.55199253559113
+          ],
+          [
+            265.5920088291168,
+            248.71300160884857
+          ],
+          [
+            262.03200221061707,
+            246.7920035123825
+          ],
+          [
+            264.23200964927673,
+            247.71200120449066
+          ],
+          [
+            261.87199354171753,
+            248.6719936132431
+          ],
+          [
+            268.9119875431061,
+            246.99199199676514
+          ],
+          [
+            263.8719975948334,
+            248.23199212551117
+          ],
+          [
+            265.7899856567383,
+            247.19199538230896
+          ],
+          [
+            268.3520019054413,
+            247.95299768447876
+          ],
+          [
+            265.1520073413849,
+            247.5530058145523
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            266.11199975013733,
+            265.9910023212433
+          ],
+          [
+            266.83199405670166,
+            266.7919993400574
+          ],
+          [
+            261.51201128959656,
+            261.2319886684418
+          ],
+          [
+            261.9920074939728,
+            262.59198784828186
+          ]
+        ],
+        "empty_event_control_us": [
+          2.7600000612437725,
+          2.959999954327941,
+          2.7600000612437725,
+          2.91999988257885
+        ],
+        "median_paired_delta_us": -17.25850999355316,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          1,
+          1
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 32,
+        "call_count": 4,
+        "cache_mode": "flushed256MiB",
+        "baseline_candidate_pairs_us": [
+          [
+            1045.248031616211,
+            954.4910192489624
+          ],
+          [
+            1049.1679906845093,
+            956.4899802207947
+          ],
+          [
+            1056.7669868469238,
+            957.7699899673462
+          ],
+          [
+            1042.6080226898193,
+            955.9310078620911
+          ],
+          [
+            1045.8070039749146,
+            956.2100172042847
+          ],
+          [
+            1055.408000946045,
+            957.2499990463257
+          ],
+          [
+            1062.2869729995728,
+            970.9299802780151
+          ],
+          [
+            1053.48801612854,
+            971.809983253479
+          ],
+          [
+            1041.7660474777222,
+            974.810004234314
+          ],
+          [
+            1055.3679466247559,
+            965.5299782752991
+          ],
+          [
+            1043.9670085906982,
+            962.1300101280212
+          ],
+          [
+            1045.287013053894,
+            962.2499942779541
+          ],
+          [
+            1047.9270219802856,
+            955.1299810409546
+          ],
+          [
+            1049.1670370101929,
+            954.6499848365784
+          ],
+          [
+            1044.2479848861694,
+            958.329975605011
+          ],
+          [
+            1040.7270193099976,
+            961.8899822235107
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            1050.8869886398315,
+            1048.1669902801514
+          ],
+          [
+            1058.887004852295,
+            1041.7269468307495
+          ],
+          [
+            1049.1269826889038,
+            1041.7269468307495
+          ],
+          [
+            1048.6470460891724,
+            1053.0070066452026
+          ]
+        ],
+        "empty_event_control_us": [
+          2.839999971911311,
+          2.839999971911311,
+          2.79999990016222,
+          2.8800000436604023
+        ],
+        "median_paired_delta_us": -89.71747756004333,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          4,
+          4
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 128,
+        "call_count": 1,
+        "cache_mode": "warm",
+        "baseline_candidate_pairs_us": [
+          [
+            350.9089946746826,
+            366.6290044784546
+          ],
+          [
+            344.90901231765747,
+            354.4690012931824
+          ],
+          [
+            344.90901231765747,
+            368.06800961494446
+          ],
+          [
+            344.309002161026,
+            354.9489974975586
+          ],
+          [
+            340.5900001525879,
+            365.3090000152588
+          ],
+          [
+            348.9089906215668,
+            357.46899247169495
+          ],
+          [
+            354.22900319099426,
+            366.50800704956055
+          ],
+          [
+            344.870001077652,
+            358.74900221824646
+          ],
+          [
+            340.8699929714203,
+            366.22798442840576
+          ],
+          [
+            343.70899200439453,
+            355.9489846229553
+          ],
+          [
+            351.9890010356903,
+            365.5489981174469
+          ],
+          [
+            347.9900062084198,
+            356.0290038585663
+          ],
+          [
+            346.4300036430359,
+            366.18900299072266
+          ],
+          [
+            349.46998953819275,
+            356.86901211738586
+          ],
+          [
+            352.34901309013367,
+            362.3090088367462
+          ],
+          [
+            341.26898646354675,
+            355.989009141922
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            346.02901339530945,
+            345.6290066242218
+          ],
+          [
+            347.06899523735046,
+            354.9489974975586
+          ],
+          [
+            350.86899995803833,
+            339.4300043582916
+          ],
+          [
+            348.5090136528015,
+            346.58899903297424
+          ]
+        ],
+        "empty_event_control_us": [
+          2.7600000612437725,
+          2.7600000612437725,
+          3.000000026077032,
+          3.0799999367445707
+        ],
+        "median_paired_delta_us": 12.919500470161438,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          1,
+          1
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 128,
+        "call_count": 4,
+        "cache_mode": "warm",
+        "baseline_candidate_pairs_us": [
+          [
+            1390.036940574646,
+            1431.434988975525
+          ],
+          [
+            1385.4769468307495,
+            1413.6359691619873
+          ],
+          [
+            1392.7170038223267,
+            1425.6759881973267
+          ],
+          [
+            1387.3169422149658,
+            1417.475938796997
+          ],
+          [
+            1382.836937904358,
+            1426.7549514770508
+          ],
+          [
+            1400.277018547058,
+            1423.3959913253784
+          ],
+          [
+            1387.1170282363892,
+            1430.7559728622437
+          ],
+          [
+            1390.076994895935,
+            1415.7559871673584
+          ],
+          [
+            1403.4769535064697,
+            1443.5549974441528
+          ],
+          [
+            1394.556999206543,
+            1420.3150272369385
+          ],
+          [
+            1388.996958732605,
+            1430.675983428955
+          ],
+          [
+            1390.516996383667,
+            1414.7160053253174
+          ],
+          [
+            1373.9570379257202,
+            1432.7160120010376
+          ],
+          [
+            1398.3160257339478,
+            1417.1559810638428
+          ],
+          [
+            1381.3170194625854,
+            1436.1950159072876
+          ],
+          [
+            1384.1569423675537,
+            1422.7960109710693
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            1376.5980005264282,
+            1374.9569654464722
+          ],
+          [
+            1371.5569972991943,
+            1364.7979497909546
+          ],
+          [
+            1381.796956062317,
+            1380.1169395446777
+          ],
+          [
+            1379.5570135116577,
+            1382.3570013046265
+          ]
+        ],
+        "empty_event_control_us": [
+          2.839999971911311,
+          2.839999971911311,
+          2.919000107795,
+          2.79999990016222
+        ],
+        "median_paired_delta_us": 35.79902648925781,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          4,
+          4
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 128,
+        "call_count": 1,
+        "cache_mode": "flushed256MiB",
+        "baseline_candidate_pairs_us": [
+          [
+            353.9089858531952,
+            363.988995552063
+          ],
+          [
+            345.1490104198456,
+            362.9089891910553
+          ],
+          [
+            348.5479950904846,
+            363.9490008354187
+          ],
+          [
+            350.54901242256165,
+            361.2689971923828
+          ],
+          [
+            350.58900713920593,
+            363.34800720214844
+          ],
+          [
+            352.0689904689789,
+            361.5880012512207
+          ],
+          [
+            348.46898913383484,
+            364.86899852752686
+          ],
+          [
+            349.0700125694275,
+            361.2689971923828
+          ],
+          [
+            351.9890010356903,
+            362.1880114078522
+          ],
+          [
+            355.6689918041229,
+            358.9879870414734
+          ],
+          [
+            344.5889949798584,
+            362.3889982700348
+          ],
+          [
+            344.5090055465698,
+            364.7489845752716
+          ],
+          [
+            353.6289930343628,
+            371.9489872455597
+          ],
+          [
+            355.989009141922,
+            360.709011554718
+          ],
+          [
+            349.46900606155396,
+            365.18800258636475
+          ],
+          [
+            355.228990316391,
+            360.2690100669861
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            358.5889935493469,
+            358.5889935493469
+          ],
+          [
+            350.4289984703064,
+            355.10900616645813
+          ],
+          [
+            354.9889922142029,
+            352.5890111923218
+          ],
+          [
+            352.0689904689789,
+            350.4289984703064
+          ]
+        ],
+        "empty_event_control_us": [
+          2.91999988257885,
+          2.7600000612437725,
+          2.8800000436604023,
+          2.839999971911311
+        ],
+        "median_paired_delta_us": 12.478992342948914,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          1,
+          1
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 128,
+        "call_count": 4,
+        "cache_mode": "flushed256MiB",
+        "baseline_candidate_pairs_us": [
+          [
+            1397.1550464630127,
+            1431.9159984588623
+          ],
+          [
+            1386.3970041275024,
+            1419.1559553146362
+          ],
+          [
+            1387.6370191574097,
+            1420.1959371566772
+          ],
+          [
+            1367.5979375839233,
+            1412.9559993743896
+          ],
+          [
+            1389.0769481658936,
+            1420.7960367202759
+          ],
+          [
+            1392.3970460891724,
+            1419.7560548782349
+          ],
+          [
+            1381.9570541381836,
+            1427.2760152816772
+          ],
+          [
+            1382.5570344924927,
+            1419.2359447479248
+          ],
+          [
+            1395.635962486267,
+            1415.9959554672241
+          ],
+          [
+            1381.1169862747192,
+            1414.2760038375854
+          ],
+          [
+            1392.8769826889038,
+            1423.3150482177734
+          ],
+          [
+            1396.4359760284424,
+            1429.7549724578857
+          ],
+          [
+            1374.4380474090576,
+            1423.6760139465332
+          ],
+          [
+            1401.6770124435425,
+            1419.6360111236572
+          ],
+          [
+            1386.5569829940796,
+            1425.6349802017212
+          ],
+          [
+            1403.156042098999,
+            1427.2749423980713
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            1384.3170404434204,
+            1385.6769800186157
+          ],
+          [
+            1388.6770009994507,
+            1382.277011871338
+          ],
+          [
+            1381.837010383606,
+            1381.518006324768
+          ],
+          [
+            1374.3970394134521,
+            1385.9570026397705
+          ]
+        ],
+        "empty_event_control_us": [
+          2.959999954327941,
+          2.7600000612437725,
+          2.8800000436604023,
+          2.759000053629279
+        ],
+        "median_paired_delta_us": 32.958984375,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          4,
+          4
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 512,
+        "call_count": 1,
+        "cache_mode": "warm",
+        "baseline_candidate_pairs_us": [
+          [
+            862.3319864273071,
+            664.0989780426025
+          ],
+          [
+            870.0129985809326,
+            646.6599702835083
+          ],
+          [
+            851.173996925354,
+            656.5799713134766
+          ],
+          [
+            882.5730085372925,
+            648.1789946556091
+          ],
+          [
+            882.0130228996277,
+            653.5390019416809
+          ],
+          [
+            921.0109710693359,
+            664.4589900970459
+          ],
+          [
+            887.4920010566711,
+            670.6990003585815
+          ],
+          [
+            950.8100152015686,
+            642.8999900817871
+          ],
+          [
+            884.0919733047485,
+            655.938982963562
+          ],
+          [
+            815.654993057251,
+            648.6200094223022
+          ],
+          [
+            868.573009967804,
+            654.699981212616
+          ],
+          [
+            848.3729958534241,
+            646.3000178337097
+          ],
+          [
+            876.492977142334,
+            660.6199741363525
+          ],
+          [
+            925.8509874343872,
+            654.8200249671936
+          ],
+          [
+            924.7310161590576,
+            662.8990173339844
+          ],
+          [
+            895.4520225524902,
+            649.7390270233154
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            747.9770183563232,
+            880.1730275154114
+          ],
+          [
+            870.4130053520203,
+            811.2940192222595
+          ],
+          [
+            859.8129749298096,
+            919.090986251831
+          ],
+          [
+            867.372989654541,
+            905.3720235824585
+          ]
+        ],
+        "empty_event_control_us": [
+          2.91999988257885,
+          2.8800000436604023,
+          2.91999988257885,
+          2.959999954327941
+        ],
+        "median_paired_delta_us": -225.75300931930542,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          1,
+          1
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 512,
+        "call_count": 4,
+        "cache_mode": "warm",
+        "baseline_candidate_pairs_us": [
+          [
+            3329.0159702301025,
+            2597.759008407593
+          ],
+          [
+            3460.452079772949,
+            2615.1580810546875
+          ],
+          [
+            3461.772918701172,
+            2605.7190895080566
+          ],
+          [
+            3422.0941066741943,
+            2660.037040710449
+          ],
+          [
+            3481.1320304870605,
+            2623.8389015197754
+          ],
+          [
+            3358.6559295654297,
+            2667.996883392334
+          ],
+          [
+            3407.2539806365967,
+            2652.15802192688
+          ],
+          [
+            3489.6910190582275,
+            2707.6358795166016
+          ],
+          [
+            3487.1718883514404,
+            2645.07794380188
+          ],
+          [
+            3637.4869346618652,
+            2709.3560695648193
+          ],
+          [
+            3526.1309146881104,
+            2599.2789268493652
+          ],
+          [
+            3406.7740440368652,
+            2651.5181064605713
+          ],
+          [
+            3506.330966949463,
+            2646.437883377075
+          ],
+          [
+            3338.376045227051,
+            2689.516067504883
+          ],
+          [
+            3469.412088394165,
+            2631.519079208374
+          ],
+          [
+            3307.65700340271,
+            2694.5159435272217
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            3363.7359142303467,
+            3463.6120796203613
+          ],
+          [
+            3353.7349700927734,
+            3402.293920516968
+          ],
+          [
+            3418.5330867767334,
+            3361.3760471343994
+          ],
+          [
+            3484.891891479492,
+            3306.736946105957
+          ]
+        ],
+        "empty_event_control_us": [
+          2.91999988257885,
+          3.0799999367445707,
+          2.839999971911311,
+          2.919000107795
+        ],
+        "median_paired_delta_us": -809.9740743637085,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          4,
+          4
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 512,
+        "call_count": 1,
+        "cache_mode": "flushed256MiB",
+        "baseline_candidate_pairs_us": [
+          [
+            831.974983215332,
+            710.5780243873596
+          ],
+          [
+            834.854006767273,
+            715.857982635498
+          ],
+          [
+            925.4109859466553,
+            724.0980267524719
+          ],
+          [
+            923.130989074707,
+            684.6179962158203
+          ],
+          [
+            870.4530000686646,
+            728.4979820251465
+          ],
+          [
+            909.4120264053345,
+            702.6579976081848
+          ],
+          [
+            846.1329936981201,
+            705.6180238723755
+          ],
+          [
+            930.0519824028015,
+            700.8190155029297
+          ],
+          [
+            823.5340118408203,
+            713.1379842758179
+          ],
+          [
+            977.2499799728394,
+            698.3780264854431
+          ],
+          [
+            833.4140181541443,
+            699.0579962730408
+          ],
+          [
+            1012.4080181121826,
+            700.8579969406128
+          ],
+          [
+            926.3309836387634,
+            693.3389902114868
+          ],
+          [
+            990.4500246047974,
+            716.6979908943176
+          ],
+          [
+            879.6929717063904,
+            717.4180150032043
+          ],
+          [
+            907.2120189666748,
+            708.9380025863647
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            919.6509718894958,
+            926.6510009765625
+          ],
+          [
+            944.0510272979736,
+            832.5340151786804
+          ],
+          [
+            885.1730227470398,
+            873.1729984283447
+          ],
+          [
+            931.0110211372375,
+            835.8539938926697
+          ]
+        ],
+        "empty_event_control_us": [
+          2.7600000612437725,
+          2.91999988257885,
+          3.0799999367445707,
+          3.0400000978261232
+        ],
+        "median_paired_delta_us": -199.7934877872467,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          1,
+          1
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 512,
+        "call_count": 4,
+        "cache_mode": "flushed256MiB",
+        "baseline_candidate_pairs_us": [
+          [
+            3484.570026397705,
+            2640.3980255126953
+          ],
+          [
+            3592.2889709472656,
+            2658.1170558929443
+          ],
+          [
+            3419.2938804626465,
+            2627.918004989624
+          ],
+          [
+            3510.0510120391846,
+            2693.795919418335
+          ],
+          [
+            3477.3318767547607,
+            2692.836046218872
+          ],
+          [
+            3463.8118743896484,
+            2675.877094268799
+          ],
+          [
+            3570.0089931488037,
+            2649.677038192749
+          ],
+          [
+            3445.251941680908,
+            2626.678943634033
+          ],
+          [
+            3469.252109527588,
+            2661.797046661377
+          ],
+          [
+            3553.5690784454346,
+            2669.4369316101074
+          ],
+          [
+            3592.168092727661,
+            2659.1579914093018
+          ],
+          [
+            3495.5310821533203,
+            2648.31805229187
+          ],
+          [
+            3554.490089416504,
+            2647.037982940674
+          ],
+          [
+            3476.1319160461426,
+            2627.3579597473145
+          ],
+          [
+            3615.6868934631348,
+            2644.7179317474365
+          ],
+          [
+            3578.887939453125,
+            2669.7568893432617
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            3310.2569580078125,
+            3431.173086166382
+          ],
+          [
+            3453.2129764556885,
+            3436.453104019165
+          ],
+          [
+            3561.5298748016357,
+            3506.1309337615967
+          ],
+          [
+            3480.452060699463,
+            3406.9740772247314
+          ]
+        ],
+        "empty_event_control_us": [
+          2.839999971911311,
+          2.8800000436604023,
+          2.79999990016222,
+          2.839999971911311
+        ],
+        "median_paired_delta_us": -847.9934930801392,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          4,
+          4
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 1024,
+        "call_count": 1,
+        "cache_mode": "warm",
+        "baseline_candidate_pairs_us": [
+          [
+            1498.1520175933838,
+            1574.550986289978
+          ],
+          [
+            1537.8329753875732,
+            1246.2810277938843
+          ],
+          [
+            1773.7849950790405,
+            1418.436050415039
+          ],
+          [
+            1562.6310110092163,
+            1270.1599597930908
+          ],
+          [
+            1783.3839654922485,
+            1570.3109502792358
+          ],
+          [
+            1622.3490238189697,
+            1455.7149410247803
+          ],
+          [
+            1902.0609855651855,
+            1463.5950326919556
+          ],
+          [
+            1852.6220321655273,
+            1378.0380487442017
+          ],
+          [
+            1792.3439741134644,
+            1346.8780517578125
+          ],
+          [
+            1663.9479398727417,
+            1553.5520315170288
+          ],
+          [
+            1695.626974105835,
+            1344.7580337524414
+          ],
+          [
+            1594.0699577331543,
+            1607.4299812316895
+          ],
+          [
+            1814.0239715576172,
+            1659.5079898834229
+          ],
+          [
+            1559.0310096740723,
+            1340.5989408493042
+          ],
+          [
+            1536.1119508743286,
+            1611.0299825668335
+          ],
+          [
+            1734.5459461212158,
+            1465.595006942749
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            1695.626974105835,
+            1813.6630058288574
+          ],
+          [
+            1545.6719398498535,
+            1536.7120504379272
+          ],
+          [
+            1678.9480447769165,
+            1770.1849937438965
+          ],
+          [
+            1552.4719953536987,
+            1725.9060144424438
+          ]
+        ],
+        "empty_event_control_us": [
+          3.1999999191612005,
+          3.120000008493662,
+          3.000000026077032,
+          10.39899978786707
+        ],
+        "median_paired_delta_us": -243.69150400161743,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          1,
+          1
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 1024,
+        "call_count": 4,
+        "cache_mode": "warm",
+        "baseline_candidate_pairs_us": [
+          [
+            6652.352809906006,
+            5660.423755645752
+          ],
+          [
+            6525.836944580078,
+            6110.209941864014
+          ],
+          [
+            8889.843940734863,
+            5751.420974731445
+          ],
+          [
+            6951.144218444824,
+            6229.126930236816
+          ],
+          [
+            6683.073043823242,
+            6261.486053466797
+          ],
+          [
+            7051.580905914307,
+            5947.975158691406
+          ],
+          [
+            6767.230033874512,
+            5903.457164764404
+          ],
+          [
+            6726.430892944336,
+            6409.481048583984
+          ],
+          [
+            7269.413948059082,
+            6505.117893218994
+          ],
+          [
+            7358.130931854248,
+            6160.089015960693
+          ],
+          [
+            7337.491989135742,
+            5891.857147216797
+          ],
+          [
+            5309.315204620361,
+            6584.27619934082
+          ],
+          [
+            5237.476825714111,
+            4965.325832366943
+          ],
+          [
+            5378.952980041504,
+            5000.3252029418945
+          ],
+          [
+            5230.71813583374,
+            4980.365753173828
+          ],
+          [
+            5333.3940505981445,
+            4995.604991912842
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            5315.59419631958,
+            5216.517925262451
+          ],
+          [
+            5288.196086883545,
+            5312.954902648926
+          ],
+          [
+            5151.760101318359,
+            5227.237224578857
+          ],
+          [
+            5226.317882537842,
+            5285.476207733154
+          ]
+        ],
+        "empty_event_control_us": [
+          3.4799999557435513,
+          3.000000026077032,
+          2.959999954327941,
+          3.000000026077032
+        ],
+        "median_paired_delta_us": -571.8021392822266,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          4,
+          4
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 1024,
+        "call_count": 1,
+        "cache_mode": "flushed256MiB",
+        "baseline_candidate_pairs_us": [
+          [
+            1287.5189781188965,
+            1258.0009698867798
+          ],
+          [
+            1329.077959060669,
+            1239.4410371780396
+          ],
+          [
+            1252.681016921997,
+            1254.4410228729248
+          ],
+          [
+            1312.319040298462,
+            1248.481035232544
+          ],
+          [
+            1319.079041481018,
+            1200.801968574524
+          ],
+          [
+            1268.720030784607,
+            1258.3609819412231
+          ],
+          [
+            1293.4789657592773,
+            1227.4819612503052
+          ],
+          [
+            1333.6780071258545,
+            1271.0800170898438
+          ],
+          [
+            1405.1159620285034,
+            1193.9630508422852
+          ],
+          [
+            1332.3979377746582,
+            1249.2810487747192
+          ],
+          [
+            1297.5189685821533,
+            1193.9619779586792
+          ],
+          [
+            1300.3989458084106,
+            1263.8399600982666
+          ],
+          [
+            1300.639033317566,
+            1273.6409902572632
+          ],
+          [
+            1359.3180179595947,
+            1228.8010120391846
+          ],
+          [
+            1314.2390251159668,
+            1259.3610286712646
+          ],
+          [
+            1362.9570007324219,
+            1237.6810312271118
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            1245.2019453048706,
+            1320.2790021896362
+          ],
+          [
+            1298.6799478530884,
+            1361.3179922103882
+          ],
+          [
+            1250.8410215377808,
+            1334.3180418014526
+          ],
+          [
+            1357.6380014419556,
+            1331.8790197372437
+          ]
+        ],
+        "empty_event_control_us": [
+          2.838999964296818,
+          2.79999990016222,
+          2.91999988257885,
+          2.79999990016222
+        ],
+        "median_paired_delta_us": -64.91750478744507,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          1,
+          1
+        ],
+        "numerical_identity_is_not_asserted": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 1024,
+        "call_count": 4,
+        "cache_mode": "flushed256MiB",
+        "baseline_candidate_pairs_us": [
+          [
+            5280.955791473389,
+            4684.254169464111
+          ],
+          [
+            5149.479866027832,
+            4758.25309753418
+          ],
+          [
+            5237.037181854248,
+            4718.692779541016
+          ],
+          [
+            5141.68119430542,
+            4790.131092071533
+          ],
+          [
+            5200.038909912109,
+            4753.171920776367
+          ],
+          [
+            5230.796813964844,
+            4784.4109535217285
+          ],
+          [
+            5105.842113494873,
+            4821.8488693237305
+          ],
+          [
+            5244.997024536133,
+            4857.92875289917
+          ],
+          [
+            5149.160861968994,
+            4823.730945587158
+          ],
+          [
+            5198.078155517578,
+            4869.168758392334
+          ],
+          [
+            5184.558868408203,
+            4758.491992950439
+          ],
+          [
+            5211.238861083984,
+            4822.20983505249
+          ],
+          [
+            5096.002101898193,
+            4787.651062011719
+          ],
+          [
+            5229.036808013916,
+            4828.289985656738
+          ],
+          [
+            5190.918922424316,
+            4816.811084747314
+          ],
+          [
+            5179.558753967285,
+            4848.849773406982
+          ]
+        ],
+        "baseline_duplicate_pairs_us": [
+          [
+            5150.15983581543,
+            5245.037078857422
+          ],
+          [
+            5120.279788970947,
+            5171.518802642822
+          ],
+          [
+            5175.879001617432,
+            5127.161026000977
+          ],
+          [
+            5177.8388023376465,
+            5161.839962005615
+          ]
+        ],
+        "empty_event_control_us": [
+          3.0400000978261232,
+          2.91999988257885,
+          2.91999988257885,
+          2.8800000436604023
+        ],
+        "median_paired_delta_us": -388.0486488342285,
+        "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+        "empty_control_subtracted": false,
+        "per_replay_read_before_reuse": true,
+        "kernel_nodes": [
+          4,
+          4
+        ],
+        "numerical_identity_is_not_asserted": true
+      }
+    ],
+    "graph_controls": [
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 32,
+        "node_receipts": [
+          {
+            "node_count": 3,
+            "event_record_nodes": 2,
+            "kernel_nodes": 1,
+            "edges": 2,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 3,
+            "event_record_nodes": 2,
+            "kernel_nodes": 1,
+            "edges": 2,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 2,
+            "event_record_nodes": 2,
+            "kernel_nodes": 0,
+            "edges": 1,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 6,
+            "event_record_nodes": 2,
+            "kernel_nodes": 4,
+            "edges": 5,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 6,
+            "event_record_nodes": 2,
+            "kernel_nodes": 4,
+            "edges": 5,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          }
+        ],
+        "call_counts": [
+          1,
+          1,
+          0,
+          4,
+          4
+        ],
+        "pre_capture_us": [
+          11937.949180603027,
+          13980.924606323242,
+          1179.3930530548096,
+          1148.805022239685,
+          1160.5639457702637
+        ],
+        "first_replay_us": [
+          379.78801131248474,
+          268.0709958076477,
+          2.79999990016222,
+          1052.6069402694702,
+          959.8900079727173
+        ],
+        "zero_one_four_call_control_us": {
+          "single": [
+            262.7109885215759,
+            260.99199056625366,
+            263.75100016593933
+          ],
+          "empty": [
+            2.91999988257885,
+            2.79999990016222,
+            2.79999990016222
+          ],
+          "four": [
+            1041.0480499267578,
+            1040.5279397964478,
+            1046.6070175170898
+          ]
+        },
+        "output_freshness": [
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 262.7120018005371
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 253.51199507713318
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 1051.406979560852
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 968.6099886894226
+          }
+        ],
+        "changed_input_replay_checks": [
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "29d6152e454d4c304f799cba6fafcbe6547b15307d856a3079a27b6254a83b76",
+            "candidate_bits_sha256": "29d6152e454d4c304f799cba6fafcbe6547b15307d856a3079a27b6254a83b76"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "bbfe1287187bdd68b528314082377bd856d0c17c1c5696bc39ed709e6611ce90",
+            "candidate_bits_sha256": "bbfe1287187bdd68b528314082377bd856d0c17c1c5696bc39ed709e6611ce90"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "29d6152e454d4c304f799cba6fafcbe6547b15307d856a3079a27b6254a83b76",
+            "candidate_bits_sha256": "29d6152e454d4c304f799cba6fafcbe6547b15307d856a3079a27b6254a83b76"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "bbfe1287187bdd68b528314082377bd856d0c17c1c5696bc39ed709e6611ce90",
+            "candidate_bits_sha256": "bbfe1287187bdd68b528314082377bd856d0c17c1c5696bc39ed709e6611ce90"
+          }
+        ],
+        "output_snapshots_cloned_before_following_calls": true,
+        "cross_layout_output_bits": {
+          "accepted": false,
+          "bits_differing": 603,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "58e03a17e38f49e0cfcc3bdd15315e370fef79662e2b210569444d5bb2f94ef8",
+          "candidate_bits_sha256": "1a48f0a973b1ced4a58665225b23f7da75715300b3dc993cbc93212b3097a8a1"
+        },
+        "fixed_output_pointers_canaries_exact": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 128,
+        "node_receipts": [
+          {
+            "node_count": 3,
+            "event_record_nodes": 2,
+            "kernel_nodes": 1,
+            "edges": 2,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 3,
+            "event_record_nodes": 2,
+            "kernel_nodes": 1,
+            "edges": 2,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 2,
+            "event_record_nodes": 2,
+            "kernel_nodes": 0,
+            "edges": 1,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 6,
+            "event_record_nodes": 2,
+            "kernel_nodes": 4,
+            "edges": 5,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 6,
+            "event_record_nodes": 2,
+            "kernel_nodes": 4,
+            "edges": 5,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          }
+        ],
+        "call_counts": [
+          1,
+          1,
+          0,
+          4,
+          4
+        ],
+        "pre_capture_us": [
+          1216.4620161056519,
+          1306.4600229263306,
+          1269.881010055542,
+          1213.0529880523682,
+          1176.4839887619019
+        ],
+        "first_replay_us": [
+          362.7089858055115,
+          9201.004981994629,
+          2.9990000184625387,
+          1431.555986404419,
+          1434.5959424972534
+        ],
+        "zero_one_four_call_control_us": {
+          "single": [
+            351.62898898124695,
+            348.10900688171387,
+            356.5090000629425
+          ],
+          "empty": [
+            2.79999990016222,
+            2.7600000612437725,
+            2.7600000612437725
+          ],
+          "four": [
+            1388.6770009994507,
+            1392.596960067749,
+            1394.5159912109375
+          ]
+        },
+        "output_freshness": [
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 353.22898626327515
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 371.6279864311218
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 1397.9569673538208
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 1435.6340169906616
+          }
+        ],
+        "changed_input_replay_checks": [
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "06eb628d7c7d08d0a87454290cf43ce68dbf9af9db7760f5829e72e8ab22bb03",
+            "candidate_bits_sha256": "06eb628d7c7d08d0a87454290cf43ce68dbf9af9db7760f5829e72e8ab22bb03"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "dbbf64e5bcdfe1cef00bd5840d906a7739ad0cc2c4db631ef0fabb9a877bd0be",
+            "candidate_bits_sha256": "dbbf64e5bcdfe1cef00bd5840d906a7739ad0cc2c4db631ef0fabb9a877bd0be"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "06eb628d7c7d08d0a87454290cf43ce68dbf9af9db7760f5829e72e8ab22bb03",
+            "candidate_bits_sha256": "06eb628d7c7d08d0a87454290cf43ce68dbf9af9db7760f5829e72e8ab22bb03"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "dbbf64e5bcdfe1cef00bd5840d906a7739ad0cc2c4db631ef0fabb9a877bd0be",
+            "candidate_bits_sha256": "dbbf64e5bcdfe1cef00bd5840d906a7739ad0cc2c4db631ef0fabb9a877bd0be"
+          }
+        ],
+        "output_snapshots_cloned_before_following_calls": true,
+        "cross_layout_output_bits": {
+          "accepted": false,
+          "bits_differing": 2354,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "e5c5839f9d7435e886b69c70d0612d848289e2aff8aa2adfe3a235e37197a0a9",
+          "candidate_bits_sha256": "ce58c8d6cb632d7e3c89efc2050d500d29869d831c2cecdae9091729e88143f3"
+        },
+        "fixed_output_pointers_canaries_exact": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 512,
+        "node_receipts": [
+          {
+            "node_count": 3,
+            "event_record_nodes": 2,
+            "kernel_nodes": 1,
+            "edges": 2,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 3,
+            "event_record_nodes": 2,
+            "kernel_nodes": 1,
+            "edges": 2,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 2,
+            "event_record_nodes": 2,
+            "kernel_nodes": 0,
+            "edges": 1,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 6,
+            "event_record_nodes": 2,
+            "kernel_nodes": 4,
+            "edges": 5,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 6,
+            "event_record_nodes": 2,
+            "kernel_nodes": 4,
+            "edges": 5,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          }
+        ],
+        "call_counts": [
+          1,
+          1,
+          0,
+          4,
+          4
+        ],
+        "pre_capture_us": [
+          18018.579483032227,
+          1270.5110311508179,
+          1190.3029680252075,
+          1147.0849514007568,
+          1167.963981628418
+        ],
+        "first_replay_us": [
+          987.0499968528748,
+          709.8580002784729,
+          2.79999990016222,
+          3470.6530570983887,
+          2679.5969009399414
+        ],
+        "zero_one_four_call_control_us": {
+          "single": [
+            869.1319823265076,
+            852.2130250930786,
+            890.4119729995728
+          ],
+          "empty": [
+            4.279999993741512,
+            2.91999988257885,
+            3.1999999191612005
+          ],
+          "four": [
+            3431.173086166382,
+            3559.9288940429688,
+            3455.411911010742
+          ]
+        },
+        "output_freshness": [
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 877.1330118179321
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 657.4580073356628
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 3574.4481086730957
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 2603.9578914642334
+          }
+        ],
+        "changed_input_replay_checks": [
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "72f1fcf9ad297f200bb319eece9335339004d0166f0599c9a8fc471df94dff1a",
+            "candidate_bits_sha256": "72f1fcf9ad297f200bb319eece9335339004d0166f0599c9a8fc471df94dff1a"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "a512428aabe28c4bf6fdd422945795a331638ac047ec484be1bef4a8e306205c",
+            "candidate_bits_sha256": "a512428aabe28c4bf6fdd422945795a331638ac047ec484be1bef4a8e306205c"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "72f1fcf9ad297f200bb319eece9335339004d0166f0599c9a8fc471df94dff1a",
+            "candidate_bits_sha256": "72f1fcf9ad297f200bb319eece9335339004d0166f0599c9a8fc471df94dff1a"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "a512428aabe28c4bf6fdd422945795a331638ac047ec484be1bef4a8e306205c",
+            "candidate_bits_sha256": "a512428aabe28c4bf6fdd422945795a331638ac047ec484be1bef4a8e306205c"
+          }
+        ],
+        "output_snapshots_cloned_before_following_calls": true,
+        "cross_layout_output_bits": {
+          "accepted": false,
+          "bits_differing": 8925,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "8ba9e9a467c4b2813933ab00c228bd3b4772add1cc2e35d00a17a67b810de49c",
+          "candidate_bits_sha256": "2ffee830496451cca0f7bbe7cbc9b1cbc438e796c1627cc026e3f05dc5c65bb8"
+        },
+        "fixed_output_pointers_canaries_exact": true
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 1024,
+        "node_receipts": [
+          {
+            "node_count": 3,
+            "event_record_nodes": 2,
+            "kernel_nodes": 1,
+            "edges": 2,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 3,
+            "event_record_nodes": 2,
+            "kernel_nodes": 1,
+            "edges": 2,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 2,
+            "event_record_nodes": 2,
+            "kernel_nodes": 0,
+            "edges": 1,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 6,
+            "event_record_nodes": 2,
+            "kernel_nodes": 4,
+            "edges": 5,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          },
+          {
+            "node_count": 6,
+            "event_record_nodes": 2,
+            "kernel_nodes": 4,
+            "edges": 5,
+            "retained_event_handles_match": true,
+            "linear_event_kernel_event_chain": true
+          }
+        ],
+        "call_counts": [
+          1,
+          1,
+          0,
+          4,
+          4
+        ],
+        "pre_capture_us": [
+          1332.9390287399292,
+          1261.4409923553467,
+          1222.5019931793213,
+          1193.953037261963,
+          1231.721043586731
+        ],
+        "first_replay_us": [
+          5401.472091674805,
+          1267.920970916748,
+          2.8800000436604023,
+          5237.556934356689,
+          4700.334072113037
+        ],
+        "zero_one_four_call_control_us": {
+          "single": [
+            1299.5179891586304,
+            1266.240954399109,
+            1269.8800563812256
+          ],
+          "empty": [
+            4.559999797493219,
+            3.000000026077032,
+            2.839999971911311
+          ],
+          "four": [
+            5150.599956512451,
+            5250.076770782471,
+            5256.676197052002
+          ]
+        },
+        "output_freshness": [
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 1456.6750526428223
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 1223.8810062408447
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 5094.359874725342
+          },
+          {
+            "output_sentinel_overwritten": true,
+            "output_bits_exact": true,
+            "elapsed_us": 4682.413101196289
+          }
+        ],
+        "changed_input_replay_checks": [
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "ffc8506e717a22f13c06d6953361ebbff9c7e843beedd19f1d46f7e2f9a777c1",
+            "candidate_bits_sha256": "ffc8506e717a22f13c06d6953361ebbff9c7e843beedd19f1d46f7e2f9a777c1"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "a5a3aeddc6bae30df45ce6172864c3672516e3bce2585a199cf3f3b3d7cc6e50",
+            "candidate_bits_sha256": "a5a3aeddc6bae30df45ce6172864c3672516e3bce2585a199cf3f3b3d7cc6e50"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "ffc8506e717a22f13c06d6953361ebbff9c7e843beedd19f1d46f7e2f9a777c1",
+            "candidate_bits_sha256": "ffc8506e717a22f13c06d6953361ebbff9c7e843beedd19f1d46f7e2f9a777c1"
+          },
+          {
+            "accepted": true,
+            "bits_differing": 0,
+            "nan_positions_exact": true,
+            "nan_payload_differing": 0,
+            "nan_count": 0,
+            "signed_zeros_exact": true,
+            "original_bits_sha256": "a5a3aeddc6bae30df45ce6172864c3672516e3bce2585a199cf3f3b3d7cc6e50",
+            "candidate_bits_sha256": "a5a3aeddc6bae30df45ce6172864c3672516e3bce2585a199cf3f3b3d7cc6e50"
+          }
+        ],
+        "output_snapshots_cloned_before_following_calls": true,
+        "cross_layout_output_bits": {
+          "accepted": false,
+          "bits_differing": 17681,
+          "nan_positions_exact": true,
+          "nan_payload_differing": 0,
+          "nan_count": 0,
+          "signed_zeros_exact": true,
+          "original_bits_sha256": "40e3cb4c2975bb01749a4dbd2820da7979545ce39c9466c4bf90d5edd6103db3",
+          "candidate_bits_sha256": "f5b21520e82442e9210bea784ddcec9490b8ea4a021b30e3d7a6a85729b479c1"
+        },
+        "fixed_output_pointers_canaries_exact": true
+      }
+    ],
+    "actual_dispatches": [
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 32,
+        "lanes": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              32,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 10,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              32,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 10,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 128,
+        "lanes": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              128,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 10,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              128,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 10,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 512,
+        "lanes": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              512,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 10,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              512,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 10,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      },
+      {
+        "n": 6416,
+        "k": 4096,
+        "rows": 1024,
+        "lanes": [
+          {
+            "layout": "row_contiguous",
+            "x_shape": [
+              1024,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              4096,
+              1
+            ],
+            "transposed_mm_weight_stride": [
+              1,
+              4096
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 10,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          },
+          {
+            "layout": "column_contiguous",
+            "x_shape": [
+              1024,
+              4096
+            ],
+            "w_shape": [
+              6416,
+              4096
+            ],
+            "x_stride": [
+              4096,
+              1
+            ],
+            "w_stride": [
+              1,
+              6416
+            ],
+            "transposed_mm_weight_stride": [
+              6416,
+              1
+            ],
+            "output_stride": [
+              6416,
+              1
+            ],
+            "fixed_output_pointer": true,
+            "output_canaries": true,
+            "submissions": 10,
+            "count_scope": "Host eager/capture submissions, not graph replay counts",
+            "operation": "torch.mm(x,w.t(),out=out)",
+            "dtype": "BF16",
+            "bias": false
+          }
+        ]
+      }
+    ],
+    "memory": {
+      "startup": {
+        "allocated_bytes": 0,
+        "reserved_bytes": 0,
+        "max_allocated_bytes": 0,
+        "max_reserved_bytes": 0
+      },
+      "current": {
+        "allocated_bytes": 628561920,
+        "reserved_bytes": 660602880,
+        "max_allocated_bytes": 628564992,
+        "max_reserved_bytes": 660602880
+      },
+      "final": {
+        "allocated_bytes": 79691776,
+        "reserved_bytes": 660602880,
+        "max_allocated_bytes": 628564992,
+        "max_reserved_bytes": 660602880
+      }
+    },
+    "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim.",
+    "model_requests": false,
+    "hardware_counters": false,
+    "gpu_arch": "gfx1151",
+    "Torch_version": "2.13.0+rocm10.0.0",
+    "FP32_reference_allow_tf32": false,
+    "native_status": "COMPLETE12_RAW_IDENTITIES_CANARIES_NUMERICAL_DIFFERENCES_REPORTED",
+    "HIP_runtime_library_sha256": "1a8bcd00d05cce36bebcf4acf30289f36f6562ec532e9c618c42e9bd2d90ed05",
+    "timing_status": "TORCH_MM_LAYOUT_CONTROL_CAPTURED_EVENTS_SUPPORTED",
+    "model_numerical_quality": "UNASSESSED",
+    "arithmetic_identity": "REPORTED_NOT_ASSERTED"
+  },
+  "timing_summary": [
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 32,
+      "cache_mode": "warm",
+      "call_count": 1,
+      "baseline_median_us_per_call": 265.2920037508011,
+      "candidate_median_us_per_call": 246.77200615406036,
+      "median_paired_change_percent": -7.066384994533648,
+      "median_paired_delta_us_per_call": -18.779486417770386,
+      "pairs_candidate_faster": 16,
+      "pair_count": 16,
+      "AA_median_change_percent": -0.21136034623570055,
+      "empty_median_us": 2.8199999360367656
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 32,
+      "cache_mode": "warm",
+      "call_count": 4,
+      "baseline_median_us_per_call": 262.0767503976822,
+      "candidate_median_us_per_call": 238.22250217199326,
+      "median_paired_change_percent": -8.924178380838633,
+      "median_paired_delta_us_per_call": -23.399241268634796,
+      "pairs_candidate_faster": 16,
+      "pair_count": 16,
+      "AA_median_change_percent": -0.16974560184547238,
+      "empty_median_us": 2.899999963119626
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 32,
+      "cache_mode": "flushed256MiB",
+      "call_count": 1,
+      "baseline_median_us_per_call": 265.37200808525085,
+      "candidate_median_us_per_call": 247.63250350952148,
+      "median_paired_change_percent": -6.496282254448433,
+      "median_paired_delta_us_per_call": -17.25850999355316,
+      "pairs_candidate_faster": 16,
+      "pair_count": 16,
+      "AA_median_change_percent": -0.03022866832669835,
+      "empty_median_us": 2.839999971911311
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 32,
+      "cache_mode": "flushed256MiB",
+      "call_count": 4,
+      "baseline_median_us_per_call": 261.7167532444,
+      "candidate_median_us_per_call": 239.51249569654465,
+      "median_paired_change_percent": -8.539868315311228,
+      "median_paired_delta_us_per_call": -22.429369390010834,
+      "pairs_candidate_faster": 16,
+      "pair_count": 16,
+      "AA_median_change_percent": -0.48209029898975686,
+      "empty_median_us": 2.839999971911311
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 128,
+      "cache_mode": "warm",
+      "call_count": 1,
+      "baseline_median_us_per_call": 345.6695079803467,
+      "candidate_median_us_per_call": 360.52900552749634,
+      "median_paired_change_percent": 3.706771115224572,
+      "median_paired_delta_us_per_call": 12.919500470161438,
+      "pairs_candidate_faster": 0,
+      "pair_count": 16,
+      "AA_median_change_percent": -0.3332608570184026,
+      "empty_median_us": 2.8800000436604023
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 128,
+      "cache_mode": "warm",
+      "call_count": 4,
+      "baseline_median_us_per_call": 347.3792374134064,
+      "candidate_median_us_per_call": 356.13399744033813,
+      "median_paired_change_percent": 2.5790239123449243,
+      "median_paired_delta_us_per_call": 8.949756622314453,
+      "pairs_candidate_faster": 0,
+      "pair_count": 16,
+      "AA_median_change_percent": -0.12039573650665658,
+      "empty_median_us": 2.839999971911311
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 128,
+      "cache_mode": "flushed256MiB",
+      "call_count": 1,
+      "baseline_median_us_per_call": 350.5690097808838,
+      "candidate_median_us_per_call": 362.64899373054504,
+      "median_paired_change_percent": 3.5670070412445076,
+      "median_paired_delta_us_per_call": 12.478992342948914,
+      "pairs_candidate_faster": 0,
+      "pair_count": 16,
+      "AA_median_change_percent": -0.2329077599944107,
+      "empty_median_us": 2.8600000077858567
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 128,
+      "cache_mode": "flushed256MiB",
+      "call_count": 4,
+      "baseline_median_us_per_call": 347.0892459154129,
+      "candidate_median_us_per_call": 355.12399673461914,
+      "median_paired_change_percent": 2.37444315395543,
+      "median_paired_delta_us_per_call": 8.23974609375,
+      "pairs_candidate_faster": 0,
+      "pair_count": 16,
+      "AA_median_change_percent": 0.03757676018163458,
+      "empty_median_us": 2.8200000524520874
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 512,
+      "cache_mode": "warm",
+      "call_count": 1,
+      "baseline_median_us_per_call": 882.2930157184601,
+      "candidate_median_us_per_call": 654.7600030899048,
+      "median_paired_change_percent": -25.739427572784773,
+      "median_paired_delta_us_per_call": -225.75300931930542,
+      "pairs_candidate_faster": 16,
+      "pair_count": 16,
+      "AA_median_change_percent": 5.637612414473048,
+      "empty_median_us": 2.91999988257885
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 512,
+      "cache_mode": "warm",
+      "call_count": 4,
+      "baseline_median_us_per_call": 865.2781248092651,
+      "candidate_median_us_per_call": 662.2444987297058,
+      "median_paired_change_percent": -23.27938782167827,
+      "median_paired_delta_us_per_call": -202.49351859092712,
+      "pairs_candidate_faster": 16,
+      "pair_count": 16,
+      "AA_median_change_percent": -0.1120345014505586,
+      "empty_median_us": 2.919499995186925
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 512,
+      "cache_mode": "flushed256MiB",
+      "call_count": 1,
+      "baseline_median_us_per_call": 908.3120226860046,
+      "candidate_median_us_per_call": 707.2780132293701,
+      "median_paired_change_percent": -21.80460480261842,
+      "median_paired_delta_us_per_call": -199.7934877872467,
+      "pairs_candidate_faster": 16,
+      "pair_count": 16,
+      "AA_median_change_percent": -5.788248531312923,
+      "empty_median_us": 2.9799999902024865
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 512,
+      "cache_mode": "flushed256MiB",
+      "call_count": 4,
+      "baseline_median_us_per_call": 875.6977617740631,
+      "candidate_median_us_per_call": 663.4742617607117,
+      "median_paired_change_percent": -24.327114802776666,
+      "median_paired_delta_us_per_call": -211.9983732700348,
+      "pairs_candidate_faster": 16,
+      "pair_count": 16,
+      "AA_median_change_percent": -1.0204114915467966,
+      "empty_median_us": 2.839999971911311
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 1024,
+      "cache_mode": "warm",
+      "call_count": 1,
+      "baseline_median_us_per_call": 1679.7874569892883,
+      "candidate_median_us_per_call": 1459.654986858368,
+      "median_paired_change_percent": -14.758155669672202,
+      "median_paired_delta_us_per_call": -243.69150400161743,
+      "pairs_candidate_faster": 13,
+      "pair_count": 16,
+      "AA_median_change_percent": 6.197688107402066,
+      "empty_median_us": 3.159999963827431
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 1024,
+      "cache_mode": "warm",
+      "call_count": 4,
+      "baseline_median_us_per_call": 1676.1879920959473,
+      "candidate_median_us_per_call": 1481.4290404319763,
+      "median_paired_change_percent": -8.713044401643982,
+      "median_paired_delta_us_per_call": -142.95053482055664,
+      "pairs_candidate_faster": 15,
+      "pair_count": 16,
+      "AA_median_change_percent": 0.8000607229828871,
+      "empty_median_us": 3.000000026077032
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 1024,
+      "cache_mode": "flushed256MiB",
+      "call_count": 1,
+      "baseline_median_us_per_call": 1313.2790327072144,
+      "candidate_median_us_per_call": 1248.8810420036316,
+      "median_paired_change_percent": -4.983402669827086,
+      "median_paired_delta_us_per_call": -64.91750478744507,
+      "pairs_candidate_faster": 15,
+      "pair_count": 16,
+      "AA_median_change_percent": 5.426258209556756,
+      "empty_median_us": 2.819499932229519
+    },
+    {
+      "n": 6416,
+      "k": 4096,
+      "rows": 1024,
+      "cache_mode": "flushed256MiB",
+      "call_count": 4,
+      "baseline_median_us_per_call": 1298.6246347427368,
+      "candidate_median_us_per_call": 1200.867772102356,
+      "median_paired_change_percent": -7.422477133916001,
+      "median_paired_delta_us_per_call": -97.01216220855713,
+      "pairs_candidate_faster": 16,
+      "pair_count": 16,
+      "AA_median_change_percent": 0.34586023200188776,
+      "empty_median_us": 2.91999988257885
+    }
+  ],
+  "limits": [
+    "BF16 output arithmetic differs across layouts; input and weight bits are identical.",
+    "Random/cancellation/nonfinite component patterns do not qualify trained-model quality.",
+    "Complete Torch mm captures include any library kernels; no empty-event subtraction.",
+    "256 MiB pressure is cache pressure, not proof of cold physical DRAM reads.",
+    "M128 is slower in all paired groups; no blanket model dispatch promotion.",
+    "Default-OFF 0065 model source remains unwired, unbuilt and undeployed.",
+    "No full OMP-session speed or physical roofline qualification."
+  ]
+}

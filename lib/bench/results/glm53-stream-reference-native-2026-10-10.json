@@ -1,0 +1,1553 @@
+{
+  "schema": "GLM53_STREAM_REFERENCE_NATIVE_ARCHIVE_V1",
+  "status": "COMPLETE_USEFUL_BYTE_COMPONENT_ALL_FOUR_NODES",
+  "source_sha256": {
+    "supervisor": "432e90715b538389fb2dc217deed62011130bbf16f52b47ba04bb01348ae813c",
+    "cpu.json": "fd590599c1f0006147ca2b8cee6b2a5f98bcfd4253a4e00c81dad5edf19d41ab",
+    "parent-arm.py": "47dbbdb212953b6b4a8f8390bfe97b433ac7bb6098b24aaa647433ca17355e4c",
+    "plan.json": "6684fe887468f05e96d56a7c52c22e710e0b6a8e8e450c5c95148de73441f484",
+    "remote-guardian.py": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549",
+    "remote-helper.py": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f"
+  },
+  "manifest_sha256": "4820cb4739745f91a206a60b407d61a4ffed0e17d651222675634eab47294ac8",
+  "supervisor_run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-stream-reference-v1-supervisor",
+  "supervisor_result_sha256": "322bed5c7f06e82634f7a242379dce5be6693e1068dae11f3521b46238ccdb6a",
+  "supervisor_result": {
+    "cleanup": {
+      "aggregate": {
+        "anchor_reservation_claim": "NOT_ASSERTED",
+        "remaining_owned_descendants": [],
+        "scope": "aggregate prior birth identities and this controllers adopted children",
+        "status": "PASS"
+      },
+      "individual_children": [
+        "strix-1",
+        "strix-1-runtime-copy",
+        "strix-2",
+        "strix-2-runtime-copy",
+        "strix-3",
+        "strix-3-runtime-copy",
+        "strix-4",
+        "strix-4-runtime-copy"
+      ],
+      "lease": {
+        "device": 41,
+        "inherited_fd": 4,
+        "inode": 114051952,
+        "same_open_description_EX": true,
+        "separate_shared_and_exclusive_opens_blocked": true
+      }
+    },
+    "failures": [],
+    "fd_closed_after_cleanup": true,
+    "model_quality": "UNASSESSED",
+    "physical_roofline": "UNASSESSED",
+    "results": [
+      {
+        "actual_parent_pid": 3158443,
+        "component_exit": 0,
+        "gpu_result_sha256": "efbb610b9fe84445806af84c7d408700b1921b8607a3d413b0e5d5eebf69ba14",
+        "lane": "strix-1",
+        "out": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-stream-reference-v1-strix-1",
+        "parent_result_sha256": "22953ffb29e37b9997082941dfd587451f282bc9af82b447431761789ffaac3c",
+        "remote_result_sha256": "9c247df001ddf76b7788ba79729aca0600018e5e45ca567f8dcb0979f35fa3ad"
+      },
+      {
+        "actual_parent_pid": 3162559,
+        "component_exit": 0,
+        "gpu_result_sha256": "224d964905aaca93ba2e66cb4d58df65a48aaf507aa534e7a93f69ed0b606ff3",
+        "lane": "strix-2",
+        "out": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-stream-reference-v1-strix-2",
+        "parent_result_sha256": "22953ffb29e37b9997082941dfd587451f282bc9af82b447431761789ffaac3c",
+        "remote_result_sha256": "5f69a2e2ef91bb9f7efb6070fcae44ebd7e8aaac0cfca28a8a1b25f41b772f4a"
+      },
+      {
+        "actual_parent_pid": 3166577,
+        "component_exit": 0,
+        "gpu_result_sha256": "8b3d6fcf6ac44626e9922c1edda5e5b6e0220c3fb0978dafd43363a3960c1ce6",
+        "lane": "strix-3",
+        "out": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-stream-reference-v1-strix-3",
+        "parent_result_sha256": "22953ffb29e37b9997082941dfd587451f282bc9af82b447431761789ffaac3c",
+        "remote_result_sha256": "3c0a2bb349f991a99b68952c73fa2bd8ade43fa7ac6b629159d75474d5634fb8"
+      },
+      {
+        "actual_parent_pid": 3170634,
+        "component_exit": 0,
+        "gpu_result_sha256": "71972c2f0ce5e80ffd0434d8d35e3a3490c2851fcb73f209cc97f5617ccc3ec9",
+        "lane": "strix-4",
+        "out": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-stream-reference-v1-strix-4",
+        "parent_result_sha256": "22953ffb29e37b9997082941dfd587451f282bc9af82b447431761789ffaac3c",
+        "remote_result_sha256": "fbd601ee4aed755527fda831e4f551ab470b0e02778af4405bb6974ff5a20e72"
+      }
+    ],
+    "status": "COMPLETE_INDEPENDENT_COMPONENTS"
+  },
+  "hosts": {
+    "strix-1": {
+      "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-stream-reference-v1-strix-1",
+      "report": {
+        "schema": "GLM53_STREAM_REFERENCE_V1",
+        "array_bytes": 268435456,
+        "read_bytes": 536870912,
+        "variants": 3,
+        "repetitions": 20,
+        "warmups": 5,
+        "tile_elements": 8192,
+        "input_pattern_elements": 16384,
+        "torch_memory_limit_exclusive_bytes": 1073741824,
+        "expected_add_payload_bytes": 805306368,
+        "expected_read_payload_bytes": 536870912,
+        "maximum_primary_live_payload_bytes": 805306368,
+        "source_sha256": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f",
+        "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+        "remote_helper_sha256": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f",
+        "bounds": {
+          "fixture_seconds": 600,
+          "guardian_seconds": 630,
+          "max_allocated_bytes_exclusive": 1073741824,
+          "max_reserved_bytes_exclusive": 1073741824
+        },
+        "model_requests": false,
+        "hardware_counters": false,
+        "status": "COMPLETE_USEFUL_STREAM_REFERENCE",
+        "host": "strix-1",
+        "samples": [
+          {
+            "kind": "read_read_write",
+            "variant": 0,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "4282f85a34b2c2b6b7da8a7df9ba233ab32d2209780d86cb34f59f2e2466aa80",
+            "raw_event_ms": [
+              3.5470829010009766,
+              3.5551369190216064,
+              3.531574010848999,
+              3.528287887573242,
+              3.5716469287872314,
+              3.5664780139923096,
+              3.5546159744262695,
+              3.547964096069336,
+              3.5819060802459717,
+              3.5555379390716553,
+              3.574733018875122,
+              3.5460410118103027,
+              3.5222370624542236,
+              3.559946060180664,
+              3.5507290363311768,
+              3.547642946243286,
+              3.5800631046295166,
+              3.520714044570923,
+              3.52243709564209,
+              3.53153395652771
+            ],
+            "median_ms": 3.5493465662002563,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 226.8886266753372
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 0,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              0.5,
+              -1.5
+            ],
+            "input_pattern_sha256": "1009a21ca23286ace347f25c09b10631727b27ac11d66a370f9ecfb309d9215a",
+            "raw_event_ms": [
+              2.2615129947662354,
+              2.259329080581665,
+              2.305063009262085,
+              2.281670093536377,
+              2.2807579040527344,
+              2.300244092941284,
+              2.2800369262695312,
+              2.2814788818359375,
+              2.2570440769195557,
+              2.3062949180603027,
+              2.256664991378784,
+              2.3049819469451904,
+              2.249591112136841,
+              2.2565340995788574,
+              2.281709909439087,
+              2.2806079387664795,
+              2.2564239501953125,
+              2.287220001220703,
+              2.2828919887542725,
+              2.2637970447540283
+            ],
+            "median_ms": 2.280682921409607,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 235.4279251006708
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 1,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "eb0ac5a2baf40db15a654d42b1c7aed98a738d66ba6df0c22027dc5b3f76bfcb",
+            "raw_event_ms": [
+              3.543276071548462,
+              3.543276071548462,
+              3.5236399173736572,
+              3.5083320140838623,
+              3.524080991744995,
+              3.544797897338867,
+              3.5336179733276367,
+              3.5594658851623535,
+              3.5688018798828125,
+              3.5578620433807373,
+              3.561068058013916,
+              3.540992021560669,
+              3.5685219764709473,
+              3.5607070922851562,
+              3.5683209896087646,
+              3.5495269298553467,
+              3.5821468830108643,
+              3.5289690494537354,
+              3.512299060821533,
+              3.5118179321289062
+            ],
+            "median_ms": 3.5440369844436646,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 227.22854516892556
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 1,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              -1.25,
+              1.0
+            ],
+            "input_pattern_sha256": "c0ac83f96f692a7f57a4a3e049f10bf8ddcdc51a583c208382e631d3f52c5ab6",
+            "raw_event_ms": [
+              2.2743968963623047,
+              2.305222988128662,
+              2.3040199279785156,
+              2.2537989616394043,
+              2.2506330013275146,
+              2.2926290035247803,
+              2.2652199268341064,
+              2.274225950241089,
+              2.2639780044555664,
+              2.2604010105133057,
+              2.2585079669952393,
+              2.2596399784088135,
+              2.257685899734497,
+              2.258457899093628,
+              2.2611820697784424,
+              2.284714937210083,
+              2.297447919845581,
+              2.3018970489501953,
+              2.274306058883667,
+              2.2703590393066406
+            ],
+            "median_ms": 2.2677894830703735,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 236.76644239175084
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 2,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "47b6ca73a073618288dbce671f5f54bc6fb37b3bbe79b9dade9bb782a594db56",
+            "raw_event_ms": [
+              3.5814249515533447,
+              3.5715670585632324,
+              3.5488860607147217,
+              3.571445941925049,
+              3.5513699054718018,
+              3.574012041091919,
+              3.544157028198242,
+              3.560386896133423,
+              3.5653960704803467,
+              3.5333778858184814,
+              3.5402300357818604,
+              3.5252819061279297,
+              3.5250020027160645,
+              3.6040658950805664,
+              3.558263063430786,
+              3.5567400455474854,
+              3.5841500759124756,
+              3.5663180351257324,
+              3.5363829135894775,
+              3.528769016265869
+            ],
+            "median_ms": 3.5575015544891357,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 226.36852174633654
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 2,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              1.25,
+              -0.75
+            ],
+            "input_pattern_sha256": "6ab631247da53fea6aa10fa6fe458997151022e01fb8ddf465dac7909d610d1c",
+            "raw_event_ms": [
+              2.4529929161071777,
+              2.4531428813934326,
+              2.319959878921509,
+              2.3275339603424072,
+              2.2704689502716064,
+              2.2683849334716797,
+              2.281079053878784,
+              2.310602903366089,
+              2.281769037246704,
+              2.272723913192749,
+              2.2727839946746826,
+              2.2696878910064697,
+              2.2670230865478516,
+              2.2649989128112793,
+              2.2523961067199707,
+              2.2686760425567627,
+              2.2642579078674316,
+              2.2537989616394043,
+              2.25957989692688,
+              2.285576105117798
+            ],
+            "median_ms": 2.2715964317321777,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 236.36964757448828
+          }
+        ],
+        "device": "_CudaDeviceProperties(name='AMD Radeon 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=114688MB, multi_processor_count=20, uuid=58580000-0000-0000-0000-000000000000, pci_bus_id=72, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+        "device_arch": "gfx1151",
+        "torch": "2.13.0+rocm10.0.0",
+        "hip": "7.15.26333",
+        "startup_allocated_bytes": 0,
+        "startup_reserved_bytes": 0,
+        "peak_allocated_bytes": 805516288,
+        "peak_reserved_bytes": 807403520,
+        "limits": [
+          "Useful array bytes; no physical memory counter or hardware ceiling.",
+          "Eager HIP events can include host enqueue gaps, GPU scheduling and event overhead.",
+          "Per-sample completion waits and validation alter cache state; no warm-cache proof.",
+          "Read-heavy reduction adds arithmetic; ISA/cache modifiers are not qualified here.",
+          "Torch memory excludes context/driver allocations and the resident model in other processes.",
+          "Parent owns idle, lease, deadlines, all-rank coordination and production health."
+        ]
+      },
+      "independent_validation": {
+        "status": "PASS_SIX_GROUPS_RAW_TIMES_EXACT_CHECKS_MEMORY_BOUND",
+        "groups": 6,
+        "raw_times": 120,
+        "physical_DRAM_or_roofline_qualified": false,
+        "add_check_scope": "full pattern, distributed samples and last element; not every full-array element",
+        "timing_scope": "eager event elapsed including possible enqueue/scheduling gaps",
+        "groups_numeric": [
+          {
+            "kind": "read_read_write",
+            "variant": 0,
+            "median_ms": 3.5493465662002563,
+            "useful_GB_s": 226.8886266753372
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 0,
+            "median_ms": 2.280682921409607,
+            "useful_GB_s": 235.4279251006708
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 1,
+            "median_ms": 3.5440369844436646,
+            "useful_GB_s": 227.22854516892556
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 1,
+            "median_ms": 2.2677894830703735,
+            "useful_GB_s": 236.76644239175084
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 2,
+            "median_ms": 3.5575015544891357,
+            "useful_GB_s": 226.36852174633654
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 2,
+            "median_ms": 2.2715964317321777,
+            "useful_GB_s": 236.36964757448828
+          }
+        ]
+      },
+      "health_and_ownership": {
+        "parent": {
+          "exit": 0,
+          "failures": [],
+          "checks": {
+            "unchanged_four_pid_birth_boots": true,
+            "exact_chat42": true,
+            "owned_cleanup_zero": true
+          },
+          "last_progress": null,
+          "service_changed": false,
+          "caller_lock_required_until_return": true,
+          "gpu_numerics": "read gpu.json; exit3 is captured-event support rejection, not PASS"
+        },
+        "artifact_sha256": {
+          "gpu.json": "efbb610b9fe84445806af84c7d408700b1921b8607a3d413b0e5d5eebf69ba14",
+          "parent-result.json": "22953ffb29e37b9997082941dfd587451f282bc9af82b447431761789ffaac3c",
+          "remote-result.json": "9c247df001ddf76b7788ba79729aca0600018e5e45ca567f8dcb0979f35fa3ad",
+          "before.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "after.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "after-chat.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "production-chat.json": "e6368e618442936184f6f0065109866847dbaa711dd406765a942591ddf14f42",
+          "idle-after-chat.json": "29a68dd7385e6578d36e813f41de5482b3f7d0d554b28b501e9ba862561fde7d"
+        },
+        "unchanged_four_rank_identities": {
+          "strix-1": {
+            "pid": 170462,
+            "birth": 414572,
+            "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+            "dropins": []
+          },
+          "strix-2": {
+            "pid": 105886,
+            "birth": 253861,
+            "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+            "dropins": []
+          },
+          "strix-3": {
+            "pid": 285456,
+            "birth": 661026,
+            "boot": "90fda3bd-5eae-4daf-a87a-b177a2b2fa61",
+            "dropins": []
+          },
+          "strix-4": {
+            "pid": 175444,
+            "birth": 415053,
+            "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+            "dropins": []
+          }
+        },
+        "exact42_stop": true,
+        "seven_idle_integer_zero": true
+      },
+      "actual_parent_pid": 3158443
+    },
+    "strix-2": {
+      "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-stream-reference-v1-strix-2",
+      "report": {
+        "schema": "GLM53_STREAM_REFERENCE_V1",
+        "array_bytes": 268435456,
+        "read_bytes": 536870912,
+        "variants": 3,
+        "repetitions": 20,
+        "warmups": 5,
+        "tile_elements": 8192,
+        "input_pattern_elements": 16384,
+        "torch_memory_limit_exclusive_bytes": 1073741824,
+        "expected_add_payload_bytes": 805306368,
+        "expected_read_payload_bytes": 536870912,
+        "maximum_primary_live_payload_bytes": 805306368,
+        "source_sha256": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f",
+        "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+        "remote_helper_sha256": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f",
+        "bounds": {
+          "fixture_seconds": 600,
+          "guardian_seconds": 630,
+          "max_allocated_bytes_exclusive": 1073741824,
+          "max_reserved_bytes_exclusive": 1073741824
+        },
+        "model_requests": false,
+        "hardware_counters": false,
+        "status": "COMPLETE_USEFUL_STREAM_REFERENCE",
+        "host": "strix-2",
+        "samples": [
+          {
+            "kind": "read_read_write",
+            "variant": 0,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "4282f85a34b2c2b6b7da8a7df9ba233ab32d2209780d86cb34f59f2e2466aa80",
+            "raw_event_ms": [
+              3.576479911804199,
+              3.5325698852539062,
+              3.512532949447632,
+              3.5298049449920654,
+              3.5028738975524902,
+              3.5012710094451904,
+              3.5206680297851562,
+              3.5011110305786133,
+              3.5066020488739014,
+              3.50039005279541,
+              3.522792100906372,
+              3.499788999557495,
+              3.499268054962158,
+              3.5094869136810303,
+              3.516258955001831,
+              3.499669075012207,
+              3.5078439712524414,
+              3.5125319957733154,
+              3.5283219814300537,
+              3.5166189670562744
+            ],
+            "median_ms": 3.511009454727173,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 229.36604938951305
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 0,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              0.5,
+              -1.5
+            ],
+            "input_pattern_sha256": "1009a21ca23286ace347f25c09b10631727b27ac11d66a370f9ecfb309d9215a",
+            "raw_event_ms": [
+              2.247093915939331,
+              2.247725009918213,
+              2.2455101013183594,
+              2.245971918106079,
+              2.2532448768615723,
+              2.248344898223877,
+              2.2519819736480713,
+              2.2448389530181885,
+              2.2489171028137207,
+              2.2455310821533203,
+              2.2450599670410156,
+              2.2407009601593018,
+              2.2455101013183594,
+              2.243717908859253,
+              2.245861053466797,
+              2.2457709312438965,
+              2.245950937271118,
+              2.2454609870910645,
+              2.2439379692077637,
+              2.2455708980560303
+            ],
+            "median_ms": 2.2456709146499634,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 239.09845583215971
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 1,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "eb0ac5a2baf40db15a654d42b1c7aed98a738d66ba6df0c22027dc5b3f76bfcb",
+            "raw_event_ms": [
+              3.4956610202789307,
+              3.511009931564331,
+              3.520266056060791,
+              3.5117709636688232,
+              3.5160579681396484,
+              3.513134002685547,
+              3.5135750770568848,
+              3.50700306892395,
+              3.5153379440307617,
+              3.508085012435913,
+              3.5077240467071533,
+              3.511530876159668,
+              3.498106002807617,
+              3.514616012573242,
+              3.5135750770568848,
+              3.498185873031616,
+              3.504837989807129,
+              3.5473170280456543,
+              3.508204936981201,
+              3.5176210403442383
+            ],
+            "median_ms": 3.5116509199142456,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 229.32415162144463
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 1,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              -1.25,
+              1.0
+            ],
+            "input_pattern_sha256": "c0ac83f96f692a7f57a4a3e049f10bf8ddcdc51a583c208382e631d3f52c5ab6",
+            "raw_event_ms": [
+              2.248526096343994,
+              2.241563081741333,
+              2.245450019836426,
+              2.2437870502471924,
+              2.2451999187469482,
+              2.2466020584106445,
+              2.2467520236968994,
+              2.2486159801483154,
+              2.2465319633483887,
+              2.251171112060547,
+              2.246603012084961,
+              2.264554977416992,
+              2.2602179050445557,
+              2.264194965362549,
+              2.248785972595215,
+              2.2485759258270264,
+              2.2458009719848633,
+              2.2443480491638184,
+              2.245481014251709,
+              2.2450900077819824
+            ],
+            "median_ms": 2.2466025352478027,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 238.99930654212287
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 2,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "47b6ca73a073618288dbce671f5f54bc6fb37b3bbe79b9dade9bb782a594db56",
+            "raw_event_ms": [
+              3.5102479457855225,
+              3.5081238746643066,
+              3.512331962585449,
+              3.4971840381622314,
+              3.5142149925231934,
+              3.5135340690612793,
+              3.513174057006836,
+              3.501070976257324,
+              3.5152170658111572,
+              3.5133728981018066,
+              3.5074028968811035,
+              3.518423080444336,
+              3.514496088027954,
+              3.5295629501342773,
+              3.5225510597229004,
+              3.5219099521636963,
+              3.5121309757232666,
+              3.500830888748169,
+              3.515497922897339,
+              3.497584104537964
+            ],
+            "median_ms": 3.5132734775543213,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 229.21824137658484
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 2,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              1.25,
+              -0.75
+            ],
+            "input_pattern_sha256": "6ab631247da53fea6aa10fa6fe458997151022e01fb8ddf465dac7909d610d1c",
+            "raw_event_ms": [
+              2.2485060691833496,
+              2.2528839111328125,
+              2.244699001312256,
+              2.254065990447998,
+              2.2659480571746826,
+              2.260909080505371,
+              2.2627720832824707,
+              2.2542459964752197,
+              2.2505900859832764,
+              2.2487759590148926,
+              2.246953010559082,
+              2.2490570545196533,
+              2.250930070877075,
+              2.2471539974212646,
+              2.245110034942627,
+              2.241183042526245,
+              2.244828939437866,
+              2.2439470291137695,
+              2.247313976287842,
+              2.2467830181121826
+            ],
+            "median_ms": 2.248641014099121,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 238.78264455436621
+          }
+        ],
+        "device": "_CudaDeviceProperties(name='AMD Radeon 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=114688MB, multi_processor_count=20, uuid=58580000-0000-0000-0000-000000000000, pci_bus_id=68, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+        "device_arch": "gfx1151",
+        "torch": "2.13.0+rocm10.0.0",
+        "hip": "7.15.26333",
+        "startup_allocated_bytes": 0,
+        "startup_reserved_bytes": 0,
+        "peak_allocated_bytes": 805516288,
+        "peak_reserved_bytes": 807403520,
+        "limits": [
+          "Useful array bytes; no physical memory counter or hardware ceiling.",
+          "Eager HIP events can include host enqueue gaps, GPU scheduling and event overhead.",
+          "Per-sample completion waits and validation alter cache state; no warm-cache proof.",
+          "Read-heavy reduction adds arithmetic; ISA/cache modifiers are not qualified here.",
+          "Torch memory excludes context/driver allocations and the resident model in other processes.",
+          "Parent owns idle, lease, deadlines, all-rank coordination and production health."
+        ]
+      },
+      "independent_validation": {
+        "status": "PASS_SIX_GROUPS_RAW_TIMES_EXACT_CHECKS_MEMORY_BOUND",
+        "groups": 6,
+        "raw_times": 120,
+        "physical_DRAM_or_roofline_qualified": false,
+        "add_check_scope": "full pattern, distributed samples and last element; not every full-array element",
+        "timing_scope": "eager event elapsed including possible enqueue/scheduling gaps",
+        "groups_numeric": [
+          {
+            "kind": "read_read_write",
+            "variant": 0,
+            "median_ms": 3.511009454727173,
+            "useful_GB_s": 229.36604938951305
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 0,
+            "median_ms": 2.2456709146499634,
+            "useful_GB_s": 239.09845583215971
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 1,
+            "median_ms": 3.5116509199142456,
+            "useful_GB_s": 229.32415162144463
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 1,
+            "median_ms": 2.2466025352478027,
+            "useful_GB_s": 238.99930654212287
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 2,
+            "median_ms": 3.5132734775543213,
+            "useful_GB_s": 229.21824137658484
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 2,
+            "median_ms": 2.248641014099121,
+            "useful_GB_s": 238.78264455436621
+          }
+        ]
+      },
+      "health_and_ownership": {
+        "parent": {
+          "exit": 0,
+          "failures": [],
+          "checks": {
+            "unchanged_four_pid_birth_boots": true,
+            "exact_chat42": true,
+            "owned_cleanup_zero": true
+          },
+          "last_progress": null,
+          "service_changed": false,
+          "caller_lock_required_until_return": true,
+          "gpu_numerics": "read gpu.json; exit3 is captured-event support rejection, not PASS"
+        },
+        "artifact_sha256": {
+          "gpu.json": "224d964905aaca93ba2e66cb4d58df65a48aaf507aa534e7a93f69ed0b606ff3",
+          "parent-result.json": "22953ffb29e37b9997082941dfd587451f282bc9af82b447431761789ffaac3c",
+          "remote-result.json": "5f69a2e2ef91bb9f7efb6070fcae44ebd7e8aaac0cfca28a8a1b25f41b772f4a",
+          "before.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "after.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "after-chat.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "production-chat.json": "c4d610256a3fb7a46f5cc35cabd8525f2f364f731634b88076386483f44047a9",
+          "idle-after-chat.json": "8c9fc63ce0fedc0fbea9f17043e1271121465bfb9dc495739b5d8620e71927d4"
+        },
+        "unchanged_four_rank_identities": {
+          "strix-1": {
+            "pid": 170462,
+            "birth": 414572,
+            "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+            "dropins": []
+          },
+          "strix-2": {
+            "pid": 105886,
+            "birth": 253861,
+            "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+            "dropins": []
+          },
+          "strix-3": {
+            "pid": 285456,
+            "birth": 661026,
+            "boot": "90fda3bd-5eae-4daf-a87a-b177a2b2fa61",
+            "dropins": []
+          },
+          "strix-4": {
+            "pid": 175444,
+            "birth": 415053,
+            "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+            "dropins": []
+          }
+        },
+        "exact42_stop": true,
+        "seven_idle_integer_zero": true
+      },
+      "actual_parent_pid": 3162559
+    },
+    "strix-3": {
+      "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-stream-reference-v1-strix-3",
+      "report": {
+        "schema": "GLM53_STREAM_REFERENCE_V1",
+        "array_bytes": 268435456,
+        "read_bytes": 536870912,
+        "variants": 3,
+        "repetitions": 20,
+        "warmups": 5,
+        "tile_elements": 8192,
+        "input_pattern_elements": 16384,
+        "torch_memory_limit_exclusive_bytes": 1073741824,
+        "expected_add_payload_bytes": 805306368,
+        "expected_read_payload_bytes": 536870912,
+        "maximum_primary_live_payload_bytes": 805306368,
+        "source_sha256": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f",
+        "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+        "remote_helper_sha256": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f",
+        "bounds": {
+          "fixture_seconds": 600,
+          "guardian_seconds": 630,
+          "max_allocated_bytes_exclusive": 1073741824,
+          "max_reserved_bytes_exclusive": 1073741824
+        },
+        "model_requests": false,
+        "hardware_counters": false,
+        "status": "COMPLETE_USEFUL_STREAM_REFERENCE",
+        "host": "strix-3",
+        "samples": [
+          {
+            "kind": "read_read_write",
+            "variant": 0,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "4282f85a34b2c2b6b7da8a7df9ba233ab32d2209780d86cb34f59f2e2466aa80",
+            "raw_event_ms": [
+              3.538120985031128,
+              3.5076019763946533,
+              3.517241954803467,
+              3.524080991744995,
+              3.518481969833374,
+              3.5128419399261475,
+              3.4946420192718506,
+              3.4979629516601562,
+              3.5004830360412598,
+              3.502763032913208,
+              3.5140020847320557,
+              3.5075619220733643,
+              3.501962900161743,
+              3.5119619369506836,
+              3.5074820518493652,
+              3.517561912536621,
+              3.49668288230896,
+              3.5097620487213135,
+              3.5037620067596436,
+              3.514241933822632
+            ],
+            "median_ms": 3.5086820125579834,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 229.51819660992768
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 0,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              0.5,
+              -1.5
+            ],
+            "input_pattern_sha256": "1009a21ca23286ace347f25c09b10631727b27ac11d66a370f9ecfb309d9215a",
+            "raw_event_ms": [
+              2.277764081954956,
+              2.2700040340423584,
+              2.258323907852173,
+              2.255363941192627,
+              2.250403881072998,
+              2.255244016647339,
+              2.2431249618530273,
+              2.24920392036438,
+              2.240844964981079,
+              2.2400848865509033,
+              2.240164041519165,
+              2.2379250526428223,
+              2.238805055618286,
+              2.2418439388275146,
+              2.239764928817749,
+              2.2401649951934814,
+              2.239924907684326,
+              2.237565040588379,
+              2.2392449378967285,
+              2.2394049167633057
+            ],
+            "median_ms": 2.2405049800872803,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 239.64974537975957
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 1,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "eb0ac5a2baf40db15a654d42b1c7aed98a738d66ba6df0c22027dc5b3f76bfcb",
+            "raw_event_ms": [
+              3.5012850761413574,
+              3.499885082244873,
+              3.4991650581359863,
+              3.5029640197753906,
+              3.5068039894104004,
+              3.530643939971924,
+              3.5150439739227295,
+              3.524163007736206,
+              3.5168840885162354,
+              3.5132839679718018,
+              3.497965097427368,
+              3.5161240100860596,
+              3.5178439617156982,
+              3.5142838954925537,
+              3.5213239192962646,
+              3.5219640731811523,
+              3.497765064239502,
+              3.50844407081604,
+              3.503722906112671,
+              3.5046019554138184
+            ],
+            "median_ms": 3.510864019393921,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 229.37555073381046
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 1,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              -1.25,
+              1.0
+            ],
+            "input_pattern_sha256": "c0ac83f96f692a7f57a4a3e049f10bf8ddcdc51a583c208382e631d3f52c5ab6",
+            "raw_event_ms": [
+              2.296602964401245,
+              2.298352003097534,
+              2.272552967071533,
+              2.259603977203369,
+              2.243043899536133,
+              2.2433650493621826,
+              2.242284059524536,
+              2.245323896408081,
+              2.243844985961914,
+              2.242845058441162,
+              2.2431650161743164,
+              2.245404005050659,
+              2.2424850463867188,
+              2.2420449256896973,
+              2.2410850524902344,
+              2.2425649166107178,
+              2.242525100708008,
+              2.2601239681243896,
+              2.2598440647125244,
+              2.2571239471435547
+            ],
+            "median_ms": 2.2436050176620483,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 239.3186161437254
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 2,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "47b6ca73a073618288dbce671f5f54bc6fb37b3bbe79b9dade9bb782a594db56",
+            "raw_event_ms": [
+              3.5034019947052,
+              3.4930429458618164,
+              3.506121873855591,
+              3.502441883087158,
+              3.5015618801116943,
+              3.488682985305786,
+              3.5069220066070557,
+              3.4923620223999023,
+              3.491683006286621,
+              3.5000030994415283,
+              3.50268292427063,
+              3.5079619884490967,
+              3.508121967315674,
+              3.508121967315674,
+              3.5321218967437744,
+              3.5269620418548584,
+              3.523642063140869,
+              3.5119619369506836,
+              3.504441976547241,
+              3.537961006164551
+            ],
+            "median_ms": 3.505281925201416,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 229.74082689617796
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 2,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              1.25,
+              -0.75
+            ],
+            "input_pattern_sha256": "6ab631247da53fea6aa10fa6fe458997151022e01fb8ddf465dac7909d610d1c",
+            "raw_event_ms": [
+              2.252243995666504,
+              2.246243953704834,
+              2.243565082550049,
+              2.2582039833068848,
+              2.2640841007232666,
+              2.2527239322662354,
+              2.2550439834594727,
+              2.25356388092041,
+              2.2548439502716064,
+              2.240885019302368,
+              2.2392849922180176,
+              2.2400450706481934,
+              2.2412450313568115,
+              2.239645004272461,
+              2.238564968109131,
+              2.241684913635254,
+              2.2402849197387695,
+              2.2396440505981445,
+              2.2392849922180176,
+              2.240725040435791
+            ],
+            "median_ms": 2.2414649724960327,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 239.54710628472708
+          }
+        ],
+        "device": "_CudaDeviceProperties(name='AMD Radeon 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=114688MB, multi_processor_count=20, uuid=58580000-0000-0000-0000-000000000000, pci_bus_id=68, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+        "device_arch": "gfx1151",
+        "torch": "2.13.0+rocm10.0.0",
+        "hip": "7.15.26333",
+        "startup_allocated_bytes": 0,
+        "startup_reserved_bytes": 0,
+        "peak_allocated_bytes": 805516288,
+        "peak_reserved_bytes": 807403520,
+        "limits": [
+          "Useful array bytes; no physical memory counter or hardware ceiling.",
+          "Eager HIP events can include host enqueue gaps, GPU scheduling and event overhead.",
+          "Per-sample completion waits and validation alter cache state; no warm-cache proof.",
+          "Read-heavy reduction adds arithmetic; ISA/cache modifiers are not qualified here.",
+          "Torch memory excludes context/driver allocations and the resident model in other processes.",
+          "Parent owns idle, lease, deadlines, all-rank coordination and production health."
+        ]
+      },
+      "independent_validation": {
+        "status": "PASS_SIX_GROUPS_RAW_TIMES_EXACT_CHECKS_MEMORY_BOUND",
+        "groups": 6,
+        "raw_times": 120,
+        "physical_DRAM_or_roofline_qualified": false,
+        "add_check_scope": "full pattern, distributed samples and last element; not every full-array element",
+        "timing_scope": "eager event elapsed including possible enqueue/scheduling gaps",
+        "groups_numeric": [
+          {
+            "kind": "read_read_write",
+            "variant": 0,
+            "median_ms": 3.5086820125579834,
+            "useful_GB_s": 229.51819660992768
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 0,
+            "median_ms": 2.2405049800872803,
+            "useful_GB_s": 239.64974537975957
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 1,
+            "median_ms": 3.510864019393921,
+            "useful_GB_s": 229.37555073381046
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 1,
+            "median_ms": 2.2436050176620483,
+            "useful_GB_s": 239.3186161437254
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 2,
+            "median_ms": 3.505281925201416,
+            "useful_GB_s": 229.74082689617796
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 2,
+            "median_ms": 2.2414649724960327,
+            "useful_GB_s": 239.54710628472708
+          }
+        ]
+      },
+      "health_and_ownership": {
+        "parent": {
+          "exit": 0,
+          "failures": [],
+          "checks": {
+            "unchanged_four_pid_birth_boots": true,
+            "exact_chat42": true,
+            "owned_cleanup_zero": true
+          },
+          "last_progress": null,
+          "service_changed": false,
+          "caller_lock_required_until_return": true,
+          "gpu_numerics": "read gpu.json; exit3 is captured-event support rejection, not PASS"
+        },
+        "artifact_sha256": {
+          "gpu.json": "8b3d6fcf6ac44626e9922c1edda5e5b6e0220c3fb0978dafd43363a3960c1ce6",
+          "parent-result.json": "22953ffb29e37b9997082941dfd587451f282bc9af82b447431761789ffaac3c",
+          "remote-result.json": "3c0a2bb349f991a99b68952c73fa2bd8ade43fa7ac6b629159d75474d5634fb8",
+          "before.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "after.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "after-chat.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "production-chat.json": "04e7d3664556801132c15b206c5e80b4273ddf8f601d2d96fcc453e561847cb2",
+          "idle-after-chat.json": "a5e1f94715d3c6bc90971043388f6dd028185558f43b692ab14fc25d6c42b204"
+        },
+        "unchanged_four_rank_identities": {
+          "strix-1": {
+            "pid": 170462,
+            "birth": 414572,
+            "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+            "dropins": []
+          },
+          "strix-2": {
+            "pid": 105886,
+            "birth": 253861,
+            "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+            "dropins": []
+          },
+          "strix-3": {
+            "pid": 285456,
+            "birth": 661026,
+            "boot": "90fda3bd-5eae-4daf-a87a-b177a2b2fa61",
+            "dropins": []
+          },
+          "strix-4": {
+            "pid": 175444,
+            "birth": 415053,
+            "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+            "dropins": []
+          }
+        },
+        "exact42_stop": true,
+        "seven_idle_integer_zero": true
+      },
+      "actual_parent_pid": 3166577
+    },
+    "strix-4": {
+      "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-stream-reference-v1-strix-4",
+      "report": {
+        "schema": "GLM53_STREAM_REFERENCE_V1",
+        "array_bytes": 268435456,
+        "read_bytes": 536870912,
+        "variants": 3,
+        "repetitions": 20,
+        "warmups": 5,
+        "tile_elements": 8192,
+        "input_pattern_elements": 16384,
+        "torch_memory_limit_exclusive_bytes": 1073741824,
+        "expected_add_payload_bytes": 805306368,
+        "expected_read_payload_bytes": 536870912,
+        "maximum_primary_live_payload_bytes": 805306368,
+        "source_sha256": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f",
+        "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+        "remote_helper_sha256": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f",
+        "bounds": {
+          "fixture_seconds": 600,
+          "guardian_seconds": 630,
+          "max_allocated_bytes_exclusive": 1073741824,
+          "max_reserved_bytes_exclusive": 1073741824
+        },
+        "model_requests": false,
+        "hardware_counters": false,
+        "status": "COMPLETE_USEFUL_STREAM_REFERENCE",
+        "host": "strix-4",
+        "samples": [
+          {
+            "kind": "read_read_write",
+            "variant": 0,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "4282f85a34b2c2b6b7da8a7df9ba233ab32d2209780d86cb34f59f2e2466aa80",
+            "raw_event_ms": [
+              3.5250470638275146,
+              3.5140469074249268,
+              3.5146079063415527,
+              3.507728099822998,
+              3.5063679218292236,
+              3.4999680519104004,
+              3.5372068881988525,
+              3.5161280632019043,
+              3.5243680477142334,
+              3.5069680213928223,
+              3.5093679428100586,
+              3.4989678859710693,
+              3.5131680965423584,
+              3.5114080905914307,
+              3.5112268924713135,
+              3.515007972717285,
+              3.5455360412597656,
+              3.5398759841918945,
+              3.530247926712036,
+              3.51230788230896
+            ],
+            "median_ms": 3.5136075019836426,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 229.19645052708822
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 0,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              0.5,
+              -1.5
+            ],
+            "input_pattern_sha256": "1009a21ca23286ace347f25c09b10631727b27ac11d66a370f9ecfb309d9215a",
+            "raw_event_ms": [
+              2.2744410037994385,
+              2.254631996154785,
+              2.2533020973205566,
+              2.251802921295166,
+              2.252732992172241,
+              2.2530429363250732,
+              2.253772020339966,
+              2.254041910171509,
+              2.252962112426758,
+              2.2482519149780273,
+              2.2502119541168213,
+              2.2548320293426514,
+              2.249643087387085,
+              2.25087308883667,
+              2.2502529621124268,
+              2.2493228912353516,
+              2.250143051147461,
+              2.2610220909118652,
+              2.255872964859009,
+              2.2572519779205322
+            ],
+            "median_ms": 2.2530025243759155,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 238.3203934264264
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 1,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "eb0ac5a2baf40db15a654d42b1c7aed98a738d66ba6df0c22027dc5b3f76bfcb",
+            "raw_event_ms": [
+              3.528367042541504,
+              3.536647081375122,
+              3.5302469730377197,
+              3.505647897720337,
+              3.522088050842285,
+              3.515048027038574,
+              3.504807949066162,
+              3.506887912750244,
+              3.518887996673584,
+              3.521127939224243,
+              3.5154480934143066,
+              3.5247669219970703,
+              3.504607915878296,
+              3.529047966003418,
+              3.5081279277801514,
+              3.507488965988159,
+              3.517888069152832,
+              3.513887882232666,
+              3.5146079063415527,
+              3.5384469032287598
+            ],
+            "median_ms": 3.5166680812835693,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 228.99697935270208
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 1,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              -1.25,
+              1.0
+            ],
+            "input_pattern_sha256": "c0ac83f96f692a7f57a4a3e049f10bf8ddcdc51a583c208382e631d3f52c5ab6",
+            "raw_event_ms": [
+              2.2546229362487793,
+              2.2567319869995117,
+              2.251533031463623,
+              2.253732919692993,
+              2.251771926879883,
+              2.253901958465576,
+              2.2562620639801025,
+              2.255913019180298,
+              2.2577319145202637,
+              2.273350954055786,
+              2.263132095336914,
+              2.2633121013641357,
+              2.2638421058654785,
+              2.265861988067627,
+              2.250001907348633,
+              2.2523419857025146,
+              2.2495529651641846,
+              2.2533130645751953,
+              2.2643120288848877,
+              2.2611920833587646
+            ],
+            "median_ms": 2.2560875415802,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 237.99450956762124
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 2,
+            "checked_output_elements": 17409,
+            "counted_useful_bytes": 805306368,
+            "input_pattern_sha256": "47b6ca73a073618288dbce671f5f54bc6fb37b3bbe79b9dade9bb782a594db56",
+            "raw_event_ms": [
+              3.5123279094696045,
+              3.505807876586914,
+              3.5163679122924805,
+              3.5073680877685547,
+              3.5203680992126465,
+              3.50740909576416,
+              3.5061678886413574,
+              3.506608009338379,
+              3.5252480506896973,
+              3.5060479640960693,
+              3.5238070487976074,
+              3.5209670066833496,
+              3.5246469974517822,
+              3.535567045211792,
+              3.516968011856079,
+              3.531406879425049,
+              3.5248069763183594,
+              3.510727882385254,
+              3.5056090354919434,
+              3.5072879791259766
+            ],
+            "median_ms": 3.5143479108810425,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 229.1481630224
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 2,
+            "counted_useful_bytes": 536936448,
+            "checked_output_elements": 16384,
+            "source_read_bytes": 536870912,
+            "checksum_write_bytes": 65536,
+            "alternating_tile_checksums": [
+              1.25,
+              -0.75
+            ],
+            "input_pattern_sha256": "6ab631247da53fea6aa10fa6fe458997151022e01fb8ddf465dac7909d610d1c",
+            "raw_event_ms": [
+              2.319139003753662,
+              2.271291971206665,
+              2.2777910232543945,
+              2.289470911026001,
+              2.3313400745391846,
+              2.2788310050964355,
+              2.273322105407715,
+              2.267672061920166,
+              2.255811929702759,
+              2.2548329830169678,
+              2.252532958984375,
+              2.2569620609283447,
+              2.255311965942383,
+              2.253931999206543,
+              2.250602960586548,
+              2.2545230388641357,
+              2.250102996826172,
+              2.2535130977630615,
+              2.254612922668457,
+              2.251832962036133
+            ],
+            "median_ms": 2.255561947822571,
+            "output_exact": true,
+            "exact_validation_passes": 2,
+            "useful_GB_s": 238.0499673344538
+          }
+        ],
+        "device": "_CudaDeviceProperties(name='AMD Radeon 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=114688MB, multi_processor_count=20, uuid=58580000-0000-0000-0000-000000000000, pci_bus_id=72, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+        "device_arch": "gfx1151",
+        "torch": "2.13.0+rocm10.0.0",
+        "hip": "7.15.26333",
+        "startup_allocated_bytes": 0,
+        "startup_reserved_bytes": 0,
+        "peak_allocated_bytes": 805516288,
+        "peak_reserved_bytes": 807403520,
+        "limits": [
+          "Useful array bytes; no physical memory counter or hardware ceiling.",
+          "Eager HIP events can include host enqueue gaps, GPU scheduling and event overhead.",
+          "Per-sample completion waits and validation alter cache state; no warm-cache proof.",
+          "Read-heavy reduction adds arithmetic; ISA/cache modifiers are not qualified here.",
+          "Torch memory excludes context/driver allocations and the resident model in other processes.",
+          "Parent owns idle, lease, deadlines, all-rank coordination and production health."
+        ]
+      },
+      "independent_validation": {
+        "status": "PASS_SIX_GROUPS_RAW_TIMES_EXACT_CHECKS_MEMORY_BOUND",
+        "groups": 6,
+        "raw_times": 120,
+        "physical_DRAM_or_roofline_qualified": false,
+        "add_check_scope": "full pattern, distributed samples and last element; not every full-array element",
+        "timing_scope": "eager event elapsed including possible enqueue/scheduling gaps",
+        "groups_numeric": [
+          {
+            "kind": "read_read_write",
+            "variant": 0,
+            "median_ms": 3.5136075019836426,
+            "useful_GB_s": 229.19645052708822
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 0,
+            "median_ms": 2.2530025243759155,
+            "useful_GB_s": 238.3203934264264
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 1,
+            "median_ms": 3.5166680812835693,
+            "useful_GB_s": 228.99697935270208
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 1,
+            "median_ms": 2.2560875415802,
+            "useful_GB_s": 237.99450956762124
+          },
+          {
+            "kind": "read_read_write",
+            "variant": 2,
+            "median_ms": 3.5143479108810425,
+            "useful_GB_s": 229.1481630224
+          },
+          {
+            "kind": "read_heavy",
+            "variant": 2,
+            "median_ms": 2.255561947822571,
+            "useful_GB_s": 238.0499673344538
+          }
+        ]
+      },
+      "health_and_ownership": {
+        "parent": {
+          "exit": 0,
+          "failures": [],
+          "checks": {
+            "unchanged_four_pid_birth_boots": true,
+            "exact_chat42": true,
+            "owned_cleanup_zero": true
+          },
+          "last_progress": null,
+          "service_changed": false,
+          "caller_lock_required_until_return": true,
+          "gpu_numerics": "read gpu.json; exit3 is captured-event support rejection, not PASS"
+        },
+        "artifact_sha256": {
+          "gpu.json": "71972c2f0ce5e80ffd0434d8d35e3a3490c2851fcb73f209cc97f5617ccc3ec9",
+          "parent-result.json": "22953ffb29e37b9997082941dfd587451f282bc9af82b447431761789ffaac3c",
+          "remote-result.json": "fbd601ee4aed755527fda831e4f551ab470b0e02778af4405bb6974ff5a20e72",
+          "before.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "after.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "after-chat.json": "2a95f8a9db879350904682f1b384043573d642e4b7737bf46e72718761620933",
+          "production-chat.json": "4bc34cf3097a71bc748a37ad7ac4ba15c95f66f1910a61f61896f4cd6f71040c",
+          "idle-after-chat.json": "68bbb4d64106435a22ec8e85a0ea905f3ed5298e4309bfc78d5c99aa054f73a9"
+        },
+        "unchanged_four_rank_identities": {
+          "strix-1": {
+            "pid": 170462,
+            "birth": 414572,
+            "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+            "dropins": []
+          },
+          "strix-2": {
+            "pid": 105886,
+            "birth": 253861,
+            "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+            "dropins": []
+          },
+          "strix-3": {
+            "pid": 285456,
+            "birth": 661026,
+            "boot": "90fda3bd-5eae-4daf-a87a-b177a2b2fa61",
+            "dropins": []
+          },
+          "strix-4": {
+            "pid": 175444,
+            "birth": 415053,
+            "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+            "dropins": []
+          }
+        },
+        "exact42_stop": true,
+        "seven_idle_integer_zero": true
+      },
+      "actual_parent_pid": 3170634
+    }
+  },
+  "raw_event_times_total": 480,
+  "limits": [
+    "Useful-byte rates, not measured physical DRAM traffic or a hardware ceiling.",
+    "Eager HIP event intervals include possible host enqueue and device scheduling gaps.",
+    "Three 256 MiB add arrays and one 512 MiB read input differ from the historical three 1 GiB add arrays.",
+    "Read-heavy reduction includes arithmetic; per-sample completion and validation affect cache state.",
+    "Exact add checks cover the complete pattern, distributed samples and last element, not every array element.",
+    "Peak Torch memory excludes driver/context allocations and the model in another process.",
+    "No physical counters or full OMP-model performance result."
+  ]
+}
