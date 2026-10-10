@@ -1,0 +1,12 @@
+The fresh local-only v2 closure is `G/codex/msar-tcp-bootstrap-arm-v2`, manifest SHA `478ad5b2e45e1a86d202c51948e0bb390f87402f6d2c24dae5ea786702e081bc`. Parent `9172f990abcd043cad85d67dce1daf7be5867dc5011164bdcf7159bf3e62dfde` adds a bounded owned listener query after actual EX acquisition, staging and the final production snapshot, immediately before concurrent bootstrap launch. It reads at most1MiB from each `/proc/net/tcp` and `tcp6`, examines LISTEN state0A on ports58621/58622, and publishes only fixed port numbers and listening booleans. An observed listener refuses launch. No listener owner, user or PID is inspected or seeded into cleanup, and no existing listener is killed, stolen or reset. The saved observation binds its source SHA and the parent's retained-EX proof. Supervisor `981352fbc5313c84abc1a06230ff3c57929cd3e8096789c061c2c1b8951e501f` independently requires that clear observation, source and lease binding alongside the existing full report/health/cleanup gates. An external actor can open a listener after the check; the campaign lock does not prevent that race or establish exclusive fleet use.
+
+The eleven-file v2 inventory retains the original guardian `96d02123…`, executable `f8e73c5c…`, compile receipt `43267853…`, source library and pinned ownership helpers. Original parent `3c615b41…`, unrun v1 closure `45d59c0f…`, old receipts and the failed native arm are unchanged. No sampler, GPU kernel, numerical gate, peer order, interface, port or timeout changed. Default invocation is local source checks only. Root's later dedicated invocation is:
+
+```sh
+setsid --fork --wait \
+  /nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B \
+  /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-tcp-bootstrap-arm-v2/bootstrap-supervisor-v2.py \
+  --manifest-sha256 478ad5b2e45e1a86d202c51948e0bb390f87402f6d2c24dae5ea786702e081bc --run
+```
+
+This was not executed. Both `G/runs/codex-msar-tcp-bootstrap-v2` and its `-supervisor` output must be fresh. The exact parent holds EX; the unchanged owned outer waits at most3000seconds and never treats local cleanup alone as remote closure. Four actual-source listener groups and three frozen/saved-schema supervisor groups passed locally, including occupied IPv4/IPv6wildcards, non-LISTEN/unrelated sockets, bounded input, boolean typing, wrong query hash/lease and owner cleanup negatives. These CPU string/synthetic archive checks do not qualify live ownership, peer connectivity, GPU/RDMA, numerical behavior, performance or the original initiating cause.
