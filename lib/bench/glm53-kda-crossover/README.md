@@ -1,7 +1,8 @@
-# Prospective KDA target72 selector diagnostic
+# KDA target72 selector diagnostic
 
 This standalone synthetic fixture changes no installed kernel body, model
-runtime or service. It has not run on a GPU. It reuses the immutable reviewed
+runtime or service. Root completed the frozen v3 GPU diagnostic and restored
+the production health checks. It reuses the immutable reviewed
 safe-gate-v4 helper/reference and five layer0 trained parameter slices. All20
 reviewed KDA/conv/model source hashes match the selected current zm7 runtime.
 The copied helper is source-verified before its functions are imported.
@@ -93,6 +94,60 @@ HTTP/SSH, and owned fake CPU children including successful/escaped survivors,
 partial-copy failure, timeout and node-side output redaction. No GPU/API/SSH
 action is part of preparation or these tests.
 
+The completed saved-data audit is in `results/completed-v3.json` (SHA
+`8674f217ebcf5831cfec33bb0efd740202c3d099ead4f960a71e10877d4fd963`).
+It preserves the complete saved GPU metrics and input/output/state hashes,
+all125 sealed file pins,18 launch pins, three exact14-file source copies,
+20 installed source pins, trained-parameter provenance and health/cleanup
+receipts. Root's independent final receipt is bound by SHA
+`7c56effc9b68f0bbb3347e98b1a2192719331d166ca562e48bf4a341b440cde9`.
+The GPU report SHA is
+`8f70954875019936e3c3cdfc53d614e13417cfdee740c1cd45e7eb36213bb03a`;
+the parent result SHA is
+`48ab498f57311075a25b0947f4f41db8b28dbfefb48d68dbace880eac7326fb1`.
+
+The five valid Extend lanes have identical saved target BF16 output and
+FP32 final-state hashes. This includes the actual16→17-chunk crossover:
+both observed fusion flags change from true to false at peer897. The
+peer895/896 same-selector control and peer896 sequence/slot permutation
+also match. These observations do not establish equivalence for other
+inputs, lengths, trained layers, kernel settings or packed model requests.
+
+Extend differs from Generic at the first output token, with maximum output
+difference0.0625 and final-state relative-L2 difference0.0024377148. Against
+the independent FP64 recurrence, Extend has state relative-L2 error
+0.0024377106 and output relative-L2 error0.0034339820; Generic has
+6.9600390e-8 and0.0016653879 respectively. The raw max/RMS/ULP/bit and prefix
+metrics are retained without tolerance-based numerical PASS.
+
+The deliberate wrong-slot lane changes early outputs (first difference at
+token1, maximum difference27.65625). Its wrongly addressed final state
+matches the correct final state at token72. Independently, the intended
+destination remains unchanged and the wrong addressed slot changes. Thus
+this negative control is detected despite final-state convergence; a final
+state comparison alone would miss it. No cause of the convergence is
+assigned by this saved-data audit.
+
+The parent exited0 with no failures. All19 local owner/cleanup pairs and
+remote cleanup report no remaining owned descendants. All four production
+PID/birth/boot/drop-in identities remain unchanged; the strict seven-key
+idle gates and untrimmed production answer42 pass. This attests the owned
+campaign lease and completed checks, not fleet hardware exclusivity.
+
+`python3 -B lib/bench/glm53-kda-crossover/audit-saved.py --out FRESH_FILE`
+reproduces the archive locally, with no runtime imports, network, subprocess
+or GPU execution. It checks the pinned completed root receipt before reading
+run content, verifies exact inventories/source pins and saved metric/hash/
+selector consistency, and writes exclusively outside the protected saved
+run/frozen/runtime trees. `test-saved.py` has17 CPU tests, including changed
+inventory/source observations, contradictory hashes/metrics, lost reference
+coverage, wrong-slot storage controls, strict idle/chat and output guards.
+These are saved-data checks, not an independent numerical GPU rerun. Full
+GPU arrays were not archived. Model cause/quality, global numerical
+equivalence, deployed page/track settings and physical roofline remain
+unassessed. This eager diagnostic contains copies/synchronization and does
+not qualify timing or hardware-counter behavior.
+
 **Wrapper qualification runs from the bound frozen copy**, for example
 `python3 -B G/codex/kda-crossover-fixture-v3/test-parent-guardian.py`.
 Its20 tests verify the actual frozen parent/guardian and plan/helper pins.
@@ -103,7 +158,7 @@ unbound. Such template failures do not reproduce the frozen qualification.
 The14 helper tests may also run locally, but the sealed CPU receipt records
 both suites executed from the frozen v3 copy with bytecode writes disabled.
 
-The reviewed prospective copy is
+The reviewed and completed frozen copy is
 `G/codex/kda-crossover-fixture-v3`, with34 CPU tests passing and no unlisted
 files. Earlier v1/v2 preparation directories are superseded; v3 is the only
 handoff. `results/preparation-v3.json` (SHA
