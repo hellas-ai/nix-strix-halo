@@ -1,0 +1,69 @@
+{
+  "bootstrap_binary_executed": false,
+  "compile_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-tcp-bootstrap-offline-build-v3/compile-receipt.json",
+    "sha256": "4326785330958788b550d60ac76abb00ec0cc25f56663dceb6bfa8983cc25fde"
+  },
+  "compile_receipt_sha256": "4326785330958788b550d60ac76abb00ec0cc25f56663dceb6bfa8983cc25fde",
+  "count": 6,
+  "failed_native_arm_status": "FAILED_NATIVE_COMPONENT",
+  "future_peer_settings": {
+    "init_timeout_seconds": 120,
+    "interface": "cx5fabric0",
+    "ports": [
+      58621,
+      58622
+    ],
+    "rank_hosts": [
+      "strix-3",
+      "strix-4",
+      "strix-2",
+      "strix-1"
+    ],
+    "root_ip": "192.168.25.103"
+  },
+  "gpu_initialized": false,
+  "groups": [
+    "all_four_complete_position_schema_and_missing_duplicate_nonfinite_refusal",
+    "numeric_poll_and_known_error_retained_never_complete",
+    "actual_local_plan_only_cpu_binary_or_original_native_defaults_no_child_lease_http",
+    "actual_cpu_prerequisite_query_exact_library_python_hashes_no_ibverbs_and_drift_refusal",
+    "actual_guardian_cpu_argv_env_reader_join_and_partial_error_hash_only_callback",
+    "poll_forward_return_errno_preserved_and_host_only_source_contract"
+  ],
+  "initiating_cause": "UNASSIGNED",
+  "installed_library_sha256": "3e1bba1908ea467c756bec7a2f07d96e2ac7a61a550d7f648fb55c12f19505a8",
+  "lease_acquired": false,
+  "limits": [
+    "No executable or peer operation performed",
+    "Background-thread phase/peer is current main-operation context, not socket endpoint",
+    "No independent numerical/RDMA/one-shot performance qualification",
+    "No original initiating-cause assignment"
+  ],
+  "peers_queried": false,
+  "schema": "GLM53_MSAR_TCP_BOOTSTRAP_CPU_TEST_V1",
+  "source_pins": {
+    "bootstrap-records.py": "763b4a5af0d7717bc570033ad34613cb5f82337e62f3c7ae4da0e27d845ec559",
+    "build-bootstrap-local.py": "ea28e0ba315dcd913bd1b5ea175a3c0c844eb273adec8727357c2dfef3883b06",
+    "parent.py": "3c615b41fde9219f4d34953194086631b2c690f491fd9435cc86e1f40f1c9fea",
+    "remote-guardian.py": "96d021233ebe3ff06e9a017b201b5693e5f4a36bbb8dcd670b3dee354237594e",
+    "tcp-bootstrap.cpp": "7ab32e728bbb983f5d6669e21e88529445ca8bd410bd0f5909b1576f11d72446",
+    "tcp-bootstrap.md": "d98e3d9f10e46690f06486dd27a348dd61f91ae2e14161fb845b9778f7a46223",
+    "test-bootstrap-cpu.py": "ce5b3e7455a6c49bbf6a0f560afb2913f6aa13b7b4a63149c535c2560ae15cae"
+  },
+  "status": "PASS_LOCAL_CPU_SOURCE_CALLBACK_ONLY",
+  "symbol_inspection": {
+    "executable": [
+      "EXPORTED poll",
+      "EXPORTED hipInit",
+      "EXPORTED hsa_init"
+    ],
+    "library": "UNDEFINED poll@GLIBC_2.2.5",
+    "scope": "LOCAL_ELF_READ_ONLY",
+    "tool": "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib/llvm/bin/llvm-nm"
+  },
+  "test_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-tcp-bootstrap-local-cpu-v3.json",
+    "sha256": "9938ef887881649235dc99f2c6d7d5e1674b954177021fb92cca3176b9708a9f"
+  }
+}

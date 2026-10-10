@@ -32,7 +32,7 @@ def plan(out, expected):
     assert sha(out / 'plan.json') == expected
     p = json.loads((out / 'plan.json').read_text())
     assert p['schema'] == 'GLM53_MSAR_REMOTE_NATIVE_V1' and type(p['rank']) is int and 0 <= p['rank'] < 4
-    assert p['lane'] in ('normal', 'delayed', 'normal256') and p['seconds'] == SECONDS
+    assert p['lane'] in ('normal', 'delayed', 'normal256', 'bootstrap') and p['seconds'] == SECONDS
     assert p['boot'] == Path('/proc/sys/kernel/random/boot_id').read_text().strip()
     assert p['files']['remote-guardian.py'] == sha(__file__)
     assert all(sha(out / name) == pin for name, pin in p['files'].items())
@@ -65,7 +65,8 @@ def stop(out, S, O, never_launched=False):
     raise RuntimeError('REMOTE_CLOSURE_UNPROVEN')
 
 def guard(out, expected, S, O):
-    p = plan(out, expected); records = load('msar_records', out / 'records.py')
+    p = plan(out, expected); cpu = p['lane'] == 'bootstrap'
+    records = load('msar_records', out / ('bootstrap-records.py' if cpu else 'records.py'))
     O.enable_subreaper(); S.durable(out / 'guardian-controller.json', O.process(os.getpid()))
     child = None; rows = []; failure = None; code = None; saved = {}
     def interrupted(*_): raise InterruptedError('NATIVE_GUARD_INTERRUPTED')
@@ -75,19 +76,23 @@ def guard(out, expected, S, O):
         safe = None
         try: safe = records.validate(json.loads(raw), p['rank'], p['lane'] == 'delayed')
         except (ValueError, TypeError, KeyError, AssertionError): pass
-        if safe is not None and len(rows) < 40: rows.append(safe)
+        if safe is not None and len(rows) < (128 if cpu else 40): rows.append(safe)
         else: safe = S.unknown(raw)
         with (out / 'numeric.jsonl').open('a') as stream:
             stream.write(json.dumps(safe, sort_keys=True) + '\n'); stream.flush(); os.fsync(stream.fileno())
     try:
-        candidate = {'normal': 'one-shot.so', 'delayed': 'one-shot-delay.so',
-            'normal256': 'one-shot-256.so'}[p['lane']]
-        argv = [str(out / 'paired-native'), str(out / 'baseline.so'), str(out / candidate), str(p['rank']),
-                *p['bootstraps'], '1000'] + (['--check-only'] if p['lane'] == 'delayed' else [])
+        if cpu:
+            argv = [str(out / 'tcp-bootstrap'), str(p['rank']), *p['bootstraps']]
+        else:
+            candidate = {'normal': 'one-shot.so', 'delayed': 'one-shot-delay.so',
+                'normal256': 'one-shot-256.so'}[p['lane']]
+            argv = [str(out / 'paired-native'), str(out / 'baseline.so'), str(out / candidate), str(p['rank']),
+                    *p['bootstraps'], '1000'] + (['--check-only'] if p['lane'] == 'delayed' else [])
         env = dict(os.environ)
         for key in ('LD_PRELOAD', 'LD_LIBRARY_PATH', 'PYTHONPATH', 'ROCP_TOOL_LIBRARIES', 'ROCP_TOOL_ATTACH',
                     'ROCPROFILER_REGISTER_FORCE_LOAD', 'MSCCLPP_IBV_SO'):
             env.pop(key, None)
+        if cpu: env.update(HIP_VISIBLE_DEVICES='', ROCR_VISIBLE_DEVICES='')
         child = S.Owned(argv, env, out, 'native', O, filtered)
         deadline = time.monotonic() + SECONDS
         while (code := child.peek()) is None:

@@ -20,6 +20,8 @@ BUILD = G / 'codex/msar-one-shot-offline-build-v1'
 RECEIPT = '78a21b0215974c1881af047a12dda766f91075d28fe81a59b6d6bd83d3659c2f'
 BUILD_256 = G / 'codex/msar-one-shot-256-offline-build-v1'
 RECEIPT_256 = '7262f08bce5f9aa9da444df802c9d03c4fb122bc70267e1a98b3b2bb8e0e88b1'
+BOOTSTRAP_BUILD = G / 'codex/msar-tcp-bootstrap-offline-build-v3'
+BOOTSTRAP_RECEIPT = '4326785330958788b550d60ac76abb00ec0cc25f56663dceb6bfa8983cc25fde'
 SUPPORT = G / 'codex/serial-prefix-control-v4-supervisor-root-v2.py'
 SUPPORT_SHA = 'd6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95'
 HEALTH = G / 'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
@@ -28,6 +30,7 @@ PYTHON = '/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3
 HOSTS = ('strix-3', 'strix-4', 'strix-2', 'strix-1')
 IP = {'strix-3': '192.168.25.103', 'strix-4': '192.168.25.104',
       'strix-2': '192.168.25.102', 'strix-1': '192.168.25.101'}
+BOOTSTRAP_ENDPOINTS = ['cx5fabric0:192.168.25.103:58621', 'cx5fabric0:192.168.25.103:58622']
 BOOTSTRAPS = {'normal': ['cx5fabric0:192.168.25.103:58621', 'cx5fabric0:192.168.25.103:58622'],
               'delayed': ['cx5fabric0:192.168.25.103:58623', 'cx5fabric0:192.168.25.103:58624'],
               'normal256': ['cx5fabric0:192.168.25.103:58625', 'cx5fabric0:192.168.25.103:58626']}
@@ -78,7 +81,21 @@ def local_plan(args):
     assert 'prefix = "192.168.25";' in network.read_text()
     assert re.search(r'"strix-3"\s*=\s*\{.*?fabric\s*=\s*103;', network.read_text(), re.S)
     include256 = getattr(args, 'include_256', False)
+    bootstrap = getattr(args, 'bootstrap_only', False)
+    assert not (include256 and bootstrap), 'BOOTSTRAP_EXCLUDES_GPU_VARIANT'
     binaries = {n: str(BUILD / n) for n in FILES}; pins = dict(receipt['outputs'])
+    bootstrap_receipt = None; bootstrap_library = None
+    if bootstrap:
+        assert sha(BOOTSTRAP_BUILD / 'compile-receipt.json') == BOOTSTRAP_RECEIPT
+        cpu = h.read(BOOTSTRAP_BUILD / 'compile-receipt.json')
+        assert cpu['status'] == 'PASS_CPU_COMPILE_ONLY' and cpu['generated_outputs_executed'] is False
+        assert all(sha(HERE / n) == pin for n, pin in cpu['sources'].items())
+        assert sha(cpu['library']) == cpu['library_sha256']
+        assert all(sha(n) == pin for n, pin in cpu['producer_sources'].items())
+        assert sha(BOOTSTRAP_BUILD / 'tcp-bootstrap') == cpu['outputs']['tcp-bootstrap']
+        binaries = {'tcp-bootstrap': str(BOOTSTRAP_BUILD / 'tcp-bootstrap')}
+        pins = dict(cpu['outputs']); bootstrap_receipt = BOOTSTRAP_RECEIPT
+        bootstrap_library = {'path': cpu['library'], 'sha256': cpu['library_sha256']}
     variant_receipt = None
     if include256:
         assert sha(BUILD_256 / 'compile-receipt.json') == RECEIPT_256
@@ -90,13 +107,15 @@ def local_plan(args):
         assert sha(BUILD_256 / 'one-shot-256.so') == variant['outputs']['one-shot-256.so']
         binaries['one-shot-256.so'] = str(BUILD_256 / 'one-shot-256.so')
         pins.update(variant['outputs']); variant_receipt = RECEIPT_256
-    lanes = ['normal', 'delayed'] + (['normal256'] if include256 else [])
+    lanes = ['bootstrap'] if bootstrap else ['normal', 'delayed'] + (['normal256'] if include256 else [])
+    source_files = SOURCE_FILES + (('bootstrap-records.py',) if bootstrap else ())
     return h, health, receipt, {'schema': 'GLM53_MSAR_NATIVE_PARENT_V1', 'status': 'LOCAL_PLAN_ONLY',
-        'out': str(out), 'sources': {n: sha(HERE / n) for n in SOURCE_FILES},
+        'out': str(out), 'sources': {n: sha(HERE / n) for n in source_files},
         'support_sha256': SUPPORT_SHA, 'ownership_pins': h.PINS, 'health_source_sha256': HEALTH_SHA,
         'build_receipt_sha256': RECEIPT, 'variant_receipt_sha256': variant_receipt,
+        'bootstrap_compile_receipt_sha256': bootstrap_receipt, 'cpu_bootstrap_only': bootstrap, 'bootstrap_library': bootstrap_library,
         'binary_pins': pins, 'binary_paths': binaries, 'phases': lanes, 'rank_hosts': list(HOSTS),
-        'bootstrap_source': str(network), 'bootstrap_source_sha256': sha(network), 'bootstraps': BOOTSTRAPS,
+        'bootstrap_source': str(network), 'bootstrap_source_sha256': sha(network), 'bootstraps': {'bootstrap': BOOTSTRAP_ENDPOINTS} if bootstrap else BOOTSTRAPS,
         'seconds_per_rank': 300, 'seconds_per_concurrent_phase': 350,
         'whole_parent_outer_bound_seconds': 4200 if include256 else 3000,
         'lease_or_child_opened': False, 'live_actions_performed': False}
@@ -122,6 +141,9 @@ def run(args):
     checks = {'unchanged_four_pid_birth_boot_dropins': False, 'exact42_stop': False,
               'strict_seven_idle': False, 'local_owned_zero': False, 'remote_owned_zero': False,
               'normal_native_bits_and_timing': False, 'delayed_native_bits': False}
+    if initial['cpu_bootstrap_only']:
+        checks.pop('normal_native_bits_and_timing'); checks.pop('delayed_native_bits')
+        checks['cpu_bootstrap_payloads_and_phases'] = False
     if 'normal256' in initial['phases']: checks['normal256_native_bits_and_timing'] = False
     try:
         O.enable_subreaper(); individual = ConcurrentOwnership(O)
@@ -192,19 +214,28 @@ def run(args):
                     '"%02x%02x:%02x%02x"%tuple(int(v) for v in ' + repr(IP[host]) + '.split("."));'
                     'assert "v2" in (base/"gid_attrs/types/3").read_text();'
                     'print("PINNED_DEPENDENCIES_AND_IB1_GID3_PRESENT")')
+                if initial['cpu_bootstrap_only']:
+                    library = initial['bootstrap_library']
+                    required_hashes = {library['path']: library['sha256'], PYTHON: sha(PYTHON)}
+                    preflight = ('from pathlib import Path;import hashlib;'
+                        'assert all(Path(p).exists() for p in ' + repr(sorted(dependencies)) + ');'
+                        'assert Path("/sys/class/net/cx5fabric0").exists();'
+                        'assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==pin for p,pin in '
+                        + repr(required_hashes) + '.items());print("PINNED_CPU_BOOTSTRAP_DEPENDENCIES_PRESENT")')
                 ssh(host, [PYTHON, '-B', '-c', preflight])
                 ssh(host, ['mkdir', '-m', '700', directory])
                 stage = out / key; stage.mkdir()
                 files = dict(initial['binary_pins'])
-                files.update({n: sha(HERE / n) for n in ('remote-guardian.py', 'records.py')})
+                parser_name = 'bootstrap-records.py' if initial['cpu_bootstrap_only'] else 'records.py'
+                files.update({n: sha(HERE / n) for n in ('remote-guardian.py', parser_name)})
                 files.update({n.removeprefix('src/'): pin for n, pin in h.PINS.items() if n != 'src/transport.py'})
                 p = {'schema': 'GLM53_MSAR_REMOTE_NATIVE_V1', 'rank': rank, 'lane': lane,
-                    'boot': before[host]['boot'], 'seconds': 300, 'bootstraps': BOOTSTRAPS[lane], 'files': files}
+                    'boot': before[host]['boot'], 'seconds': 300, 'bootstraps': initial['bootstraps'][lane], 'files': files}
                 S.durable(stage / 'plan.json', p)
-                paths = list(initial['binary_paths'].values()) + [str(HERE / n) for n in ('remote-guardian.py', 'records.py')]
+                paths = list(initial['binary_paths'].values()) + [str(HERE / n) for n in ('remote-guardian.py', parser_name)]
                 paths += [str(h.B / n) for n in ('src/owned.py', 'src/ownership.py')] + [str(stage / 'plan.json')]
                 command([*SCP, *paths, host + ':' + directory + '/'], 40)
-                ssh(host, ['chmod', '700', directory + '/paired-native'])
+                ssh(host, ['chmod', '700', directory + ('/tcp-bootstrap' if initial['cpu_bootstrap_only'] else '/paired-native')])
                 remote[key].update(staged=True, plan_sha256=sha(stage / 'plan.json'))
             assert snapshot(lane + '-before-launch') == before, 'PREEXEC_PRODUCTION_IDENTITY'
             for rank, host in enumerate(HOSTS):
@@ -232,9 +263,9 @@ def run(args):
                 launcher = h.read(evidence / 'launcher-result.json'); h.zero(r['cleanup']); h.zero(launcher['cleanup'])
                 assert r['status'] == 'COMPLETE_NATIVE_RANK' and r['exit'] == 0 and r['failure'] is None
                 assert r['rank'] == HOSTS.index(host) and r['boot'] == before[host]['boot'] and r['plan_sha256'] == entry['plan_sha256']
-                summary = load('msar_parent_records', HERE / 'records.py').complete(r['records'], r['rank'], lane == 'delayed')
+                summary = load('msar_parent_records', HERE / ('bootstrap-records.py' if initial['cpu_bootstrap_only'] else 'records.py')).complete(r['records'], r['rank'], lane == 'delayed')
                 results.append({'lane': lane, 'host': host, 'summary': summary, 'remote_result_sha256': sha(evidence / 'remote-result.json')})
-            checks[{'normal': 'normal_native_bits_and_timing', 'delayed': 'delayed_native_bits',
+            checks[{'bootstrap': 'cpu_bootstrap_payloads_and_phases', 'normal': 'normal_native_bits_and_timing', 'delayed': 'delayed_native_bits',
                 'normal256': 'normal256_native_bits_and_timing'}[lane]] = True
     except BaseException as e: fail('component', e)
     finally:
@@ -286,14 +317,18 @@ def run(args):
         finally:
             os.close(fd)
             for sig, handler in saved.items(): signal.signal(sig, handler)
-    result = {'status': 'PASS_NATIVE_COMPONENT' if not failures and all(checks.values()) else 'FAILED_NATIVE_COMPONENT',
+    success = 'PASS_CPU_BOOTSTRAP_COMPONENT' if initial['cpu_bootstrap_only'] else 'PASS_NATIVE_COMPONENT'
+    failure = 'FAILED_CPU_BOOTSTRAP_COMPONENT' if initial['cpu_bootstrap_only'] else 'FAILED_NATIVE_COMPONENT'
+    result = {'status': success if not failures and all(checks.values()) else failure,
+        'cpu_bootstrap_only': initial['cpu_bootstrap_only'], 'gpu_rdma_correctness': 'UNASSESSED',
         'checks': checks, 'failures': failures, 'results': results, 'fd_closed_after_cleanup_attempts': True,
         'production_service_changed': False, 'model_quality': 'UNASSESSED', 'physical_roofline': 'UNASSESSED'}
     S.durable(out / 'parent-result.json', result); print(json.dumps(result, sort_keys=True))
-    return int(result['status'] != 'PASS_NATIVE_COMPONENT')
+    return int(result['status'] != success)
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__); p.add_argument('--run', action='store_true')
+    p.add_argument('--bootstrap-only', action='store_true', help='host TCP discriminator; no native GPU bench')
     p.add_argument('--include-256', action='store_true', help='append the optional exact 256-thread normal phase')
     p.add_argument('--label', default='codex-msar-one-shot-native-v1'); args = p.parse_args()
     if args.run: raise SystemExit(run(args))
