@@ -1,0 +1,34 @@
+{
+  "schema": "GLM53_FP8_KG_V2_SAVED_ARCHIVE_QUALIFICATION_V1",
+  "status": "LOCAL_SAVED_RUN_AUDIT_AND10_CPU_TESTS_PASS",
+  "live_actions": false,
+  "actual_GPU_run_owned_by": "root",
+  "root_parent_completion_session": 90685,
+  "archive": {
+    "repository_path": "lib/bench/results/glm53-fp8-kg-graph-v2-gpu.json",
+    "campaign_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-kg-independent-final-v2.json",
+    "sha256": "864055730e7ce2fcb38e6ca428c08976868b2bcb6d7743b5edd9d18061e1cb33"
+  },
+  "source_pins": {
+    "lib/bench/fp8-kg-wrapper/archive-saved-run.py": "ce0a8f180f50cfdbfa029c68053c17846643ce64852045e731a37b81ec93b6ea",
+    "lib/bench/fp8-kg-wrapper/test-archive-saved-run.py": "1062650ad5c2a81939ef2ea8790581a99dd6f7311f98804dfaac3448dc689186",
+    "lib/bench/fp8-graph-wrapper/archive-saved-run.py": "a008e6ef72cba56b53ff2dc84636b27deafaf2231761ed9f2ec688d03cf4525d"
+  },
+  "CPU_tests": {
+    "count": 10,
+    "status": "PASS",
+    "scope": "Actual saved-byte mutation, source/namespace, progress, exactness, graph, raw-pair and reproducibility controls; no GPU/API/SSH"
+  },
+  "root_final_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-kg-root-final-v2.json",
+    "sha256": "97e230f0308c6680c42fac686c433bd185c4da5c8bef9b47c379ee8ee017796d"
+  },
+  "result": "KG8 native exact for91 tested comparisons; rejected as distinct-stream replacement due all16-pair M2/M4/M8 regressions in warm and pressure lanes",
+  "outlier_policy": "All16 AB/BA pairs preserved per group, including first M1 outlier; no empty subtraction or AA correction",
+  "old_v1_invalid_launch": "Preserved separately; no v1 source/evidence is promoted to native result",
+  "limits": [
+    "Component-only synthetic routing",
+    "No achieved-occupancy causal claim",
+    "No full-model, physical DRAM, roofline or fleet-exclusivity claim"
+  ]
+}
