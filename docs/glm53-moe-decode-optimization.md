@@ -192,3 +192,30 @@ weight/scale layout. It excludes fixed model weights. These are logical
 references, not measured DRAM reads or realized cache savings. Four-step unions
 are also saved, but no cross-step cache residency is claimed. Captured-C bitwise
 baseline replay, candidate performance and model quality remain unqualified.
+
+The first actual captured route-axis replay subsequently completed all eight
+native lanes, but root tool session 1459 terminated with exit 1. The immutable
+archive is `lib/bench/results/glm53-moe-captured-route-axis-actual-v1.json`,
+SHA256 `cadc081c2daf3f47f3d6fc1455c364eefe92f0d49712d19aad8d50e6aa85d5d7`.
+Root independently repeated the all-rank gate and candidate validator: all 192
+baseline packets and all 192 candidate packets matched captured C bitwise.
+Each rank retained 96 eager timing groups, eight ABBA quartets, four AA pairs
+and four empty controls per group. Timings vary substantially by rank and
+condition; no fleet, model or physical-roofline speedup is qualified.
+
+The parent failed its aggregate cleanup check because `scan(0, known)` selected
+2009 entries with process group/session zero and chose PID 2 as its earliest
+anchor. Cleanup reported `PermissionError`; the precise failing syscall was
+not captured. All 132 normal command cleanup receipts and all eight remote
+lane closures passed. The independent outer cleanup passed, retained EX was
+closed before authoritative terminal, and root subsequently checked that all
+140 outer-recorded process births were absent. Production identities remained
+unchanged, exact `42`/`stop` passed, and all seven idle counters were integer
+zero. These independent checks preserve the original failed parent status.
+
+Fresh parent-v3 scopes aggregate selection to the actual positive controller
+and ledger-derived births. Root repeated its real-process isolation test:
+owned children are cleaned, a missing cleanup receipt remains a failure, and
+an unrelated sibling session survives unchanged. Source-only repeat16 graph
+timings and a separate BF16 projection placement control are the next steps;
+neither has a qualified native result yet.
