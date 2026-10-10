@@ -1,7 +1,7 @@
 {
   "schema": "GLM53_DECLARATIVE_STARTUP_RECOVERY_V1",
   "date": "2026-10-10",
-  "status": "PASS_DECLARATIVE_FIX_CURRENT_CLUSTER_UNAVAILABLE",
+  "status": "PASS_DECLARATIVE_FIX_AND_CURRENT_PRODUCTION_RECOVERY",
   "source_commits": {
     "startup_package": "56383bb7ea650dc4494c7fc428ef271edfd1d3e6",
     "fleet": "58bb18c5436cc78f1d6193d3ac4d88e334c082f0",
@@ -376,7 +376,7 @@
     "current_production_ready": false,
     "reachable_peers_fixed_systems_clean_runtime_dropins": true,
     "peer_errors": "Gloo TCP connection reset/closed errors beginning at 15:11 UTC; node3 names strix-2 fabric IP192.168.25.102. This establishes peer transport failure, not the reason strix-2 disappeared.",
-    "cause": "UNDETERMINED; no new strix-2 boot identity observable",
+    "cause": "Last netconsole records orderly OS power-off at 15:11:21.563 UTC. Shutdown requestor and current physical power state remain unknown.",
     "result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-post-fix-current-readonly-v1/result.json",
     "result_sha256": "36de8e3ae5a7e285fa3ce7004d120f319894a631f0bc45c48cdc842066f574a5",
     "note": "The earlier recovery PASS is historical. Current unavailability followed it; missing-awk startup failure has not recurred on the reachable fixed peers.",
@@ -390,6 +390,37 @@
       "result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-post-fix-neighbors-readonly-v1/result.json",
       "result_sha256": "fa042ac05a70bd6c881281cfbda092faaaa978784ac51e7b50f9db4fe378c991",
       "interpretation": "No current neighbor resolution from Trex. Router STALE LAN entry is historical; no new boot/fault evidence establishes the cause."
+    },
+    "shutdown_recovery": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/strix2-orderly-shutdown-recovery-v1.json",
+      "sha256": "8e3b8412cdcb2c0e2f0fd32675141dd79764ae1c5f6ff5b20a34e0d43dd2a2e9"
+    },
+    "latest_readiness": {
+      "checked_utc": "2026-10-10T15:57:38.346982+00:00",
+      "current_production_ready": false,
+      "reachable_peers_qos_priority3_pfc_and_timer_verified": true,
+      "result": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-roofline-readiness-20261010T1600Z-v1/result.json",
+        "sha256": "c96eb74d1b67962bc117a5d7aacabdb34ca94c53972cf298352fee21678b303d"
+      },
+      "strix_1_and_4_rebooted_into_fixed_nix_systems": true
+    },
+    "latest_production_recovery": {
+      "checked_utc": "2026-10-10T16:16:11.405686+00:00",
+      "status": "PASS_FOUR_RANK_PRODUCTION_RECOVERED",
+      "checks": {
+        "exact42_stop": true,
+        "four_fixed_nix_systems_and_units": true,
+        "four_stable_service_pid_birth_and_boot": true,
+        "seven_idle_integer_zero": true
+      },
+      "result": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-after-wake-baseline-v1/result.json",
+        "sha256": "bd8ced7c8e5030753e552e07ec3ddce50fa7a6fe3002303b4f6ea5f96e3668aa"
+      },
+      "service_restarts": 0,
+      "runtime_dropin_writes": 0,
+      "current_production_ready": true
     }
   }
 }

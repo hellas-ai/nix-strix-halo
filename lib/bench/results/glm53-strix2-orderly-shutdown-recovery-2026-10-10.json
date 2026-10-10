@@ -1,0 +1,78 @@
+{
+  "checked_utc": "2026-10-10T16:07:49.615661+00:00",
+  "interpretation": "Last recorded transition is an orderly OS power-off. Requestor, reason for the request, and current physical power state are not established. No later boot is present in this captured netconsole tail.",
+  "msar_live_prerequisites": {
+    "strix-1_and_strix-4": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-prerequisites-readonly-peers-v1/result.json",
+      "sha256": "03d54cf85e88a0359858e097e959a089378ded652518f503568c8113cd6a8401"
+    },
+    "strix-2": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-prerequisites-readonly-rank2-v1/result.json",
+      "sha256": "c6b6f5bc924de567795c6f17614a456aa84542b0e4d1bdf211c65a3b817e5706"
+    },
+    "strix-3": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-prerequisites-readonly-v1/result.json",
+      "sha256": "e41ddae7a213e8475df612e2df1f1e261eece311988d54a216eed90ecb852704"
+    }
+  },
+  "netconsole": {
+    "bytes": 24061205,
+    "mtime_utc": "2026-10-10T16:07:18.402844+00:00",
+    "path": "/var/log/netconsole/strix-2.log",
+    "shutdown_lines": [],
+    "tail_bytes": 65536,
+    "tail_sha256": "b7330d57ebecacd89a9ebd4bc7d9c7cfcc5d2e3a63ed5f83862e43fbb4656b74"
+  },
+  "post_reboot_fleet_readiness": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-roofline-readiness-20261010T1600Z-v1/result.json",
+    "sha256": "c96eb74d1b67962bc117a5d7aacabdb34ca94c53972cf298352fee21678b303d"
+  },
+  "power_strip": {
+    "credential_variable_available": false,
+    "individual_host_outlet_entities_present": false,
+    "live_API_not_queried_with_resolved_credential": true,
+    "read_only_storage": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-strix2-ha-storage-readonly-v1/result.json",
+      "sha256": "a070f2ed2bcdbf4bd09448c9a51f819fa851350954342fdd2b7cb49fda511a97"
+    },
+    "writes": 0
+  },
+  "roofline_achieved": false,
+  "schema": "GLM53_STRIX2_ORDERLY_SHUTDOWN_RECOVERY_V1",
+  "shutdown_local": "2026-10-10T17:11:21.563+02:00",
+  "shutdown_utc": "2026-10-10T15:11:21.563+00:00",
+  "status": "PASS_STRIX2_WOKEN_AND_FOUR_RANK_PRODUCTION_RECOVERED",
+  "wake": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-strix2-declarative-wake-v1/result.json",
+    "sha256": "23af7dae6787de716c3caeb298f2584399666710b18d77a4d5a11d65ea08b44c"
+  },
+  "wake_owned_cleanup": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-strix2-declarative-wake-v1/owned-zero.json",
+    "sha256": "19227daa6a19c11a9899bcb998c7195a78d5fd45c618081c5c10a54ea70cb9ec"
+  },
+  "latest_checked_utc": "2026-10-10T16:16:11.405686+00:00",
+  "after_wake_boot": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-after-wake-readonly-v1/result.json",
+    "sha256": "9e6fc5b06a31544deb4851b28747732549866a83b45ae14a642fedc8836ebaf3"
+  },
+  "verified_strix2_boot": {
+    "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+    "system": "/nix/store/igzhba55rngzslbayj5xl0ikvpgdwpai-nixos-system-strix-2-26.11.20260916.b1b8759",
+    "qos_priority3_pfc": true,
+    "reconcile_timer_active": true,
+    "result": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-strix2-wake-verified-v1/result.json",
+      "sha256": "93da9eb8bc4e279e8e06645f4ad8c1bb050aa0ffb98474888f7984e220ee5658"
+    }
+  },
+  "production_baseline": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-after-wake-baseline-v1/result.json",
+    "sha256": "bd8ced7c8e5030753e552e07ec3ddce50fa7a6fe3002303b4f6ea5f96e3668aa"
+  },
+  "production_baseline_owned_cleanup": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-after-wake-baseline-v1/owned-zero.json",
+    "sha256": "19227daa6a19c11a9899bcb998c7195a78d5fd45c618081c5c10a54ea70cb9ec"
+  },
+  "model_performance_after_recovery": "UNASSESSED",
+  "GPU_experiments_run_before_recovery": false
+}
