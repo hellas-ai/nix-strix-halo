@@ -1,0 +1,51 @@
+{
+  "schema": "GLM53_TARGET_KDA_COLUMN_WEIGHT_CPU_V1",
+  "status": "CPU_ACTUAL_PATCHED_METHODS_PASS_NATIVE_NOT_RUN",
+  "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "patch": {
+    "path": "pkgs/sglang/glm53/patches/0065-glm53-target-kda-column-weight.patch",
+    "sha256": "7e4095b596aba559f5a6e499adbd350f1ff5907f2726d200dd924a5eb039090b"
+  },
+  "test": {
+    "path": "lib/bench/test-glm53-kda-column-weight.py",
+    "sha256": "da8e47ea46b17013f00587c98732559d86fb84d5cb6e972b3ad15cd79647a7ae",
+    "groups_passed": 7,
+    "command": "ROCP_TOOL_LIBRARIES='' /nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/bin/sglang-python lib/bench/test-glm53-kda-column-weight.py -v"
+  },
+  "installed_sources": {
+    "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+    "srt/layers/quantization/unquant.py": "9f071f09eba9522e8d2b3e26fa0f12c0a6564da22b8062d5c8a12df9db4202bb",
+    "srt/layers/linear.py": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47",
+    "srt/configs/glm5_next.py": "3b3c7aa3ae60e1cf59edf91e1c11a6aa49be7532340c8e2482f7f75ed859f3e0",
+    "srt/models/glm5_next_nextn.py": "ae00f0aa187d3f797a011e0691d9540e5a9ad84c350660670fc69ff78a40c153",
+    "srt/models/deepseek_nextn.py": "56cf0d2267400050765fe6c870a2b89068bc7e032a24fd493d31da7ffc52d84f",
+    "srt/model_loader/loader.py": "69043753c6158f200c17ffda174282cef62430320d3d7caab361c39426a1902e"
+  },
+  "flag": "SGLANG_GLM53_KDA_COLUMN_WEIGHT=1",
+  "default": "OFF",
+  "expected_target_matrices_per_TP4_PP1_rank": 34,
+  "draft_matrices_marked": 0,
+  "scope": "SOURCE_EXPECTATION_NOT_LOADED_MODEL_ATTESTATION",
+  "checkpoint_config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+  "per_weight_bytes": 52559872,
+  "total_expected_target_bytes": 1787035648,
+  "Parameter_identity_and_loader_attributes_preserved": true,
+  "real_six_shard_loader_into_repacked_CPU_weight_passed": true,
+  "BF16_encodings_tested": 65536,
+  "idempotent_postprocess_pointer": true,
+  "CPU_placement_predicate_substituted": true,
+  "GPU_initialization_and_selection_trapped": true,
+  "GPU_initialized": false,
+  "native_run": false,
+  "model_quality": "UNASSESSED",
+  "startup_overlap_model_semantics": "UNASSESSED",
+  "larger_M_component_source_sha256": "4636b3e38dcb34aa44cc46fd70b7170b0f9c215022d40bd417fae05c0d6a4cc4",
+  "larger_M_rows": [
+    32,
+    128,
+    512,
+    1024
+  ],
+  "Nix_wiring": "NOT_CHANGED_OWN_WORKTREE_HAS_OLDER_PATCH_LIST",
+  "deployed": false
+}
