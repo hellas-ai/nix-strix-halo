@@ -1,0 +1,58 @@
+{
+  "GPU_initialized": false,
+  "actual_configuration_query_compiles": 32,
+  "actual_producer_fixture_source_sha256": "dbe95468b1f33794aa77b3a6c1494bacd3590dff986f973777d14beb96e55971",
+  "actual_producer_source_pins": {
+    "srt/entrypoints/http_server.py": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7",
+    "srt/managers/scheduler_components/memory_usage.py": "82844af91ffed25cf1468ce3ee9afa4bf7d170432d6e7a3242971bb886848e40",
+    "srt/model_executor/graph_memory_usage.py": "e98c9a6d7c4af6eff1302e0a592cd1724098b043cbd47cdb0c25780d3058ae9b",
+    "srt/observability/startup_time.py": "930118e13fd1ceeaf4dd78a31533eff4a474bf63bd5e53a7958933431d49e87a",
+    "srt/speculative/spec_info.py": "70b5ad7da7caa65afd07e361dd936c6a13d6093a7eabf3a57e1ed534fbf92840",
+    "srt/speculative/spec_registry.py": "7a0c983c6f51b345cced1fa5848f0f30dd879509ecdce55c642fb4c2ead055cb"
+  },
+  "actual_wire_projections_per_return": 2,
+  "configuration_before_after_equal": true,
+  "cpu_suites": {
+    "test-server-info.py": {
+      "source_sha256": "dbe95468b1f33794aa77b3a6c1494bacd3590dff986f973777d14beb96e55971",
+      "status": "PASS",
+      "stderr_sha256": "bd94c10e4be015fc6d7fc809affa64e5f48d3f8561f4e3ecec35787ebb9a706b",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 12
+    },
+    "test-wire-two-hop.py": {
+      "source_sha256": "58c379ace93bbcc053a7e2516ab800940192b762e3024a8635f47be6fd9b26b7",
+      "status": "PASS",
+      "stderr_sha256": "b399e0e83e3ae12a84ef53ed1d08bc13e7039423aa11f865282e297878a434fd",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 14
+    }
+  },
+  "fresh_v3_configuration_override": {
+    "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3",
+    "manifest_sha256": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549"
+  },
+  "generated_cache": false,
+  "graph_phases": 6,
+  "interpreter": {
+    "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+  },
+  "inventory_before_after_exact": true,
+  "inventory_files": 42,
+  "limits": [
+    "Modeled manager readbacks and HTTP/SSH results; generated query sources compiled rather than remotely executed.",
+    "No live model or trace qualification."
+  ],
+  "live_actions": false,
+  "manifest_sha256": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549",
+  "model_quality_pass": false,
+  "numerical_pass": false,
+  "preserved_v2_negative_fixture_unchanged": true,
+  "private_canary_excluded": true,
+  "sampling_law_pass": false,
+  "server_snapshot_fields": 21,
+  "source_script_sha256": "9ce68adc8e18e68c4c29cba145a9a36aa448947a8e34816c834d65512bb8dce0",
+  "startup_fields": 5,
+  "status": "PASS_FROZEN_26_CPU_TESTS_AND_ACTUAL_PRODUCER_CONFIGURATION_TWICE"
+}

@@ -98,3 +98,23 @@ independently reproduces the startup schema failure from the installed pure
 producer functions. Boots and drop-ins stayed stable; service PID/births
 changed through the owned restart and restored production passed exact42,
 stop and strict idle. This saved audit supplies no numerical qualification.
+
+Root independently integrated the structured metadata fix and ran all75 source
+CPU checks. The [root v4 source receipt](results/root-concrete-adapter-cpu-v4.json),
+SHA256 `9c5e06615828f30ddabe75f4652bd3a38febe46ecc2d8352abad20f0c6e3447e`,
+matches the author source, policy and dependency pins. Driver, geometry,
+parent, node, wire and ownership bytes remain exact v2; transport's AST
+outside `server_safe` and its math import is unchanged.
+
+The separate fresh `serial-prefix-control-arm-v3` contains42 listed files,
+manifest SHA256 `1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549`,
+and the unchanged plan. Its [standalone root freeze audit](results/root-private-freeze-review-v3.json),
+SHA256 `5c2d543e4f82fa9302eedb9b9cd924a5c12b9e2674fa04fb59c01b2f6f7f6189`,
+checks all sources, immutable helpers, exact private guard rewrites and the
+existing runtime/package/interpreter proofs. The [actual frozen26-test check](results/root-private-producer-v3.json),
+SHA256 `a34e7f3ce9f3d5106a2c5ccb4f2ae9ffb31ef039dc92c9159684b8746e52eaea`,
+runs14 node/controller two-hop tests and12 actual-producer groups, then runs
+the actual configuration method twice with the new bundle binding and all32
+query sources compiled. HTTP/SSH responses are modeled; both configurations
+are equal and no bytecode cache is created. These remain source and CPU
+preconditions, with no live numerical or geometry qualification.

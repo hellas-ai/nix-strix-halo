@@ -12,6 +12,8 @@ A later bounded component control should retain the existing95 original native c
 
 Sources are `lib/bench/experiments/glm53-fp8-route-transposed-kernel.py`, `glm53-fp8-route-transpose-contract.py`, `glm53-fp8-route-transpose-offline.py` and `audit-fp8-route-transpose-offline.py`. Saved unsealed CPU artifacts are `G/prefill/codex/fp8-route-transpose-offline-v1`; the committed local-read feasibility receipt is `lib/bench/results/glm53-fp8-route-transpose-offline-feasibility.json`.
 
+Root independently replayed all seven source/IR mutation tests and reproduced the saved feasibility receipt byte for byte. A separate explicit CPU compile in `G/codex/fp8-route-transpose-offline-root-v1` also passed the complete IR contracts with GPU initialization and driver selection trapped. All six baseline/candidate TTIR, TTGIR and LLVM files match the author's compilation after normalizing only the reproduction directory; both lanes retain the same resource reports. The [root review](../lib/bench/results/glm53-fp8-route-transpose-offline-root-review-v1.json), SHA256 `02d52a0c69ba7af6c717a48c1adec1b650f2224e347c98c7dac353d6ea4a3c04`, binds the separate compile inventory and [root feasibility audit](../lib/bench/results/glm53-fp8-route-transpose-offline-root-feasibility-v1.json). This remains source/compile evidence with native equivalence and performance unmeasured.
+
 ```sh
 python3 -B lib/bench/experiments/test-audit-fp8-route-transpose-offline.py
 python3 -B lib/bench/experiments/audit-fp8-route-transpose-offline.py --artifacts /mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-offline-v1 --out /tmp/fresh-transpose-audit.json

@@ -1,0 +1,178 @@
+{
+  "GPU_initialized": false,
+  "Triton_driver_selected": false,
+  "audit_source_sha256": "2badd1e8e912690eb137f7e73ed1236c0748161321ed757c56a14aeaee7facc2",
+  "author_saved_audit_reproduction": {
+    "byte_equal": true,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-offline-author-root-repro-v1.json",
+    "sha256": "848f8e2f3b6121d8cefbdfe00adb42f331c4e6b89d997630af5a395382141342"
+  },
+  "compile_launcher": {
+    "path": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/bin/sglang-python",
+    "sha256": "fad751349bba96fa1481865dc1fab13cb5e9707067c0c2be4764c81c5e8b2b73"
+  },
+  "complete_IR": [
+    {
+      "level": "ttir",
+      "normalized_sha256": "24308c7673f04d0ef914a4259c7622ff6fa82d7ad450044bc67c06372cfdce2b",
+      "status": "COMPLETE_IR_EQUAL_AFTER_ONLY_AXIS_FILENAME_NORMALIZATION"
+    },
+    {
+      "level": "ttgir",
+      "normalized_sha256": "80325ffba843ffe2c524d0b2cb5f3555446b4fd06ff90404496d204a36fb4190",
+      "status": "COMPLETE_IR_EQUAL_AFTER_ONLY_AXIS_FILENAME_NORMALIZATION"
+    },
+    {
+      "level": "llir",
+      "normalized_sha256": "93603b03667244c5d34ae7fe1bf82dc46bc7d2e8b2451e19548fd2b9cffc9fa4",
+      "status": "COMPLETE_IR_EQUAL_AFTER_ONLY_AXIS_FILENAME_NORMALIZATION"
+    }
+  ],
+  "hardware_dispatch_order": "UNMEASURED",
+  "live_fleet_actions": false,
+  "native_equivalence": "UNMEASURED",
+  "native_run": false,
+  "performance": "UNMEASURED",
+  "resources": [
+    {
+      "compiler": {
+        "NumSGPRsForWavesPerEU": 54,
+        "NumVGPRsForWavesPerEU": 102,
+        "NumVgprs": 102,
+        "Occupancy": 12,
+        "SGPRBlocks": 0,
+        "TotalNumSgprs": 54,
+        "VGPRBlocks": 12,
+        "codeLenInByte": 10168
+      },
+      "dynamic_shared_bytes": 128,
+      "lane": "baseline",
+      "metadata": {
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 54,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 102,
+        "vgpr_spill_count": 0
+      }
+    },
+    {
+      "compiler": {
+        "NumSGPRsForWavesPerEU": 52,
+        "NumVGPRsForWavesPerEU": 102,
+        "NumVgprs": 102,
+        "Occupancy": 12,
+        "SGPRBlocks": 0,
+        "TotalNumSgprs": 52,
+        "VGPRBlocks": 12,
+        "codeLenInByte": 10168
+      },
+      "dynamic_shared_bytes": 128,
+      "lane": "transposed",
+      "metadata": {
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 52,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 102,
+        "vgpr_spill_count": 0
+      }
+    }
+  ],
+  "root_author_complete_IR_correspondence": [
+    {
+      "lane": "baseline",
+      "only_reproduction_directory_normalized": true,
+      "stage": "ttir"
+    },
+    {
+      "lane": "baseline",
+      "only_reproduction_directory_normalized": true,
+      "stage": "ttgir"
+    },
+    {
+      "lane": "baseline",
+      "only_reproduction_directory_normalized": true,
+      "stage": "llir"
+    },
+    {
+      "lane": "transposed",
+      "only_reproduction_directory_normalized": true,
+      "stage": "ttir"
+    },
+    {
+      "lane": "transposed",
+      "only_reproduction_directory_normalized": true,
+      "stage": "ttgir"
+    },
+    {
+      "lane": "transposed",
+      "only_reproduction_directory_normalized": true,
+      "stage": "llir"
+    }
+  ],
+  "root_compile_inventory": {
+    "baseline.llir": "93603b03667244c5d34ae7fe1bf82dc46bc7d2e8b2451e19548fd2b9cffc9fa4",
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "baseline.s": "a6d56c6fa3adb41bbba9b186e5f6c9419257e29176eac3f218e5934b8ec62c62",
+    "baseline.ttgir": "80325ffba843ffe2c524d0b2cb5f3555446b4fd06ff90404496d204a36fb4190",
+    "baseline.ttir": "24308c7673f04d0ef914a4259c7622ff6fa82d7ad450044bc67c06372cfdce2b",
+    "compile.json": "0e6ae4ff9bb42ac2cf6b5edc32052e68ad557f7695953cb8f463c757a24d6dce",
+    "compile.py": "acfdaaf083f6e485fe993711f0b317682318f3b595a53071fe1bae79c5ca5a9f",
+    "compiler-cache/ARGJAZTC5ILGRCLEOQFTPGGESD4GB2GRMSFXNXSAT6D7R5ICWMHA/__grp___gfx1151_fp8_moe_gemv.json": "4b34bae3b06ab2eccdce3ee6b2efd1eb84fde1d033861b44f926754cf49105da",
+    "compiler-cache/ARGJAZTC5ILGRCLEOQFTPGGESD4GB2GRMSFXNXSAT6D7R5ICWMHA/_gfx1151_fp8_moe_gemv.amdgcn": "3bd91347f84192b1537c0c16946f236cf385b5a233a0439072a5efecfcd93d60",
+    "compiler-cache/ARGJAZTC5ILGRCLEOQFTPGGESD4GB2GRMSFXNXSAT6D7R5ICWMHA/_gfx1151_fp8_moe_gemv.hsaco": "b5120c0155738da4e14b78786d6fe15aa4385ccfd432b2c2c5aa15f0148ed7c4",
+    "compiler-cache/ARGJAZTC5ILGRCLEOQFTPGGESD4GB2GRMSFXNXSAT6D7R5ICWMHA/_gfx1151_fp8_moe_gemv.json": "30076cf9761ebcc69e8b04beecac3409d7fbb8da269b7fca56a3771827dd5cef",
+    "compiler-cache/ARGJAZTC5ILGRCLEOQFTPGGESD4GB2GRMSFXNXSAT6D7R5ICWMHA/_gfx1151_fp8_moe_gemv.llir": "3d4c0a84d97857c2f701022bac0b59c5daa3b3b283f532cf467e54069c7fd9a9",
+    "compiler-cache/ARGJAZTC5ILGRCLEOQFTPGGESD4GB2GRMSFXNXSAT6D7R5ICWMHA/_gfx1151_fp8_moe_gemv.source": "793bc66c10371ce5d182384932b7bf38f1148955c5cddd1297d815570a2b0002",
+    "compiler-cache/ARGJAZTC5ILGRCLEOQFTPGGESD4GB2GRMSFXNXSAT6D7R5ICWMHA/_gfx1151_fp8_moe_gemv.ttgir": "00dec87b7cbd1b333bbec87e6552ad6ca3e871845c173600546d252d99a8c7c0",
+    "compiler-cache/ARGJAZTC5ILGRCLEOQFTPGGESD4GB2GRMSFXNXSAT6D7R5ICWMHA/_gfx1151_fp8_moe_gemv.ttir": "e0e99cf1678dea179cb62aaebb6cdc04528f6ec68c1a29287374ed7d93b21693",
+    "compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/__grp___gfx1151_fp8_moe_gemv.json": "44c19faf83d5fd91463e018861d7fc4d11cc35ab8bf45a5d3a8d4c7e3d78760b",
+    "compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.amdgcn": "a6d56c6fa3adb41bbba9b186e5f6c9419257e29176eac3f218e5934b8ec62c62",
+    "compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.hsaco": "1377e8fd4e8a9629b5be9c1f96ebc74a37d2bb9d0f3e2a58b46e89c8bbac8ff6",
+    "compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.json": "d0065315e71b6a7a94071c857e41c19a8113ed3f24d3fe976fd661e1cb6e11b1",
+    "compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.llir": "93603b03667244c5d34ae7fe1bf82dc46bc7d2e8b2451e19548fd2b9cffc9fa4",
+    "compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.source": "9c02b4899ea8c1b8b942d5b77e7c11ff6bdf6f3c0cb0256858f4fba660da2eee",
+    "compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.ttgir": "80325ffba843ffe2c524d0b2cb5f3555446b4fd06ff90404496d204a36fb4190",
+    "compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.ttir": "24308c7673f04d0ef914a4259c7622ff6fa82d7ad450044bc67c06372cfdce2b",
+    "source-contract.py": "44b231a2ffa5382d8f6280acb9883d28a5da7febe7ab5248e7a90c23a06c4ae2",
+    "transposed.llir": "3d4c0a84d97857c2f701022bac0b59c5daa3b3b283f532cf467e54069c7fd9a9",
+    "transposed.py": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258",
+    "transposed.s": "3bd91347f84192b1537c0c16946f236cf385b5a233a0439072a5efecfcd93d60",
+    "transposed.ttgir": "00dec87b7cbd1b333bbec87e6552ad6ca3e871845c173600546d252d99a8c7c0",
+    "transposed.ttir": "e0e99cf1678dea179cb62aaebb6cdc04528f6ec68c1a29287374ed7d93b21693"
+  },
+  "root_independent_compile_audit": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-offline-root-feasibility-v1.json",
+    "sha256": "e7e45f30e9ce2ecdbb07d4c5ab939baf8f200a703e849f1f146f8ea7e762f9f7"
+  },
+  "root_source_tests": {
+    "all_pass": true,
+    "command": "python3 -B lib/bench/experiments/test-audit-fp8-route-transpose-offline.py",
+    "interpreter": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "tests": 7
+  },
+  "runtime_change": false,
+  "scope": "Exact two source axis changes, unchanged normalized complete IR for one declared specialization, saved source/IR mutation tests and independent CPU target compilation. Native comparisons and timing remain required.",
+  "source_contract": {
+    "FN_decoder_BF16_store_scale_clamp_masks_dot128_ascending_groups": "Unchanged complete AST and source bytes except the two program-ID integers",
+    "baseline_axes": {
+      "N": 0,
+      "route": 1
+    },
+    "candidate_axes": {
+      "N": 1,
+      "route": 0
+    },
+    "candidate_sha256": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258",
+    "native_equivalence": "UNMEASURED",
+    "original_sha256": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "scheduling_order_or_cache_benefit": "UNMEASURED",
+    "status": "EXACT_TWO_AXIS_SOURCE_CHANGE_ONLY"
+  },
+  "source_qualification": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-fp8-route-transpose-offline-qualification.json",
+    "sha256": "7733d95a24af5cec5eb9d06c680fa9d834b20882ab3c9704595fd8bcf9858c2a"
+  },
+  "status": "PASS_ROOT_SOURCE_SAVED_IR_AND_INDEPENDENT_CPU_TARGET_COMPILE_NATIVE_UNTESTED"
+}
