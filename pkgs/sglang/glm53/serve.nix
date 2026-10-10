@@ -18,8 +18,10 @@
 # One GLM-5.3-Flash TP4 rank with the configuration qualified on 2026-10-09: every GLM opt-in on (Triton RMSNorm, fused
 # linear-attention projections, MSCCL++ small all-reduce, WMMA FP8 GEMV for 2-8 rows, expert GEMV to 16 rows, sync-free
 # KDA extend, router GEMV, BF16 dense projections in prefill), CUDA graphs with retained-PM4 replay, 128K context with
-# the radix cache, up to four running requests. 22.5 tok/s decode at 12 and 14.5K tokens of context (60% of the 37.4 tok/s
-# weight-read floor); a cold 14.5K-token prefill in ~44 s. Teacher-forced logprobs move no more than a server restart
+# the radix cache, up to four running requests. 22.5 tok/s decode at 12 and 14.5K tokens of context; a cold
+# 14.5K-token prefill in ~44 s. The ~37 tok/s useful-byte/standalone-bandwidth estimate is a conditional reference,
+# not a measured model roofline: actual expert reuse, cache traffic, attention and collective costs are unassigned.
+# Teacher-forced logprobs move no more than a server restart
 # does, and natural-text NLL matches the stock runtime. The GLM_* knobs of lib/bench/glm53-node.sh still override;
 # GLM_PM4=0 disables PM4.
 #
