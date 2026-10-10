@@ -50,3 +50,52 @@ posting an input and before consuming scratch every third call. The normal
 candidate has no delay/barrier from that test macro. This creates the overwrite
 window that constant input tests can hide. Native bits and timing remain pending
 until root runs these binaries; CPU compilation establishes neither.
+
+`parent.py` defaults to local source/binary checks without a lease or child.
+Future root execution uses the pinned local interpreter, adding `--run` and an
+optional fresh `--label codex-msar-...`. It takes one nonblocking EX lease and
+inherits that same descriptor into every owned local child. Rank mapping is
+0=strix-3, 1=strix-4, 2=strix-2, 3=strix-1. Source inventory gives rank 0 the
+`cx5fabric0` address `192.168.25.103`; normal and delayed checks use ports
+58621/58622 and 58623/58624 respectively. Remote CPU prerequisites require the
+compiled Nix dependencies to be present and verify the existing bench's fixed
+IB device 1/GID 3 against that interface. It copies only four built outputs and
+the small pinned helpers; it never copies a Nix closure automatically.
+
+Both phases launch four ranks concurrently. Exact reviewed B4 Owned/ownership
+helpers provide durable exec gates, PID/birth/boot identities, WNOWAIT cleanup
+and aggregate zero. Individual concurrent SSH cleanup disables adoption so one
+launcher cannot select another; aggregate adoption follows all individual closes.
+Each remote guardian owns one serialized native child, including full adoption,
+with a 300-second bound and a separate launcher bound. Normal numeric output must
+have all six native-bit rows and all sixteen timing rows on every rank. Delayed
+output requires the same six bit rows. Unknown stdout/stderr is stored as hashes.
+Stop/cleanup is attempted independently on every staged rank after failure.
+
+Production before/after and post-chat PID/birth/boot/drop-in snapshots must match;
+post-health requires exact `42` with `finish_reason=stop` and seven authoritative
+integer-zero load fields. No service settings are changed. The proposed outer
+bound is 3000 seconds including cleanup/health. This is component qualification,
+not an exclusive-fleet, model-quality or physical-roofline claim.
+
+The optional `--include-256` parent flag appends a third normal phase after the
+1024-thread normal and delayed phases, using fresh ports 58625/58626 and the same
+138 native comparisons before timing. `one-shot-256.hip.cpp` differs from the
+accepted candidate only at `kThreads=1024` to `256`; poster/waiter threads,
+two-slot protocol, rank-order arithmetic and C ABI are unchanged. Compile it
+separately with `build-256-local.py --out /absolute/fresh/output`. The original
+compile outputs and receipt remain unchanged. The optional three-phase outer
+bound is 4200 seconds; root must retain an actual lease for that whole bound.
+
+The reviewed future root invocation is:
+
+```sh
+/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B \
+  lib/bench/glm53-msar-one-shot/parent.py --run --include-256 \
+  --label codex-msar-one-shot-native-v1
+```
+
+Omitting `--run` performs local checks only. The focused CPU suite validates
+strict numeric completeness/refusals, generated prerequisite syntax, actual
+concurrent Owned cleanup, and the real guardian using a CPU fixture executable.
+It does not execute any compiled GPU output or acquire the campaign lease.

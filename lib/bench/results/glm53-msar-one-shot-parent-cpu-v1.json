@@ -1,0 +1,30 @@
+{
+  "baseline_compile_receipt_sha256": "78a21b0215974c1881af047a12dda766f91075d28fe81a59b6d6bd83d3659c2f",
+  "fleet_http_gpu_campaign_lease": "NOT_USED",
+  "generated_outputs_executed": false,
+  "gpu_correctness": "UNASSESSED",
+  "groups": [
+    "actual_default_plan_no_child_or_http",
+    "native_schema_complete_and_negative",
+    "four_actual_generated_prerequisite_queries_compile_only",
+    "actual_parallel_owned_close_does_not_kill_other",
+    "actual_guardian_fake_cpu_child_records_and_wnowait_cleanup"
+  ],
+  "kernel_delta": "constexpr int kThreads = 1024; \u2192 constexpr int kThreads = 256;",
+  "model_quality": "UNASSESSED",
+  "performance": "UNMEASURED",
+  "schema": "GLM53_MSAR_ONE_SHOT_PARENT_CPU_V1",
+  "sources": {
+    "build-256-local.py": "b54dcafd471efb31789f381d4b431407b2dd411849ca8967a1ac8347fff324b6",
+    "one-shot-256.hip.cpp": "cf76380fad487bdae95fa2a586782d026b3b29200f32d629b51f29f72983172d",
+    "parent.py": "a9c4e5c6dddd3fbde5d05cc9084befe544f17aa9f67a149aa6b1c0de6f2fa8ff",
+    "records.py": "2f763f13e51b6f70aaea6266dfd7229d5d0247d325bc2524714ead78aaa31836",
+    "remote-guardian.py": "759c87b93d3a4aa812e2042623f86a4ae46ac1393c3d6d0056687f4ef2d67f66",
+    "test-parent-cpu.py": "0c19460a0f6b682e1067e0c06515aef67a0e5f6de5341ff221f038087d544507"
+  },
+  "status": "PASS_FOCUSED_CPU_ONLY",
+  "variant_binary_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-one-shot-256-offline-build-v1/one-shot-256.so",
+  "variant_binary_sha256": "3afacff6b085dc12efff99a850d6d86775c254118be0461c4927904b643ae6ce",
+  "variant_compile_receipt_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-one-shot-256-offline-build-v1/compile-receipt.json",
+  "variant_compile_receipt_sha256": "7262f08bce5f9aa9da444df802c9d03c4fb122bc70267e1a98b3b2bb8e0e88b1"
+}
