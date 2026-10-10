@@ -1,0 +1,59 @@
+{
+  "schema": "GLM53_FP8_BLOCK_N_UNSEALED_CPU_QUALIFICATION_V1",
+  "status": "CPU_CONTRACT_TESTS_PASS_NATIVE_UNTESTED_UNSEALED",
+  "live_actions": false,
+  "GPU_run": false,
+  "executed_tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "source_files": {
+    "lib/bench/glm53-fp8-blockn-graph.py": "4e9240710415d61ed95031fea0ebad6bc8e2cd1111cc42b3e91bf2991a0ca4df",
+    "lib/bench/test-glm53-fp8-blockn-graph.py": "3cf467e438ed602fffd02321f7d860bc8cfd4a93f28d968f68d237299361df98",
+    "lib/bench/fp8-blockn-wrapper/test-parent-helper.py": "3ff9ca800afad2d4c534aa597f23b670389abacf5eb06ea7eb42159e3e358ca7",
+    "lib/bench/fp8-blockn-wrapper/parent-arm.py": "e310e594edae22bd6314a273e4b1754b844e6fd420141a00933a6714704d1352",
+    "lib/bench/fp8-blockn-wrapper/remote-guardian.py": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+    "lib/bench/fp8-blockn-wrapper/source-reuse-audit.py": "12b3d4a9afe0737246a742dec280a11fd2b9d01868294085494adb58aff05277"
+  },
+  "source_reuse_receipt_sha256": "aed6537fede229bc94ec4aaa63b6ee23bb4e9475af76ac2ffa0c65ded43fe424",
+  "source_reuse_receipt": "glm53-fp8-blockn-draft-source.json",
+  "test_names": [
+    "test_actual_legacy_numerical_launch_retiles_candidate_and_changes_only_BN (blockn_qualification_0.Offline.test_actual_legacy_numerical_launch_retiles_candidate_and_changes_only_BN)",
+    "test_actual_run_never_reaches_timer_without_numerical_and_dispatch_gates (blockn_qualification_0.Offline.test_actual_run_never_reaches_timer_without_numerical_and_dispatch_gates)",
+    "test_adapter_rejects_bad_dimensions_legacy_BN_KG_grid_or_launch (blockn_qualification_0.Offline.test_adapter_rejects_bad_dimensions_legacy_BN_KG_grid_or_launch)",
+    "test_dispatch_receipts_require_actual_candidate_BN4_and_full_K_coverage (blockn_qualification_0.Offline.test_dispatch_receipts_require_actual_candidate_BN4_and_full_K_coverage)",
+    "test_exactness_gate_checks_actual_identities_bits_payloads_canaries_replay_and_negatives (blockn_qualification_0.Offline.test_exactness_gate_checks_actual_identities_bits_payloads_canaries_replay_and_negatives)",
+    "test_exclusive_writes_and_unique_atom_temp_do_not_follow_symlinks (blockn_qualification_0.Offline.test_exclusive_writes_and_unique_atom_temp_do_not_follow_symlinks)",
+    "test_full_geometry_power_of_two_reference_distinguishes_row_and_order_negatives (blockn_qualification_0.Offline.test_full_geometry_power_of_two_reference_distinguishes_row_and_order_negatives)",
+    "test_gate_up_compiled_metadata_is_checked_and_actual_pinned_backend_packs_it (blockn_qualification_0.Offline.test_gate_up_compiled_metadata_is_checked_and_actual_pinned_backend_packs_it)",
+    "test_output_guards_reject_symlinks_existing_ancestors_protected_sealed_and_own_paths (blockn_qualification_0.Offline.test_output_guards_reject_symlinks_existing_ancestors_protected_sealed_and_own_paths)",
+    "test_plan_geometry_scope_source_and_feasibility_tampering_fail_closed (blockn_qualification_0.Offline.test_plan_geometry_scope_source_and_feasibility_tampering_fail_closed)",
+    "test_prepare_cpu_and_import_never_import_torch_or_triton (blockn_qualification_0.Offline.test_prepare_cpu_and_import_never_import_torch_or_triton)",
+    "test_reused_fullK_numerical_code_changes_only_the_lane_labels (blockn_qualification_0.Offline.test_reused_fullK_numerical_code_changes_only_the_lane_labels)",
+    "test_run_cli_requires_marker_and_has_no_tolerance_or_retile_override (blockn_qualification_0.Offline.test_run_cli_requires_marker_and_has_no_tolerance_or_retile_override)",
+    "test_run_sidecars_all_fresh_before_source_or_device_import (blockn_qualification_0.Offline.test_run_sidecars_all_fresh_before_source_or_device_import)",
+    "test_scales_same_masked_sum_and_KG_in_both_lanes_wrong_index_is_separate (blockn_qualification_0.Offline.test_scales_same_masked_sum_and_KG_in_both_lanes_wrong_index_is_separate)",
+    "test_actual_parent_guardian_helper_CLI_exec_contract_selects_BN4 (blockn_qualification_1.Bridge.test_actual_parent_guardian_helper_CLI_exec_contract_selects_BN4)",
+    "test_changed_BN_plan_is_rejected_by_actual_helper_and_cleanup_health_remain_attempted (blockn_qualification_1.Bridge.test_changed_BN_plan_is_rejected_by_actual_helper_and_cleanup_health_remain_attempted)",
+    "test_namespace_rejection_does_not_launch (blockn_qualification_1.Bridge.test_namespace_rejection_does_not_launch)",
+    "test_unsealed_source_parent_refuses_before_lock_or_fleet_work (blockn_qualification_1.Bridge.test_unsealed_source_parent_refuses_before_lock_or_fleet_work)"
+  ],
+  "previous_KG_native_rows_used_only_to_test_gate_rejection": {
+    "path": "runs/codex-fp8-kg-graph-v2/gpu.json",
+    "sha256": "1034797a46793b7a8620e0361ae66a4e49d4d19162a401c4c6e5441cfd2ff507",
+    "scope": "Existing91 comparison rows plus four synthetic CPU rows; never native BLOCK_N evidence"
+  },
+  "bounds": {
+    "max_allocated_bytes_exclusive": 1073741824,
+    "max_reserved_bytes_exclusive": 1073741824,
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "parent_seconds": 660
+  },
+  "scope": [
+    "Import/prepare/CPU checks never import real Torch or Triton",
+    "Actual frozen nested native launch is extracted and run with recording CPU kernels",
+    "Actual parent.main\u2192guardian.main/guard\u2192helper.main/run with fleet/tensor work mocked and only owned CPU forks",
+    "Native arithmetic, captured timestamps, real memory, live health and identity are not exercised",
+    "No persistent live fixture is frozen; draft parent refuses non-hash UNSEALED pins before lease/fleet work"
+  ]
+}

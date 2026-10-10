@@ -1,0 +1,134 @@
+{
+  "schema": "GLM53_FP8_BLOCK_N_UNSEALED_SOURCE_REUSE_V1",
+  "status": "SOURCE_REUSE_PASS_NATIVE_UNTESTED_UNSEALED",
+  "live_actions": false,
+  "GPU_initialized": false,
+  "source_files": {
+    "glm53-fp8-blockn-graph.py": "4e9240710415d61ed95031fea0ebad6bc8e2cd1111cc42b3e91bf2991a0ca4df",
+    "fp8-blockn-wrapper/parent-arm.py": "e310e594edae22bd6314a273e4b1754b844e6fd420141a00933a6714704d1352",
+    "fp8-blockn-wrapper/remote-guardian.py": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+    "fp8-blockn-wrapper/test-parent-helper.py": "3ff9ca800afad2d4c534aa597f23b670389abacf5eb06ea7eb42159e3e358ca7",
+    "test-glm53-fp8-blockn-graph.py": "3cf467e438ed602fffd02321f7d860bc8cfd4a93f28d968f68d237299361df98",
+    "fp8-blockn-wrapper/source-reuse-audit.py": "12b3d4a9afe0737246a742dec280a11fd2b9d01868294085494adb58aff05277"
+  },
+  "origin_manifest_sha256": "b38af5fc33a5112da31b936bd6e6141805c0c39c1c7c989d2b0cb4fa4a3239ff",
+  "unchanged_functions": {
+    "parent-arm.py:BoundedLog": "a93735943407966016985a8604e8aceeed89b070aac61465e18187c9b188182d",
+    "parent-arm.py:BoundedWriter": "8f8203e33715cb14f0d86359ad807aa740b9f91ad9c25e212a68c66e25e652d7",
+    "parent-arm.py:local_ownership": "72df72ff820099fdf904ce71050583d4925ec2d5c57702ca4528cb679ed5ace4",
+    "parent-arm.py:run_owned": "d081aecaad64adb8420e738b3f5a0acea8a7fbaa751f8af6c1e1fbd414885dde",
+    "parent-arm.py:run": "6535d7f64c0fcaa2407c6f7a7dc00b3810eb63e8cc8dc081f4347a57906f24fc",
+    "parent-arm.py:lock_attested": "3fd5229d8917196c6e25cd97d2fa820275fff69ddb560fd699c34e4f9ea6d57d",
+    "parent-arm.py:idle": "056e9a152239b8ad15acdcd38e878f7dee129f39bb012f88f346f531f482648e",
+    "parent-arm.py:wait_idle": "963526c38268a8203f2cb5425d8162c5ab140aa2b1005e136744b31d7d9e53f9",
+    "parent-arm.py:snapshot": "8cc6ba6ae6deffa211eb4d57f2397c5592627ad7dd4cc49bc171c974e3b1918c",
+    "parent-arm.py:chat42": "1a2b9d95c8803bc8eb18a7bc230d4a34edba1afd6889beac9c12c723c673184f",
+    "parent-arm.py:stage_manifest": "a0dff6afd889f080c648609837cef4b952b797cb0bcc34c24eda10eb75925aba",
+    "parent-arm.py:main": "9dd20e6e6b32b7c04353f793bcd250b79157ac6739142c5af833d91678b74a1b",
+    "remote-helper.py:sha": "9b08343182a024579871e57d4336365603cb96c1fadd622690fc61ab28be8ce0",
+    "remote-helper.py:plain_path": "b218ea3227606003a62ed1c55ff0df409bc97c49dfdf7dbed3d4c62a89f10e71",
+    "remote-helper.py:fresh_json": "764ef21a4b24b4d460258fd0885676baf7058e24a42f0a4efb6b58291634714a",
+    "remote-helper.py:run_outputs": "9afb537567e86ae18e740b7abae67e2aa0ea7806a77b5e793381d68e46623df3",
+    "remote-helper.py:atom": "a453737239ef0042e9f93bbd064bbdf42551e00c78f59ac17cffee2ca7da445a",
+    "remote-helper.py:load": "d32a4886f9a2e576568d66980d50f63fa2d3d059f30a998e1cce714e53fba2d9",
+    "remote-helper.py:main": "c69685ab4eb46468a7fade0966ab9b804d1a0193bebdc1558e402e20154ddb28"
+  },
+  "unchanged_guardian_sha256": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+  "numerical_capture_dependencies_from_reviewed_origin": {
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "graph-v1-plan.json": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6"
+  },
+  "retained_fullK_function_changes": "Only report lane labels KG[16,16]/BLOCK_N[2,4]; numerical implementation is byte-identical after this annotation substitution",
+  "draft_parent_deltas": [
+    "Future bundle path, intentionally non-hash UNSEALED helper/plan pins, schema and planned inventory only",
+    "Supported /tmp/glm53-fp8-scale- namespace and main/lifecycle/staging code remain exact"
+  ],
+  "helper_deltas": [
+    "Same original source; launch argument13 BLOCK_N2\u21924 and grid N/2\u2192N/4 only; KG16 retained",
+    "Record actual returned compiled metadata.shared; reject fullN1024/K4096 metadata other than128/256 before timing",
+    "Host submission/capture-time counters explicitly exclude per-replay GPU execution counts",
+    "Original91 cases preserved; fourM4/M8 fullgate/up cases add known outputs,128-row scale-index/group-order negatives and repeated wrong-index diagnostics",
+    "Require95 exact identities, non-NaN bits, NaN positions/payloads, canaries, changed-input graph controls and all negatives before unchanged graph timer",
+    "Preparation returns detached plan data; verifier contracts cannot be altered through returned mutable aliases"
+  ],
+  "pinned_JIT_AMD_launcher_sources": {
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/runtime/jit.py": "38b8151fcceec1a0210a696775b7c64d7fac5e9b69eee2dda7e93c1e2a377509",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/compiler/compiler.py": "6cc51bd06f1ccf592e052560d0f2f786eabb8ec1d333b1fa224f5eb38684e6a8",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/backends/amd/compiler.py": "cc3802d4d64f406a2f3d666d50bba5208c97b5c3cd7a2b8126ed5149b7d44703",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/backends/amd/driver.c": "921ac82f0170b5405c131395b2900c6fdab84484da96c98cf1d688610007fc7c",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/backends/amd/driver.py": "24b908043301e5dfcdbc4cdb17b9b7313e650cdfd4098b2ebfb998af8994be4e"
+  },
+  "compiled_shared_memory_provenance": "JIT.run passes kernel.packed_metadata; HIPBackend.pack_metadata uses metadata.shared; AMD driver forwards shared_memory to HIP. Adapter does not override allocation.",
+  "required_numerics": {
+    "original_cases": 47,
+    "full32_group_scale_cases": 32,
+    "direct_k4096_cases": 12,
+    "full_gate_up_geometry_cases": 4,
+    "total_cases": 95,
+    "gather": false,
+    "KG": [
+      16,
+      16
+    ],
+    "BLOCK_N": [
+      2,
+      4
+    ],
+    "policy": "Exact non-NaN bits AND NaN positions/sign/payload; no tolerance before timing"
+  },
+  "timing": {
+    "rows": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "experts": 64,
+    "n": 1024,
+    "k": 4096,
+    "topk": 8,
+    "repetitions": 16,
+    "duplicate_pairs": 4,
+    "empty_controls": 4,
+    "patterns": [
+      "uniform64",
+      "shared8"
+    ],
+    "cache_modes": [
+      "warm",
+      "flushed256MiB"
+    ]
+  },
+  "events": {
+    "external": true,
+    "enable_timing": true,
+    "keep_graph": true,
+    "read_each_replay_before_reuse": true,
+    "node_types": {
+      "kernel": 0,
+      "event_record": 7
+    },
+    "empty_graph_nodes": 2,
+    "single_graph_nodes": 3,
+    "four_launch_graph_nodes": 6
+  },
+  "bounds": {
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "parent_seconds": 660,
+    "max_allocated_bytes_exclusive": 1073741824,
+    "max_reserved_bytes_exclusive": 1073741824
+  },
+  "feasibility_receipt_sha256": "53ae60564425961e81ba74b1a4865aeb19858ddfa3c78203c94045542a7d523f",
+  "limits": [
+    "No live or sealed fixture created by this audit",
+    "CPU CLI bridge uses fake fleet/tensor work and comparison rows; it proves contracts, not native arithmetic",
+    "Native bit checks remain mandatory: DPP/permlanex16/readlane31/LDS/barrier structure is not a full symbolic lane/address proof",
+    "Raw captured intervals retain graph/event/device scheduling and AA/empty/four-launch controls; no subtraction",
+    "256MiB pressure does not prove DRAM-cold traffic or physical roofline; no model, official routing-frequency, fleet-exclusivity or performance claim"
+  ]
+}
