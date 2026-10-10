@@ -1,0 +1,136 @@
+{
+  "C4_qualified": false,
+  "CPU_checks": {
+    "Popen_HTTP_and_socket_connection_forbidden_during_prepare": true,
+    "command": "python3 -B lib/bench/glm53-serial-prefix-control/test-candidate-v4.py",
+    "groups": 5,
+    "groups_scope": [
+      "actual package migration + exact core preservation + frozen transport rejection + fresh-output refusal",
+      "installed actual-method CPU scope negatives",
+      "incremental source/ELF/text/wrapper scope negatives",
+      "historical all-four class/PID/boot scope negatives",
+      "original manifest and exact inventory negatives"
+    ],
+    "installed_package_imported": false,
+    "status": "PASS"
+  },
+  "NEXTN_qualified": false,
+  "added_candidate_files": [
+    "historical/b3-installed_cpu_receipt.json",
+    "historical/b3-manifest.json",
+    "historical/b3-source_binary_correspondence.json",
+    "migration-proposal.json",
+    "proofs/historical_b3_cache_class.json",
+    "proofs/independent_incremental_review.json",
+    "src/prepare-candidate-v4.py"
+  ],
+  "base": {
+    "all_42_files_still_match": true,
+    "manifest_sha256": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3",
+    "plan_sha256": "25b6ecc6e4997f735805ec7d092411fcfe6ed994c6518a36bb1a4d1c00ed5e9b"
+  },
+  "candidate": {
+    "all_file_pins_match": true,
+    "complete_inventory": true,
+    "existing_frozen_transport_verify_result": "ValueError LIVE_BINDING_DISABLED",
+    "listed_files": 49,
+    "manifest_sha256": "ae6ed4946e9eb3a5f8bc94328707337a51e9ff342eb42db1dbb82ecd1bc0a650",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-candidate-v4",
+    "plan_sha256": "839714402ef0db59c9118144591594855575047b3dd37edefa8ede187f818abe",
+    "revision_pending": true,
+    "root_review_pending": true,
+    "source_pins": 21,
+    "status": "UNSEALED_0064_SERIAL_CANDIDATE_ROOT_REVIEW_REQUIRED"
+  },
+  "changed_B3_candidate_files": [
+    "expected-env.json",
+    "guards/glm_arm.sh",
+    "installed_cpu_receipt.json",
+    "launcher-provenance.json",
+    "plan.json",
+    "source_binary_correspondence.json"
+  ],
+  "future_B4_cache_class_observed": false,
+  "historical_B3_class_observation_bound_separately": true,
+  "historical_B3_invalid_preserved": true,
+  "installation_review": {
+    "bare_wait_does_not_aggregate_child_status": true,
+    "final_configuration_and_all_four_boot_dropin_checks_required": true,
+    "later_configuration_requires_exact_runtime_source_PID_birth_env_mapping_and_guard": true,
+    "no_new_false_PASS_bypass_found": true,
+    "owned_whole_install_start_budget_seconds": 720,
+    "protocol_overhaul": false,
+    "provisioned_checks_presence_not_dropin_content": true,
+    "reprovision_resets_inner_deadline": true,
+    "strict_production_42_stop_idle_and_zero_owned_cleanup_unchanged": true
+  },
+  "model_quality_pass": false,
+  "network_fleet_GPU_or_service_actions": false,
+  "numerical_control_pass": false,
+  "observer_package_default_OFF": true,
+  "original_numeric_policy_dataset_phase_order_RIDs_and_bounds_unchanged": true,
+  "proof_bindings": {
+    "correspondence": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-package-correspondence-root-v1.json",
+      "sha256": "2976d5b9c257e2a8bec2bbb5f12726181a4f30b644bed4f93be85f3ae5b08dbf"
+    },
+    "historical_cache_class": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-serial-prefix-control-v3-diagnostic-v9/result.json",
+      "sha256": "cbe9aae300744efab0cb89ab4757fa02047b73684a34aee8783cf1d07cdf8a7d"
+    },
+    "independent": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-package-correspondence-vk-independent-source-v1.json",
+      "sha256": "1a93d0f6896a52186950c75eaf9d4a8fa1bb4912b882503fad6d6f2e3e20722d"
+    },
+    "installed_cpu": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-geometry-installed-built-output-root-v1.json",
+      "sha256": "326655a78089f5194c51b03f0fe01c8ce0a9decc0f812cc4ce6b8eb308e1ca10"
+    }
+  },
+  "retained_dependency_scripts": {
+    "bridge/src/lib/bench/glm53-forced-reference-arm-v2.py": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+    "bridge/src/lib/bench/glm53-generated-prefix-check.py": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a",
+    "bridge/src/lib/bench/glm53-indexer-boundary-smoke.py": "5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef",
+    "bridge/src/lib/bench/glm53-numeric-control-arm.py": "c425ae73f7d7ace735ed71707db4ac923d85009dc00c2cb476774ef7cad11382",
+    "bridge/src/lib/bench/glm53-quality-arm.py": "2e3e18967151a820e8088d6e9f88ea3d5a65b9d0fa187790ce02bd4c24d4c59d",
+    "bridge/src/pkgs/sglang/glm53/tests/spec-graph-http-smoke.py": "5023660f3a1b381466a041b7cf0a1390bca23b69c1ee9d43003f711a4e0644ee",
+    "checker.py": "71289ee437e9cfa1c1f13f553d624472c275ea2816c3c72b6173aec3b2b78e1f",
+    "guards/glm_arm.sh": "23ad4335ea1819f047f52aba381f12ce62cfb4a8f3189482f5a8b303abc0f4a1",
+    "guards/glm_rank.sh": "117978949a886efa85adc25e3ddee8143db9feb58d57fca4c995d4e19027019c",
+    "snapshot.py": "b12329c5f8716eb7027f2ec5064dc5958577e5908b74569b460481171bae4a35",
+    "src/driver.py": "079b171203de4ee9b03e74b0a38faeb0e727f2465024e86d535d3e1d3291bb9a",
+    "src/geometry.py": "ec344294d5fad9be7fa90df6cde1b4159ec193e645a94d6047a66206f1567303",
+    "src/lib/bench/glm53-forced-reference-arm-v2.py": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+    "src/lib/bench/glm53-generated-prefix-check.py": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a",
+    "src/lib/bench/glm53-indexer-boundary-smoke.py": "5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef",
+    "src/lib/bench/glm53-numeric-control-arm.py": "c425ae73f7d7ace735ed71707db4ac923d85009dc00c2cb476774ef7cad11382",
+    "src/lib/bench/glm53-quality-arm.py": "2e3e18967151a820e8088d6e9f88ea3d5a65b9d0fa187790ce02bd4c24d4c59d",
+    "src/node-query.py": "4fa5adbdaccb64de9e9dd5000ef4a07eea66345d71eda76ea366600badcad0c6",
+    "src/owned.py": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7",
+    "src/ownership.py": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4",
+    "src/parent.py": "eed0c80a9185caf6e949c0530d13bdd9e43922b0df49f8becb3ade47f30a327a",
+    "src/pkgs/sglang/glm53/tests/spec-graph-http-smoke.py": "5023660f3a1b381466a041b7cf0a1390bca23b69c1ee9d43003f711a4e0644ee",
+    "src/prepare-adapter.py": "0c92618a0f19904a6a96ef016c5b9faf6f1c4e95a9f1eb717946204bd95fc513",
+    "src/qualify-adapter.py": "cad9b69e4083e01f3f795a764faf502e3860358a4cf1f879468aa885b0bb10a3",
+    "src/test-adapter.py": "59442aba2fd8e1ba78b8a8a84d60028cda0c1e4105ae96cc5348fe5e93c9d54b",
+    "src/test-driver.py": "a16c2f9b13ebd2b0de1419742e98a7c51a60fe86fe6abeaacb86167115a554ea",
+    "src/test-geometry.py": "5859bbae2b8ac28a79b64a777b4a32b9b9a53821ceeb3743cf4361bb3b69dc08",
+    "src/test-parent.py": "74a688cc2daf0e8c6f5712591867d1b83ab8b55725f83b32a05e2a9a3629d215",
+    "src/test-server-info.py": "dbe95468b1f33794aa77b3a6c1494bacd3590dff986f973777d14beb96e55971",
+    "src/test-wire-two-hop.py": "58c379ace93bbcc053a7e2516ab800940192b762e3024a8635f47be6fd9b26b7",
+    "src/transport.py": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25",
+    "src/wire.py": "75166b0209c0d603d516329cab1cece95e338f525176a84ee196b06c61428880"
+  },
+  "root_review_or_freeze_performed": false,
+  "runtime_import_build_deploy_or_execution": false,
+  "sampling_law_pass": false,
+  "schema": "glm53-serial-prefix-0064-candidate-preparation-v1",
+  "source": {
+    "docs/glm53-serial-prefix-0064-candidate-v4.md": "5c7013bdbe2de643fa03c1e1847681ad736593b20447cef4b70d75c15797c4de",
+    "lib/bench/glm53-serial-prefix-control/prepare-candidate-v4.py": "51fa31d3224891baab1582b3385161dabeeb68b45ecfe2f9406f187a32981ba7",
+    "lib/bench/glm53-serial-prefix-control/test-candidate-v4.py": "331a0524d93240e7ee03ad4da7b48b1028c50d206458556843a71d1babb1f33a"
+  },
+  "status": "PASS_LOCAL_UNSEALED_CANDIDATE_PREPARATION",
+  "trace_completeness_qualified": false
+}
