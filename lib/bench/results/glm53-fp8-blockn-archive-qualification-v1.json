@@ -1,0 +1,26 @@
+{
+  "schema": "GLM53_FP8_BLOCK_N_SAVED_ARCHIVE_QUALIFICATION_V1",
+  "status": "PASS_13_SAVED_BYTE_MUTATION_AND_REPRODUCTION_TESTS",
+  "tests": 13,
+  "assessor": {
+    "repository_path": "lib/bench/fp8-blockn-wrapper/archive-saved-run.py",
+    "sha256": "a676cbe9da709178e1caac83c2f9437599fc6d815bf8c7e593455f76e9e00443"
+  },
+  "test_source": {
+    "repository_path": "lib/bench/fp8-blockn-wrapper/test-archive-saved-run.py",
+    "sha256": "d9197849669f741c1f4ff7ece808c94d2b1e7843150b404296744363a5c00de3"
+  },
+  "archive": {
+    "repository_path": "lib/bench/results/glm53-fp8-blockn-captured-actual-gpu-v1.json",
+    "sha256": "5d8518daec938d47ef14cf3aecc5c161ab35e3ec22423a5ae401d68c96234751"
+  },
+  "torch_module_imported": false,
+  "new_GPU_run": false,
+  "API_calls": false,
+  "SSH_calls": false,
+  "fleet_changes": false,
+  "completed_source_files": 21,
+  "completed_saved_files": 139,
+  "original_and_new_comparisons": 95,
+  "scope": "Local saved-data and source reads; CPU mutation tests do not become native numerical or fleet-health evidence"
+}
