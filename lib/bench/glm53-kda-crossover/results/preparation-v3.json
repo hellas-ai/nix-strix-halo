@@ -1,0 +1,156 @@
+{
+  "API_SSH_or_service_actions": false,
+  "CPU_tests": [
+    {
+      "exit": 0,
+      "raw_output_persisted": false,
+      "stderr_sha256": "ea81f81542831c3152a522420d86c868c0d6a8c3630a48b66c408924a7460b2b",
+      "stdout_sha256": "a8746d84c40d13b2730970d6e3fc7fd04e6924a2f724b6daf62232b974da6642",
+      "test_file": "test-helper.py",
+      "tests": 14
+    },
+    {
+      "exit": 0,
+      "raw_output_persisted": false,
+      "stderr_sha256": "a0ac3d349c8ae5c30fa58373d11e2437fd1a3809f0c62a1f038ecf34dc0f3a6d",
+      "stdout_sha256": "4148667d19434ef4ead3b82e2acdfec50747f9f32c15e107e292711a440734c5",
+      "test_file": "test-parent-guardian.py",
+      "tests": 20
+    }
+  ],
+  "GPU_execution": false,
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-crossover-fixture-v3",
+  "exact_inventory_no_extra_files": true,
+  "inventory": {
+    "cpu.json": "61cad081c973c7ec51454bacdd8894ffe422f28e073eed083d93d2dc61a9ffcb",
+    "layer0-A_log.bin": "5b7deba332c238c4157bcb9a103d9abc902b26ceb64cd8bda2af83ca99951832",
+    "layer0-dt_bias.bin": "f36f7882dbf69763853543d0d8d1c2d7a6edde3e39d645b219e97bfed7b9d3b7",
+    "layer0-k_conv1d-weight.bin": "014ef5a3d23456d7c5d7972a8f0be20dbf744d7151edeb811d886e779f6e7268",
+    "layer0-q_conv1d-weight.bin": "2a79a1ad782c5f5545f246057b74122820f4b51e4802d3578d843f4a844c37e8",
+    "layer0-v_conv1d-weight.bin": "3a3eb9688aeb3afc49b28470e216989ff5327780ba79cf77275407623f83160c",
+    "parent-arm.py": "56d82c66fbc8fe946f40d32a44327e9781db62cbe4bd975471919bd540bb5d0d",
+    "plan.json": "0add516b90e2289c55efa46fb477dec25ba6722f54dd483ddf81c62b20223ba7",
+    "remote-guardian.py": "fa0b412eed11e230bc2014120bd7e83a2b0efac436f7951bd2124325353bdbf6",
+    "remote-helper.py": "12e431c8686e3805128f3bcc8c273627130e487f6fc0060942aac06df7fbf8c3",
+    "safe-v4-helper.py": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89",
+    "safe-v4-plan.json": "eefd1de2c761d12a54ec81b7b56840524cdaaa06a724b86c0e3ee7ce2e5f0e44",
+    "test-helper.py": "c12a4515200c1f6703396a873f736768d569450908e3e3da757b3875b9cefc0a",
+    "test-parent-guardian.py": "1b7191611a83528d7a4c530cfcbc335aeb07863b740e91830978b6142b0c3779"
+  },
+  "manifest_sha256": "8d2ec7bb60f19947bfc637cf378ff8a3ed4e14592521f2c575fb7d3292adb44e",
+  "model_causality": "UNASSESSED",
+  "numerical_equivalence": "UNASSESSED_NO_TOLERANCE_PASS",
+  "origin_manifest_sha256": "e4201d9f5f2f9c82f388568797045c4c672dba397cb4af3b35da34ef7d4b7399",
+  "plan_sha256": "0add516b90e2289c55efa46fb477dec25ba6722f54dd483ddf81c62b20223ba7",
+  "prospective_matrix": [
+    {
+      "label": "alone72",
+      "lengths": [
+        72
+      ],
+      "negative": false,
+      "order": [
+        "target"
+      ],
+      "slots": [
+        3
+      ]
+    },
+    {
+      "label": "peer895",
+      "lengths": [
+        72,
+        895
+      ],
+      "negative": false,
+      "order": [
+        "target",
+        "peer"
+      ],
+      "slots": [
+        3,
+        0
+      ]
+    },
+    {
+      "label": "peer896",
+      "lengths": [
+        72,
+        896
+      ],
+      "negative": false,
+      "order": [
+        "target",
+        "peer"
+      ],
+      "slots": [
+        3,
+        0
+      ]
+    },
+    {
+      "label": "peer897",
+      "lengths": [
+        72,
+        897
+      ],
+      "negative": false,
+      "order": [
+        "target",
+        "peer"
+      ],
+      "slots": [
+        3,
+        0
+      ]
+    },
+    {
+      "label": "permuted896",
+      "lengths": [
+        896,
+        72
+      ],
+      "negative": false,
+      "order": [
+        "peer",
+        "target"
+      ],
+      "slots": [
+        1,
+        4
+      ]
+    },
+    {
+      "label": "wrong_slot896",
+      "lengths": [
+        72,
+        896
+      ],
+      "negative": true,
+      "order": [
+        "target",
+        "peer"
+      ],
+      "slots": [
+        1,
+        0
+      ]
+    }
+  ],
+  "runtime": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+  "safe_v4_all20_sources_match_current_zm7": true,
+  "status": "SOURCE_CPU_QUALIFIED_PROSPECTIVE_GPU_NOT_RUN",
+  "superseded_preparations": [
+    {
+      "bundle": "kda-crossover-fixture-v1",
+      "reason": "Old test expected raw error message; updated to hash-only schema"
+    },
+    {
+      "bundle": "kda-crossover-fixture-v2",
+      "reason": "CPU child created unlisted Python bytecode; successor suppresses writes and asserts exact file inventory"
+    }
+  ],
+  "total_CPU_tests": 34,
+  "wrapper_origin_manifest_sha256": "06812b6437367cab7dafc5d6a4494746167b57ae2b54cf3121848b7d11ccf554",
+  "wrapper_source_diff_sha256": "0546d53edff4cb50949536d9c312004ba0905c33ac62c99042d45cb2599f021f"
+}
