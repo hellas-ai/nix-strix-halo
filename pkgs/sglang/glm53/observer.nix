@@ -21,7 +21,7 @@ sglang-glm53-rocm.overrideAttrs (old: {
   postFixup = old.postFixup + ''
     observer_log="$TMPDIR/glm53-${observerName}-patch.log"
     ${patch}/bin/patch --batch --fuzz=0 -p1 -d "$out/${sitePackages}" \
-      < ${observerDirectory + "/${observerPatchName}"} > "$observer_log"
+      < ${observerDirectory}/${observerPatchName} > "$observer_log"
     cat "$observer_log"
     if ${gnugrep}/bin/grep -Eiq '\b(offset|fuzz)\b' "$observer_log"; then
       echo "GLM observer patch must apply with zero fuzz and zero offset" >&2
@@ -29,7 +29,7 @@ sglang-glm53-rocm.overrideAttrs (old: {
     fi
     ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" \
       OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
-      "$out/bin/sglang-python" ${observerDirectory + "/${observerTestName}"} \
+      "$out/bin/sglang-python" ${observerDirectory}/${observerTestName} \
       --source "$out/${sitePackages}/sglang" --installed
   '';
   passthru = (old.passthru or { }) // {

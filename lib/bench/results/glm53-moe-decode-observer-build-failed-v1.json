@@ -1,0 +1,20 @@
+{
+  "GPU_work": false,
+  "actual_build_exit": 1,
+  "actual_build_tool_session_id": 50081,
+  "build_log": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-failed-v1/build.log",
+    "sha256": "fc5d2c687e87a77ed44e06a58fef2fa61008d5498e32bbe03af0e1bc1cd55e61"
+  },
+  "build_source_commit": "15b4f088",
+  "correction": "Interpolate directory before appending filename to preserve complete observer assets in store",
+  "failed_declared_runtime": "/nix/store/nmwhbyzcbrwnpa7ycpvhb4jmqgppgri6-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "failure": "Individual test file coercion loses companion directory; installed CPU check cannot read prepare-producer.py",
+  "fleet_staging_or_activation_performed": false,
+  "runtime_derivation": {
+    "path": "/nix/store/v232apzcdcaq0plyqh5wb6000qgxxqkw-sglang-rocm-gfx1151-moe-operands-0.5.20.drv",
+    "sha256": "3538ec6785d8c4c1f8b6bc44dda8fbf5f8d64929f6ce6fd1b6ab387dbb35ae0d"
+  },
+  "schema": "GLM53_MOE_DECODE_OBSERVER_FAILED_BUILD_V1",
+  "status": "FAILED_CPU_INSTALLED_CHECK_PACKAGING_PATH"
+}
