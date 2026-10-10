@@ -1,0 +1,42 @@
+{
+  "actual_stage_result": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-moe-observer-runtime-stage-v2/result.json",
+    "sha256": "6a9344d0620711a4b1ce747e85753cb091a23fa69aabc1d1c42d4c695d5eb4bd"
+  },
+  "bound_outer": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-moe-operand-capture-supervisor-bound-v2.py",
+    "sha256": "52cb42a3547d7a3e6e996e461d644e40b5b8a3b6abea9985acd71b53763bd6ee"
+  },
+  "bound_parent": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-moe-operand-capture-arm-bound-v2.py",
+    "sha256": "3b376daf7dbbd3096a338b3501e2b078c47bcc4150d8cd5b004bf92252c94862"
+  },
+  "build_receipt": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-decode-observer-build-v2.json",
+    "sha256": "57681128f9c3cda58fe3ae47147fa410e21b66a7de8f2e3e08d0ed567d036c32"
+  },
+  "capture_complete": "UNASSESSED",
+  "capture_root": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operands-raw-v2",
+  "conservative_envelope_seconds": 6339,
+  "fleet_GPU_HTTP_lease_actions": false,
+  "independent_stage_archive": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-observer-runtime-stage-v2.json",
+    "sha256": "48ae28b92b43b55834c1dd3103ecf7827caad1d5a9d84e80fe55925c83e5941d"
+  },
+  "launcher": "/nix/store/fwd550rb4369f244b4dlkv445zky3cz6-glm53-serve",
+  "original_outer": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-moe-operand-capture-supervisor-v2.py",
+    "sha256": "674055809c8bc5d43cae461b07765687935f554356d162b7f8f3d7f8b3444d05"
+  },
+  "original_parent": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-moe-operand-capture-arm-v2.py",
+    "sha256": "93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799"
+  },
+  "outer_seconds": 6600,
+  "parent_and_outer_function_bodies_identical": true,
+  "runtime": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "runtime_source_pins": 24,
+  "schema": "GLM53_MOE_CAPTURE_ROOT_BINDINGS_V2",
+  "stage_file_pins_per_host": 28,
+  "status": "PASS_BINDING_ONLY_SOURCE_DELTA"
+}
