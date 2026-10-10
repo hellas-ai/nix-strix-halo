@@ -1,0 +1,335 @@
+{
+  "claims_excluded": [
+    "KDA bug diagnosis",
+    "MoE cause",
+    "arbitrary numerical tolerance PASS",
+    "adaptive quality promotion",
+    "model law equivalence",
+    "end-to-end performance",
+    "hardware roofline"
+  ],
+  "comparisons": {
+    "full": {
+      "A-partial-fresh-a-minus-partial-aligned-cached": {
+        "chosen_ID_within_static_limits": true,
+        "full_vector_diagnostics": [
+          {
+            "max_abs_logprob_delta": 0.0,
+            "plain_top1": 33,
+            "position": 1,
+            "raw_tv": 0.0,
+            "top_p_support_equal": true,
+            "top_p_tv": 0.0,
+            "trace_top1": 33
+          },
+          {
+            "max_abs_logprob_delta": 0.0,
+            "plain_top1": 1788,
+            "position": 3,
+            "raw_tv": 0.0,
+            "top_p_support_equal": true,
+            "top_p_tv": 0.0,
+            "trace_top1": 1788
+          }
+        ],
+        "max_abs_delta": 0.0,
+        "mean_nll_delta": -0.0,
+        "prefill_max_abs_delta": 0.0,
+        "rms_delta": 0.0
+      },
+      "A-partial-fresh-a-minus-partial-cached-branch": {
+        "chosen_ID_within_static_limits": false,
+        "full_vector_diagnostics": [
+          {
+            "max_abs_logprob_delta": 2.135435104370117,
+            "plain_top1": 33,
+            "position": 1,
+            "raw_tv": 0.028734596453575588,
+            "top_p_support_equal": false,
+            "top_p_tv": 0.025898019455829167,
+            "trace_top1": 33
+          },
+          {
+            "max_abs_logprob_delta": 2.3897972106933594,
+            "plain_top1": 1788,
+            "position": 3,
+            "raw_tv": 0.07456997347920928,
+            "top_p_support_equal": false,
+            "top_p_tv": 0.0745549022187773,
+            "trace_top1": 1788
+          }
+        ],
+        "max_abs_delta": 0.13481736183166504,
+        "mean_nll_delta": 0.03902712961037954,
+        "prefill_max_abs_delta": 0.007894828915596008,
+        "rms_delta": 0.079745952496689
+      }
+    },
+    "scores": {
+      "A-partial-fresh-a-minus-partial-aligned-cached": {
+        "chosen_ID_within_static_limits": true,
+        "full_vector_diagnostics": [],
+        "max_abs_delta": 0.0,
+        "mean_nll_delta": -0.0,
+        "prefill_max_abs_delta": 0.0,
+        "rms_delta": 0.0
+      },
+      "A-partial-fresh-a-minus-partial-cached-branch": {
+        "chosen_ID_within_static_limits": false,
+        "full_vector_diagnostics": [],
+        "max_abs_delta": 0.09308660589158535,
+        "mean_nll_delta": 0.004781743335526346,
+        "prefill_max_abs_delta": 0.007894828915596008,
+        "rms_delta": 0.018061540474246268
+      }
+    }
+  },
+  "duplicate_controls": "All A/B chosen-ID and reported full-vector diagnostics exact zero",
+  "installed_source": {
+    "files": {
+      "kernels/ops/attention/fla/kda.py": {
+        "line_anchors": [
+          1133,
+          1148
+        ],
+        "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb"
+      },
+      "kernels/ops/moe/glm53_moe_wmma.py": {
+        "line_anchors": [
+          46,
+          124,
+          142,
+          149,
+          157
+        ],
+        "sha256": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7"
+      },
+      "srt/layers/attention/hybrid_linear_attn_backend.py": {
+        "line_anchors": [
+          349,
+          374,
+          916
+        ],
+        "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13"
+      },
+      "srt/layers/attention/linear/kda_backend.py": {
+        "line_anchors": [
+          846,
+          879,
+          907,
+          936
+        ],
+        "sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92"
+      },
+      "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": {
+        "line_anchors": [
+          479,
+          488,
+          492
+        ],
+        "sha256": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f"
+      },
+      "srt/layers/quantization/fp8_utils.py": {
+        "line_anchors": [
+          1274,
+          1299,
+          1330
+        ],
+        "sha256": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787"
+      },
+      "srt/managers/schedule_batch.py": {
+        "line_anchors": [
+          2910,
+          2930,
+          2974,
+          2989
+        ],
+        "sha256": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa"
+      },
+      "srt/model_executor/forward_batch_info.py": {
+        "line_anchors": [
+          1071
+        ],
+        "sha256": "9029c42bcac8e16d342a43a7fa59258544200e353fdb833958ed64d87554eb7d"
+      },
+      "srt/models/glm5_next.py": {
+        "line_anchors": [
+          510,
+          542,
+          783
+        ],
+        "sha256": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c"
+      }
+    },
+    "root": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang"
+  },
+  "minimal_next_control": {
+    "construction": "Same filler448 batched with exact target[:1024] in fresh cache salt; same1277 target afterward with cached_tokens1024, same sealed outputs, A/B scores32/full4.",
+    "expected_geometry": "first packed448+576; target continuation448 ending at1024; final-state donation rather than snapshot7. Require actual geometry evidence before interpreting this distinction.",
+    "followup": "Diagnostic-only paired target-layer QKV/raw gates/conv state/FP32 recurrent donation capture and replay, starting at earliest divergence, would separate changed inputs from backend/payload handling. No hook implemented here.",
+    "if_matches": "Second-forward M1024 versus448 arithmetic and actual interior handling remain confounded; do not assign a checkpoint cause.",
+    "if_mismatch_persists": "Seed future576 tokens and interior-state copy are not required. Localize earliest target-layer projection/attention divergence next."
+  },
+  "native_kda_control": {
+    "cases": 12,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-kda-recompute-v1/gpu.json",
+    "recompute_output_state_bits_exact": true,
+    "same_arithmetic_status": "EXACT",
+    "scope": "Synthetic activations with original trained layer0/22/44 TP0 bytes; KDA/conv sources equal ixij. No full-model or performance claim.",
+    "sha256": "fc257f196aff9641e701781cb699c91d53b7c28de7a3790194f3be3cf656b255",
+    "splits": 8
+  },
+  "saved_files_sha256": {
+    "A-full.json": "e04de2cbfc3b1c8f717cdacf2fd3fae575def7216d6cf2b8fa919b6cc72d1921",
+    "A-scores.json": "9c477a348275e1756bbc65660cda9a643350c9f03e69df5b971e4fcf1aa66edf",
+    "B-full.json": "f505ce8d3a48550d48ea779ffaf024c131497e2666527267d474f328eaadd56e",
+    "B-scores.json": "ba5d69a2618c987652c374bd4e18eef13b342916f8c9aa1c80ee59c419acf16e",
+    "assessment.json": "b033508798d9dbb2c24f7388724c4c8047194f24da874cc3cbd5c07e5d546aa8",
+    "plan.json": "928575d37a636b812289fa86de0dcd6fc544d5b7025bebffff6aaae45787035c"
+  },
+  "saved_numeric_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-static-partial-construction-v1/numeric",
+  "schema": "GLM53_STATIC_PARTIAL_CONSTRUCTION_SOURCE_ATTRIBUTION_V1",
+  "scope": "Local saved numerical reports and installed source only. Parent restoration was ongoing at analysis; no fleet, GPU, API, build or service actions and no final health attestation.",
+  "sealed_ids_sha256": "3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b",
+  "source_derived_expected_geometry": {
+    "aligned_seed": [
+      [
+        0,
+        1024
+      ]
+    ],
+    "cold": [
+      [
+        0,
+        1024
+      ],
+      [
+        1024,
+        253
+      ]
+    ],
+    "packed_seed_continuation": {
+      "conv_relative_indices": [
+        445,
+        446,
+        447
+      ],
+      "extend": 1024,
+      "marker": 1025,
+      "prefix": 576,
+      "relative_marker": 449,
+      "track_chunk_idx": 7,
+      "tracked_depth": 1024
+    },
+    "packed_seed_first_batch": {
+      "filler448": 448,
+      "seed576": 576,
+      "total_tokens": 1024
+    },
+    "scope": "Expected source scheduling/index path, not actual per-forward geometry or GPU-state attestation"
+  },
+  "source_discriminators": [
+    "GLM absolute-grid scheduler sends marker1025 for interior depth1024; floor removes +1 and backend selects relative chunk7. No source1600/depth1024 mismatch in this inspected path.",
+    "Both expected cold1024 and packed448+576 first batches have16 KDA chunks, H16, and small-grid256. Later packed1024 also16 chunks. Fusion tier equality does not prove equal actual QKV or state.",
+    "Expected forwards <=1024 keep MoE BLOCK_M32, gate/up BN64 W4 BK128 and down BN64 W8 BK128. Unrelated filler changes topk_ids, expert row counts, sorted-token positions and physical target row placement; activation FP8 scales remain per-token/per128.",
+    "BF16 shadow routes eligible dense shapes to torch F.linear. Equal AUTO thresholds do not fix hipBLASLt reduction/row-placement arithmetic or guarantee equal projected bytes.",
+    "KDA checkpoint and conv copy use actual request/cache indices. Native synthetic equality does not attest the full-model destination payload or restore lifecycle.",
+    "Cold/aligned agreement does not isolate packed first-stage projection arithmetic, multi-sequence KDA recurrence, second-forward M geometry or interior donation."
+  ],
+  "status": "CONSTRUCTION_DEPENDENCE_OBSERVED_CAUSE_UNASSIGNED",
+  "target_binding": {
+    "A-full": {
+      "partial-aligned-cached": {
+        "cached_tokens": 1024,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 4,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      },
+      "partial-cached-branch": {
+        "cached_tokens": 1024,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 4,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      },
+      "partial-fresh-a": {
+        "cached_tokens": 0,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 4,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      }
+    },
+    "A-scores": {
+      "partial-aligned-cached": {
+        "cached_tokens": 1024,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 32,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      },
+      "partial-cached-branch": {
+        "cached_tokens": 1024,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 32,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      },
+      "partial-fresh-a": {
+        "cached_tokens": 0,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 32,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      }
+    },
+    "B-full": {
+      "partial-aligned-cached": {
+        "cached_tokens": 1024,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 4,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      },
+      "partial-cached-branch": {
+        "cached_tokens": 1024,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 4,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      },
+      "partial-fresh-a": {
+        "cached_tokens": 0,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 4,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      }
+    },
+    "B-scores": {
+      "partial-aligned-cached": {
+        "cached_tokens": 1024,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 32,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      },
+      "partial-cached-branch": {
+        "cached_tokens": 1024,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 32,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      },
+      "partial-fresh-a": {
+        "cached_tokens": 0,
+        "exact_same_target_input_and_output_ids": true,
+        "output_tokens": 32,
+        "prompt_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+        "prompt_tokens": 1277
+      }
+    }
+  },
+  "threshold_policy": "Unchanged floors .002/.0005 and caps .02/.005; packed path fails"
+}
