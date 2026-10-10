@@ -86,3 +86,23 @@ The replay scaffold requires all four captured-baseline receipts to pass before
 candidate timing, then repeats every local baseline and candidate comparison.
 Its live capture, scope and native-environment bindings remain unset. Neither
 asset supplies a model speedup or physical DRAM/roofline result.
+
+The subsequent source diagnosis found a sufficient packet-loss defect in eager
+decode. `ForwardBatch` declares the existing layer-input capture packet as a
+dataclass field, but the MoE packet was attached only as a dynamic attribute.
+Both actual eager-copy paths use `dataclasses.replace`, which drops that
+attribute before the GLM MLP observer context. `prepare` can consume all four
+step counters while no Writer is created. The complete source-only reproduction
+is `experiments/glm53-moe-callback-diagnostic-v1`; root independently reproduced
+both losses and the one-declared-field control. The control preserves the exact
+packet object through both paths. It does not establish that this was the sole
+live failure, since old scheduler enablement was not recorded.
+
+An independent import audit resolves the experimental runtime on the clean
+launcher path and confirms that Python rejects the stale checked bytecode and
+uses current hook-containing source. Inherited `NIX_PYTHONPATH` can shadow that
+path in a concrete counterexample, but no saved evidence assigns it as a live
+cause. The next arm will explicitly clear and attest that variable along with
+its fixed observer/configuration allowlist. The producer correction will use a
+new source variant, preserving v2 and its failed actual run, and its installed
+CPU gate must exercise the actual eager-copy methods.
