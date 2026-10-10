@@ -1,0 +1,64 @@
+{
+  "controller": {
+    "byte_identical_G_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-recovery-controller-v1.py",
+    "lines": 539,
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/glm53-rank0-recovery.py",
+    "sha256": "ca4047ab32adfefa103babd95792108460ba9454d58df0871f05d751f9410533"
+  },
+  "created_UTC_ns": 1791604383078641018,
+  "documentation": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/docs/glm53-rank0-recovery-controller-v1.md",
+    "sha256": "370cfe3abdf997f669b28d7644f7d6d9ad13142ec2ec137a2daed39aa882c29d"
+  },
+  "final_correction": {
+    "durable_tombstone_required_before_each_cancel_SSH": true,
+    "failed_tombstone_recorded_and_stage_SSH_skipped": true,
+    "independent_scoped_stages_continue": true,
+    "local_aggregate_attempted_in_finally": true,
+    "method_sha256": "95d72cf5334d887b51db947527af58d97084e6319256d78d106761bc1bce2459",
+    "previous_reviewed_controller_sha256": "f57b21ba2d42db74f1b2c95dcdf7aa30cfdf742fe9eb4b9610ddc745664f726a",
+    "scope": "Controller.final_cleanup only"
+  },
+  "limits": {
+    "SSH_API_GPU_or_service_actions": false,
+    "current_production_configuration_attested": false,
+    "effective_process_environment_or_loaded_runtime_attested": false,
+    "health_numerics_performance_or_fleet_exclusivity_qualified": false,
+    "remote_modes_executed": false,
+    "same_open_EX_descriptor_continuity": "ROOT_OWNED_NOT_PROVEN_BY_DEVICE_INODE"
+  },
+  "schema": "GLM53_RANK0_CONTROLLER_LOCAL_QUALIFICATION_V1",
+  "status": "SOURCE_COMPILE_AND_FIVE_LOCAL_GUARDS_PASS_REMOTE_UNEXECUTED",
+  "support": {
+    "manifest": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/manifest.json",
+    "manifest_sha256": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549",
+    "pins": {
+      "src/owned.py": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7",
+      "src/ownership.py": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4",
+      "src/transport.py": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    }
+  },
+  "tests": {
+    "actual_returncode": 0,
+    "actual_test_count": 5,
+    "argv": [
+      "/etc/profiles/per-user/grw/bin/python3",
+      "-B",
+      "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-recovery.py"
+    ],
+    "begin_UTC_ns": 1791604382980853706,
+    "cases": [
+      "actual-default-main-no-remote-mode",
+      "actual-execstart-normalization-and-binding-negatives",
+      "actual-shared-cancel-expiry-refusals",
+      "actual-config-missing50-and-reboot/cancel-scope",
+      "actual-final-cleanup-marker-write-failure-preserves-independent-and-local-attempts"
+    ],
+    "end_UTC_ns": 1791604383078641018,
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-recovery.py",
+    "sha256": "45b15c56e7ddb943df49df7b037eab7ea7b1b922fce1520fdbf3b51e19b2bae7",
+    "stderr_bytecount": 962,
+    "stderr_sha256": "d8f5a5b755052139ee1714b7f1bd9b570175e267e829e7b044ce24b32b20d8dc",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
