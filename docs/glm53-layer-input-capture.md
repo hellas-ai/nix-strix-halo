@@ -1,8 +1,10 @@
-# Bounded actual-model row localization (unapplied)
+# Bounded actual-model row localization
 
-This source candidate localizes the earliest sampled layer-boundary difference
-in the completed packed1024 construction control. It has not run on a GPU and
-does not change any installed patch list, runtime, launcher or numerical limit.
+This diagnostic localizes the earliest sampled layer-boundary difference
+in the completed packed1024 construction control. Native capture remains pending.
+The Nix package now includes its default-off patch and an installed-source/import
+check. It changes no launcher setting or numerical limit; activation requires a
+plan in the existing owned numerical experiment.
 
 The completed saved control is bound by independent archive SHA
 `e1e6be84f5b4f2d9c706ce92446cfe26d7f43f738d017ec521a10ae444541351`.
@@ -156,7 +158,10 @@ These commands have no HTTP/SSH, lease, GPU initialization, package build or
 service action. Three focused CPU tests cover disabled import/calls, actual
 packed/tail row mappings and wrong width rejection, exact request binding,
 arithmetic/control preservation, hook ordering and zero-fuzz patch application.
-The generated patch is experimental and is not in the package patch list.
+The generated patch is experimental. The package includes it with capture OFF
+and checks all applied/context source hashes and disabled import/calls without
+importing Torch or Triton. A successful package build does not qualify capture
+on a GPU or establish model equivalence.
 
 The newly built b61p consumer
 `/nix/store/5lg1khkrmj4mvjnqvzf11hbhqmj906vs-sglang-rocm-gfx1151-0.5.20`

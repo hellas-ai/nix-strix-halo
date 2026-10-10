@@ -88,6 +88,7 @@
 #   0061       default-off plain forced-token decode reference preserves raw target logprobs
 #   0063       default-off all-rank prefill geometry and completed checkpoint lifecycle trace
 #   0064       complete the default-off geometry observer's unified Mamba cache lifecycle hooks
+#   0065       default-off bounded row samples for packed-prefix numerical localization
 let
   basePatches =
     let
@@ -147,6 +148,7 @@ let
       ./patches/0061-glm53-forced-decode-reference.patch
       ./patches/0063-glm53-prefill-geometry-trace.patch
       ./patches/0064-glm53-unified-cache-geometry-lifecycle.patch
+      ../../../lib/bench/experiments/glm53-layer-input-capture-v1.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
@@ -189,6 +191,10 @@ base.overrideAttrs (old: {
       --source "$out/${sitePackages}/sglang" \
       --patch ${./patches/0064-glm53-unified-cache-geometry-lifecycle.patch} \
       --installed
+    ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${./tests/test-layer-input-capture-installed.py} \
+      --source "$out/${sitePackages}/sglang" \
+      --plan ${../../../lib/bench/experiments/glm53-layer-input-capture-plan-v1.json}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
       "$out/bin/sglang-python" ${./tests/spec-sampling-cpu.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
