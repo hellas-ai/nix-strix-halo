@@ -1,0 +1,82 @@
+{
+  "CPU_checks_command": "python3 -B test_source.py",
+  "GPU_initialized": false,
+  "PM4_retention": "UNASSESSED",
+  "archived_model_hook_candidate_commit": "4eb6c33c9e26c4e19197b9c6547f390e11704f99",
+  "bounds_seconds": {
+    "completion": 5,
+    "fixture": 90,
+    "guardian": 120,
+    "parent_SSH": 150
+  },
+  "calibration_counts": [
+    0,
+    2,
+    128,
+    512,
+    2048,
+    4096
+  ],
+  "calibration_runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "controls": [
+    "empty_graph",
+    "integer_payload_graph"
+  ],
+  "fleet_calls": false,
+  "focused_CPU_groups_passed": 5,
+  "generated_outputs_executed": false,
+  "generated_outputs_loaded": false,
+  "lease_acquired": false,
+  "model_numerical": "UNASSESSED",
+  "modes": [
+    "trace_disabled",
+    "flag_disabled",
+    "flag_enabled"
+  ],
+  "native_API_identity": "PROSPECTIVE_ONLY: one mapped HIP ELF and29 dladdr-resolved helper/Torch/inspector symbols",
+  "native_correctness": "UNEXECUTED",
+  "package_rebased_or_wired": false,
+  "physical_busy_time": "UNASSESSED",
+  "prepared_or_frozen_bundle": false,
+  "raw_records_required": 288,
+  "reused_lifecycle_origin": {
+    "all_guardian_function_ASTs_identical": true,
+    "changed_parent_functions": [
+      "chat42",
+      "main",
+      "verify_manifest"
+    ],
+    "exact_parent_functions": [
+      "BoundedLog",
+      "BoundedWriter",
+      "atom",
+      "idle",
+      "local_ownership",
+      "lock_attested",
+      "run",
+      "run_owned",
+      "sha",
+      "snapshot",
+      "stage_manifest",
+      "wait_idle"
+    ],
+    "guardian_sha256": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549",
+    "manifest_sha256": "8ec61f65fb64ddae790294cbd5aae157d671a3505b3ee214fb734fc9ad1baf48",
+    "parent_sha256": "09d693ac44cc1138f133b1c6b9b0be7b8dd11e5a3d5b79f890a64a4e46225292",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/bf16-layout-prefill-fixture-v1"
+  },
+  "schema": "GLM53_PHASE_CLOCK_CALIBRATION_SOURCE_CPU_V1",
+  "source_default_CPU_command": "python3 -B component.py",
+  "source_files": {
+    "README.md": "96a47d1f1d41c48c5fbf081ca10caa97eb8c5c47ffd3b29eb375fb7804a78706",
+    "build-offline.py": "85a872d45be7f4effc3090b535bcf9181e6c324c35988848feee45f82dd9d3f3",
+    "component.py": "1631283b0b24e2596729b158f6484ae8a79d61341a7cb4d0c6becd3b758aa2e5",
+    "elf-inspection.json": "c52a0e138777caa32387700eb20e2b46544883e0e107e387d25dba03f6f8fecb",
+    "offline-compile.json": "832abc3dbc8ae309e2d903fc54064f450addf61c1b5644a374d079c953c11426",
+    "parent-arm.py": "5cfc829a563ef12d390b7be2cdbe8e26de4069ff367927d8cff9fca60f1c5a04",
+    "remote-guardian.py": "f5405654e04928827b035ff6f1e0680b25f58918af6a495b0ea108a477b4ab21",
+    "test_source.py": "e05b29ebf5a55499a80ab587736bb62b4aafdfe4123ca447a38ff10b57c37f75"
+  },
+  "status": "PASS_SOURCE_AND_OFFLINE_COMPILE_ONLY",
+  "timing_groups_required": 12
+}

@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""Unexecuted captured phase-clock calibration; default is source-only CPU checks."""
+import argparse
+import ctypes
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import sys
+import time
+from types import SimpleNamespace
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+ARCHIVED = HERE.parent/'glm53-phase-clock-v1'
+G = Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign')
+ORIGIN = G/'codex/bf16-layout-prefill-fixture-v1'
+ORIGIN_SHA = '8ec61f65fb64ddae790294cbd5aae157d671a3505b3ee214fb734fc9ad1baf48'
+RUNTIME = '/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20'
+BUILD = G/'codex/phase-clock-offline-build-v1'
+BUILD_RECEIPT = '832abc3dbc8ae309e2d903fc54064f450addf61c1b5644a374d079c953c11426'
+COUNTS = (0, 2, 128, 512, 2048, 4096)
+MODES = ('trace_disabled', 'flag_disabled', 'flag_enabled')
+REPETITIONS = 8
+BOUNDS = dict(fixture_seconds=90, guardian_seconds=120, parent_seconds=150,
+              completion_seconds=5, GPU_tensor_bytes_exclusive=1<<20,
+              native_timestamp_bytes=262144, device_control_bytes=4, pinned_constants_bytes=20)
+MODULES = {'graph-v1-helper.py', 'native-v5-helper.py', 'phase-clock.py', 'phase-clock.hip.cpp',
+           'phase-clock.so', 'compile-receipt.json'}
+SCOPE = ('Standalone native-HIP captured interval calibration; marker launches occur on every replay. '
+         'Raw graph and whole stream-operation spans retain event/graph/transport overhead. '
+         'No constant subtraction, PM4 retention, model correctness/performance, physical busy/DRAM claim.')
+
+
+def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+
+
+def fresh(path, protected=()):
+    if '..' in Path(path).parts: raise RuntimeError('Parent traversal in output path')
+    path = Path(os.path.abspath(path))
+    if '..' in Path(path).parts or path.exists() or any(p.is_symlink() for p in (path, *path.parents)):
+        raise RuntimeError('Fresh nonsymlink output required')
+    if not path.parent.is_dir() or any(path == p or path.is_relative_to(p) for p in
+                                     (HERE, ARCHIVED, ORIGIN, Path('/nix/store'), *protected)):
+        raise RuntimeError('Protected output path')
+    return path
+
+
+def fresh_json(path, row):
+    with os.fdopen(os.open(path, os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW, 0o600), 'w') as f:
+        json.dump(row, f, indent=2, sort_keys=True, allow_nan=False); f.write('\n'); f.flush(); os.fsync(f.fileno())
+
+
+def atom(path, row):
+    tmp = path.with_suffix(path.suffix+'.tmp')
+    fresh_json(fresh(tmp), row); os.replace(tmp, path)
+
+
+def verify(plan, bundle):
+    if (plan['schema'] != 'GLM53_PHASE_CLOCK_CALIBRATION_PLAN_V1' or plan['runtime'] != RUNTIME or
+        plan['remote_helper_sha256'] != sha(__file__) or plan['bounds'] != BOUNDS or
+        plan['counts'] != list(COUNTS) or plan['modes'] != list(MODES) or
+        plan['repetitions'] != REPETITIONS or plan['scope'] != SCOPE or
+        plan['model_requests'] is not False or plan['hardware_counters'] is not False):
+        raise RuntimeError('Calibration source/plan mismatch')
+    if set(plan['modules']) != MODULES:
+        raise RuntimeError('Calibration dependency inventory mismatch')
+    if plan['origin_manifest_sha256'] != ORIGIN_SHA: raise RuntimeError('Reusable lifecycle origin changed')
+    for name, pin in plan['modules'].items():
+        p = bundle/name
+        if p.is_symlink() or sha(p) != pin: raise RuntimeError('Calibration dependency changed')
+    receipt = json.loads((bundle/'compile-receipt.json').read_text())
+    if sha(bundle/'compile-receipt.json') != BUILD_RECEIPT or receipt['generated_outputs_executed'] is not False:
+        raise RuntimeError('Offline compiler receipt changed')
+    if (sha(bundle/'phase-clock.so') != receipt['products']['phase-clock.so']['sha256'] or
+        sha(bundle/'phase-clock.hip.cpp') != receipt['source']['sha256']):
+        raise RuntimeError('Native source/ELF correspondence changed')
+    for row in plan['API_sources']:
+        if sha(row['path']) != row['sha256']: raise RuntimeError('HIP/Torch API source changed')
+    graph=load(bundle/'graph-v1-helper.py','phase_calibration_verify_API')
+    if [row['path'] for row in plan['API_sources']] != [str(p) for p in graph.API_SOURCES]:
+        raise RuntimeError('Missing or substituted captured-event API source')
+
+
+def prepare(out):
+    # Root may invoke after review. This only prepares files; it does not seal,
+    # stage, call APIs, acquire a lease or execute a generated library.
+    out = fresh(out)
+    if sha(ORIGIN/'manifest.json') != ORIGIN_SHA: raise RuntimeError('Reusable lifecycle origin changed')
+    manifest = json.loads((ORIGIN/'manifest.json').read_text())
+    for name, pin in manifest['files'].items():
+        if sha(ORIGIN/name) != pin: raise RuntimeError('Reusable fixture changed')
+    if sha(BUILD/'compile-receipt.json') != BUILD_RECEIPT: raise RuntimeError('Build receipt changed')
+    out.mkdir(mode=0o700)
+    for name in ('graph-v1-helper.py', 'native-v5-helper.py'): shutil.copyfile(ORIGIN/name, out/name)
+    for a, b in ((ARCHIVED/'glm53_phase_clock.py','phase-clock.py'),
+                 (ARCHIVED/'glm53_phase_clock.hip.cpp','phase-clock.hip.cpp'),
+                 (BUILD/'phase-clock.so','phase-clock.so'),
+                 (BUILD/'compile-receipt.json','compile-receipt.json'), (Path(__file__),'remote-helper.py')):
+        shutil.copyfile(a,out/b)
+    api = json.loads((ORIGIN/'graph-v1-plan.json').read_text())['API_sources']
+    plan = dict(schema='GLM53_PHASE_CLOCK_CALIBRATION_PLAN_V1', runtime=RUNTIME,
+        remote_helper_sha256=sha(out/'remote-helper.py'), origin_manifest_sha256=sha(ORIGIN/'manifest.json'),
+        modules={n:sha(out/n) for n in sorted(MODULES)}, API_sources=api, bounds=BOUNDS,
+        counts=list(COUNTS), modes=list(MODES), repetitions=REPETITIONS, scope=SCOPE,
+        model_requests=False, hardware_counters=False, status='GPU_NOT_RUN')
+    fresh_json(out/'plan.json',plan); verify(plan,out); fresh_json(out/'cpu.json',source_cpu())
+
+
+def source_cpu():
+    for p in HERE.glob('*.py'): compile(p.read_text(),str(p),'exec')
+    native_source=ARCHIVED/'glm53_phase_clock.hip.cpp'
+    if (HERE/'plan.json').exists():
+        verify(json.loads((HERE/'plan.json').read_text()),HERE);native_source=HERE/'phase-clock.hip.cpp'
+    if sha(native_source) != '62a79d6c8ab3197fe6dcb60bf705c6d703a0250d595dbf4dd3504f326c5716ab':
+        raise RuntimeError('Archived native source changed')
+    return dict(status='CPU_SOURCE_AND_REFERENCE_PASS', GPU_initialized=False, GPU_run=False,
+        calibration='UNEXECUTED', counts=list(COUNTS), modes=list(MODES), repetitions=REPETITIONS,
+        timing_groups_required=12, timed_records_required=288, native_clock='UNASSESSED', scope=SCOPE)
+
+
+def wait(event, deadline):
+    # Standalone bounded polling. The model proposal itself never waits per step.
+    while not event.query():
+        if time.monotonic() >= deadline: raise TimeoutError('Calibration completion deadline')
+        time.sleep(.0005)
+
+
+def ticks_gate(values, count):
+    if any(type(v) is not int or v <= 0 for v in values[:count]): raise RuntimeError('Missing native ticks')
+    if any(a >= b for a,b in zip(values[:count],values[1:count])): raise RuntimeError('Nonincreasing native ticks')
+    if any(values[count:]): raise RuntimeError('Unexpected marker write outside capture inventory')
+    return dict(count=count, first=values[0] if count else None, last=values[count-1] if count else None,
+                strictly_increasing=True, unused_endpoints_zero=True,
+                ticks_sha256=hashlib.sha256(b''.join(v.to_bytes(8,'little') for v in values)).hexdigest())
+
+
+def inspect(graph_module, api, captured, start, end, kernels):
+    handle=captured.raw_cuda_graph(); count=ctypes.c_size_t()
+    api.call('hipGraphGetNodes',handle,None,ctypes.byref(count))
+    if count.value != kernels+2 or count.value > 4099: raise graph_module.Unsupported('Calibration node count')
+    array=(ctypes.c_void_p*count.value)();api.call('hipGraphGetNodes',handle,array,ctypes.byref(count)); nodes={}
+    for node in array:
+        kind=ctypes.c_int();event=ctypes.c_void_p();api.call('hipGraphNodeGetType',node,ctypes.byref(kind))
+        if kind.value == 7: api.call('hipGraphEventRecordNodeGetEvent',node,ctypes.byref(event))
+        nodes[node]=(kind.value,event.value)
+    size=ctypes.c_size_t();api.call('hipGraphGetEdges',handle,None,None,ctypes.byref(size))
+    if size.value != count.value-1: raise graph_module.Unsupported('Calibration edge count')
+    a=(ctypes.c_void_p*size.value)();b=(ctypes.c_void_p*size.value)()
+    api.call('hipGraphGetEdges',handle,a,b,ctypes.byref(size))
+    return graph_module.validate_chain(nodes,list(zip(a,b)),int(start.cuda_event),int(end.cuda_event),kernels)
+
+
+class Timer:
+    def __init__(self, torch, graph_module, api, clock, count, payload, job):
+        self.torch,self.clock,self.count,self.payload=torch,clock,count,payload
+        self.key=(count,int(payload));self.stream=torch.cuda.current_stream()
+        self.start=torch.cuda.Event(enable_timing=True,external=True);self.end=torch.cuda.Event(enable_timing=True,external=True)
+        self.outer_start=torch.cuda.Event(enable_timing=True);self.outer_end=torch.cuda.Event(enable_timing=True)
+        self.start.record(self.stream)
+        for _ in range(32): job()
+        self.end.record(self.stream)
+        wait(self.end,time.monotonic()+BOUNDS['completion_seconds'])
+        self.prior_elapsed_us=self.start.elapsed_time(self.end)*1000
+        if not math.isfinite(self.prior_elapsed_us) or self.prior_elapsed_us <= 0:
+            raise graph_module.Unsupported('Calibration prior event window')
+        for event in (self.outer_start,self.outer_end):event.record(self.stream)
+        wait(self.outer_end,time.monotonic()+BOUNDS['completion_seconds'])
+        self.first_replay=True
+        self.graph=torch.cuda.CUDAGraph(keep_graph=True)
+        context=clock.capture(self.key) if count else __import__('contextlib').nullcontext()
+        with context,torch.cuda.graph(self.graph):
+            capture_stream=torch.cuda.current_stream()
+            self.capture_stream_handle=int(capture_stream.cuda_stream)
+            self.start.record(capture_stream)
+            for marker in range(count):
+                index=clock.marker_pair('calibration',-1,marker//2,capture_stream)
+                clock.native.checked('stamp',capture_stream,index+marker%2)
+                if payload and marker == count//2-1: job()
+            if payload and not count: job()
+            self.end.record(capture_stream)
+        self.topology=inspect(graph_module,api,self.graph,self.start,self.end,count+int(payload))
+        self.graph.instantiate()
+
+    def submit(self, mode, metadata):
+        if mode not in MODES or (mode != 'trace_disabled' and not self.count): raise RuntimeError('Calibration mode')
+        # trace_disabled is the separate graph with no stamp nodes, not an env
+        # claim. Disabled/enabled share the exact same graph and event objects.
+        self.outer_start.record(self.stream); submitted=time.monotonic_ns()
+        slot=self.clock.begin(self.key,lambda:metadata) if mode == 'flag_enabled' else None
+        self.graph.replay()
+        if mode == 'flag_enabled':
+            if slot is None: raise RuntimeError('Unexpected calibration backpressure')
+            self.clock.end(slot)
+        self.outer_end.record(self.stream); host_end=time.monotonic_ns()
+        wait(self.outer_end,time.monotonic()+BOUNDS['completion_seconds'])
+        if not self.start.query() or not self.end.query(): raise RuntimeError('Internal event incomplete')
+        row=dict(mode=mode, marker_nodes=self.count, payload_kernel=self.payload,
+                 graph_elapsed_us=self.start.elapsed_time(self.end)*1000,
+                 complete_stream_operation_us=self.outer_start.elapsed_time(self.outer_end)*1000,
+                 host_enqueue_ns=host_end-submitted, transport_enabled=mode == 'flag_enabled',
+                 event_completed_before_read=True, empty_control_subtracted=False)
+        if any(not math.isfinite(row[k]) or row[k] < 0 for k in ('graph_elapsed_us','complete_stream_operation_us')):
+            raise RuntimeError('Invalid event timing')
+        if self.first_replay and row['graph_elapsed_us']==self.prior_elapsed_us:
+            raise RuntimeError('Captured event timestamp retained prior window')
+        self.first_replay=False
+        if slot is not None:
+            if not slot['event'].query(): raise RuntimeError('Snapshot event incomplete')
+            values=self.clock.native.read(slot['index']);row['ticks']=ticks_gate(values,self.count)
+            row['chain_elapsed_us']=(values[self.count-1]-values[0])*1000/self.clock.native.khz_value
+            self.clock.poll()
+        return row
+
+    def reset(self): self.graph.reset()
+
+
+class HiddenCompletion:
+    """Withhold host query visibility, without an artificial GPU stall."""
+    def __init__(self,event): self.event=event;self.hidden=True
+    def record(self,stream): self.event.record(stream)
+    def query(self): return False if self.hidden else self.event.query()
+
+
+def backpressure(torch, clock, timer, job, out, expected, rows):
+    events=[s['event'] for s in clock.slots]
+    for slot,event in zip(clock.slots,events): slot['event']=HiddenCompletion(event)
+    try:
+        selected=[]
+        for index in range(4):
+            slot=clock.begin(timer.key,lambda:dict(control='withheld_host_completion',sequence=index))
+            if slot is None: raise RuntimeError('Premature slot exhaustion')
+            timer.graph.replay();clock.end(slot);selected.append(slot['index'])
+        if clock.begin(timer.key,lambda:{'control':'fifth'}) is not None: raise RuntimeError('Busy slot reused')
+        timer.graph.replay()  # prior end reset control0; this must write no slot
+        for event in events: wait(event,time.monotonic()+BOUNDS['completion_seconds'])
+        done=torch.cuda.Event();done.record();wait(done,time.monotonic()+BOUNDS['completion_seconds'])
+        values=[ticks_gate(clock.native.read(index),timer.count) for index in selected]
+        if len({v['first'] for v in values}) != 4: raise RuntimeError('Native snapshots did not retain distinct replays')
+        for s in clock.slots: s['event'].hidden=False
+        clock.poll()
+        if any(s['state'] != 'free' for s in clock.slots) or not torch.equal(out,expected):
+            raise RuntimeError('Backpressure drain/numerics')
+        if not any(r.get('status')=='INVALID_BUSY_SLOTS' for r in rows): raise RuntimeError('Missing dropped receipt')
+        return dict(selected_slots=selected,fifth_refused=True,dropped=clock.dropped,drained_slots=4,
+                    snapshots=values,query_visibility='HOST_WITHHELD_UNTIL_REAL_EVENTS_COMPLETE',
+                    natural_GPU_backpressure='UNASSESSED', model_step_waiting='NOT_EXERCISED')
+    finally:
+        for slot,event in zip(clock.slots,events): slot['event']=event
+
+
+def HIP_mappings():
+    paths={Path(line.split()[-1]).resolve() for line in Path('/proc/self/maps').read_text().splitlines()
+           if 'libamdhip64.so' in line and line.split()[-1].startswith('/')}
+    return {str(p):sha(p) for p in paths}
+
+
+def HIP_identity(torch, api, device_native, expected):
+    # Inspect only this process's already loaded dependencies. dladdr is a CPU
+    # loader query, not a HIP call. Never print maps/environment/raw paths other
+    # than these allowlisted resolved library identities.
+    class Info(ctypes.Structure):
+        _fields_=[('filename',ctypes.c_char_p),('base',ctypes.c_void_p),
+                  ('symbol',ctypes.c_char_p),('address',ctypes.c_void_p)]
+    dl=ctypes.CDLL(None);dl.dladdr.argtypes=[ctypes.c_void_p,ctypes.POINTER(Info)];dl.dladdr.restype=ctypes.c_int
+    torch_elf=ctypes.CDLL(torch._C.__file__,mode=os.RTLD_LOCAL|os.RTLD_NOLOAD)
+    symbols={
+        'helper':(device_native.lib,('hipGetDevice','hipMalloc','hipHostMalloc','hipMemset','hipDeviceGetAttribute',
+            'hipFree','hipHostFree','__hipPushCallConfiguration','__hipPopCallConfiguration','hipLaunchKernel',
+            'hipGetLastError','hipMemsetAsync','hipMemcpyAsync','__hipRegisterFatBinary',
+            '__hipRegisterFunction','__hipUnregisterFatBinary')),
+        'torch_graph_events':(torch_elf,('hipStreamBeginCapture','hipStreamEndCapture','hipGraphInstantiate',
+            'hipGraphLaunch','hipEventCreateWithFlags','hipEventRecord','hipEventRecordWithFlags',
+            'hipEventQuery','hipEventElapsedTime')),
+        'graph_inspector':(api.lib,('hipGraphGetNodes','hipGraphGetEdges','hipGraphNodeGetType','hipGraphEventRecordNodeGetEvent'))}
+    expected=Path(expected).resolve();pin=sha(expected);rows=[]
+    for scope,(library,names) in symbols.items():
+        for name in names:
+            address=ctypes.cast(getattr(library,name),ctypes.c_void_p).value;info=Info()
+            if not address or dl.dladdr(address,ctypes.byref(info)) != 1 or not info.filename:
+                raise RuntimeError('HIP symbol identity unavailable')
+            path=Path(os.fsdecode(info.filename)).resolve()
+            if path != expected or sha(path) != pin:raise RuntimeError('HIP dependency symbol resolves to a different runtime')
+            rows.append(dict(scope=scope,symbol=name,address=address,ELF_base=info.base,
+                             resolved_path=str(path),sha256=pin))
+    if len({r['ELF_base'] for r in rows}) != 1:raise RuntimeError('HIP API bases differ')
+    return dict(status='ONE_RESOLVED_HIP_ELF',path=str(expected),sha256=pin,symbols=rows,
+                scope='Dependency-resolved helper/Torch/inspection API identity; native execution still required',
+                retained_PM4_backend='UNASSESSED')
+
+
+def run(plan,bundle,out):
+    out=fresh(out,(bundle,));verify(plan,bundle);fresh_json(out,{'status':'GPU_NOT_INITIALIZED'})
+    for name in ('progress.json','progress.jsonl','failure.json'): fresh(out.parent/name,(bundle,))
+    native=load(bundle/'native-v5-helper.py','clock_calibration_native');native.atom=atom
+    graph=load(bundle/'graph-v1-helper.py','clock_calibration_graph')
+    module=load(bundle/'phase-clock.py','clock_calibration_phase')
+    progress=native.Progress(out);progress.emit('START','phase-clock-calibration')
+    report=dict(status='RUNNING',scope=SCOPE,timings=[],topologies=[],clock_records=[],controls={},memory={},
+                PM4_retention='UNASSESSED',model_requests=False,hardware_counters=False)
+    timers=[];clock=None;device_native=None
+    try:
+        with progress.stage('torch-initialize-and-bound-native-load'):
+            import torch
+            report['gpu_arch']=native.initialize(torch);api=graph.HIPGraphAPI()
+            before=HIP_mappings();device_native=module.Native(str(bundle/'phase-clock.so'));after=HIP_mappings()
+            if before != after or len(after) != 1 or sha(graph.HIPLIB) not in after.values():
+                raise RuntimeError('Native helper changed the loaded HIP runtime')
+            report['loaded_HIP_runtime']=after;report['native_clock_khz']=device_native.khz_value
+            report['HIP_API_identity']=HIP_identity(torch,api,device_native,graph.HIPLIB)
+            clock=module.PhaseClock(torch.cuda,device_native,target=SimpleNamespace(model=SimpleNamespace(layers=[])),
+                rank=0,config=SimpleNamespace(hidden_size=4096,num_hidden_layers=45),every=1,emit=report['clock_records'].append)
+            x=torch.arange(1024,device='cuda',dtype=torch.int32);saved=x.clone()
+            buffer=torch.full((1056,),-123,device='cuda',dtype=torch.int32);output=buffer[16:-16]
+            expected=x+1;pointer=output.data_ptr();job=lambda:torch.add(x,1,out=output)
+            for _ in range(3):job()
+            done=torch.cuda.Event();done.record();wait(done,time.monotonic()+5)
+            report['memory']['torch']=native.check_memory(torch)
+            if sum(t.numel()*t.element_size() for t in (x,saved,buffer,expected)) >= BOUNDS['GPU_tensor_bytes_exclusive']:
+                raise RuntimeError('Calibration tensor allocation bound')
+        for payload in (False,True):
+            with progress.stage('capture-'+str(int(payload))):
+                group=[Timer(torch,graph,api,clock,n,payload,job) for n in COUNTS];timers+=group
+                report['topologies'] += [dict(payload_kernel=payload,marker_nodes=t.count,topology=t.topology,
+                    capture_stream_handle=t.capture_stream_handle,replay_stream_handle=int(t.stream.cuda_stream),
+                    prior_event_window_us=t.prior_elapsed_us) for t in group]
+            for traced in group:
+                with progress.stage('timing-'+str(int(payload))+'-'+str(traced.count)):
+                    raw=[]
+                    # Balanced order; no result-dependent repetitions or removal.
+                    for rep in range(REPETITIONS):
+                        order=MODES if rep%2==0 else tuple(reversed(MODES))
+                        for mode in order:
+                            output.fill_(-456)
+                            timer=group[0] if mode == 'trace_disabled' else traced
+                            if not timer.count and mode != 'trace_disabled':
+                                # Zero-marker control has no writable phase inventory.
+                                row=timer.submit('trace_disabled',{'rep':rep})
+                                row.update(mode='zero_marker_control',requested_mode=mode,transport_enabled=False)
+                            else: row=timer.submit(mode,dict(rep=rep,payload_kernel=payload,marker_nodes=traced.count))
+                            if (payload and not torch.equal(output,expected)) or not torch.equal(x,saved) or output.data_ptr()!=pointer:
+                                raise RuntimeError('Captured numerical freshness or input/pointer changed')
+                            if not bool((buffer[:16]==-123).all()) or not bool((buffer[-16:]==-123).all()):
+                                raise RuntimeError('Output canary changed')
+                            raw.append(dict(rep=rep,**row))
+                    report['timings'].append(dict(payload_kernel=payload,marker_nodes=traced.count,raw=raw,
+                        disabled_enabled_same_graph=True if traced.count else 'NOT_APPLICABLE',zero_marker_transport='NOT_APPLICABLE',
+                        numerical_freshness_canaries_input_bits_exact=True,scope=SCOPE))
+                    atom(out,report)
+        with progress.stage('native-control-zero-writes-and-backpressure'):
+            # Clear slot0, reset control0, then prove a disabled4096-node graph
+            # does not write any endpoint. This proof is separate from timings.
+            t=next(t for t in timers if t.count==4096 and t.payload)
+            device_native.checked('select',t.stream,0);device_native.checked('snapshot',t.stream,0)
+            t.graph.replay();device_native.checked('snapshot',t.stream,0)
+            done=torch.cuda.Event();done.record(t.stream);wait(done,time.monotonic()+5)
+            if any(device_native.read(0)):raise RuntimeError('Control-zero markers wrote timestamps')
+            report['controls']['flag_disabled_zero_writes']=True
+            report['controls']['backpressure']=backpressure(torch,clock,t,job,output,expected,report['clock_records'])
+        if len(report['timings'])!=12 or sum(len(t['raw']) for t in report['timings'])!=288:
+            raise RuntimeError('Incomplete calibration coverage')
+        if any(s['state']!='free' for s in clock.slots):raise RuntimeError('Undrained final slots')
+        report.update(status='PHASE_CLOCK_STANDALONE_CALIBRATION_COMPLETE',timing_scope='RAW_CAPTURED_AND_COMPLETE_CALL',
+                      native_clock_slots_canaries='PASS',model_quality='UNASSESSED')
+        report['memory']['torch_final']=native.check_memory(torch);atom(out,report);progress.emit('COMPLETE','phase-clock-calibration');return 0
+    except BaseException as error:
+        report.update(status='INCOMPLETE',error_type=type(error).__name__)
+        atom(out,report);atom(out.parent/'failure.json',dict(error_type=type(error).__name__))
+        raise
+    finally:
+        # Retain graphs/events/native state through all replay completion. An
+        # exceptional pending operation is left to the owned process lifetime.
+        for timer in timers:timer.reset()
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='mode')
+    a=sub.add_parser('prepare');a.add_argument('--out',type=Path,required=True)
+    a=sub.add_parser('run');a.add_argument('--campaign-lock-held',action='store_true',required=True)
+    a.add_argument('--plan',type=Path,required=True);a.add_argument('--out',type=Path,required=True)
+    a=p.parse_args()
+    if a.mode is None:print(json.dumps(source_cpu(),sort_keys=True));return 0
+    if a.mode=='prepare':prepare(a.out);return 0
+    return run(json.loads(a.plan.read_text()),a.plan.parent,a.out)
+
+
+if __name__=='__main__':raise SystemExit(main())

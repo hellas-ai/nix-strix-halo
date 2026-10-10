@@ -1,0 +1,39 @@
+{
+  "GPU_initialized": false,
+  "achieved_occupancy": "UNASSESSED",
+  "clock_replay_semantics": "UNASSESSED",
+  "device_ELF": {
+    "bytes": 3760,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-offline-build-v1/phase-clock.so.0.hipv4-amdgcn-amd-amdhsa--gfx1151",
+    "sha256": "8f4c77d1cc293dd6319728750a79dc756c12e179d9734abd9dab3fe036aaf122"
+  },
+  "disassembly_sha256": "171a4cff1bab3828e9d0ecd3828e8301654ae518068ba12df64f65761b84c8f8",
+  "generated_outputs_executed": false,
+  "generated_outputs_loaded": false,
+  "kernel": {
+    "SGPR": 34,
+    "SGPR_spills": 0,
+    "VGPR": 3,
+    "VGPR_spills": 0,
+    "fixed_LDS_bytes": 0,
+    "fixed_private_bytes": 0,
+    "kernarg_bytes": 52,
+    "launch_threads": 1,
+    "target": "gfx1151",
+    "wavefront_size": 32
+  },
+  "measured_launch_cost": "UNMEASURED",
+  "notes_sha256": "97cc1d9bb915ddb35c024cb8c712d58c89d6ab962a0f8b68fdbdf14788830ed1",
+  "offline_compile_receipt_sha256": "832abc3dbc8ae309e2d903fc54064f450addf61c1b5644a374d079c953c11426",
+  "reader_sources": {
+    "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib/llvm/bin/llvm-objdump": "4b6823f059b07f8683be319361e349159ee0c7029d98f0b0cf4fb69fec7ff30e",
+    "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib/llvm/bin/llvm-readobj": "4efcc29d6233feeea0bbf32e6518ddd62568827d9f9cc6f4a4e1bc22fb2a2e02"
+  },
+  "schema": "GLM53_PHASE_CLOCK_STATIC_ELF_V1",
+  "static_observations": {
+    "disabled_path_has_control_load_and_branch": true,
+    "global_64bit_store": 1,
+    "realtime_counter_message": 1
+  },
+  "status": "PASS_STATIC_ONLY"
+}
