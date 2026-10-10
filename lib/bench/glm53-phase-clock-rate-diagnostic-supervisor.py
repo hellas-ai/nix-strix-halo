@@ -203,7 +203,9 @@ def validate_data(report,plan,root):
              and r['payload_pair_ordinal']==(((c//2)&~1)//2 if p and c else None)
              and t['kernel_nodes']==k and t['node_count']==k+2 and t['event_record_nodes']==2 and t['edges']==k+1
              and t['retained_event_handles_match'] is True and t['linear_event_kernel_event_chain'] is True
-             and integer(r['capture_stream_handle'],1) and integer(r['replay_stream_handle'],1),'EXTERNAL_CAPTURE_TOPOLOGY')
+             # HIP's null stream handle selects the default replay stream;
+             # captured markers still require their explicit capture stream.
+             and integer(r['capture_stream_handle'],1) and integer(r['replay_stream_handle']),'EXTERNAL_CAPTURE_TOPOLOGY')
         topology_by[p,c]=r
     need(len({r['capture_stream_handle'] for r in topologies if r['marker_nodes']})==1
          and len({r['replay_stream_handle'] for r in topologies})==1,'SHARED_CAPTURE_MARKER_CAPACITY_AND_REPLAY_STREAM')

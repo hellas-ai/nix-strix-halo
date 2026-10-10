@@ -48,3 +48,17 @@ They provide no native, physical timing, runtime or service qualification.
 python3 -B lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/test_supervisor.py
 python3 -B lib/bench/glm53-phase-clock-rate-diagnostic-supervisor.py
 ```
+
+The follow-up default-stream correction accepts integer replay handle `0`, HIP's
+null/default stream, while capture handles remain positive and all replay handles
+must match. Negative, boolean and mismatched handles remain invalid. The existing
+actual outer-hook CPU test covers zero replay with nonzero capture and these
+refusals. The pinned runtime header and primary CLR launch/stream source are bound
+in `source-cpu-supervisor-v2.json`; stock source-to-loaded-ELF correspondence remains
+unassessed. The correction changes no native component, rate policy or bindings.
+
+CPU revalidation of the completed saved diagnostic accepts all 100 sidecars and
+1133 publications as report-only observations. It does not change the original
+outer's `FAILED_INDEPENDENT_COMPONENTS` receipt or strict calibration v2's failure.
+The new receipt binds the actual saved report, plan, owner and original failure;
+it provides neither a rerun nor physical clock calibration.

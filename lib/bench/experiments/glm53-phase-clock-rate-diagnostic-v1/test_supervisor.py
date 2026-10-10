@@ -115,10 +115,20 @@ class Tests(unittest.TestCase):
             owner.write_text(json.dumps(dict(pid=self.report['clock_records'][0]['pid'],birth=1)))
             helper=SimpleNamespace(read=lambda path:json.loads(path.read_text()),need=validator.need)
             with patch.object(validator,'G',base),patch.object(validator,'FIXTURE',frozen):
-                validator.validate_report(helper,self.report)
+                report=copy.deepcopy(self.report)
+                for topology in report['topologies']:topology['replay_stream_handle']=0
+                validator.validate_report(helper,report)
+                for invalid in (-1,False,True,1):
+                    with self.subTest(replay_stream=invalid):
+                        damaged=copy.deepcopy(report);damaged['topologies'][0]['replay_stream_handle']=invalid
+                        with self.assertRaises(validator.InvalidDiagnostic):validator.validate_report(helper,damaged)
+                for invalid in (0,-1,False):
+                    with self.subTest(capture_stream=invalid):
+                        damaged=copy.deepcopy(report);damaged['topologies'][0]['capture_stream_handle']=invalid
+                        with self.assertRaises(validator.InvalidDiagnostic):validator.validate_report(helper,damaged)
                 owner.write_text(json.dumps(dict(pid=1+self.report['clock_records'][0]['pid'],birth=1)))
                 with self.assertRaisesRegex(validator.InvalidDiagnostic,'ACTUAL_GATED_FIXTURE_PID_BINDING'):
-                    validator.validate_report(helper,self.report)
+                    validator.validate_report(helper,report)
 
     def test_outside_duplicate_missing_and_extra_raw_files_refused(self):
         for mutation in ('outside','duplicate','missing','extra','symlink'):

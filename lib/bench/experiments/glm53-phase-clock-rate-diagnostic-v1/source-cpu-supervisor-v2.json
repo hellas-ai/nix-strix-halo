@@ -1,0 +1,127 @@
+{
+  "CPU": {
+    "actual_outer_hook": "zero replay/nonzero capture accepted; negative/boolean/mismatched replay and zero/negative/boolean capture refused",
+    "command": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/test_supervisor.py",
+    "groups": 7,
+    "observed_seconds": 2.524,
+    "status": "PASS"
+  },
+  "GPU_initialized": false,
+  "artifacts_or_frozen_fixtures_modified": false,
+  "calibration_qualification": "NOT_QUALIFIED_REPORT_ONLY",
+  "fleet_actions": false,
+  "lease_acquired": false,
+  "library_loaded": false,
+  "model_quality": "UNASSESSED",
+  "native_run": false,
+  "original_outer_failure": {
+    "failures": [
+      {
+        "error_sha256": "3cdc7a090c7665313606d7145c5dd71ce9b45ca9bb10553bf9f47a420ac4dcf7",
+        "type": "InvalidDiagnostic"
+      }
+    ],
+    "preserved": true,
+    "status": "FAILED_INDEPENDENT_COMPONENTS"
+  },
+  "physical_clock_precision": "UNASSESSED",
+  "primary_sources": [
+    {
+      "lines": [
+        764,
+        7815,
+        8939
+      ],
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/include/hip/hip_runtime_api.h",
+      "proof": "hipStream_t pointer; zero selects default stream; graph launch accepts hipStream_t",
+      "sha256": "eedd1d07748a1fce0bea08c1f3c41ce8150b1c7c5cc7058e6605d178aa5773e7"
+    },
+    {
+      "lines": [
+        129,
+        130,
+        131
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/hipamd/src/hip_stream.cpp",
+      "proof": "nullptr stream is valid",
+      "sha256": "c19726d783832981f8f3e1cc34c319f86e523f6e318148a80d34f2e44dd7b18e"
+    },
+    {
+      "lines": [
+        107,
+        108,
+        109
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/hipamd/src/hip_context.cpp",
+      "proof": "nullptr resolves through getNullStream",
+      "sha256": "fc969994fdb9ddea17b093b1d63b1a51d9a2899621ca6caf94168fde7e305859"
+    },
+    {
+      "lines": [
+        1721,
+        1723,
+        1724,
+        1727,
+        1731,
+        1738
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/hipamd/src/hip_graph.cpp",
+      "proof": "graph launch validates and resolves provided stream before Run",
+      "sha256": "be671b62a9fa6c4b4b51379d7b402f608d0ba8f7fc62ca9d0aa6c556b07c8544"
+    }
+  ],
+  "retained_PM4": "UNASSESSED",
+  "saved_capture_stream_handles": [
+    104849478568656
+  ],
+  "saved_inputs": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-rate-diagnostic-fixture-v1/manifest.json": "9e15d685062c85d516e6d79a880b1d6d566ffdbf74127ee3e94c9df052c61c34",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-rate-diagnostic-fixture-v1/plan.json": "149cdb1c47f258d757214c1600e9ed5875aca62f39b030dfc00a2fcbd5a1ce70",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1-supervisor/result.json": "0c32acc957e73ef37f1ab8b79d49bf63a22a489003d24de2a56f6de0c8e64805",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/fixture-owner.json": "65fb7448dd78c4877c5854c8346334f97da50adcbacea0a71f1b26098fd7f927",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/gpu.json": "4ed85aebe9085fce3ec6cafc38f99258217460e595b7d4a54028b4b753ad7939",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/parent-result.json": "1330c8fc106c0db0a2ef8489095e88b1483d20716a3b23a6a4d79e8b73814c42"
+  },
+  "saved_queried_rate_assessment_counts": {
+    "backpressure_chains": 4,
+    "backpressure_disagreements": 3,
+    "timed_chains": 32,
+    "timed_disagreements": 15
+  },
+  "saved_replay_stream_handles": [
+    0
+  ],
+  "saved_validation": {
+    "calibration_qualification": "NOT_QUALIFIED_REPORT_ONLY",
+    "model_quality": "UNASSESSED",
+    "physical_clock_precision": "UNASSESSED",
+    "publication_records": 1133,
+    "raw_replays": 100,
+    "retained_PM4": "UNASSESSED",
+    "sampled_chains": 36,
+    "status": "REPORT_ONLY_RECOMPUTED_STRUCTURE_AND_OBSERVATIONS"
+  },
+  "schema": "GLM53_PHASE_CLOCK_REPORT_ONLY_DEFAULT_STREAM_SOURCE_SAVED_V2",
+  "source_delta": {
+    "bindings": [
+      null,
+      null
+    ],
+    "capture_stream": "integer >=1 unchanged",
+    "equality_guard": "all replay stream handles must match unchanged",
+    "original_native_component_or_rate_policy_changed": false,
+    "replay_stream": "integer >=0 permits HIP null/default stream"
+  },
+  "source_inventory": {
+    "lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/SUPERVISOR.md": "b771ecaa583870b4b620c12465fe34492e7ec1d9a9f7c6d02e4e489c30e7379a",
+    "lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/test_supervisor.py": "406279db175f015c4ce98cb67d8bc426fd1ab7af4709ff662764c77a72e8fbc3",
+    "lib/bench/glm53-phase-clock-rate-diagnostic-supervisor.py": "e5be15cf049ebe0ce088844a4a317b5f94eaa9fb50e71355b80772de5808a9a3"
+  },
+  "status": "PASS_CPU_AND_SAVED_REVALIDATION",
+  "stock_CLR_source_to_loaded_ELF_correspondence": "UNASSESSED",
+  "strict_v2_frozen_manifest": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-calibration-fixture-v2/manifest.json",
+    "preserved": true,
+    "sha256": "df286fa3e1403ba99e2b4a1aaf521618c8f9125bf36838cea03d0b13f6eed138"
+  }
+}
