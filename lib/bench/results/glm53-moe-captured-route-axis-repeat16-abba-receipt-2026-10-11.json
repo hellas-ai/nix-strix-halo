@@ -1,0 +1,97 @@
+{
+  "schema": "GLM53_MOE_SAVED_REPEAT16_ANALYZER_ACTUAL_TOOL_RECEIPT_V1",
+  "status": "PASS_SAVED_ANALYZER_EXECUTION_AND_COMPACT_EXTRACTION",
+  "scope": "Local saved-only analysis, without native imports, fleet requests, GPU work or lease operations. Root closure/birth-absence observations are hash-bound independent evidence; not repeated here.",
+  "actual_component_tool_session": 71683,
+  "actual_component_tool_exit": 0,
+  "terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/repeat16-root-terminal-packet-v1.json",
+    "sha256": "a77861fb3cfb0d7d0cb5b67a9b6c94b0804a3151a93bc0b65f244474ed7eca11"
+  },
+  "independent_root_closure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/repeat16-independent-closure-v1.json",
+    "sha256": "175609181c4985b85f30200ff7efdcc0d1134b5f836deb5dee57510b1e2159a1"
+  },
+  "independent_root_saved_audit": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-repeat16-captured-route-axis-actual-v1.json",
+    "sha256": "d19481bd83dfa2f5539da33a385db0841a8d54de68a919566b4d66cb3114c2a7"
+  },
+  "original_plan": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/captured-route-axis-repeat16-bound-plan-v4.json",
+    "sha256": "8d0c1df420763366ce58ba5306fe9262bc734d4337899fe0b84d4ba7ccf77e33"
+  },
+  "analyzer_source": {
+    "path": "lib/bench/experiments/glm53-moe-replay-graph-analysis-v1/analyze.py",
+    "sha256": "2bd3ee65636ffac489a80bc4b99b715b58aa5ecfea0821dfe5af9b9cecc5139f"
+  },
+  "analyzer_execution": {
+    "cwd": "/mnt/Home/src/nix-strix-halo-glm53-prefill",
+    "started": "2026-10-10 23:37:12 UTC",
+    "finished": "2026-10-10 23:37:12 UTC",
+    "actual_exec_command_result": {
+      "chunk_id": "904192",
+      "wall_time_seconds": 0.354107657,
+      "exit_code": 0,
+      "original_token_count": 70,
+      "output": "{\"out\": \"/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/results/glm53-moe-captured-route-axis-repeat16-abba-2026-10-11.json\", \"sha256\": \"6316dfbbd9c4d4930ed3c2bff480fda3492c25a0f45b82e03219fbe5e3c89e64\", \"status\": \"COMPLETED_GRAPH_COMPONENT_SAVED_ANALYSIS\", \"cases\": 384}\n"
+    },
+    "argv": [
+      "python3",
+      "-B",
+      "lib/bench/experiments/glm53-moe-replay-graph-analysis-v1/analyze.py",
+      "--terminal-receipt",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/repeat16-root-terminal-packet-v1.json",
+      "--terminal-sha256",
+      "a77861fb3cfb0d7d0cb5b67a9b6c94b0804a3151a93bc0b65f244474ed7eca11",
+      "--plan",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/captured-route-axis-repeat16-bound-plan-v4.json",
+      "--plan-sha256",
+      "8d0c1df420763366ce58ba5306fe9262bc734d4337899fe0b84d4ba7ccf77e33",
+      "--out",
+      "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/results/glm53-moe-captured-route-axis-repeat16-abba-2026-10-11.json"
+    ]
+  },
+  "compact_execution": {
+    "actual_exec_command_result": {
+      "chunk_id": "0bbacf",
+      "wall_time_seconds": 0.000015259,
+      "exit_code": 0,
+      "original_token_count": 58,
+      "output": "{\"out\": \"/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/results/glm53-moe-captured-route-axis-repeat16-abba-compact-2026-10-11.json\", \"sha256\": \"caa9965c57167c30d6811cd4fd61f5d451de6109d4d0abbe35ec160f3db458bf\", \"rows\": 32}\n"
+    },
+    "cwd": "/mnt/Home/src/nix-strix-halo-glm53-prefill",
+    "argv": [
+      "python3",
+      "-B",
+      "lib/bench/experiments/glm53-moe-replay-graph-analysis-v1/summarize.py",
+      "--analysis",
+      "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/results/glm53-moe-captured-route-axis-repeat16-abba-2026-10-11.json",
+      "--analysis-sha256",
+      "6316dfbbd9c4d4930ed3c2bff480fda3492c25a0f45b82e03219fbe5e3c89e64",
+      "--out",
+      "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/results/glm53-moe-captured-route-axis-repeat16-abba-compact-2026-10-11.json"
+    ]
+  },
+  "analysis": {
+    "path": "lib/bench/results/glm53-moe-captured-route-axis-repeat16-abba-2026-10-11.json",
+    "sha256": "6316dfbbd9c4d4930ed3c2bff480fda3492c25a0f45b82e03219fbe5e3c89e64"
+  },
+  "compact": {
+    "path": "lib/bench/results/glm53-moe-captured-route-axis-repeat16-abba-compact-2026-10-11.json",
+    "sha256": "caa9965c57167c30d6811cd4fd61f5d451de6109d4d0abbe35ec160f3db458bf"
+  },
+  "rejected_attempts": [],
+  "counts": {
+    "groups": 384,
+    "rank_cohort_condition_rows": 32,
+    "quartets": 3072,
+    "ABBA_samples": 12288,
+    "AA_pairs": 1536,
+    "empty_samples": 1536
+  },
+  "interpretation": "All raw spans, all first samples and every gain/loss/control retained. Compact rows pool12 layer/step cases diagnostically. Span/16 is not pure kernel busy time. No control subtraction, performance threshold, model-speedup, fleet, physical-DRAM or roofline claim.",
+  "compact_source": {
+    "path": "lib/bench/experiments/glm53-moe-replay-graph-analysis-v1/summarize.py",
+    "sha256": "e4ffdcce52f85165b17f348cc040276eef22e88a02cb44e866980098f7d2bf1b"
+  }
+}
