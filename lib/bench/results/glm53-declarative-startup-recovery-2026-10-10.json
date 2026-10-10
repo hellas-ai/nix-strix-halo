@@ -1,0 +1,384 @@
+{
+  "schema": "GLM53_DECLARATIVE_STARTUP_RECOVERY_V1",
+  "date": "2026-10-10",
+  "status": "PASS_DECLARATIVE_FIX_CURRENT_CLUSTER_UNAVAILABLE",
+  "source_commits": {
+    "startup_package": "56383bb7ea650dc4494c7fc428ef271edfd1d3e6",
+    "fleet": "58bb18c5436cc78f1d6193d3ac4d88e334c082f0",
+    "trex_scoped_publisher": "ca7d8526989ba0ff0797e4ecb75792164c2fc088"
+  },
+  "runtimeInputs": [
+    "bash",
+    "coreutils",
+    "gawk",
+    "gnugrep",
+    "hostname"
+  ],
+  "launcher_checks": {
+    "production": {
+      "previous": "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve",
+      "fixed": "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve",
+      "fixed_launcher_sha256": "f444b04aae87fd95e7442ef0d223a390a904bbbaa4b7dcd16c66a213b59f97ec",
+      "body_unchanged_except_PATH": true,
+      "empty_inherited_PATH_resolves": [
+        "bash",
+        "hostname",
+        "grep",
+        "awk",
+        "mkdir"
+      ]
+    },
+    "experimental": {
+      "previous": "/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve",
+      "fixed": "/nix/store/jf8bjmfcrhx743nf38cphzl0ady67cm7-glm53-serve",
+      "fixed_launcher_sha256": "18f7024b657d9f35523392ed441d059eafc65b53be87f2daaa09fd9260b53237",
+      "body_unchanged_except_PATH": true,
+      "empty_inherited_PATH_resolves": [
+        "bash",
+        "hostname",
+        "grep",
+        "awk",
+        "mkdir"
+      ]
+    }
+  },
+  "deployment": {
+    "checks": {
+      "exact42_stop": true,
+      "four_declarative_systems_clean_dropins_no_reboots": true,
+      "ready": true,
+      "router_boot_cache_synced": true,
+      "seven_idle_integer_zero": true,
+      "signed_boot_images_published": true
+    },
+    "failures": [],
+    "status": "PASS_DECLARATIVE_STARTUP_RECOVERY"
+  },
+  "before": {
+    "strix-1": {
+      "birth": null,
+      "boot": "f043db41-810b-4b55-9260-49db53825f3e",
+      "commands": {
+        "awk": null,
+        "bash": "/nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin/bash",
+        "grep": "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12/bin/grep",
+        "hostname": "/nix/store/3nlhbp13v0hz8277463qrb5g08mbzhmm-hostname-hostname-debian-3.25/bin/hostname"
+      },
+      "runtime_dropins": [],
+      "system": "/nix/store/82v0f2px428zk6gh9r834w8nb246v6sl-nixos-system-strix-1-26.11.20260916.b1b8759",
+      "unit": {
+        "ActiveState": "inactive",
+        "DropInPaths": "",
+        "FragmentPath": "/etc/systemd/system/glm53-serve.service",
+        "MainPID": "0",
+        "NRestarts": "0",
+        "SubState": "dead"
+      },
+      "unit_sha256": "4228523af93fe178688b12cdcc693d40805d329889baa117e062333c6a9ebb82"
+    },
+    "strix-2": {
+      "birth": null,
+      "boot": "b43c2105-67c3-430d-97fb-26dc66b6d544",
+      "commands": {
+        "awk": null,
+        "bash": "/nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin/bash",
+        "grep": "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12/bin/grep",
+        "hostname": "/nix/store/3nlhbp13v0hz8277463qrb5g08mbzhmm-hostname-hostname-debian-3.25/bin/hostname"
+      },
+      "runtime_dropins": [],
+      "system": "/nix/store/1dha3px1q24n0jpy61jb2ngyyy9mdzsn-nixos-system-strix-2-26.11.20260916.b1b8759",
+      "unit": {
+        "ActiveState": "inactive",
+        "DropInPaths": "",
+        "FragmentPath": "/etc/systemd/system/glm53-serve.service",
+        "MainPID": "0",
+        "NRestarts": "0",
+        "SubState": "dead"
+      },
+      "unit_sha256": "e3bed1e6da4370864d5d8bb14ff0beb24e6b99f2c30398e2ec27a3d943a30aad"
+    },
+    "strix-3": {
+      "birth": 36413,
+      "boot": "90fda3bd-5eae-4daf-a87a-b177a2b2fa61",
+      "commands": {
+        "awk": null,
+        "bash": "/nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin/bash",
+        "grep": "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12/bin/grep",
+        "hostname": "/nix/store/3nlhbp13v0hz8277463qrb5g08mbzhmm-hostname-hostname-debian-3.25/bin/hostname"
+      },
+      "runtime_dropins": [],
+      "system": "/nix/store/id5b3v16p37a45qrksjv2xw07n0bl46k-nixos-system-strix-3-26.11.20260916.b1b8759",
+      "unit": {
+        "ActiveState": "active",
+        "DropInPaths": "",
+        "FragmentPath": "/etc/systemd/system/glm53-serve.service",
+        "MainPID": "5249",
+        "NRestarts": "0",
+        "SubState": "running"
+      },
+      "unit_sha256": "10ed9a2a8f55d6486b49da9ddc42c107e00e6d13a0859c6a514fd8b30af991e6"
+    },
+    "strix-4": {
+      "birth": null,
+      "boot": "8ec6edc6-f55c-4bf9-8fd5-2b9f0a2b3eee",
+      "commands": {
+        "awk": null,
+        "bash": "/nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin/bash",
+        "grep": "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12/bin/grep",
+        "hostname": "/nix/store/3nlhbp13v0hz8277463qrb5g08mbzhmm-hostname-hostname-debian-3.25/bin/hostname"
+      },
+      "runtime_dropins": [],
+      "system": "/nix/store/ykr4qw0myzsg76bli9iqny7am4v0wh2c-nixos-system-strix-4-26.11.20260916.b1b8759",
+      "unit": {
+        "ActiveState": "activating",
+        "DropInPaths": "",
+        "FragmentPath": "/etc/systemd/system/glm53-serve.service",
+        "MainPID": "0",
+        "NRestarts": "8",
+        "SubState": "auto-restart"
+      },
+      "unit_sha256": "3f8a85794ac9923cb42e55f96f629abb72745fb65bd1ae8a2d7042c68682d824"
+    }
+  },
+  "after": {
+    "strix-1": {
+      "birth": 36996,
+      "boot": "f043db41-810b-4b55-9260-49db53825f3e",
+      "commands": {
+        "awk": null,
+        "bash": null,
+        "grep": "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12/bin/grep",
+        "hostname": null
+      },
+      "runtime_dropins": [],
+      "system": "/nix/store/lsxf4blnjldgh199c6l0qsspgz20ymjj-nixos-system-strix-1-26.11.20260916.b1b8759",
+      "unit": {
+        "ActiveState": "active",
+        "DropInPaths": "",
+        "FragmentPath": "/etc/systemd/system/glm53-serve.service",
+        "MainPID": "5942",
+        "NRestarts": "0",
+        "SubState": "running"
+      },
+      "unit_sha256": "9572fbb1b0fcb863d1c8e40252a1d09e091879b13e8204f82f8e10edf37acad3"
+    },
+    "strix-2": {
+      "birth": 37296,
+      "boot": "b43c2105-67c3-430d-97fb-26dc66b6d544",
+      "commands": {
+        "awk": null,
+        "bash": null,
+        "grep": "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12/bin/grep",
+        "hostname": null
+      },
+      "runtime_dropins": [],
+      "system": "/nix/store/igzhba55rngzslbayj5xl0ikvpgdwpai-nixos-system-strix-2-26.11.20260916.b1b8759",
+      "unit": {
+        "ActiveState": "active",
+        "DropInPaths": "",
+        "FragmentPath": "/etc/systemd/system/glm53-serve.service",
+        "MainPID": "6538",
+        "NRestarts": "0",
+        "SubState": "running"
+      },
+      "unit_sha256": "d0ed79dfeffbb53cc5db5901fced1799e786d192fe518292c362de928182f24a"
+    },
+    "strix-3": {
+      "birth": 38301,
+      "boot": "90fda3bd-5eae-4daf-a87a-b177a2b2fa61",
+      "commands": {
+        "awk": null,
+        "bash": null,
+        "grep": "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12/bin/grep",
+        "hostname": null
+      },
+      "runtime_dropins": [],
+      "system": "/nix/store/79n0qv2hy7dqcz1kydyc3jdl2ibz9fpv-nixos-system-strix-3-26.11.20260916.b1b8759",
+      "unit": {
+        "ActiveState": "active",
+        "DropInPaths": "",
+        "FragmentPath": "/etc/systemd/system/glm53-serve.service",
+        "MainPID": "6462",
+        "NRestarts": "0",
+        "SubState": "running"
+      },
+      "unit_sha256": "89392990718ce5d7109e3a7d72401cc0e3fa27e639a211200a6cb748ab62e3bc"
+    },
+    "strix-4": {
+      "birth": 62512,
+      "boot": "8ec6edc6-f55c-4bf9-8fd5-2b9f0a2b3eee",
+      "commands": {
+        "awk": null,
+        "bash": null,
+        "grep": "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12/bin/grep",
+        "hostname": null
+      },
+      "runtime_dropins": [],
+      "system": "/nix/store/46pzj4q80qdghk3s1dil825rch4r8afk-nixos-system-strix-4-26.11.20260916.b1b8759",
+      "unit": {
+        "ActiveState": "active",
+        "DropInPaths": "",
+        "FragmentPath": "/etc/systemd/system/glm53-serve.service",
+        "MainPID": "22696",
+        "NRestarts": "0",
+        "SubState": "running"
+      },
+      "unit_sha256": "4d0cfa5bdbd2d92d6109be15130129bf55ae437737109ade9ab2602683bef93d"
+    }
+  },
+  "signed_boot_images": {
+    "strix-1": {
+      "certificateSha256": "d57ecde74aa770457719861005052c917ecca829c6296afc5af17a9a9443b0f2",
+      "cmdline": "init=/nix/store/lsxf4blnjldgh199c6l0qsspgz20ymjj-nixos-system-strix-1-26.11.20260916.b1b8759/init panic=5 panic_on_oops=1 softlockup_panic=1 hung_task_panic=1 nmi_watchdog=panic,1 ttm.pages_limit=29360128 transparent_hugepage=always amdgpu.no_system_mem_limit=1 netconsole.netconsole=+6665@192.168.23.136/84:47:09:68:82:b1,6666@192.168.23.8/ amdgpu.gpu_recovery=1 ixgbe.allow_unsupported_sfp=1,1 iommu=pt iomem=relaxed amd_pstate=guided pci=pex880_placeholder_quarantine,pex880_strix_native_windows module_blacklist=mpt3sas msr.allow_writes=on mitigations=off root=fstab loglevel=7 amdgpu.ppfeaturemask=0xffffffff lsm=landlock,yama,bpf nix_registration=/nix/store/sq22dkqzf1fqwqc8893dwjwpaqri2vyw-closure-info/registration",
+      "host": "strix-1",
+      "schema": 1,
+      "signedSha256": "c1991087429ccf4db5842b653cb7f4096708d87cbc1f6a2313dbafb4e2e688a0",
+      "system": "/nix/store/lsxf4blnjldgh199c6l0qsspgz20ymjj-nixos-system-strix-1-26.11.20260916.b1b8759",
+      "unsignedSha256": "684dc514b6ec0cf434f47d96eaede0e3a5a7d198037638e8818092ab0e70e1d5",
+      "verifiedRuntime": false
+    },
+    "strix-2": {
+      "certificateSha256": "d57ecde74aa770457719861005052c917ecca829c6296afc5af17a9a9443b0f2",
+      "cmdline": "init=/nix/store/igzhba55rngzslbayj5xl0ikvpgdwpai-nixos-system-strix-2-26.11.20260916.b1b8759/init panic=5 panic_on_oops=1 softlockup_panic=1 hung_task_panic=1 nmi_watchdog=panic,1 ttm.pages_limit=29360128 transparent_hugepage=always amdgpu.no_system_mem_limit=1 netconsole.netconsole=+6665@192.168.23.192/84:47:09:68:79:a6,6666@192.168.23.8/ amdgpu.gpu_recovery=1 ixgbe.allow_unsupported_sfp=1,1 iommu=pt iomem=relaxed amd_pstate=guided msr.allow_writes=on mitigations=off root=fstab loglevel=7 amdgpu.ppfeaturemask=0xffffffff lsm=landlock,yama,bpf nix_registration=/nix/store/5ilaaf3q5j85dfil86xanxky0z92n0d5-closure-info/registration",
+      "host": "strix-2",
+      "schema": 1,
+      "signedSha256": "ae12b6c0271f6fa94f81645754091ea0b3e479548416568f1e85c09ba3919d24",
+      "system": "/nix/store/igzhba55rngzslbayj5xl0ikvpgdwpai-nixos-system-strix-2-26.11.20260916.b1b8759",
+      "unsignedSha256": "704c74980eddbb42d3ec3c95f71fc1763ba54cd64e3fbc4d9f4b6eb15a82d314",
+      "verifiedRuntime": false
+    },
+    "strix-3": {
+      "certificateSha256": "d57ecde74aa770457719861005052c917ecca829c6296afc5af17a9a9443b0f2",
+      "cmdline": "init=/nix/store/79n0qv2hy7dqcz1kydyc3jdl2ibz9fpv-nixos-system-strix-3-26.11.20260916.b1b8759/init panic=5 panic_on_oops=1 softlockup_panic=1 hung_task_panic=1 nmi_watchdog=panic,1 ttm.pages_limit=29360128 transparent_hugepage=always amdgpu.no_system_mem_limit=1 netconsole.netconsole=+6665@192.168.23.25/84:47:09:80:64:50,6666@192.168.23.8/ amdgpu.gpu_recovery=1 ixgbe.allow_unsupported_sfp=1,1 iommu=pt iomem=relaxed amd_pstate=guided msr.allow_writes=on mitigations=off root=fstab loglevel=7 amdgpu.ppfeaturemask=0xffffffff lsm=landlock,yama,bpf nix_registration=/nix/store/ll7wl4c40ldj1zah414dad86rncbldjz-closure-info/registration",
+      "host": "strix-3",
+      "schema": 1,
+      "signedSha256": "9e87957b7caf97f3d3789e6333315fd185090eb1c7376592315a46dd5b130ecd",
+      "system": "/nix/store/79n0qv2hy7dqcz1kydyc3jdl2ibz9fpv-nixos-system-strix-3-26.11.20260916.b1b8759",
+      "unsignedSha256": "8501039f6c193f1384dd48d9e136b248ea6c2d7e2882a7b252ce09d2ac01f6a1",
+      "verifiedRuntime": false
+    },
+    "strix-4": {
+      "certificateSha256": "d57ecde74aa770457719861005052c917ecca829c6296afc5af17a9a9443b0f2",
+      "cmdline": "init=/nix/store/46pzj4q80qdghk3s1dil825rch4r8afk-nixos-system-strix-4-26.11.20260916.b1b8759/init panic=5 panic_on_oops=1 softlockup_panic=1 hung_task_panic=1 nmi_watchdog=panic,1 ttm.pages_limit=29360128 transparent_hugepage=always amdgpu.no_system_mem_limit=1 netconsole.netconsole=+6665@192.168.23.26/84:47:09:81:22:35,6666@192.168.23.8/ amdgpu.gpu_recovery=1 ixgbe.allow_unsupported_sfp=1,1 iommu=pt iomem=relaxed amd_pstate=guided msr.allow_writes=on mitigations=off pci=realloc=on root=fstab loglevel=7 amdgpu.ppfeaturemask=0xffffffff lsm=landlock,yama,bpf nix_registration=/nix/store/3xlk2di96fg95dgkxyf12f2x0v4386my-closure-info/registration",
+      "host": "strix-4",
+      "schema": 1,
+      "signedSha256": "c68791be60c6a91c01eca08aef69089c808c1fe1f0b220002680bf12e391f07d",
+      "system": "/nix/store/46pzj4q80qdghk3s1dil825rch4r8afk-nixos-system-strix-4-26.11.20260916.b1b8759",
+      "unsignedSha256": "0da75f4a15831af945f95f757ebeb47dbb25fa9714819d1325c5f918ab4fd254",
+      "verifiedRuntime": false
+    }
+  },
+  "router_boot_images_match_signed_generations": true,
+  "owned_cleanup": {
+    "cleanup": {
+      "anchor_reservation_claim": "NOT_ASSERTED",
+      "remaining_owned_descendants": [],
+      "scope": "aggregate prior birth identities and this controllers adopted children",
+      "status": "PASS"
+    },
+    "lease": {
+      "device": 41,
+      "inherited_fd": 4,
+      "inode": 114051952,
+      "same_open_description_EX": true,
+      "separate_shared_and_exclusive_opens_blocked": true
+    }
+  },
+  "live_result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-declarative-deploy-v1/result.json",
+  "live_result_sha256": "b948396d4fc9bea327309704ad362396457494728728d9535b0a8d04862fcca8",
+  "actual_reboots": 0,
+  "trex_persistent_publisher_activation": {
+    "status": "PASS_TREX_DECLARATIVE_PUBLISHER_AND_QOS",
+    "current_system": "/nix/store/ahf2adpfx7h1rbzy3nkis1kf3mj2lk2v-nixos-system-trex-26.11.20260916.b1b8759",
+    "system_profile": "/nix/store/ahf2adpfx7h1rbzy3nkis1kf3mj2lk2v-nixos-system-trex-26.11.20260916.b1b8759",
+    "publisher": "/nix/store/nysgmhh6082h9nglb1iyjqfyi3v9xxgd-strix-secure-boot-publish",
+    "trex_boot_unchanged": true,
+    "actual_reboots": 0,
+    "router_boot_images_match": true,
+    "result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-trex-glm53-declarative-final-verify-v1/result.json",
+    "result_sha256": "a5091b9ecfb8abe4b89428a304b8c34100bbd175a10705a9855e956534eaf63d",
+    "original_activation_cleanup": {
+      "note": "Non-root controller could not signal root-owned activation descendants. No original cleanup certificate is asserted.",
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-trex-glm53-declarative-activation-v1",
+      "status": "FAILED_PERMISSION_ERROR"
+    },
+    "former_activation_absence": {
+      "boot": "a69ada97-6694-4514-88b8-45411e827c3f",
+      "recorded_identity_count": 17,
+      "recorded_sessions": [
+        1165300,
+        1165570
+      ],
+      "remaining_recorded_identities": [],
+      "remaining_recorded_sessions": [],
+      "signals_sent": 0
+    },
+    "final_verifier_owned_cleanup": {
+      "cleanup": {
+        "anchor_reservation_claim": "NOT_ASSERTED",
+        "remaining_owned_descendants": [],
+        "scope": "aggregate prior birth identities and this controllers adopted children",
+        "status": "PASS"
+      },
+      "lease": {
+        "device": 41,
+        "inherited_fd": 4,
+        "inode": 114051952,
+        "same_open_description_EX": true,
+        "separate_shared_and_exclusive_opens_blocked": true
+      }
+    }
+  },
+  "qos": {
+    "source_commit": "26d4f4c20cb3cb16bdbd30e1ce68db81fc7dc5cc",
+    "mapping_unchanged": {
+      "dscp": 26,
+      "priority": 3
+    },
+    "stop_preserves_priority_pfc": true,
+    "reconcile_interval_seconds": 15,
+    "reconcile_only_sets_pfc_when_off": true,
+    "reconcile_resets_link": false,
+    "trex_priority3_pfc_verified": true,
+    "trex_reconcile_timer_state": {
+      "ActiveState": "active",
+      "SubState": "waiting"
+    },
+    "reason": "Shared-port partner shutdown cleared priority-3 PFC on 2026-10-09; recorded rx_prio3_discards=448 and local_ack_timeout_err=16. Partner link retrain can also clear PFC. These are recovery guards, not a demonstrated throughput improvement."
+  },
+  "post_deployment_availability": {
+    "checked_utc": "2026-10-10T15:37:07.417492+00:00",
+    "availability": {
+      "192.168.23.192": {
+        "errno": 113,
+        "error": "OSError",
+        "ssh_tcp": false
+      },
+      "strix-1": {
+        "ssh_tcp": true
+      },
+      "strix-2": {
+        "errno": null,
+        "error": "TimeoutError",
+        "ssh_tcp": false
+      },
+      "strix-3": {
+        "ssh_tcp": true
+      },
+      "strix-4": {
+        "ssh_tcp": true
+      }
+    },
+    "production_health": {
+      "errno": 111,
+      "error": "URLError"
+    },
+    "current_production_ready": false,
+    "reachable_peers_fixed_systems_clean_runtime_dropins": true,
+    "peer_errors": "Gloo TCP connection reset/closed errors beginning at 15:11 UTC; node3 names strix-2 fabric IP192.168.25.102. This establishes peer transport failure, not the reason strix-2 disappeared.",
+    "cause": "UNDETERMINED; no new strix-2 boot identity observable",
+    "result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-glm53-post-fix-current-readonly-v1/result.json",
+    "result_sha256": "36de8e3ae5a7e285fa3ce7004d120f319894a631f0bc45c48cdc842066f574a5",
+    "note": "The earlier recovery PASS is historical. Current unavailability followed it; missing-awk startup failure has not recurred on the reachable fixed peers."
+  }
+}
