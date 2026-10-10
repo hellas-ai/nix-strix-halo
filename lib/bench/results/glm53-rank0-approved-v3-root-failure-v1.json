@@ -1,0 +1,333 @@
+{
+  "actual_reboot_submissions": 0,
+  "actual_user_approval": "you can reboot strix-3",
+  "approved_reboot_scope": [
+    "strix-3"
+  ],
+  "current_units": {
+    "strix-1": {
+      "GPU": {
+        "FD_directories_read": 495,
+        "GPU_clients": [],
+        "complete_GPU_exclusivity_claim": false,
+        "device_opens": false,
+        "proc_read_errors": {},
+        "process_directories": 495,
+        "processes_gone_before_read": 0
+      },
+      "active_state": "inactive",
+      "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+      "cgroup_processes": [],
+      "main": null,
+      "restart_count": 4,
+      "sub_state": "dead"
+    },
+    "strix-2": {
+      "GPU": {
+        "FD_directories_read": 728,
+        "GPU_clients": [],
+        "complete_GPU_exclusivity_claim": false,
+        "device_opens": false,
+        "proc_read_errors": {},
+        "process_directories": 740,
+        "processes_gone_before_read": 12
+      },
+      "active_state": "inactive",
+      "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+      "cgroup_processes": [],
+      "main": null,
+      "restart_count": 4,
+      "sub_state": "dead"
+    },
+    "strix-3": {
+      "GPU": {
+        "FD_directories_read": 509,
+        "GPU_clients": [],
+        "complete_GPU_exclusivity_claim": false,
+        "device_opens": false,
+        "proc_read_errors": {},
+        "process_directories": 509,
+        "processes_gone_before_read": 0
+      },
+      "active_state": "inactive",
+      "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+      "cgroup_processes": [],
+      "main": null,
+      "restart_count": 0,
+      "sub_state": "dead"
+    },
+    "strix-4": {
+      "GPU": {
+        "FD_directories_read": 530,
+        "GPU_clients": [
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 4924818,
+              "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+              "pid": 415885,
+              "ppid": 415884
+            },
+            "role": "PRODUCTION_CGROUP"
+          },
+          {
+            "devices": [
+              "/dev/dri/renderD128",
+              "/dev/kfd"
+            ],
+            "identity": {
+              "birth": 4925779,
+              "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+              "pid": 418046,
+              "ppid": 415885
+            },
+            "role": "PRODUCTION_CGROUP"
+          }
+        ],
+        "complete_GPU_exclusivity_claim": false,
+        "device_opens": false,
+        "proc_read_errors": {},
+        "process_directories": 530,
+        "processes_gone_before_read": 0
+      },
+      "active_state": "active",
+      "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+      "cgroup_processes": [
+        {
+          "birth": 4924817,
+          "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+          "pid": 415884,
+          "ppid": 1
+        },
+        {
+          "birth": 4924818,
+          "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+          "pid": 415885,
+          "ppid": 415884
+        },
+        {
+          "birth": 4925779,
+          "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+          "pid": 418045,
+          "ppid": 415885
+        },
+        {
+          "birth": 4925779,
+          "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+          "pid": 418046,
+          "ppid": 415885
+        }
+      ],
+      "main": {
+        "birth": 4924817,
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "pid": 415884,
+        "ppid": 1
+      },
+      "restart_count": 5,
+      "sub_state": "running"
+    }
+  },
+  "failure_guard": "PREFLIGHT_MAIN_BIRTH_CHANGED",
+  "failure_run_result": {
+    "checks": {
+      "all_active_with_benign50": false,
+      "approved_one_rank_reboot_and_ready": false,
+      "final_GPU_client_scope": true,
+      "final_original_configuration": true,
+      "final_snapshots": true,
+      "independent_exact42_stop": false,
+      "new_rank0_and_stable_peers": true,
+      "owned_closure": true,
+      "post_health_stable_identities": true,
+      "strict_seven_key_idle": false,
+      "support_source_unchanged": true
+    },
+    "controller_source_sha256": "e05b69c27e0e5166db8b61f0ac54cb4ee30dc5c24029f81d4db42bc341957678",
+    "failures": [
+      {
+        "error_sha256": "195795b1886a9fbadc62ffc96b2fc0614c79d96d5e20aebb0d35cd531f9adfc3",
+        "phase": "approved_one_rank_reboot_and_ready",
+        "type": "ValueError"
+      },
+      {
+        "error_sha256": "789a31bf0e224d838f1ee918ef144e5264e326f7766e4c9a7138712e2253fa41",
+        "phase": "independent_exact42_stop",
+        "type": "TimeoutError"
+      },
+      {
+        "error_sha256": "789a31bf0e224d838f1ee918ef144e5264e326f7766e4c9a7138712e2253fa41",
+        "phase": "strict_seven_key_idle",
+        "type": "TimeoutError"
+      },
+      {
+        "error_sha256": "90419bf4b955ff2d14cf103583a1fdd4430e8133bb4d30c80a867d3208a5473d",
+        "phase": "all_active_with_benign50",
+        "type": "ValueError"
+      }
+    ],
+    "fleet_exclusive": false,
+    "foreign_Claude_left_running": true,
+    "mode": "execute-approved",
+    "no_automatic_further_reboot_or_restart": true,
+    "numerical_or_performance_qualified": false,
+    "production_health_qualified": false,
+    "reboot_hosts": [
+      "strix-3"
+    ],
+    "runtime_default_thresholds_changed": false,
+    "status": "FAIL_SINGLE_RANK0_REBOOT_RECOVERY"
+  },
+  "foreign_Claude_left_running": true,
+  "guard_interpretation": "Strix-4 main PID/birth changed before its unit stop call. Restarter cause/actor unassigned.",
+  "holder_terminal_result": {
+    "approval_or_authorization_created": false,
+    "cleanup": {
+      "aggregate": {
+        "anchor_reservation_claim": "NOT_ASSERTED",
+        "remaining_owned_descendants": [],
+        "scope": "aggregate prior birth identities and this controllers adopted children",
+        "status": "PASS"
+      },
+      "individual_children": [
+        "execute-approved",
+        "preflight"
+      ],
+      "owner_cleanup_bijection": true
+    },
+    "explicit_unlock_performed": false,
+    "failure": {
+      "sha256": "a656f0e9e11317e16e12715e8f6d27ccc5a137152960f895ee0a43e05604ac44",
+      "type": "ValueError"
+    },
+    "fleet_exclusive": false,
+    "foreign_or_service_PID_seeded": false,
+    "holder_fd_closed_after_cleanup_attempt": true,
+    "lease_id": "db89d1ca-2521-43ee-be1e-c8fad400be23",
+    "numerical_or_performance_qualified": false,
+    "status": "HOLDER_ERROR"
+  },
+  "old_new_boot_checkbox_scope": "Only final expected-boot equality on aborted path; all actual boots unchanged",
+  "production_recovery_completed": false,
+  "references": [
+    {
+      "bytes": 667,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-recovery-v3-20261010T1214Z/root-user-authorization.json",
+      "sha256": "4b4432ac3024a085fcfc884ae6ed69078cc4d84d0ad657e8054e9fbde36cf2b4"
+    },
+    {
+      "bytes": 1014,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-recovery-v3-20261010T1214Z/decision.json",
+      "sha256": "cd4d8bcffc032552acd6c90aa81d303a519aeee29824d353439ad39ff234489e"
+    },
+    {
+      "bytes": 542,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-recovery-v3-20261010T1214Z/root-approval-packet.json",
+      "sha256": "7ed08601bd122220cf98628bdd8f6c3e4f9c3a8996fcf3f8130f72a9a7f56f03"
+    },
+    {
+      "bytes": 730,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-recovery-v3-20261010T1214Z/result.json",
+      "sha256": "575a35a8ea2f4786be27e269c8a56b024fedcda287feedd3706711eb654b52dd"
+    },
+    {
+      "bytes": 490,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-recovery-v3-20261010T1214Z/owned-zero-and-retained-lease.json",
+      "sha256": "a567ee33ad6ee5e71315c42c75b214c97a31aeee60dbbdc0e7e2fa77f0cdfbb4"
+    },
+    {
+      "bytes": 1629,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-recovery-v3-20261010T1214Z/result.json",
+      "sha256": "28da576087cd101337701d50a0ff55abea59f1c4d2e8c8c31a65ee52e8ee58ca"
+    },
+    {
+      "bytes": 5798,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-recovery-v3-20261010T1214Z/cleanup.json",
+      "sha256": "a6673fd07e6df18ee25edb6837f03dab6416fa79d6a255b4eefd158410a00d3e"
+    },
+    {
+      "bytes": 14950,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-recovery-v3-20261010T1214Z/before.json",
+      "sha256": "b646b674cf50d14fa80295aa78fd5293a781db4da6722643d6c0a967e6b11e7d"
+    },
+    {
+      "bytes": 4426,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-recovery-v3-20261010T1214Z/contexts/008-strix-4-stop.json",
+      "sha256": "c5c81a229a021dcad2a0f6172c356ae9b30fd462d39f1f94c108c0a74a8a7a25"
+    },
+    {
+      "bytes": 322,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-recovery-v3-20261010T1214Z/owned/008-strix-4-stop-output.jsonl",
+      "sha256": "1a0eb1281de68a31a1eba14b9615e4d0f10b4bf5d3cad59f49e3e77141d177a7"
+    },
+    {
+      "bytes": 1133,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-inner-error-v1-20261010T1221Z/diagnostic-result.json",
+      "sha256": "9dff10ff9bbe02692a11422adfbfd75ad3548c2c48abc4005df626d306ef2007"
+    },
+    {
+      "bytes": 10316,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-inner-error-v1-20261010T1221Z/current-snapshots.json",
+      "sha256": "e583edd3dafa0c8c5d319e59653b9ce7a7b1841351d027176f98f3667d4c0f16"
+    },
+    {
+      "bytes": 1584,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-inner-error-v1-20261010T1221Z/cleanup.json",
+      "sha256": "5962c8000fa63fa2f7dd8ac172dd3462e111edf243b584b46fe2d85bd5f711b8"
+    },
+    {
+      "bytes": 5656,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-read-recovery-inner-error-v1.py",
+      "sha256": "86e8a7ecfdc97f59f4f892cc8035723af2c50d6349ec0e7594c1883b9ccc10fb"
+    },
+    {
+      "bytes": 51797,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-readonly-preflight-v3-vk-independent-v1.json",
+      "sha256": "cf14adf40d8518813a4a58168d723794a058b9394d724f6ad6a847ef912b7302"
+    },
+    {
+      "bytes": 88620,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-approved-failure-v3-vk-independent-v1.json",
+      "sha256": "1ab9e3bb7a87959873209345f049bb30ebca9529fa9a6fbad6d7ee66554d4674"
+    }
+  ],
+  "roofline_or_performance_qualified": false,
+  "root_source_compile_and_actual_readonly_diagnostic": true,
+  "schema": "GLM53_RANK0_ACTUAL_APPROVAL_ABORTED_STOP_ROOT_REVIEW_V1",
+  "status": "FAILED_BEFORE_REBOOT_EXPLICIT_CONTINUATION_REQUIRED",
+  "supplemental_diagnostic": {
+    "controller_sha256": "e05b69c27e0e5166db8b61f0ac54cb4ee30dc5c24029f81d4db42bc341957678",
+    "device_or_service_actions": false,
+    "failure": null,
+    "source_sha256": "86e8a7ecfdc97f59f4f892cc8035723af2c50d6349ec0e7594c1883b9ccc10fb",
+    "status": "PASS_SAVED_ERROR_AND_CURRENT_SNAPSHOTS",
+    "values": [
+      {
+        "saved_inner_error": {
+          "bytes": 121,
+          "device_or_service_actions": false,
+          "filtered_error_hashes": [
+            "b90f9ae9e8d6941061f2659ec0df22b40a2b4c96bb580c77103af8e9b3e31a98"
+          ],
+          "host": "strix-4",
+          "matching_static_labels": [
+            "PREFLIGHT_MAIN_BIRTH_CHANGED"
+          ],
+          "path": "/run/glm53-rank0-recovery-v1/codex-rank0-approved-recovery-v3-20261010T1214Z/008-strix-4-stop/output.jsonl",
+          "sha256": "66bcbf01f105a4640b2ce7de5e1fada61a5a6168aed3284c73b81b941b3b9c0b"
+        }
+      },
+      {
+        "remote_cleanup": {
+          "anchor_reservation_claim": "NOT_ASSERTED",
+          "remaining_owned_descendants": [],
+          "scope": "aggregate prior birth identities and this controllers adopted children",
+          "status": "PASS"
+        }
+      }
+    ]
+  }
+}
