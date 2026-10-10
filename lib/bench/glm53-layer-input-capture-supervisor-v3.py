@@ -10,7 +10,7 @@ BENCH=Path(__file__).resolve().parent
 V2=Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-layer-input-capture-supervisor-v2.py')
 V2_SHA='9daa1cc9671b789165b6572443c1fb124f03c92ba2dac1427c8261c56cb31d79'
 PARENT=BENCH/'glm53-layer-input-capture-arm-v3.py'
-PARENT_SHA='f8d9694ff5edcd0179f5e871d0bd28ee96db0adfb076530a42ebaeb8b06dec6b'
+PARENT_SHA='d9d8eb6928a654498338de37ee2d5c4bf76f138f6decb29ec8564542f2a51d5b'
 
 
 def load(name,path):

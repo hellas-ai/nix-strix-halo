@@ -358,8 +358,8 @@ attribute a model arithmetic, GPU, NIC or collective fault. A representation
 fix requires a fresh build, stage and v3 activation namespace.
 
 Fresh v3 stage/arm/supervisor adapters reuse the pinned root v2 source bodies.
-They leave runtime, launcher, launcher/plan/build/stage hashes unbound and
-refuse execution before ownership. Stage count22 comprises the unchanged15
+The prepared adapters initially left runtime, launcher and build/stage hashes
+unbound and refused execution before ownership. Stage count22 comprises the unchanged15
 producer/context files, two topology sources, one separately recorded
 `srt/managers/schedule_batch.py` request-metadata source and four native/launcher/
 Python pins. The fresh review-plan path is
@@ -380,3 +380,22 @@ all three unbound local plans/refusals, inherited CLI/bounds/source pins, the
 stage run's sole result-schema replacement and exact stage-row file sets.
 No build, staging, activation or numerical qualification is implied by these
 source-only adapters.
+
+The canonical CPU integer-sequence fix is now built by Nix (session15257,
+exit0), with fresh v3 patch/plan paths preserving historical v1/v2 artifacts.
+Six source CPU groups reproduce the old array failure, execute the actual
+tokenizer-to-Req assignment and verify unchanged sealed IDs for array('i')
+and array('q'). The installed package gate checks all18 source pins, valid
+CPU arrays, malformed/device refusal and default-off imports without Torch.
+Comparing3739 Python files with nn8f finds only the diagnostic producer changed;
+all model arithmetic and native MSAR C++ sources remain identical. Its rebuilt
+native ELF differs and is not assigned binary or model equivalence.
+
+The fresh runtime is `v9qq6lj0i3ypcwn7hydlm1756j6470ay` and launcher
+`74bpwrdqxh0f366n8rvcm3900sp7xqr7`. Actual build bindings are recorded in
+`lib/bench/results/glm53-layer-input-capture-build-v3.json` at SHA
+`3672668875a334e75f1c27654b4dd21d21c7fa302c9fa0c77d0f290f92dddd39`.
+The staging adapter pins a frozen build-bound arm copy in campaign/codex;
+later binding the capture stage result does not alter that staging source.
+Four-host staging is executing; activation and numerical localization remain
+unverified.

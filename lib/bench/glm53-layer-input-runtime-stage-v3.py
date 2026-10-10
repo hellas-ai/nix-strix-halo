@@ -12,8 +12,8 @@ sys.dont_write_bytecode=True
 BENCH=Path(__file__).resolve().parent
 V2=Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-layer-input-runtime-stage-v2.py')
 V2_SHA='7f81ee4190eb1b9e83824502aa0c5baccd4ce5f598036ff30249511453bfb25c'
-ARM=BENCH/'glm53-layer-input-capture-arm-v3.py'
-ARM_SHA='f8d9694ff5edcd0179f5e871d0bd28ee96db0adfb076530a42ebaeb8b06dec6b'
+ARM=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/glm53-layer-input-capture-stage-bindings-v3.py')
+ARM_SHA='d9d8eb6928a654498338de37ee2d5c4bf76f138f6decb29ec8564542f2a51d5b'
 
 
 def load(name,path):
