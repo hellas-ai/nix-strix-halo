@@ -216,6 +216,47 @@ zero. These independent checks preserve the original failed parent status.
 Fresh parent-v3 scopes aggregate selection to the actual positive controller
 and ledger-derived births. Root repeated its real-process isolation test:
 owned children are cleaned, a missing cleanup receipt remains a failure, and
-an unrelated sibling session survives unchanged. Source-only repeat16 graph
-timings and a separate BF16 projection placement control are the next steps;
-neither has a qualified native result yet.
+an unrelated sibling session survives unchanged.
+
+The repeat16 graph control subsequently completed in root session 71683 with
+exit 0. Its independent archive is
+`lib/bench/results/glm53-moe-repeat16-captured-route-axis-actual-v1.json`, SHA256
+`d19481bd83dfa2f5539da33a385db0841a8d54de68a919566b4d66cb3114c2a7`.
+All four ranks passed eager and graph captured-C bitwise gates for baseline
+and candidate. Each timing graph retained 16 kernel nodes bracketed by two
+external timing-event nodes; final sentinel overwrite passed. All 132 normal
+cleanup receipts, eight remote closures and the positive-controller aggregate
+passed. Root independently checked absence of all 146 outer-recorded births.
+Production identities, exact `42`/`stop`, seven integer-zero idle counters and
+same-open retained EX closure all passed.
+
+The saved analyzer accepted all 384 groups on its first attempt. Root repeated
+it independently and reproduced the full result SHA256
+`6316dfbbd9c4d4930ed3c2bff480fda3492c25a0f45b82e03219fbe5e3c89e64`.
+All eight ABBA quartets, four AA pairs and four empty controls per group remain
+in `lib/bench/results/glm53-moe-captured-route-axis-repeat16-abba-2026-10-11.json`.
+The compact result pools 12 layer/step cases per rank/cohort/condition without
+discarding losses or subtracting empty spans. Warm C4 raw-span ratios are:
+
+| Rank / host | 14k B/A | Long B/A |
+| --- | ---: | ---: |
+| 0 / strix-3 | 0.86486 | 0.94179 |
+| 1 / strix-4 | 0.88667 | 0.94940 |
+| 2 / strix-2 | 0.91642 | 0.95559 |
+| 3 / strix-1 | 0.97888 | 0.98857 |
+
+Strix-1 has the largest baseline span and smallest measured C4 reduction.
+C1 shows no consistent advantage. Some AA drift exceeds the smaller paired
+effects. These are whole repeat16 graph spans, including event and scheduling
+effects; division by 16 is a diagnostic call average. A single pressure-buffer
+write precedes the whole graph, and only the final output is observed. No model,
+OMP, physical traffic, causal or hardware-roofline gain is established.
+
+A GPU-only expert-pair prototype now preserves original output slots and C1
+baseline while sharing explicit B/Bs loads between two routes. Root repeated
+CPU ownership/API checks across all 192 saved geometries; native bitwise and
+performance gates remain pending. Candidate timing must include both metadata
+and projection, so 16 C4 calls require 32 kernel nodes. The separate owned BF16
+projection placement adapter retains all 48 raw selected output rows for later
+cold/seed comparison. Its source checks pass; native binding and collection
+remain pending.
