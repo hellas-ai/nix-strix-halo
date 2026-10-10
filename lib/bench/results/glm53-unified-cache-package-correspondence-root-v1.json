@@ -1,0 +1,380 @@
+{
+  "all_source_deltas": [
+    {
+      "new": {
+        "bytes": 157660,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "4f2ea48f6db04b835b3e0994f5f7aebd05d49841cca744a74798d7ea2876fe76"
+      },
+      "old": {
+        "bytes": 155918,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "92744ae4876479c3bf7838cb6c55888d2416629f9ea1b3b37a8d0c5288a3214b"
+      },
+      "path": "srt/mem_cache/unified_radix_cache.py"
+    }
+  ],
+  "auditor_sha256": "fae9efe27d9a3073701efa3de91ea167fa48ae435df411c4d390f96b2ad81a89",
+  "baseline_runtime": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20",
+  "baseline_serve": "/nix/store/i03zhxwxvbdd45g3hmvpdmy61q1wkh2s-glm53-serve",
+  "candidate_runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "candidate_serve": "/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve",
+  "generated_bytecode": {
+    "all_caches_checked_and_validation_flags_unchanged": true,
+    "all_code_equal_after_only_co_filename_normalization": true,
+    "cache_semantics_manifest_sha256": "6c1aef8e76de942719cbf7a4c06508876cee06b68b8a488811d3a31168c059eb",
+    "candidate_unified_cache_checked_and_invalid": true,
+    "changed_headers": [
+      {
+        "new_header_hex": "f30d0d0a0000000090a8c96ac7040000",
+        "old_header_hex": "f30d0d0a000000002889c96ac7040000",
+        "path": "srt/arg_groups/__pycache__/glm53_adaptive_prefill.cpython-313.pyc"
+      }
+    ],
+    "edited_source_cache_validation": [
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000337b93a6b2c6a5fa",
+        "matches_source": false,
+        "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/mem_cache/unified_radix_cache.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000337b93a6b2c6a5fa",
+        "matches_source": false,
+        "root": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/mem_cache/unified_radix_cache.py"
+      }
+    ],
+    "files": 7445,
+    "normalized_code_manifest_sha256": "66fd7b9c498f6438d4312cc6894a0e2fb079fa13403b9f2ed490d0cc021ea2e1",
+    "scope": "Artifact code comparison only. Checked stale caches do not identify executed Python code; no installed package is imported.",
+    "unedited_source_cache_validity_unchanged": true
+  },
+  "gpu_initialization_or_execution": false,
+  "historical_closure": {
+    "auditor": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-package-source-correspondence.py",
+    "auditor_sha256": "d7dfbc069cf4b0db8a6c0470720ad3de75fb9962100b47ed2e674d73842d8b2c",
+    "receipt": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-package-source-correspondence-v1.json",
+    "receipt_sha256": "e1543115c08c1f8ece76331aaeff9d5597989d59712e20f0b7663ac4a107bca5",
+    "scope": "Pinned zm7 -> 5m3 correspondence plus exact 5m3 full inventory, not a numerical qualification."
+  },
+  "installed_package_imported_or_executed": false,
+  "inventory": {
+    "new_all_files": 12083,
+    "new_all_manifest_sha256": "2cd67fcc90c1b52f9108e568f58acf7162a72f96a688d33f4391093c5bc45f3f",
+    "new_source_and_data_files": 4633,
+    "new_source_manifest_sha256": "a1fbc080c2d193b59b9e89370b805aab657a5eef94965388a495090f1c1e1c74",
+    "old_all_files": 12083,
+    "old_all_manifest_sha256": "6cd902ad97ab003262fc9c9ad3a36c6b57c0c2c627d5e797e078c1a098a7bfdb",
+    "old_source_and_data_files": 4633,
+    "old_source_manifest_sha256": "776fbf64f91d223a117dd1554edb92e17d17442c0c120983fb26075ef3247be7"
+  },
+  "launcher_entrypoints": [
+    {
+      "byte_identical": false,
+      "new_sha256": "e4b0eabe315742dc349fdfde8cd453b2ad9d30402ddd724695821d8be9656fe0",
+      "old_sha256": "e534a8eea3edc1c8f53868560d22ca4385beb96a7832f72417f9f98f18a7de32",
+      "path": "bin/glm53-serve",
+      "runtime_path_only_change": true
+    }
+  ],
+  "limits": [
+    "Source/artifact correspondence does not prove model repeatability, numerical equivalence or trace completeness.",
+    "ELF byte identity is reported per library. Any permitted MSAR metadata difference has exact code/data correspondence, not physical execution evidence.",
+    "Bytecode normalization removes only co_filename build roots; stale checked caches are inspected, never executed."
+  ],
+  "network_or_fleet_actions": false,
+  "numerical_control_pass": false,
+  "python_optimize": 0,
+  "reviewed_inputs": {
+    "installed_cpu_test_executed_by_this_auditor": false,
+    "installed_cpu_test_sha256": "1a747d7360762b940086c88050b63bd66d45d315afa646b2854460328b0cd148",
+    "patch_sha256": "4af18bc8897f26c293dccb548adb4b915feec1392935c6fc41a9d3b09e88fa16"
+  },
+  "runtime_entrypoints": [
+    {
+      "byte_identical": false,
+      "new_sha256": "b87b171656f11b0a675ca2773813eab8e56f3011743b418099319464ae9c0257",
+      "old_sha256": "d27c0948fa6c3d6a1ca555d761f24e67221efafca280cd76b54c81ade923beea",
+      "path": "..killall_sglang-wrapped-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "e61d81175ea894073fb7d2015c2ec287d39aefe7c3c6d2211bcbf155a4b91fb6",
+      "old_sha256": "29127c1f7a908a396f059bee3bda619e9572abafa84e229ebb142c8f60779399",
+      "path": "..sglang-python-wrapped-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "3bb2b834eb03356e130b556b55c5e08edae5e4f0028ebdd6f476220b9dacc045",
+      "old_sha256": "b512b33fc26cc83d50914273e486045dcb0ba37e89bcee499f92f718dc29d763",
+      "path": "..sglang-wrapped-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "c9cc1a724cab2a74a29dca5f755e68e7808af84f4e1bf465e673c1df42ff6078",
+      "old_sha256": "56a05611740e635e7c957be2891ef5155ae640006adfa6cadf9d404cbf6f4e2d",
+      "path": ".killall_sglang-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "391edb7d7b2e23fa9ba9ede2bfa0154950e35cf2b575a1425db945ef760f1edb",
+      "old_sha256": "b47e3d9c68915c4e8e293c2cecfa79aaf478c06fe0dfcf5eac303165a729e903",
+      "path": ".killall_sglang-wrapped_",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "311e584e51d93f1386ebd1e3146fc27a2a120fba16a228434c5a6ffc02b1a203",
+      "old_sha256": "251ace7a4a9edf1908be94803e1948e171569b0b72064f5572926a362aa5e9a7",
+      "path": ".sglang-python-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "88627860b30fcd4ad884d1bfad1c4d4cd0c4acade28062100c00bce5fc67c8ec",
+      "old_sha256": "a5d761b425c687f201b45c31e6e21bf7e6f572c9e9de47c4f457f95f8f9d33ab",
+      "path": ".sglang-python-wrapped_",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "f01357b21a8b718dfd6194487387fab4084a64e6624c87bb95569eded4d363a4",
+      "old_sha256": "6c7cecac2bd17f5b0c198c7d21bcc7906454cbb997b69cd0e8b1012ad1b03257",
+      "path": ".sglang-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "ee7fb065f33b2c7ab1f4687206f18fe3988b19ddd465c88045cc712a6a487633",
+      "old_sha256": "33ade3e30799f9f6da278b39026b255b3e7449e322b5351362a71338239a62e0",
+      "path": ".sglang-wrapped_",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "a6c733366ba5e85c9b3b62b92ebbbd5f07004230735a869e95fbcca73b9487d8",
+      "old_sha256": "943ed1cd1a6810da9d3973a81c1cfb9c26956d312cafc450e08eebacfbbcb315",
+      "path": "killall_sglang",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "714be65596b7c2988db6959b53e06fb14f5207d8cebfb6fccb2e7fe1b5ccf35b",
+      "old_sha256": "4b706c7c3f0aa9c49e7767ae2b13fa0bc55770b0a7b47c2f987d69bc29e30333",
+      "path": "sglang",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "aedbf48ba5e09e30328f9b85a804fdd8d907c230125e3aac48a80cf658ce14e9",
+      "old_sha256": "55a7415df30eed70f113fb2577ebc3e7b3ef1b072f5bb44aaa9018ba8e954cec",
+      "path": "sglang-python",
+      "runtime_path_only_change": true
+    }
+  ],
+  "sampled_law_pass": false,
+  "schema": "glm53-unified-cache-package-correspondence-v1",
+  "shared_objects": {
+    "all_elf_bytes_identical": false,
+    "all_host_and_available_gfx1151_text_rodata_identical": true,
+    "delta": {
+      "added": [],
+      "changed": [
+        "srt/distributed/device_communicators/libdsv41_msar.so"
+      ],
+      "deleted": []
+    },
+    "files": 5,
+    "libraries": [
+      {
+        "byte_identical": false,
+        "generated_hip_cuid": {
+          "new": "e79808f30a1b0a91",
+          "old": "e3a7220f5aac5485"
+        },
+        "levels": [
+          {
+            "canonical_symbol_and_relocation_identity_equal": true,
+            "changed_sections": [
+              ".gnu.hash",
+              ".rela.dyn",
+              ".rela.plt",
+              ".hip_fatbin",
+              ".strtab",
+              ".dynstr",
+              ".dynsym"
+            ],
+            "level": "host",
+            "rodata_sha256": "17e5787c8d633b6f4b5c4d8f252725e97477d31d810ea9ce62cea2d1083b661f",
+            "symbol_hash_tables_valid": true,
+            "text_and_rodata_identical": true,
+            "text_sha256": "b807347afb2657e6ea6570939264a2fcf0bf3bac1eb9863d90a6d209fde96077",
+            "unexplained_changes": []
+          },
+          {
+            "canonical_symbol_and_relocation_identity_equal": true,
+            "changed_sections": [
+              ".gnu.hash",
+              ".hash",
+              ".dynstr",
+              ".strtab"
+            ],
+            "level": "gfx1151",
+            "rodata_sha256": "e76dd54a56a29a9f1957da0959b6a30108009348fc92ab0db6f238c1c3254706",
+            "symbol_hash_tables_valid": true,
+            "text_and_rodata_identical": true,
+            "text_sha256": "347f931bb87f670995713d6a62556a1cc9e75174e91fa7a5a4758dd773f41eb9",
+            "unexplained_changes": []
+          }
+        ],
+        "new_sha256": "13cd8c6b39e2a6be5eb9cb523db46261542c29aaadc9a0f1650b7ea010af95c3",
+        "old_sha256": "f8900d2a79abd6fc0603f3de94665c202366ae4ad11c13fcf9cae6ff1f3a5f37",
+        "path": "srt/distributed/device_communicators/libdsv41_msar.so",
+        "scope": "Instruction/data sections identical; generated CUID labels, symbol order, valid hash tables and relocated symbol identities checked. No execution qualification."
+      },
+      {
+        "byte_identical": true,
+        "levels": [
+          {
+            "level": "host",
+            "rodata_sha256": "7a55437e3780bd2d4c1eae6e5d1261b84946073f6ccfb6dcaf5e672a1b194af2",
+            "text_and_rodata_identical": true,
+            "text_sha256": "a6ec09aac83ffd1321ef63aa422b13f243defff3a21ebdc061916734a8223ef6"
+          }
+        ],
+        "new_sha256": "81af1f4474a6d5fc5b9acede68f815d96e8595bc43975bd5424df4fbfea1c6b5",
+        "old_sha256": "81af1f4474a6d5fc5b9acede68f815d96e8595bc43975bd5424df4fbfea1c6b5",
+        "path": "srt/mem_cache/rust_tree_core/mem_cache.cpython-313-x86_64-linux-gnu.so",
+        "scope": "Entire host ELF byte identity. No gfx1151 bundle or execution claim."
+      },
+      {
+        "byte_identical": true,
+        "levels": [
+          {
+            "level": "host",
+            "rodata_sha256": "1b2e98e525367dc7eab65969e37f9556db67a63fa734750410bf95d29f4653ad",
+            "text_and_rodata_identical": true,
+            "text_sha256": "c44c05aa6fc658abecedcca9e7f35e495b6a12020b7bfd6a263cd0e0efd1a9ee"
+          }
+        ],
+        "new_sha256": "e667854342595d9eb304d5336a18a9f194069263f9142cddcbee8a5bc57bc8d4",
+        "old_sha256": "e667854342595d9eb304d5336a18a9f194069263f9142cddcbee8a5bc57bc8d4",
+        "path": "srt/rust_extensions/_grpc.cpython-313-x86_64-linux-gnu.so",
+        "scope": "Entire host ELF byte identity. No gfx1151 bundle or execution claim."
+      },
+      {
+        "byte_identical": true,
+        "levels": [
+          {
+            "level": "host",
+            "rodata_sha256": "7f15f12ac8775a2d68ca6fafdd32cab05d585fed2054b2380300437909bf8900",
+            "text_and_rodata_identical": true,
+            "text_sha256": "3bf899967199ab8ecfeff8ac5bcac985f51955cc5cc23544bd18fecd5b949b9f"
+          }
+        ],
+        "new_sha256": "f5b18166b693c3602460d251c35eb0e639d454025e77c7a5ac7466677ff1844d",
+        "old_sha256": "f5b18166b693c3602460d251c35eb0e639d454025e77c7a5ac7466677ff1844d",
+        "path": "srt/rust_extensions/_multimodal.cpython-313-x86_64-linux-gnu.so",
+        "scope": "Entire host ELF byte identity. No gfx1151 bundle or execution claim."
+      },
+      {
+        "byte_identical": true,
+        "levels": [
+          {
+            "level": "host",
+            "rodata_sha256": "3bce98185136b547fe847aabccf16cb69790fd60bb744eacbbb15d53c3b05c7c",
+            "text_and_rodata_identical": true,
+            "text_sha256": "450d81e72a42285dac34576c2ce0968e801ca74484c3269fb280bf682b0d0da0"
+          }
+        ],
+        "new_sha256": "38a754264b3fbd1df84e96683afb55df4110d7fc89f65d8d5c57729e761851ab",
+        "old_sha256": "38a754264b3fbd1df84e96683afb55df4110d7fc89f65d8d5c57729e761851ab",
+        "path": "srt/rust_extensions/_server.cpython-313-x86_64-linux-gnu.so",
+        "scope": "Entire host ELF byte identity. No gfx1151 bundle or execution claim."
+      }
+    ]
+  },
+  "source_delta": {
+    "added": [],
+    "changed": [
+      "srt/mem_cache/unified_radix_cache.py"
+    ],
+    "deleted": []
+  },
+  "status": "PASS_COMPLETE_INCREMENTAL_SOURCE_CORRESPONDENCE",
+  "unchanged_interpreters": [
+    {
+      "mode": 365,
+      "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+      "resolved": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3.14",
+      "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+    },
+    {
+      "mode": 365,
+      "path": "/nix/store/svx59425zxp552p2b8gm11qj5r09b56i-bash-5.3p15/bin/bash",
+      "resolved": "/nix/store/svx59425zxp552p2b8gm11qj5r09b56i-bash-5.3p15/bin/bash",
+      "sha256": "0f2e8b62037cc1187fe7136e114892b7a180821e7f52bba2930e002293e566d2"
+    },
+    {
+      "mode": 365,
+      "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+      "resolved": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+      "sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+    }
+  ],
+  "unchanged_launcher_dependencies": {
+    "node_script": "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh",
+    "node_script_sha256": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94",
+    "pm4_bootstrap": "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap",
+    "pm4_bootstrap_inventory": {
+      "sitecustomize.py": {
+        "bytes": 1582,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28"
+      }
+    },
+    "pm4_libraries": {
+      "DS41_PM4_CLR": {
+        "mode": 365,
+        "path": "/nix/store/gf68zwwwdsp8yd7fcrg3rdz4yg42j6p3-clr-sdk10-pm4-split-7.15.26333-pm4-7dda3ac-kpack/lib/libamdhip64.so.7",
+        "resolved": "/nix/store/gf68zwwwdsp8yd7fcrg3rdz4yg42j6p3-clr-sdk10-pm4-split-7.15.26333-pm4-7dda3ac-kpack/lib/libamdhip64.so.7.15.26333-0000000",
+        "sha256": "fdaa1f1eb9ef33128f587fe5cba98668f355653a493a691ab228d58eb9ab1df9"
+      },
+      "DS41_PM4_ROCR": {
+        "mode": 365,
+        "path": "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1/lib/libhsa-runtime64.so.1",
+        "resolved": "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1/lib/libhsa-runtime64.so.1.21.0",
+        "sha256": "cc1fbfe9110e1ccff42daf9e1ecdff70383464926057f8b4e90dce11e4d1f3a3"
+      }
+    }
+  },
+  "unchanged_numerical_source": {
+    "files": 2088,
+    "manifest_sha256": "19cf43b254544f26929602910cc954214f7b6434dc0d2db77ae0adcc33c082c0",
+    "prefixes": [
+      "kernels/",
+      "srt/layers/",
+      "srt/models/",
+      "srt/sampling/",
+      "srt/speculative/"
+    ],
+    "trace_sampler_reference_pins": {
+      "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+      "srt/managers/glm53_prefill_geometry_trace.py": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d",
+      "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5"
+    }
+  },
+  "zero_fuzz_no_offset_patch_reproduces_every_changed_source": true
+}

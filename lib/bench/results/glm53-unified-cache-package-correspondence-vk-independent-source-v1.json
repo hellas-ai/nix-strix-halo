@@ -1,0 +1,355 @@
+{
+  "CPU_policy_checks": [
+    "pinned complete 5m3 inventory",
+    "baseline tampering refused",
+    "exact one-source delta",
+    "added/deleted/unrelated/mode/hash source changes refused",
+    "historical receipt/helper and patch changes refused",
+    "zero-fuzz physical patch replay and mutated candidate refusal",
+    "only co_filename bytecode normalization",
+    "code constants/literal paths/magic changes refused",
+    "all-five ELF identity branch",
+    "unchecked/changed-validation/changed-unedited-validity/still-valid-edited caches refused",
+    "unreviewed Rust ELF delta refused",
+    "generated MSAR metadata branch from sealed historical files",
+    "host and gfx1151 text/rodata mutations refused",
+    "bundle padding/hash/relocation/header mutations refused",
+    "wrapper flag/extra-entrypoint mutations refused",
+    "unrecognized interpreter refused",
+    "three interpreter and two PM4-library bindings read",
+    "optimized auditor refused",
+    "actual new MSAR code/data and interpreter/PM4 dependency partial correspondence"
+  ],
+  "CPU_policy_replay_byte_identical": true,
+  "actual_partial_native_proof": {
+    "msar": {
+      "byte_identical": false,
+      "generated_hip_cuid": {
+        "new": "e79808f30a1b0a91",
+        "old": "e3a7220f5aac5485"
+      },
+      "levels": [
+        {
+          "canonical_symbol_and_relocation_identity_equal": true,
+          "changed_sections": [
+            ".gnu.hash",
+            ".rela.dyn",
+            ".rela.plt",
+            ".hip_fatbin",
+            ".strtab",
+            ".dynstr",
+            ".dynsym"
+          ],
+          "level": "host",
+          "rodata_sha256": "17e5787c8d633b6f4b5c4d8f252725e97477d31d810ea9ce62cea2d1083b661f",
+          "symbol_hash_tables_valid": true,
+          "text_and_rodata_identical": true,
+          "text_sha256": "b807347afb2657e6ea6570939264a2fcf0bf3bac1eb9863d90a6d209fde96077",
+          "unexplained_changes": []
+        },
+        {
+          "canonical_symbol_and_relocation_identity_equal": true,
+          "changed_sections": [
+            ".gnu.hash",
+            ".hash",
+            ".dynstr",
+            ".strtab"
+          ],
+          "level": "gfx1151",
+          "rodata_sha256": "e76dd54a56a29a9f1957da0959b6a30108009348fc92ab0db6f238c1c3254706",
+          "symbol_hash_tables_valid": true,
+          "text_and_rodata_identical": true,
+          "text_sha256": "347f931bb87f670995713d6a62556a1cc9e75174e91fa7a5a4758dd773f41eb9",
+          "unexplained_changes": []
+        }
+      ],
+      "new_sha256": "13cd8c6b39e2a6be5eb9cb523db46261542c29aaadc9a0f1650b7ea010af95c3",
+      "old_sha256": "f8900d2a79abd6fc0603f3de94665c202366ae4ad11c13fcf9cae6ff1f3a5f37",
+      "scope": "Instruction/data sections identical; generated CUID labels, symbol order, valid hash tables and relocated symbol identities checked. No execution qualification."
+    },
+    "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+    "scope": "Read-only MSAR/interpreter/PM4 fixture checks only; not the complete package audit.",
+    "serve": "/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve"
+  },
+  "actual_source_closure": {
+    "delta": [
+      "srt/mem_cache/unified_radix_cache.py"
+    ],
+    "new_files": 4633,
+    "new_manifest_sha256": "a1fbc080c2d193b59b9e89370b805aab657a5eef94965388a495090f1c1e1c74",
+    "old_files": 4633,
+    "old_manifest_sha256": "776fbf64f91d223a117dd1554edb92e17d17442c0c120983fb26075ef3247be7",
+    "unchanged_numerical_files": 2088,
+    "unchanged_numerical_manifest_sha256": "19cf43b254544f26929602910cc954214f7b6434dc0d2db77ae0adcc33c082c0",
+    "unified": {
+      "new": {
+        "bytes": 157660,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "4f2ea48f6db04b835b3e0994f5f7aebd05d49841cca744a74798d7ea2876fe76"
+      },
+      "old": {
+        "bytes": 155918,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "92744ae4876479c3bf7838cb6c55888d2416629f9ea1b3b37a8d0c5288a3214b"
+      }
+    }
+  },
+  "all_7445_candidate_bytecode_artifacts_independently_rechecked_here": false,
+  "artifact_policy_source_review": {
+    "all_7445_pyc_files_checked_in_main_policy_not_run_here": true,
+    "baseline_complete_inventory_hash_pinned": true,
+    "checked_flags_and_unedited_source_validity_preserved": true,
+    "edited_candidate_checked_cache_must_be_invalid": true,
+    "five_libraries_exact_or_explicit_MSAR_generated_metadata_proof": true,
+    "host_and_gfx1151_text_rodata_identity_not_whole_ELF_identity": true,
+    "literal_constants_and_instruction_changes_refused": true,
+    "only_recursive_co_filename_normalization": true,
+    "output_exclusive_and_optimized_mode_refused": true,
+    "three_interpreters_and_PM4_dependencies_bound": true
+  },
+  "build_compile_fleet_GPU_freeze_actions": false,
+  "candidate_runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "candidate_serve": "/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve",
+  "commit": "24ddc7db9c81ca104c49e4e96dc5d5e93443ad4c",
+  "completed_root_correspondence_binding": {
+    "actual_source_manifests_independently_match": true,
+    "actual_wrappers_and_all_library_hashes_match": true,
+    "generated_bytecode_saved_scope": {
+      "all_caches_checked_and_validation_flags_unchanged": true,
+      "all_code_equal_after_only_co_filename_normalization": true,
+      "cache_semantics_manifest_sha256": "6c1aef8e76de942719cbf7a4c06508876cee06b68b8a488811d3a31168c059eb",
+      "candidate_unified_cache_checked_and_invalid": true,
+      "changed_headers": [
+        {
+          "new_header_hex": "f30d0d0a0000000090a8c96ac7040000",
+          "old_header_hex": "f30d0d0a000000002889c96ac7040000",
+          "path": "srt/arg_groups/__pycache__/glm53_adaptive_prefill.cpython-313.pyc"
+        }
+      ],
+      "edited_source_cache_validation": [
+        {
+          "checked": true,
+          "flags": 3,
+          "header_hex": "f30d0d0a03000000337b93a6b2c6a5fa",
+          "matches_source": false,
+          "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+          "source": "srt/mem_cache/unified_radix_cache.py"
+        },
+        {
+          "checked": true,
+          "flags": 3,
+          "header_hex": "f30d0d0a03000000337b93a6b2c6a5fa",
+          "matches_source": false,
+          "root": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+          "source": "srt/mem_cache/unified_radix_cache.py"
+        }
+      ],
+      "files": 7445,
+      "normalized_code_manifest_sha256": "66fd7b9c498f6438d4312cc6894a0e2fb079fa13403b9f2ed490d0cc021ea2e1",
+      "scope": "Artifact code comparison only. Checked stale caches do not identify executed Python code; no installed package is imported.",
+      "unedited_source_cache_validity_unchanged": true
+    },
+    "installed_CPU_test_patch_and_source_match": true,
+    "main_audit_rerun_by_this_review": false,
+    "receipt": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-package-correspondence-root-v1.json",
+      "sha256": "2976d5b9c257e2a8bec2bbb5f12726181a4f30b644bed4f93be85f3ae5b08dbf"
+    },
+    "reviewed_Nix_0064_installed_gate_source_match": true,
+    "status": "PASS_COMPLETE_INCREMENTAL_SOURCE_CORRESPONDENCE"
+  },
+  "findings": [],
+  "historical_auditor_and_receipt_preserved": true,
+  "inputs": [
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/docs/glm53-unified-cache-package-correspondence-v1.md",
+      "sha256": "bb673f46811754c7fcb34fb4172dc41ebfa38f8c80c3338824cb272cd101f871"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/glm53-package-source-correspondence.py",
+      "sha256": "d7dfbc069cf4b0db8a6c0470720ad3de75fb9962100b47ed2e674d73842d8b2c"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/glm53-unified-cache-package-correspondence-v1.py",
+      "sha256": "fae9efe27d9a3073701efa3de91ea167fa48ae435df411c4d390f96b2ad81a89"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/results/glm53-package-source-correspondence-v1.json",
+      "sha256": "e1543115c08c1f8ece76331aaeff9d5597989d59712e20f0b7663ac4a107bca5"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/results/glm53-unified-cache-package-correspondence-cpu-v2.json",
+      "sha256": "c52140ded8b95cd063277081de8c1d5f7b769867b5599905d2805912c090ef37"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/test-glm53-unified-cache-package-correspondence-v1.py",
+      "sha256": "a13bf843a7a76abb074c664d822c3dfc6dd061d7c9294fe0bdae64d20e420dcf"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/pkgs/sglang/glm53/patches/0064-glm53-unified-cache-geometry-lifecycle.patch",
+      "sha256": "4af18bc8897f26c293dccb548adb4b915feec1392935c6fc41a9d3b09e88fa16"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/pkgs/sglang/glm53/tests/test-unified-cache-geometry-lifecycle-v2.py",
+      "sha256": "1a747d7360762b940086c88050b63bd66d45d315afa646b2854460328b0cd148"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/pkgs/sglang/glm53/tests/test-unified-cache-geometry-lifecycle.py",
+      "sha256": "0c6052020c5d12fded9cc6bfa421915e13aa489cac19f6af4bdffccdd4e3da82"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-package-correspondence-vk-cpu-replay-v1.json",
+      "sha256": "c52140ded8b95cd063277081de8c1d5f7b769867b5599905d2805912c090ef37"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-geometry-installed-built-output-root-v1.json",
+      "sha256": "326655a78089f5194c51b03f0fe01c8ce0a9decc0f812cc4ce6b8eb308e1ca10"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-package-correspondence-root-v1.json",
+      "sha256": "2976d5b9c257e2a8bec2bbb5f12726181a4f30b644bed4f93be85f3ae5b08dbf"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/pkgs/sglang/glm53/default.nix",
+      "sha256": "14fd4256e80bcbc380c443bd9f57686d4afec5f71b27ce02847db9fc07f42d65"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/unified-cache-installed-wiring-vk-independent-v1.json",
+      "sha256": "472bdc5cf5b1d7ec7171bfc9a8b689d5da55bd8479052556cfe865d561dfa434"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-unified-cache-package-correspondence-v1.py",
+      "sha256": "fae9efe27d9a3073701efa3de91ea167fa48ae435df411c4d390f96b2ad81a89"
+    }
+  ],
+  "installed_package_imported_or_executed_by_this_review": false,
+  "limits": [
+    "Source/CPU review and independent actual source closure plus saved completed root artifact audit binding; no main-audit rerun.",
+    "CPU tests use policy mutation controls and partial native artifacts, not complete model execution.",
+    "Source and host/gfx1151 text/rodata correspondence does not establish model repeatability, state equality, trace completeness or actual retained-PM4 replay."
+  ],
+  "main_correspondence_audit_executed": false,
+  "numerical_control_pass": false,
+  "reviewer": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/vk-review-unified-package-correspondence-source-v1.py",
+    "sha256": "c5f3aada6b94f51134b71edcd9040375e3b2c62ddc94e197176df22ab22466ad"
+  },
+  "runtime_wrappers": {
+    "..killall_sglang-wrapped-wrapped": {
+      "new_sha256": "b87b171656f11b0a675ca2773813eab8e56f3011743b418099319464ae9c0257",
+      "old_sha256": "d27c0948fa6c3d6a1ca555d761f24e67221efafca280cd76b54c81ade923beea",
+      "only_embedded_runtime_path_changes": true
+    },
+    "..sglang-python-wrapped-wrapped": {
+      "new_sha256": "e61d81175ea894073fb7d2015c2ec287d39aefe7c3c6d2211bcbf155a4b91fb6",
+      "old_sha256": "29127c1f7a908a396f059bee3bda619e9572abafa84e229ebb142c8f60779399",
+      "only_embedded_runtime_path_changes": true
+    },
+    "..sglang-wrapped-wrapped": {
+      "new_sha256": "3bb2b834eb03356e130b556b55c5e08edae5e4f0028ebdd6f476220b9dacc045",
+      "old_sha256": "b512b33fc26cc83d50914273e486045dcb0ba37e89bcee499f92f718dc29d763",
+      "only_embedded_runtime_path_changes": true
+    },
+    ".killall_sglang-wrapped": {
+      "new_sha256": "c9cc1a724cab2a74a29dca5f755e68e7808af84f4e1bf465e673c1df42ff6078",
+      "old_sha256": "56a05611740e635e7c957be2891ef5155ae640006adfa6cadf9d404cbf6f4e2d",
+      "only_embedded_runtime_path_changes": true
+    },
+    ".killall_sglang-wrapped_": {
+      "new_sha256": "391edb7d7b2e23fa9ba9ede2bfa0154950e35cf2b575a1425db945ef760f1edb",
+      "old_sha256": "b47e3d9c68915c4e8e293c2cecfa79aaf478c06fe0dfcf5eac303165a729e903",
+      "only_embedded_runtime_path_changes": true
+    },
+    ".sglang-python-wrapped": {
+      "new_sha256": "311e584e51d93f1386ebd1e3146fc27a2a120fba16a228434c5a6ffc02b1a203",
+      "old_sha256": "251ace7a4a9edf1908be94803e1948e171569b0b72064f5572926a362aa5e9a7",
+      "only_embedded_runtime_path_changes": true
+    },
+    ".sglang-python-wrapped_": {
+      "new_sha256": "88627860b30fcd4ad884d1bfad1c4d4cd0c4acade28062100c00bce5fc67c8ec",
+      "old_sha256": "a5d761b425c687f201b45c31e6e21bf7e6f572c9e9de47c4f457f95f8f9d33ab",
+      "only_embedded_runtime_path_changes": true
+    },
+    ".sglang-wrapped": {
+      "new_sha256": "f01357b21a8b718dfd6194487387fab4084a64e6624c87bb95569eded4d363a4",
+      "old_sha256": "6c7cecac2bd17f5b0c198c7d21bcc7906454cbb997b69cd0e8b1012ad1b03257",
+      "only_embedded_runtime_path_changes": true
+    },
+    ".sglang-wrapped_": {
+      "new_sha256": "ee7fb065f33b2c7ab1f4687206f18fe3988b19ddd465c88045cc712a6a487633",
+      "old_sha256": "33ade3e30799f9f6da278b39026b255b3e7449e322b5351362a71338239a62e0",
+      "only_embedded_runtime_path_changes": true
+    },
+    "killall_sglang": {
+      "new_sha256": "a6c733366ba5e85c9b3b62b92ebbbd5f07004230735a869e95fbcca73b9487d8",
+      "old_sha256": "943ed1cd1a6810da9d3973a81c1cfb9c26956d312cafc450e08eebacfbbcb315",
+      "only_embedded_runtime_path_changes": true
+    },
+    "sglang": {
+      "new_sha256": "714be65596b7c2988db6959b53e06fb14f5207d8cebfb6fccb2e7fe1b5ccf35b",
+      "old_sha256": "4b706c7c3f0aa9c49e7767ae2b13fa0bc55770b0a7b47c2f987d69bc29e30333",
+      "only_embedded_runtime_path_changes": true
+    },
+    "sglang-python": {
+      "new_sha256": "aedbf48ba5e09e30328f9b85a804fdd8d907c230125e3aac48a80cf658ce14e9",
+      "old_sha256": "55a7415df30eed70f113fb2577ebc3e7b3ef1b072f5bb44aaa9018ba8e954cec",
+      "only_embedded_runtime_path_changes": true
+    }
+  },
+  "sampled_law_pass": false,
+  "schema": "glm53-unified-cache-package-correspondence-independent-source-review-v1",
+  "serve_wrappers": {
+    "bin/glm53-serve": {
+      "new_sha256": "e4b0eabe315742dc349fdfde8cd453b2ad9d30402ddd724695821d8be9656fe0",
+      "old_sha256": "e534a8eea3edc1c8f53868560d22ca4385beb96a7832f72417f9f98f18a7de32",
+      "only_embedded_runtime_path_changes": true
+    }
+  },
+  "status": "PASS_SCOPED_SOURCE_CPU_AND_SAVED_CORRESPONDENCE_BINDING_REVIEW",
+  "supplemental_outside_SGLang_and_bin_files_byte_identical": {
+    "lib/python3.13/site-packages/sglang-0.5.20.dist-info/METADATA": {
+      "bytes": 30746,
+      "kind": "file",
+      "mode": 292,
+      "sha256": "402e1b11069bc4d80a1cdc718c3ceb69c7d7df7c698dd6422a830a6c3d0dfb1d"
+    },
+    "lib/python3.13/site-packages/sglang-0.5.20.dist-info/RECORD": {
+      "bytes": 540622,
+      "kind": "file",
+      "mode": 292,
+      "sha256": "e69e1633fe40361a5a8897421cd349431a3ad9e0be9c2532bda623d1b2551263"
+    },
+    "lib/python3.13/site-packages/sglang-0.5.20.dist-info/WHEEL": {
+      "bytes": 113,
+      "kind": "file",
+      "mode": 292,
+      "sha256": "f527733e862824d4bee1c2219f336a49a21fdf699b3a8d65726c50ba83b5e86a"
+    },
+    "lib/python3.13/site-packages/sglang-0.5.20.dist-info/entry_points.txt": {
+      "bytes": 89,
+      "kind": "file",
+      "mode": 292,
+      "sha256": "2a453c18b582c94a5322991c2d8085a91b8cc87dbfbc725a1d3cad70143ac186"
+    },
+    "lib/python3.13/site-packages/sglang-0.5.20.dist-info/licenses/LICENSE": {
+      "bytes": 11346,
+      "kind": "file",
+      "mode": 292,
+      "sha256": "1495e1e757ef4d0925a2350563cf5754bb23c51701a8ec4fb3c5cdcbedae6747"
+    },
+    "lib/python3.13/site-packages/sglang-0.5.20.dist-info/top_level.txt": {
+      "bytes": 7,
+      "kind": "file",
+      "mode": 292,
+      "sha256": "cb1861de961091c9c0eefdc183cf3d0b68d986fb497448a7732b0eecf101d3d3"
+    },
+    "nix-support/propagated-build-inputs": {
+      "bytes": 4309,
+      "kind": "file",
+      "mode": 292,
+      "sha256": "e900506a1d8f58a64846f10882472e5aad8c7f3ad19083d6de14bad990bdc386"
+    }
+  }
+}
