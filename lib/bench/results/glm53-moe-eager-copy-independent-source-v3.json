@@ -1,0 +1,77 @@
+{
+  "GPU_native_library_fleet_network_Nix_build_or_lease": false,
+  "Python": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+  "author_commit": "fc0fc5c7",
+  "author_receipts": {
+    "cpu-v3-delta-check.json": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-moe-decode-operands-v3/cpu-v3-delta-check.json",
+      "sha256": "39b4c707c4828013bf0573b6511e704aad3609a6a6d20121f565dda47e721ab0"
+    },
+    "cpu-v3-qualification.json": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-moe-decode-operands-v3/cpu-v3-qualification.json",
+      "sha256": "a210fa8b3d70e3f430c60ec5a5c6d792f42d24a1ed04e8c9068edb2b5dbdcd74"
+    }
+  },
+  "blockers": [],
+  "import_resolution_is_independent_diagnostic_not_failure_cause": true,
+  "independent_actual_commands": [
+    {
+      "argv": [
+        "python3.13",
+        "-B",
+        "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-moe-decode-operands-v3/test-producer.py"
+      ],
+      "exit_code": 0,
+      "groups": 8
+    },
+    {
+      "argv": [
+        "python3.13",
+        "-B",
+        "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-moe-decode-operands-v3/check-v3-delta.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "independent_command_output_persisted": false,
+  "observations": {
+    "absent_packet_default_None_preserved": true,
+    "actual_fields_new": 102,
+    "actual_fields_old": 101,
+    "actual_registry_and_no_copy_replace_bodies_executed": true,
+    "all_16_producer_prepared_forwards_use_actual_registry_copied_class": true,
+    "existing_declared_layer_capture_identity_preserved_both_paths": true,
+    "new_packet_object_identity_preserved_both_paths": true,
+    "old_dynamic_packet_lost_both_paths": true,
+    "original_applied_five_files_restore_after_removing_only_declaration": true,
+    "producer_reader_numeric_kernel_source_preserved": true,
+    "registry_input_slot_replacement_exercised": true,
+    "sole_functional_runtime_delta": "ForwardBatch.glm53_moe_decode_operands: Optional[dict] = None"
+  },
+  "reviewed_source": {
+    "check-eager-copy.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-moe-decode-operands-v3/check-eager-copy.py",
+      "sha256": "54eb290b1af503f512aded3380df30206f6d1287da756ad48bc548954adc7ea0"
+    },
+    "check-v3-delta.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-moe-decode-operands-v3/check-v3-delta.py",
+      "sha256": "8a7048a631d3e20c3fa0d6a04a76f8d24ed56d1f0c85eddf6f49921cb1671f6d"
+    },
+    "producer.patch": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-moe-decode-operands-v3/producer.patch",
+      "sha256": "8de76e4a4876bdb359d0fc954e5099b90847d0b8c5fcab10c4152906858b1a96"
+    },
+    "runtime-plan-unbound.json": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-moe-decode-operands-v3/runtime-plan-unbound.json",
+      "sha256": "ff3d8a97a7c7f930ee1d4fa952cbdea493ae8254f49b5ee3ca1a4adb7b76470e"
+    },
+    "test-producer.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-moe-decode-operands-v3/test-producer.py",
+      "sha256": "f0f86f44ba44209f0c27a67250f3c42b44ea1431ccc7a91ded938460ff313a78"
+    }
+  },
+  "schema": "GLM53_MOE_EAGER_COPY_INDEPENDENT_SOURCE_REVIEW_V3",
+  "source_execution_scope": "Actual class annotations/property and complete pinned copy methods under CPU shape/fill/slot stubs; no GPU copies or model arithmetic",
+  "source_protocol_numeric_or_live_enablement_qualified": false,
+  "status": "PASS_SCOPED_SOURCE_AND_CPU_REVIEW"
+}
