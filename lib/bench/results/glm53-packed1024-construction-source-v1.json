@@ -1,0 +1,118 @@
+{
+  "actual_host_geometry_requirements": {
+    "aligned_seed": [
+      [
+        0,
+        1024,
+        1024
+      ]
+    ],
+    "each_filler": [
+      [
+        0,
+        448,
+        null
+      ]
+    ],
+    "original_seed": [
+      [
+        0,
+        576,
+        null
+      ],
+      [
+        576,
+        1600,
+        1024
+      ]
+    ],
+    "ranks": {
+      "strix-1": 3,
+      "strix-2": 2,
+      "strix-3": 0,
+      "strix-4": 1
+    },
+    "truncated_seed": [
+      [
+        0,
+        576,
+        null
+      ],
+      [
+        576,
+        1024,
+        1024
+      ]
+    ]
+  },
+  "added": "Same filler448 batched with exact1024 prefix seed, independent cache salt, then same sealed1277 target cached1024.",
+  "environment_delta_from_original_static_numeric": {
+    "SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC": "1"
+  },
+  "files_sha256": {
+    "glm53-packed1024-construction-arm.py": "22b5eb409bdad337da73ab3ca65922f16b2835df8782a15b962c8c26414dc9d8",
+    "glm53-packed1024-construction-check.py": "a307f65afda19ef26942a81de59422fd4e32e0f9044bd5892137fafcfcc0d46a",
+    "glm53-packed1024-construction-supervisor.py": "40890c46cf524dad2158678972b055ffee768ca6dfd7e7acda0236b46f489f35",
+    "test-glm53-packed1024-construction-check.py": "f10de4a71b8fad36244188303db8b316eb450d9507191c40f06e0e4fab085c5d"
+  },
+  "forced_hook_records_per_rank": 308,
+  "future_root_command": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/packed1024-construction-supervisor-v1.py --run",
+  "generate_http_calls": 28,
+  "no_gpu_http_ssh_service_build_lease_actions": true,
+  "no_torch_imported": true,
+  "observer_filter_sha256": "801bdd9f150f896d6ae7e10e0d8c81a3fea1f3b2ca15a2605d2688aff8feb2b2",
+  "observer_limits": {
+    "journal_collection_seconds_per_rank": 45,
+    "max_filtered_records_per_rank": 4096,
+    "scope": "Host extend/cache operations only, restricted to each forced-coverage scheduler PID. No raw journals, tensor reads, copied-state or atomic GPU batch proof."
+  },
+  "observer_source_sha256": "df27aff75590bd629d92ae1af68c76fe53635e9326e94e36dbe1b8aa0f73ad07",
+  "original_seal_sha256": "3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b",
+  "output_paths": [
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-packed1024-construction-v1-supervisor",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-packed1024-construction-v1"
+  ],
+  "positive_DECODE_per_rank": 272,
+  "published_sources": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/packed1024-construction-arm-v1.py": "22b5eb409bdad337da73ab3ca65922f16b2835df8782a15b962c8c26414dc9d8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/packed1024-construction-check-v1.py": "a307f65afda19ef26942a81de59422fd4e32e0f9044bd5892137fafcfcc0d46a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/packed1024-construction-supervisor-v1.py": "40890c46cf524dad2158678972b055ffee768ca6dfd7e7acda0236b46f489f35"
+  },
+  "references": [
+    "cold1277",
+    "original packed filler448+seed1600 cached1024",
+    "independent seed1024 cached1024"
+  ],
+  "requests": 36,
+  "reuse": {
+    "construction_helper_sha256": "1cf7aa22c498e42aedeb1b8bfb4f0e85c00e521c7d323bdb23aa4b04cbeecaca",
+    "lifetime_changes": "None: reuse execute()/EX/owned/restoration. Outer adapts the existing single static lane; parent wraps only environment and post-measurement journal collection.",
+    "numeric_parent_sha256": "95a233b2fc6fb29124df03d47b7a80436e21964ce58eb3c4410579f896dcd20c",
+    "ownership_support_sha256": "d6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95",
+    "session_outer_sha256": "4981e66a3dc3184a1d9dcf135d58f66a3d90c8b8c399c20fe5e71aaf7a62d7b0"
+  },
+  "run_bounds": {
+    "measurement": 900,
+    "outer_parent": 3000,
+    "remove": 360,
+    "restoration": 600,
+    "startup": 720
+  },
+  "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "scope": "Source and local CPU preparation only. Fresh outputs required by reused parent/supervisor. Parent restoration uses the original declarative production unit; no old50/l32 restore. No copied-state, component cause, model quality or performance claim.",
+  "serial_geometry_trace": "0: existing observer rejects these salted RIDs; no observer/runtime patch",
+  "serve": "/nix/store/jf8bjmfcrhx743nf38cphzl0ady67cm7-glm53-serve",
+  "status": "LOCAL_SOURCE_AND_THREE_FOCUSED_CPU_CHECKS_PASS_NATIVE_UNTESTED",
+  "tests": {
+    "command": "python3 -B lib/bench/test-glm53-packed1024-construction-check.py",
+    "count": 3,
+    "groups": [
+      "Actual immutable prompts, original seal, aliases/cache namespaces, counts and outer-to-parent CLI/environment binding.",
+      "Installed ixij host emitter and original pinned filter, actual generated remote collection code with only process creation mocked; trusted PID query and missing/incorrect depth/rank negatives.",
+      "Saved native reference scores/vectors reused in an explicitly synthetic local analyzer fixture: original packed failure remains separate when new lane matches; new mismatch flags switch without changing floors/caps."
+    ],
+    "observed_exit": 0,
+    "observed_seconds": 35.741
+  },
+  "threshold_policy": "Unchanged .002/.0005 floors and .02/.005 caps; A/B calibration and validity remain explicit; full vectors diagnostic only."
+}
