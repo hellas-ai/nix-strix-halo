@@ -1,0 +1,60 @@
+{
+  "added": {
+    "srt/managers/glm53_moe_decode_operands.py": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5"
+  },
+  "baseline_plan_sha256": "162bdc686c0f305ee62eb62a06d419ae3777e4f3ef15f06e194bcfd755eaf642",
+  "baseline_runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "build_receipt_sha256": "57681128f9c3cda58fe3ae47147fa410e21b66a7de8f2e3e08d0ed567d036c32",
+  "capture_template_sha256": "ff3d8a97a7c7f930ee1d4fa952cbdea493ae8254f49b5ee3ca1a4adb7b76470e",
+  "changed": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": {
+      "baseline": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "observer": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f"
+    },
+    "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": {
+      "baseline": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f",
+      "observer": "6ec5374d76b0c0a60767c9cc57695ba91d8039c7e5a579da4d9476b8a9c28b8c"
+    },
+    "srt/model_executor/forward_batch_info.py": {
+      "baseline": "94165d7ee974180efc2a845e9847b8387fcb1c017564c54403fee58de6b1bc53",
+      "observer": "6551c076dfab502f8be8814891a747c80234f790d551564cddb42d23d86582cd"
+    },
+    "srt/models/glm5_next.py": {
+      "baseline": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8",
+      "observer": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce"
+    }
+  },
+  "deleted": [],
+  "inventories_sha256": {
+    "baseline": "f6f6cb52e05597de9876ae19a37c5b8e821765f65c46a489ab7adba7e4a7353a",
+    "observer": "b62a0c22a6f8800d6787bf8e1f8e97e3a80b342e595ba583daa35dd9f906bae4"
+  },
+  "live_weight_attested": false,
+  "numerical_equivalence_attested": false,
+  "observer_plan_sha256": "488c96f64d9dac29e8bf5166e71c50f622d9437087b8b5906eb0475b49603897",
+  "observer_runtime": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "observer_source_pin_count": 24,
+  "patch_sha256": "8de76e4a4876bdb359d0fc954e5099b90847d0b8c5fcab10c4152906858b1a96",
+  "reviewed_v3_patch_reproduces_all_hook_files_and_helper": true,
+  "schema": "GLM53_MOE_WEIGHT_OBSERVER_SOURCE_REBASE_V2",
+  "script_sha256": "f35e7453afe43b9d7a9c29d754df80a6dd0a545826809c007e6b509b364ce010",
+  "source_counts": {
+    "baseline": 3739,
+    "observer": 3740
+  },
+  "source_pins": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+    "kernels/ops/quantization/fp8_kernel.py": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+    "srt/distributed/parallel_state.py": "e6841d98a48cce6e211527fdc3b905dcd00f5aaf6b35be8b73a7e7b5417bc7b0",
+    "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+    "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "6ec5374d76b0c0a60767c9cc57695ba91d8039c7e5a579da4d9476b8a9c28b8c",
+    "srt/layers/moe/utils.py": "b643498fc7278e1431cd82cec099113dfb9cfe38a9ac167fac62491de961170f",
+    "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+    "srt/layers/quantization/fp8_utils.py": "65f1caf3b7d8c5ec7fb4fa5bba08fa3d52cf49c9f80d82975613e9b66c9ea787",
+    "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+    "srt/models/glm5_next.py": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce",
+    "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+  },
+  "status": "PASS_EXACT_V3_OBSERVER_REBASE",
+  "weight_loader_and_postprocess_sources_unchanged": true
+}

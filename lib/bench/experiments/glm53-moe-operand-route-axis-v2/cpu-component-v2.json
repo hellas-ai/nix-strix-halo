@@ -1,0 +1,44 @@
+{
+  "actual_writer_fixture": {
+    "groups": 8,
+    "payload_bytes_per_rank": 3564480
+  },
+  "native_gpu_imported_or_executed": false,
+  "negative_controls": [
+    "default_unbound_before_native_import",
+    "candidate_without_global_baseline",
+    "missing_identities",
+    "missing_scope_attestation",
+    "missing_native_environment",
+    "kernel_parameter_change",
+    "actual_changed_kernel_source",
+    "AITER_scope_refusal",
+    "incomplete_actual_capture",
+    "compact_ID_into_original_slot",
+    "wrong_compact_offset",
+    "activation_scale_alias",
+    "activation_scale_unbounded_span",
+    "duplicate_baseline_packet",
+    "nonfinite_baseline_count",
+    "missing_baseline_rank",
+    "any_baseline_bitdiff",
+    "stale_baseline_input_identity"
+  ],
+  "numerical_equivalence": "UNASSESSED",
+  "packets": 192,
+  "per_rank": 48,
+  "plan_sha256": "9064079342ded614b87bbfd4cbd47e2becf0dc0a1d066a5580c3e56b23743c42",
+  "receipt_fixtures": "Ephemeral CPU schema fixtures, not native baseline results or root readbacks",
+  "schema": "GLM53_MOE_OPERAND_ROUTE_AXIS_COMPONENT_CPU_V1",
+  "source_address_proof": "C1/C4 output grids bijective; only two program-ID constants change; decoder AST identical",
+  "source_sha256": {
+    "baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "candidate-kernel.py": "c1345bacc3571e75c53431c1f87af34a992eef5da8ac1f6bcfa8d3341861373c",
+    "component.py": "aa71fb2ed1a1c5d7cc145fc586c64e35b87c98c26e77f3229fb574efdb67ddb3",
+    "native.py": "1cb59daf9b4f1946dece6df07d3edc794213838390545dce38850e8f4e79f50c",
+    "prepare.py": "42f1320b0d42d3c8f9b8567df207c420f856e94b35aab79af9d343b2a2120ed1",
+    "test-component.py": "3320eebea18ce1274350fb38a3890651adcaf8fef4aa5898176d711c3475d8c3"
+  },
+  "status": "PASS_SOURCE_CPU_COMPONENT_PROTOCOL",
+  "working_tensor_upper_bound": 1481113856
+}

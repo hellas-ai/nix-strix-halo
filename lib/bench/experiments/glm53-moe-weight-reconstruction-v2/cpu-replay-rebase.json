@@ -1,0 +1,30 @@
+{
+  "build_receipt_sha256": "57681128f9c3cda58fe3ae47147fa410e21b66a7de8f2e3e08d0ed567d036c32",
+  "capture_source_pin_count": 24,
+  "component_packets_from_temporary_CPU_writer": 192,
+  "component_refusal_controls": 18,
+  "native_gpu_execution_or_capture_identity_attested": false,
+  "receipts": {
+    "glm53-moe-operand-route-axis-v2/cpu-component-v2.json": "53a8b3b8850de70f8602fbba2e491dd8b805d6b52d0299f7b271425edcc7d353",
+    "glm53-moe-operand-route-axis-v2/plan-unbound.json": "9064079342ded614b87bbfd4cbd47e2becf0dc0a1d066a5580c3e56b23743c42",
+    "glm53-moe-route-inventory-v2/cpu-check.json": "d2b52e0c16e0024e3fa1aa58d5749d82dc73edd018a5682664594f8950720d25",
+    "glm53-moe-weight-reconstruction-v2/observer-plan.json": "488c96f64d9dac29e8bf5166e71c50f622d9437087b8b5906eb0475b49603897",
+    "glm53-moe-weight-reconstruction-v2/source-rebase.json": "23d72ca0b9c35c5b3e25d94bdc6dbe426685bb8c04701c6345c56cc0479ae8c4"
+  },
+  "route_inventory_tests": 7,
+  "runtime": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "schema": "GLM53_MOE_V3_REPLAY_REBASE_CPU_SOURCE_V1",
+  "status": "PASS_SOURCE_CPU_REBASE_NATIVE_UNBOUND",
+  "unchanged_bytes": {
+    "glm53-moe-operand-route-axis/baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "glm53-moe-operand-route-axis/candidate-kernel.py": "c1345bacc3571e75c53431c1f87af34a992eef5da8ac1f6bcfa8d3341861373c",
+    "glm53-moe-operand-route-axis/native.py": "1cb59daf9b4f1946dece6df07d3edc794213838390545dce38850e8f4e79f50c",
+    "glm53-moe-operand-route-axis/test-component.py": "3320eebea18ce1274350fb38a3890651adcaf8fef4aa5898176d711c3475d8c3",
+    "glm53-moe-route-inventory/storage-contract.json": "5d438835ca2020f61b7e2b888f6be50b3f997cd1692bdf61c65a95bd01a1e6e1",
+    "glm53-moe-route-inventory/storage-proof.py": "1254e76d432f66e558ac5a94f2ac607438f94687e6b031be752cbf9dc204ec73",
+    "glm53-moe-route-inventory/test.py": "1e9b07a34beaeeddf52a11cf6bb9eaea0cfe8fe85102d6db9659952a17e88dd2",
+    "glm53-moe-weight-reconstruction/reconstruct.py": "96aee633cd92aee148ca48ff91bdf6f59247284c409c42b79e6903d46fe8e2af",
+    "glm53-moe-weight-reconstruction/test-reconstruction.py": "0abece62ee3c7f01133c3b06e242cef52b1666c8d492097624d044b0795d4b6e"
+  },
+  "weight_rebase_tests": 3
+}
