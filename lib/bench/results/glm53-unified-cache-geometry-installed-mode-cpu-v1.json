@@ -1,0 +1,105 @@
+{
+  "GPU_initialized": false,
+  "GPU_qualified": false,
+  "baseline_pins": {
+    "srt/managers/glm53_prefill_geometry_trace.py": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d",
+    "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+    "srt/mem_cache/base_prefix_cache.py": "23576c065e16f806f7df0c1b26af71a543ad186eeea47b4a0c00c4068d3515b0",
+    "srt/mem_cache/common.py": "f19e6a19231e93246abcf0e9adde94e0cda0e68bb03fb91e3891a819d61eeb09",
+    "srt/mem_cache/memory_pool.py": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+    "srt/mem_cache/radix_cache.py": "150818b0a4eaa05171ca2e485698fa455608c13ee6b07f3945ac2095fa294de3",
+    "srt/mem_cache/registry.py": "a7f03456d406529d734ebeded7840b894b58f8eb193c048629f2f0e53b51acba",
+    "srt/mem_cache/unified_cache/components/mamba.py": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+    "srt/mem_cache/unified_radix_cache.py": "92744ae4876479c3bf7838cb6c55888d2416629f9ea1b3b37a8d0c5288a3214b"
+  },
+  "baseline_source": "temporary_reverse_of_installed_candidate",
+  "deployed": false,
+  "input_source": "/tmp/glm53-installed-mode-prebuild-cpu-1tlzw03h/sglang",
+  "installed_binding": {
+    "actual_candidate_method_bodies_executed": true,
+    "pins": {
+      "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+      "srt/managers/glm53_prefill_geometry_trace.py": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d",
+      "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+      "srt/mem_cache/base_prefix_cache.py": "23576c065e16f806f7df0c1b26af71a543ad186eeea47b4a0c00c4068d3515b0",
+      "srt/mem_cache/common.py": "f19e6a19231e93246abcf0e9adde94e0cda0e68bb03fb91e3891a819d61eeb09",
+      "srt/mem_cache/memory_pool.py": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+      "srt/mem_cache/radix_cache.py": "150818b0a4eaa05171ca2e485698fa455608c13ee6b07f3945ac2095fa294de3",
+      "srt/mem_cache/registry.py": "a7f03456d406529d734ebeded7840b894b58f8eb193c048629f2f0e53b51acba",
+      "srt/mem_cache/unified_cache/components/mamba.py": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+      "srt/mem_cache/unified_radix_cache.py": "4f2ea48f6db04b835b3e0994f5f7aebd05d49841cca744a74798d7ea2876fe76",
+      "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5"
+    },
+    "source": "/tmp/glm53-installed-mode-prebuild-cpu-1tlzw03h/sglang",
+    "temporary_tree_contains_only_reconstructed_baseline": true
+  },
+  "numeric_policy_changed": false,
+  "old_bundle_or_run_changed": false,
+  "patch_sha256": "4af18bc8897f26c293dccb548adb4b915feec1392935c6fc41a9d3b09e88fa16",
+  "proposed_pins": {
+    "srt/managers/glm53_prefill_geometry_trace.py": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d",
+    "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+    "srt/mem_cache/base_prefix_cache.py": "23576c065e16f806f7df0c1b26af71a543ad186eeea47b4a0c00c4068d3515b0",
+    "srt/mem_cache/common.py": "f19e6a19231e93246abcf0e9adde94e0cda0e68bb03fb91e3891a819d61eeb09",
+    "srt/mem_cache/memory_pool.py": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+    "srt/mem_cache/radix_cache.py": "150818b0a4eaa05171ca2e485698fa455608c13ee6b07f3945ac2095fa294de3",
+    "srt/mem_cache/registry.py": "a7f03456d406529d734ebeded7840b894b58f8eb193c048629f2f0e53b51acba",
+    "srt/mem_cache/unified_cache/components/mamba.py": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+    "srt/mem_cache/unified_radix_cache.py": "4f2ea48f6db04b835b3e0994f5f7aebd05d49841cca744a74798d7ea2876fe76"
+  },
+  "results": {
+    "declined_insert_and_noninsert_finish": true,
+    "explicit_mode_rejects_baseline_as_installed_and_candidate_as_baseline": true,
+    "factory": "Actual default factory creates unified FULL+MAMBA; constructor/import edges stubbed, nondefault cache flags not observed live.",
+    "negative_donor_assertion_preserved": true,
+    "off_CPU_effects_digest": "bd6761292c5ff318189e200c6d59bd048e83c0c1ba00748c5ab261216bd44f84",
+    "old_failure": "Actual old common/unified/component chain stores/reuses a COW checkpoint but emits no lifecycle; complete310 refuses it.",
+    "positive_finished_and_duplicate_donation": true,
+    "rank_lifecycles": [
+      {
+        "cached_extend_M": 716,
+        "donations": 3,
+        "finished": 2,
+        "internal_non_COW_rematches": 3,
+        "rank": 0
+      },
+      {
+        "cached_extend_M": 716,
+        "donations": 3,
+        "finished": 2,
+        "internal_non_COW_rematches": 3,
+        "rank": 1
+      },
+      {
+        "cached_extend_M": 716,
+        "donations": 3,
+        "finished": 2,
+        "internal_non_COW_rematches": 3,
+        "rank": 2
+      },
+      {
+        "cached_extend_M": 716,
+        "donations": 3,
+        "finished": 2,
+        "internal_non_COW_rematches": 3,
+        "rank": 3
+      }
+    ],
+    "unchanged_AST_after_removing_only_observer_additions": {
+      "calls": 2,
+      "gates": 2,
+      "helper": 1,
+      "imports": 1
+    }
+  },
+  "scope": "Actual method bodies, CPU Torch tensors; tree traversal, allocator/locks, constructor/import edges and state storage are surrogates. No TP collectives, GPU/model or actual fleet cache-class observation.",
+  "source_mode": "installed_candidate_reverse_patch",
+  "status": "PASS_CPU_SOURCE_ENTRYPOINTS_NATIVE_UNTESTED",
+  "test_sha256": "1a747d7360762b940086c88050b63bd66d45d315afa646b2854460328b0cd148",
+  "unchanged_sampler_reference_trace": {
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/managers/glm53_prefill_geometry_trace.py": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5"
+  },
+  "version": 2
+}
