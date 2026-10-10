@@ -58,3 +58,31 @@ performance result is available yet. Its fresh run label is
 `codex-moe-operand-capture-v1`, with a separate outer supervisor namespace and
 `codex-moe-operands-raw-v1` producer directory. The same handle must be polled;
 an observation timeout does not authorize a duplicate launch.
+
+That first actual operand run has now terminated with exit 1. Its independent
+archive is `lib/bench/results/glm53-moe-operand-capture-actual-v1.json`, SHA256
+`cabb348cfec194f57e71296ddafde2e69019c4d39ef204813781de1c9185f169`.
+All ten warmups and four native batches completed with no request or protocol
+errors, but the first rank-0 file fetch failed. The raw namespace and fetched
+snapshot were empty after restoration. No operand dataset was qualified.
+
+Restoration passed independently: all four boot/drop-in identities matched,
+the production health request returned exactly `42` with finish reason `stop`,
+all seven idle counters were integer zero, and all 32 parent children plus the
+one outer child had matching successful cleanup receipts. The outer retained
+its exclusive lease through cleanup, closed it before the observed terminal
+exit and preserved the failed result. Production PIDs changed during restart.
+
+The cause of the missing Writer remains unassigned. The saved environment
+contains the observer plan path. A source/CPU audit of the actual launcher and
+KEEP filter finds no variable-dropping defect; sealed request bindings also
+match the saved responses. Source/CPU success does not attest the actual
+scheduler environment, imported package or callback execution. Those facts
+must be checked directly in a bounded diagnostic before another long capture.
+
+The saved-only route inventory analyzer and a default-refusing native replay
+scaffold are integrated. The inventory passed seven focused root CPU checks.
+The replay scaffold requires all four captured-baseline receipts to pass before
+candidate timing, then repeats every local baseline and candidate comparison.
+Its live capture, scope and native-environment bindings remain unset. Neither
+asset supplies a model speedup or physical DRAM/roofline result.
