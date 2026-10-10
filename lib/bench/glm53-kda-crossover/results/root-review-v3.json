@@ -1,0 +1,173 @@
+{
+  "CPU_tests": {
+    "frozen_helper": 14,
+    "frozen_parent_guardian": 20,
+    "status": "PASS",
+    "template_wrapper": "Three unbound main-parent checksum assertions failed; qualified bound frozen suite separately passed all20",
+    "total": 34
+  },
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-crossover-fixture-v3",
+  "fleet_hardware_exclusive": false,
+  "frozen_source_files": 14,
+  "frozen_sources": {
+    "cpu.json": "61cad081c973c7ec51454bacdd8894ffe422f28e073eed083d93d2dc61a9ffcb",
+    "layer0-A_log.bin": "5b7deba332c238c4157bcb9a103d9abc902b26ceb64cd8bda2af83ca99951832",
+    "layer0-dt_bias.bin": "f36f7882dbf69763853543d0d8d1c2d7a6edde3e39d645b219e97bfed7b9d3b7",
+    "layer0-k_conv1d-weight.bin": "014ef5a3d23456d7c5d7972a8f0be20dbf744d7151edeb811d886e779f6e7268",
+    "layer0-q_conv1d-weight.bin": "2a79a1ad782c5f5545f246057b74122820f4b51e4802d3578d843f4a844c37e8",
+    "layer0-v_conv1d-weight.bin": "3a3eb9688aeb3afc49b28470e216989ff5327780ba79cf77275407623f83160c",
+    "parent-arm.py": "56d82c66fbc8fe946f40d32a44327e9781db62cbe4bd975471919bd540bb5d0d",
+    "plan.json": "0add516b90e2289c55efa46fb477dec25ba6722f54dd483ddf81c62b20223ba7",
+    "remote-guardian.py": "fa0b412eed11e230bc2014120bd7e83a2b0efac436f7951bd2124325353bdbf6",
+    "remote-helper.py": "12e431c8686e3805128f3bcc8c273627130e487f6fc0060942aac06df7fbf8c3",
+    "safe-v4-helper.py": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89",
+    "safe-v4-plan.json": "eefd1de2c761d12a54ec81b7b56840524cdaaa06a724b86c0e3ee7ce2e5f0e44",
+    "test-helper.py": "c12a4515200c1f6703396a873f736768d569450908e3e3da757b3875b9cefc0a",
+    "test-parent-guardian.py": "1b7191611a83528d7a4c530cfcbc335aeb07863b740e91830978b6142b0c3779"
+  },
+  "live_execution": "ROOT_ONLY_AFTER_THIS_REVIEW",
+  "manifest_sha256": "8d2ec7bb60f19947bfc637cf378ff8a3ed4e14592521f2c575fb7d3292adb44e",
+  "model_cause": "UNASSESSED",
+  "model_quality": "UNASSESSED",
+  "numerical_equivalence": "UNASSESSED_NO_TOLERANCE_PASS",
+  "physical_roofline": "UNASSESSED",
+  "planned_run": "codex-kda-crossover-v3",
+  "reviewed_scope": {
+    "CPU_target_outputs_and_states_cloned_before_later_calls": true,
+    "Q_K_V_cloned_each_call": true,
+    "actual_selector_observer_delegates_unchanged": true,
+    "allocator_caps_exclusive_bytes": 1073741824,
+    "default_kernel_bodies_unchanged": true,
+    "existing_EX_proof_retained": true,
+    "extend_calls": 6,
+    "fixture_seconds": 600,
+    "four_identity_and_exact42_checks_retained": true,
+    "generic_steps": 72,
+    "guardian_seconds": 630,
+    "independent_FP64_consumes_original_target_inputs": true,
+    "maximum_packed_tokens": 969,
+    "observer_restored_in_finally": true,
+    "parent_remote_seconds": 660,
+    "preexec_idle_and_owned_cleanup_retained": true,
+    "raw_child_output_hashed_before_persistence": true,
+    "slot_and_layer_canaries": true,
+    "target_tokens": 72,
+    "wrong_slot_control": true
+  },
+  "root_CPU_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-crossover-root-cpu-v3.json",
+    "same_content_as_frozen": true,
+    "sha256": "f6ab3382785e68d4897499952a5c34d044d83069ac4c3dccc8e36739c3be2e93"
+  },
+  "runtime": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+  "runtime_source_pins": {
+    "kernels/ops/attention/fla/chunk_delta_h.py": {
+      "sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd"
+    },
+    "kernels/ops/attention/fla/chunk_intra.py": {
+      "sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e"
+    },
+    "kernels/ops/attention/fla/cumsum.py": {
+      "sha256": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45"
+    },
+    "kernels/ops/attention/fla/fused_norm_gate.py": {
+      "sha256": "ac673c57861ebe80d9d23175648f7aed793563759119ad3b329541f8509bc45c"
+    },
+    "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py": {
+      "sha256": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505"
+    },
+    "kernels/ops/attention/fla/index.py": {
+      "sha256": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e"
+    },
+    "kernels/ops/attention/fla/kda.py": {
+      "sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb"
+    },
+    "kernels/ops/attention/fla/l2norm.py": {
+      "sha256": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6"
+    },
+    "kernels/ops/attention/fla/op.py": {
+      "sha256": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0"
+    },
+    "kernels/ops/attention/fla/utils.py": {
+      "sha256": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8"
+    },
+    "kernels/ops/mamba/causal_conv1d_triton.py": {
+      "sha256": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c"
+    },
+    "srt/arg_groups/glm53_adaptive_prefill.py": {
+      "sha256": "e0fd4c1699509dbf35faea1d6f453a10f515ee3d0fee3cc675fb7cf705209e51"
+    },
+    "srt/arg_groups/prefill_buffer_ceiling.py": {
+      "sha256": "a391bdb6d8367e5a6cde81fe3aa3b5146fc8389c390312d1e14b8c597c8b4d04"
+    },
+    "srt/layers/attention/hybrid_linear_attn_backend.py": {
+      "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13"
+    },
+    "srt/layers/attention/linear/kda_backend.py": {
+      "sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92"
+    },
+    "srt/layers/attention/linear/kernels/kda_triton.py": {
+      "sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+    },
+    "srt/managers/schedule_batch.py": {
+      "sha256": "1dcb045b54f6edbf656c0d940c2d5fba7379496d6fcb65bf66e912b8f9c34879"
+    },
+    "srt/model_executor/forward_batch_info.py": {
+      "sha256": "6da11b9fda45d2589e409de77707562b744be60a6092e5dc05cfd2db7ab41f6d"
+    },
+    "srt/model_loader/weight_utils.py": {
+      "sha256": "5e27c1796854962164b85812b7220b53036bcc110f62e0e81802123b7a1744e3"
+    },
+    "srt/models/glm5_next.py": {
+      "sha256": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c"
+    }
+  },
+  "schema": "GLM53_KDA_CROSSOVER_ROOT_SOURCE_CPU_REVIEW_V3",
+  "status": "SOURCE_AND_CPU_REVIEW_PASS_GPU_NOT_RUN",
+  "trained_parameter_slices": 5,
+  "trained_selected_bytes": 57408,
+  "utc": "2026-10-10T00:13:53.358934+00:00",
+  "wrapper_reuse": {
+    "parent-arm.py": {
+      "added_reviewed": [
+        "failure"
+      ],
+      "changed_reviewed": [
+        "main",
+        "wait_idle"
+      ],
+      "unchanged": [
+        "BoundedLog",
+        "BoundedWriter",
+        "atom",
+        "chat42",
+        "idle",
+        "local_ownership",
+        "lock_attested",
+        "run",
+        "run_owned",
+        "sha",
+        "snapshot"
+      ]
+    },
+    "remote-guardian.py": {
+      "added_reviewed": [
+        "hash_output"
+      ],
+      "changed_reviewed": [
+        "guard",
+        "launch",
+        "main",
+        "process",
+        "signal_exact",
+        "stop_owned"
+      ],
+      "unchanged": [
+        "atom",
+        "cleanup",
+        "enable_subreaper",
+        "scan"
+      ]
+    }
+  }
+}
