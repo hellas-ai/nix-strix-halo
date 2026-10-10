@@ -1,0 +1,68 @@
+{
+  "schema": "GLM53_OMP_STATIC_GRAPH_BASELINE_SOURCE_CPU_V1",
+  "status": "SOURCE_CPU_PASS_NOT_FROZEN_NOT_RUN",
+  "source_sha256": {
+    "lib/bench/glm53-omp-session-graph-arm.py": "e204f33bec39b9602ad214acbd60d0263db9304ec0bd4c415dabd76d4d175323",
+    "lib/bench/glm53-omp-graph-journal.py": "f5acc726533b72d4acf2e991a77d8bbcd53a0af81cadf89da7858145e7d6391e",
+    "lib/bench/test-glm53-omp-session-graph-arm.py": "5f8cc7d5065cba07df3d06bc1fb13cbe8ff7c79f6d57bbc58975477c9f6220c8",
+    "docs/glm53-omp-static-graph-baseline-source.md": "b3361cd52955ce7e3ae562ceddddb4fd2319bcc18ce2e09a8e09deeb07bdf478"
+  },
+  "source_base": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-adaptive-session-arm.py",
+    "sha256": "401c0a2d7c255ccb71b3ce1ee5cad66e393e4f8a656097fa451d4813a96f2c16"
+  },
+  "numerical_arm_bounded_read_pattern_sha256": "95a233b2fc6fb29124df03d47b7a80436e21964ce58eb3c4410579f896dcd20c",
+  "pinned_filter": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/profile_native_remote.py",
+    "sha256": "d61365f1d424817fe1188ac9ca0b16ca70397af05337cf4cd3ac8b1b6204ffbc"
+  },
+  "pinned_summary": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-graph-timing-summary.py",
+    "sha256": "0dcead11e4410b886ae963eb7e0b83ac64dca34a421592558fd60a427a7b772f"
+  },
+  "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "serve": "/nix/store/jf8bjmfcrhx743nf38cphzl0ady67cm7-glm53-serve",
+  "measurement_argv_AST_identical": true,
+  "CPU_tests_passed": 4,
+  "CPU_command": "python3 -B lib/bench/test-glm53-omp-session-graph-arm.py -v",
+  "actual_generated_journal_body_tested": true,
+  "identity_and_subprocess_reads_substituted_in_CPU": true,
+  "graph_records_bound_to": "Per-node scheduler PID/birth/boot and measurement start/end host-submit monotonic bracket",
+  "harvest_before_removal": true,
+  "all_four_harvests_attempted_independently": true,
+  "restoration_independent_of_harvest_failure": true,
+  "readonly_bounds": {
+    "clock_per_node_seconds": 12,
+    "journal_parent_per_node_seconds": 45,
+    "journal_query_seconds": 35,
+    "max_journal_lines": 10000,
+    "max_journal_bytes": 33554432
+  },
+  "flags_disabled": [
+    "SGLANG_GLM53_FORCE_DECODE_REFERENCE",
+    "SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC",
+    "SGLANG_GLM53_PREFILL_GEOMETRY_TRACE",
+    "SGLANG_GLM53_ADAPTIVE_PREFILL"
+  ],
+  "cadence": 4,
+  "decode_graph_buckets": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "rows_expected": 7,
+  "no_live_calls": true,
+  "GPU_initialized": false,
+  "lease_opened": false,
+  "fleet_staging": false,
+  "frozen": false,
+  "deployed": false,
+  "raw_journal_transport_or_persistence": false,
+  "retained_PM4_backend": "UNATTESTED",
+  "kernel_attribution": "UNASSESSED",
+  "model_quality": "UNASSESSED",
+  "adaptive_behavior": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "static_partial_prefix_quality_promotion": false
+}
