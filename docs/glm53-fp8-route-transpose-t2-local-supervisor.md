@@ -11,7 +11,7 @@ The B4 parent may report numerical PASS or FAIL. It must still be `COMPLETE_SERI
   --b4-supervisor-result-sha256 ROOT_SUPPLIED_COMPLETED_SUPERVISOR_SHA256
 ```
 
-Add `--run` only for root's reviewed execution. If the script is copied elsewhere, `--support-source` can name the reviewed `glm53-serial-prefix-v4-supervisor.py`; its source must retain SHA256 `86ffdc25265ca11a71e16f063e76194e42749b0de5961c44a55f9253246daae9`. Default helper lookup uses the adjacent file. No B4 execution function is called; the helper supplies local source checks and exact frozen Owned/ownership/lease primitives.
+Add `--run` only for root's reviewed execution. If the script is copied elsewhere, `--support-source` can name the reviewed `glm53-serial-prefix-v4-supervisor.py`; its source must retain SHA256 `d6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95`, the actual B4 supervisor with composite recovery support. Default helper lookup uses the adjacent file. No B4 execution function is called; the helper supplies local source checks and exact frozen Owned/ownership/lease primitives. The original three-group CPU receipt remains historical; a separate v2 pin receipt checks this sole constant change and import without lease/child access.
 
 The frozen fixture is `G/prefill/codex/fp8-route-transpose-graph-fixture-v1`, manifest `b954155bd0d77764614c968b5d1a0c8ffc1206544d39a10baf0a09370da61e3f`, parent SHA256 `82703f4fc8cd541f39b740bdbddbf5576a303f72209f664d0e3f0e6473c45803`. All 23 listed files and the complete directory closure are checked. The parent invocation is exactly:
 
