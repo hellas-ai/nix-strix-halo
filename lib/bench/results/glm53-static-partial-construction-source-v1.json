@@ -1,0 +1,120 @@
+{
+  "adaptive_off": true,
+  "bounds": {
+    "collection_seconds": 600,
+    "measurement_child_seconds": 900,
+    "parent_outer_seconds": 3000
+  },
+  "collector_adapted_source_sha256": "3ec64beb2929e53ea9a77498a6c9779ffab45933e8c9f263c019946a37d12218",
+  "collector_changes": [
+    "Adopt exact original seal, no NORMAL pass",
+    "Only A/B phases",
+    "Write adopted seal after forced collection"
+  ],
+  "counts": {
+    "generate_HTTP_calls": 20,
+    "hook_records_per_rank": 228,
+    "positive_DECODE_per_rank": 204,
+    "request_rows": 24
+  },
+  "forced_reference_on": true,
+  "full_vector_PASS": false,
+  "geometry_and_depth_diagnostics_off": true,
+  "groups": [
+    [
+      "partial-fresh-a"
+    ],
+    [
+      "partial-filler",
+      "partial-seed"
+    ],
+    [
+      "partial-cached-branch"
+    ],
+    [
+      "partial-aligned-seed1024"
+    ],
+    [
+      "partial-aligned-cached"
+    ]
+  ],
+  "interpretation": "Alignment-only seeding can isolate the packed construction path; no checkpoint/KDA/MoE cause assigned without native observations.",
+  "lease_network_model_GPU_service_actions": false,
+  "local_checks": {
+    "actual_outer_parent_CLI_environment_binding": true,
+    "actual_request_body_seal_cache_binding": true,
+    "count": 2
+  },
+  "numerical_qualification": "UNASSESSED",
+  "original_seal_preserved": true,
+  "original_sealed_ids_sha256": "3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b",
+  "published": {
+    "static-partial-construction-arm-v1.py": "ab181762c0eb6c174259d19399828e9ff47ba81639fd07668b5974a7f8d0ffa0",
+    "static-partial-construction-check-v1.py": "1cf7aa22c498e42aedeb1b8bfb4f0e85c00e521c7d323bdb23aa4b04cbeecaca",
+    "static-partial-construction-supervisor-v1.py": "c03c0cef91095e63cc792fcb614a356c1d3e8d9ca307a525243fe6cfce612557"
+  },
+  "requests": [
+    {
+      "expected_cached_tokens": 0,
+      "label": "partial-fresh-a",
+      "prompt_len": 1277,
+      "sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a"
+    },
+    {
+      "expected_cached_tokens": 0,
+      "label": "partial-filler",
+      "prompt_len": 448,
+      "sha256": "b1c061a769f3a9565cb8f24fad9ebbd3f27f459a8b9c4b8322f088840f439df6"
+    },
+    {
+      "expected_cached_tokens": 0,
+      "label": "partial-seed",
+      "prompt_len": 1600,
+      "sha256": "e6fb4323bfae40f392e6ad0436bb7c1a626957b355e1c8d7adf2748b8bb797df"
+    },
+    {
+      "expected_cached_tokens": 1024,
+      "label": "partial-cached-branch",
+      "prompt_len": 1277,
+      "sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a"
+    },
+    {
+      "expected_cached_tokens": 0,
+      "label": "partial-aligned-seed1024",
+      "prompt_len": 1024,
+      "sha256": "a20175b9ce4a8d3efdc0ee13feddd948d75de638385d83957b41b8a0146ad05a"
+    },
+    {
+      "expected_cached_tokens": 1024,
+      "label": "partial-aligned-cached",
+      "prompt_len": 1277,
+      "sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a"
+    }
+  ],
+  "reused_sources": {
+    "forced_policy": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+    "numerical_helper": "81ceddec875da9b043f1dbd2aa48f0aa72409d9db44f42ea481111cd238584aa",
+    "numerical_parent": "95a233b2fc6fb29124df03d47b7a80436e21964ce58eb3c4410579f896dcd20c",
+    "parser": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a",
+    "session_supervisor": "4981e66a3dc3184a1d9dcf135d58f66a3d90c8b8c399c20fe5e71aaf7a62d7b0"
+  },
+  "source": {
+    "glm53-static-partial-construction-arm.py": "ab181762c0eb6c174259d19399828e9ff47ba81639fd07668b5974a7f8d0ffa0",
+    "glm53-static-partial-construction-check.py": "1cf7aa22c498e42aedeb1b8bfb4f0e85c00e521c7d323bdb23aa4b04cbeecaca",
+    "glm53-static-partial-construction-supervisor.py": "c03c0cef91095e63cc792fcb614a356c1d3e8d9ca307a525243fe6cfce612557",
+    "test-glm53-static-partial-construction-check.py": "1697ed3ad52ade1daecb35a605900b2540ca53a97f730fd1385a3ec02df85c2f"
+  },
+  "source_launcher": "/nix/store/jf8bjmfcrhx743nf38cphzl0ady67cm7-glm53-serve",
+  "source_runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "status": "LOCAL_SOURCE_BINDING_ONLY_NATIVE_UNTESTED",
+  "threshold_policy": {
+    "absolute_cap": 0.02,
+    "absolute_floor": 0.002,
+    "full_vector_metrics": "Diagnostic only; no vector/sampled-law PASS.",
+    "max_formula": "max(.002, 2*control_max_abs + 1e-5)",
+    "mean_cap": 0.005,
+    "mean_floor": 0.0005,
+    "mean_formula": "max(.0005, 2*abs(control_mean_nll) + 1e-5)",
+    "thresholds_widened": false
+  }
+}
