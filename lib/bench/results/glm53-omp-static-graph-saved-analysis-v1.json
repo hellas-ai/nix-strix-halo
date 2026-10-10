@@ -1,0 +1,995 @@
+{
+  "GPU_initialized": false,
+  "completed_samples_total": 228,
+  "independent_medians_match": true,
+  "interpretation": [
+    "C1 medians41.981..42.002ms; C4 medians75.842..75.884ms per rank, separately.",
+    "CPU graph-submit medians0.026..0.083ms; CPU runner medians include load/metadata/end bookkeeping and overlap GPU intervals. Do not add CPU and GPU durations.",
+    "Spans include launch-stream dependencies and TP waits; no subgroup attribution or kernel busy union.",
+    "No per-request RID in graph records; do not infer exact workload phase assignment from context ranges.",
+    "Cold115K TTFT227.424s and eager EXTEND work are outside graph record coverage.",
+    "Configured PM4=1 and runtime cache identity do not attest retained PM4 backend.",
+    "Separate host monotonic clocks and sequential clock reads preclude an atomic cross-rank window or summing ranks.",
+    "Physical DRAM bytes, achieved bandwidth, attained occupancy, model quality and numerical equivalence remain unassessed."
+  ],
+  "live_calls": false,
+  "node_windows": {
+    "strix-1": {
+      "boot_matches_production_before": true,
+      "busy_ring_drops": 0,
+      "collection_delay_steps_range": [
+        2,
+        2
+      ],
+      "earliest_sample_submit_seconds_after_window_start": 230.921182874,
+      "excluded_submit_records": 0,
+      "forward_mode_counts": {
+        "DECODE": 57
+      },
+      "invalid_unknown_other_records": {
+        "invalid_records": 0,
+        "non_timing_lines": 0,
+        "other_target_records": 0,
+        "unknown_field_records": 0
+      },
+      "journal_bytes": 74872,
+      "latest_sample_submit_seconds_before_window_end": 0.805477933,
+      "observed_live_context_length_range": [
+        7598,
+        122560
+      ],
+      "observed_step_gap": 32,
+      "rank": 3,
+      "raw_and_captured_batch_count": {
+        "1": 39,
+        "2": 2,
+        "3": 2,
+        "4": 14
+      },
+      "record_count": 57,
+      "sampled_steps_range": [
+        32,
+        1824
+      ],
+      "scheduler_identity": {
+        "birth": 595068,
+        "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+        "cgroup_sha256": "eb6319a5d4cd7b4d426f7e928b40240b589c01deff78f6e7d9e40442f48bf1e4",
+        "expected_flags_match": true,
+        "pid": 247409,
+        "rank": 3,
+        "runtime_environment_match": true
+      },
+      "window_monotonic_ns": [
+        6127659687176,
+        6512823425844
+      ],
+      "window_realtime_ns": [
+        1791652940385932703,
+        1791653325549671191
+      ],
+      "window_seconds": 385.163738668
+    },
+    "strix-2": {
+      "boot_matches_production_before": true,
+      "busy_ring_drops": 0,
+      "collection_delay_steps_range": [
+        2,
+        2
+      ],
+      "earliest_sample_submit_seconds_after_window_start": 230.5485299,
+      "excluded_submit_records": 0,
+      "forward_mode_counts": {
+        "DECODE": 57
+      },
+      "invalid_unknown_other_records": {
+        "invalid_records": 0,
+        "non_timing_lines": 0,
+        "other_target_records": 0,
+        "unknown_field_records": 0
+      },
+      "journal_bytes": 74884,
+      "latest_sample_submit_seconds_before_window_end": 1.140551436,
+      "observed_live_context_length_range": [
+        7598,
+        122560
+      ],
+      "observed_step_gap": 32,
+      "rank": 2,
+      "raw_and_captured_batch_count": {
+        "1": 39,
+        "2": 2,
+        "3": 2,
+        "4": 14
+      },
+      "record_count": 57,
+      "sampled_steps_range": [
+        32,
+        1824
+      ],
+      "scheduler_identity": {
+        "birth": 434353,
+        "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+        "cgroup_sha256": "eb6319a5d4cd7b4d426f7e928b40240b589c01deff78f6e7d9e40442f48bf1e4",
+        "expected_flags_match": true,
+        "pid": 182589,
+        "rank": 2,
+        "runtime_environment_match": true
+      },
+      "window_monotonic_ns": [
+        4520938459718,
+        4906065447282
+      ],
+      "window_realtime_ns": [
+        1791652940754943864,
+        1791653325881931398
+      ],
+      "window_seconds": 385.126987564
+    },
+    "strix-3": {
+      "boot_matches_production_before": true,
+      "busy_ring_drops": 0,
+      "collection_delay_steps_range": [
+        2,
+        2
+      ],
+      "earliest_sample_submit_seconds_after_window_start": 230.235565686,
+      "excluded_submit_records": 0,
+      "forward_mode_counts": {
+        "DECODE": 57
+      },
+      "invalid_unknown_other_records": {
+        "invalid_records": 0,
+        "non_timing_lines": 0,
+        "other_target_records": 0,
+        "unknown_field_records": 0
+      },
+      "journal_bytes": 74604,
+      "latest_sample_submit_seconds_before_window_end": 1.440889693,
+      "observed_live_context_length_range": [
+        7598,
+        122560
+      ],
+      "observed_step_gap": 32,
+      "rank": 0,
+      "raw_and_captured_batch_count": {
+        "1": 39,
+        "2": 2,
+        "3": 2,
+        "4": 14
+      },
+      "record_count": 57,
+      "sampled_steps_range": [
+        32,
+        1824
+      ],
+      "scheduler_identity": {
+        "birth": 51036,
+        "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+        "cgroup_sha256": "eb6319a5d4cd7b4d426f7e928b40240b589c01deff78f6e7d9e40442f48bf1e4",
+        "expected_flags_match": true,
+        "pid": 17999,
+        "rank": 0,
+        "runtime_environment_match": true
+      },
+      "window_monotonic_ns": [
+        684355505811,
+        1069473180931
+      ],
+      "window_realtime_ns": [
+        1791652941066702991,
+        1791653326184378051
+      ],
+      "window_seconds": 385.11767512
+    },
+    "strix-4": {
+      "boot_matches_production_before": true,
+      "busy_ring_drops": 0,
+      "collection_delay_steps_range": [
+        2,
+        2
+      ],
+      "earliest_sample_submit_seconds_after_window_start": 229.901285377,
+      "excluded_submit_records": 0,
+      "forward_mode_counts": {
+        "DECODE": 57
+      },
+      "invalid_unknown_other_records": {
+        "invalid_records": 0,
+        "non_timing_lines": 0,
+        "other_target_records": 0,
+        "unknown_field_records": 0
+      },
+      "journal_bytes": 74885,
+      "latest_sample_submit_seconds_before_window_end": 1.755213572,
+      "observed_live_context_length_range": [
+        7598,
+        122560
+      ],
+      "observed_step_gap": 32,
+      "rank": 1,
+      "raw_and_captured_batch_count": {
+        "1": 39,
+        "2": 2,
+        "3": 2,
+        "4": 14
+      },
+      "record_count": 57,
+      "sampled_steps_range": [
+        32,
+        1824
+      ],
+      "scheduler_identity": {
+        "birth": 595876,
+        "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+        "cgroup_sha256": "eb6319a5d4cd7b4d426f7e928b40240b589c01deff78f6e7d9e40442f48bf1e4",
+        "expected_flags_match": true,
+        "pid": 254975,
+        "rank": 1,
+        "runtime_environment_match": true
+      },
+      "window_monotonic_ns": [
+        6133483611312,
+        6518578387556
+      ],
+      "window_realtime_ns": [
+        1791652941402404004,
+        1791653326497180079
+      ],
+      "window_seconds": 385.094776244
+    }
+  },
+  "per_rank_groups": [
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 1,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        115073,
+        122560
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 43.56283187866211,
+        "median": 42.00151062011719,
+        "min": 40.82255554199219,
+        "p95": 43.33489418029785
+      },
+      "host_graph_submit_ms": {
+        "max": 0.056959,
+        "median": 0.035079,
+        "min": 0.03317,
+        "p95": 0.050659
+      },
+      "host_runner_submit_ms": {
+        "max": 0.736486,
+        "median": 0.686307,
+        "min": 0.646589,
+        "p95": 0.7276528999999999
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 122560,
+        "all_live_rows_min": 115073
+      },
+      "ragged_verify": false,
+      "rank": 0,
+      "raw_batch_size": 1,
+      "samples": 39,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 2,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        117986,
+        118530
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 52.89111328125,
+        "median": 52.59463691711426,
+        "min": 52.298160552978516,
+        "p95": 52.86146564483643
+      },
+      "host_graph_submit_ms": {
+        "max": 0.045549,
+        "median": 0.0398595,
+        "min": 0.03417,
+        "p95": 0.04498005
+      },
+      "host_runner_submit_ms": {
+        "max": 0.677074,
+        "median": 0.6740155,
+        "min": 0.670957,
+        "p95": 0.67676815
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118530,
+        "all_live_rows_min": 7598
+      },
+      "ragged_verify": false,
+      "rank": 0,
+      "raw_batch_size": 2,
+      "samples": 2,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 3,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        118018,
+        118498
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 64.61658477783203,
+        "median": 64.42035293579102,
+        "min": 64.22412109375,
+        "p95": 64.59696159362792
+      },
+      "host_graph_submit_ms": {
+        "max": 0.045259,
+        "median": 0.045004,
+        "min": 0.044749,
+        "p95": 0.0452335
+      },
+      "host_runner_submit_ms": {
+        "max": 0.731604,
+        "median": 0.7132054999999999,
+        "min": 0.694807,
+        "p95": 0.7297641500000001
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118498,
+        "all_live_rows_min": 7598
+      },
+      "ragged_verify": false,
+      "rank": 0,
+      "raw_batch_size": 3,
+      "samples": 2,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 4,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        118050,
+        118466
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 76.37040710449219,
+        "median": 75.88263702392578,
+        "min": 74.94035339355469,
+        "p95": 76.32521476745606
+      },
+      "host_graph_submit_ms": {
+        "max": 0.064518,
+        "median": 0.0369695,
+        "min": 0.034229,
+        "p95": 0.05612715
+      },
+      "host_runner_submit_ms": {
+        "max": 0.721535,
+        "median": 0.675191,
+        "min": 0.629528,
+        "p95": 0.69643915
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118466,
+        "all_live_rows_min": 7602
+      },
+      "ragged_verify": false,
+      "rank": 0,
+      "raw_batch_size": 4,
+      "samples": 14,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 1,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        115073,
+        122560
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 43.551605224609375,
+        "median": 41.99137496948242,
+        "min": 40.81181716918945,
+        "p95": 43.317162704467776
+      },
+      "host_graph_submit_ms": {
+        "max": 0.055977,
+        "median": 0.034639,
+        "min": 0.031628,
+        "p95": 0.050791
+      },
+      "host_runner_submit_ms": {
+        "max": 0.960506,
+        "median": 0.666529,
+        "min": 0.632211,
+        "p95": 0.7865226000000002
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 122560,
+        "all_live_rows_min": 115073
+      },
+      "ragged_verify": false,
+      "rank": 1,
+      "raw_batch_size": 1,
+      "samples": 39,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 2,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        117986,
+        118530
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 52.887508392333984,
+        "median": 52.591182708740234,
+        "min": 52.294857025146484,
+        "p95": 52.85787582397461
+      },
+      "host_graph_submit_ms": {
+        "max": 0.050538,
+        "median": 0.041858,
+        "min": 0.033178,
+        "p95": 0.04967
+      },
+      "host_runner_submit_ms": {
+        "max": 0.734338,
+        "median": 0.696508,
+        "min": 0.658678,
+        "p95": 0.7305550000000001
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118530,
+        "all_live_rows_min": 7598
+      },
+      "ragged_verify": false,
+      "rank": 1,
+      "raw_batch_size": 2,
+      "samples": 2,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 3,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        118018,
+        118498
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 64.62091827392578,
+        "median": 64.42201232910156,
+        "min": 64.22310638427734,
+        "p95": 64.60102767944336
+      },
+      "host_graph_submit_ms": {
+        "max": 0.047739,
+        "median": 0.0468385,
+        "min": 0.045938,
+        "p95": 0.047648949999999995
+      },
+      "host_runner_submit_ms": {
+        "max": 0.737527,
+        "median": 0.7116070000000001,
+        "min": 0.685687,
+        "p95": 0.734935
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118498,
+        "all_live_rows_min": 7598
+      },
+      "ragged_verify": false,
+      "rank": 1,
+      "raw_batch_size": 3,
+      "samples": 2,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 4,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        118050,
+        118466
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 76.3689193725586,
+        "median": 75.88218688964844,
+        "min": 74.91496276855469,
+        "p95": 76.30769920349121
+      },
+      "host_graph_submit_ms": {
+        "max": 0.056328,
+        "median": 0.0501575,
+        "min": 0.039428,
+        "p95": 0.0560745
+      },
+      "host_runner_submit_ms": {
+        "max": 0.794852,
+        "median": 0.7232955000000001,
+        "min": 0.671188,
+        "p95": 0.77628865
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118466,
+        "all_live_rows_min": 7602
+      },
+      "ragged_verify": false,
+      "rank": 1,
+      "raw_batch_size": 4,
+      "samples": 14,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 1,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        115073,
+        122560
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 43.55359649658203,
+        "median": 41.998069763183594,
+        "min": 40.81478500366211,
+        "p95": 43.32415962219238
+      },
+      "host_graph_submit_ms": {
+        "max": 0.112156,
+        "median": 0.026739,
+        "min": 0.020708,
+        "p95": 0.031229
+      },
+      "host_runner_submit_ms": {
+        "max": 0.937814,
+        "median": 0.432124,
+        "min": 0.403631,
+        "p95": 0.5152514
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 122560,
+        "all_live_rows_min": 115073
+      },
+      "ragged_verify": false,
+      "rank": 2,
+      "raw_batch_size": 1,
+      "samples": 39,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 2,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        117986,
+        118530
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 52.88944625854492,
+        "median": 52.58804893493652,
+        "min": 52.286651611328125,
+        "p95": 52.859306526184085
+      },
+      "host_graph_submit_ms": {
+        "max": 0.030707,
+        "median": 0.027947,
+        "min": 0.025187,
+        "p95": 0.030431
+      },
+      "host_runner_submit_ms": {
+        "max": 0.52826,
+        "median": 0.48724,
+        "min": 0.44622,
+        "p95": 0.5241579999999999
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118530,
+        "all_live_rows_min": 7598
+      },
+      "ragged_verify": false,
+      "rank": 2,
+      "raw_batch_size": 2,
+      "samples": 2,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 3,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        118018,
+        118498
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 64.6015396118164,
+        "median": 64.40335845947266,
+        "min": 64.2051773071289,
+        "p95": 64.58172149658203
+      },
+      "host_graph_submit_ms": {
+        "max": 0.030025,
+        "median": 0.0264485,
+        "min": 0.022872,
+        "p95": 0.02966735
+      },
+      "host_runner_submit_ms": {
+        "max": 0.484169,
+        "median": 0.4773765,
+        "min": 0.470584,
+        "p95": 0.48348975
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118498,
+        "all_live_rows_min": 7598
+      },
+      "ragged_verify": false,
+      "rank": 2,
+      "raw_batch_size": 3,
+      "samples": 2,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 4,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        118050,
+        118466
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 76.38102722167969,
+        "median": 75.88422012329102,
+        "min": 74.94430541992188,
+        "p95": 76.31688117980957
+      },
+      "host_graph_submit_ms": {
+        "max": 0.030115,
+        "median": 0.0263935,
+        "min": 0.02171,
+        "p95": 0.030102
+      },
+      "host_runner_submit_ms": {
+        "max": 0.480052,
+        "median": 0.44935,
+        "min": 0.425421,
+        "p95": 0.4737483
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118466,
+        "all_live_rows_min": 7602
+      },
+      "ragged_verify": false,
+      "rank": 2,
+      "raw_batch_size": 4,
+      "samples": 14,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 1,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        115073,
+        122560
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 43.5223388671875,
+        "median": 41.98102569580078,
+        "min": 40.788818359375,
+        "p95": 43.30277519226074
+      },
+      "host_graph_submit_ms": {
+        "max": 0.076251,
+        "median": 0.028182,
+        "min": 0.023633,
+        "p95": 0.038149200000000036
+      },
+      "host_runner_submit_ms": {
+        "max": 1.402448,
+        "median": 0.524578,
+        "min": 0.481268,
+        "p95": 0.6663423000000006
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 122560,
+        "all_live_rows_min": 115073
+      },
+      "ragged_verify": false,
+      "rank": 3,
+      "raw_batch_size": 1,
+      "samples": 39,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 2,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        117986,
+        118530
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 52.861351013183594,
+        "median": 52.55389595031738,
+        "min": 52.24644088745117,
+        "p95": 52.83060550689697
+      },
+      "host_graph_submit_ms": {
+        "max": 0.103679,
+        "median": 0.0662705,
+        "min": 0.028862,
+        "p95": 0.09993814999999999
+      },
+      "host_runner_submit_ms": {
+        "max": 1.495004,
+        "median": 1.054993,
+        "min": 0.614982,
+        "p95": 1.4510029
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118530,
+        "all_live_rows_min": 7598
+      },
+      "ragged_verify": false,
+      "rank": 3,
+      "raw_batch_size": 2,
+      "samples": 2,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 3,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        118018,
+        118498
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 64.59501647949219,
+        "median": 64.36675643920898,
+        "min": 64.13849639892578,
+        "p95": 64.57219047546387
+      },
+      "host_graph_submit_ms": {
+        "max": 0.086558,
+        "median": 0.0828965,
+        "min": 0.079235,
+        "p95": 0.08619185
+      },
+      "host_runner_submit_ms": {
+        "max": 1.389352,
+        "median": 1.3684954999999999,
+        "min": 1.347639,
+        "p95": 1.38726635
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118498,
+        "all_live_rows_min": 7598
+      },
+      "ragged_verify": false,
+      "rank": 3,
+      "raw_batch_size": 3,
+      "samples": 2,
+      "worker": "target"
+    },
+    {
+      "attention_variant": "sparse",
+      "captured_key_size": 4,
+      "captured_tokens_per_request": 1,
+      "context_band": "64K..128K",
+      "context_max_range": [
+        118050,
+        118466
+      ],
+      "forward_mode": "DECODE",
+      "gpu_graph_span_ms": {
+        "max": 76.30941009521484,
+        "median": 75.84173202514648,
+        "min": 74.92794036865234,
+        "p95": 76.283642578125
+      },
+      "host_graph_submit_ms": {
+        "max": 0.098469,
+        "median": 0.08083299999999999,
+        "min": 0.070459,
+        "p95": 0.09577995
+      },
+      "host_runner_submit_ms": {
+        "max": 1.541631,
+        "median": 1.3607710000000002,
+        "min": 1.331608,
+        "p95": 1.4499381
+      },
+      "per_request_context_length_ranges": {
+        "all_live_rows_max": 118466,
+        "all_live_rows_min": 7602
+      },
+      "ragged_verify": false,
+      "rank": 3,
+      "raw_batch_size": 4,
+      "samples": 14,
+      "worker": "target"
+    }
+  ],
+  "restoration_qualification": "NOT_AUDITED_IN_THIS_MEASUREMENT_ANALYSIS",
+  "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2",
+  "sampling": {
+    "all_emitted_sampled_steps_32_to_1824_present_per_rank": true,
+    "configured_every": 32,
+    "configured_ring_slots": 8,
+    "context_policy": "Each sample contains exactly one context>64K; additional live rows are contexts<=16K. C4 is one long plus three short histories, not four equal14K histories. No request RID attribution is claimed.",
+    "every_invocation_coverage": false,
+    "no_EXTEND_graph_samples": true,
+    "pending_idle_samples_drained": false
+  },
+  "saved_file_pins": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/before.json": "3bab6ca9a6d809648b73aee89f96a3ca0ab90ceb87e6afde19d7e97474141c7d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/expected-env.json": "542cbe4a8ee01737c9b0402de353eecbd995a6e6935abc40d0d8543e4175c618",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-harvest.json": "b1205f71f3f045af592c60a9b8ddafef388205274024819ebd188000af7180fb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-timing-summary.json": "4334e2bd8aa4769b918ebc40b168dc0b06afc3417eb31204d9eabe1b6399e04d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-end-strix-1.json": "2d1f966ba29a763ad217b796d843860b37c6605fe76d3d96cead5af5406fcf88",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-end-strix-2.json": "5f7a68b7e33d64960201c8f9dbcc89e6c3c0e7cf50517f7fc7c707b96124209b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-end-strix-3.json": "06b1168767a4a03843cc1ab63073a64b9839fef8b22273240ab1423a79948304",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-end-strix-4.json": "9503f4bd828129db4dfd4f922b39b882a99b960706efee2c23a1b261068cdb5d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-end.json": "e4e451b1d36343279021a3efc8a6733578fc791dec67658e3f6e4d3259403cb9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-start-strix-1.json": "7efa915ade04deec3c191d5d9241d31b83882945f8cdadc64e324c62abc22a37",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-start-strix-2.json": "da33af783a0b092f5f67eca60d1d90c9d45e6e6625f7597c63f2a5c0ac1a7c09",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-start-strix-3.json": "5216594894274a4a9f335693c5f96232980236443fea9c58c6d1773048c54828",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-start-strix-4.json": "feb0339f0ea959804329cb7d2392f6129f38e0e6ce87255f10b171e3a921b07f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/graph-window-start.json": "8d9e0fbec16c0e8464481562d9725f47e3110d0f42c008b375bb7d4f7e526eda",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/session-long.json": "56fb701b9e12d4408de96517a41ae7307cb3c250a6feb61a4783d73a7d9ac0fd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/strix-1-graph-DECODE.jsonl": "54cf114bbef95fba41e401c1f4db5bccc6a868ff80f94c22df40c37b8df72100",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/strix-1-graph-timing.json": "f9b003adfbcc5918d8a62954b8d840e9cda05ceb57dcc9146ec195072ad3daa9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/strix-2-graph-DECODE.jsonl": "dee0ea3beabfe7833ae503fd3b3b87db03bfc531faf2e70224f8381a544d9c49",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/strix-2-graph-timing.json": "34b58660131b13f7c0f97a85e871c7817b9b8076bda4ef3f61eb07586317ff06",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/strix-3-graph-DECODE.jsonl": "fb5d8c644fbfeae6689aed2d4731460937304c67e8e07d2faea37a440fbb72ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/strix-3-graph-timing.json": "aa8fcf353fdccc8d78c871d936d16be37d8f4d3107695f8f35adf1e67fdc7f92",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/strix-4-graph-DECODE.jsonl": "05628365ac6a04b9a1e9d70cdf3c77e52323cc92af874c63951e58bd6ed60cb9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/strix-4-graph-timing.json": "7791c8ab070ac9bc3f07a0ccd7913f7d8b6d90f12bd4906262036e74e8b5d267"
+  },
+  "schema": "GLM53_OMP_STATIC_GRAPH_SAVED_ANALYSIS_V1",
+  "source_fixture_manifest": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/manifest.json",
+    "sha256": "77cd6ce3844f517f40953a18511c93edf85dbcdade140d757f534df8afed14c3"
+  },
+  "sources": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/glm53-graph-timing-summary.py": "0dcead11e4410b886ae963eb7e0b83ac64dca34a421592558fd60a427a7b772f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/glm53-omp-graph-journal.py": "e01512e8ffcecd079323cab5c42ade3da38eed63debaae46c499353d25d7a5b3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/numeric-graph-filter.py": "d61365f1d424817fe1188ac9ca0b16ca70397af05337cf4cd3ac8b1b6204ffbc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/parent-arm.py": "0f8e5ebaf6c7a2ca33287a909f744fc764fc5bd8487e6fea6b172218a6e2398c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/plan.json": "cc7e93e57bf5af4b9014994bd9af5c005e961af2f12dcc44feb6ebc04c8c6c53"
+  },
+  "status": "SAVED_MEASUREMENT_WINDOWS_VALID_RESTORATION_OUTSIDE_SCOPE",
+  "summary_reproduced_exact": true,
+  "workload_rows": [
+    {
+      "decode_tok_s": 24.105785123159848,
+      "finish_reason": "tool_calls",
+      "label": "r0-main-t0",
+      "ok": true,
+      "ttft_s": 227.424463262083,
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 115002,
+        "total_tokens": 115015
+      },
+      "wall_s": 227.7563948240131
+    },
+    {
+      "decode_tok_s": 23.82273995164597,
+      "finish_reason": "stop",
+      "label": "r0-main-t1",
+      "ok": true,
+      "ttft_s": 1.5127288501244038,
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 115062,
+        "total_tokens": 115098
+      },
+      "wall_s": 2.9819465870968997
+    },
+    {
+      "decode_tok_s": 9.561826250057726,
+      "finish_reason": "stop",
+      "label": "r0-main-t2",
+      "ok": true,
+      "ttft_s": 10.366920466069132,
+      "usage": {
+        "completion_tokens": 859,
+        "prompt_tokens": 117947,
+        "total_tokens": 118806
+      },
+      "wall_s": 100.098848041147
+    },
+    {
+      "decode_tok_s": 8.189256563082496,
+      "finish_reason": "length",
+      "label": "r0-agent0",
+      "ok": true,
+      "ttft_s": 22.477934133959934,
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 7587,
+        "total_tokens": 8099
+      },
+      "wall_s": 84.87686499091797
+    },
+    {
+      "decode_tok_s": 10.267307736933576,
+      "finish_reason": "length",
+      "label": "r0-agent1",
+      "ok": true,
+      "ttft_s": 36.807178088929504,
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 7587,
+        "total_tokens": 8099
+      },
+      "wall_s": 86.47955661499873
+    },
+    {
+      "decode_tok_s": 13.30662059508057,
+      "finish_reason": "length",
+      "label": "r0-agent2",
+      "ok": true,
+      "ttft_s": 49.09209282207303,
+      "usage": {
+        "completion_tokens": 512,
+        "prompt_tokens": 7587,
+        "total_tokens": 8099
+      },
+      "wall_s": 87.49417714797892
+    },
+    {
+      "decode_tok_s": 21.760386598197478,
+      "finish_reason": "stop",
+      "label": "r0-main-t3",
+      "ok": true,
+      "ttft_s": 10.562631389126182,
+      "usage": {
+        "completion_tokens": 917,
+        "prompt_tokens": 121652,
+        "total_tokens": 122569
+      },
+      "wall_s": 52.65758134704083
+    }
+  ]
+}
