@@ -1,0 +1,235 @@
+{
+  "GPU_fleet_library_load_ioctl_profiler_or_PMC_actions": false,
+  "HIP_event_source_role": "Runtime correlated agent-to-system conversion, with CPU timestamp fallback when hardware timestamp zero",
+  "conclusion": "Documented timer domain is correct; nominal division and runtime-correlated event conversion differ. Actual initiating cause and converted endpoint qualification remain unassessed.",
+  "correct_counter_attribute_pair": true,
+  "device_ELF": {
+    "gfx1151_realtime_opcode": "BE864D83",
+    "occurrences": 1,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-offline-build-v1/phase-clock.so.0.hipv4-amdgcn-amd-amdhsa--gfx1151",
+    "sha256": "8f4c77d1cc293dd6319728750a79dc756c12e179d9734abd9dab3fe036aaf122"
+  },
+  "failed_calibration_preserved": true,
+  "inputs": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-phase-clock-calibration-v1/elf-inspection.json": "c52a0e138777caa32387700eb20e2b46544883e0e107e387d25dba03f6f8fecb",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-phase-clock-v1/glm53_phase_clock.hip.cpp": "62a79d6c8ab3197fe6dcb60bf705c6d703a0250d595dbf4dd3504f326c5716ab",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-phase-clock-calibration-failed-v2.json": "d01d4b0cfb135314f0a9a1d2e21e3adff4653749f3ac05b3703085cca0f881b6",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-phase-clock-rate-diagnostic-actual-v1.json": "c30024a1314f1b7cf181309ed3b7d21e3f0ed6fdb0ebc1f9a3c70095b1bfc05a"
+  },
+  "loaded_HSA_identity": "UNASSESSED_IN_SAVED_RUN",
+  "observed_nominal_khz": 99810,
+  "prospective_conversion": {
+    "api": "hsa_amd_profiling_convert_tick_to_system_domain",
+    "exact_same_agent_and_HSA_identity_required": true,
+    "formula": "(system_end-system_start)*1e6/system_frequency_hz",
+    "frequency_query": "HSA_SYSTEM_INFO_TIMESTAMP_FREQUENCY",
+    "implemented_or_executed": false,
+    "may_query_driver_clock_counters": true,
+    "order": [
+      "end",
+      "start"
+    ]
+  },
+  "query_role": "Cached nominal driver real-time frequency; no shader-clock mismatch",
+  "saved_fitted_khz_diagnostic_only": 100001.48592430264,
+  "schema": "GLM53_PHASE_CLOCK_DOMAIN_SOURCE_REVIEW_V1",
+  "source_to_loaded_stock_ELF_correspondence": "UNASSESSED",
+  "sources": [
+    {
+      "line_spans": [
+        [
+          638,
+          647
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/hipamd/include/hip/amd_detail/amd_device_functions.h",
+      "role": "device steady counter",
+      "sha256": "e2afec071ba4ec893bbd3aaf5489de219105c9a8f745aee8e2000ae0a9d9db58"
+    },
+    {
+      "line_spans": [
+        [
+          1112,
+          1124
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/compiler/amd-llvm/llvm/lib/Target/AMDGPU/SMInstructions.td",
+      "role": "gfx11 lowering",
+      "sha256": "7aa3dff8ce4bad0577fa16050308da9e2b5eab9931ac7b99916fe37122714bca"
+    },
+    {
+      "line_spans": [
+        [
+          222,
+          227
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/hipamd/src/hip_device_runtime.cpp",
+      "role": "HIP attribute",
+      "sha256": "d6549af74f914f2fa45f7269d26dc7b3a1b6dba05a12f8a228af7e2d936c7465"
+    },
+    {
+      "line_spans": [
+        [
+          1162,
+          1169
+        ],
+        [
+          3231,
+          3240
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/rocclr/device/rocm/rocdevice.cpp",
+      "role": "CLR nominal rate",
+      "sha256": "fba3bbc350cd038592d02351b9844b570ac8e8755afcce481e23ff0d34599420"
+    },
+    {
+      "line_spans": [
+        [
+          727,
+          728
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/inc/amd_gpu_agent.h",
+      "role": "HSA nominal field",
+      "sha256": "f3903dc05e3f2312241d3c29f3283380c108d8ac0ff49c7f1236beb358f0f66a"
+    },
+    {
+      "line_spans": [
+        [
+          249,
+          260
+        ],
+        [
+          2544,
+          2546
+        ],
+        [
+          3116,
+          3132
+        ],
+        [
+          3151,
+          3206
+        ],
+        [
+          3246,
+          3249
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/amd_gpu_agent.cpp",
+      "role": "ROCr cached rate and runtime conversion",
+      "sha256": "99f3a7f50a4d25044cc1dbfffd72b4a76806f183fd61ecd4208ee1817b88e9c7"
+    },
+    {
+      "line_spans": [
+        [
+          1099,
+          1099
+        ],
+        [
+          2700,
+          2711
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/libhsakmt/src/topology.c",
+      "role": "driver-reported nominal rate",
+      "sha256": "04de124aac580871b03808c7837192ce88656858ae93a3b32926e754afea2b4a"
+    },
+    {
+      "line_spans": [
+        [
+          83,
+          127
+        ],
+        [
+          139,
+          151
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/hipamd/src/hip_event.cpp",
+      "role": "HIP event conversion and fallback",
+      "sha256": "7833be9f60643c12d4f00982202b8c51c9d8ebada00f9d1f9c63f10ec123d7e6"
+    },
+    {
+      "line_spans": [
+        [
+          90,
+          98
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/rocclr/device/rocm/rocvirtual.hpp",
+      "role": "dispatch conversion helper",
+      "sha256": "0fb12a3379f8946bb9c832113327ab9b2eddfc1c3f7d07f0dc9084f0ec3128ff"
+    },
+    {
+      "line_spans": [
+        [
+          332,
+          348
+        ],
+        [
+          428,
+          434
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/clr/rocclr/device/rocm/rocvirtual.cpp",
+      "role": "ordinary profiling path",
+      "sha256": "007ee011b2c1a58d705657513eb148d20fae826e07287175fcc0fcbff4fe440d"
+    },
+    {
+      "line_spans": [
+        [
+          838,
+          843
+        ],
+        [
+          1302,
+          1326
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa_ext_amd.h",
+      "role": "public conversion contract",
+      "sha256": "040e2cbb818501f46ff734971f6f333723f1a6100127813189211cf9259615bb"
+    },
+    {
+      "line_spans": [
+        [
+          899,
+          924
+        ],
+        [
+          958,
+          979
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/runtime/hsa_ext_amd.cpp",
+      "role": "public conversion implementation",
+      "sha256": "e50f3c09c697e261d6f2ff260fb6c87a9d862cdbd1add587815e40eddb83621d"
+    },
+    {
+      "line_spans": [
+        [
+          465,
+          473
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/inc/hsa.h",
+      "role": "system clock frequency",
+      "sha256": "e459c09eebf5cb3e3841c0da3c856c332bd837d80958373cda0d095feca68d11"
+    },
+    {
+      "line_spans": [
+        [
+          917,
+          922
+        ]
+      ],
+      "path": "/nix/store/0np9lcys4xdsbnr1cnan0xwjjjz13cfg-therock-rocm-source-gfx1151-full-16adc4d875fd/rocm-systems/projects/rocr-runtime/runtime/hsa-runtime/core/driver/kfd/amd_kfd_driver.cpp",
+      "role": "KFD correlated clock query",
+      "sha256": "a750c14b2dd4ce9b964ec7df1408bc8ce8dae5c06189c89b394b81df170cf088"
+    }
+  ],
+  "status": "SOURCE_REVIEW_ONLY_NOT_CLOCK_CALIBRATION",
+  "use_fit_as_correction": false
+}
