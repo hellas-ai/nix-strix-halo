@@ -431,3 +431,23 @@ The preserved archive is
 `b9f3dcf98212c6367d5cf988047e241c0986cb1190d8d6a48b1eeb8b9feafb5a`.
 A fresh default-off writer fix must distinguish present empty metadata from
 absent tensors while preserving row, dtype, device and payload bounds.
+
+The v4 producer/reader represents present empty integer or boolean metadata
+separately from absent `None`. Empty fields retain dtype, original shape/stride,
+zero selected shape product, an empty-payload hash and `empty=true`. Zero-byte
+metadata packets leave offsets and transfer counters unchanged and perform no
+concatenation or D2H copy. Empty sampled activations and empty floating-point
+fields remain invalid. Positive payloads retain their byte and finite checks;
+the new reader preserves required-field, semantic-ID and coverage checks.
+
+The installed v3 trace proves the writer rejected an empty tensor, but does
+not retain its field name. Actual installed `ForwardMetadata` and aligned
+tracking-index construction demonstrate legitimate empty intermediate-state
+selectors; this is a source possibility, not attribution of the failed field.
+Three focused CPU groups reproduce the old rejection and check the actual
+constructor/methods, mixed offsets, absent/empty distinction, no-copy zero
+packets and rejection controls. The existing patch/source contract check also
+passes. Pins and scope are recorded in
+`lib/bench/results/glm53-layer-input-capture-empty-cpu-v4.json`. Fresh
+`capture-plan-v4.json`, `capture-v4.patch` and reader-v4 leave historical
+artifacts intact; native capture and numerical equivalence remain pending.

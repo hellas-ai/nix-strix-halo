@@ -178,17 +178,22 @@ class Writer:
                 else:
                     assert tensor.numel() <= 64, 'Metadata tensor unexpectedly large'
                 value = tensor.detach().contiguous().reshape(-1).view(torch.uint8)
-                assert value.numel() > 0
+                assert value.numel() > 0 or (sample is None and tensor.dtype in
+                    (torch.int32, torch.int64, torch.bool)), 'Empty field must be integer or boolean metadata'
                 descriptions.append(dict(name=name, sample=sample, dtype=str(tensor.dtype),
                     original_shape=shape, original_stride=stride, selected_shape=list(tensor.shape),
                     packet_byte_offset=sum(v.numel() for v in chunks), bytes=value.numel()))
-                chunks.append(value)
-        assert chunks
+                if value.numel() == 0:
+                    descriptions[-1]['empty'] = True
+                else:
+                    chunks.append(value)
+        assert descriptions
         size = sum(v.numel() for v in chunks)
-        assert size <= MAX_PACKET_BYTES and self.bytes+size <= MAX_BYTES and self.transfers < MAX_TRANSFERS
+        assert row_axis is None or size > 0
+        assert size <= MAX_PACKET_BYTES and self.bytes+size <= MAX_BYTES and self.transfers+(size > 0) <= MAX_TRANSFERS
         # uint8 concatenation preserves every dtype's bits; the immediate blocking
         # copy precedes future inplace writes on this consuming forward stream.
-        raw = torch.cat(chunks).cpu().numpy().tobytes()
+        raw = torch.cat(chunks).cpu().numpy().tobytes() if size else b''
         assert len(raw) == size
         for description in descriptions:
             if description.get('absent'):
@@ -211,9 +216,10 @@ class Writer:
                 assert actual == expected, 'GPU semantic row differs from the sealed CPU identity'
                 description['actual'] = actual
         offset = self.bytes; self.raw.write(raw); self.raw.flush()
-        self.bytes += size; self.transfers += 1
+        self.bytes += size; self.transfers += size > 0
         self.emit(dict(kind=kind, rank=self.rank, layer=layer, offset=offset, bytes=size,
             sha256=hashlib.sha256(raw).hexdigest(), transfer=self.transfers,
+            blocking_transfer=size > 0,
             context={k:packet[k] for k in ('mode', 'batch_size', 'logical_tokens', 'physical_tokens', 'peers')},
             backend_host_flags=packet.get('backend_host_flags'), fields=descriptions))
         if not self.complete and self.required <= self.seen:

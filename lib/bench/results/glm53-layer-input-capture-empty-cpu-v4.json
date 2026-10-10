@@ -1,0 +1,114 @@
+{
+  "GPU_initialization": false,
+  "actual_failure_field": "NOT_RETAINED; possible source empties are not attributed as the observed field.",
+  "capture_limits_unchanged": {
+    "blocking_transfers": 4096,
+    "packet_bytes": 262144,
+    "payload_bytes": 67108864,
+    "required_fields": 3536
+  },
+  "cpu_commands": [
+    "python3 -B lib/bench/test-glm53-layer-input-capture-empty-v4.py",
+    "Actual existing CaptureContracts.test_exact_requests_source_additions_and_patch_application only: PASS, zero-fuzz application and source/request contracts."
+  ],
+  "cpu_protocol_scope": "stdlib list/struct tensor protocol; advertised CUDA device is a CPU fake. No Torch/Triton import or native kernels.",
+  "extra_request_metadata_pin_count": 1,
+  "extra_topology_pin_count": 2,
+  "failure_field_or_model_cause": "UNASSIGNED",
+  "fleet_or_build_actions": false,
+  "focused_checks": {
+    "device_dtype_size_sample_and_transfer_budget_negatives": "PASS",
+    "empty_float_and_reader_hash_shape_finite_negatives": "PASS",
+    "generated_patch_zero_fuzz_and_stripped_source_request_contract": "PASS",
+    "preserved_old_assertion_and_mixed_empty_absent_offsets_reader": "PASS",
+    "source_constructor_and_actual_track_method": "PASS"
+  },
+  "installed_source_evidence": {
+    "hybrid": {
+      "objects": [
+        {
+          "end_line": 113,
+          "line": 108,
+          "name": "mamba_chunk_size",
+          "source_sha256": "6349a7def60817efd1993a5ff4e5a4279f3f82269ac1454ce8a849af346a0294"
+        },
+        {
+          "end_line": 302,
+          "line": 121,
+          "name": "_forward_metadata",
+          "source_sha256": "e09f07b2d09f7cb5f61daf849804500092b559d84666cc8be4946506921557e5"
+        },
+        {
+          "end_line": 455,
+          "line": 374,
+          "name": "_init_track_ssm_indices",
+          "source_sha256": "5a065bd3ee49f601fba42d2df0799d5041866d0b8bfcb62828d952def99ec706"
+        }
+      ],
+      "path": "/nix/store/v9qq6lj0i3ypcwn7hydlm1756j6470ay-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/attention/hybrid_linear_attn_backend.py",
+      "sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13"
+    },
+    "kda": {
+      "objects": [
+        {
+          "end_line": 547,
+          "line": 537,
+          "name": "init_forward_metadata",
+          "source_sha256": "b2b9b555b5b12785f09e25c5acdadd1005eb9fa208a5b84b1730f736ad8e520c"
+        }
+      ],
+      "path": "/nix/store/v9qq6lj0i3ypcwn7hydlm1756j6470ay-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/attention/linear/kda_backend.py",
+      "sha256": "314aea6fa5b845db41aa91e953fc848c4d7427b3fe749083fba9a3f0a44241e6"
+    },
+    "metadata": {
+      "objects": [
+        {
+          "end_line": 82,
+          "line": 29,
+          "name": "ForwardMetadata",
+          "source_sha256": "4f88a493ee69d51c396eb9a4e05cd01d3e051380305dcd24543f84d96a0c6132"
+        }
+      ],
+      "path": "/nix/store/v9qq6lj0i3ypcwn7hydlm1756j6470ay-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/attention/mamba/mamba2_metadata.py",
+      "sha256": "fa39011b6539be7c4f174515d193472a68b58f8b409556d78b110ab1023e2369"
+    },
+    "old_producer": {
+      "objects": [
+        {
+          "end_line": 225,
+          "line": 157,
+          "name": "append",
+          "source_sha256": "77314107ef4f8f70c3971d3eb7667319afb105431e9aefa35c49cb974b1af8e9"
+        }
+      ],
+      "path": "/nix/store/v9qq6lj0i3ypcwn7hydlm1756j6470ay-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_layer_input_capture.py",
+      "sha256": "5ce2768cbb00b4d16889e9471f280a51dcdbc0defe51fcacb5b465d8feaaf9ab"
+    }
+  },
+  "new_source_pins": {
+    "experiments/glm53-layer-input-capture-plan-v4.json": "7cd1d844cd4f9f58146f9077a279b1fb2db62b717444f376c7034e264acda2d7",
+    "experiments/glm53-layer-input-capture-v4.patch": "07fe13005d7fcd4bff1aae076ce2c534091c254d80552ae3844a9e53cf3b4271",
+    "experiments/glm53-layer-input-capture.py": "f98d904d52ac8bed222bba6f865739e558c18a52917a920d78e17ba99eb82749",
+    "glm53-layer-input-capture-plan.py": "27b2fe5bfe38a63320de83c9b6b60ffebd170d9f74e97c68b02562ee3305ac10",
+    "glm53-layer-input-capture-read-v4.py": "70271563b44dfe2f06ae9d518cdc2ac757df3979a383ce1a3ced4760d7e4c16d",
+    "test-glm53-layer-input-capture-empty-v4.py": "b12e2184e3e2db2daf18a4494d637a81f8d1a3c7105ac6ca0cd0834d04367160"
+  },
+  "numerical_equivalence": "UNASSESSED",
+  "preserved_reader_sha256": "221a65d98ee6fad592b1b0ed09aed2c86b173be37fdd926ac07409f7b6949f30",
+  "producer_context_pin_count": 15,
+  "schema": "GLM53_LAYER_CAPTURE_EMPTY_METADATA_CPU_V4",
+  "source_proof": [
+    "ForwardMetadata constructor defaults optional tracking indices to None.",
+    "Aligned tracked depths select the final-state arrays and leave intermediate h_src/h_dst as typed zero-length tensors.",
+    "Eager KDA init leaves conv mask indices None with a false tracking flag; true tracking selects nonzero mask destination IDs."
+  ],
+  "status": "CPU_SOURCE_PROTOCOL_PASS_NATIVE_PENDING",
+  "wire_contract": {
+    "absent": "absent=true, no dtype/payload; distinct from empty",
+    "all_absent_packet": "emits absence metadata with zero bytes/transfers; consumer mandatory-field/coverage checks remain enabled",
+    "mixed_packet": "empty fields consume zero bytes at the current offset; positive fields retain exact bytes/hashes",
+    "present_empty": "int32/int64/bool metadata only; dtype, original shape/stride, zero selected-shape product/bytes, empty=true, SHA256(empty), finite=true (vacuous)",
+    "sampled_empty": "rejected by shape/row/value guards; zero-byte reader allowance is metadata-only",
+    "zero_byte_packet": "unsampled metadata only; unchanged offset/transfer count, blocking_transfer=false; no cat/D2H"
+  }
+}
