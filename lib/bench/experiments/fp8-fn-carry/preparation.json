@@ -1,0 +1,49 @@
+{
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-fn-carry-fixture-v1",
+  "manifest_sha256": "297a02751a509e0b60f0c7f39118dc665f3969c5cc6467ce464eae0d48ef81cd",
+  "files": {
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+    "carry-contract.py": "191eba8d8ceb9b46f47ff63648175e3b3aec35133b4c20cd624a710ba4f296e1",
+    "carry-feasibility.json": "1d6434b145cfcad4fcae1f021f8f0a98a97fed211ed980ace7cab3768d2be765",
+    "carry.py": "7b59b8356d7bde41f52409e39daa3f42c14f7e24dcbd6fa1ed334b6c35ec4885",
+    "cpu.json": "aee36cf0758efa8c90420352c14715b6988277ab612ae1eae6f882f5813a0b60",
+    "decoder-probe.py": "498d28095848326d720654d802c5726a3a86b4150b792b0b76073b24aa0dc1fb",
+    "expected-bits.json": "0aa3029c80486d0184948d3fedd30047207dc0040f2ea0cee6597e0f914f1f2d",
+    "graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "graph-v1-plan.json": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "parent-arm.py": "4b4b1a376890f1b70c86c62b1e4d80a2f75d66bd9053400dc5ff6b6dfd851f42",
+    "plan.json": "e848c0e001bd31b7cc7f06d38ff20b7ceb96089dadae31e7d3118c7ea83697c2",
+    "remote-guardian.py": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549",
+    "remote-helper.py": "9c89d5254d1f3c6a2083a09ed6440daff8a10c54158b39fa67042b42c4a5f017",
+    "source-review.json": "be55c3b302c9df34123db1adddbaccba03604ae1b9d63b4b6f9cce9ac02d5f78"
+  },
+  "source": {
+    "schema": "GLM53_PER_ROUTE_FN_CARRY_SOURCE_PREPARATION_V1",
+    "status": "CPU_ONLY_NATIVE_UNTESTED",
+    "GPU_initialized": false,
+    "live_actions": false,
+    "origin_manifest_sha256": "b954155bd0d77764614c968b5d1a0c8ffc1206544d39a10baf0a09370da61e3f",
+    "offline_result_sha256": "1d6434b145cfcad4fcae1f021f8f0a98a97fed211ed980ace7cab3768d2be765",
+    "offline_artifacts": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-fn-carry-offline-v2",
+    "candidate_sha256": "7b59b8356d7bde41f52409e39daa3f42c14f7e24dcbd6fa1ed334b6c35ec4885",
+    "cpu_tests": {
+      "entrypoint": "lib/bench/experiments/fp8-fn-carry/test-carry.py",
+      "sha256": "4bc5188d0975246daf2f3aa8dbf6935f5fe5d23f7688a087b0aaea9052fcca99",
+      "groups": 6,
+      "status": "PASS"
+    },
+    "reuse": {
+      "native_95_numeric_function_ASTs_unchanged": true,
+      "captured_event_helper_byte_identical": true,
+      "native_helper_byte_identical": true,
+      "parent_mutation_ownership_health_bodies_unchanged": true,
+      "guardian_functions_AST_unchanged": true,
+      "guardian_change": "Runtime closure pin only",
+      "parent_change": "Runtime/bundle/schema/inventory/helper/plan pins only"
+    },
+    "scope": "Standalone component only. No native all256/95 PASS or timing/model/physical roofline claim."
+  }
+}
