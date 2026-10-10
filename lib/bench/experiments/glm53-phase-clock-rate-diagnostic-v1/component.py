@@ -75,6 +75,30 @@ def atom(path, row):
     fresh_json(fresh(tmp), row); os.replace(tmp, path)
 
 
+def sync_directory(path):
+    fd = os.open(path, os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+
+
+def checkpoint_replay(report, out, kind, raw, metadata):
+    if kind not in ('timed_replay', 'backpressure_replay'):
+        raise RuntimeError('Unknown replay checkpoint kind')
+    # Exclusive files preserve completed observations even if a later operation
+    # fails or the mutable aggregate never reaches another checkpoint.
+    sequence = len(report['replay_checkpoints'])
+    directory = out.parent/'replay-records'
+    path = directory/f'{sequence:03d}.json'
+    frozen = json.loads(json.dumps(dict(schema='GLM53_PHASE_CLOCK_RAW_REPLAY_V1',
+        sequence=sequence, kind=kind, metadata=metadata, raw=raw), allow_nan=False))
+    fresh_json(fresh(path), frozen); sync_directory(directory)
+    receipt = dict(sequence=sequence, kind=kind, file=str(path.relative_to(out.parent)), sha256=sha(path))
+    report['replay_checkpoints'].append(receipt)
+    # The aggregate stays cumulative and is saved at existing checkpoints. Raw
+    # sidecars are already durable even if that aggregate is later interrupted.
+    return receipt
+
+
 def verify(plan, bundle):
     if (plan['schema'] != 'GLM53_PHASE_CLOCK_RATE_DIAGNOSTIC_PLAN_V1' or plan['runtime'] != RUNTIME or
         plan['remote_helper_sha256'] != sha(__file__) or plan['bounds'] != BOUNDS or
@@ -139,6 +163,7 @@ def source_cpu():
     return dict(status='CPU_SOURCE_AND_REFERENCE_PASS', GPU_initialized=False, GPU_run=False,
         calibration='NOT_QUALIFIED_REPORT_ONLY', counts=list(COUNTS), modes=list(MODES), repetitions=REPETITIONS,
         timing_groups_required=8, timed_records_required=96, captured_graphs_required=10,native_clock='UNASSESSED',
+        durable_replay_records_required=100,clock_publication_records_required=1133,
         clock_policy=CLOCK_POLICY, fit_policy=FIT_POLICY,report_only=True,
         failure_stages=list(FAILURE_STAGES), scope=SCOPE)
 
@@ -194,14 +219,14 @@ def publish_topology(timer, report, out):
     return index
 
 
-def capture_group(torch, graph, api, clock, payload, job, report, out, timers):
+def capture_group(torch, graph, api, clock, payload, job, report, out, timers, checkpoint):
     group = []
     for count in CAPTURE_COUNTS:
         set_stage(report, 'CAPTURE', payload_kernel=payload, marker_nodes=count)
         def captured(timer):
             timer.topology_receipt_index = publish_topology(timer, report, out)
             timers.append(timer)  # retain/reset the captured graph even if instantiate fails
-        timer = Timer(torch, graph, api, clock, count, payload, job, on_topology=captured)
+        timer = Timer(torch, graph, api, clock, count, payload, job, on_topology=captured, checkpoint=checkpoint)
         report['topologies'][timer.topology_receipt_index]['instantiated'] = True
         atom(out, report); group.append(timer)
     return group
@@ -290,7 +315,9 @@ def inspect(graph_module, api, captured, start, end, kernels):
 
 
 class Timer:
-    def __init__(self, torch, graph_module, api, clock, count, payload, job, on_topology=None):
+    def __init__(self, torch, graph_module, api, clock, count, payload, job, on_topology=None, checkpoint=None):
+        if not callable(checkpoint): raise RuntimeError('Durable replay checkpoint required')
+        self.checkpoint = checkpoint
         self.torch,self.clock,self.count,self.payload=torch,clock,count,payload
         self.key=(count,int(payload));self.stream=torch.cuda.current_stream()
         self.start=torch.cuda.Event(enable_timing=True,external=True);self.end=torch.cuda.Event(enable_timing=True,external=True)
@@ -351,9 +378,11 @@ class Timer:
             row['chain_elapsed_us']=(values[self.count-1]-values[0])*1000/self.clock.native.khz_value
             row['clock_agreement']=clock_agreement(values[0],values[self.count-1],
                 row['graph_elapsed_us'],self.clock.native.khz_value,self.count)
-            # Preserve both agreements and disagreements at the queried rate.
-            # Structural endpoint/event/publication guards remain mandatory.
-            self.clock.poll()
+            row.update(clock_sample_step=slot['step'], clock_sample_slot=slot['index'])
+        # Checkpoint raw events/assessments before publication frees a slot and
+        # before the caller's next mode, numerical guard or graph can fail.
+        row['durable_replay_checkpoint'] = self.checkpoint('timed_replay', row, metadata)
+        if slot is not None: self.clock.poll()
         return row
 
     def reset(self): self.graph.reset()
@@ -382,17 +411,20 @@ def backpressure(torch, clock, timer, job, out, expected, rows):
             clock.end(slot);selected.append(slot['index'])
         if clock.begin(timer.key,lambda:{'control':'fifth'}) is not None: raise RuntimeError('Busy slot reused')
         timer.graph.replay()  # prior end reset control0; this must write no slot
-        for event in events: wait(event,time.monotonic()+BOUNDS['completion_seconds'])
-        done=torch.cuda.Event();done.record();wait(done,time.monotonic()+BOUNDS['completion_seconds'])
-        values=[ticks_gate(clock.native.read(index),timer.count) for index in selected]
-        assessments=[]
-        for index,(ticks,(start,end)) in enumerate(zip(values,replay_events)):
+        values=[];assessments=[]
+        for index,(sample_slot,event,(start,end)) in enumerate(zip(selected,events,replay_events)):
+            wait(event,time.monotonic()+BOUNDS['completion_seconds'])
             if not start.query() or not end.query(): raise RuntimeError('Backpressure replay interval incomplete')
+            ticks=ticks_gate(clock.native.read(sample_slot),timer.count);values.append(ticks)
             assessment=clock_agreement(ticks['first'],ticks['last'],start.elapsed_time(end)*1000,
                                        clock.native.khz_value,timer.count)
             raw=dict(control='withheld_host_completion',sequence=index,ticks=ticks,
-                clock_agreement=assessment, interval_scope='REPLAY_ONLY_EXTERNAL_EVENT_PAIR')
+                clock_agreement=assessment, clock_sample_step=clock.slots[sample_slot]['step'],
+                clock_sample_slot=sample_slot, interval_scope='REPLAY_ONLY_EXTERNAL_EVENT_PAIR')
+            raw['durable_replay_checkpoint']=timer.checkpoint('backpressure_replay', raw,
+                dict(payload_kernel=timer.payload,marker_nodes=timer.count,sequence=index))
             assessments.append(raw)
+        done=torch.cuda.Event();done.record(timer.stream);wait(done,time.monotonic()+BOUNDS['completion_seconds'])
         if len({v['first'] for v in values}) != 4: raise RuntimeError('Native snapshots did not retain distinct replays')
         for s in clock.slots: s['event'].hidden=False
         clock.poll()
@@ -449,7 +481,8 @@ def HIP_identity(torch, api, device_native, expected):
 
 def run(plan,bundle,out):
     out=fresh(out,(bundle,));verify(plan,bundle);fresh_json(out,{'status':'GPU_NOT_INITIALIZED'})
-    for name in ('progress.json','progress.jsonl','failure.json'): fresh(out.parent/name,(bundle,))
+    for name in ('progress.json','progress.jsonl','failure.json','replay-records'): fresh(out.parent/name,(bundle,))
+    (out.parent/'replay-records').mkdir(mode=0o700);sync_directory(out.parent)
     native=load(bundle/'native-v5-helper.py','clock_calibration_native');native.atom=atom
     graph=load(bundle/'graph-v1-helper.py','clock_calibration_graph')
     module=load(bundle/'phase-clock.py','clock_calibration_phase')
@@ -457,7 +490,8 @@ def run(plan,bundle,out):
     report=dict(status='RUNNING',scope=SCOPE,timings=[],topologies=[],clock_records=[],controls={},memory={},
                 PM4_retention='UNASSESSED',model_requests=False,hardware_counters=False,
                 calibration_qualification='NOT_QUALIFIED_REPORT_ONLY',report_only=True,fit_policy=FIT_POLICY,
-                clock_records_scope='SLOT_PUBLICATION_ONLY_CLOCK_RATE_UNQUALIFIED')
+                clock_records_scope='SLOT_PUBLICATION_ONLY_CLOCK_RATE_UNQUALIFIED', replay_checkpoints=[])
+    checkpoint=lambda kind,row,metadata:checkpoint_replay(report,out,kind,row,metadata)
     timers=[];clock=None;device_native=None
     try:
         set_stage(report,'INITIALIZE')
@@ -481,7 +515,7 @@ def run(plan,bundle,out):
                 raise RuntimeError('Calibration tensor allocation bound')
         for payload in (False,True):
             with progress.stage('capture-'+str(int(payload))):
-                group=capture_group(torch,graph,api,clock,payload,job,report,out,timers)
+                group=capture_group(torch,graph,api,clock,payload,job,report,out,timers,checkpoint)
             traced_by_count={t.count:t for t in group};raw_by_count={}
             for count in COUNTS:
                 raw_by_count[count]=[]
@@ -516,6 +550,13 @@ def run(plan,bundle,out):
         set_stage(report,'COVERAGE')
         if len(report['topologies'])!=10 or len(report['timings'])!=8 or sum(len(t['raw']) for t in report['timings'])!=96:
             raise RuntimeError('Incomplete diagnostic coverage')
+        if (len(report['replay_checkpoints'])!=100 or
+            [r['kind'] for r in report['replay_checkpoints']]!=['timed_replay']*96+['backpressure_replay']*4):
+            raise RuntimeError('Incomplete durable replay coverage')
+        kinds=[r['record'] for r in report['clock_records']]
+        if (len(kinds)!=1133 or kinds.count('sample_part')!=1096 or
+            kinds.count('sample_armed')!=36 or kinds.count('sample_dropped')!=1):
+            raise RuntimeError('Incomplete publication record coverage')
         if any(s['state']!='free' for s in clock.slots):raise RuntimeError('Undrained final slots')
         report['rate_diagnostic']=diagnostic_summary(report)
         set_stage(report,'FINALIZE')

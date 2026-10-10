@@ -7,7 +7,8 @@ hashes remain unbound; no preparation, freeze or native execution occurred.
 The exact v2 native helper, ring, captured external events, payload placement,
 single-HIP-ELF API identity, inspector, canaries and publication controls remain.
 Guardian bytes and owned/lease/restoration functions are unchanged. Parent changes
-only its path/schema bindings and report interpretation text. Existing
+its path/schema bindings and interpretation text, and harvests the new raw
+record directory with a separately caught copy failure. Existing
 90/120/150-second and memory limits remain. It requires neither new native code
 nor a native build. Default execution is local source/CPU inspection.
 
@@ -57,7 +58,7 @@ Focused checks reuse v2's CPU stubs and the actual new Timer.submit/backpressure
 schedule and summary: wrong rates retained; structural failure refused; fixed
 ordering/cohorts; an independent known affine relation, held-out residuals and
 later-cohort changes; missing/duplicate inventory refused; v2 preservation and
-unchanged lifetime functions. No Torch import or native library load:
+unchanged owned lifetime functions. No Torch import or native library load:
 
 ```
 python3 -B lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/test_source.py
@@ -68,3 +69,44 @@ Root owns source review, any future preparation/freeze and all execution. The
 previous calibration validator cannot qualify this diagnostic report; a future
 supervisor must explicitly preserve its REPORT_ONLY scope and permit retained
 queried-rate disagreements without asserting calibration success.
+
+The persistence correction adds 100 exclusive, fsynced `replay-records/NNN.json`
+files: 96 timed replays followed by four backpressure replays. Each completed
+raw event interval and queried-rate assessment is saved before slot publication
+can free it. Every timed row includes its requested group/repetition metadata;
+the trace-disabled row correctly retains zero actual marker nodes. Backpressure
+records bind their own sequence, slot and sampled step. Each slot is read and
+checkpointed after its real completion event, before reading the next slot.
+Directory fsync preserves entries; later checkpoints never replace these files.
+The aggregate remains cumulative at its existing checkpoints, so an interrupted
+aggregate can lag an independently preserved raw sidecar. Parent harvest retains
+both the original remote evidence and a top-level copy of the raw directory.
+
+Source-level counts are 102 explicit graph replays: 32 each trace-disabled,
+flag-disabled and flag-enabled timed replays, one disabled-write proof, four
+sampled backpressure replays and one unsampled fifth replay. There are 36 sampled
+chains, 1,096 completed sample parts, 36 armed records and one deliberate drop
+(1,133 clock records total). The marked graphs execute 131,104 stamp nodes over
+those replays; the initial manager materialization adds one disabled stamp.
+These are source invocation counts, excluding opaque Torch/HIP implementation
+work. The ten captured graphs contain 13,316 stamp nodes, five payload nodes and
+20 retained event nodes. The 102 replays execute 54 tiny payload additions;
+constructor/initial warmups add 323 uncaptured additions.
+
+Training timed-raw ordinals are fixed at 2/5/8/15/18/21. Later empty ordinals
+26/29/32/39/42/45, all four empty 4096-marker ordinals 11/12/35/36, all sixteen
+payload observations and the four backpressure controls cannot enter training.
+Changing every held-out/later span leaves the training coefficients unchanged in
+the CPU control. Drift is a difference between ordered cohorts and may include
+warmup, load or measurement effects; no physical clock drift is established.
+
+The additional actual-path CPU check writes all 100 records, reproduces the
+1,133 publication count and refuses overwrites. Injected exceptions after slot
+freedom, at the second backpressure read and after the final drain preserve the
+already completed raw records, including queried-rate disagreements. `source-cpu.json`
+remains the historical pre-correction receipt from 339a02ad. The separate
+`source-cpu-persistence-v2.json` binds current corrected source and the seven
+focused CPU groups. No native report, runtime/source equality, calibration or
+supervisor qualification follows from these CPU controls. The parent remains
+unbound; a future supervisor must validate the report-only terminal schema and
+all 100 saved raw records rather than applying the strict v2 success validator.

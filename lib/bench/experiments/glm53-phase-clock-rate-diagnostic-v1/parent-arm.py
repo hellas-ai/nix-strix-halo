@@ -337,6 +337,10 @@ def main():
             for name in ('failure.json','subreaper.json','gpu.json','progress.json','progress.jsonl','fixture.log','guardian-error.json','remote-result.json','fixture-owner.json','guardian-owner.json'):
                 source=out/'remote-evidence'/name
                 if source.exists():shutil.copy2(source,out/name)
+        source=out/'remote-evidence'/'replay-records'
+        if source.exists():
+            try:shutil.copytree(source,out/'replay-records')
+            except BaseException as exc:failures.append({'phase':'copy-replay-records','error':repr(exc)})
         # Every final check gets its own attempt. A failed idle/snapshot check
         # must not suppress the actual production response check.
         for phase,operation in [('idle-after',lambda:idle(out/'idle-after.json')),
