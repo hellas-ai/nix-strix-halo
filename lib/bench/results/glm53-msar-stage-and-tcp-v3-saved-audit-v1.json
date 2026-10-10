@@ -1,0 +1,173 @@
+{
+  "auditor_sha256": "f0eeba9d7b432f3222886efeeb7c373651cf2c666b8aa49b5201e358622b1aff",
+  "cpu_reproduction_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-tcp-bootstrap-v4-cpu-check-v1.json",
+    "sha256": "cffb61252463e2c6c2705757de12a0686a5058c1876d66dbc1193bfa60313b51"
+  },
+  "gpu_rdma_correctness": "UNASSESSED",
+  "historical_files_changed": false,
+  "manifest_sha256": "59b0dd8772a5fc4153e196fa2b8ebf837b4765e688810b991090cce12ddfc04c",
+  "model_quality": "UNASSESSED",
+  "original_arm_qualified": false,
+  "original_tcp_outer_status": "FAILED_CPU_BOOTSTRAP_SUPERVISED",
+  "original_tcp_parent_status": "FAILED_CPU_BOOTSTRAP_COMPONENT",
+  "outer_ledger": {
+    "children": 1,
+    "pins_digest": "0d5443c3e1e6988e6b8e0399e721fa44508c346b3f987796e8ad86c9625b40f2"
+  },
+  "outer_pins": {
+    "owned-zero.json": "e3b4d1fa8c289277c75d97e07349f89e03672e9173f0bb3d7c46b35a06f0d62d",
+    "result.json": "d63693a38ccf14e61bddde18c312538ef038f7dcf71ee6f8b58c8ecbbe4bea63",
+    "source-plan.json": "1645ebe365af0f621777656030c336d2408eaf4975118866b7bb8a5f1a07fc30"
+  },
+  "parent_ledger": {
+    "children": 49,
+    "pins_digest": "57bdc26684bc3e7b1d4d1245a6de15538e2764e46b7a8a8e09ba033c7afceb33"
+  },
+  "parent_pins": {
+    "after-chat.json": "9029a56bbdc44957f1914ab1d2687df8bde9ef7d9ed422130d3e562f0c250fb2",
+    "after.json": "9029a56bbdc44957f1914ab1d2687df8bde9ef7d9ed422130d3e562f0c250fb2",
+    "before.json": "9029a56bbdc44957f1914ab1d2687df8bde9ef7d9ed422130d3e562f0c250fb2",
+    "lease-acquired.json": "29af809258143b8be2e3fd5391b750e76dd4026747c3f57eade5085043696696",
+    "owned-zero-and-retained-lease.json": "467717b8fdfa9221c77bf211c59f8a34597819e43d50eec3eedb59dbf9f1bfc2",
+    "parent-result.json": "77bcb77d24c88e631e5fd90955bb8925a90cf5bc5b237ff594056fefb14b5178",
+    "production-chat.json": "5107dfa1121bd1b7b31459832a22d1c9605cf963980b53cfcdda4e022ce90f86",
+    "source-plan.json": "4caba2e26a38ff40726b6f2eae9e6d2b2ac0611898980dddbf511c96c1646f56"
+  },
+  "performance": "UNMEASURED",
+  "rank_diagnostics": {
+    "strix-1": {
+      "filtered_unknown": {
+        "bytes": 139,
+        "kind": "filtered_unknown",
+        "sha256": "925e5d183bda5e6dca930008f672b53df80b78e35f34c61123b337d7db4c297d"
+      },
+      "launcher_exit": 1,
+      "ledger": {
+        "children": 2,
+        "pins_digest": "20224046766db2c2f2aef1b31a14ed99baf864868f3559c94faea518e0e179d1"
+      },
+      "native_exit": 0,
+      "pins": {
+        "launcher-result.json": "f2b650215e2a248f16f402f2a0bbfe253aa476f4cca644bdbe2901c762d05847",
+        "numeric.jsonl": "ca3ec9a07965f1d2c774452e8058521dd2775322921fddb8ac6bf6bf4ca9bb01",
+        "plan.json": "03177bbff4317c34974e5a6a8437be1f4ff4f3c63c5bf0eb53d843f05b5f051e",
+        "remote-result.json": "8d9a1a2fad582c67d93aeb0a0d7a9376184968734501963393116b1af99810c4"
+      },
+      "rank": 3,
+      "retry_close_count": 13,
+      "retry_socket_count": 13,
+      "saved_payload_steps": 35,
+      "sequence_hole": 94,
+      "so_error_counts": {
+        "0": 10,
+        "111": 13
+      },
+      "source_generated_invalid_close_hash_match": true
+    },
+    "strix-2": {
+      "filtered_unknown": {
+        "bytes": 140,
+        "kind": "filtered_unknown",
+        "sha256": "626c66a23d59b4bfaad4f4da9669ec8750b2bf8521e7b4908a0c9f57a7a17ffb"
+      },
+      "launcher_exit": 1,
+      "ledger": {
+        "children": 2,
+        "pins_digest": "8afc3d01a3b43bffe8b24fe9c33025b3c6dcfeb889923ef332696abc0bc9608c"
+      },
+      "native_exit": 0,
+      "pins": {
+        "launcher-result.json": "f2b650215e2a248f16f402f2a0bbfe253aa476f4cca644bdbe2901c762d05847",
+        "numeric.jsonl": "1e6ea9af764fc25dbd29275ea98a8db5c139955f3086037d247343594d63ce92",
+        "plan.json": "7ca33e0a19bcfdfd10debffd81e9667f557fbf8a2d8275c7468d7166d2686e15",
+        "remote-result.json": "c70f787b3a8222799521383d4dafcc5df41d2e309a670a167c7b8be5b2d67f1d"
+      },
+      "rank": 2,
+      "retry_close_count": 17,
+      "retry_socket_count": 17,
+      "saved_payload_steps": 35,
+      "sequence_hole": 111,
+      "so_error_counts": {
+        "0": 10,
+        "111": 17
+      },
+      "source_generated_invalid_close_hash_match": true
+    },
+    "strix-3": {
+      "filtered_unknown": {
+        "bytes": 139,
+        "kind": "filtered_unknown",
+        "sha256": "8b8fc763d6b69886128f0fd8ab9e3a5983490a4aa7b8b66cdb2e8cd4239b99b9"
+      },
+      "launcher_exit": 1,
+      "ledger": {
+        "children": 2,
+        "pins_digest": "68f4eba26f672c5badf9165c68e326d5832d882aee9858e280099af0ad474205"
+      },
+      "native_exit": 0,
+      "pins": {
+        "launcher-result.json": "f2b650215e2a248f16f402f2a0bbfe253aa476f4cca644bdbe2901c762d05847",
+        "numeric.jsonl": "a4a95c4847c13c21f5dfa9212f4e373e463b9fcf87bf9974e0e3dba30628a240",
+        "plan.json": "84912a3e1b6a257c3abf3aa9d475c0a23057de5b4711322be6ca49a95316633b",
+        "remote-result.json": "23ea5df9886c76d67c95989b38a987b0a1d80ee4ad6825d21090365c7bf0f698"
+      },
+      "rank": 0,
+      "retry_close_count": 0,
+      "retry_socket_count": 0,
+      "saved_payload_steps": 35,
+      "sequence_hole": 51,
+      "so_error_counts": {
+        "0": 18
+      },
+      "source_generated_invalid_close_hash_match": true
+    },
+    "strix-4": {
+      "filtered_unknown": {
+        "bytes": 139,
+        "kind": "filtered_unknown",
+        "sha256": "c8a34bcf2fb5d4546b70550198b42b14ccca592e99fc233368e9bf858488fc45"
+      },
+      "launcher_exit": 1,
+      "ledger": {
+        "children": 2,
+        "pins_digest": "dee5941006bbd838cf39432ca113ebe6c2c41436e0b527ca6795569879669d3d"
+      },
+      "native_exit": 0,
+      "pins": {
+        "launcher-result.json": "f2b650215e2a248f16f402f2a0bbfe253aa476f4cca644bdbe2901c762d05847",
+        "numeric.jsonl": "ebe1008307516b3322b483bea73fc924542ee61507ab1af8fa8f700534fd7969",
+        "plan.json": "b144bc6a365a721c91f82ff7eb70c294bcdd04f569cbfa448eb1e87d01a0b50a",
+        "remote-result.json": "bcdf7c15377edaa55977a530959e35fd002f3c36569911d5a17217799b323554"
+      },
+      "rank": 1,
+      "retry_close_count": 0,
+      "retry_socket_count": 0,
+      "saved_payload_steps": 35,
+      "sequence_hole": 43,
+      "so_error_counts": {
+        "0": 10
+      },
+      "source_generated_invalid_close_hash_match": true
+    }
+  },
+  "schema": "GLM53_MSAR_STAGE_AND_TCP_V3_SAVED_AUDIT_V1",
+  "scope": "SAVED_CPU_TCP_PAYLOAD_FIELDS_AND_SOCKET_DIAGNOSTICS; STRICT_ORIGINAL_OBSERVER_GATE_FAILED",
+  "stage_ledger": {
+    "children": 16,
+    "pins_digest": "1a082dbd1581942c05d9257e904550b71de13dfcb1aad5acfea5b3acf140bfa2"
+  },
+  "stage_pins": {
+    "after.json": "9029a56bbdc44957f1914ab1d2687df8bde9ef7d9ed422130d3e562f0c250fb2",
+    "before.json": "9029a56bbdc44957f1914ab1d2687df8bde9ef7d9ed422130d3e562f0c250fb2",
+    "idle-after.json": "9afea4ecdcceb7b7c7fffef448f8b28243c917ac395325f3843039ad5aba7370",
+    "idle-before.json": "3c561fbf79df966937fe070afde68338b2045e6aa7b75fac17b863deee38884c",
+    "lease-acquired.json": "29af809258143b8be2e3fd5391b750e76dd4026747c3f57eade5085043696696",
+    "owned-zero.json": "19227daa6a19c11a9899bcb998c7195a78d5fd45c618081c5c10a54ea70cb9ec",
+    "result.json": "6e736344d967b4ad875c592ddfef8c9d95b69f138e14b0c32b0076b0d28fd365",
+    "source-plan.json": "fa6baad139d3cb418ff017009a48356e798df304e28c9de1f417eefc891bce3f"
+  },
+  "stage_status": "PINNED_MSAR_LIBRARY_STAGED",
+  "status": "PASS_LOCAL_FAILURE_ARCHIVE",
+  "unknown_original_bytes_retrieved_or_inserted": false
+}
