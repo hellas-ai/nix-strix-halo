@@ -18,3 +18,16 @@ Root independently replayed all seven source/IR mutation tests and reproduced th
 python3 -B lib/bench/experiments/test-audit-fp8-route-transpose-offline.py
 python3 -B lib/bench/experiments/audit-fp8-route-transpose-offline.py --artifacts /mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-offline-v1 --out /tmp/fresh-transpose-audit.json
 ```
+
+
+The subsequent **unsealed source-only draft** is `lib/bench/glm53-fp8-route-transpose-graph.py` with `lib/bench/fp8-route-transpose-wrapper/`. Its parent has two deliberately invalid UNSEALED pins and refuses before touching the campaign lease or fleet. No bundle was frozen or sent to a host. Twenty CPU checks pass:16 helper/adaptor controls and4 actual parent→guardian→helper CLI controls using owned CPU forks, mocked fleet/tensors and explicitly fake comparison rows.
+
+The adapter executes the actual retained native helper's nested launch. All16 positional arguments and W4/S1 survive unchanged; only the candidate's physical grid transposes. Actual source AST expressions for route/expert selection, activation row, N columns and both output-address paths execute in CPU correspondence tests, including128-row boundaries and first/last routes. An axis swap without the matching source changes writes different addresses and is rejected. Plan axis order/type, source arithmetic tampering, original mask/scale/cancellation negatives, fullN metadata128, sidecar freshness, native95 gates and early timing are checked. The source-reuse receipt proves21 unchanged boundary/lifecycle functions, byte-identical guardian/native/graph dependencies and only lane-report labels changed in the three numerical implementations/gates. Neither CPU mocks nor the source/IR result qualify native equality.
+
+```sh
+python3 -B lib/bench/test-glm53-fp8-route-transpose-graph.py
+python3 -B lib/bench/fp8-route-transpose-wrapper/test-parent-helper.py
+python3 -B lib/bench/fp8-route-transpose-wrapper/source-reuse-audit.py --out /tmp/fresh-transpose-source-review.json
+```
+
+Draft receipts are `lib/bench/results/glm53-fp8-route-transpose-draft-source.json` and `glm53-fp8-route-transpose-draft-qualification.json`. All previous frozen/completed artifacts and applied defaults remain unchanged; root owns any later bounded native run.

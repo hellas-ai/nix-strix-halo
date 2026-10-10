@@ -1,0 +1,151 @@
+{
+  "schema": "GLM53_FP8_ROUTE_TRANSPOSE_UNSEALED_SOURCE_REUSE_V1",
+  "status": "SOURCE_REUSE_AND_AXES_ONLY_PASS_NATIVE_UNTESTED_UNSEALED",
+  "live_actions": false,
+  "GPU_initialized": false,
+  "source_freeze": false,
+  "origin_manifest_sha256": "e5847d6f71d858747a361aef90d31d93ff3c6e2f5b657d9787b2a4d3b35345a4",
+  "source_files": {
+    "glm53-fp8-route-transpose-graph.py": "fd71f836b3e495ffa38dc26f05215c716f745c04d2d5dd2149afc6ecc46d3079",
+    "fp8-route-transpose-wrapper/parent-arm.py": "469ad8b922c85bd7dc7cb293a94477061f7c0f44ef5a4f35a0a9d3cbc94f4600",
+    "fp8-route-transpose-wrapper/remote-guardian.py": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+    "fp8-route-transpose-wrapper/test-parent-helper.py": "6bdfea21327e182cc9f96adbda3bfb71d839a0e8dbe36930f5043eb309d7cc90",
+    "test-glm53-fp8-route-transpose-graph.py": "15d8c078af22cf24685081e44db6640f092ab9265dc0a3e4d017b2474fde7428",
+    "fp8-route-transpose-wrapper/source-reuse-audit.py": "47b4b8f29d6901dcb0e260c64528e65a18e89e4c8d079d5937fbced220bb1d8b",
+    "experiments/glm53-fp8-route-transposed-kernel.py": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258",
+    "experiments/glm53-fp8-route-transpose-contract.py": "44b231a2ffa5382d8f6280acb9883d28a5da7febe7ab5248e7a90c23a06c4ae2"
+  },
+  "unchanged_functions": {
+    "parent-arm.py:BoundedLog": "a93735943407966016985a8604e8aceeed89b070aac61465e18187c9b188182d",
+    "parent-arm.py:BoundedWriter": "8f8203e33715cb14f0d86359ad807aa740b9f91ad9c25e212a68c66e25e652d7",
+    "parent-arm.py:local_ownership": "72df72ff820099fdf904ce71050583d4925ec2d5c57702ca4528cb679ed5ace4",
+    "parent-arm.py:run_owned": "d081aecaad64adb8420e738b3f5a0acea8a7fbaa751f8af6c1e1fbd414885dde",
+    "parent-arm.py:run": "6535d7f64c0fcaa2407c6f7a7dc00b3810eb63e8cc8dc081f4347a57906f24fc",
+    "parent-arm.py:lock_attested": "3fd5229d8917196c6e25cd97d2fa820275fff69ddb560fd699c34e4f9ea6d57d",
+    "parent-arm.py:idle": "056e9a152239b8ad15acdcd38e878f7dee129f39bb012f88f346f531f482648e",
+    "parent-arm.py:wait_idle": "963526c38268a8203f2cb5425d8162c5ab140aa2b1005e136744b31d7d9e53f9",
+    "parent-arm.py:snapshot": "8cc6ba6ae6deffa211eb4d57f2397c5592627ad7dd4cc49bc171c974e3b1918c",
+    "parent-arm.py:chat42": "1a2b9d95c8803bc8eb18a7bc230d4a34edba1afd6889beac9c12c723c673184f",
+    "parent-arm.py:stage_manifest": "a0dff6afd889f080c648609837cef4b952b797cb0bcc34c24eda10eb75925aba",
+    "parent-arm.py:main": "9dd20e6e6b32b7c04353f793bcd250b79157ac6739142c5af833d91678b74a1b",
+    "remote-helper.py:sha": "9b08343182a024579871e57d4336365603cb96c1fadd622690fc61ab28be8ce0",
+    "remote-helper.py:plain_path": "b218ea3227606003a62ed1c55ff0df409bc97c49dfdf7dbed3d4c62a89f10e71",
+    "remote-helper.py:fresh_json": "764ef21a4b24b4d460258fd0885676baf7058e24a42f0a4efb6b58291634714a",
+    "remote-helper.py:run_outputs": "9afb537567e86ae18e740b7abae67e2aa0ea7806a77b5e793381d68e46623df3",
+    "remote-helper.py:atom": "a453737239ef0042e9f93bbd064bbdf42551e00c78f59ac17cffee2ca7da445a",
+    "remote-helper.py:load": "d32a4886f9a2e576568d66980d50f63fa2d3d059f30a998e1cce714e53fba2d9",
+    "remote-helper.py:main": "c69685ab4eb46468a7fade0966ab9b804d1a0193bebdc1558e402e20154ddb28",
+    "remote-helper.py:ScaleLane": "109cea0a3b979b3e474bccf0c6b45abb2fba2f66f66f41c213b168f2ffefe168",
+    "remote-helper.py:case_identity": "64f669f7cf9373373e8ae5da9b73ab367c8e8be66c70bac3a821637c3a355068"
+  },
+  "unchanged_guardian_sha256": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+  "numerical_functions": {
+    "direct_checks": "29fa6af781378dcf0f04f03ee8bac10fcef9905b36ddbcfcdcaec38abbba2c63",
+    "gate_up_checks": "da977d3908e60ba778223ad6d48a70db31870fc08af44f406617638038006212",
+    "require_exactness": "49b9ed8bdab799fb47ff482bf56d9f5d9fabf7d02de7ce1d96cfaeea91220562"
+  },
+  "numerical_deltas": "Only reported BLOCK_N lane labels2/4\u21922/2; all95 cases, negative/canary/graph-bit gates and numerical implementations otherwise byte-identical",
+  "kernel_source_contract": {
+    "status": "EXACT_TWO_AXIS_SOURCE_CHANGE_ONLY",
+    "original_sha256": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate_sha256": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258",
+    "baseline_axes": {
+      "N": 0,
+      "route": 1
+    },
+    "candidate_axes": {
+      "N": 1,
+      "route": 0
+    },
+    "FN_decoder_BF16_store_scale_clamp_masks_dot128_ascending_groups": "Unchanged complete AST and source bytes except the two program-ID integers",
+    "native_equivalence": "UNMEASURED",
+    "scheduling_order_or_cache_benefit": "UNMEASURED"
+  },
+  "feasibility_receipt_sha256": "848f8e2f3b6121d8cefbdfe00adb42f331c4e6b89d997630af5a395382141342",
+  "reviewed_capture_dependencies": {
+    "graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "graph-v1-plan.json": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6"
+  },
+  "required_numerics": {
+    "original_cases": 47,
+    "full32_group_scale_cases": 32,
+    "direct_k4096_cases": 12,
+    "full_gate_up_geometry_cases": 4,
+    "total_cases": 95,
+    "gather": false,
+    "KG": [
+      16,
+      16
+    ],
+    "BLOCK_N": [
+      2,
+      2
+    ],
+    "policy": "Exact non-NaN bits AND NaN positions/sign/payload; no tolerance before timing"
+  },
+  "timing": {
+    "rows": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "experts": 64,
+    "n": 1024,
+    "k": 4096,
+    "topk": 8,
+    "repetitions": 16,
+    "duplicate_pairs": 4,
+    "empty_controls": 4,
+    "patterns": [
+      "uniform64",
+      "shared8"
+    ],
+    "cache_modes": [
+      "warm",
+      "flushed256MiB"
+    ]
+  },
+  "events": {
+    "external": true,
+    "enable_timing": true,
+    "keep_graph": true,
+    "read_each_replay_before_reuse": true,
+    "node_types": {
+      "kernel": 0,
+      "event_record": 7
+    },
+    "empty_graph_nodes": 2,
+    "single_graph_nodes": 3,
+    "four_launch_graph_nodes": 6
+  },
+  "bounds": {
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "parent_seconds": 660,
+    "max_allocated_bytes_exclusive": 1073741824,
+    "max_reserved_bytes_exclusive": 1073741824
+  },
+  "program_ID_axes": {
+    "route": [
+      1,
+      0
+    ],
+    "N": [
+      0,
+      1
+    ]
+  },
+  "parent_deltas": "Future bundle/schema/inventory and intentionally invalid UNSEALED pins only; guardian-supported glm53-fp8-scale namespace and all lifecycle functions unchanged",
+  "launch_deltas": "Original16 arguments unchanged; actual legacy[N/2,routes] grid retained in baseline, transposed to[routes,N/2] only for the candidate. Both BN2 fullN metadata.shared128 required.",
+  "limits": [
+    "CPU CLI bridge and gate tests use fake fleet/tensors/comparison rows, explicitly marked CPU-only; no native evidence",
+    "Hardware workgroup order, cache effect, performance, model quality and physical roofline remain unmeasured",
+    "All16 timing groups retain every raw AB/BA/AA/empty/first/four sample without subtraction",
+    "No sorting, route permutation, additional kernel, installed patch or default changes"
+  ]
+}

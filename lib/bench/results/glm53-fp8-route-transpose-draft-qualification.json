@@ -1,0 +1,28 @@
+{
+  "schema": "GLM53_FP8_ROUTE_TRANSPOSE_UNSEALED_QUALIFICATION_V1",
+  "status": "PASS20_ACTUAL_SOURCE_CPU_CONTRACT_TESTS_NATIVE_UNTESTED",
+  "tests": 20,
+  "test_counts": {
+    "lib/bench/test-glm53-fp8-route-transpose-graph.py": 16,
+    "lib/bench/fp8-route-transpose-wrapper/test-parent-helper.py": 4
+  },
+  "test_source_pins": {
+    "lib/bench/test-glm53-fp8-route-transpose-graph.py": "15d8c078af22cf24685081e44db6640f092ab9265dc0a3e4d017b2474fde7428",
+    "lib/bench/fp8-route-transpose-wrapper/test-parent-helper.py": "6bdfea21327e182cc9f96adbda3bfb71d839a0e8dbe36930f5043eb309d7cc90"
+  },
+  "source_review_sha256": "42d13fafea09778289705dc7490e9d29bbd81e04269607ab521f7c9c7b23c7fd",
+  "helper_sha256": "fd71f836b3e495ffa38dc26f05215c716f745c04d2d5dd2149afc6ecc46d3079",
+  "parent_sha256": "469ad8b922c85bd7dc7cb293a94477061f7c0f44ef5a4f35a0a9d3cbc94f4600",
+  "guardian_sha256": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+  "source_freeze": false,
+  "live_actions": false,
+  "GPU_initialized": false,
+  "GPU_run": false,
+  "torch_module_imported": false,
+  "triton_module_imported": false,
+  "original_direct_comparisons_retained": 95,
+  "captured_timing_groups_retained": 16,
+  "unsealed_parent_refuses_before_lease_or_fleet": true,
+  "source_mapping": "Actual retained native launcher\u2192candidate grid transpose plus actual AST program-ID/route/column/output-address expressions",
+  "scope": "Fake CPU numerical rows/metadata/fleet outcomes exercise contracts and ownership; no native arithmetic, GPU graph, health or performance qualification"
+}
