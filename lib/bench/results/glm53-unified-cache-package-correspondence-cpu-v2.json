@@ -1,0 +1,139 @@
+{
+  "actual_candidate_partial_artifacts": {
+    "msar": {
+      "byte_identical": false,
+      "generated_hip_cuid": {
+        "new": "e79808f30a1b0a91",
+        "old": "e3a7220f5aac5485"
+      },
+      "levels": [
+        {
+          "canonical_symbol_and_relocation_identity_equal": true,
+          "changed_sections": [
+            ".gnu.hash",
+            ".rela.dyn",
+            ".rela.plt",
+            ".hip_fatbin",
+            ".strtab",
+            ".dynstr",
+            ".dynsym"
+          ],
+          "level": "host",
+          "rodata_sha256": "17e5787c8d633b6f4b5c4d8f252725e97477d31d810ea9ce62cea2d1083b661f",
+          "symbol_hash_tables_valid": true,
+          "text_and_rodata_identical": true,
+          "text_sha256": "b807347afb2657e6ea6570939264a2fcf0bf3bac1eb9863d90a6d209fde96077",
+          "unexplained_changes": []
+        },
+        {
+          "canonical_symbol_and_relocation_identity_equal": true,
+          "changed_sections": [
+            ".gnu.hash",
+            ".hash",
+            ".dynstr",
+            ".strtab"
+          ],
+          "level": "gfx1151",
+          "rodata_sha256": "e76dd54a56a29a9f1957da0959b6a30108009348fc92ab0db6f238c1c3254706",
+          "symbol_hash_tables_valid": true,
+          "text_and_rodata_identical": true,
+          "text_sha256": "347f931bb87f670995713d6a62556a1cc9e75174e91fa7a5a4758dd773f41eb9",
+          "unexplained_changes": []
+        }
+      ],
+      "new_sha256": "13cd8c6b39e2a6be5eb9cb523db46261542c29aaadc9a0f1650b7ea010af95c3",
+      "old_sha256": "f8900d2a79abd6fc0603f3de94665c202366ae4ad11c13fcf9cae6ff1f3a5f37",
+      "scope": "Instruction/data sections identical; generated CUID labels, symbol order, valid hash tables and relocated symbol identities checked. No execution qualification."
+    },
+    "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+    "scope": "Read-only MSAR/interpreter/PM4 fixture checks only; not the complete package audit.",
+    "serve": "/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve"
+  },
+  "auditor_sha256": "fae9efe27d9a3073701efa3de91ea167fa48ae435df411c4d390f96b2ad81a89",
+  "checks": [
+    "pinned complete 5m3 inventory",
+    "baseline tampering refused",
+    "exact one-source delta",
+    "added/deleted/unrelated/mode/hash source changes refused",
+    "historical receipt/helper and patch changes refused",
+    "zero-fuzz physical patch replay and mutated candidate refusal",
+    "only co_filename bytecode normalization",
+    "code constants/literal paths/magic changes refused",
+    "all-five ELF identity branch",
+    "unchecked/changed-validation/changed-unedited-validity/still-valid-edited caches refused",
+    "unreviewed Rust ELF delta refused",
+    "generated MSAR metadata branch from sealed historical files",
+    "host and gfx1151 text/rodata mutations refused",
+    "bundle padding/hash/relocation/header mutations refused",
+    "wrapper flag/extra-entrypoint mutations refused",
+    "unrecognized interpreter refused",
+    "three interpreter and two PM4-library bindings read",
+    "optimized auditor refused",
+    "actual new MSAR code/data and interpreter/PM4 dependency partial correspondence"
+  ],
+  "child_commands_only": [
+    "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+    "patch"
+  ],
+  "forbidden_import_attempts": [],
+  "gpu_library_imported": false,
+  "historical_auditor_sha256": "d7dfbc069cf4b0db8a6c0470720ad3de75fb9962100b47ed2e674d73842d8b2c",
+  "historical_receipt_sha256": "e1543115c08c1f8ece76331aaeff9d5597989d59712e20f0b7663ac4a107bca5",
+  "installed_mode_test_sha256": "1a747d7360762b940086c88050b63bd66d45d315afa646b2854460328b0cd148",
+  "installed_package_imported_or_executed": false,
+  "launcher_dependency_pins": {
+    "node_script": "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh",
+    "node_script_sha256": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94",
+    "pm4_bootstrap": "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap",
+    "pm4_bootstrap_inventory": {
+      "sitecustomize.py": {
+        "bytes": 1582,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28"
+      }
+    },
+    "pm4_libraries": {
+      "DS41_PM4_CLR": {
+        "mode": 365,
+        "path": "/nix/store/gf68zwwwdsp8yd7fcrg3rdz4yg42j6p3-clr-sdk10-pm4-split-7.15.26333-pm4-7dda3ac-kpack/lib/libamdhip64.so.7",
+        "resolved": "/nix/store/gf68zwwwdsp8yd7fcrg3rdz4yg42j6p3-clr-sdk10-pm4-split-7.15.26333-pm4-7dda3ac-kpack/lib/libamdhip64.so.7.15.26333-0000000",
+        "sha256": "fdaa1f1eb9ef33128f587fe5cba98668f355653a493a691ab228d58eb9ab1df9"
+      },
+      "DS41_PM4_ROCR": {
+        "mode": 365,
+        "path": "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1/lib/libhsa-runtime64.so.1",
+        "resolved": "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1/lib/libhsa-runtime64.so.1.21.0",
+        "sha256": "cc1fbfe9110e1ccff42daf9e1ecdff70383464926057f8b4e90dce11e4d1f3a3"
+      }
+    }
+  },
+  "network_or_fleet_actions": false,
+  "new_candidate_runtime_audited": false,
+  "numerical_control_pass": false,
+  "patch_sha256": "4af18bc8897f26c293dccb548adb4b915feec1392935c6fc41a9d3b09e88fa16",
+  "sampled_law_pass": false,
+  "schema": "glm53-unified-cache-package-correspondence-cpu-v2",
+  "status": "PASS_INCREMENTAL_CORRESPONDENCE_CPU_POLICY",
+  "test_sha256": "a13bf843a7a76abb074c664d822c3dfc6dd061d7c9294fe0bdae64d20e420dcf",
+  "unchanged_interpreters": [
+    {
+      "mode": 365,
+      "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+      "resolved": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3.14",
+      "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+    },
+    {
+      "mode": 365,
+      "path": "/nix/store/svx59425zxp552p2b8gm11qj5r09b56i-bash-5.3p15/bin/bash",
+      "resolved": "/nix/store/svx59425zxp552p2b8gm11qj5r09b56i-bash-5.3p15/bin/bash",
+      "sha256": "0f2e8b62037cc1187fe7136e114892b7a180821e7f52bba2930e002293e566d2"
+    },
+    {
+      "mode": 365,
+      "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+      "resolved": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+      "sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+    }
+  ]
+}
