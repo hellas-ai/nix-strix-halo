@@ -1,0 +1,48 @@
+{
+  "schema": "GLM53_BF16_LAYOUT_SOURCE_CPU_V1",
+  "status": "CPU_SOURCE_ONLY_NOT_RUN",
+  "guardian_byte_identical_to_dense": true,
+  "parent_only_changed_function": [
+    "verify_manifest"
+  ],
+  "reused_exact_utilities": [
+    "sha",
+    "load",
+    "plain_path",
+    "fresh_output",
+    "fresh_json",
+    "run_outputs",
+    "atom",
+    "compare_bits"
+  ],
+  "source_files": {
+    "component.py": "845fc61b2aa1c6b89daaece718540de70496f33981c21cf9e907fc33d7f1f774",
+    "parent-arm.py": "1bff32a335e49ab5e56669c35df5b608fe8bf736213d3976b1f1c5be6ee18622",
+    "remote-guardian.py": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549"
+  },
+  "GPU_initialized": false,
+  "native_run": false,
+  "frozen": false,
+  "default_cpu": {
+    "status": "CPU_SOURCE_AND_REFERENCE_PASS",
+    "GPU_initialized": false,
+    "GPU_run": false,
+    "source_pins": {
+      "srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+      "srt/layers/linear.py": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47",
+      "srt/layers/quantization/unquant.py": "9f071f09eba9522e8d2b3e26fa0f12c0a6564da22b8062d5c8a12df9db4202bb"
+    },
+    "native_cases_required": 18,
+    "timing_groups_required": 24,
+    "timed_operation": "TORCH_MM_LAYOUT_CONTROL",
+    "layout_transform": "w.t().contiguous().t()",
+    "raw_weight_values_must_match": true,
+    "numerical_identity_is_not_asserted": true,
+    "reference": "FP32 Torch mm of identical BF16 input/weight values, not FP64 or independent arithmetic",
+    "largest_two_BF16_weights_bytes": 105119744,
+    "largest_FP32_weight_reference_bytes": 105119744,
+    "pressure_bytes": 268435456,
+    "native_status": "NOT_RUN",
+    "scope": "TORCH_MM_LAYOUT_CONTROL: preallocated biasfree 2D torch.mm, row-contiguous versus column-contiguous weight. Captured complete call intervals retain graph/event overhead; no empty subtraction, F.linear/model speed/quality, physical traffic or roofline claim."
+  }
+}
