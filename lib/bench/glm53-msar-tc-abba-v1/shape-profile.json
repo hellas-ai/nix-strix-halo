@@ -1,0 +1,27 @@
+{
+  "architecture": [
+    "Glm5NextForConditionalGeneration"
+  ],
+  "checkpoint_archive": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/roofline-audit/checkpoint-headers.json.zst",
+  "checkpoint_archive_sha256": "b12b9a105aedf2a4454ab8768fb7b69bea74b3cbec76254000ceb3da36562b08",
+  "config_sha256": "971457b1bd1079cdeecd67a27194357f87e598045282e4dffee5a981de95688f",
+  "dtype_bytes": {
+    "bf16": 2,
+    "f32": 4
+  },
+  "hidden_size": 4096,
+  "rows": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "runtime_scope": "ixij source/checkpoint dimensions; no claim that current serving loads b61p or emits a specific packet class",
+  "runtime_source_pins": {
+    "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/configs/glm5_next.py": "3b3c7aa3ae60e1cf59edf91e1c11a6aa49be7532340c8e2482f7f75ed859f3e0",
+    "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/pymscclpp.py": "7ac71f853fea875a58e6017effc4a9ca5970500a8e73bacd3f0c3b2cc6fc8f66",
+    "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/linear.py": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47",
+    "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/models/glm5_next.py": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c"
+  },
+  "schema": "GLM53_MSAR_TC_SHAPE_PROVENANCE_V1"
+}

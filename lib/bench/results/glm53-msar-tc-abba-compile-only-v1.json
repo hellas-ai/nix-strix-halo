@@ -1,0 +1,40 @@
+{
+  "GPU_initialized": false,
+  "baseline_proven_compile_sha256": "6c71c981eace5df36654d4f399c3f98bccda28b11df2276fabba05e3f8fa28b2",
+  "compile_receipt": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-tc-abba-offline-build-v1/compile-receipt.json",
+  "compile_receipt_sha256": "bb4b948d134847544c07b70d800c19ad5db77ed184a9b31f488d26fb6cddf6a2",
+  "compiler": {
+    "path": "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/bin/therock-hip-clang++",
+    "sha256": "c60984186d2be08a5b56ba322a0e5a5c7038285ba6fc30d37b8cdd4c328dc7ab"
+  },
+  "generated_outputs_executed": false,
+  "library_build_profile": {
+    "derivation": "/nix/store/4f5hkn8a333nq85z1iznd6mb2rzshlql-mscclpp-gfx1151-0.9.0.drv",
+    "derivation_sha256": "c0d331051287c69079b060eeaf85f6a1739d3066e9911f2f07c1e5334fe29816",
+    "library": "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0",
+    "library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+    "patches": {
+      "/nix/store/1xdpwwhwhwwy0a2r03yj9fqj9wxk445j-0003-bootstrap-pollerr-so-error.patch": "24865b246d96277a6d18ff0005c3b8e940549f19fee80a164230010ceebe7992",
+      "/nix/store/94rav97bs3ci0rjnp6i2w9jjsiwfll2c-0002-ib-traffic-class-env.patch": "aec817bd096fc1029a3f9f9f36e64ed9407fd179f74bc8769c913a3e875e5f7b",
+      "/nix/store/d6ip5awd5qd32xvq1mxbi9pr59im4bkl-0004-bootstrap-retry-nonblocking.patch": "8b5807c0134aca0219b8a03062f1035078543cfd1d759a6e4a0a19a6f7a8651d",
+      "/nix/store/n5mq8crwcmfa2lsz67pcbzqwm9x6d0mc-0001-rocm-host-memory-for-ib-gfx1151.patch": "66105250f462a73f83679c93d597332bd63aeb6712e6b40cccd9fe66ffe5c261"
+    },
+    "source": "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source"
+  },
+  "native_result": "UNASSESSED",
+  "outputs": {
+    "baseline.so": "6a463554ccf722bd5df901529ab0998fb9829e4d3713944575cdce56b439030c",
+    "paired-native": "86df82741060db679fe483c3b2ad0523afae5a974c89d0866311da2b716f2d85"
+  },
+  "performance": "UNMEASURED",
+  "schema": "GLM53_MSAR_TC_OFFLINE_COMPILE_BINDING_V1",
+  "sources": {
+    "baseline.hip.cpp": "1d7371504dbb811eafb02181b222ef5078879d76cbf0570158d53a3703eb8ff1",
+    "build-local.py": "e086cb61ee4defa652a99bf07f142ed4c2a2df9fff80beb11051f8051624be7e",
+    "library-profile.json": "37757641175b68bcb13f811634213063d717d52990b8eb50a8c39fa7c9a0d1f9",
+    "paired-native.hip.cpp": "d6ef8e10755a6db768bcca9c437a6fe9ba19d56d1d3b7d46e6b053ecb9466bb5",
+    "proxy-affinity.h": "7cd494a8506e87cb81c0bab5953276bf1a02bca6c37e943065129ac48a264fb7",
+    "shape-profile.json": "4b783acf9884324cf45ba47a434a6933b6626913ecae25c1db5070eb828db4da"
+  },
+  "status": "PASS_CPU_COMPILE_ONLY"
+}
