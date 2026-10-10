@@ -1,0 +1,74 @@
+{
+  "MoE_layers_per_step": 42,
+  "actual_request_phase_status": "COMPLETE_REQUESTS",
+  "actual_root_tool_session": 86431,
+  "actual_session_observation": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/capture-v2-first-live-tool.json",
+    "sha256": "bcb4ef21ec69397b71534478a4eebbeae28117a70c05ad64d448e41e3a69597e"
+  },
+  "archive_script": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/archive-first-cohort.py",
+    "sha256": "16bbf668ccdb5069352246e4a38604f572ff4c240234c6c18523e4a246fdbde7"
+  },
+  "bitwise_baseline_replay": "UNASSESSED",
+  "cohort": "14k-c1",
+  "cross_rank_semantics_identical": true,
+  "files": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-moe-operand-capture-arm-bound-v2.py": "3b376daf7dbbd3096a338b3501e2b078c47bcc4150d8cd5b004bf92252c94862",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-operand-capture-bindings-v2.json": "c43ae8268e891983c0c91521bca8768b9fcdb7579f9405950a8447e9131de90b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-before-strix-1.json": "6022b165e7a1fefcceabc0ac132eb5e5de86374ecf0510302452ab0fcabc141a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-before-strix-2.json": "cd75a53215d69abaae0aea6606a82135b14d507da3c1b9ae3c57470385b3485f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-before-strix-3.json": "8765a73c2579033cd4d2c5e5388e411b4d2ee21d47368ce3aff9c2a362fc1ddb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/candidate-before-strix-4.json": "4478021a63ada3d5fb41dbd802a2a6e33fe8455bab5f38f9cb265433ac46ad8c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/expected-env.json": "b973e15d8f93a6ab4564ac73fd1396e0136fd693737e346e772a11ea3b9d8232",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/operand-plan.json": "cef8da227a31fb42375743a9e29f43410240e547176c0e60e4a21587cdbcbd01",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/partial-first-cohort.json": "8141d50e869b6dc4e218d1580e6c0a41bbc61f4153dec22a48424d0603ae6679",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/partial-strix-1.json": "8c24bbf7d290c001ef8b41caa2fa7e361411a800f4fd843166aa50b85fcacaaa",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/partial-strix-2.json": "eed8a4649d1548b73d622e648681607487419f7984239ec6e8a1cec0a8b6c418",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/partial-strix-3.json": "31cee9ed22f11067d97810ac4dfd8f4d58a9327a427b7ffec0fafd47ba965e9b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/partial-strix-4.json": "d3bffabd84a025f6cf13cf5bd81ec554f0224700dcf864f33354b70de28cea4e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/session-first.json": "be399185ce885aba98e3d217de85092aae9fdd4b027dda8f7aefab25896e8680"
+  },
+  "fixed_configuration_keys_per_rank": 29,
+  "full_capture_completeness": "UNASSESSED",
+  "ordinary_sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "partial_status": "PARTIAL_FIRST_COHORT_ONLY",
+  "performance_or_physical_DRAM_roofline_claim": "NONE",
+  "production_restoration_and_owned_cleanup": "PENDING_ACTUAL_TERMINAL",
+  "rank_identities": {
+    "0": {
+      "birth": 1916931,
+      "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+      "pid": 867323
+    },
+    "1": {
+      "birth": 2461831,
+      "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+      "pid": 1234498
+    },
+    "2": {
+      "birth": 2300310,
+      "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+      "pid": 999384
+    },
+    "3": {
+      "birth": 2469440,
+      "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+      "pid": 1112397
+    }
+  },
+  "rank_payload_bytes": 356448,
+  "rank_records": 705,
+  "rank_transfers": 196,
+  "schema": "GLM53_MOE_FIRST_COHORT_ACTUAL_V2",
+  "selected_operand_layers": [
+    3,
+    24,
+    44
+  ],
+  "status": "PASS_FIRST_C1_PARTIAL_COMPLETE_RUN_PENDING",
+  "steps_per_rank": 4
+}

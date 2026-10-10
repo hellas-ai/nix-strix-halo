@@ -144,3 +144,16 @@ stage. All seven idle counters were integer zero in both checks, all 16 owned
 commands had matching successful cleanup receipts, and the same exclusive
 lease was retained through zero cleanup and closed before terminal exit.
 This stage copied and checked the new package closure without activation.
+
+The corrected bound capture was launched as root tool session 86431, using
+`codex-moe-operand-capture-v2` and a separate outer supervisor namespace. Its
+first actual 14k C1 cohort passed on all four ranks: four steps, 42 layer marks
+per step and all three selected-layer operand bundles, with 705 records,
+196 transfers and 356448 payload bytes per rank. All 29 fixed scheduler
+configuration checks passed against independently read cgroup identities.
+The saved first-cohort archive is
+`lib/bench/results/glm53-moe-operand-capture-first-cohort-actual-v2.json`, SHA256
+`63a49e23775ce7157e2390e811c5c393c533860c3f195c5f786c0b92fd2896e4`.
+It records `PARTIAL_FIRST_COHORT_ONLY`; the remaining cohorts continue under
+the same collection deadline. Complete dataset validation, restoration,
+terminal cleanup and captured-C bitwise replay remain pending.
