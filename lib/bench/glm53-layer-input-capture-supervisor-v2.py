@@ -10,7 +10,7 @@ BENCH=Path(__file__).resolve().parent
 V1=BENCH/'glm53-layer-input-capture-supervisor.py'
 V1_SHA='8c746d45b02915e9529a9d705ef5899dba8605f6dda674d7621047749c47d132'
 PARENT=BENCH/'glm53-layer-input-capture-arm-v2.py'
-PARENT_SHA='2995f880e07078259bd8be37c4edd5f4dc7ef7f0369c962200ac9e982235934c'
+PARENT_SHA='ec10c4354233ed16cef789e1ee1681a0b86775305ca511ece4f4abfd21e507b2'
 
 
 def load(name,path):

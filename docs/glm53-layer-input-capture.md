@@ -297,10 +297,13 @@ sources. They bind runtime
 and launcher `/nix/store/2cnkjdyi0rq67h1cs59kpy61mci9885h-glm53-serve`
 (bin SHA `3e5b9df618835c43028eb0ebb5b5796cf6d2fe4407ee7eb704dfff9eda3c01a4`).
 Local checks cover15 producer/context files plus both topology sources; staging
-requires21 verified files per rank. `STAGE_SHA=None` intentionally blocks
-execution before the outer opens a lease. Root must fill it from the completed
-`codex-glm53-layer-input-runtime-stage-v2/result.json` and update the supervisor's
-parent source hash. The inherited reader/check/seal/window/limits and3600-second
+requires21 verified files per rank. The completed
+`codex-glm53-layer-input-runtime-stage-v2/result.json` is now bound at SHA
+`5d44b964b1e1860e56d8cd10ed15f2546935abdc2a1fa8218ca1db1a64d0d6e9`;
+its saved status is `PINNED_LAYER_CAPTURE_RUNTIME_STAGED`, with all four21-file
+maps verified, no failures, unchanged production identities and zero owned
+descendants. The supervisor's parent source hash is refreshed accordingly.
+The inherited reader/check/seal/window/limits and3600-second
 ownership/restoration body are unchanged; fresh v2 namespaces replace v1.
 
 ```sh

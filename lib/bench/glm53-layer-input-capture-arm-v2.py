@@ -20,7 +20,7 @@ SERVE_BIN_SHA='3e5b9df618835c43028eb0ebb5b5796cf6d2fe4407ee7eb704dfff9eda3c01a4'
 PLAN=BENCH/'experiments/glm53-layer-input-capture-plan-v1.json'
 PLAN_SHA='570870148396d07f58027491e218ec7912abf808aed69dde0d3fb98b98b961fa'
 STAGE=G/'runs/codex-glm53-layer-input-runtime-stage-v2/result.json'
-STAGE_SHA=None  # Root must bind the actual completed v2 staging bytes before --run.
+STAGE_SHA='5d44b964b1e1860e56d8cd10ed15f2546935abdc2a1fa8218ca1db1a64d0d6e9'
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
