@@ -1,0 +1,125 @@
+{
+  "build_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-one-shot-offline-build-v1/compile-receipt.json",
+    "sha256": "78a21b0215974c1881af047a12dda766f91075d28fe81a59b6d6bd83d3659c2f"
+  },
+  "commands": [
+    [
+      "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/bin/therock-hip-clang++",
+      "-x",
+      "hip",
+      "--offload-arch=gfx1151",
+      "-std=c++17",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-I/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/include",
+      "-DMSAR_IBV_SO=\"/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0/lib/libibverbs.so.1\"",
+      "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/glm53-msar-one-shot/baseline.hip.cpp",
+      "-o",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-one-shot-offline-build-v1/baseline.so",
+      "-L/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/lib",
+      "-lmscclpp",
+      "-L/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib",
+      "-lamdhip64",
+      "-Wl,-rpath,/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/lib",
+      "-Wl,-rpath,/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib",
+      "-Wl,-rpath,/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0/lib"
+    ],
+    [
+      "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/bin/therock-hip-clang++",
+      "-x",
+      "hip",
+      "--offload-arch=gfx1151",
+      "-std=c++17",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-I/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/include",
+      "-DMSAR_IBV_SO=\"/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0/lib/libibverbs.so.1\"",
+      "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/glm53-msar-one-shot/one-shot.hip.cpp",
+      "-o",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-one-shot-offline-build-v1/one-shot.so",
+      "-L/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/lib",
+      "-lmscclpp",
+      "-L/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib",
+      "-lamdhip64",
+      "-Wl,-rpath,/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/lib",
+      "-Wl,-rpath,/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib",
+      "-Wl,-rpath,/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0/lib"
+    ],
+    [
+      "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/bin/therock-hip-clang++",
+      "-x",
+      "hip",
+      "--offload-arch=gfx1151",
+      "-std=c++17",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-I/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/include",
+      "-DMSAR_IBV_SO=\"/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0/lib/libibverbs.so.1\"",
+      "-DMSAR_TEST_DELAY_TICKS=500000",
+      "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/glm53-msar-one-shot/one-shot.hip.cpp",
+      "-o",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-one-shot-offline-build-v1/one-shot-delay.so",
+      "-L/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/lib",
+      "-lmscclpp",
+      "-L/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib",
+      "-lamdhip64",
+      "-Wl,-rpath,/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/lib",
+      "-Wl,-rpath,/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib",
+      "-Wl,-rpath,/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0/lib"
+    ],
+    [
+      "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/bin/therock-hip-clang++",
+      "-x",
+      "hip",
+      "--offload-arch=gfx1151",
+      "-std=c++17",
+      "-O2",
+      "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/glm53-msar-one-shot/paired-native.hip.cpp",
+      "-o",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-one-shot-offline-build-v1/paired-native",
+      "-L/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib",
+      "-lamdhip64",
+      "-ldl",
+      "-Wl,-rpath,/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib"
+    ]
+  ],
+  "compile_warnings": "paired bench only: ignored hipFree return in destructor; no compiler errors",
+  "compiler": {
+    "path": "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/bin/therock-hip-clang++",
+    "sha256": "c60984186d2be08a5b56ba322a0e5a5c7038285ba6fc30d37b8cdd4c328dc7ab"
+  },
+  "dependencies": {
+    "mscclpp": "/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0",
+    "rdma": "/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0",
+    "rocm": "/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0"
+  },
+  "generated_outputs_executed": false,
+  "gpu_correctness": "UNASSESSED",
+  "output_directory": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-one-shot-offline-build-v1",
+  "outputs": {
+    "baseline.so": "176beed695880c4328ee76123ada052171bdc33cc0e39fe34752cdb71e17eaae",
+    "one-shot-delay.so": "fa4473d8550124bbad0affa13c45557bb9759e9afac916daa02362d34b801ef8",
+    "one-shot.so": "875c455f2ff6d5081ce6858a72f08fe9018f30e003830b96c24c37cca273eec0",
+    "paired-native": "e08d40f4b90c4148f5a5560e389e18a6506600efa056bb589109c15c67fb66df"
+  },
+  "performance": "UNMEASURED",
+  "schema": "GLM53_MSAR_ONE_SHOT_CPU_COMPILE_V1",
+  "source_correspondence_checks": [
+    "baseline exact installed ixij SHA",
+    "f2bf byte-exact",
+    "accumulation byte-exact after pointer/address substitution",
+    "msar_allreduce and remaining C ABI/MSAR_TEST tail byte-exact"
+  ],
+  "sources": {
+    "README.md": "788c33e61fe8b5a6ba69cb07e15886f9e8af0c6fff9cc0c16676b83f6980e541",
+    "baseline.hip.cpp": "fbfc86e322dd0c2a09b3ae7ed56ddea7af93b6ff2fb815ec9869788fe288fb09",
+    "build-local.py": "deac7874d42761c41712a4d01293042a18db73cdfeadd42b950bb8e9ca0e68a9",
+    "one-shot.hip.cpp": "738c8ea2db16ecb8ecb74b4062f23c7e6661667c714f16156e63da2586d193a0",
+    "paired-native.hip.cpp": "c5ebe53c01d3e5de60b0e6e04a433d604c9499f9a088f011787298b1ff406ff1"
+  },
+  "status": "PASS_CPU_COMPILE_ONLY"
+}
