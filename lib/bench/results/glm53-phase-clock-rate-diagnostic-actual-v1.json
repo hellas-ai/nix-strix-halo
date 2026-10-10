@@ -1,0 +1,572 @@
+{
+  "actual_fixture_exit": 0,
+  "actual_outer_failure_preserved": [
+    {
+      "error_sha256": "3cdc7a090c7665313606d7145c5dd71ce9b45ca9bb10553bf9f47a420ac4dcf7",
+      "type": "InvalidDiagnostic"
+    }
+  ],
+  "actual_outer_terminal_exit": 1,
+  "actual_parent_exit": 0,
+  "actual_tool_session": 34216,
+  "calibration_qualification": "NOT_QUALIFIED_REPORT_ONLY",
+  "evidence_sha256": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-rate-diagnostic-fixture-v1/manifest.json": "9e15d685062c85d516e6d79a880b1d6d566ffdbf74127ee3e94c9df052c61c34",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1-supervisor/owned-zero-and-retained-lease.json": "15ed2184b227579faf2c64b16c29070f0b50a78992a2717891bef75d184d8a70",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1-supervisor/result.json": "0c32acc957e73ef37f1ab8b79d49bf63a22a489003d24de2a56f6de0c8e64805",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1-supervisor/source-plan.json": "cbab262e037a33078d20a6261ca24a19ad39b4fc4472f5da5246edd3202b7a2a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/after-chat.json": "c4b17cb96fdf441345060871088e45e2e1fc2b4f08f8e575a670483914ac906d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/after.json": "c4b17cb96fdf441345060871088e45e2e1fc2b4f08f8e575a670483914ac906d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/before.json": "c4b17cb96fdf441345060871088e45e2e1fc2b4f08f8e575a670483914ac906d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/fixture-owner.json": "65fb7448dd78c4877c5854c8346334f97da50adcbacea0a71f1b26098fd7f927",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/frozen-sha256.json": "8b4188ec2c87da43c09241d1762d08aeb2e1d8ee6a0a339d7a933a120c9cf3de",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/gpu.json": "4ed85aebe9085fce3ec6cafc38f99258217460e595b7d4a54028b4b753ad7939",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/idle-after-chat.json": "b8c764a4c68b4e8e95eea4db5b51c8e04e9cc797cf717f3cd2a6a9e7ad76f967",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/parent-result.json": "1330c8fc106c0db0a2ef8489095e88b1483d20716a3b23a6a4d79e8b73814c42",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/production-chat.json": "3975f8c45d9a120aa0420c5a62a05312372e84706229bd2ab2bac809786fd0aa",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1/remote-result.json": "aaa3e6ec4118f92d1393b0c553b17b31682c9d1c2569b06a0aeb02aa5a7bdcbc",
+    "lib/bench/glm53-phase-clock-rate-diagnostic-supervisor.py": "8d88cb1cea579de47aa6e390626eb27554f7b0f73b2769234c8a911a06fba847"
+  },
+  "frozen_fixture_unchanged": true,
+  "model_quality": "UNASSESSED",
+  "native_wall_seconds": 9.851010458000019,
+  "no_native_rerun": true,
+  "owned_receipt_ledgers": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1": {
+      "all_remaining_owned_descendants_zero": true,
+      "children": 19,
+      "owner_cleanup_bijection": true
+    },
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-phase-clock-rate-diagnostic-v1-supervisor/owned": {
+      "all_remaining_owned_descendants_zero": true,
+      "children": 2,
+      "owner_cleanup_bijection": true
+    }
+  },
+  "physical_busy_or_DRAM": "UNASSESSED",
+  "physical_clock_precision": "UNASSESSED",
+  "production_exact42_stop": true,
+  "production_identities_unchanged": true,
+  "publication_records": 1133,
+  "queried_native_clock_khz": 99810,
+  "rate_diagnostic": {
+    "calibration_qualification": "NOT_QUALIFIED_REPORT_ONLY",
+    "cohort_drift": {
+      "effective_khz_difference": -2.222744801736553,
+      "effective_khz_difference_percent": -0.002222711773924857,
+      "intercept_us_difference": -0.034041479562347376,
+      "interpretation": "ORDERED_EMPTY_REPETITION_COHORTS_NOT_PHYSICAL_CLOCK_DRIFT_PROOF"
+    },
+    "corrected_timestamps": false,
+    "later_empty_cohort": {
+      "points": 6,
+      "raw_predictions": [
+        {
+          "graph_prediction_us": 6.5922700016164075,
+          "marker_nodes": 2,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.032269876297641886,
+          "rep": 2
+        },
+        {
+          "graph_prediction_us": 6.5922700016164075,
+          "marker_nodes": 2,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.07227018087737669,
+          "rep": 3
+        },
+        {
+          "graph_prediction_us": 932.8585063865028,
+          "marker_nodes": 512,
+          "payload_kernel": false,
+          "prediction_residual_us": 0.11148100592276933,
+          "rep": 2
+        },
+        {
+          "graph_prediction_us": 931.2585301609383,
+          "marker_nodes": 512,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.08955671504600105,
+          "rep": 3
+        },
+        {
+          "graph_prediction_us": 3712.65720068214,
+          "marker_nodes": 2048,
+          "payload_kernel": false,
+          "prediction_residual_us": 0.06271661522350769,
+          "rep": 2
+        },
+        {
+          "graph_prediction_us": 3709.537247042289,
+          "marker_nodes": 2048,
+          "payload_kernel": false,
+          "prediction_residual_us": 0.021716733345783723,
+          "rep": 3
+        }
+      ],
+      "residual_us_RMS": 0.07201589429193438,
+      "residual_us_max": 0.11148100592276933,
+      "residual_us_median": -0.005276571475929082,
+      "residual_us_min": -0.08955671504600105
+    },
+    "later_empty_fit": {
+      "effective_khz_diagnostic": 99999.26317950091,
+      "equation": "graph_us = intercept_us + slope_us_per_RTC_tick * tick_delta",
+      "intercept_us": 4.758255268294079,
+      "points": 6,
+      "slope_us_per_RTC_tick": 0.010000073682592817,
+      "status": "AFFINE_FIT_RECORDED_NO_QUALIFICATION"
+    },
+    "long_empty_held_out": {
+      "points": 4,
+      "raw_predictions": [
+        {
+          "graph_prediction_us": 7419.642117692362,
+          "marker_nodes": 4096,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.001099778543903085,
+          "rep": 0
+        },
+        {
+          "graph_prediction_us": 7410.282256772811,
+          "marker_nodes": 4096,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.24330871372876572,
+          "rep": 1
+        },
+        {
+          "graph_prediction_us": 7416.922158108903,
+          "marker_nodes": 4096,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.20224462623718864,
+          "rep": 2
+        },
+        {
+          "graph_prediction_us": 7414.042200902887,
+          "marker_nodes": 4096,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.36212430376599514,
+          "rep": 3
+        }
+      ],
+      "residual_us_RMS": 0.2404356670239562,
+      "residual_us_max": -0.001099778543903085,
+      "residual_us_median": -0.22277666998297718,
+      "residual_us_min": -0.36212430376599514
+    },
+    "payload_held_out": {
+      "points": 16,
+      "raw_predictions": [
+        {
+          "graph_prediction_us": 8.552240877932832,
+          "marker_nodes": 2,
+          "payload_kernel": true,
+          "prediction_residual_us": 0.04775941412992779,
+          "rep": 0
+        },
+        {
+          "graph_prediction_us": 8.552240877932832,
+          "marker_nodes": 2,
+          "payload_kernel": true,
+          "prediction_residual_us": 1.0477586467201263,
+          "rep": 1
+        },
+        {
+          "graph_prediction_us": 8.592240283571943,
+          "marker_nodes": 2,
+          "payload_kernel": true,
+          "prediction_residual_us": -0.033240536534055565,
+          "rep": 2
+        },
+        {
+          "graph_prediction_us": 8.752237906128386,
+          "marker_nodes": 2,
+          "payload_kernel": true,
+          "prediction_residual_us": 0.32776231560089286,
+          "rep": 3
+        },
+        {
+          "graph_prediction_us": 932.3385141131944,
+          "marker_nodes": 512,
+          "payload_kernel": true,
+          "prediction_residual_us": 0.07148764156636389,
+          "rep": 0
+        },
+        {
+          "graph_prediction_us": 944.2983363992885,
+          "marker_nodes": 512,
+          "payload_kernel": true,
+          "prediction_residual_us": 1.0296608083531282,
+          "rep": 1
+        },
+        {
+          "graph_prediction_us": 932.578510547029,
+          "marker_nodes": 512,
+          "payload_kernel": true,
+          "prediction_residual_us": -0.40853669677881044,
+          "rep": 2
+        },
+        {
+          "graph_prediction_us": 934.4984820177064,
+          "marker_nodes": 512,
+          "payload_kernel": true,
+          "prediction_residual_us": -0.009470253179983956,
+          "rep": 3
+        },
+        {
+          "graph_prediction_us": 3710.977225645297,
+          "marker_nodes": 2048,
+          "payload_kernel": true,
+          "prediction_residual_us": -0.1362851698331724,
+          "rep": 0
+        },
+        {
+          "graph_prediction_us": 3708.777258335146,
+          "marker_nodes": 2048,
+          "payload_kernel": true,
+          "prediction_residual_us": 0.981738628354833,
+          "rep": 1
+        },
+        {
+          "graph_prediction_us": 3711.2972208904102,
+          "marker_nodes": 2048,
+          "payload_kernel": true,
+          "prediction_residual_us": 0.023656184785068035,
+          "rep": 2
+        },
+        {
+          "graph_prediction_us": 3709.177252391537,
+          "marker_nodes": 2048,
+          "payload_kernel": true,
+          "prediction_residual_us": 2.181771656314595,
+          "rep": 3
+        },
+        {
+          "graph_prediction_us": 7416.282167618677,
+          "marker_nodes": 4096,
+          "payload_kernel": true,
+          "prediction_residual_us": -0.20216960231937264,
+          "rep": 0
+        },
+        {
+          "graph_prediction_us": 7408.242287085216,
+          "marker_nodes": 4096,
+          "payload_kernel": true,
+          "prediction_residual_us": -0.20224039332151733,
+          "rep": 1
+        },
+        {
+          "graph_prediction_us": 7418.042141466798,
+          "marker_nodes": 4096,
+          "payload_kernel": true,
+          "prediction_residual_us": -0.12107518261836958,
+          "rep": 2
+        },
+        {
+          "graph_prediction_us": 7413.402210412662,
+          "marker_nodes": 4096,
+          "payload_kernel": true,
+          "prediction_residual_us": -0.16225451056197926,
+          "rep": 3
+        }
+      ],
+      "residual_us_RMS": 0.720535694891773,
+      "residual_us_max": 2.181771656314595,
+      "residual_us_median": 0.0070929658025420395,
+      "residual_us_min": -0.40853669677881044
+    },
+    "physical_clock_precision": "UNASSESSED",
+    "policy": {
+      "corrected_timestamps": false,
+      "equation": "graph_us = intercept_us + slope_us_per_RTC_tick * tick_delta",
+      "later_counts": [
+        2,
+        512,
+        2048
+      ],
+      "later_reps": [
+        2,
+        3
+      ],
+      "long_held_out_count": 4096,
+      "numerical_or_physical_qualification": false,
+      "training_counts": [
+        2,
+        512,
+        2048
+      ],
+      "training_payload": false,
+      "training_reps": [
+        0,
+        1
+      ]
+    },
+    "queried_rate_assessment_counts": {
+      "backpressure_chains": 4,
+      "backpressure_disagreements": 3,
+      "timed_chains": 32,
+      "timed_disagreements": 15
+    },
+    "status": "REPORT_ONLY_AFFINE_AND_HELD_OUT_PREDICTIONS",
+    "training_fit": {
+      "effective_khz_diagnostic": 100001.48592430264,
+      "equation": "graph_us = intercept_us + slope_us_per_RTC_tick * tick_delta",
+      "intercept_us": 4.792296747856426,
+      "points": 6,
+      "slope_us_per_RTC_tick": 0.009999851409777674,
+      "status": "AFFINE_FIT_RECORDED_NO_QUALIFICATION"
+    },
+    "training_points": [
+      {
+        "graph_elapsed_us": 6.75999978557229,
+        "marker_nodes": 2,
+        "payload_kernel": false,
+        "queried_rate_assessment": {
+          "accepted": true,
+          "chain_elapsed_us": 1.883578799719467,
+          "chain_to_graph_ratio": 0.27863592595661696,
+          "contained": true,
+          "containment_allowance_us": 1.0,
+          "graph_elapsed_us": 6.75999978557229,
+          "native_clock_khz": 99810,
+          "policy": {
+            "containment_RTC_ticks": 2,
+            "containment_floor_us": 1.0,
+            "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+            "ratio_max": 1.05,
+            "ratio_min": 0.8,
+            "ratio_min_marker_nodes": 512
+          },
+          "status": "PASS_CONTAINMENT_ONLY",
+          "two_sided_ratio_accepted": false,
+          "two_sided_ratio_required": false
+        },
+        "queried_rate_chain_us": 1.883578799719467,
+        "rep": 0,
+        "tick_delta": 188
+      },
+      {
+        "graph_elapsed_us": 6.558000110089779,
+        "marker_nodes": 2,
+        "payload_kernel": false,
+        "queried_rate_assessment": {
+          "accepted": true,
+          "chain_elapsed_us": 1.8435026550445848,
+          "chain_to_graph_ratio": 0.28110744496760115,
+          "contained": true,
+          "containment_allowance_us": 1.0,
+          "graph_elapsed_us": 6.558000110089779,
+          "native_clock_khz": 99810,
+          "policy": {
+            "containment_RTC_ticks": 2,
+            "containment_floor_us": 1.0,
+            "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+            "ratio_max": 1.05,
+            "ratio_min": 0.8,
+            "ratio_min_marker_nodes": 512
+          },
+          "status": "PASS_CONTAINMENT_ONLY",
+          "two_sided_ratio_accepted": false,
+          "two_sided_ratio_required": false
+        },
+        "queried_rate_chain_us": 1.8435026550445848,
+        "rep": 1,
+        "tick_delta": 184
+      },
+      {
+        "graph_elapsed_us": 931.2499761581421,
+        "marker_nodes": 512,
+        "payload_kernel": false,
+        "queried_rate_assessment": {
+          "accepted": true,
+          "chain_elapsed_us": 928.2035868149484,
+          "chain_to_graph_ratio": 0.996728709346376,
+          "contained": true,
+          "containment_allowance_us": 1.0,
+          "graph_elapsed_us": 931.2499761581421,
+          "native_clock_khz": 99810,
+          "policy": {
+            "containment_RTC_ticks": 2,
+            "containment_floor_us": 1.0,
+            "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+            "ratio_max": 1.05,
+            "ratio_min": 0.8,
+            "ratio_min_marker_nodes": 512
+          },
+          "status": "PASS_EMPIRICAL_RATIO_AND_CONTAINMENT",
+          "two_sided_ratio_accepted": true,
+          "two_sided_ratio_required": true
+        },
+        "queried_rate_chain_us": 928.2035868149484,
+        "rep": 0,
+        "tick_delta": 92644
+      },
+      {
+        "graph_elapsed_us": 931.0889840126038,
+        "marker_nodes": 512,
+        "payload_kernel": false,
+        "queried_rate_assessment": {
+          "accepted": true,
+          "chain_elapsed_us": 928.1234345255987,
+          "chain_to_graph_ratio": 0.9968149666273305,
+          "contained": true,
+          "containment_allowance_us": 1.0,
+          "graph_elapsed_us": 931.0889840126038,
+          "native_clock_khz": 99810,
+          "policy": {
+            "containment_RTC_ticks": 2,
+            "containment_floor_us": 1.0,
+            "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+            "ratio_max": 1.05,
+            "ratio_min": 0.8,
+            "ratio_min_marker_nodes": 512
+          },
+          "status": "PASS_EMPIRICAL_RATIO_AND_CONTAINMENT",
+          "two_sided_ratio_accepted": true,
+          "two_sided_ratio_required": true
+        },
+        "queried_rate_chain_us": 928.1234345255987,
+        "rep": 1,
+        "tick_delta": 92636
+      },
+      {
+        "graph_elapsed_us": 3708.080053329468,
+        "marker_nodes": 2048,
+        "payload_kernel": false,
+        "queried_rate_assessment": {
+          "accepted": false,
+          "chain_elapsed_us": 3710.289550145276,
+          "chain_to_graph_ratio": 1.0005958600634375,
+          "contained": false,
+          "containment_allowance_us": 1.0,
+          "graph_elapsed_us": 3708.080053329468,
+          "native_clock_khz": 99810,
+          "policy": {
+            "containment_RTC_ticks": 2,
+            "containment_floor_us": 1.0,
+            "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+            "ratio_max": 1.05,
+            "ratio_min": 0.8,
+            "ratio_min_marker_nodes": 512
+          },
+          "status": "FAIL_EMPIRICAL_CLOCK_AGREEMENT",
+          "two_sided_ratio_accepted": true,
+          "two_sided_ratio_required": true
+        },
+        "queried_rate_chain_us": 3710.289550145276,
+        "rep": 0,
+        "tick_delta": 370324
+      },
+      {
+        "graph_elapsed_us": 3712.4390602111816,
+        "marker_nodes": 2048,
+        "payload_kernel": false,
+        "queried_rate_assessment": {
+          "accepted": false,
+          "chain_elapsed_us": 3714.8582306382127,
+          "chain_to_graph_ratio": 1.0006516390943514,
+          "contained": false,
+          "containment_allowance_us": 1.0,
+          "graph_elapsed_us": 3712.4390602111816,
+          "native_clock_khz": 99810,
+          "policy": {
+            "containment_RTC_ticks": 2,
+            "containment_floor_us": 1.0,
+            "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+            "ratio_max": 1.05,
+            "ratio_min": 0.8,
+            "ratio_min_marker_nodes": 512
+          },
+          "status": "FAIL_EMPIRICAL_CLOCK_AGREEMENT",
+          "two_sided_ratio_accepted": true,
+          "two_sided_ratio_required": true
+        },
+        "queried_rate_chain_us": 3714.8582306382127,
+        "rep": 1,
+        "tick_delta": 370780
+      }
+    ],
+    "training_residuals": {
+      "points": 6,
+      "raw_predictions": [
+        {
+          "graph_prediction_us": 6.672268812894629,
+          "marker_nodes": 2,
+          "payload_kernel": false,
+          "prediction_residual_us": 0.08773097267766161,
+          "rep": 0
+        },
+        {
+          "graph_prediction_us": 6.632269407255518,
+          "marker_nodes": 2,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.07426929716573927,
+          "rep": 1
+        },
+        {
+          "graph_prediction_us": 931.2185307552993,
+          "marker_nodes": 512,
+          "payload_kernel": false,
+          "prediction_residual_us": 0.031445402842791736,
+          "rep": 0
+        },
+        {
+          "graph_prediction_us": 931.138531944021,
+          "marker_nodes": 512,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.04954793141723712,
+          "rep": 1
+        },
+        {
+          "graph_prediction_us": 3707.9772702223636,
+          "marker_nodes": 2048,
+          "payload_kernel": false,
+          "prediction_residual_us": 0.10278310710418737,
+          "rep": 0
+        },
+        {
+          "graph_prediction_us": 3712.5372024652224,
+          "marker_nodes": 2048,
+          "payload_kernel": false,
+          "prediction_residual_us": -0.0981422540407948,
+          "rep": 1
+        }
+      ],
+      "residual_us_RMS": 0.07837169139250573,
+      "residual_us_max": 0.10278310710418737,
+      "residual_us_median": -0.009051264287222693,
+      "residual_us_min": -0.0981422540407948
+    }
+  },
+  "raw_replay_records": 100,
+  "raw_timestamps_corrected": false,
+  "remote_cleanup": {
+    "leader_reserved_until_cleanup": true,
+    "remaining_owned_descendants": [],
+    "status": "PASS"
+  },
+  "retained_EX_until_zero_cleanup_then_closed": true,
+  "retained_PM4": "UNASSESSED",
+  "root_decimal_training_fit": {
+    "effective_khz_diagnostic": "100001.48592430262460849250430790978932389705371876",
+    "intercept_us": "4.7922967478563147778686683508234514557590513146",
+    "points": 6,
+    "slope_us_per_RTC_tick": "0.0099998514097776757639905088177417349240419761966604"
+  },
+  "saved_revalidation": {
+    "calibration_qualification": "NOT_QUALIFIED_REPORT_ONLY",
+    "model_quality": "UNASSESSED",
+    "physical_clock_precision": "UNASSESSED",
+    "publication_records": 1133,
+    "raw_replays": 100,
+    "retained_PM4": "UNASSESSED",
+    "sampled_chains": 36,
+    "status": "REPORT_ONLY_RECOMPUTED_STRUCTURE_AND_OBSERVATIONS"
+  },
+  "saved_validator_sha256": "8d88cb1cea579de47aa6e390626eb27554f7b0f73b2769234c8a911a06fba847",
+  "schema": "GLM53_PHASE_CLOCK_RATE_DIAGNOSTIC_ACTUAL_V1",
+  "seven_idle_integer_zero": true,
+  "status": "NATIVE_RECORDED_ORIGINAL_OUTER_FAILED_SAVED_REVALIDATION_PASS_REPORT_ONLY",
+  "training_rate_difference_percent": 0.19185044013891872,
+  "validator_correction": "HIP null/default replay stream handle0 is valid; original positive-handle guard failed. Explicit capture stream remains positive; negative/bool/mismatched replay handles remain rejected."
+}

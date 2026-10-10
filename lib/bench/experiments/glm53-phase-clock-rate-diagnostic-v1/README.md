@@ -1,10 +1,11 @@
-This is an unexecuted REPORT_ONLY diagnostic. The frozen v2 calibration and
+This is a REPORT_ONLY diagnostic with completed native collection and saved
+revalidation. The original outer run failed its default-stream validator;
+that failure remains preserved. See the actual-run evidence below. The frozen v2 calibration and
 its failed 1-microsecond containment assessment remain unchanged. The prospective
 path is G/codex/phase-clock-rate-diagnostic-fixture-v1, with versioned
 GLM53_PHASE_CLOCK_RATE_DIAGNOSTIC_PLAN_V1/BUNDLE_V1 schemas. Parent helper/plan
 source-template hashes remain unbound. Root has prepared and frozen the
-11-file fixture with actual component/plan/parent bindings; no staging or
-native execution occurred. The preparation receipt is
+11-file fixture with actual component/plan/parent bindings. The original preparation receipt is
 `lib/bench/results/glm53-phase-clock-rate-diagnostic-prepared-v1.json`.
 Its manifest SHA is
 `9e15d685062c85d516e6d79a880b1d6d566ffdbf74127ee3e94c9df052c61c34`.
@@ -116,3 +117,37 @@ focused CPU groups. No native report, runtime/source equality, calibration or
 supervisor qualification follows from these CPU controls. The parent remains
 unbound; a future supervisor must validate the report-only terminal schema and
 all 100 saved raw records rather than applying the strict v2 success validator.
+
+Actual session34216 completed native collection in9.851 seconds with fixture
+and parent exits0, all100 exclusive raw replay sidecars,36 sampled chains and
+1133 clock publication records. Four production PID/birth/boot/dropin identities
+remained unchanged, exact42/stop and seven idle counters passed, and19 parent
+command closures plus two outer closures and the remote guardian contained no
+owned descendants. The same exclusive descriptor remained held through cleanup
+and closed before actual terminal exit1.
+
+The original outer failed `EXTERNAL_CAPTURE_TOPOLOGY` because its validator
+required a positive replay stream handle. Actual HIP default replay stream is0;
+the explicit capture stream is positive. The corrected saved-data validator
+permits0 while refusing negative, boolean and mismatched replay handles. Root
+reran all seven CPU groups and independently validated the complete original
+saved data, including sidecar/original-copy hashes, all publications and every
+fit/held-out prediction. No native run or original receipt was replaced.
+
+The six prospectively declared training observations give effective diagnostic
+rate100001.485924kHz and intercept4.79229675us, compared with queried99810kHz:
+a0.19185044% conversion discrepancy. Root separately recomputed these coefficients
+with50-digit decimal arithmetic. The six later empty observations have residual
+RMS0.072016us against that training model; four held-out4096-marker empty spans
+have RMS0.240436us and maximum absolute residual0.362125us. Payload held-outs
+have RMS0.720536us and maximum absolute residual2.181772us. Original queried-rate
+assessments disagree in15/32 timed and3/4 backpressure samples and remain intact.
+These observations support a conversion-mismatch explanation for the prior
+containment failure; they do not establish physical precision, qualify model
+phase timing or authorize corrected timestamps. The discrepancy is far too small
+to explain the large model throughput gap by itself.
+
+The actual archive is
+`lib/bench/results/glm53-phase-clock-rate-diagnostic-actual-v1.json` at SHA
+`c30024a1314f1b7cf181309ed3b7d21e3f0ed6fdb0ebc1f9a3c70095b1bfc05a`.
+Calibration remains `NOT_QUALIFIED_REPORT_ONLY`.
