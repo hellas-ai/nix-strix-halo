@@ -1,7 +1,8 @@
 The completed isolated four-rank MSAR control passed its native byte checks
-and production/ownership closure. The one-shot kernel is not a general
-replacement: per-call HIP event p50 improved only for BF16 C1 and regressed
-on every measured core pair for the other hidden-6144 payloads.
+and production/ownership closure. The table below describes its supplemental
+hidden-6144 shapes, inherited from the component fixture. GLM's actual hidden
+width is 4096; see the [corrected GLM payload analysis](glm53-msar-glm4096-results-v1.md).
+The one-shot kernel is not a general replacement under either sizing.
 
 | Payload | Bytes | Two-shot event p50, µs | One-shot event p50, µs | Same-core gain, µs |
 | --- | ---: | ---: | ---: | ---: |

@@ -1,0 +1,2721 @@
+{
+  "auditor_sha256": "fac78448aee0dc4fb2e4c17b56c5b9d8515b2ff0ff3d212603f32bcdadefae61",
+  "limits": [
+    "The original sealed fixture and 6144 supplemental archive are unchanged.",
+    "Payload size maps the linear native C ABI; this does not prove model dispatch or equivalence.",
+    "Source/config correspondence only; current loaded checkpoint tensors were not reattested.",
+    "Same-core pairs retain time/order and peer-straggler effects; ranks are not independent trials.",
+    "HIP events and host eager/graph summaries are separate methods, not physical roofline measurements.",
+    "No new fleet/GPU actions, TC0 comparison, production activation or quality qualification."
+  ],
+  "model_config": {
+    "hc_mult": 4,
+    "hidden_size": 4096,
+    "model_type": "glm5_next_text",
+    "num_hidden_layers": 45,
+    "path": "/models/GLM-5.3-Flash-FP8/config.json",
+    "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f"
+  },
+  "original_archive_sha256": "b36fb4f6c7e297bc5ab1fd03e8cb8af9e640ad72967b0c4e879ca9b6fae4a3b7",
+  "original_supplemental_hidden": 6144,
+  "schema": "GLM53_MSAR_ACTUAL_HIDDEN4096_SAVED_V1",
+  "shapes": [
+    {
+      "bytes": 8192,
+      "descriptive_summary": {
+        "eager_p50_us": {
+          "gain_range_us": [
+            -235.73299999999998,
+            4.108999999999998
+          ],
+          "one_shot_median_us": 252.3275,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": -116.21499999999999,
+          "two_shot_median_us": 136.5495
+        },
+        "event_p50_us": {
+          "gain_range_us": [
+            2.7250000000000014,
+            3.039999999999999
+          ],
+          "one_shot_median_us": 21.239,
+          "pairs": 8,
+          "positive_pairs": 8,
+          "same_core_gain_median_us": 2.842500000000001,
+          "two_shot_median_us": 24.099
+        },
+        "event_p99_us": {
+          "gain_range_us": [
+            3.4800000000000004,
+            4424.132
+          ],
+          "one_shot_median_us": 4583.3455,
+          "pairs": 8,
+          "positive_pairs": 8,
+          "same_core_gain_median_us": 1363.727,
+          "two_shot_median_us": 5946.9085000000005
+        },
+        "graph_max_us": {
+          "gain_range_us": [
+            -6.8260000000000005,
+            11.603000000000002
+          ],
+          "one_shot_median_us": 488.0145,
+          "pairs": 8,
+          "positive_pairs": 7,
+          "same_core_gain_median_us": 0.07949999999993906,
+          "two_shot_median_us": 489.301
+        },
+        "graph_p50_us": {
+          "gain_range_us": [
+            -50.006,
+            3.036999999999999
+          ],
+          "one_shot_median_us": 107.063,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": -21.2515,
+          "two_shot_median_us": 85.82600000000001
+        }
+      },
+      "dtype": "bf16",
+      "hidden": 4096,
+      "query_rows": 1,
+      "same_core_pairs": [
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -235.664,
+              "one_shot_us": 486.0,
+              "two_shot_us": 250.336
+            },
+            "event_p50_us": {
+              "gain_us": 2.84,
+              "one_shot_us": 21.239,
+              "two_shot_us": 24.079
+            },
+            "event_p99_us": {
+              "gain_us": 2722.9660000000003,
+              "one_shot_us": 9141.092,
+              "two_shot_us": 11864.058
+            },
+            "graph_max_us": {
+              "gain_us": 0.07299999999997908,
+              "one_shot_us": 940.24,
+              "two_shot_us": 940.313
+            },
+            "graph_p50_us": {
+              "gain_us": -50.006,
+              "one_shot_us": 200.023,
+              "two_shot_us": 150.017
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 3.233999999999998,
+              "one_shot_us": 18.62,
+              "two_shot_us": 21.854
+            },
+            "event_p50_us": {
+              "gain_us": 3.039999999999999,
+              "one_shot_us": 21.079,
+              "two_shot_us": 24.119
+            },
+            "event_p99_us": {
+              "gain_us": 3.4800000000000004,
+              "one_shot_us": 24.319,
+              "two_shot_us": 27.799
+            },
+            "graph_max_us": {
+              "gain_us": 2.5839999999999996,
+              "one_shot_us": 21.774,
+              "two_shot_us": 24.358
+            },
+            "graph_p50_us": {
+              "gain_us": 3.0330000000000013,
+              "one_shot_us": 18.595,
+              "two_shot_us": 21.628
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -235.73000000000002,
+              "one_shot_us": 486.069,
+              "two_shot_us": 250.339
+            },
+            "event_p50_us": {
+              "gain_us": 2.801000000000002,
+              "one_shot_us": 21.319,
+              "two_shot_us": 24.12
+            },
+            "event_p99_us": {
+              "gain_us": 4424.132,
+              "one_shot_us": 9140.892,
+              "two_shot_us": 13565.024
+            },
+            "graph_max_us": {
+              "gain_us": 0.07500000000004547,
+              "one_shot_us": 940.246,
+              "two_shot_us": 940.321
+            },
+            "graph_p50_us": {
+              "gain_us": -45.506,
+              "one_shot_us": 195.519,
+              "two_shot_us": 150.013
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 3.713000000000001,
+              "one_shot_us": 18.627,
+              "two_shot_us": 22.34
+            },
+            "event_p50_us": {
+              "gain_us": 2.960000000000001,
+              "one_shot_us": 21.159,
+              "two_shot_us": 24.119
+            },
+            "event_p99_us": {
+              "gain_us": 3.960000000000001,
+              "one_shot_us": 25.799,
+              "two_shot_us": 29.759
+            },
+            "graph_max_us": {
+              "gain_us": 11.603000000000002,
+              "one_shot_us": 23.012,
+              "two_shot_us": 34.615
+            },
+            "graph_p50_us": {
+              "gain_us": 3.003,
+              "one_shot_us": 18.607,
+              "two_shot_us": 21.61
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -235.73299999999998,
+              "one_shot_us": 486.068,
+              "two_shot_us": 250.335
+            },
+            "event_p50_us": {
+              "gain_us": 2.7250000000000014,
+              "one_shot_us": 21.279,
+              "two_shot_us": 24.004
+            },
+            "event_p99_us": {
+              "gain_us": 4262.975,
+              "one_shot_us": 9244.475,
+              "two_shot_us": 13507.45
+            },
+            "graph_max_us": {
+              "gain_us": 0.07799999999997453,
+              "one_shot_us": 940.236,
+              "two_shot_us": 940.314
+            },
+            "graph_p50_us": {
+              "gain_us": -48.866000000000014,
+              "one_shot_us": 198.883,
+              "two_shot_us": 150.017
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 4.108999999999998,
+              "one_shot_us": 18.655,
+              "two_shot_us": 22.764
+            },
+            "event_p50_us": {
+              "gain_us": 2.884999999999998,
+              "one_shot_us": 21.239,
+              "two_shot_us": 24.124
+            },
+            "event_p99_us": {
+              "gain_us": 4.4879999999999995,
+              "one_shot_us": 24.726,
+              "two_shot_us": 29.214
+            },
+            "graph_max_us": {
+              "gain_us": 2.4920000000000044,
+              "one_shot_us": 35.8,
+              "two_shot_us": 38.292
+            },
+            "graph_p50_us": {
+              "gain_us": 3.036999999999999,
+              "one_shot_us": 18.602,
+              "two_shot_us": 21.639
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -235.724,
+              "one_shot_us": 486.06,
+              "two_shot_us": 250.336
+            },
+            "event_p50_us": {
+              "gain_us": 2.725999999999999,
+              "one_shot_us": 21.239,
+              "two_shot_us": 23.965
+            },
+            "event_p99_us": {
+              "gain_us": 3182.1409999999996,
+              "one_shot_us": 9245.308,
+              "two_shot_us": 12427.449
+            },
+            "graph_max_us": {
+              "gain_us": 0.0809999999999036,
+              "one_shot_us": 940.229,
+              "two_shot_us": 940.31
+            },
+            "graph_p50_us": {
+              "gain_us": -48.773000000000025,
+              "one_shot_us": 198.8,
+              "two_shot_us": 150.027
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 3
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 3.7959999999999994,
+              "one_shot_us": 18.633,
+              "two_shot_us": 22.429
+            },
+            "event_p50_us": {
+              "gain_us": 2.8450000000000024,
+              "one_shot_us": 21.159,
+              "two_shot_us": 24.004
+            },
+            "event_p99_us": {
+              "gain_us": 4.128,
+              "one_shot_us": 25.407,
+              "two_shot_us": 29.535
+            },
+            "graph_max_us": {
+              "gain_us": -6.8260000000000005,
+              "one_shot_us": 35.384,
+              "two_shot_us": 28.558
+            },
+            "graph_p50_us": {
+              "gain_us": 3.0150000000000006,
+              "one_shot_us": 18.595,
+              "two_shot_us": 21.61
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "bytes": 16384,
+      "descriptive_summary": {
+        "eager_p50_us": {
+          "gain_range_us": [
+            -73.03899999999999,
+            -0.4809999999999981
+          ],
+          "one_shot_median_us": 132.522,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -36.78899999999999,
+          "two_shot_median_us": 95.75699999999999
+        },
+        "event_p50_us": {
+          "gain_range_us": [
+            -1.0010000000000012,
+            -0.6400000000000006
+          ],
+          "one_shot_median_us": 29.939,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -0.7604999999999986,
+          "two_shot_median_us": 29.199
+        },
+        "event_p99_us": {
+          "gain_range_us": [
+            -9655.195,
+            0.6799999999999997
+          ],
+          "one_shot_median_us": 5037.867,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": -4495.32,
+          "two_shot_median_us": 538.582
+        },
+        "graph_max_us": {
+          "gain_range_us": [
+            -1005.108,
+            -4.179000000000002
+          ],
+          "one_shot_median_us": 980.795,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -510.91849999999994,
+          "two_shot_median_us": 470.3015
+        },
+        "graph_p50_us": {
+          "gain_range_us": [
+            -116.92500000000001,
+            -0.38200000000000145
+          ],
+          "one_shot_median_us": 164.319,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -58.667500000000004,
+          "two_shot_median_us": 105.665
+        }
+      },
+      "dtype": "bf16",
+      "hidden": 4096,
+      "query_rows": 2,
+      "same_core_pairs": [
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -73.018,
+              "one_shot_us": 237.603,
+              "two_shot_us": 164.585
+            },
+            "event_p50_us": {
+              "gain_us": -0.7999999999999972,
+              "one_shot_us": 29.999,
+              "two_shot_us": 29.199
+            },
+            "event_p99_us": {
+              "gain_us": -9011.097,
+              "one_shot_us": 10059.813,
+              "two_shot_us": 1048.716
+            },
+            "graph_max_us": {
+              "gain_us": -1004.9599999999999,
+              "one_shot_us": 1913.216,
+              "two_shot_us": 908.256
+            },
+            "graph_p50_us": {
+              "gain_us": -116.923,
+              "one_shot_us": 301.236,
+              "two_shot_us": 184.313
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -0.5749999999999993,
+              "one_shot_us": 27.463,
+              "two_shot_us": 26.888
+            },
+            "event_p50_us": {
+              "gain_us": -0.6810000000000009,
+              "one_shot_us": 29.919,
+              "two_shot_us": 29.238
+            },
+            "event_p99_us": {
+              "gain_us": 0.20000000000000284,
+              "one_shot_us": 33.238,
+              "two_shot_us": 33.438
+            },
+            "graph_max_us": {
+              "gain_us": -4.453000000000003,
+              "one_shot_us": 33.959,
+              "two_shot_us": 29.506
+            },
+            "graph_p50_us": {
+              "gain_us": -0.3960000000000008,
+              "one_shot_us": 27.396,
+              "two_shot_us": 27.0
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -73.03899999999999,
+              "one_shot_us": 237.6,
+              "two_shot_us": 164.561
+            },
+            "event_p50_us": {
+              "gain_us": -0.759999999999998,
+              "one_shot_us": 29.959,
+              "two_shot_us": 29.199
+            },
+            "event_p99_us": {
+              "gain_us": -9655.195,
+              "one_shot_us": 10697.56,
+              "two_shot_us": 1042.365
+            },
+            "graph_max_us": {
+              "gain_us": -1004.984,
+              "one_shot_us": 1913.249,
+              "two_shot_us": 908.265
+            },
+            "graph_p50_us": {
+              "gain_us": -116.905,
+              "one_shot_us": 301.231,
+              "two_shot_us": 184.326
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -0.5770000000000017,
+              "one_shot_us": 27.469,
+              "two_shot_us": 26.892
+            },
+            "event_p50_us": {
+              "gain_us": -0.6400000000000006,
+              "one_shot_us": 29.879,
+              "two_shot_us": 29.239
+            },
+            "event_p99_us": {
+              "gain_us": 0.6799999999999997,
+              "one_shot_us": 34.119,
+              "two_shot_us": 34.799
+            },
+            "graph_max_us": {
+              "gain_us": -4.179000000000002,
+              "one_shot_us": 33.673,
+              "two_shot_us": 29.494
+            },
+            "graph_p50_us": {
+              "gain_us": -0.38200000000000145,
+              "one_shot_us": 27.407,
+              "two_shot_us": 27.025
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -73.02600000000001,
+              "one_shot_us": 237.583,
+              "two_shot_us": 164.557
+            },
+            "event_p50_us": {
+              "gain_us": -1.0010000000000012,
+              "one_shot_us": 30.135,
+              "two_shot_us": 29.134
+            },
+            "event_p99_us": {
+              "gain_us": -9010.443000000001,
+              "one_shot_us": 10060.859,
+              "two_shot_us": 1050.416
+            },
+            "graph_max_us": {
+              "gain_us": -1005.108,
+              "one_shot_us": 1913.369,
+              "two_shot_us": 908.261
+            },
+            "graph_p50_us": {
+              "gain_us": -116.91999999999999,
+              "one_shot_us": 301.227,
+              "two_shot_us": 184.307
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -0.4920000000000009,
+              "one_shot_us": 27.449,
+              "two_shot_us": 26.957
+            },
+            "event_p50_us": {
+              "gain_us": -0.7619999999999969,
+              "one_shot_us": 30.016,
+              "two_shot_us": 29.254
+            },
+            "event_p99_us": {
+              "gain_us": 0.6409999999999982,
+              "one_shot_us": 33.582,
+              "two_shot_us": 34.223
+            },
+            "graph_max_us": {
+              "gain_us": -16.877000000000002,
+              "one_shot_us": 48.374,
+              "two_shot_us": 31.497
+            },
+            "graph_p50_us": {
+              "gain_us": -0.4280000000000008,
+              "one_shot_us": 27.411,
+              "two_shot_us": 26.983
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -73.00099999999998,
+              "one_shot_us": 237.575,
+              "two_shot_us": 164.574
+            },
+            "event_p50_us": {
+              "gain_us": -0.7609999999999992,
+              "one_shot_us": 29.895,
+              "two_shot_us": 29.134
+            },
+            "event_p99_us": {
+              "gain_us": -8990.84,
+              "one_shot_us": 10041.615,
+              "two_shot_us": 1050.775
+            },
+            "graph_max_us": {
+              "gain_us": -1005.086,
+              "one_shot_us": 1913.356,
+              "two_shot_us": 908.27
+            },
+            "graph_p50_us": {
+              "gain_us": -116.92500000000001,
+              "one_shot_us": 301.23,
+              "two_shot_us": 184.305
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 3
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -0.4809999999999981,
+              "one_shot_us": 27.438,
+              "two_shot_us": 26.957
+            },
+            "event_p50_us": {
+              "gain_us": -0.6810000000000009,
+              "one_shot_us": 29.815,
+              "two_shot_us": 29.134
+            },
+            "event_p99_us": {
+              "gain_us": 0.642000000000003,
+              "one_shot_us": 33.181,
+              "two_shot_us": 33.823
+            },
+            "graph_max_us": {
+              "gain_us": -4.765999999999998,
+              "one_shot_us": 37.113,
+              "two_shot_us": 32.347
+            },
+            "graph_p50_us": {
+              "gain_us": -0.4299999999999997,
+              "one_shot_us": 27.402,
+              "two_shot_us": 26.972
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "bytes": 24576,
+      "descriptive_summary": {
+        "eager_p50_us": {
+          "gain_range_us": [
+            -173.635,
+            -3.510000000000005
+          ],
+          "one_shot_median_us": 196.5515,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -88.9,
+          "two_shot_median_us": 108.03099999999999
+        },
+        "event_p50_us": {
+          "gain_range_us": [
+            -4.7690000000000055,
+            -4.359999999999999
+          ],
+          "one_shot_median_us": 38.7755,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -4.585000000000001,
+          "two_shot_median_us": 34.238
+        },
+        "event_p99_us": {
+          "gain_range_us": [
+            -7.132999999999996,
+            3422.7250000000004
+          ],
+          "one_shot_median_us": 4554.629000000001,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": 1237.7240000000004,
+          "two_shot_median_us": 6147.867499999999
+        },
+        "graph_max_us": {
+          "gain_range_us": [
+            -25.307000000000016,
+            -0.30700000000000216
+          ],
+          "one_shot_median_us": 382.8415,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -16.71650000000005,
+          "two_shot_median_us": 366.11850000000004
+        },
+        "graph_p50_us": {
+          "gain_range_us": [
+            -47.69800000000001,
+            -4.385000000000002
+          ],
+          "one_shot_median_us": 144.6795,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -26.034000000000002,
+          "two_shot_median_us": 118.646
+        }
+      },
+      "dtype": "bf16",
+      "hidden": 4096,
+      "query_rows": 3,
+      "same_core_pairs": [
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -173.633,
+              "one_shot_us": 357.084,
+              "two_shot_us": 183.451
+            },
+            "event_p50_us": {
+              "gain_us": -4.600999999999999,
+              "one_shot_us": 38.879,
+              "two_shot_us": 34.278
+            },
+            "event_p99_us": {
+              "gain_us": 2822.92,
+              "one_shot_us": 10062.854,
+              "two_shot_us": 12885.774
+            },
+            "graph_max_us": {
+              "gain_us": -25.281000000000063,
+              "one_shot_us": 719.315,
+              "two_shot_us": 694.034
+            },
+            "graph_p50_us": {
+              "gain_us": -47.67099999999999,
+              "one_shot_us": 253.167,
+              "two_shot_us": 205.496
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -4.305,
+              "one_shot_us": 36.144,
+              "two_shot_us": 31.839
+            },
+            "event_p50_us": {
+              "gain_us": -4.561,
+              "one_shot_us": 38.759,
+              "two_shot_us": 34.198
+            },
+            "event_p99_us": {
+              "gain_us": -5.359999999999999,
+              "one_shot_us": 42.719,
+              "two_shot_us": 37.359
+            },
+            "graph_max_us": {
+              "gain_us": -7.650999999999996,
+              "one_shot_us": 42.223,
+              "two_shot_us": 34.572
+            },
+            "graph_p50_us": {
+              "gain_us": -4.385000000000002,
+              "one_shot_us": 36.188,
+              "two_shot_us": 31.803
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -173.635,
+              "one_shot_us": 357.089,
+              "two_shot_us": 183.454
+            },
+            "event_p50_us": {
+              "gain_us": -4.561,
+              "one_shot_us": 38.839,
+              "two_shot_us": 34.278
+            },
+            "event_p99_us": {
+              "gain_us": 3422.7250000000004,
+              "one_shot_us": 9277.608,
+              "two_shot_us": 12700.333
+            },
+            "graph_max_us": {
+              "gain_us": -25.307000000000016,
+              "one_shot_us": 719.325,
+              "two_shot_us": 694.018
+            },
+            "graph_p50_us": {
+              "gain_us": -47.662000000000006,
+              "one_shot_us": 253.168,
+              "two_shot_us": 205.506
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -3.9650000000000034,
+              "one_shot_us": 36.127,
+              "two_shot_us": 32.162
+            },
+            "event_p50_us": {
+              "gain_us": -4.359999999999999,
+              "one_shot_us": 38.639,
+              "two_shot_us": 34.279
+            },
+            "event_p99_us": {
+              "gain_us": -5.279999999999994,
+              "one_shot_us": 43.599,
+              "two_shot_us": 38.319
+            },
+            "graph_max_us": {
+              "gain_us": -7.230000000000004,
+              "one_shot_us": 42.029,
+              "two_shot_us": 34.799
+            },
+            "graph_p50_us": {
+              "gain_us": -4.388000000000002,
+              "one_shot_us": 36.188,
+              "two_shot_us": 31.8
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -173.495,
+              "one_shot_us": 356.959,
+              "two_shot_us": 183.464
+            },
+            "event_p50_us": {
+              "gain_us": -4.7690000000000055,
+              "one_shot_us": 39.072,
+              "two_shot_us": 34.303
+            },
+            "event_p99_us": {
+              "gain_us": 2480.728000000001,
+              "one_shot_us": 10068.596,
+              "two_shot_us": 12549.324
+            },
+            "graph_max_us": {
+              "gain_us": -25.295999999999935,
+              "one_shot_us": 719.309,
+              "two_shot_us": 694.013
+            },
+            "graph_p50_us": {
+              "gain_us": -47.69800000000001,
+              "one_shot_us": 253.187,
+              "two_shot_us": 205.489
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -3.527000000000001,
+              "one_shot_us": 36.136,
+              "two_shot_us": 32.609
+            },
+            "event_p50_us": {
+              "gain_us": -4.609000000000002,
+              "one_shot_us": 38.792,
+              "two_shot_us": 34.183
+            },
+            "event_p99_us": {
+              "gain_us": -5.689999999999998,
+              "one_shot_us": 43.199,
+              "two_shot_us": 37.509
+            },
+            "graph_max_us": {
+              "gain_us": -0.30700000000000216,
+              "one_shot_us": 38.293,
+              "two_shot_us": 37.986
+            },
+            "graph_p50_us": {
+              "gain_us": -4.385999999999999,
+              "one_shot_us": 36.177,
+              "two_shot_us": 31.791
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -173.591,
+              "one_shot_us": 357.057,
+              "two_shot_us": 183.466
+            },
+            "event_p50_us": {
+              "gain_us": -4.569000000000003,
+              "one_shot_us": 38.712,
+              "two_shot_us": 34.143
+            },
+            "event_p99_us": {
+              "gain_us": 3192.7599999999984,
+              "one_shot_us": 9064.656,
+              "two_shot_us": 12257.416
+            },
+            "graph_max_us": {
+              "gain_us": -25.270000000000095,
+              "one_shot_us": 719.296,
+              "two_shot_us": 694.026
+            },
+            "graph_p50_us": {
+              "gain_us": -47.68799999999999,
+              "one_shot_us": 253.182,
+              "two_shot_us": 205.494
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 3
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -3.510000000000005,
+              "one_shot_us": 36.121,
+              "two_shot_us": 32.611
+            },
+            "event_p50_us": {
+              "gain_us": -4.607999999999997,
+              "one_shot_us": 38.711,
+              "two_shot_us": 34.103
+            },
+            "event_p99_us": {
+              "gain_us": -7.132999999999996,
+              "one_shot_us": 44.602,
+              "two_shot_us": 37.469
+            },
+            "graph_max_us": {
+              "gain_us": -8.163000000000004,
+              "one_shot_us": 46.387,
+              "two_shot_us": 38.224
+            },
+            "graph_p50_us": {
+              "gain_us": -4.405999999999999,
+              "one_shot_us": 36.192,
+              "two_shot_us": 31.786
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "bytes": 32768,
+      "descriptive_summary": {
+        "eager_p50_us": {
+          "gain_range_us": [
+            -9.189999999999998,
+            4.627999999999986
+          ],
+          "one_shot_median_us": 155.142,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": -2.256999999999998,
+          "two_shot_median_us": 152.8915
+        },
+        "event_p50_us": {
+          "gain_range_us": [
+            -9.457999999999998,
+            -9.039000000000001
+          ],
+          "one_shot_median_us": 46.918,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -9.257500000000004,
+          "two_shot_median_us": 37.639
+        },
+        "event_p99_us": {
+          "gain_range_us": [
+            -428.9490000000005,
+            1622.7710000000006
+          ],
+          "one_shot_median_us": 5043.723,
+          "pairs": 8,
+          "positive_pairs": 3,
+          "same_core_gain_median_us": -3.1409999999999982,
+          "two_shot_median_us": 5054.893999999999
+        },
+        "graph_max_us": {
+          "gain_range_us": [
+            -16.522,
+            96.07300000000009
+          ],
+          "one_shot_median_us": 783.8095,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": 45.14800000000008,
+          "two_shot_median_us": 828.9860000000001
+        },
+        "graph_p50_us": {
+          "gain_range_us": [
+            -10.574999999999989,
+            -8.155000000000001
+          ],
+          "one_shot_median_us": 153.42100000000002,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -9.783500000000007,
+          "two_shot_median_us": 144.07150000000001
+        }
+      },
+      "dtype": "bf16",
+      "hidden": 4096,
+      "query_rows": 4,
+      "same_core_pairs": [
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 4.604000000000042,
+              "one_shot_us": 265.881,
+              "two_shot_us": 270.485
+            },
+            "event_p50_us": {
+              "gain_us": -9.079999999999998,
+              "one_shot_us": 46.918,
+              "two_shot_us": 37.838
+            },
+            "event_p99_us": {
+              "gain_us": 1622.7710000000006,
+              "one_shot_us": 10046.295,
+              "two_shot_us": 11669.066
+            },
+            "graph_max_us": {
+              "gain_us": 96.00300000000016,
+              "one_shot_us": 1507.272,
+              "two_shot_us": 1603.275
+            },
+            "graph_p50_us": {
+              "gain_us": -10.548000000000002,
+              "one_shot_us": 262.279,
+              "two_shot_us": 251.731
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -9.189999999999998,
+              "one_shot_us": 44.39,
+              "two_shot_us": 35.2
+            },
+            "event_p50_us": {
+              "gain_us": -9.278999999999996,
+              "one_shot_us": 46.918,
+              "two_shot_us": 37.639
+            },
+            "event_p99_us": {
+              "gain_us": -13.439,
+              "one_shot_us": 54.238,
+              "two_shot_us": 40.799
+            },
+            "graph_max_us": {
+              "gain_us": -16.522,
+              "one_shot_us": 54.141,
+              "two_shot_us": 37.619
+            },
+            "graph_p50_us": {
+              "gain_us": -9.023000000000003,
+              "one_shot_us": 44.554,
+              "two_shot_us": 35.531
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 4.627999999999986,
+              "one_shot_us": 265.89,
+              "two_shot_us": 270.518
+            },
+            "event_p50_us": {
+              "gain_us": -9.039000000000001,
+              "one_shot_us": 46.798,
+              "two_shot_us": 37.759
+            },
+            "event_p99_us": {
+              "gain_us": 1334.835000000001,
+              "one_shot_us": 10182.098,
+              "two_shot_us": 11516.933
+            },
+            "graph_max_us": {
+              "gain_us": 96.03099999999995,
+              "one_shot_us": 1507.268,
+              "two_shot_us": 1603.299
+            },
+            "graph_p50_us": {
+              "gain_us": -10.574999999999989,
+              "one_shot_us": 262.301,
+              "two_shot_us": 251.726
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -9.097999999999999,
+              "one_shot_us": 44.376,
+              "two_shot_us": 35.278
+            },
+            "event_p50_us": {
+              "gain_us": -9.239999999999995,
+              "one_shot_us": 46.879,
+              "two_shot_us": 37.639
+            },
+            "event_p99_us": {
+              "gain_us": -5.119999999999997,
+              "one_shot_us": 53.238,
+              "two_shot_us": 48.118
+            },
+            "graph_max_us": {
+              "gain_us": -6.817,
+              "one_shot_us": 46.852,
+              "two_shot_us": 40.035
+            },
+            "graph_p50_us": {
+              "gain_us": -8.585,
+              "one_shot_us": 44.548,
+              "two_shot_us": 35.963
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 4.584000000000003,
+              "one_shot_us": 265.918,
+              "two_shot_us": 270.502
+            },
+            "event_p50_us": {
+              "gain_us": -9.258000000000003,
+              "one_shot_us": 46.887,
+              "two_shot_us": 37.629
+            },
+            "event_p99_us": {
+              "gain_us": 24.243999999998778,
+              "one_shot_us": 10033.208,
+              "two_shot_us": 10057.452
+            },
+            "graph_max_us": {
+              "gain_us": 96.07300000000009,
+              "one_shot_us": 1507.215,
+              "two_shot_us": 1603.288
+            },
+            "graph_p50_us": {
+              "gain_us": -10.574000000000012,
+              "one_shot_us": 262.295,
+              "two_shot_us": 251.721
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -9.104999999999997,
+              "one_shot_us": 44.403,
+              "two_shot_us": 35.298
+            },
+            "event_p50_us": {
+              "gain_us": -9.418,
+              "one_shot_us": 46.967,
+              "two_shot_us": 37.549
+            },
+            "event_p99_us": {
+              "gain_us": -7.454000000000001,
+              "one_shot_us": 53.138,
+              "two_shot_us": 45.684
+            },
+            "graph_max_us": {
+              "gain_us": -5.707000000000001,
+              "one_shot_us": 60.404,
+              "two_shot_us": 54.697
+            },
+            "graph_p50_us": {
+              "gain_us": -8.155000000000001,
+              "one_shot_us": 44.581,
+              "two_shot_us": 36.426
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 4.5989999999999895,
+              "one_shot_us": 265.899,
+              "two_shot_us": 270.498
+            },
+            "event_p50_us": {
+              "gain_us": -9.257000000000005,
+              "one_shot_us": 46.926,
+              "two_shot_us": 37.669
+            },
+            "event_p99_us": {
+              "gain_us": -428.9490000000005,
+              "one_shot_us": 10571.671,
+              "two_shot_us": 10142.722
+            },
+            "graph_max_us": {
+              "gain_us": 96.06899999999996,
+              "one_shot_us": 1507.226,
+              "two_shot_us": 1603.295
+            },
+            "graph_p50_us": {
+              "gain_us": -10.544000000000011,
+              "one_shot_us": 262.261,
+              "two_shot_us": 251.717
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 3
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -9.114999999999995,
+              "one_shot_us": 44.394,
+              "two_shot_us": 35.279
+            },
+            "event_p50_us": {
+              "gain_us": -9.457999999999998,
+              "one_shot_us": 46.927,
+              "two_shot_us": 37.469
+            },
+            "event_p99_us": {
+              "gain_us": -1.161999999999999,
+              "one_shot_us": 53.498,
+              "two_shot_us": 52.336
+            },
+            "graph_max_us": {
+              "gain_us": -7.927,
+              "one_shot_us": 60.282,
+              "two_shot_us": 52.355
+            },
+            "graph_p50_us": {
+              "gain_us": -8.739000000000004,
+              "one_shot_us": 44.566,
+              "two_shot_us": 35.827
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "bytes": 16384,
+      "descriptive_summary": {
+        "eager_p50_us": {
+          "gain_range_us": [
+            -11.478000000000009,
+            -0.5560000000000009
+          ],
+          "one_shot_median_us": 100.5515,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -6.0199999999999925,
+          "two_shot_median_us": 94.537
+        },
+        "event_p50_us": {
+          "gain_range_us": [
+            -0.7609999999999992,
+            -0.5599999999999987
+          ],
+          "one_shot_median_us": 29.947499999999998,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -0.6415000000000006,
+          "two_shot_median_us": 29.274
+        },
+        "event_p99_us": {
+          "gain_range_us": [
+            -0.40100000000000335,
+            7190.136999999999
+          ],
+          "one_shot_median_us": 4773.5315,
+          "pairs": 8,
+          "positive_pairs": 6,
+          "same_core_gain_median_us": 2912.2639999999997,
+          "two_shot_median_us": 7767.272
+        },
+        "graph_max_us": {
+          "gain_range_us": [
+            -8.381,
+            133.54700000000003
+          ],
+          "one_shot_median_us": 332.676,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": 46.038000000000004,
+          "two_shot_median_us": 395.3155
+        },
+        "graph_p50_us": {
+          "gain_range_us": [
+            -3.024000000000001,
+            20.57400000000004
+          ],
+          "one_shot_median_us": 133.0225,
+          "pairs": 8,
+          "positive_pairs": 3,
+          "same_core_gain_median_us": -0.5690000000000008,
+          "two_shot_median_us": 135.384
+        }
+      },
+      "dtype": "f32",
+      "hidden": 4096,
+      "query_rows": 1,
+      "same_core_pairs": [
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -11.460999999999984,
+              "one_shot_us": 173.725,
+              "two_shot_us": 162.264
+            },
+            "event_p50_us": {
+              "gain_us": -0.6009999999999991,
+              "one_shot_us": 29.999,
+              "two_shot_us": 29.398
+            },
+            "event_p99_us": {
+              "gain_us": 7190.136999999999,
+              "one_shot_us": 9952.022,
+              "two_shot_us": 17142.159
+            },
+            "graph_max_us": {
+              "gain_us": 95.03800000000001,
+              "one_shot_us": 659.08,
+              "two_shot_us": 754.118
+            },
+            "graph_p50_us": {
+              "gain_us": -3.024000000000001,
+              "one_shot_us": 258.851,
+              "two_shot_us": 255.827
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -0.5670000000000002,
+              "one_shot_us": 27.374,
+              "two_shot_us": 26.807
+            },
+            "event_p50_us": {
+              "gain_us": -0.7199999999999989,
+              "one_shot_us": 29.959,
+              "two_shot_us": 29.239
+            },
+            "event_p99_us": {
+              "gain_us": -0.40100000000000335,
+              "one_shot_us": 33.359,
+              "two_shot_us": 32.958
+            },
+            "graph_max_us": {
+              "gain_us": -7.973999999999997,
+              "one_shot_us": 39.73,
+              "two_shot_us": 31.756
+            },
+            "graph_p50_us": {
+              "gain_us": -0.5670000000000002,
+              "one_shot_us": 27.425,
+              "two_shot_us": 26.858
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -11.466999999999985,
+              "one_shot_us": 173.73,
+              "two_shot_us": 162.263
+            },
+            "event_p50_us": {
+              "gain_us": -0.5599999999999987,
+              "one_shot_us": 29.959,
+              "two_shot_us": 29.399
+            },
+            "event_p99_us": {
+              "gain_us": 5986.5999999999985,
+              "one_shot_us": 9513.04,
+              "two_shot_us": 15499.64
+            },
+            "graph_max_us": {
+              "gain_us": 133.52800000000002,
+              "one_shot_us": 620.563,
+              "two_shot_us": 754.091
+            },
+            "graph_p50_us": {
+              "gain_us": 5.300999999999988,
+              "one_shot_us": 238.609,
+              "two_shot_us": 243.91
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -0.5560000000000009,
+              "one_shot_us": 27.367,
+              "two_shot_us": 26.811
+            },
+            "event_p50_us": {
+              "gain_us": -0.5600000000000023,
+              "one_shot_us": 29.879,
+              "two_shot_us": 29.319
+            },
+            "event_p99_us": {
+              "gain_us": -0.1600000000000037,
+              "one_shot_us": 33.759,
+              "two_shot_us": 33.599
+            },
+            "graph_max_us": {
+              "gain_us": -2.9619999999999997,
+              "one_shot_us": 33.528,
+              "two_shot_us": 30.566
+            },
+            "graph_p50_us": {
+              "gain_us": -0.5710000000000015,
+              "one_shot_us": 27.42,
+              "two_shot_us": 26.849
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -11.471000000000004,
+              "one_shot_us": 173.744,
+              "two_shot_us": 162.273
+            },
+            "event_p50_us": {
+              "gain_us": -0.7609999999999992,
+              "one_shot_us": 30.015,
+              "two_shot_us": 29.254
+            },
+            "event_p99_us": {
+              "gain_us": 7187.084999999999,
+              "one_shot_us": 9954.183,
+              "two_shot_us": 17141.268
+            },
+            "graph_max_us": {
+              "gain_us": 133.52200000000005,
+              "one_shot_us": 620.593,
+              "two_shot_us": 754.115
+            },
+            "graph_p50_us": {
+              "gain_us": 20.57400000000004,
+              "one_shot_us": 238.658,
+              "two_shot_us": 259.232
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -0.5760000000000005,
+              "one_shot_us": 27.378,
+              "two_shot_us": 26.802
+            },
+            "event_p50_us": {
+              "gain_us": -0.6419999999999995,
+              "one_shot_us": 29.936,
+              "two_shot_us": 29.294
+            },
+            "event_p99_us": {
+              "gain_us": 0.8410000000000011,
+              "one_shot_us": 33.262,
+              "two_shot_us": 34.103
+            },
+            "graph_max_us": {
+              "gain_us": -8.249000000000002,
+              "one_shot_us": 44.789,
+              "two_shot_us": 36.54
+            },
+            "graph_p50_us": {
+              "gain_us": -0.5919999999999987,
+              "one_shot_us": 27.436,
+              "two_shot_us": 26.844
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -11.478000000000009,
+              "one_shot_us": 173.751,
+              "two_shot_us": 162.273
+            },
+            "event_p50_us": {
+              "gain_us": -0.6410000000000018,
+              "one_shot_us": 29.855,
+              "two_shot_us": 29.214
+            },
+            "event_p99_us": {
+              "gain_us": 5823.646999999999,
+              "one_shot_us": 10983.829,
+              "two_shot_us": 16807.476
+            },
+            "graph_max_us": {
+              "gain_us": 133.54700000000003,
+              "one_shot_us": 620.572,
+              "two_shot_us": 754.119
+            },
+            "graph_p50_us": {
+              "gain_us": 15.153999999999996,
+              "one_shot_us": 238.66,
+              "two_shot_us": 253.814
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 3
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -0.5790000000000006,
+              "one_shot_us": 27.378,
+              "two_shot_us": 26.799
+            },
+            "event_p50_us": {
+              "gain_us": -0.6810000000000009,
+              "one_shot_us": 29.815,
+              "two_shot_us": 29.134
+            },
+            "event_p99_us": {
+              "gain_us": 0.8810000000000002,
+              "one_shot_us": 34.023,
+              "two_shot_us": 34.904
+            },
+            "graph_max_us": {
+              "gain_us": -8.381,
+              "one_shot_us": 44.15,
+              "two_shot_us": 35.769
+            },
+            "graph_p50_us": {
+              "gain_us": -0.5730000000000004,
+              "one_shot_us": 27.42,
+              "two_shot_us": 26.847
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "bytes": 32768,
+      "descriptive_summary": {
+        "eager_p50_us": {
+          "gain_range_us": [
+            -8.672000000000004,
+            46.831999999999994
+          ],
+          "one_shot_median_us": 221.4635,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": 19.108,
+          "two_shot_median_us": 240.5445
+        },
+        "event_p50_us": {
+          "gain_range_us": [
+            -9.257000000000005,
+            -8.878999999999998
+          ],
+          "one_shot_median_us": 46.766,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -9.128499999999999,
+          "two_shot_median_us": 37.7135
+        },
+        "event_p99_us": {
+          "gain_range_us": [
+            -1732.3919999999998,
+            3339.3280000000013
+          ],
+          "one_shot_median_us": 5064.496,
+          "pairs": 8,
+          "positive_pairs": 3,
+          "same_core_gain_median_us": -9.848000000000003,
+          "two_shot_median_us": 5561.669
+        },
+        "graph_max_us": {
+          "gain_range_us": [
+            -24.82400000000007,
+            57.952999999999975
+          ],
+          "one_shot_median_us": 582.2425,
+          "pairs": 8,
+          "positive_pairs": 3,
+          "same_core_gain_median_us": -7.612000000000002,
+          "two_shot_median_us": 614.2165
+        },
+        "graph_p50_us": {
+          "gain_range_us": [
+            -62.44399999999999,
+            -8.839999999999996
+          ],
+          "one_shot_median_us": 161.94350000000003,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -30.82900000000001,
+          "two_shot_median_us": 131.11599999999999
+        }
+      },
+      "dtype": "f32",
+      "hidden": 4096,
+      "query_rows": 2,
+      "same_core_pairs": [
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 46.831999999999994,
+              "one_shot_us": 398.648,
+              "two_shot_us": 445.48
+            },
+            "event_p50_us": {
+              "gain_us": -9.239999999999995,
+              "one_shot_us": 46.998,
+              "two_shot_us": 37.758
+            },
+            "event_p99_us": {
+              "gain_us": 1884.0,
+              "one_shot_us": 10191.813,
+              "two_shot_us": 12075.813
+            },
+            "graph_max_us": {
+              "gain_us": -9.25,
+              "one_shot_us": 1183.18,
+              "two_shot_us": 1173.93
+            },
+            "graph_p50_us": {
+              "gain_us": -52.83899999999997,
+              "one_shot_us": 279.727,
+              "two_shot_us": 226.888
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -8.642000000000003,
+              "one_shot_us": 44.24,
+              "two_shot_us": 35.598
+            },
+            "event_p50_us": {
+              "gain_us": -8.879999999999995,
+              "one_shot_us": 46.598,
+              "two_shot_us": 37.718
+            },
+            "event_p99_us": {
+              "gain_us": -10.800000000000004,
+              "one_shot_us": 52.398,
+              "two_shot_us": 41.598
+            },
+            "graph_max_us": {
+              "gain_us": -7.460000000000001,
+              "one_shot_us": 46.342,
+              "two_shot_us": 38.882
+            },
+            "graph_p50_us": {
+              "gain_us": -8.839999999999996,
+              "one_shot_us": 44.177,
+              "two_shot_us": 35.337
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 46.799999999999955,
+              "one_shot_us": 398.672,
+              "two_shot_us": 445.472
+            },
+            "event_p50_us": {
+              "gain_us": -9.159999999999997,
+              "one_shot_us": 46.879,
+              "two_shot_us": 37.719
+            },
+            "event_p99_us": {
+              "gain_us": 3339.3280000000013,
+              "one_shot_us": 11421.496,
+              "two_shot_us": 14760.824
+            },
+            "graph_max_us": {
+              "gain_us": -22.868000000000166,
+              "one_shot_us": 1196.824,
+              "two_shot_us": 1173.956
+            },
+            "graph_p50_us": {
+              "gain_us": -52.84300000000002,
+              "one_shot_us": 279.728,
+              "two_shot_us": 226.885
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -8.672000000000004,
+              "one_shot_us": 44.279,
+              "two_shot_us": 35.607
+            },
+            "event_p50_us": {
+              "gain_us": -8.878999999999998,
+              "one_shot_us": 46.638,
+              "two_shot_us": 37.759
+            },
+            "event_p99_us": {
+              "gain_us": -13.279000000000003,
+              "one_shot_us": 55.758,
+              "two_shot_us": 42.479
+            },
+            "graph_max_us": {
+              "gain_us": -7.764000000000003,
+              "one_shot_us": 46.366,
+              "two_shot_us": 38.602
+            },
+            "graph_p50_us": {
+              "gain_us": -8.866999999999997,
+              "one_shot_us": 44.198,
+              "two_shot_us": 35.331
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 46.798,
+              "one_shot_us": 398.665,
+              "two_shot_us": 445.463
+            },
+            "event_p50_us": {
+              "gain_us": -9.257000000000005,
+              "one_shot_us": 46.886,
+              "two_shot_us": 37.629
+            },
+            "event_p99_us": {
+              "gain_us": -1732.3919999999998,
+              "one_shot_us": 12812.009,
+              "two_shot_us": 11079.617
+            },
+            "graph_max_us": {
+              "gain_us": -24.82400000000007,
+              "one_shot_us": 1198.766,
+              "two_shot_us": 1173.942
+            },
+            "graph_p50_us": {
+              "gain_us": -52.791000000000025,
+              "one_shot_us": 279.684,
+              "two_shot_us": 226.893
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -8.622,
+              "one_shot_us": 44.242,
+              "two_shot_us": 35.62
+            },
+            "event_p50_us": {
+              "gain_us": -8.976999999999997,
+              "one_shot_us": 46.686,
+              "two_shot_us": 37.709
+            },
+            "event_p99_us": {
+              "gain_us": -8.896,
+              "one_shot_us": 52.617,
+              "two_shot_us": 43.721
+            },
+            "graph_max_us": {
+              "gain_us": 6.018999999999998,
+              "one_shot_us": 48.484,
+              "two_shot_us": 54.503
+            },
+            "graph_p50_us": {
+              "gain_us": -8.861000000000004,
+              "one_shot_us": 44.2,
+              "two_shot_us": 35.339
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": 46.80000000000001,
+              "one_shot_us": 398.662,
+              "two_shot_us": 445.462
+            },
+            "event_p50_us": {
+              "gain_us": -9.256999999999998,
+              "one_shot_us": 46.846,
+              "two_shot_us": 37.589
+            },
+            "event_p99_us": {
+              "gain_us": 3193.9220000000005,
+              "one_shot_us": 10073.234,
+              "two_shot_us": 13267.156
+            },
+            "graph_max_us": {
+              "gain_us": 57.952999999999975,
+              "one_shot_us": 1116.001,
+              "two_shot_us": 1173.954
+            },
+            "graph_p50_us": {
+              "gain_us": -62.44399999999999,
+              "one_shot_us": 289.34,
+              "two_shot_us": 226.896
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 3
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -8.582,
+              "one_shot_us": 44.209,
+              "two_shot_us": 35.627
+            },
+            "event_p50_us": {
+              "gain_us": -9.097000000000001,
+              "one_shot_us": 46.646,
+              "two_shot_us": 37.549
+            },
+            "event_p99_us": {
+              "gain_us": -11.902999999999999,
+              "one_shot_us": 53.98,
+              "two_shot_us": 42.077
+            },
+            "graph_max_us": {
+              "gain_us": 5.640000000000001,
+              "one_shot_us": 47.37,
+              "two_shot_us": 53.01
+            },
+            "graph_p50_us": {
+              "gain_us": -8.856000000000002,
+              "one_shot_us": 44.203,
+              "two_shot_us": 35.347
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "bytes": 49152,
+      "descriptive_summary": {
+        "eager_p50_us": {
+          "gain_range_us": [
+            -253.27199999999996,
+            -20.157000000000004
+          ],
+          "one_shot_median_us": 276.4575,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -136.9505,
+          "two_shot_median_us": 139.5015
+        },
+        "event_p50_us": {
+          "gain_range_us": [
+            -18.114000000000004,
+            -17.27199999999999
+          ],
+          "one_shot_median_us": 65.3375,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -17.719500000000007,
+          "two_shot_median_us": 47.617999999999995
+        },
+        "event_p99_us": {
+          "gain_range_us": [
+            -35.11899999999999,
+            7452.125000000002
+          ],
+          "one_shot_median_us": 5072.6875,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": 3105.328,
+          "two_shot_median_us": 8188.9375
+        },
+        "graph_max_us": {
+          "gain_range_us": [
+            -22.306000000000004,
+            469.6389999999999
+          ],
+          "one_shot_median_us": 617.7015,
+          "pairs": 8,
+          "positive_pairs": 4,
+          "same_core_gain_median_us": 231.619,
+          "two_shot_median_us": 847.307
+        },
+        "graph_p50_us": {
+          "gain_range_us": [
+            -21.533999999999992,
+            -4.629000000000019
+          ],
+          "one_shot_median_us": 222.42149999999998,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -13.05699999999998,
+          "two_shot_median_us": 209.30949999999999
+        }
+      },
+      "dtype": "f32",
+      "hidden": 4096,
+      "query_rows": 3,
+      "same_core_pairs": [
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -253.27199999999996,
+              "one_shot_us": 487.352,
+              "two_shot_us": 234.08
+            },
+            "event_p50_us": {
+              "gain_us": -17.999000000000002,
+              "one_shot_us": 65.637,
+              "two_shot_us": 47.638
+            },
+            "event_p99_us": {
+              "gain_us": 6993.110000000001,
+              "one_shot_us": 10058.058,
+              "two_shot_us": 17051.168
+            },
+            "graph_max_us": {
+              "gain_us": 469.48,
+              "one_shot_us": 1159.576,
+              "two_shot_us": 1629.056
+            },
+            "graph_p50_us": {
+              "gain_us": -4.661000000000001,
+              "one_shot_us": 378.101,
+              "two_shot_us": 373.44
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -20.157000000000004,
+              "one_shot_us": 65.081,
+              "two_shot_us": 44.924
+            },
+            "event_p50_us": {
+              "gain_us": -17.519000000000005,
+              "one_shot_us": 65.117,
+              "two_shot_us": 47.598
+            },
+            "event_p99_us": {
+              "gain_us": -31.199000000000005,
+              "one_shot_us": 82.557,
+              "two_shot_us": 51.358
+            },
+            "graph_max_us": {
+              "gain_us": -9.263999999999996,
+              "one_shot_us": 71.127,
+              "two_shot_us": 61.863
+            },
+            "graph_p50_us": {
+              "gain_us": -21.396,
+              "one_shot_us": 66.613,
+              "two_shot_us": 45.217
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -253.163,
+              "one_shot_us": 487.245,
+              "two_shot_us": 234.082
+            },
+            "event_p50_us": {
+              "gain_us": -17.92000000000001,
+              "one_shot_us": 65.558,
+              "two_shot_us": 47.638
+            },
+            "event_p99_us": {
+              "gain_us": 6241.152,
+              "one_shot_us": 10081.421,
+              "two_shot_us": 16322.573
+            },
+            "graph_max_us": {
+              "gain_us": 469.51599999999985,
+              "one_shot_us": 1159.564,
+              "two_shot_us": 1629.08
+            },
+            "graph_p50_us": {
+              "gain_us": -4.701999999999998,
+              "one_shot_us": 378.104,
+              "two_shot_us": 373.402
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -20.444999999999993,
+              "one_shot_us": 65.359,
+              "two_shot_us": 44.914
+            },
+            "event_p50_us": {
+              "gain_us": -17.400000000000006,
+              "one_shot_us": 64.998,
+              "two_shot_us": 47.598
+            },
+            "event_p99_us": {
+              "gain_us": -35.11899999999999,
+              "one_shot_us": 87.317,
+              "two_shot_us": 52.198
+            },
+            "graph_max_us": {
+              "gain_us": -22.306000000000004,
+              "one_shot_us": 71.144,
+              "two_shot_us": 48.838
+            },
+            "graph_p50_us": {
+              "gain_us": -21.533999999999992,
+              "one_shot_us": 66.749,
+              "two_shot_us": 45.215
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -253.25500000000002,
+              "one_shot_us": 487.331,
+              "two_shot_us": 234.076
+            },
+            "event_p50_us": {
+              "gain_us": -17.993000000000002,
+              "one_shot_us": 65.641,
+              "two_shot_us": 47.648
+            },
+            "event_p99_us": {
+              "gain_us": 6643.041000000001,
+              "one_shot_us": 10153.391,
+              "two_shot_us": 16796.432
+            },
+            "graph_max_us": {
+              "gain_us": 469.547,
+              "one_shot_us": 1159.522,
+              "two_shot_us": 1629.069
+            },
+            "graph_p50_us": {
+              "gain_us": -4.629000000000019,
+              "one_shot_us": 378.094,
+              "two_shot_us": 373.465
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -20.738,
+              "one_shot_us": 65.67,
+              "two_shot_us": 44.932
+            },
+            "event_p50_us": {
+              "gain_us": -17.27199999999999,
+              "one_shot_us": 64.96,
+              "two_shot_us": 47.688
+            },
+            "event_p99_us": {
+              "gain_us": -30.496000000000002,
+              "one_shot_us": 85.798,
+              "two_shot_us": 55.302
+            },
+            "graph_max_us": {
+              "gain_us": -10.395999999999987,
+              "one_shot_us": 75.954,
+              "two_shot_us": 65.558
+            },
+            "graph_p50_us": {
+              "gain_us": -21.38199999999999,
+              "one_shot_us": 66.585,
+              "two_shot_us": 45.203
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -253.21800000000002,
+              "one_shot_us": 487.283,
+              "two_shot_us": 234.065
+            },
+            "event_p50_us": {
+              "gain_us": -18.114000000000004,
+              "one_shot_us": 65.641,
+              "two_shot_us": 47.527
+            },
+            "event_p99_us": {
+              "gain_us": 7452.125000000002,
+              "one_shot_us": 10068.024,
+              "two_shot_us": 17520.149
+            },
+            "graph_max_us": {
+              "gain_us": 469.6389999999999,
+              "one_shot_us": 1159.449,
+              "two_shot_us": 1629.088
+            },
+            "graph_p50_us": {
+              "gain_us": -4.731999999999971,
+              "one_shot_us": 378.186,
+              "two_shot_us": 373.454
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 3
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -20.665999999999997,
+              "one_shot_us": 65.604,
+              "two_shot_us": 44.938
+            },
+            "event_p50_us": {
+              "gain_us": -17.351999999999997,
+              "one_shot_us": 64.839,
+              "two_shot_us": 47.487
+            },
+            "event_p99_us": {
+              "gain_us": -32.61900000000001,
+              "one_shot_us": 86.799,
+              "two_shot_us": 54.18
+            },
+            "graph_max_us": {
+              "gain_us": -6.242000000000004,
+              "one_shot_us": 71.587,
+              "two_shot_us": 65.345
+            },
+            "graph_p50_us": {
+              "gain_us": -21.391,
+              "one_shot_us": 66.58,
+              "two_shot_us": 45.189
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "bytes": 65536,
+      "descriptive_summary": {
+        "eager_p50_us": {
+          "gain_range_us": [
+            -574.688,
+            -29.440000000000005
+          ],
+          "one_shot_median_us": 459.171,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -302.076,
+          "two_shot_median_us": 157.1095
+        },
+        "event_p50_us": {
+          "gain_range_us": [
+            -29.214000000000006,
+            -28.958
+          ],
+          "one_shot_median_us": 84.6565,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -29.066499999999998,
+          "two_shot_median_us": 55.5905
+        },
+        "event_p99_us": {
+          "gain_range_us": [
+            -1017.5159999999996,
+            3029.672999999999
+          ],
+          "one_shot_median_us": 5085.697,
+          "pairs": 8,
+          "positive_pairs": 3,
+          "same_core_gain_median_us": -35.5325,
+          "two_shot_median_us": 6358.892
+        },
+        "graph_max_us": {
+          "gain_range_us": [
+            -628.4010000000001,
+            -18.016999999999996
+          ],
+          "one_shot_median_us": 1156.2984999999999,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -308.6230000000001,
+          "two_shot_median_us": 833.3445
+        },
+        "graph_p50_us": {
+          "gain_range_us": [
+            -537.9570000000001,
+            -30.060000000000002
+          ],
+          "one_shot_median_us": 531.3065,
+          "pairs": 8,
+          "positive_pairs": 0,
+          "same_core_gain_median_us": -284.024,
+          "two_shot_median_us": 247.311
+        }
+      },
+      "dtype": "f32",
+      "hidden": 4096,
+      "query_rows": 4,
+      "same_core_pairs": [
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -574.644,
+              "one_shot_us": 835.581,
+              "two_shot_us": 260.937
+            },
+            "event_p50_us": {
+              "gain_us": -29.038000000000004,
+              "one_shot_us": 84.676,
+              "two_shot_us": 55.638
+            },
+            "event_p99_us": {
+              "gain_us": 3029.672999999999,
+              "one_shot_us": 10075.698,
+              "two_shot_us": 13105.371
+            },
+            "graph_max_us": {
+              "gain_us": -587.1639999999998,
+              "one_shot_us": 2222.566,
+              "two_shot_us": 1635.402
+            },
+            "graph_p50_us": {
+              "gain_us": -537.932,
+              "one_shot_us": 979.256,
+              "two_shot_us": 441.324
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-3",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -29.449999999999996,
+              "one_shot_us": 82.717,
+              "two_shot_us": 53.267
+            },
+            "event_p50_us": {
+              "gain_us": -28.958,
+              "one_shot_us": 84.556,
+              "two_shot_us": 55.598
+            },
+            "event_p99_us": {
+              "gain_us": -35.91799999999999,
+              "one_shot_us": 94.636,
+              "two_shot_us": 58.718
+            },
+            "graph_max_us": {
+              "gain_us": -30.20799999999999,
+              "one_shot_us": 85.728,
+              "two_shot_us": 55.52
+            },
+            "graph_p50_us": {
+              "gain_us": -30.165999999999997,
+              "one_shot_us": 83.35,
+              "two_shot_us": 53.184
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 0
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -574.634,
+              "one_shot_us": 835.574,
+              "two_shot_us": 260.94
+            },
+            "event_p50_us": {
+              "gain_us": -29.039,
+              "one_shot_us": 84.637,
+              "two_shot_us": 55.598
+            },
+            "event_p99_us": {
+              "gain_us": 1259.9169999999995,
+              "one_shot_us": 12151.152,
+              "two_shot_us": 13411.069
+            },
+            "graph_max_us": {
+              "gain_us": -587.1079999999997,
+              "one_shot_us": 2223.017,
+              "two_shot_us": 1635.909
+            },
+            "graph_p50_us": {
+              "gain_us": -537.8820000000001,
+              "one_shot_us": 979.255,
+              "two_shot_us": 441.373
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-4",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -29.518,
+              "one_shot_us": 82.768,
+              "two_shot_us": 53.25
+            },
+            "event_p50_us": {
+              "gain_us": -29.119000000000007,
+              "one_shot_us": 84.757,
+              "two_shot_us": 55.638
+            },
+            "event_p99_us": {
+              "gain_us": -35.599,
+              "one_shot_us": 95.077,
+              "two_shot_us": 59.478
+            },
+            "graph_max_us": {
+              "gain_us": -18.016999999999996,
+              "one_shot_us": 84.941,
+              "two_shot_us": 66.924
+            },
+            "graph_p50_us": {
+              "gain_us": -30.060000000000002,
+              "one_shot_us": 83.358,
+              "two_shot_us": 53.298
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 1
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -574.688,
+              "one_shot_us": 835.641,
+              "two_shot_us": 260.953
+            },
+            "event_p50_us": {
+              "gain_us": -29.173000000000002,
+              "one_shot_us": 84.756,
+              "two_shot_us": 55.583
+            },
+            "event_p99_us": {
+              "gain_us": 1178.851999999999,
+              "one_shot_us": 11928.261,
+              "two_shot_us": 13107.113
+            },
+            "graph_max_us": {
+              "gain_us": -587.0380000000002,
+              "one_shot_us": 2223.414,
+              "two_shot_us": 1636.376
+            },
+            "graph_p50_us": {
+              "gain_us": -537.9570000000001,
+              "one_shot_us": 979.297,
+              "two_shot_us": 441.34
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-2",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -29.473,
+              "one_shot_us": 82.755,
+              "two_shot_us": 53.282
+            },
+            "event_p50_us": {
+              "gain_us": -29.214000000000006,
+              "one_shot_us": 84.796,
+              "two_shot_us": 55.582
+            },
+            "event_p99_us": {
+              "gain_us": -35.466,
+              "one_shot_us": 95.617,
+              "two_shot_us": 60.151
+            },
+            "graph_max_us": {
+              "gain_us": -19.031000000000006,
+              "one_shot_us": 90.031,
+              "two_shot_us": 71.0
+            },
+            "graph_p50_us": {
+              "gain_us": -30.068000000000005,
+              "one_shot_us": 83.355,
+              "two_shot_us": 53.287
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 2
+        },
+        {
+          "baseline_sample": 0,
+          "candidate_sample": 1,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -574.652,
+              "one_shot_us": 835.604,
+              "two_shot_us": 260.952
+            },
+            "event_p50_us": {
+              "gain_us": -28.973999999999997,
+              "one_shot_us": 84.476,
+              "two_shot_us": 55.502
+            },
+            "event_p99_us": {
+              "gain_us": -1017.5159999999996,
+              "one_shot_us": 13675.149,
+              "two_shot_us": 12657.633
+            },
+            "graph_max_us": {
+              "gain_us": -628.4010000000001,
+              "one_shot_us": 2224.09,
+              "two_shot_us": 1595.689
+            },
+            "graph_p50_us": {
+              "gain_us": -537.9100000000001,
+              "one_shot_us": 979.259,
+              "two_shot_us": 441.349
+            }
+          },
+          "proxy_cpu": 31,
+          "rank": 3
+        },
+        {
+          "baseline_sample": 1,
+          "candidate_sample": 0,
+          "host": "strix-1",
+          "metrics": {
+            "eager_p50_us": {
+              "gain_us": -29.440000000000005,
+              "one_shot_us": 82.709,
+              "two_shot_us": 53.269
+            },
+            "event_p50_us": {
+              "gain_us": -29.093999999999994,
+              "one_shot_us": 84.556,
+              "two_shot_us": 55.462
+            },
+            "event_p99_us": {
+              "gain_us": -36.626999999999995,
+              "one_shot_us": 95.696,
+              "two_shot_us": 59.069
+            },
+            "graph_max_us": {
+              "gain_us": -19.284000000000006,
+              "one_shot_us": 89.275,
+              "two_shot_us": 69.991
+            },
+            "graph_p50_us": {
+              "gain_us": -30.153000000000006,
+              "one_shot_us": 83.337,
+              "two_shot_us": 53.184
+            }
+          },
+          "proxy_cpu": 30,
+          "rank": 3
+        }
+      ]
+    }
+  ],
+  "status": "SAVED_PAYLOAD_MAPPING_VERIFIED"
+}
