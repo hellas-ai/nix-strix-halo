@@ -1,0 +1,50 @@
+{
+  "GPU_initialized": false,
+  "actual_frozen_CPU_rerun": {
+    "helper_and_test_bytes_unchanged": true,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-prefill-frozen-cpu-v1.json",
+    "separate_four_bridge_tests_not_counted": true,
+    "sha256": "a4d79a6e0c5bae86ce80ff75d39ff36ebec1074fb08491ff2044cfb38fc1be69",
+    "status": "PASS",
+    "tests": 52,
+    "three_asset_paths_explicitly_relocated": true
+  },
+  "auditor": {
+    "copy_sha256": "e7babe50d54fa77c903d0a1c0a8e2375e20c58ea6b1fd548893a9a7192b44465",
+    "path": "lib/bench/fp8-route-transpose-wrapper/review-frozen.py",
+    "review_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-review-fp8-route-transpose-frozen-v1.py",
+    "sha256": "e7babe50d54fa77c903d0a1c0a8e2375e20c58ea6b1fd548893a9a7192b44465"
+  },
+  "compile_performed": false,
+  "frozen23_preserved": true,
+  "live_actions": false,
+  "native_equality": "UNMEASURED",
+  "new_freeze": false,
+  "prepare_executed": false,
+  "production_health": "UNASSESSED",
+  "review_receipt": {
+    "byte_reproduced": true,
+    "path": "lib/bench/results/glm53-fp8-route-transpose-frozen-prefill-review-v1.json",
+    "sha256": "edef7e86dda63a846ba84d107c013c96de7ccf24aa3060d8c2e8938a05790c13",
+    "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-prefill-frozen-review-v1.json",
+    "source_sha256": "edef7e86dda63a846ba84d107c013c96de7ccf24aa3060d8c2e8938a05790c13"
+  },
+  "root_freeze_audit_byte_reproduction": {
+    "byte_equal": true,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-prefill-freeze-repro-v1.json",
+    "root_receipt_sha256": "c840a9bd7818a447d90960feae38086cae938b6ae03feccafd325abaff563f45",
+    "sha256": "c840a9bd7818a447d90960feae38086cae938b6ae03feccafd325abaff563f45"
+  },
+  "saved_negative_tests": {
+    "actual_count": 5,
+    "path": "lib/bench/fp8-route-transpose-wrapper/test-review-frozen.py",
+    "sha256": "b8369fd899bf45d120775f41228e99a60a065e552f3f12536873a4d90bf1f0fd",
+    "status": "PASS",
+    "stderr_sha256": "86471d4ac69e6622cb82f15d4906f7f6df80da770ac7ffb2e265798d1cb4d624",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "schema": "GLM53_FP8_ROUTE_TRANSPOSE_SAVED_FROZEN_REVIEW_QUALIFICATION_V1",
+  "scope": "Local saved-byte source review, guarded CPU qualification rerun and saved-source negatives; no fleet, GPU, model request or services.",
+  "status": "PASS5_SAVED_SOURCE_NEGATIVES_AND52_ACTUAL_FROZEN_CPU_METHODS_NATIVE_UNTESTED",
+  "timing": "UNMEASURED"
+}
