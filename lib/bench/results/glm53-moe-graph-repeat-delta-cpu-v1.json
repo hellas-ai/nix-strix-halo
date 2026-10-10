@@ -1,0 +1,33 @@
+{
+  "GPU_initialized": false,
+  "groups": {
+    "actual_graph_check_overwrites_sentinel": "PASS",
+    "actual_timer_capture_replay_consume_reset": "PASS",
+    "all_rank_gate_requires_complete_new_graph_cohort": "PASS",
+    "exact_sequential_16_and_empty_topology": "PASS",
+    "repeat_duration_and_completion_refusals": "PASS",
+    "stale_events_and_partial_capture_reset": "PASS",
+    "unbound_and_changed_policy_refuse_before_native": "PASS",
+    "unchanged_arithmetic_reconstruction_and_source_closure": "PASS"
+  },
+  "limits": [
+    "Fake CUDA bookkeeping and source/AST checks; no graph executed.",
+    "Every graph replay compares final output only; intermediate 16 outputs unobserved.",
+    "Historical full writer/reconstruction suites were not repeated."
+  ],
+  "native_hard_parent_budget_seconds": 450,
+  "native_libraries_loaded": false,
+  "numerical_gpu_equivalence": "UNASSESSED",
+  "plan_sha256": "3b72fd2ab754deaafa93c485fedb50d2321ac1d0faf09814e22970321cb8e33e",
+  "schema": "GLM53_MOE_GRAPH_REPEAT_DELTA_CPU_V1",
+  "sources": {
+    "baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "candidate-kernel.py": "c1345bacc3571e75c53431c1f87af34a992eef5da8ac1f6bcfa8d3341861373c",
+    "component.py": "6311ed279a90ff6ab5456aa9ce19a55e47497b538ce3b2547474a9b4736d8230",
+    "graph-timer.py": "a729fee517e2f9a58d481d876ca6db26a2fc78f0a281202850d41380f6d3d975",
+    "native.py": "699ba271633c11f8570b3eaa585eabca5cd17333476f1e708ffc8b8029469990",
+    "prepare.py": "b9cf2daf86285fcc3ada6be14933f106f2a50d85b8fa1dd1e1a020a52bad71cf",
+    "test-graph-delta.py": "e7f318052baf2320a24655e5a9b1a0c8017d741e9a91f260ac2234e33d81719e"
+  },
+  "status": "PASS_CPU_SOURCE_AND_BOOKKEEPING_ONLY"
+}
