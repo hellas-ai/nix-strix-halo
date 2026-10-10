@@ -1,0 +1,61 @@
+{
+  "status": "PASS_LOCAL_STREAM_CLI_REFERENCE_REUSE_VALIDATOR",
+  "source_sha256": "c233cdf7a8ecd586fcec49bac8b1fe5b0b0a02176975ce2b7903290d242fef4f",
+  "parent_sha256": "5ebd588825c2bda64086b00beee0b4306294938a858630a220c69d7585d23aca",
+  "supervisor_sha256": "432e90715b538389fb2dc217deed62011130bbf16f52b47ba04bb01348ae813c",
+  "guardian_sha256": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549",
+  "parent_functions_byte_identical": [
+    "BoundedLog",
+    "BoundedWriter",
+    "atom",
+    "chat42",
+    "idle",
+    "local_ownership",
+    "lock_attested",
+    "run",
+    "run_owned",
+    "sha",
+    "snapshot",
+    "stage_manifest",
+    "wait_idle"
+  ],
+  "permitted_parent_function_changes": [
+    "verify_manifest",
+    "main"
+  ],
+  "actual_guardian_cli_parse": true,
+  "three_CPU_references": [
+    {
+      "variant": 0,
+      "add_input_sha256": "4282f85a34b2c2b6b7da8a7df9ba233ab32d2209780d86cb34f59f2e2466aa80",
+      "read_input_sha256": "1009a21ca23286ace347f25c09b10631727b27ac11d66a370f9ecfb309d9215a",
+      "alternating_tile_checksums": [
+        0.5,
+        -1.5
+      ]
+    },
+    {
+      "variant": 1,
+      "add_input_sha256": "eb0ac5a2baf40db15a654d42b1c7aed98a738d66ba6df0c22027dc5b3f76bfcb",
+      "read_input_sha256": "c0ac83f96f692a7f57a4a3e049f10bf8ddcdc51a583c208382e631d3f52c5ab6",
+      "alternating_tile_checksums": [
+        -1.25,
+        1.0
+      ]
+    },
+    {
+      "variant": 2,
+      "add_input_sha256": "47b6ca73a073618288dbce671f5f54bc6fb37b3bbe79b9dade9bb782a594db56",
+      "read_input_sha256": "6ab631247da53fea6aa10fa6fe458997151022e01fb8ddf465dac7909d610d1c",
+      "alternating_tile_checksums": [
+        1.25,
+        -0.75
+      ]
+    }
+  ],
+  "validator_negative_controls": 8,
+  "test_report_is_synthetic": true,
+  "prepare_staging_or_live_calls": false,
+  "GPU_initialized": false,
+  "native_qualification": "NOT_RUN"
+}

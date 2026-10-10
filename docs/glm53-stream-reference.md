@@ -3,11 +3,36 @@ default action prints a local plan and imports neither Torch nor Triton. Root
 owns any GPU launch, deadline, idle checks and health checks under the campaign
 lease. This script does not acquire a lease or issue model requests.
 
+The launchable adapter reuses the BF16 parent and its guardian. Guardian bytes
+remain identical (`aafb9156…`); the parent adds a required `--host` and changes
+only fixture/inventory bindings. Its ownership, inherited EX attestation,
+authoritative idle gates, four-rank PID/birth/boot/dropin snapshots and independent
+final health checks are retained. The supervisor runs hosts sequentially under
+one EX lease and verifies the exact untrimmed `42` response with finish `stop`,
+seven integer-zero loads, unchanged identities across all lanes and owned cleanup.
+
+Root reviews the source and creates the fresh fixture locally; this agent has
+not prepared, staged or launched it. Using the integrated root worktree:
+
 ```sh
-/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/bin/sglang-python \
-  /mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-stream-only.py \
-  --run --out /tmp/NEW-stream-reference.json
+TASK_ROOT=/mnt/Home/src/nix-strix-halo-glm53-roofline
+TASK_FIXTURE=/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/stream-reference-fixture-v1
+TASK_PYTHON=/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3
+$TASK_PYTHON -B "$TASK_ROOT/lib/bench/glm53-stream-only.py" prepare --out "$TASK_FIXTURE"
+# Use the manifest SHA printed by prepare; all five source pins are rechecked.
+$TASK_PYTHON -B "$TASK_ROOT/lib/bench/stream-reference-wrapper/supervisor.py" \
+  --fixture "$TASK_FIXTURE" --manifest-sha MANIFEST_SHA --label codex-stream-reference-v1 --run
 ```
+
+The guardian invokes `remote-helper.py run --campaign-lock-held --plan PLAN
+--out GPU_JSON`; the helper rejects a different plan before importing Torch.
+Without an action it prints a local plan and creates no children or lease.
+`cpu` reports exact CPU pattern/hash/checksum references and leaves native status
+`NOT_RUN`. The supervisor accepts six unique groups and all 120 positive finite
+raw samples per rank only after exact checks and both measured memory gates pass.
+Its `--report GPU_JSON` option validates a saved report locally against the same
+explicit pinned fixture. The fixture has five files plus its manifest; the
+wrapper and focused check remain source files outside it.
 
 Default add arrays are 256 MiB each (768 MiB total); the read-heavy input is 512 MiB.
 The process must report both peak Torch allocated and reserved memory below
