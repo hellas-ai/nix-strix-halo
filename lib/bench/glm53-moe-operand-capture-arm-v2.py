@@ -60,7 +60,7 @@ def build_binding():
     assert all(re.fullmatch('/nix/store/[a-z0-9]{32}-[a-zA-Z0-9.+_-]+',globals()[k]) for k in ('RUNTIME','SERVE'))
     plan=source_contract();assert sha(BUILD)==BUILD_SHA
     build=json.loads(BUILD.read_bytes())
-    assert build['schema']=='GLM53_MOE_DECODE_OBSERVER_BUILD_V1'
+    assert build['schema']=='GLM53_MOE_DECODE_OBSERVER_BUILD_V2'
     assert build['status']=='PASS_CPU_PACKAGE_BUILD_AND_SOURCE_PINS' and build['actual_build_exit']==0
     assert build['runtime']==RUNTIME and build['launcher']==SERVE and build['capture_enabled_by_default'] is False and build['fleet_staging_or_activation_performed'] is False
     assert build['source_correspondence']['installed_source_pins']==plan['source_sha256']
@@ -86,7 +86,7 @@ def stage_binding():
     assert not binding_status()['binding_pending'],'ACTUAL_MOE_BUILD_STAGE_AND_NAMESPACE_NOT_BOUND'
     pins=build_binding();assert sha(STAGE)==STAGE_SHA
     staged=json.loads(STAGE.read_bytes())
-    assert staged['schema']=='GLM53_MOE_OBSERVER_RUNTIME_STAGE_RESULT_V1'
+    assert staged['schema']=='GLM53_MOE_OBSERVER_RUNTIME_STAGE_RESULT_V2'
     assert staged['status']=='PINNED_MOE_OBSERVER_RUNTIME_STAGED' and staged['failures']==[]
     assert staged['copy_store_path']==SERVE and staged['build_receipt_sha256']==BUILD_SHA
     assert staged['same_four_production_identities'] is True

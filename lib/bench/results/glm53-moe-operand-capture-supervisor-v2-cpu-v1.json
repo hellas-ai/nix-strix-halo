@@ -1,0 +1,37 @@
+{
+  "actual_fleet_stage": "PENDING",
+  "actual_local_build_receipt": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-decode-observer-build-v2.json",
+    "sha256": "57681128f9c3cda58fe3ae47147fa410e21b66a7de8f2e3e08d0ed567d036c32"
+  },
+  "fleet_GPU_HTTP_SSH_lease_library_load_actions": false,
+  "groups": [
+    "actual_build_v2_28_file_binding_and_old_schema_refusals_synthetic_stage_domain_only",
+    "default_local_plan_and_pending_or_source_drift_refuse_before_ex_open",
+    "exact_historical_one_lane_run_ast_owned_inherited_ex_and_final_cleanup_unchanged"
+  ],
+  "historical_run_body_sha256": "5b8542061c1af37a30b933f08fd3c05630af30080eb18d143185025400bb99ab",
+  "numerical_or_capture_completeness": "UNASSESSED",
+  "phase_upper_bounds_seconds": {
+    "candidate_identity_queries": 120,
+    "continuation_request": 2400,
+    "fetch": 180,
+    "first_request": 600,
+    "idle": 100,
+    "launch": 720,
+    "owned_cleanup": 779,
+    "partial_queries": 60,
+    "production_snapshots": 240,
+    "reader": 180,
+    "remove": 360,
+    "restore": 600
+  },
+  "schema": "GLM53_MOE_CAPTURE_SUPERVISOR_V2_CPU_V1",
+  "source_sha256": {
+    "glm53-moe-operand-capture-arm-v2.py": "93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799",
+    "glm53-moe-operand-capture-supervisor-v2.py": "674055809c8bc5d43cae461b07765687935f554356d162b7f8f3d7f8b3444d05",
+    "test-glm53-moe-operand-capture-supervisor-v2.py": "7bf70b82558aab26f6350083389a6aea6b9e1955f0d615802775997b42e5d40e"
+  },
+  "status": "PASS_SCOPED_SOURCE_CPU",
+  "synthetic_stage_scope": "Exact new/old schema domain; no actual fleet receipt or health attestation"
+}
