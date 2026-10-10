@@ -265,10 +265,13 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--campaign-lock-held',action='store_true')
     parser.add_argument('--run',action='store_true')
+    parser.add_argument('--manifest-sha')
     parser.add_argument('--label');args=parser.parse_args()
     if not args.run:
         print(json.dumps({'status':'LOCAL_SOURCE_PLAN_ONLY','bundle':str(BUNDLE),'helper_sha256':HELPER_SHA,'plan_sha256':PLAN_SHA,'source_CPU_only':True,'guardian_runtime':'/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20','GPU_network_lease_service_calls':False}));return 0
     assert args.campaign_lock_held and args.label
+    assert args.manifest_sha and re.fullmatch('[0-9a-f]{64}',args.manifest_sha)
+    assert sha(BUNDLE/'manifest.json')==args.manifest_sha,'Explicit caller manifest pin required'
     assert re.fullmatch(r'codex-[a-z0-9_-]+',args.label)
     assert sha(BUNDLE/'remote-helper.py')==HELPER_SHA and sha(BUNDLE/'plan.json')==PLAN_SHA
     assert json.loads((BUNDLE/'cpu.json').read_text())['status']=='CPU_SOURCE_FUSION_BINDING_PASS'

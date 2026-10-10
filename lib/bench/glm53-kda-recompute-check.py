@@ -70,6 +70,12 @@ def original():
 
 def plan():
     p = original()
+    here = Path(__file__).parent
+    metadata_source = here / 'kda-recompute-wrapper/check-metadata.py'
+    metadata_receipt = here / 'results/glm53-kda-recompute-metadata-cpu-v1.json'
+    metadata = json.loads(metadata_receipt.read_bytes())
+    assert metadata['status'] == 'ACTUAL_SOURCE_CPU_METADATA_PASS' and metadata['GPU_initialized'] is False
+    assert len(metadata['cases']) == 5
     p.update(schema='GLM53_KDA_RECOMPUTE_DIAGNOSTIC_V1',
              remote_helper_sha256=sha(__file__), reused_helper_sha256=BASE_SHA,
              original_manifest_sha256=ORIGINAL_MANIFEST, lengths=list(LENGTHS),
@@ -77,6 +83,9 @@ def plan():
              cold_split=[1024, 576, 448],
              different_arithmetic_criterion='Finite errors only; no tolerance PASS for recompute on/off',
              same_arithmetic_criterion='Checkpoint and cold/split state/history/output bits exact; wrong valid snapshot/window must differ',
+             CPU_metadata_proof=dict(source_file='check-metadata.py', source_sha256=sha(metadata_source),
+                                     receipt_file='metadata-cpu.json', receipt_sha256=sha(metadata_receipt),
+                                     actual_installed_CPU_cases=5, GPU_initialized=False),
              bounds=dict(fixture_seconds=600, guardian_seconds=630, parent_seconds=660,
                          max_allocated_bytes=LIMIT, max_reserved_bytes=LIMIT),
              scope='Synthetic activations with original trained layer0/22/44 TP0 bytes; KDA/conv sources equal ixij. No full-model or performance claim.')
@@ -138,6 +147,8 @@ def verify(p):
     assert sha(__file__) == p['remote_helper_sha256']
     assert p['reused_helper_sha256'] == BASE_SHA
     source_contract(p)
+    for name, key in [('source_file', 'source_sha256'), ('receipt_file', 'receipt_sha256')]:
+        assert sha(Path(p['_bundle']) / p['CPU_metadata_proof'][name]) == p['CPU_metadata_proof'][key]
     m = base(p); m.parameter_verify(p)
     return m
 
@@ -148,6 +159,9 @@ def prepare(out):
     shutil.copy2(__file__, out / 'remote-helper.py')
     shutil.copy2(ORIGINAL / 'remote-helper.py', out / 'trained-base.py')
     shutil.copy2(ORIGINAL / 'remote-guardian.py', out / 'remote-guardian.py')
+    here = Path(__file__).parent
+    shutil.copy2(here / 'kda-recompute-wrapper/check-metadata.py', out / 'check-metadata.py')
+    shutil.copy2(here / 'results/glm53-kda-recompute-metadata-cpu-v1.json', out / 'metadata-cpu.json')
     for rec in p['parameters']: shutil.copy2(ORIGINAL / rec['file'], out / rec['file'])
     write(out / 'plan.json', p)
     parent = Path(__file__).with_name('kda-recompute-wrapper') / 'parent-arm.py'

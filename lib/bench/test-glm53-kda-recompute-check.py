@@ -8,6 +8,7 @@ import sys
 import tempfile
 from types import SimpleNamespace as NS
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 HERE=Path(__file__).parent
@@ -86,6 +87,29 @@ class Check(unittest.TestCase):
         self.assertIn("['finish_reason']=='stop'",a['chat42'])
         for pin in ('UNSEALED_BUNDLE','UNSEALED_HELPER','UNSEALED_PLAN'):self.assertEqual(new.count(pin),1)
         self.assertIn("remote='/tmp/glm53-safe-gate-'",a['main'])
+
+    def test_frozen_outer_argv_manifest_refusal_before_lease(self):
+        path=HERE/'kda-recompute-wrapper/supervisor.py'
+        spec=importlib.util.spec_from_file_location('kda_outer',path)
+        outer=importlib.util.module_from_spec(spec);spec.loader.exec_module(outer)
+        h=outer.helper();p=outer.plan(h)
+        self.assertEqual(p['seconds_per_parent'],1200)
+        self.assertFalse(p['lease_or_child_opened'])
+        text=path.read_text();tree=ast.parse(text)
+        run=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='run')
+        argv_node=next(n for n in ast.walk(run) if isinstance(n,ast.Assign)
+                       and any(isinstance(t,ast.Name) and t.id=='argv' for t in n.targets))
+        env=dict(PYTHON=outer.PYTHON,fixture=outer.FIXTURE,manifest=outer.MANIFEST_SHA,label=outer.LABEL)
+        argv=eval(compile(ast.Expression(argv_node.value),'<actual-outer-argv>','eval'),env)
+        parent=h.load('kda_frozen_parent',outer.FIXTURE/'parent-arm.py')
+        class BeforeLease(Exception):pass
+        with patch.object(parent,'lock_attested',side_effect=BeforeLease):
+            bad=list(argv);bad[bad.index('--manifest-sha')+1]='0'*64
+            with patch.object(sys,'argv',[bad[2],*bad[3:]]):
+                with self.assertRaisesRegex(AssertionError,'Explicit caller manifest pin required'):parent.main()
+            with patch.object(sys,'argv',[argv[2],*argv[3:]]):
+                with self.assertRaises(BeforeLease):parent.main()
+        self.assertNotIn('torch',sys.modules)
 
 
 if __name__=='__main__':unittest.main()
