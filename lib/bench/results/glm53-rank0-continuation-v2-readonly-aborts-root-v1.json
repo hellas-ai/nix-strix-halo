@@ -1,0 +1,115 @@
+{
+  "actual_reboot_issued": false,
+  "actual_user_authorization_retained": true,
+  "attempts": [
+    {
+      "cleanup_sha256": "5800c57f3bc620b15bffa8ba400999fff9bd34186016500bd9977871cb5b13ae",
+      "context_actions": [
+        "snapshot"
+      ],
+      "context_count": 12,
+      "holder_result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-continuation-v2-20261010T1235Z/result.json",
+      "holder_result_sha256": "0ce6ef3abd41204fc3bec2717e5a24d4f5d736088dc7de4e3ce4a2fe1e5163a3",
+      "label": "continuation-v2-20261010T1235Z",
+      "result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-continuation-v2-20261010T1235Z/result.json",
+      "result_sha256": "132dd44c49a2f5acef6ab723cad6c2a166dd6a40403e0c2f6403d9835b44146d",
+      "samples": [
+        {
+          "fatal_error": null,
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-continuation-v2-20261010T1235Z/preflight-sample-1.json",
+          "scan_errors": {
+            "strix-1": {},
+            "strix-2": {},
+            "strix-3": {},
+            "strix-4": {}
+          },
+          "sha256": "191e5b00260015f990313ee3a9a97f5a20e2acaa0015f5653ed31a2575e35f7c"
+        },
+        {
+          "fatal_error": null,
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-continuation-v2-20261010T1235Z/preflight-sample-2.json",
+          "scan_errors": {
+            "strix-1": {},
+            "strix-2": {},
+            "strix-3": {
+              "FD_DISAPPEARED": 1
+            },
+            "strix-4": {}
+          },
+          "sha256": "2a74e75209a340675e3544b2d73780761d8cd22e1dcae5bde30298b5f5008d77"
+        },
+        {
+          "fatal_error": null,
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-continuation-v2-20261010T1235Z/preflight-sample-3.json",
+          "scan_errors": {
+            "strix-1": {},
+            "strix-2": {},
+            "strix-3": {},
+            "strix-4": {}
+          },
+          "sha256": "94ef068187617b0b2c46a81d824d0c84773eea047f498053235c2c5f234a578a"
+        }
+      ],
+      "service_or_reboot_commands_issued": false,
+      "source_sha256": "8c3c5121690e8dc70cfa780f6ec2150d88b1f6c0a38cc20f4a9b3fec3d6e9aad",
+      "zero_owned_closure_and_holder_fd_closed": true
+    },
+    {
+      "cleanup_sha256": "b7758d47fc96b693480e4d301f5e5aafed44414cf612180a54b1a56e49380cbe",
+      "context_actions": [
+        "snapshot"
+      ],
+      "context_count": 20,
+      "holder_result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-continuation-v2-20261010T1240Z/result.json",
+      "holder_result_sha256": "1857e1a9daf59bfc1fde0e278bf4068c81127403737bc150493dd4460caead9a",
+      "label": "continuation-v2-20261010T1240Z",
+      "result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-continuation-v2-20261010T1240Z/result.json",
+      "result_sha256": "722b937d6b8a85b3776ac34a696a34ca61fccd3668e94e941a521d01ad7180e0",
+      "samples": [
+        {
+          "fatal_error": null,
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-continuation-v2-20261010T1240Z/execution-entry-sample-1.json",
+          "scan_errors": {
+            "strix-1": {},
+            "strix-2": {},
+            "strix-3": {},
+            "strix-4": {
+              "FD_DISAPPEARED": 1
+            }
+          },
+          "sha256": "943ec2f3648827b23e90d950eff7b73583e004e48ce425b26b6afadf418474d5"
+        },
+        {
+          "fatal_error": null,
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-continuation-v2-20261010T1240Z/execution-entry-sample-2.json",
+          "scan_errors": {
+            "strix-1": {},
+            "strix-2": {},
+            "strix-3": {},
+            "strix-4": {}
+          },
+          "sha256": "797c922e22ea38b0dfd80e17261942dc8a8238c8f3b945f4c1befd4a308c15b9"
+        },
+        {
+          "fatal_error": null,
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-continuation-v2-20261010T1240Z/execution-entry-sample-3.json",
+          "scan_errors": {
+            "strix-1": {},
+            "strix-2": {},
+            "strix-3": {
+              "FD_DISAPPEARED": 1
+            },
+            "strix-4": {}
+          },
+          "sha256": "f83c533f6ea9c8403aef8590be8b919e58f0f629a59eeef60cae13da77fbfca5"
+        }
+      ],
+      "service_or_reboot_commands_issued": false,
+      "source_sha256": "8c3c5121690e8dc70cfa780f6ec2150d88b1f6c0a38cc20f4a9b3fec3d6e9aad",
+      "zero_owned_closure_and_holder_fd_closed": true
+    }
+  ],
+  "numerical_or_performance_qualified": false,
+  "production_health_qualified": false,
+  "status": "TWO_BOUNDED_READONLY_OBSERVATION_EXHAUSTIONS_NO_MUTATIONS"
+}
