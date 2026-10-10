@@ -2,6 +2,7 @@
 """Focused CPU controls; no fleet, HTTP, GPU binary or campaign lock access."""
 import argparse
 import ast
+import ctypes
 import importlib.util
 import json
 import os
@@ -66,6 +67,40 @@ for host in P.HOSTS:
     exec(compile(ast.Module(body=[node], type_ignores=[]), 'actual_preflight_builder', 'exec'), ns)
     compile(ns['preflight'], 'actual_preflight-' + host, 'exec')
 groups.append('four_actual_generated_prerequisite_queries_compile_only')
+class FixturePath:
+    def __init__(self, value): self.value = str(value)
+    @property
+    def name(self): return self.value.rsplit('/', 1)[-1]
+    def exists(self): return True
+    def iterdir(self): return iter([FixturePath('mlx5_1')])
+    def resolve(self): return FixturePath('/device/mlx5_1')
+    def __truediv__(self, value): return FixturePath(self.value + '/' + value)
+    def read_text(self):
+        return 'RoCE v2' if self.value.endswith('gid_attrs/types/3') else '0000:0000:0000:0000:0000:ffff:c0a8:1967'
+class FixtureCall:
+    def __init__(self, call): self.call = call
+    def __call__(self, *args): return self.call(*args)
+class FixtureVerbs:
+    def __init__(self, names):
+        self.freed = 0; self.devices = (ctypes.c_void_p * 2)(1, 2)
+        def get_list(count):
+            ctypes.cast(count, ctypes.POINTER(ctypes.c_int))[0] = 2
+            return self.devices
+        def free_list(_): self.freed += 1
+        self.ibv_get_device_list = FixtureCall(get_list)
+        self.ibv_get_device_name = FixtureCall(lambda device: names[int(device) - 1].encode())
+        self.ibv_free_device_list = FixtureCall(free_list)
+ns = {'dependencies': {'/nix/store/fixture-cpu-only'}, 'host': 'strix-3', 'IP': P.IP}
+exec(compile(ast.Module(body=[node], type_ignores=[]), 'actual_preflight_builder', 'exec'), ns)
+for order, valid in ((['mlx5_0', 'mlx5_1'], True), (['mlx5_1', 'mlx5_0'], False)):
+    verbs = FixtureVerbs(order)
+    with patch('pathlib.Path', FixturePath), patch('ctypes.CDLL', return_value=verbs) as loader:
+        action = lambda: exec(compile(ns['preflight'], 'actual_preflight_fixture', 'exec'), {})
+        if valid: action()
+        else: refused(action)
+        assert verbs.freed == 1
+        loader.assert_called_once_with('/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0/lib/libibverbs.so.1')
+groups.append('actual_generated_preflight_uses_ibverbs_order_and_frees_list')
 with tempfile.TemporaryDirectory(prefix='glm53-msar-parent-cpu-') as tmp:
     out = Path(tmp); S, O, _ = h.support(); O.enable_subreaper(); facade = P.ConcurrentOwnership(O)
     first = S.Owned([P.PYTHON, '-B', '-c', 'import time;time.sleep(60)'], None, out, 'first', facade, lambda _: None)

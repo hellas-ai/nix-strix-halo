@@ -1,0 +1,47 @@
+{
+  "base_source_commit": "58a9b317",
+  "confirmed_hosts": [
+    "strix-3"
+  ],
+  "corrected_source_issue": "Preflight now enumerates the pinned libibverbs device list rather than sorted sysfs names; reversed device-order fixture refuses.",
+  "cpu_groups": [
+    "actual_default_plan_no_child_or_http",
+    "native_schema_complete_and_negative",
+    "four_actual_generated_prerequisite_queries_compile_only",
+    "actual_generated_preflight_uses_ibverbs_order_and_frees_list",
+    "actual_parallel_owned_close_does_not_kill_other",
+    "actual_guardian_fake_cpu_child_records_and_wnowait_cleanup"
+  ],
+  "gpu_initialization_or_execution": false,
+  "model_quality": "UNASSESSED",
+  "owned_zero_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-prerequisites-readonly-v1/owned-zero.json",
+  "owned_zero_sha256": "e3b4d1fa8c289277c75d97e07349f89e03672e9173f0bb3d7c46b35a06f0d62d",
+  "ownership_pins": {
+    "owned.py": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7",
+    "ownership.py": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4"
+  },
+  "performance": "UNMEASURED",
+  "readonly_result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-prerequisites-readonly-v1/result.json",
+  "readonly_result_sha256": "e41ddae7a213e8475df612e2df1f1e261eece311988d54a216eed90ecb852704",
+  "readonly_script_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-prerequisites-readonly-v1.py",
+  "readonly_script_sha256": "0d49ff90e4732f5ff8d45630fbfc266aaacdfb42f457c119d02f73dde9183f08",
+  "remaining_gaps": [
+    "Other three ranks library/NIC prerequisites unverified because root reports SSH unavailable.",
+    "Production health and four-rank reachability required before launch.",
+    "Native GPU correctness and timing pending."
+  ],
+  "schema": "GLM53_MSAR_READINESS_REVALIDATION_V1",
+  "sources": {
+    "parent.py": "00cf8c2a1b6094f31bfb6124515b1fe47a3fe36e31b80a63877f42b031bf9b88",
+    "records.py": "2f763f13e51b6f70aaea6266dfd7229d5d0247d325bc2524714ead78aaa31836",
+    "remote-guardian.py": "759c87b93d3a4aa812e2042623f86a4ae46ac1393c3d6d0056687f4ef2d67f66",
+    "test-parent-cpu.py": "d5081e5bffa5f6c5d07af8c88cdc15063d5a77a169fa22b3a03b128755e8a7b6"
+  },
+  "staging_copy_or_service_actions": false,
+  "status": "PASS_CPU_AND_RANK0_READONLY_PREREQUISITES",
+  "unqueried_hosts": [
+    "strix-1",
+    "strix-2",
+    "strix-4"
+  ]
+}

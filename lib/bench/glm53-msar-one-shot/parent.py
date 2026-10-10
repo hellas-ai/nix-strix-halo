@@ -173,11 +173,20 @@ def run(args):
                 key = lane + '-' + host
                 remote[key] = {'host': host, 'directory': directory, 'staged': False, 'attempted': False}
                 # CPU-only path/NIC prerequisites; no closure copying or loading.
-                preflight = ('from pathlib import Path;import json;'
+                preflight = ('from pathlib import Path;import ctypes,json;'
                     'assert all(Path(p).exists() for p in ' + repr(sorted(dependencies)) + ');'
-                    'devs=sorted(p.name for p in Path("/sys/class/infiniband").iterdir());'
                     'behind=list(Path("/sys/class/net/cx5fabric0/device/infiniband").iterdir());'
-                    'assert len(behind)==1 and devs.index(behind[0].name)==1;'
+                    'assert len(behind)==1;'
+                    'lib=ctypes.CDLL("/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0/lib/libibverbs.so.1");'
+                    'lib.ibv_get_device_list.argtypes=[ctypes.POINTER(ctypes.c_int)];'
+                    'lib.ibv_get_device_list.restype=ctypes.POINTER(ctypes.c_void_p);'
+                    'lib.ibv_get_device_name.argtypes=[ctypes.c_void_p];lib.ibv_get_device_name.restype=ctypes.c_char_p;'
+                    'lib.ibv_free_device_list.argtypes=[ctypes.POINTER(ctypes.c_void_p)];lib.ibv_free_device_list.restype=None;'
+                    'count=ctypes.c_int();devices=lib.ibv_get_device_list(ctypes.byref(count));'
+                    'assert devices and count.value>1;'
+                    '\ntry:\n names=[lib.ibv_get_device_name(devices[i]).decode("ascii") for i in range(count.value)]\n'
+                    'finally:lib.ibv_free_device_list(devices)\n'
+                    'assert names[1]==behind[0].name;'
                     'base=behind[0].resolve()/"ports/1";'
                     'assert (base/"gids/3").read_text().strip().lower()=="0000:0000:0000:0000:0000:ffff:"+'
                     '"%02x%02x:%02x%02x"%tuple(int(v) for v in ' + repr(IP[host]) + '.split("."));'
