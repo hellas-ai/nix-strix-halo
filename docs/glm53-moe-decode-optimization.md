@@ -132,3 +132,15 @@ with launcher `/nix/store/fwd550rb4369f244b4dlkv445zky3cz6-glm53-serve`.
 Actual logs, tool chunks and source correspondence are archived under
 `glm53-campaign/codex/moe-observer-build-v2`. No live operand capture follows
 from this successful package build.
+
+Fresh staging then passed in root session 55901 (terminal exit 0), with all
+28 pins matching on all four nodes. The independent archive is
+`lib/bench/results/glm53-moe-observer-runtime-stage-v2.json`, SHA256
+`48ae28b92b43b55834c1dd3103ecf7827caad1d5a9d84e80fe55925c83e5941d`.
+The actual stage result SHA256 is
+`6a9344d0620711a4b1ce747e85753cb091a23fa69aabc1d1c42d4c695d5eb4bd`.
+Production identities matched before/after and the previous phase-package
+stage. All seven idle counters were integer zero in both checks, all 16 owned
+commands had matching successful cleanup receipts, and the same exclusive
+lease was retained through zero cleanup and closed before terminal exit.
+This stage copied and checked the new package closure without activation.
