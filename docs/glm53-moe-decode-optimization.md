@@ -23,7 +23,15 @@ does not weaken a source or installed qualification check.
 The runtime is `/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20`
 and launcher `/nix/store/vibfqh6226242gcipjqr2jqzqn81xc39-glm53-serve`.
 The fresh staging controller uses the reviewed owned lifecycle and26 exact
-remote file pins. Staging has no serving mutation or GPU initialization. Live
+remote file pins. Staging completed in session44317 with terminal exit0,
+all26 pins on each of four hosts and16 zero-descendant owned command closures.
+Root independently checked the owner/cleanup bijection, retained exclusive
+lease, identical before/after production identities and seven typed integer-zero
+idle counters. Those identities also match the completed v4 capture's restored
+production. The actual stage result SHA is
+`3d1820a4e1093158cabde4650cd228a7bf33af0569a9d2b95dccef51e7255076`;
+the independent archive is `lib/bench/results/glm53-moe-observer-runtime-stage-v1.json`.
+Staging has no serving mutation or GPU initialization. Live
 collection still requires a source-bound root-owned arm, independent scheduler
 PID/birth/boot identities, complete reader coverage and healthy restoration.
 Checkpoint reconstruction must reproduce captured baseline C bit for bit
