@@ -1,0 +1,180 @@
+{
+  "files": {
+    "kernels/ops/attention/fla/fused_norm_gate.py": {
+      "hooks": {
+        "FusedRMSNormGated.forward": "phase(\"kda_norm_gate\")"
+      },
+      "ixij_sha256": "ac673c57861ebe80d9d23175648f7aed793563759119ad3b329541f8509bc45c",
+      "nsr2_sha256": "ac673c57861ebe80d9d23175648f7aed793563759119ad3b329541f8509bc45c"
+    },
+    "kernels/ops/attention/kda_fused_decode.py": {
+      "hooks": {
+        "kda_fused_decode": "phase(\"kda_fused_conv_state\")"
+      },
+      "ixij_sha256": "0038e4b82f74ff2569a29e09b1b9f4a8d5b0008b2b6784a67152b190f36fe7f3",
+      "nsr2_sha256": "0038e4b82f74ff2569a29e09b1b9f4a8d5b0008b2b6784a67152b190f36fe7f3"
+    },
+    "kernels/ops/attention/kda_fused_decode_aiter_hip.py": {
+      "hooks": {
+        "run": "phase(\"kda_fused_conv_state\")"
+      },
+      "ixij_sha256": "5d3148f31319b02ce9ba99dd4e1c86e863ae53cd58da1f30d1d8b98bf685f824",
+      "nsr2_sha256": "5d3148f31319b02ce9ba99dd4e1c86e863ae53cd58da1f30d1d8b98bf685f824"
+    },
+    "kernels/ops/mamba/causal_conv1d_triton.py": {
+      "hooks": {
+        "causal_conv1d_fn": "phase(\"kda_conv\")",
+        "causal_conv1d_update": "phase(\"kda_conv\")"
+      },
+      "ixij_sha256": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+      "nsr2_sha256": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c"
+    },
+    "kernels/ops/moe/fused_moe_triton_kernels.py": {
+      "hooks": {
+        "act_and_mul_triton": "phase(\"routed_activation\")",
+        "invoke_fused_moe_kernel": "phase(\"routed_gemm\")",
+        "moe_sum_reduce_triton": "phase(\"routed_combine\")"
+      },
+      "ixij_sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "nsr2_sha256": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7"
+    },
+    "srt/distributed/parallel_state.py": {
+      "hooks": {
+        "GroupCoordinator.all_gather": "phase(\"collective_all_gather\")",
+        "GroupCoordinator.all_gather_into_tensor": "phase(\"collective_all_gather_into_tensor\")",
+        "GroupCoordinator.all_gatherv": "phase(\"collective_all_gatherv\")",
+        "GroupCoordinator.all_reduce": "phase(\"collective_all_reduce\")",
+        "GroupCoordinator.fused_allreduce_rmsnorm": "phase(\"collective_fused_allreduce_rmsnorm\")",
+        "GroupCoordinator.reduce_scatter_tensor": "phase(\"collective_reduce_scatter_tensor\")",
+        "GroupCoordinator.reduce_scatterv": "phase(\"collective_reduce_scatterv\")"
+      },
+      "ixij_sha256": "e6841d98a48cce6e211527fdc3b905dcd00f5aaf6b35be8b73a7e7b5417bc7b0",
+      "nsr2_sha256": "e6841d98a48cce6e211527fdc3b905dcd00f5aaf6b35be8b73a7e7b5417bc7b0"
+    },
+    "srt/layers/attention/dsa/dsa_indexer.py": {
+      "hooks": {
+        "Indexer._get_topk_paged": "phase(\"dsa_logits_and_topk\")",
+        "Indexer._get_topk_ragged": "phase(\"dsa_logits_and_topk\")",
+        "Indexer.forward_cuda": "phase(\"dsa_indexer_total\")"
+      },
+      "ixij_sha256": "3032f3d0feb0bd7d9fd41c68c1399ebf7ae7f6dc151002aeff158880a963f2eb",
+      "nsr2_sha256": "3032f3d0feb0bd7d9fd41c68c1399ebf7ae7f6dc151002aeff158880a963f2eb"
+    },
+    "srt/layers/attention/dsa/dsa_topk_backend.py": {
+      "hooks": {
+        "DSATopKBackend.topk_transform": "phase(\"dsa_topk_transform\")"
+      },
+      "ixij_sha256": "d226b4579f302c295bce614e6df2525a9e1d79ba9dc3711d3f723e5b5627b203",
+      "nsr2_sha256": "d226b4579f302c295bce614e6df2525a9e1d79ba9dc3711d3f723e5b5627b203"
+    },
+    "srt/layers/attention/dsa_backend.py": {
+      "hooks": {
+        "DeepseekSparseAttnBackend._forward_aiter": "phase(\"sparse_attention\")",
+        "DeepseekSparseAttnBackend._forward_triton_decode": "phase(\"sparse_attention\")"
+      },
+      "ixij_sha256": "36a0fe80c437a85669c8efe7f8bc56a9a7a70ee311eee42fd6d25db06c03ba32",
+      "nsr2_sha256": "36a0fe80c437a85669c8efe7f8bc56a9a7a70ee311eee42fd6d25db06c03ba32"
+    },
+    "srt/layers/attention/hybrid_linear_attn_backend.py": {
+      "hooks": {
+        "MambaAttnBackendBase._track_mamba_state_decode": "phase(\"kda_checkpoint_copy\")",
+        "MambaAttnBackendBase._track_mamba_state_extend": "phase(\"kda_checkpoint_copy\")"
+      },
+      "ixij_sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+      "nsr2_sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13"
+    },
+    "srt/layers/attention/linear/kda_backend.py": {
+      "hooks": {
+        "KDAAttnBackend.forward_decode": "phase(\"kda_core_total\")",
+        "KDAAttnBackend.forward_extend": "phase(\"kda_core_total\")",
+        "KDAKernelDispatcher.decode": "phase(\"kda_recurrence\")",
+        "KDAKernelDispatcher.packed_decode": "phase(\"kda_recurrence\")"
+      },
+      "ixij_sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92",
+      "nsr2_sha256": "d6c311ba9a1fcb7b7ebe8ffbd26ddaede1bcf032a716d4269f2beab2172cfc92"
+    },
+    "srt/layers/attention/linear/kernels/kda_triton.py": {
+      "hooks": {
+        "TritonKDAKernel.extend": "phase(\"kda_chunk_recurrence\")"
+      },
+      "ixij_sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+      "nsr2_sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+    },
+    "srt/layers/communicator_mhc.py": {
+      "hooks": {
+        "MHCLayerCommunicator.postprocess_layer": "phase(\"mhc_postprocess\")",
+        "MHCLayerCommunicator.prepare_attn": "phase(\"mhc_prepare_attn\")",
+        "MHCLayerCommunicator.prepare_mlp": "phase(\"mhc_prepare_mlp\")"
+      },
+      "ixij_sha256": "d1b8b711df8e486fa9fd6a0028ddcb0d2a863bb23300337b5d3cc2407d168fcf",
+      "nsr2_sha256": "d1b8b711df8e486fa9fd6a0028ddcb0d2a863bb23300337b5d3cc2407d168fcf"
+    },
+    "srt/layers/linear.py": {
+      "hooks": {
+        "ColumnParallelBatchedLinear.forward": "phase(\"dense_projection\")"
+      },
+      "ixij_sha256": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47",
+      "nsr2_sha256": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47"
+    },
+    "srt/layers/logits_processor.py": {
+      "hooks": {
+        "LogitsProcessor._get_logits": "phase(\"lm_head_logits\")"
+      },
+      "ixij_sha256": "f6fa7a79bf9be1ac4bcb8591939341b8418dfd7612ba2e042becf8c8b411fb9c",
+      "nsr2_sha256": "f6fa7a79bf9be1ac4bcb8591939341b8418dfd7612ba2e042becf8c8b411fb9c"
+    },
+    "srt/layers/moe/topk.py": {
+      "hooks": {
+        "TopK.forward_cuda": "phase(\"moe_topk\")"
+      },
+      "ixij_sha256": "31927149260fb559d204dd3c4a61a45414d29d577a733bdab0ef25a7921c8b59",
+      "nsr2_sha256": "31927149260fb559d204dd3c4a61a45414d29d577a733bdab0ef25a7921c8b59"
+    },
+    "srt/layers/quantization/fp8.py": {
+      "hooks": {
+        "Fp8LinearMethod.apply": "phase(\"dense_compute\")"
+      },
+      "ixij_sha256": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+      "nsr2_sha256": "4d853d4655f3babb2dcb003f1c389706a50309449895d7245e9b946aaea8e185"
+    },
+    "srt/layers/quantization/unquant.py": {
+      "hooks": {
+        "UnquantizedLinearMethod.apply": "phase(\"dense_compute\")",
+        "UnquantizedLinearMethod.apply_into": "phase(\"dense_compute\")",
+        "UnquantizedLinearMethod.apply_with_addend": "phase(\"dense_compute\")"
+      },
+      "ixij_sha256": "9f071f09eba9522e8d2b3e26fa0f12c0a6564da22b8062d5c8a12df9db4202bb",
+      "nsr2_sha256": "9f071f09eba9522e8d2b3e26fa0f12c0a6564da22b8062d5c8a12df9db4202bb"
+    },
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": {
+      "ixij_sha256": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+      "nsr2_sha256": "55892739b9c577ae43a60d5d31eac53f81e2b4aeca57ef5368b9c881117889d8"
+    },
+    "srt/models/deepseek_v2.py": {
+      "hooks": {
+        "DeepseekV2AttentionMLA.forward_core": "phase(\"mla_core_total\")",
+        "DeepseekV2AttentionMLA.forward_prepare": "phase(\"mla_prepare\")",
+        "DeepseekV2MLP.forward": "phase(\"dense_mlp_total\")",
+        "DeepseekV2MoE._forward_shared_experts": "phase(\"shared_expert\")",
+        "DeepseekV2MoE.forward": "phase(\"moe_total_joined\")",
+        "MoEGate.forward": "phase(\"moe_router\")"
+      },
+      "ixij_sha256": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+      "nsr2_sha256": "abfa0d76245f610cc5c4e3cc7aff142cc982a30fbd98227fa1c31e7a6e890141"
+    },
+    "srt/models/glm5_next.py": {
+      "hooks": {
+        "Glm5NextDecoderLayer.forward": "layer_forward",
+        "Glm5NextForConditionalGeneration.forward": "target_forward",
+        "Glm5NextLinearAttention.forward": "phase(\"kda_attention_total\")",
+        "Glm5NextLinearAttention.forward_qkvbfg": "phase(\"kda_input_projections\")",
+        "Glm5NextLinearAttention.forward_qkvbfg_fused": "phase(\"kda_input_projections\")"
+      },
+      "ixij_sha256": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c",
+      "nsr2_sha256": "afe5b646d915a3705e251ea6c9e73dfab55b8ded560b2117388e16fcefaeeb4c"
+    }
+  },
+  "ixij": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "nsr2": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "patch_sha256": "81bb5069d2cbfa5e5a4d433b8d6cc1d2f3b53f847fa23d826f278bc34c566004"
+}

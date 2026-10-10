@@ -1,0 +1,1021 @@
+--- a/sglang/srt/models/glm5_next.py
++++ b/sglang/srt/models/glm5_next.py
+@@ -1,3 +1,4 @@
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ import os
+ import logging
+ from contextlib import nullcontext
+@@ -507,6 +508,7 @@
+ 
+         self.attn.lower_bound = config.linear_attn_config.get("gate_lower_bound", None)
+ 
++    @glm53_clock.phase("kda_input_projections")
+     def forward_qkvbfg(self, hidden_states: torch.Tensor, forward_batch: ForwardBatch):
+         qkv, _ = self.qkv_proj(hidden_states)
+ 
+@@ -521,6 +523,7 @@
+             g_proj_states,
+         )
+ 
++    @glm53_clock.phase("kda_input_projections")
+     def forward_qkvbfg_fused(
+         self, hidden_states: torch.Tensor, forward_batch: ForwardBatch
+     ):
+@@ -539,6 +542,7 @@
+             g_proj_states,
+         )
+ 
++    @glm53_clock.phase("kda_attention_total")
+     def forward(
+         self,
+         hidden_states: torch.Tensor,
+@@ -780,6 +784,7 @@
+             and layer_id % self.config.moe_layer_freq == 0
+         )
+ 
++    @glm53_clock.layer_forward
+     def forward(
+         self,
+         positions: torch.Tensor,
+@@ -1352,6 +1357,7 @@
+         return video_embeds
+ 
+     @torch.no_grad()
++    @glm53_clock.target_forward
+     def forward(
+         self,
+         input_ids: torch.Tensor,
+--- a/sglang/srt/models/deepseek_v2.py
++++ b/sglang/srt/models/deepseek_v2.py
+@@ -19,6 +19,7 @@
+ """Inference-only DeepseekV2 model."""
+ 
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import logging
+ from contextlib import contextmanager, nullcontext
+@@ -299,6 +300,7 @@
+         self._fused_clamp_fp8_checked = False
+         self._fused_clamp_use_fp8 = False
+ 
++    @glm53_clock.phase("dense_mlp_total")
+     def forward(
+         self,
+         x,
+@@ -517,6 +519,7 @@
+             weight_dtype=self.weight.dtype,
+         )
+ 
++    @glm53_clock.phase("moe_router")
+     def forward(
+         self,
+         hidden_states,
+@@ -904,6 +907,7 @@
+             and not get_exec().moe.enable_eplb
+         )
+ 
++    @glm53_clock.phase("moe_total_joined")
+     def forward(
+         self,
+         hidden_states: torch.Tensor,
+@@ -1507,6 +1511,7 @@
+ 
+         return final_hidden_states
+ 
++    @glm53_clock.phase("shared_expert")
+     def _forward_shared_experts(
+         self,
+         hidden_states,
+@@ -2092,6 +2097,7 @@
+         )
+         return self.forward_core(s)
+ 
++    @glm53_clock.phase("mla_prepare")
+     def forward_prepare(
+         self,
+         positions: torch.Tensor,
+@@ -2208,6 +2214,7 @@
+             raise NotImplementedError
+         return None, attn_forward_method, forward_batch, inner_state
+ 
++    @glm53_clock.phase("mla_core_total")
+     def forward_core(self, intermediate_state):
+         hidden_states, attn_forward_method, forward_batch, inner_state = (
+             intermediate_state
+--- a/sglang/srt/layers/linear.py
++++ b/sglang/srt/layers/linear.py
+@@ -3,6 +3,7 @@
+ """Adapted from https://github.com/vllm-project/vllm/blob/v0.6.4.post1/vllm/model_executor/layers/linear.py"""
+ 
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import itertools
+ import logging
+@@ -1820,6 +1821,7 @@
+         )
+         setattr(self.weight, "weight_loader", self.weight_loader)
+ 
++    @glm53_clock.phase("dense_projection")
+     def forward(self, input: torch.Tensor) -> torch.Tensor:
+         return torch.bmm(input, self.weight.transpose(-1, -2))
+ 
+--- a/sglang/srt/layers/quantization/unquant.py
++++ b/sglang/srt/layers/quantization/unquant.py
+@@ -1,4 +1,5 @@
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import logging
+ from enum import Enum
+@@ -457,6 +458,7 @@
+         if _is_cpu and _is_cpu_amx_available:
+             _amx_process_weight_after_loading(layer, ["weight"])
+ 
++    @glm53_clock.phase("dense_compute")
+     def apply(
+         self,
+         layer: torch.nn.Module,
+@@ -499,6 +501,7 @@
+ 
+         return F.linear(x, layer.weight, bias)
+ 
++    @glm53_clock.phase("dense_compute")
+     def apply_with_addend(
+         self,
+         layer: torch.nn.Module,
+@@ -518,6 +521,7 @@
+             return _bf16_gemm_dispatch_impl(x, layer.weight, bias, addend=addend)
+         return self.apply(layer, x, bias).add_(addend)
+ 
++    @glm53_clock.phase("dense_compute")
+     def apply_into(
+         self,
+         layer: torch.nn.Module,
+--- a/sglang/srt/layers/quantization/fp8.py
++++ b/sglang/srt/layers/quantization/fp8.py
+@@ -3,6 +3,7 @@
+ # Adapted from https://github.com/vllm-project/vllm/blob/v0.6.4.post1/vllm/model_executor/layers/quantization/fp8.py
+ 
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import logging
+ from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
+@@ -1045,6 +1046,7 @@
+             # Activations not quantized for marlin.
+             del layer.input_scale
+ 
++    @glm53_clock.phase("dense_compute")
+     def apply(
+         self,
+         layer: torch.nn.Module,
+--- a/sglang/srt/layers/logits_processor.py
++++ b/sglang/srt/layers/logits_processor.py
+@@ -12,6 +12,7 @@
+ # limitations under the License.
+ # ==============================================================================
+ """Logits processing."""
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import dataclasses
+ import logging
+@@ -798,6 +799,7 @@
+ 
+         return hidden_states_to_store
+ 
++    @glm53_clock.phase("lm_head_logits")
+     def _get_logits(
+         self,
+         hidden_states: torch.Tensor,
+--- a/sglang/srt/layers/communicator_mhc.py
++++ b/sglang/srt/layers/communicator_mhc.py
+@@ -1,3 +1,4 @@
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ # Copyright 2023-2024 SGLang Team
+ # Licensed under the Apache License, Version 2.0 (the "License");
+ # you may not use this file except in compliance with the License.
+@@ -456,6 +457,7 @@
+             )
+         )
+ 
++    @glm53_clock.phase("mhc_prepare_attn")
+     def prepare_attn(
+         self,
+         hidden_states: torch.Tensor,
+@@ -500,6 +502,7 @@
+ 
+         return hidden_states, residual
+ 
++    @glm53_clock.phase("mhc_prepare_mlp")
+     def prepare_mlp(
+         self,
+         hidden_states: torch.Tensor,
+@@ -521,6 +524,7 @@
+ 
+         return hidden_states, residual
+ 
++    @glm53_clock.phase("mhc_postprocess")
+     def postprocess_layer(self, hidden_states, residual, forward_batch):
+         hidden_states, residual = self._communicate_summable_tensor_pair_fn(
+             hidden_states=hidden_states,
+--- a/sglang/srt/layers/attention/linear/kda_backend.py
++++ b/sglang/srt/layers/attention/linear/kda_backend.py
+@@ -1,3 +1,4 @@
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ import importlib.util
+ from typing import Optional, Tuple, Union
+ 
+@@ -213,6 +214,7 @@
+             f"packed_decode={self.supports_packed_decode}"
+         )
+ 
++    @glm53_clock.phase("kda_recurrence")
+     def packed_decode(
+         self,
+         mixed_qkv: torch.Tensor,
+@@ -246,6 +248,7 @@
+             **kwargs,
+         )
+ 
++    @glm53_clock.phase("kda_recurrence")
+     def decode(
+         self,
+         q: torch.Tensor,
+@@ -545,6 +548,7 @@
+                 ]
+             )
+ 
++    @glm53_clock.phase("kda_core_total")
+     def forward_decode(
+         self,
+         layer: RadixLinearAttention,
+@@ -795,6 +799,7 @@
+ 
+         return core_attn_out
+ 
++    @glm53_clock.phase("kda_core_total")
+     def forward_extend(
+         self,
+         layer: RadixLinearAttention,
+--- a/sglang/srt/layers/attention/linear/kernels/kda_triton.py
++++ b/sglang/srt/layers/attention/linear/kernels/kda_triton.py
+@@ -1,3 +1,4 @@
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ from typing import Optional
+ 
+ import torch
+@@ -216,6 +217,7 @@
+             replayssm_beta=replayssm_beta,
+         )
+ 
++    @glm53_clock.phase("kda_chunk_recurrence")
+     def extend(
+         self,
+         q: torch.Tensor,
+--- a/sglang/srt/layers/attention/hybrid_linear_attn_backend.py
++++ b/sglang/srt/layers/attention/hybrid_linear_attn_backend.py
+@@ -1,4 +1,5 @@
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import logging
+ from typing import TYPE_CHECKING, Optional, Union
+@@ -864,6 +865,7 @@
+             cached = pools
+         return cached
+ 
++    @glm53_clock.phase("kda_checkpoint_copy")
+     def _track_mamba_state_decode(
+         self,
+         forward_batch: ForwardBatch,
+@@ -908,6 +910,7 @@
+             check_freed_slots=self.enable_unified_memory,
+         )
+ 
++    @glm53_clock.phase("kda_checkpoint_copy")
+     def _track_mamba_state_extend(
+         self,
+         forward_batch: ForwardBatch,
+--- a/sglang/kernels/ops/mamba/causal_conv1d_triton.py
++++ b/sglang/kernels/ops/mamba/causal_conv1d_triton.py
+@@ -1,3 +1,4 @@
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ # Copyright (c) 2024, Tri Dao.
+@@ -390,6 +391,7 @@
+         tl.store(o_ptrs, acc, mask=mask_1d)
+ 
+ 
++@glm53_clock.phase("kda_conv")
+ def causal_conv1d_fn(
+     x: torch.Tensor,
+     weight: torch.Tensor,
+@@ -997,6 +999,7 @@
+             )
+ 
+ 
++@glm53_clock.phase("kda_conv")
+ def causal_conv1d_update(
+     x: torch.Tensor,
+     conv_state: torch.Tensor,
+--- a/sglang/kernels/ops/attention/kda_fused_decode.py
++++ b/sglang/kernels/ops/attention/kda_fused_decode.py
+@@ -20,6 +20,7 @@
+ """
+ 
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ from typing import TYPE_CHECKING, Optional
+ 
+@@ -109,6 +110,7 @@
+     )
+ 
+ 
++@glm53_clock.phase("kda_fused_conv_state")
+ def kda_fused_decode(
+     mixed_qkv: torch.Tensor,
+     a: torch.Tensor,
+--- a/sglang/kernels/ops/attention/kda_fused_decode_aiter_hip.py
++++ b/sglang/kernels/ops/attention/kda_fused_decode_aiter_hip.py
+@@ -1,6 +1,7 @@
+ """Fail-closed adapter for AITER's gfx950 Kimi-K3 fused KDA decode."""
+ 
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import os
+ 
+@@ -87,6 +88,7 @@
+     )
+ 
+ 
++@glm53_clock.phase("kda_fused_conv_state")
+ def run(
+     *,
+     f_a: torch.Tensor,
+--- a/sglang/kernels/ops/attention/fla/fused_norm_gate.py
++++ b/sglang/kernels/ops/attention/fla/fused_norm_gate.py
+@@ -1,3 +1,4 @@
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ # Adapt from https://github.com/fla-org/flash-linear-attention/blob/main/fla/modules/fused_norm_gate.py
+ # Copyright (c) 2023-2025, Songlin Yang, Yu Zhang
+ 
+@@ -381,6 +382,7 @@
+             self.register_parameter("weight", None)
+         self.register_parameter("bias", None)
+ 
++    @glm53_clock.phase("kda_norm_gate")
+     def forward(
+         self,
+         x: torch.Tensor,
+--- a/sglang/srt/layers/attention/dsa/dsa_indexer.py
++++ b/sglang/srt/layers/attention/dsa/dsa_indexer.py
+@@ -1,4 +1,5 @@
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import contextlib
+ import logging
+@@ -751,6 +752,7 @@
+             logits.scatter_(dim=1, index=local_idxs, value=float("inf"))
+         return logits
+ 
++    @glm53_clock.phase("dsa_logits_and_topk")
+     def _get_topk_paged(
+         self,
+         forward_batch: ForwardBatch,
+@@ -1058,6 +1060,7 @@
+         need_chunk = logits_bytes > logits_budget_bytes
+         return need_chunk, logits_budget_bytes
+ 
++    @glm53_clock.phase("dsa_logits_and_topk")
+     def _get_topk_ragged(
+         self,
+         enable_dual_stream: bool,
+@@ -1472,6 +1475,7 @@
+             x, q_lora, positions, forward_batch, layer_id, return_indices
+         )
+ 
++    @glm53_clock.phase("dsa_indexer_total")
+     def forward_cuda(
+         self,
+         x: torch.Tensor,
+--- a/sglang/srt/layers/attention/dsa/dsa_topk_backend.py
++++ b/sglang/srt/layers/attention/dsa/dsa_topk_backend.py
+@@ -1,4 +1,5 @@
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ from enum import Enum, IntEnum, auto
+ from typing import TYPE_CHECKING, Callable, Dict, List, Optional, Tuple
+@@ -90,6 +91,7 @@
+             )
+         raise RuntimeError(f"Unsupported {self = }.")
+ 
++    @glm53_clock.phase("dsa_topk_transform")
+     def topk_transform(
+         self,
+         logits: torch.Tensor,
+--- a/sglang/srt/layers/attention/dsa_backend.py
++++ b/sglang/srt/layers/attention/dsa_backend.py
+@@ -1,4 +1,5 @@
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import logging
+ from dataclasses import dataclass
+@@ -2991,6 +2992,7 @@
+             d_v=v_head_dim,
+         )
+ 
++    @glm53_clock.phase("sparse_attention")
+     def _forward_triton_decode(
+         self,
+         q_nope: torch.Tensor,
+@@ -3130,6 +3132,7 @@
+             num_kv_splits=1,
+         )
+ 
++    @glm53_clock.phase("sparse_attention")
+     def _forward_aiter(
+         self,
+         q_all: torch.Tensor,
+--- a/sglang/srt/layers/moe/topk.py
++++ b/sglang/srt/layers/moe/topk.py
+@@ -13,6 +13,7 @@
+ # ==============================================================================
+ 
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import logging
+ import math
+@@ -628,6 +629,7 @@
+         )
+         return self._apply_waterfill(topk_output, hidden_states.shape[0])
+ 
++    @glm53_clock.phase("moe_topk")
+     def forward_cuda(
+         self,
+         hidden_states: torch.Tensor,
+--- a/sglang/kernels/ops/moe/fused_moe_triton_kernels.py
++++ b/sglang/kernels/ops/moe/fused_moe_triton_kernels.py
+@@ -1,4 +1,5 @@
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import functools
+ from collections import OrderedDict
+@@ -859,6 +860,7 @@
+     if MUL_ROUTE:
+         acc *= tl.load(Route + route)
+     tl.store(C + route * N + rows, acc.to(C.dtype.element_ty))
++@glm53_clock.phase("routed_gemm")
+ def invoke_fused_moe_kernel(
+     A: torch.Tensor,
+     B: torch.Tensor,
+@@ -1360,6 +1362,7 @@
+         tl.store(down_input_ptr + offset, act_mul_output, mask=mask)
+ 
+ 
++@glm53_clock.phase("routed_activation")
+ def act_and_mul_triton(
+     gateup_output: torch.Tensor,
+     down_input: torch.Tensor,
+@@ -1464,6 +1467,7 @@
+     )
+ 
+ 
++@glm53_clock.phase("routed_combine")
+ def moe_sum_reduce_triton(
+     input: torch.Tensor, output: torch.Tensor, routed_scaling_factor: float
+ ):
+--- a/sglang/srt/distributed/parallel_state.py
++++ b/sglang/srt/distributed/parallel_state.py
+@@ -22,6 +22,7 @@
+  parallelism, you can skip the model parallel initialization and destruction
+  steps.
+ """
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import contextlib
+ import gc
+@@ -661,6 +662,7 @@
+             with maybe_pynccl_context, maybe_pymscclpp_context:
+                 yield graph_capture_context
+ 
++    @glm53_clock.phase("collective_all_reduce")
+     def all_reduce(self, input_: torch.Tensor) -> torch.Tensor:
+         """
+         User-facing all-reduce function before we actually call the
+@@ -809,6 +811,7 @@
+             inplace_all_reduce(input_, group_name=self.unique_name)
+             return input_
+ 
++    @glm53_clock.phase("collective_fused_allreduce_rmsnorm")
+     def fused_allreduce_rmsnorm(
+         self,
+         input_: torch.Tensor,
+@@ -1122,6 +1125,7 @@
+             )
+         return output
+ 
++    @glm53_clock.phase("collective_reduce_scatter_tensor")
+     def reduce_scatter_tensor(self, output: torch.Tensor, input: torch.Tensor):
+         if _is_npu or _is_cpu:
+             # TODO: add optimized reduce_scatter_tensor kernel for cpu
+@@ -1204,6 +1208,7 @@
+         torch.distributed.reduce_scatter(output, input_list, group=self.device_group)
+         return output
+ 
++    @glm53_clock.phase("collective_reduce_scatterv")
+     def reduce_scatterv(
+         self,
+         input_: torch.Tensor,
+@@ -1303,6 +1308,7 @@
+             return envs.SGLANG_USE_1STAGE_ALLREDUCE.get()
+         return envs.SGLANG_ENABLE_DETERMINISTIC_INFERENCE.get()
+ 
++    @glm53_clock.phase("collective_all_gather_into_tensor")
+     def all_gather_into_tensor(self, output: torch.Tensor, input: torch.Tensor):
+         if _is_npu or _is_cpu:
+             # TODO: add optimized all_gather_into_tensor kernel for cpu
+@@ -1314,6 +1320,7 @@
+             # + wait_tensor, which invokes sycl_event.wait() and breaks XPU graph capture.
+             reg_all_gather_into_tensor(output, input, group_name=self.unique_name)
+ 
++    @glm53_clock.phase("collective_all_gather")
+     def all_gather(
+         self,
+         input_: torch.Tensor,
+@@ -1388,6 +1395,7 @@
+         )
+         return output_tensor
+ 
++    @glm53_clock.phase("collective_all_gatherv")
+     def all_gatherv(
+         self,
+         input_: Union[torch.Tensor, List[torch.Tensor]],
+--- a/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
++++ b/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
+@@ -24,6 +24,7 @@
+ """
+ 
+ from __future__ import annotations
++from sglang.srt.model_executor.runner import glm53_phase_clock as glm53_clock
+ 
+ import contextlib
+ import inspect
+@@ -480,6 +481,7 @@
+ 
+         # --- backend ---------------------------------------------------
+         self.backend = resolve_decode_backend(self)
++        self._glm53_phase_clock = glm53_clock.make_phase_clock(self)
+ 
+         # --- capture --------------------------------------------------
+         try:
+@@ -1247,12 +1249,15 @@
+                     post_warmup_hook=post_warmup_hook,
+                     run_lm_head=True,
+                 )
+-                self.backend.capture_one(
+-                    shape_key,
+-                    run_once,
+-                    capture_inputs=None,
+-                    post_warmup_hook=post_warmup_hook,
+-                )
++                phase_capture = (self._glm53_phase_clock.capture(shape_key)
++                    if self._glm53_phase_clock is not None else contextlib.nullcontext())
++                with phase_capture:
++                    self.backend.capture_one(
++                        shape_key,
++                        run_once,
++                        capture_inputs=None,
++                        post_warmup_hook=post_warmup_hook,
++                    )
+ 
+     def _validate_capture_hidden_mode(self, forward_batch: ForwardBatch) -> None:
+         if self.capture_hidden_mode < forward_batch.capture_hidden_mode:
+@@ -1469,6 +1474,13 @@
+             if shared_read_ends is SharedReadEnds.PRE_REPLAY:
+                 self._publish_read_done(in_graph=False)
+ 
++            phase_slot = None
++            if self._glm53_phase_clock is not None:
++                from sglang.srt.model_executor.runner.glm53_graph_timing import batch_metadata
++                phase_slot = self._glm53_phase_clock.begin(
++                    self._replay_graph_key, lambda: batch_metadata(
++                        forward_batch, self._replay_graph_key, self.raw_num_token,
++                        self.captured_req_width, self.ragged_verify_mode))
+             if graph_timing is not None:
+                 from sglang.srt.model_executor.runner.glm53_graph_timing import batch_metadata
+ 
+@@ -1482,6 +1494,8 @@
+             output = self.backend.replay(self._replay_graph_key, forward_batch)
+             if graph_timing is not None:
+                 graph_timing.end(timing_slot)
++            if self._glm53_phase_clock is not None:
++                self._glm53_phase_clock.end(phase_slot)
+ 
+             if shared_read_ends is SharedReadEnds.IN_REPLAY:
+                 self._publish_read_done(in_graph=True)
+--- a/sglang/srt/model_executor/runner/glm53_phase_clock.py
++++ b/sglang/srt/model_executor/runner/glm53_phase_clock.py
+@@ -0,0 +1,300 @@
++"""Default-off, prospective captured stream intervals; never kernel busy time.
++
++No torch/HIP import or allocation occurs when disabled. Decorators return the
++original callable exactly. A single target runner owns the immutable native
++allocation for its entire graph lifetime. All slots require a completed event
++after the forward-stream snapshot before host reads or reuse.
++"""
++import contextlib
++import contextvars
++import ctypes
++import functools
++import json
++import logging
++import os
++import time
++
++ENABLED = os.environ.get("SGLANG_GLM53_PHASE_CLOCK", "0") == "1"
++_active = contextvars.ContextVar("glm53_phase_clock", default=None)
++_owner = None
++logger = logging.getLogger(__name__)
++MARKERS = 4096
++SLOTS = 4
++
++
++class Native:
++    def __init__(self, path):
++        self.lib = ctypes.CDLL(path)
++        signatures = {
++            "create": ([ctypes.c_uint32, ctypes.c_uint32], ctypes.c_void_p),
++            "stamp": ([ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32], ctypes.c_int),
++            "select": ([ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32], ctypes.c_int),
++            "snapshot": ([ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32], ctypes.c_int),
++            "host": ([ctypes.c_void_p, ctypes.c_uint32], ctypes.POINTER(ctypes.c_uint64)),
++            "khz": ([ctypes.c_void_p], ctypes.c_int),
++        }
++        for name, (args, result) in signatures.items():
++            fn = getattr(self.lib, "glm53_clock_" + name)
++            fn.argtypes, fn.restype = args, result
++            setattr(self, name, fn)
++        self.handle = self.create(MARKERS, SLOTS)
++        if not self.handle:
++            raise RuntimeError("GLM53_PHASE_CLOCK_CREATE")
++        self.khz_value = self.khz(self.handle)
++        if self.khz_value <= 0:
++            raise RuntimeError("GLM53_PHASE_CLOCK_RATE")
++
++    def checked(self, operation, stream, index):
++        if getattr(self, operation)(self.handle, stream.cuda_stream, index):
++            raise RuntimeError("GLM53_PHASE_CLOCK_" + operation.upper())
++
++    def read(self, slot):
++        return list(self.host(self.handle, slot)[:MARKERS])
++
++
++class PhaseClock:
++    def __init__(self, device, native, *, target, rank, config, every=64, emit=None):
++        if every < 1 or device.is_current_stream_capturing():
++            raise ValueError("GLM53_PHASE_CLOCK_INITIALIZATION")
++        self.device, self.native, self.target = device, native, target
++        self.rank, self.every, self.step, self.dropped = rank, every, 0, 0
++        self.replay_stream = None
++        self.hidden = int(config.hidden_size)
++        self.layers = int(config.num_hidden_layers)
++        self.pairs, self.captures, self.capturing = {}, {}, None
++        self.linear_roles = {}
++        for layer in target.model.layers:
++            for name in ("qkv_proj", "b_proj", "f_a_proj", "f_b_proj", "g_a_proj", "g_b_proj",
++                         "fused_qkvbfg_a_proj", "fused_fg_b_proj", "q_a_proj", "q_b_proj",
++                         "kv_a_proj_with_mqa", "kv_b_proj", "o_proj"):
++                module = getattr(layer.self_attn, name, None)
++                if module is None:
++                    continue
++                if layer.is_linear_attn:
++                    label = "kda_output_projection" if name == "o_proj" else "kda_projection_leaf"
++                else:
++                    label = "mla_output_projection" if name == "o_proj" else "mla_projection_leaf"
++                self.linear_roles[id(module)] = label
++        self.emit = emit or (lambda row: logger.info("GLM53_PHASE_CLOCK %s", json.dumps(row, sort_keys=True)))
++        self.slots = []
++        # Lazy HIP handles become real before any graph capture.
++        stream = device.current_stream()
++        for index in range(SLOTS):
++            event = device.Event(enable_timing=False)
++            event.record(stream)
++            self.slots.append({"index": index, "event": event, "state": "free"})
++        native.checked("stamp", stream, 0)  # materialize the native kernel; control is zero
++
++    @contextlib.contextmanager
++    def capture(self, key):
++        if self.capturing is not None:
++            raise RuntimeError("GLM53_PHASE_CLOCK_NESTED_CAPTURE")
++        observed = {}
++        self.capturing = observed
++        try:
++            yield
++            if not observed:
++                raise RuntimeError("GLM53_PHASE_CLOCK_EMPTY_CAPTURE")
++            self.captures[key] = tuple((tag, observed[tag]) for tag in sorted(observed))
++        finally:
++            self.capturing = None
++
++    def marker_pair(self, phase, layer, ordinal, stream, geometry=None):
++        key = (phase, layer, ordinal, int(stream.cuda_stream))
++        if key not in self.pairs:
++            index = 2 * len(self.pairs)
++            if index + 1 >= MARKERS:
++                raise RuntimeError("GLM53_PHASE_CLOCK_MARKER_CAPACITY")
++            self.pairs[key] = index
++        index = self.pairs[key]
++        if self.capturing is not None and self.device.is_current_stream_capturing():
++            self.capturing[key] = geometry or {}
++        return index
++
++    def poll(self):
++        for slot in self.slots:
++            if slot["state"] != "pending" or not slot["event"].query():
++                continue
++            ticks = self.native.read(slot["index"])
++            intervals, invalid = [], []
++            for key, geometry in slot["keys"]:
++                start = self.pairs[key]
++                a, b = ticks[start:start + 2]
++                phase, layer, ordinal, stream = key
++                if not a or not b or b < a:
++                    invalid.append({"phase": phase, "layer": layer, "ordinal": ordinal,
++                                    "reason": "MISSING_OR_REVERSED_ENDPOINT"})
++                    continue
++                intervals.append({"phase": phase, "layer": layer, "ordinal": ordinal,
++                    "stream_handle": stream, "start_tick": a, "end_tick": b,
++                    "elapsed_us": (b - a) * 1000.0 / self.native.khz_value,
++                    "operand_geometry": geometry})
++            row = dict(slot["metadata"], record="sample_part", status="INVALID_PARTIAL" if invalid else "COMPLETE",
++                invalid_count=len(invalid), clock_khz=self.native.khz_value,
++                marker_nodes=2 * len(slot["keys"]), sample_slot=slot["index"],
++                sampled_step=slot["step"], collected_on_step=self.step,
++                dropped_busy_slots=self.dropped, hidden_size=self.hidden, num_hidden_layers=self.layers,
++                scope="per-source-call stream intervals, nested/overlapping; no busy-time sum")
++            # Keep each numeric journal record bounded; all parts are required.
++            parts = max(1, (max(len(intervals), len(invalid)) + 31) // 32)
++            for part in range(parts):
++                self.emit(dict(row, part=part, parts=parts, interval_count=len(intervals),
++                    intervals=intervals[part * 32:(part + 1) * 32],
++                    invalid=invalid[part * 32:(part + 1) * 32]))
++            slot["state"] = "free"
++
++    def begin(self, key, metadata_factory):
++        stream = self.device.current_stream()
++        if self.replay_stream is not None and stream != self.replay_stream:
++            raise RuntimeError("GLM53_PHASE_CLOCK_REPLAY_STREAM_CHANGED")
++        self.replay_stream = stream
++        self.step += 1
++        self.poll()
++        if self.step % self.every:
++            return None
++        if self.device.is_current_stream_capturing() or key not in self.captures:
++            raise RuntimeError("GLM53_PHASE_CLOCK_REPLAY_KEY")
++        slot = next((s for s in self.slots if s["state"] == "free"), None)
++        if slot is None:
++            self.dropped += 1
++            self.emit({"record": "sample_dropped", "status": "INVALID_BUSY_SLOTS",
++                "sampled_step": self.step, "rank": self.rank, "pid": os.getpid(),
++                "host_select_monotonic_ns": time.monotonic_ns(), "dropped_busy_slots": self.dropped})
++            return None
++        slot.update(state="recording", stream=stream, keys=self.captures[key], step=self.step,
++            metadata=dict(metadata_factory(), rank=self.rank, pid=os.getpid(),
++                host_select_monotonic_ns=time.monotonic_ns(), sample_every=self.every,
++                diagnostic="target_decode_graph_phase_clock"))
++        self.native.checked("select", stream, slot["index"])
++        self.emit(dict(slot["metadata"], record="sample_armed", sample_slot=slot["index"],
++            sampled_step=self.step, expected_intervals=len(slot["keys"]), marker_nodes=2 * len(slot["keys"])))
++        return slot
++
++    def end(self, slot):
++        if slot is None:
++            return
++        if self.device.current_stream() != slot["stream"]:
++            raise RuntimeError("GLM53_PHASE_CLOCK_STREAM_CHANGED")
++        self.native.checked("snapshot", slot["stream"], slot["index"])
++        slot["metadata"]["host_snapshot_submit_monotonic_ns"] = time.monotonic_ns()
++        slot["event"].record(slot["stream"])
++        slot["state"] = "pending"
++
++
++def phase(name):
++    """A decorator that does nothing at all in the default configuration."""
++    def decorate(fn):
++        if not ENABLED:
++            return fn
++        @functools.wraps(fn)
++        def wrapped(*args, **kwargs):
++            ctx = _active.get()
++            if ctx is None:
++                return fn(*args, **kwargs)
++            clock, layer, counts = ctx
++            # Warmup calls do not reserve tags or add marker launches. Only
++            # the actual captured path contributes to each shape's inventory.
++            if not clock.device.is_current_stream_capturing():
++                return fn(*args, **kwargs)
++            label = name
++            geometry = {}
++            if name in ("dense_projection", "dense_compute"):
++                position = 1 if name == "dense_compute" else 0
++                layer_object = args[position] if len(args) > position else kwargs.get("layer")
++                label = clock.linear_roles.get(id(layer_object), name)
++                weight = getattr(layer_object, "weight", None)
++                x = args[position + 1] if len(args) > position + 1 else kwargs.get("x", kwargs.get("input_"))
++                geometry["source_entry"] = fn.__qualname__
++                if weight is not None:
++                    geometry.update(weight_shape=[int(s) for s in weight.shape], weight_dtype=str(weight.dtype))
++                if x is not None and hasattr(x, "shape"):
++                    geometry.update(input_shape=[int(s) for s in x.shape], input_dtype=str(x.dtype))
++            if name == "routed_gemm":
++                # Exact installed invoke_fused_moe_kernel argument index12.
++                down = kwargs.get("mul_routed_weight", args[12] if len(args) > 12 else None)
++                if type(down) is not bool:
++                    raise RuntimeError("GLM53_PHASE_CLOCK_ROUTED_ROLE")
++                label = "routed_down" if down else "routed_gate_up"
++                weight = kwargs.get("B", args[1] if len(args) > 1 else None)
++                if weight is not None:
++                    geometry.update(weight_shape=[int(s) for s in weight.shape], weight_dtype=str(weight.dtype))
++            if name.startswith("collective_"):
++                position = 2 if name in ("collective_reduce_scatter_tensor", "collective_all_gather_into_tensor") else 1
++                tensor = args[position] if len(args) > position else kwargs.get("input_", kwargs.get("input"))
++                if args[0].world_size == 1 or (tensor is not None and getattr(tensor, "is_cpu", False)):
++                    return fn(*args, **kwargs)
++                geometry["group_world_size"] = int(args[0].world_size)
++                if tensor is not None and hasattr(tensor, "numel"):
++                    geometry.update(captured_input_shape=[int(s) for s in tensor.shape],
++                        captured_input_dtype=str(tensor.dtype), captured_input_bytes=int(tensor.numel() * tensor.element_size()))
++            count_key = (layer, label)
++            ordinal = counts.get(count_key, 0)
++            counts[count_key] = ordinal + 1
++            stream = clock.device.current_stream()
++            index = clock.marker_pair(label, layer, ordinal, stream, geometry)
++            clock.native.checked("stamp", stream, index)
++            try:
++                return fn(*args, **kwargs)
++            finally:
++                if clock.device.current_stream() != stream:
++                    raise RuntimeError("GLM53_PHASE_CLOCK_CALL_STREAM_CHANGED")
++                clock.native.checked("stamp", stream, index + 1)
++        return wrapped
++    return decorate
++
++
++def target_forward(fn):
++    if not ENABLED:
++        return fn
++    measured = phase("full_forward")(fn)
++    @functools.wraps(fn)
++    def wrapped(self, *args, **kwargs):
++        if _owner is None or self is not _owner.target or _owner.capturing is None:
++            return fn(self, *args, **kwargs)
++        token = _active.set((_owner, -1, {}))
++        try:
++            return measured(self, *args, **kwargs)
++        finally:
++            _active.reset(token)
++    return wrapped
++
++
++def layer_forward(fn):
++    if not ENABLED:
++        return fn
++    @functools.wraps(fn)
++    def wrapped(self, *args, **kwargs):
++        ctx = _active.get()
++        if ctx is None or self.is_nextn:
++            return fn(self, *args, **kwargs)
++        token = _active.set((ctx[0], int(self.layer_id), ctx[2]))
++        try:
++            return fn(self, *args, **kwargs)
++        finally:
++            _active.reset(token)
++    return wrapped
++
++
++def make_phase_clock(runner):
++    global _owner
++    if not ENABLED:
++        return None
++    import torch
++    from sglang.srt.model_executor.runner_backend.full_cuda_graph_backend import FullCudaGraphBackend
++    mr = runner.model_runner
++    config = mr.model_config.hf_config
++    config = getattr(config, "text_config", None) or config
++    if (torch.version.hip is None or getattr(config, "model_type", None) != "glm5_next_text"
++        or mr.is_draft_worker or not mr.spec_algorithm.is_none() or mr.ps.pp_size != 1
++        or not isinstance(runner.backend, FullCudaGraphBackend)
++        or runner.enable_two_batch_overlap or runner.enable_pdmux
++        or getattr(mr.server_args, "enable_torch_compile", False)
++        or type(mr.model).__name__ != "Glm5NextForConditionalGeneration"):
++        raise RuntimeError("GLM53_PHASE_CLOCK_UNSUPPORTED_RUNNER")
++    if _owner is not None:
++        raise RuntimeError("GLM53_PHASE_CLOCK_DUPLICATE_TARGET")
++    _owner = PhaseClock(runner.device_module,
++        Native(os.environ["SGLANG_GLM53_PHASE_CLOCK_LIBRARY"]), target=mr.model,
++        rank=mr.ps.tp_rank, config=config,
++        every=int(os.environ.get("SGLANG_GLM53_PHASE_CLOCK_EVERY", "64")))
++    return _owner
+--- a/sglang/srt/model_executor/runner/glm53_phase_clock.hip.cpp
++++ b/sglang/srt/model_executor/runner/glm53_phase_clock.hip.cpp
+@@ -0,0 +1,90 @@
++// Prospective diagnostic only. No activity callbacks, PMC, ioctl, or waits.
++// The caller keeps every allocation alive until all captured graphs are gone.
++#include <hip/hip_runtime.h>
++#include <cstdint>
++#include <cstring>
++#include <new>
++
++namespace {
++struct Clock {
++  uint64_t* device = nullptr;
++  uint64_t* host = nullptr;
++  uint32_t* control = nullptr;
++  uint32_t* constants = nullptr;  // pinned, immutable [0, 1, ..., slots]
++  uint32_t markers = 0, slots = 0;
++  int khz = 0;
++};
++
++// The disabled path still costs a captured kernel launch and a control load.
++// One thread, one timestamp, no global append counter or publication race.
++__global__ void stamp(Clock c, uint32_t marker) {
++  const uint32_t selected = *c.control;
++  if (selected && selected <= c.slots)
++    c.device[size_t(selected - 1) * c.markers + marker] = wall_clock64();
++}
++
++void release(Clock* c) {
++  if (!c) return;
++  if (c->device) hipFree(c->device);
++  if (c->control) hipFree(c->control);
++  if (c->host) hipHostFree(c->host);
++  if (c->constants) hipHostFree(c->constants);
++  delete c;
++}
++}
++
++extern "C" {
++void* glm53_clock_create(uint32_t markers, uint32_t slots) {
++  if (!markers || markers > 4096 || !slots || slots > 8) return nullptr;
++  auto* c = new (std::nothrow) Clock;
++  if (!c) return nullptr;
++  c->markers = markers; c->slots = slots;
++  const size_t bytes = size_t(markers) * slots * sizeof(uint64_t);
++  int device = 0;
++  if (hipGetDevice(&device) != hipSuccess ||
++      hipMalloc(reinterpret_cast<void**>(&c->device), bytes) != hipSuccess ||
++      hipMalloc(reinterpret_cast<void**>(&c->control), 4) != hipSuccess ||
++      hipHostMalloc(reinterpret_cast<void**>(&c->host), bytes, hipHostMallocDefault) != hipSuccess ||
++      hipHostMalloc(reinterpret_cast<void**>(&c->constants), (slots + 1) * 4, hipHostMallocDefault) != hipSuccess ||
++      hipMemset(c->control, 0, 4) != hipSuccess ||
++      hipDeviceGetAttribute(&c->khz, hipDeviceAttributeWallClockRate, device) != hipSuccess ||
++      c->khz <= 0) { release(c); return nullptr; }
++  for (uint32_t i = 0; i <= slots; ++i) c->constants[i] = i;
++  memset(c->host, 0, bytes);
++  return c;
++}
++int glm53_clock_stamp(void* handle, void* stream, uint32_t marker) {
++  auto* c = static_cast<Clock*>(handle);
++  if (!c || marker >= c->markers) return -1;
++  hipLaunchKernelGGL(stamp, dim3(1), dim3(1), 0,
++      static_cast<hipStream_t>(stream), *c, marker);
++  return hipGetLastError() == hipSuccess ? 0 : -2;
++}
++int glm53_clock_select(void* handle, void* stream, uint32_t slot) {
++  auto* c = static_cast<Clock*>(handle);
++  if (!c || slot >= c->slots) return -1;
++  const auto s = static_cast<hipStream_t>(stream);
++  // Clear stale endpoints before this replay; both operations are outside it.
++  if (hipMemsetAsync(c->device + size_t(slot) * c->markers, 0,
++        size_t(c->markers) * 8, s) != hipSuccess) return -2;
++  return hipMemcpyAsync(c->control, c->constants + slot + 1, 4,
++      hipMemcpyHostToDevice, s) == hipSuccess ? 0 : -3;
++}
++int glm53_clock_snapshot(void* handle, void* stream, uint32_t slot) {
++  auto* c = static_cast<Clock*>(handle);
++  if (!c || slot >= c->slots) return -1;
++  const auto s = static_cast<hipStream_t>(stream);
++  // Must follow the actual graph replay and its existing alternate-stream joins.
++  if (hipMemcpyAsync(c->control, c->constants, 4, hipMemcpyHostToDevice, s) != hipSuccess) return -2;
++  return hipMemcpyAsync(c->host + size_t(slot) * c->markers,
++      c->device + size_t(slot) * c->markers, size_t(c->markers) * 8,
++      hipMemcpyDeviceToHost, s) == hipSuccess ? 0 : -3;
++}
++const uint64_t* glm53_clock_host(void* handle, uint32_t slot) {
++  auto* c = static_cast<Clock*>(handle);
++  return c && slot < c->slots ? c->host + size_t(slot) * c->markers : nullptr;
++}
++int glm53_clock_khz(void* handle) { return static_cast<Clock*>(handle)->khz; }
++// Explicit lifecycle only: no implicit destructor while graphs retain pointers.
++void glm53_clock_destroy(void* handle) { release(static_cast<Clock*>(handle)); }
++}

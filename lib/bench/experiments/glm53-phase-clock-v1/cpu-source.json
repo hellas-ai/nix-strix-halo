@@ -1,0 +1,402 @@
+{
+  "GPU_initialized": false,
+  "allocation": {
+    "device_control_bytes": 4,
+    "device_ticks_bytes": 131072,
+    "event_handles": 4,
+    "event_internal_bytes": "UNASSESSED",
+    "max_marker_nodes_per_graph": 4096,
+    "max_pairs_across_all_captures": 2048,
+    "pinned_constants_bytes": 20,
+    "pinned_host_ticks_bytes": 131072
+  },
+  "clock_header": {
+    "path": "/nix/store/v3d00ng6wksn9ygxzbbn1nshxbnsxfq5-clr-7.2.3/include/hip/amd_detail/amd_device_functions.h",
+    "sha256": "4c49dd5f468aa2c8e8a3bd27570326d5fb90654be73d27a3572b5fe067e3167d",
+    "source_unit": "constant wall-clock rate via hipDeviceAttributeWallClockRate",
+    "wall_clock64_lines": [
+      630,
+      631
+    ]
+  },
+  "compiled": false,
+  "files": {
+    "README.md": "5f2cc119f4c67e79cbc283699d98b7a1631a3d9a6d900eaae6113501dba59202",
+    "glm53_phase_clock.hip.cpp": "62a79d6c8ab3197fe6dcb60bf705c6d703a0250d595dbf4dd3504f326c5716ab",
+    "glm53_phase_clock.py": "fc1626e042b65c20a41446104eb143a6df299f646a83ad824d8421a11293fdd0",
+    "phase-clock.patch": "81bb5069d2cbfa5e5a4d433b8d6cc1d2f3b53f847fa23d826f278bc34c566004",
+    "prepare_patch.py": "8c00983e9d32ca0d54bd822e0c742dd537b315ce5ce60981162bba0266eb769f",
+    "source-pins.json": "a22ed09748e80b096d3b2737755a7031dce55dda26d69837942612575270bd74",
+    "test_phase_clock.py": "20dbeccc8cc6d2e3db330fe675deffa285d824d9bfd35c4cd8f892f968a06692"
+  },
+  "installed_function_comparison": [
+    {
+      "function": "Glm5NextForConditionalGeneration.forward",
+      "ixij_line": 1355,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/glm5_next.py"
+    },
+    {
+      "function": "Glm5NextDecoderLayer.forward",
+      "ixij_line": 783,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/glm5_next.py"
+    },
+    {
+      "function": "Glm5NextLinearAttention.forward_qkvbfg",
+      "ixij_line": 510,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/glm5_next.py"
+    },
+    {
+      "function": "Glm5NextLinearAttention.forward_qkvbfg_fused",
+      "ixij_line": 524,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/glm5_next.py"
+    },
+    {
+      "function": "Glm5NextLinearAttention.forward",
+      "ixij_line": 542,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/glm5_next.py"
+    },
+    {
+      "function": "DeepseekV2MLP.forward",
+      "ixij_line": 302,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/deepseek_v2.py"
+    },
+    {
+      "function": "MoEGate.forward",
+      "ixij_line": 520,
+      "nsr2_body_equal": false,
+      "nsr2_exists": true,
+      "path": "srt/models/deepseek_v2.py"
+    },
+    {
+      "function": "DeepseekV2MoE.forward",
+      "ixij_line": 907,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/deepseek_v2.py"
+    },
+    {
+      "function": "DeepseekV2MoE._forward_shared_experts",
+      "ixij_line": 1510,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/deepseek_v2.py"
+    },
+    {
+      "function": "DeepseekV2AttentionMLA.forward_prepare",
+      "ixij_line": 2095,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/deepseek_v2.py"
+    },
+    {
+      "function": "DeepseekV2AttentionMLA.forward_core",
+      "ixij_line": 2211,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/models/deepseek_v2.py"
+    },
+    {
+      "function": "ColumnParallelBatchedLinear.forward",
+      "ixij_line": 1823,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/linear.py"
+    },
+    {
+      "function": "UnquantizedLinearMethod.apply",
+      "ixij_line": 460,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/quantization/unquant.py"
+    },
+    {
+      "function": "UnquantizedLinearMethod.apply_into",
+      "ixij_line": 521,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/quantization/unquant.py"
+    },
+    {
+      "function": "UnquantizedLinearMethod.apply_with_addend",
+      "ixij_line": 502,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/quantization/unquant.py"
+    },
+    {
+      "function": "Fp8LinearMethod.apply",
+      "ixij_line": 1048,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/quantization/fp8.py"
+    },
+    {
+      "function": "LogitsProcessor._get_logits",
+      "ixij_line": 801,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/logits_processor.py"
+    },
+    {
+      "function": "MHCLayerCommunicator.prepare_attn",
+      "ixij_line": 459,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/communicator_mhc.py"
+    },
+    {
+      "function": "MHCLayerCommunicator.prepare_mlp",
+      "ixij_line": 503,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/communicator_mhc.py"
+    },
+    {
+      "function": "MHCLayerCommunicator.postprocess_layer",
+      "ixij_line": 524,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/communicator_mhc.py"
+    },
+    {
+      "function": "KDAAttnBackend.forward_decode",
+      "ixij_line": 548,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/linear/kda_backend.py"
+    },
+    {
+      "function": "KDAAttnBackend.forward_extend",
+      "ixij_line": 798,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/linear/kda_backend.py"
+    },
+    {
+      "function": "KDAKernelDispatcher.decode",
+      "ixij_line": 249,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/linear/kda_backend.py"
+    },
+    {
+      "function": "KDAKernelDispatcher.packed_decode",
+      "ixij_line": 216,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/linear/kda_backend.py"
+    },
+    {
+      "function": "TritonKDAKernel.extend",
+      "ixij_line": 219,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/linear/kernels/kda_triton.py"
+    },
+    {
+      "function": "MambaAttnBackendBase._track_mamba_state_decode",
+      "ixij_line": 867,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/hybrid_linear_attn_backend.py"
+    },
+    {
+      "function": "MambaAttnBackendBase._track_mamba_state_extend",
+      "ixij_line": 911,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/hybrid_linear_attn_backend.py"
+    },
+    {
+      "function": "causal_conv1d_fn",
+      "ixij_line": 393,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "kernels/ops/mamba/causal_conv1d_triton.py"
+    },
+    {
+      "function": "causal_conv1d_update",
+      "ixij_line": 1000,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "kernels/ops/mamba/causal_conv1d_triton.py"
+    },
+    {
+      "function": "kda_fused_decode",
+      "ixij_line": 112,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "kernels/ops/attention/kda_fused_decode.py"
+    },
+    {
+      "function": "run",
+      "ixij_line": 90,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "kernels/ops/attention/kda_fused_decode_aiter_hip.py"
+    },
+    {
+      "function": "FusedRMSNormGated.forward",
+      "ixij_line": 384,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "kernels/ops/attention/fla/fused_norm_gate.py"
+    },
+    {
+      "function": "Indexer.forward_cuda",
+      "ixij_line": 1475,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/dsa/dsa_indexer.py"
+    },
+    {
+      "function": "Indexer._get_topk_paged",
+      "ixij_line": 754,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/dsa/dsa_indexer.py"
+    },
+    {
+      "function": "Indexer._get_topk_ragged",
+      "ixij_line": 1061,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/dsa/dsa_indexer.py"
+    },
+    {
+      "function": "DSATopKBackend.topk_transform",
+      "ixij_line": 93,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/dsa/dsa_topk_backend.py"
+    },
+    {
+      "function": "DeepseekSparseAttnBackend._forward_triton_decode",
+      "ixij_line": 2994,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/dsa_backend.py"
+    },
+    {
+      "function": "DeepseekSparseAttnBackend._forward_aiter",
+      "ixij_line": 3133,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/attention/dsa_backend.py"
+    },
+    {
+      "function": "TopK.forward_cuda",
+      "ixij_line": 631,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/layers/moe/topk.py"
+    },
+    {
+      "function": "invoke_fused_moe_kernel",
+      "ixij_line": 862,
+      "nsr2_body_equal": false,
+      "nsr2_exists": true,
+      "path": "kernels/ops/moe/fused_moe_triton_kernels.py"
+    },
+    {
+      "function": "act_and_mul_triton",
+      "ixij_line": 1363,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "kernels/ops/moe/fused_moe_triton_kernels.py"
+    },
+    {
+      "function": "moe_sum_reduce_triton",
+      "ixij_line": 1467,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "kernels/ops/moe/fused_moe_triton_kernels.py"
+    },
+    {
+      "function": "GroupCoordinator.all_reduce",
+      "ixij_line": 664,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/distributed/parallel_state.py"
+    },
+    {
+      "function": "GroupCoordinator.fused_allreduce_rmsnorm",
+      "ixij_line": 812,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/distributed/parallel_state.py"
+    },
+    {
+      "function": "GroupCoordinator.reduce_scatter_tensor",
+      "ixij_line": 1125,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/distributed/parallel_state.py"
+    },
+    {
+      "function": "GroupCoordinator.reduce_scatterv",
+      "ixij_line": 1207,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/distributed/parallel_state.py"
+    },
+    {
+      "function": "GroupCoordinator.all_gather_into_tensor",
+      "ixij_line": 1306,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/distributed/parallel_state.py"
+    },
+    {
+      "function": "GroupCoordinator.all_gather",
+      "ixij_line": 1317,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/distributed/parallel_state.py"
+    },
+    {
+      "function": "GroupCoordinator.all_gatherv",
+      "ixij_line": 1391,
+      "nsr2_body_equal": true,
+      "nsr2_exists": true,
+      "path": "srt/distributed/parallel_state.py"
+    }
+  ],
+  "live_calls": false,
+  "model_config": {
+    "DSA_layers": 11,
+    "KDA_layers": 34,
+    "first_dense": 3,
+    "hc_mult": 4,
+    "hidden_size": 4096,
+    "num_hidden_layers": 45,
+    "path": "/models/GLM-5.3-Flash-FP8/config.json",
+    "routed_experts": 288,
+    "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "topk": 8
+  },
+  "package_wired": false,
+  "schema": "glm53-phase-clock-source-cpu-v1",
+  "scope": {
+    "PM4_retention": "UNASSESSED",
+    "marker_launch_cost": "UNMEASURED",
+    "model_numerical": "UNASSESSED",
+    "native_execution": "UNASSESSED",
+    "physical_DRAM": "UNASSESSED",
+    "physical_busy_time": "UNASSESSED"
+  },
+  "status": "PASS_SOURCE_CPU_ONLY",
+  "tests_passed": 6
+}
