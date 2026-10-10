@@ -133,3 +133,11 @@ override. No owned-child/remote cleanup, actual package, sampler transparency,
 state bytes, model behavior or GPU timing is newly qualified by these tests.
 The existing reviewed ownership tests remain source dependencies; concrete
 adapter binding/qualification and root review are required before live use.
+
+Root independently reproduced all 28 CPU tests from the committed source.
+The [root receipt](results/root-source-only-cpu-v1.json) has SHA256
+`01f2998ed27efeeebec38d4dcb44be11c0bc95a33c41b072b2ce49fba2901a26`.
+Source, policy and dependency fields match the original receipt; captured
+unittest-output hashes vary with elapsed times. This is source-core review.
+Concrete transport, ownership/restoration adapters and package bindings remain
+pending, so this core still has no live entrypoint.

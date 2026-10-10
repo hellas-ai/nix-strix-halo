@@ -1,0 +1,252 @@
+{
+  "GPU_run": false,
+  "concrete_transport_or_launcher_implemented": false,
+  "cpu_suites": {
+    "test-driver.py": {
+      "captured_output_sha256": "457c37727832a4b8579a4ef7fa991e8d64daa16e97e2471451d2faa2a41fb3b3",
+      "source_sha256": "a16c2f9b13ebd2b0de1419742e98a7c51a60fe86fe6abeaacb86167115a554ea",
+      "status": "PASS",
+      "tests": 10
+    },
+    "test-geometry.py": {
+      "captured_output_sha256": "4e06db7a365e0c8fd016f5c9ab631e0c80208b77ccf1c470d73854a31ef0aa22",
+      "source_sha256": "5859bbae2b8ac28a79b64a777b4a32b9b9a53821ceeb3743cf4361bb3b69dc08",
+      "status": "PASS",
+      "tests": 12
+    },
+    "test-parent.py": {
+      "captured_output_sha256": "55da47b13e4b96153fde75dde3fe1150fe0b44c37bcd0ffcc86cfea02e63a7df",
+      "source_sha256": "74a688cc2daf0e8c6f5712591867d1b83ab8b55725f83b32a05e2a9a3629d215",
+      "status": "PASS",
+      "tests": 6
+    }
+  },
+  "dependencies": {
+    "immutable_bridge_bundle_sha256": "27a96f41aa1ebb6164424efaf82535850c86ea7bf132641ece27c8ab7e9a44b8",
+    "immutable_bridge_owned_process_sha256": "4b62cd7dabd86e6a2d3f3a330e76ddc194482d1ae6e849e29fc8976b3b83829f",
+    "immutable_bridge_parser_sha256": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a",
+    "source_checker_path": "/mnt/Home/src/nix-strix-halo-glm53-mtp/lib/bench/glm53-prefill-geometry-trace-check.py",
+    "source_checker_sha256": "71289ee437e9cfa1c1f13f553d624472c275ea2816c3c72b6173aec3b2b78e1f",
+    "tracing_source_commit": "5e24f67b",
+    "tracing_source_receipt_sha256": "5a73c053773391c01d3de0fac5c7ec01ff774b2d65aa428270f00b83f1350552"
+  },
+  "limits": [
+    "Fake8-ID CPU vectors; production constant154880 has no override.",
+    "Synthetic records through the committed trace checker are source/parser controls, not live traces.",
+    "Parent adapters are mocked call-order/restoration checks, not a concrete lease/cleanup implementation.",
+    "Exact immutable adapter binding and package/source review are required before any live execution."
+  ],
+  "live_calls": false,
+  "numeric_model_or_sampling_law_qualified": false,
+  "owned_process_callback_newly_qualified": false,
+  "prospective_policy": {
+    "C4_qualification": "UNASSESSED",
+    "all_ordinary_IDs_sealed_before_any_forced_replay": true,
+    "collection_seconds": 600,
+    "expected_rids": [
+      "glm53-serial-prefix-control-v1-scores-NORMAL-warm-0",
+      "glm53-serial-prefix-control-v1-scores-NORMAL-warm-1",
+      "glm53-serial-prefix-control-v1-scores-NORMAL-warm-2",
+      "glm53-serial-prefix-control-v1-scores-NORMAL-warm-3",
+      "glm53-serial-prefix-control-v1-scores-NORMAL-measure-1",
+      "glm53-serial-prefix-control-v1-scores-NORMAL-measure-2",
+      "glm53-serial-prefix-control-v1-scores-NORMAL-measure-3",
+      "glm53-serial-prefix-control-v1-full-NORMAL-warm-0",
+      "glm53-serial-prefix-control-v1-full-NORMAL-warm-1",
+      "glm53-serial-prefix-control-v1-full-NORMAL-warm-2",
+      "glm53-serial-prefix-control-v1-full-NORMAL-warm-3",
+      "glm53-serial-prefix-control-v1-full-NORMAL-measure-1",
+      "glm53-serial-prefix-control-v1-full-NORMAL-measure-2",
+      "glm53-serial-prefix-control-v1-full-NORMAL-measure-3",
+      "glm53-serial-prefix-control-v1-scores-A-warm-0",
+      "glm53-serial-prefix-control-v1-scores-A-warm-1",
+      "glm53-serial-prefix-control-v1-scores-A-warm-2",
+      "glm53-serial-prefix-control-v1-scores-A-warm-3",
+      "glm53-serial-prefix-control-v1-scores-A-measure-1",
+      "glm53-serial-prefix-control-v1-scores-A-measure-2",
+      "glm53-serial-prefix-control-v1-scores-A-measure-3",
+      "glm53-serial-prefix-control-v1-scores-B-warm-0",
+      "glm53-serial-prefix-control-v1-scores-B-warm-1",
+      "glm53-serial-prefix-control-v1-scores-B-warm-2",
+      "glm53-serial-prefix-control-v1-scores-B-warm-3",
+      "glm53-serial-prefix-control-v1-scores-B-measure-1",
+      "glm53-serial-prefix-control-v1-scores-B-measure-2",
+      "glm53-serial-prefix-control-v1-scores-B-measure-3",
+      "glm53-serial-prefix-control-v1-full-A-warm-0",
+      "glm53-serial-prefix-control-v1-full-A-warm-1",
+      "glm53-serial-prefix-control-v1-full-A-warm-2",
+      "glm53-serial-prefix-control-v1-full-A-warm-3",
+      "glm53-serial-prefix-control-v1-full-A-measure-1",
+      "glm53-serial-prefix-control-v1-full-A-measure-2",
+      "glm53-serial-prefix-control-v1-full-A-measure-3",
+      "glm53-serial-prefix-control-v1-full-B-warm-0",
+      "glm53-serial-prefix-control-v1-full-B-warm-1",
+      "glm53-serial-prefix-control-v1-full-B-warm-2",
+      "glm53-serial-prefix-control-v1-full-B-warm-3",
+      "glm53-serial-prefix-control-v1-full-B-measure-1",
+      "glm53-serial-prefix-control-v1-full-B-measure-2",
+      "glm53-serial-prefix-control-v1-full-B-measure-3"
+    ],
+    "full_points": {
+      "per_comparison": 6,
+      "positions": [
+        1,
+        3
+      ]
+    },
+    "input_hash_algorithms": {
+      "0063_trace": "SHA256(concatenated uint32 little-endian IDs)",
+      "ID_seal": "SHA256(compact sorted-key JSON)",
+      "historical_proposal": "SHA256(default json.dumps(list).encode())"
+    },
+    "input_pins": [
+      {
+        "historical_SHA": "a991cd465ac04385da0000c9a1f335af36b9bd7fd5895d0cab5869ac591c162c",
+        "tokens": 3869,
+        "trace_uint32LE_SHA": "8a31d000d32b594ac34cb1ad76320e5f4239aee34322d342f316dc323a7ab9d0"
+      },
+      {
+        "historical_SHA": "567a6c2a7cebe17beddda3d6edb7a23b08c57694fd4646727e57ab98b3665130",
+        "tokens": 3788,
+        "trace_uint32LE_SHA": "b3e72165ad0959782bafb2708a9776869b40e1bbf19abddf9548799c4fa76dd9"
+      },
+      {
+        "historical_SHA": "e34517b2b8fa6b02c86d645cb286c3a2e49bc2088edc62c7fe54a590fe028be7",
+        "tokens": 4708,
+        "trace_uint32LE_SHA": "f9e65d0d0d6636239791e62ccd22690a3890ed89284de4abe473b13fd1dc164a"
+      },
+      {
+        "historical_SHA": "2969d0765a7a3af9151875d9082a671f7a5d172d76afa812ab0f45ffda9d0a05",
+        "tokens": 4168,
+        "trace_uint32LE_SHA": "21ec08a950259fe005bcd66f6f33d4aa85b4eeee53cfcb84e5f7100f4980b866"
+      }
+    ],
+    "limits": {
+      "abs_mean_nll": 0.0005,
+      "absolute_cap": 0.02,
+      "max_abs_logprob": 0.002,
+      "mean_cap": 0.005
+    },
+    "measured_order": [
+      1,
+      2,
+      3
+    ],
+    "model_quality": "UNASSESSED",
+    "origin_trace_sha256": {
+      "full": "4d137eafdb7efb8d0a85367a83235bbe96131a8882fdf18ac2e0195d4fdabb7f",
+      "scores": "bc8cb5f756d5a777d6a2af6c4bea32f9e04548bd447957c0260d036fdf957854"
+    },
+    "other_caps": {
+      "assessment": 180,
+      "configuration_each": 120,
+      "journals": 120,
+      "production_chat": 600,
+      "removal": 360,
+      "startup": 720
+    },
+    "outputs": {
+      "full": 4,
+      "scores": 32
+    },
+    "phase_caps": {
+      "four_warms": 60,
+      "reset": 30,
+      "serial": 180
+    },
+    "phases": [
+      [
+        "scores",
+        "NORMAL"
+      ],
+      [
+        "full",
+        "NORMAL"
+      ],
+      [
+        "scores",
+        "A"
+      ],
+      [
+        "scores",
+        "B"
+      ],
+      [
+        "full",
+        "A"
+      ],
+      [
+        "full",
+        "B"
+      ]
+    ],
+    "positive_positions": {
+      "full": 9,
+      "scores": 93
+    },
+    "reference_flag": "1 throughout",
+    "requested_settings": {
+      "PM4_requested": 1,
+      "adaptive": 0,
+      "cache_depth_diagnostic": 0,
+      "cadence": 1,
+      "capacity": 196608,
+      "chunk": 1024,
+      "context": 131072,
+      "disable_overlap_schedule": false,
+      "indexer": 0,
+      "max_mamba_cache_slots": 128,
+      "max_running": 4,
+      "memory_fraction": 0.83,
+      "normal_backends": true,
+      "prefill_geometry_trace": 1,
+      "shadow_minimum_M": 16
+    },
+    "required_source_readbacks": {
+      "SGLANG_ENABLE_WAR_BARRIER": {
+        "effective": false,
+        "explicit": null,
+        "pinned_default": false,
+        "present": false
+      },
+      "SGLANG_RETURN_ORIGINAL_LOGPROB": {
+        "effective": false,
+        "explicit": null,
+        "pinned_default": false,
+        "present": false
+      },
+      "SGLANG_SANITIZE_NAN_LOGITS": {
+        "effective": false,
+        "explicit": null,
+        "pinned_default": false,
+        "present": false
+      }
+    },
+    "runtime": null,
+    "sampling_law": "UNASSESSED",
+    "schema": "GLM53_SERIAL_PREFIX_COLLECTION_SOURCE_V1",
+    "state_contents_attested": false,
+    "status": "SOURCE_ONLY_NO_RUNTIME_OR_TRACE_BINDING",
+    "trace_closing_reset_required": true,
+    "trace_schema_binding": null,
+    "warm_order": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "runtime_or_schema_package_frozen": false,
+  "schema": "GLM53_SERIAL_PREFIX_SOURCE_CPU_V1",
+  "source_files": {
+    "README.md": "88119d96344f0dfff02f43449270fc442b8ec3150a61ff3d176a7a98fad8a5dd",
+    "driver.py": "079b171203de4ee9b03e74b0a38faeb0e727f2465024e86d535d3e1d3291bb9a",
+    "geometry.py": "ec344294d5fad9be7fa90df6cde1b4159ec193e645a94d6047a66206f1567303",
+    "parent.py": "aeb28c1f3881ad7ded0143c1273e5739632d79172565c44123065408d34f9988",
+    "qualify-cpu.py": "bddcd9e2d0bde58d72059e242b8ffc41333bfdaffd51975fc3a71b5b3eff0f44",
+    "test-driver.py": "a16c2f9b13ebd2b0de1419742e98a7c51a60fe86fe6abeaacb86167115a554ea",
+    "test-geometry.py": "5859bbae2b8ac28a79b64a777b4a32b9b9a53821ceeb3743cf4361bb3b69dc08",
+    "test-parent.py": "74a688cc2daf0e8c6f5712591867d1b83ab8b55725f83b32a05e2a9a3629d215"
+  },
+  "status": "SOURCE_ONLY_28_CPU_TESTS_PASS"
+}
