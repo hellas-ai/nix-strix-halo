@@ -1,0 +1,46 @@
+{
+  "actual_bindings": "UNBOUND",
+  "actual_native_or_fleet_actions": false,
+  "baseline_gate": "Never populated by source qualification; actual four-rank captured bitwise results required",
+  "caller_outer_seconds": 6600,
+  "guardian_source": {
+    "only_changes": [
+      "RUNTIME",
+      "FIXTURE_SECONDS",
+      "GUARDIAN_BOUND_SECONDS",
+      "LAUNCH_WAIT_SECONDS"
+    ],
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/stream-reference-fixture-v1/remote-guardian.py",
+    "sha256": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549",
+    "unchanged_function_ast_hashes": {
+      "atom": "2a6547bbb775288422ed4c8b6bd1ceb8b4df2c21ac76b476aff8cd9b5ec219ac",
+      "cleanup": "37bdcf48e3d0f01c0dc1be9a9051beaddf7656edd4c23af89727fbfaf5a72b37",
+      "enable_subreaper": "a17c2d2789bee7229c66ffe6752d10ac4562a913d52bf58d10958f26de1e68b9",
+      "guard": "596649b5d6d8aa08040cc81bf18cf15ed1620db1b1ca1c49a865171c3112269f",
+      "launch": "be51dfb9ad0bd550abe61bae6ee94eab38055e81fe016f5db78950536f228a47",
+      "main": "353e1d6c87f31e496b9aff0c32d174da3be9fadef7d06fc1fb975366410736fc",
+      "process": "dd3d495fc0be02cb4a2fac151d779dc1b87e99f02ca48d8276dde95479323f3d",
+      "scan": "13f99ac40e224ef48ad1280ffcceee82ed713ae0d4bb222e3cf71c7c3fca5636",
+      "signal_exact": "5f194c49a2b31ebf04692a849b51fc9f06165392ddfe42ddfa130ae3d2bcbe1f",
+      "stop_owned": "107931bb4550dd429c53a5ac6a3026587b86ec8c1d9cf1887c726de6d5bf2f96"
+    }
+  },
+  "guardian_time_seconds": 480,
+  "native_time_seconds": 450,
+  "reused_ops": {
+    "functions_modified": false,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/stream-reference-fixture-v1/parent-arm.py",
+    "sha256": "47dbbdb212953b6b4a8f8390bfe97b433ac7bb6098b24aaa647433ca17355e4c"
+  },
+  "schema": "GLM53_MOE_REPLAY_PARENT_SOURCE_CPU_V1",
+  "source_files": {
+    "README.md": "a51b4304b7de2e71c3140b99bb010c35d9c57835b0d5c4c19277e7f759c8a765",
+    "parent.py": "eda78d2f8c3967c06d1126babdce78ea2fd1cb54b2205729a1e6bc2dfac1f6ed",
+    "remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "test.py": "9f6a2cf210908d291a128f59d4680705636290dff4dd6a4e15ca9cbfcb31b767"
+  },
+  "status": "CPU_SOURCE_GUARDS_PASS_NATIVE_NOT_RUN",
+  "test_invocation": "python3 -B lib/bench/experiments/glm53-moe-replay-parent-v1/test.py",
+  "tests": 6
+}
