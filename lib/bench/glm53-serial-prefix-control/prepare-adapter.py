@@ -22,7 +22,8 @@ HELPERS = ('glm53-quality-arm.py', 'glm53-numeric-control-arm.py', 'glm53-forced
            'glm53-generated-prefix-check.py', 'glm53-indexer-boundary-smoke.py')
 SOURCES = ('driver.py', 'geometry.py', 'parent.py', 'transport.py', 'node-query.py', 'wire.py',
            'ownership.py', 'owned.py', 'prepare-adapter.py', 'README.md', 'ADAPTER.md',
-           'test-driver.py', 'test-geometry.py', 'test-parent.py', 'test-adapter.py', 'qualify-adapter.py')
+           'test-driver.py', 'test-geometry.py', 'test-parent.py', 'test-adapter.py', 'test-wire-two-hop.py',
+           'qualify-adapter.py')
 
 
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()

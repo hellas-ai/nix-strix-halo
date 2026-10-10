@@ -30,7 +30,8 @@ def qualify():
         raise ValueError('ACTUAL_REVIEWED_BINDING_PIN')
     reviewed = json.loads(binding.read_text()); prepare.binding_valid(reviewed)
     suites = {}
-    for name, count in (('test-driver.py', 10), ('test-geometry.py', 12), ('test-parent.py', 6), ('test-adapter.py', 21)):
+    for name, count in (('test-driver.py', 10), ('test-geometry.py', 12), ('test-parent.py', 6),
+                        ('test-adapter.py', 21), ('test-wire-two-hop.py', 14)):
         result = subprocess.run([sys.executable, '-B', str(HERE / name)], capture_output=True, timeout=30)
         raw = result.stdout + result.stderr
         if result.returncode != 0 or re.findall(rb'Ran ([0-9]+) tests?', raw) != [str(count).encode()] or not raw.rstrip().endswith(b'OK'):
@@ -39,7 +40,7 @@ def qualify():
                         'captured_output_sha256': hashlib.sha256(raw).hexdigest()}
     files = {name: sha(HERE / name) for name in (*prepare.SOURCES, 'pending-binding.json')}
     policy = driver.source_plan(prepare.ORIGIN); policy.pop('inputs')
-    return {'schema': 'GLM53_SERIAL_CONCRETE_ADAPTER_SOURCE_CPU_V1', 'status': 'PASS_49_CPU_TESTS_SOURCE_ONLY',
+    return {'schema': 'GLM53_SERIAL_CONCRETE_ADAPTER_SOURCE_CPU_V3', 'status': 'PASS_63_CPU_TESTS_SOURCE_ONLY',
         'source_files': files, 'cpu_suites': suites, 'prospective_fixed_policy': policy,
         'runtime_only_binding': {'path': str(binding), 'sha256': sha(binding), 'binding_valid': True,
             'private_adapter_bundle_prepared': False, 'live_adapter_approval_implied': False},
@@ -69,6 +70,11 @@ def qualify():
             'Frozen local interpreter path/hash checked before adapter execution',
             'Actual CLI rejects lexical traversal and symlink/relative paths before query',
             'Actual source journal filter excludes raw canary before node-local archive',
+            'Actual node.run receive then actual Adapter._query receive accept raw-to-sanitized mapping and flags',
+            'Exact saved v1 mapping redaction reproduced without modifying the invalid archive',
+            'Complete raw or complete sanitized forms only; partial/unknown schemas and bool/int coercion rejected',
+            'Changed source/context/query pins and post-node frame mutations still attempt independent query cleanup',
+            'Pinned Python3.13 no-B import with bytecode environment absent creates no wire cache; historical source negative does',
             'Complete schema-checked synthetic archive above256KiB, checked transfer/loss rejection',
             'Actual local fake install/remove child failures retain independent restoration attempts'],
         'adapter_runtime_bundle_frozen': False, 'live_actions': False, 'GPU_initialized': False,
@@ -87,8 +93,9 @@ def main():
     if out.resolve().is_relative_to(Path('/nix/store')) or out.resolve().is_relative_to(G / 'codex/normal-forced-bridge-arm-v1'):
         raise ValueError('PROTECTED_OUTPUT')
     driver = load('serial_qualification_fresh_writer', HERE / 'driver.py')
-    driver.fresh(out, qualify())
-    print(json.dumps({'status': 'PASS_49_CPU_TESTS_SOURCE_ONLY', 'sha256': sha(out),
+    receipt = qualify()
+    driver.fresh(out, receipt)
+    print(json.dumps({'status': receipt['status'], 'sha256': sha(out),
                       'adapter_prepared': False, 'live_actions': False}, sort_keys=True))
 
 

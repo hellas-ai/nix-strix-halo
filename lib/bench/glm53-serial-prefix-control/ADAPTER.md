@@ -105,9 +105,20 @@ real source/package binding. The source receipt cannot qualify a live model,
 state bytes, per-layer dispatch, model quality, C4, NEXTN, sampling law,
 hardware utilization or a retained PM4 backend.
 
-`qualify-adapter.py --out FRESH.json` runs21 concrete adapter checks and28 core
-checks without preparing a bundle. The current49-test receipt is
-`results/concrete-adapter-cpu-v2.json`; v1 is retained as superseded preparation
-evidence. Both interpreter paths and hashes are bound in a prepared manifest;
+`qualify-adapter.py --out FRESH.json` runs21 concrete adapter checks,28 core
+checks and14 two-hop transport checks without preparing a bundle. The current
+63-test receipt is `results/concrete-adapter-cpu-v3.json`; v1/v2 remain historical
+preparation evidence. The completed frozen v1 control was invalid before
+collection: its node projected eight mapping keys to seven, then its controller
+required eight again. Flags had the same four-to-two mismatch. The fix accepts
+the exact raw or exact sanitized schema, validates typed nested flags and source
+hashes at both stages, and rejects partial forms. Real CPU `node.run` and actual
+`Adapter._query` callbacks exercise both projections with SSH intercepted.
+No completed numerical or geometry result is inferred from the invalid v1 arm.
+Both modules set the no-bytecode flag before importing `wire`; actual pinned
+Python3.13 import probes without `-B` or the bytecode environment flag check the
+absence of a generated wire cache. The historical source is a positive cache
+creation counterexample; its saved cache and frozen files remain untouched.
+Both interpreter paths and hashes are bound in a prepared manifest;
 the concrete entrypoint verifies the local interpreter and the node guardian
 verifies the remote interpreter before execution.

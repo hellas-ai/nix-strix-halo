@@ -8,6 +8,15 @@ SHA = re.compile(r'[0-9a-f]{64}\Z')
 BOOT = re.compile(r'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\Z')
 IDLE_KEYS = ('num_running_reqs', 'num_waiting_reqs', 'num_waiting_uncached_tokens',
     'num_used_tokens', 'num_total_tokens', 'num_active_tokens', 'num_prealloc_ready_tokens')
+WAR_SOURCES = {'war_scheduler', 'war_environment', 'war_platform'}
+REFERENCE_SOURCES = {'srt/environ.py', 'srt/layers/sampler.py',
+    'srt/sampling/glm53_forced_decode_reference.py', 'srt/utils/async_probe.py', 'srt/utils/common.py'}
+REFERENCE_FLAGS = {'SGLANG_ENABLE_WAR_BARRIER', 'SGLANG_RETURN_ORIGINAL_LOGPROB',
+    'SGLANG_SANITIZE_NAN_LOGITS'}
+MAPPING_SCOPE = 'Tracked settings only; historical WAR environment was not assessed. Effective values inferred from pinned HIP source.'
+FLAGS_SCOPE = 'Tracked source-derived settings; no environment or launch arguments dumped.'
+RAW_SCOPES = ('Untempered, unmasked target logsoftmax; NaN sanitation disabled',
+              'Untempered, unmasked target logsoftmax after enabled NaN sanitation')
 
 
 def check(value):
@@ -17,6 +26,23 @@ def check(value):
 
 def hashed(raw):
     return {'kind': 'redacted', 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def same_typed(value, expected):
+    """Equality without bool/int coercion, including nested source readbacks."""
+    if type(value) is not type(expected):
+        return False
+    if type(value) is dict:
+        return set(value) == set(expected) and all(same_typed(value[k], expected[k]) for k in expected)
+    if type(value) is list:
+        return len(value) == len(expected) and all(same_typed(x, y) for x, y in zip(value, expected))
+    return value == expected
+
+
+def pinned_hashes(value, expected, keys):
+    check(type(value) is dict and type(expected) is dict and set(value) == set(expected) == keys)
+    check(all(type(v) is str and SHA.fullmatch(v) for v in value.values()))
+    check(same_typed(value, expected))
 
 
 def identity(row):
@@ -56,20 +82,38 @@ def project(kind, value, context, checker=None):
         return value
     if kind == 'mapping':
         keys = {'private_execstart', 'frozen_guards_match', 'runtime_mapping_matches', 'pm4',
-                'shadow_min_m', 'war_flags', 'war_source_sha256', 'scope'}
-        check(set(value) == keys and all(value[k] is True for k in
+                'shadow_min_m', 'war_flags', 'war_source_sha256'}
+        # The node receives raw helper output; the controller receives this
+        # projection. Accept those two complete schemas, never a partial one.
+        check(set(value) in (keys, keys | {'scope'}))
+        if 'scope' in value: check(value['scope'] == MAPPING_SCOPE)
+        check(all(value[k] is True for k in
               ('private_execstart', 'frozen_guards_match', 'runtime_mapping_matches')))
-        check(value['pm4'] == '1' and value['shadow_min_m'] == '16')
-        check(value['war_source_sha256'] == context['war_source_sha256'])
+        check(type(value['pm4']) is str and value['pm4'] == '1'
+            and type(value['shadow_min_m']) is str and value['shadow_min_m'] == '16')
+        pinned_hashes(value['war_source_sha256'], context['war_source_sha256'], WAR_SOURCES)
         flags = value['war_flags']
-        check(set(flags) == {'SGLANG_ENABLE_WAR_BARRIER', 'SGLANG_FORCE_COARSE_WAR_BARRIER'})
-        check(all(v == {'present': False, 'explicit': None, 'default': False, 'effective_on_hip': False}
+        check(type(flags) is dict and set(flags) == {'SGLANG_ENABLE_WAR_BARRIER', 'SGLANG_FORCE_COARSE_WAR_BARRIER'})
+        check(all(same_typed(v, {'present': False, 'explicit': None, 'default': False, 'effective_on_hip': False})
                   for v in flags.values()))
-        return {k: value[k] for k in keys - {'scope'}}
+        return {k: value[k] for k in keys}
     if kind == 'flags':
-        check(set(value) == {'flags', 'source_sha256', 'raw_scope', 'scope'})
-        check(value['source_sha256'] == context['reference_source_sha256'])
-        check(value['flags'] == context['required_source_readbacks'])
+        keys = {'flags', 'source_sha256'}
+        check(set(value) in (keys, keys | {'raw_scope', 'scope'}))
+        pinned_hashes(value['source_sha256'], context['reference_source_sha256'], REFERENCE_SOURCES)
+        flags = value['flags']; expected = context['required_source_readbacks']
+        check(type(flags) is dict and set(flags) == REFERENCE_FLAGS and same_typed(flags, expected))
+        for name, row in flags.items():
+            check(type(row) is dict and set(row) == {'present', 'explicit', 'pinned_default', 'effective'})
+            check(all(type(row[k]) is bool for k in ('present', 'pinned_default', 'effective')))
+            allowed = ('true', '1', 'false', '0') if name == 'SGLANG_RETURN_ORIGINAL_LOGPROB' else (
+                'true', '1', 'yes', 'y', 'false', '0', 'no', 'n')
+            check(row['explicit'] is None or (type(row['explicit']) is str and row['explicit'] in allowed))
+            check(row['pinned_default'] is False and row['present'] is (row['explicit'] is not None)
+                and row['effective'] is (False if row['explicit'] is None else row['explicit'] in ('true', '1', 'yes', 'y')))
+        if 'scope' in value:
+            check(value['scope'] == FLAGS_SCOPE
+                and value['raw_scope'] == RAW_SCOPES[int(flags['SGLANG_SANITIZE_NAN_LOGITS']['effective'])])
         return {k: value[k] for k in ('flags', 'source_sha256')}
     if kind == 'sources':
         check(value == {'source_pins_match': True, 'runtime': context['runtime'],

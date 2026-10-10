@@ -135,10 +135,14 @@ call-order/restoration adapters. Tests use an8-ID vocabulary only for small
 mocked vector cases; production has a fixed154880-ID constant and no CLI
 override. The separate `test-adapter.py` exercises actual local owned CPU
 children, cleanup certificates, strict transport and concrete reset/chat
-contracts. `qualify-adapter.py --out FRESH.json` runs all49 checks and verifies
+contracts. `test-wire-two-hop.py` exercises the actual node/controller callbacks
+with CPU-only query children, complete raw/sanitized schemas, failure cleanup,
+and no-bytecode import ordering. `qualify-adapter.py --out FRESH.json` runs all63 checks and verifies
 the existing reviewed runtime-only binding locally without preparing a private
-bundle. Its current receipt is `results/concrete-adapter-cpu-v2.json`; v1 is
-retained as superseded evidence from before the cleanup-ledger closure fixes.
+bundle. Its current receipt is `results/concrete-adapter-cpu-v3.json`; v1/v2
+remain historical evidence. The frozen v1 live control is invalid and has no
+numeric or geometry collection: its mapping frame was rejected by a second
+projection requiring a raw field that the first projection removed.
 Synthetic responses and traces do not qualify fleet execution, sampler
 transparency, state bytes, model behavior or GPU timing. Concrete frozen bundle
 binding, independent root review and execution qualification remain required.

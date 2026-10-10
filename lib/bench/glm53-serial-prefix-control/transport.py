@@ -14,9 +14,9 @@ import subprocess
 import sys
 import time
 import urllib.request
-import wire
 
 sys.dont_write_bytecode = True
+import wire
 HERE = Path(__file__).resolve().parent
 G = Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign')
 HOST_RANKS = (('strix-1', 3), ('strix-2', 2), ('strix-3', 0), ('strix-4', 1))

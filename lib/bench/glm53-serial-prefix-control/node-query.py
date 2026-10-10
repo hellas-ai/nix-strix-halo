@@ -10,9 +10,9 @@ import signal
 import socket
 import sys
 import time
-import wire
 
 sys.dont_write_bytecode = True
+import wire
 HERE = Path(__file__).resolve().parent
 
 
