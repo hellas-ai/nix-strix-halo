@@ -1,0 +1,1663 @@
+{
+  "BN4_native_qualified": false,
+  "GPU_initialized": false,
+  "PM4_backend_attested": false,
+  "achieved_occupancy_measured": false,
+  "analysis_source_sha256": "2abe7c6adc5786d89a6d70e6881cc5177c2cd1f40cbacfc30fb6329dec637d04",
+  "captured_BN2_KG16_baseline_groups": [
+    {
+      "BN2_grid": [
+        512,
+        8
+      ],
+      "BN2_workgroups": 4096,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 139.49549943208694,
+      "baseline_BN2_KG16_us_all16": [
+        141.71500504016876,
+        141.71500504016876,
+        141.51600003242493,
+        140.7960057258606,
+        140.47600328922272,
+        140.71500301361084,
+        140.47500491142273,
+        139.67500627040863,
+        138.91500234603882,
+        139.03599977493286,
+        139.31599259376526,
+        138.71599733829498,
+        139.1959935426712,
+        138.63499462604523,
+        138.154998421669,
+        138.91500234603882
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          138.91500234603882,
+          137.47499883174896
+        ],
+        [
+          137.67500221729279,
+          138.07499408721924
+        ],
+        [
+          138.154998421669,
+          137.59499788284302
+        ],
+        [
+          137.99600303173065,
+          137.83499598503113
+        ]
+      ],
+      "cache_mode": "warm",
+      "duplicate_delta_min_max_us": [
+        -1.440003514289856,
+        0.39999186992645264
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 8,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        8
+      ],
+      "prospective_BN4_workgroups": 2048,
+      "raw_empty_controls_us": [
+        2.839999971911311,
+        2.839999971911311,
+        2.8800000436604023,
+        2.91999988257885
+      ],
+      "routing": "uniform64",
+      "rows": 1,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 240.5413231007922
+    },
+    {
+      "BN2_grid": [
+        512,
+        8
+      ],
+      "BN2_workgroups": 4096,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 186.25400215387344,
+      "baseline_BN2_KG16_us_all16": [
+        190.67299365997314,
+        190.19299745559692,
+        185.59399247169495,
+        185.27400493621826,
+        186.31400167942047,
+        190.07399678230286,
+        180.51399290561676,
+        186.39299273490906,
+        190.07399678230286,
+        187.63400614261627,
+        182.8330010175705,
+        182.2739988565445,
+        183.99399518966675,
+        184.3930035829544,
+        188.23400139808655,
+        186.19400262832642
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          182.83399939537048,
+          182.95300006866455
+        ],
+        [
+          185.79399585723877,
+          187.71299719810486
+        ],
+        [
+          186.71399354934692,
+          184.03400480747223
+        ],
+        [
+          185.59399247169495,
+          187.5540018081665
+        ]
+      ],
+      "cache_mode": "flushed256MiB",
+      "duplicate_delta_min_max_us": [
+        -2.679988741874695,
+        1.9600093364715576
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 8,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        8
+      ],
+      "prospective_BN4_workgroups": 2048,
+      "raw_empty_controls_us": [
+        2.839999971911311,
+        2.839999971911311,
+        2.7600000612437725,
+        2.91999988257885
+      ],
+      "routing": "uniform64",
+      "rows": 1,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 180.1541529952149
+    },
+    {
+      "BN2_grid": [
+        512,
+        8
+      ],
+      "BN2_workgroups": 4096,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 138.89549672603607,
+      "baseline_BN2_KG16_us_all16": [
+        139.63499665260315,
+        138.39499652385712,
+        138.63499462604523,
+        139.07499611377716,
+        134.99599695205688,
+        139.15500044822693,
+        139.15500044822693,
+        139.4750028848648,
+        138.9549970626831,
+        139.1959935426712,
+        138.63599300384521,
+        138.63599300384521,
+        138.9160007238388,
+        138.23500275611877,
+        138.87499272823334,
+        138.31500709056854
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          138.91500234603882,
+          138.63499462604523
+        ],
+        [
+          138.91500234603882,
+          138.91500234603882
+        ],
+        [
+          138.27499747276306,
+          138.63499462604523
+        ],
+        [
+          139.31499421596527,
+          134.11499559879303
+        ]
+      ],
+      "cache_mode": "warm",
+      "duplicate_delta_min_max_us": [
+        -5.199998617172241,
+        0.3599971532821655
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 8,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        8
+      ],
+      "prospective_BN4_workgroups": 2048,
+      "raw_empty_controls_us": [
+        2.8800000436604023,
+        2.79999990016222,
+        2.959999954327941,
+        2.79999990016222
+      ],
+      "routing": "shared8",
+      "rows": 1,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 241.58041686682128
+    },
+    {
+      "BN2_grid": [
+        512,
+        8
+      ],
+      "BN2_workgroups": 4096,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 186.59299612045288,
+      "baseline_BN2_KG16_us_all16": [
+        184.1920018196106,
+        183.95400047302246,
+        190.07399678230286,
+        191.63399934768677,
+        192.99300014972687,
+        184.07399952411652,
+        190.87399542331696,
+        187.5929981470108,
+        186.15399301052094,
+        185.35399436950684,
+        186.71299517154694,
+        180.51399290561676,
+        193.4729963541031,
+        184.15400385856628,
+        186.47299706935883,
+        188.632994890213
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          186.71399354934692,
+          183.8729977607727
+        ],
+        [
+          187.75400519371033,
+          184.07300114631653
+        ],
+        [
+          185.27400493621826,
+          181.7539930343628
+        ],
+        [
+          184.79399383068085,
+          182.63399600982666
+        ]
+      ],
+      "cache_mode": "flushed256MiB",
+      "duplicate_delta_min_max_us": [
+        -3.681004047393799,
+        -2.159997820854187
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 8,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        8
+      ],
+      "prospective_BN4_workgroups": 2048,
+      "raw_empty_controls_us": [
+        2.9589999467134476,
+        2.79999990016222,
+        2.79999990016222,
+        2.839999971911311
+      ],
+      "routing": "shared8",
+      "rows": 1,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 179.82685683625198
+    },
+    {
+      "BN2_grid": [
+        512,
+        16
+      ],
+      "BN2_workgroups": 8192,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 345.0080007314682,
+      "baseline_BN2_KG16_us_all16": [
+        345.9089994430542,
+        349.947988986969,
+        336.1879885196686,
+        360.0279986858368,
+        345.5890119075775,
+        344.5880115032196,
+        344.6680009365082,
+        351.4289855957031,
+        342.7889943122864,
+        347.38901257514954,
+        340.0290012359619,
+        345.3480005264282,
+        341.26800298690796,
+        347.38901257514954,
+        344.0690040588379,
+        334.5879912376404
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          341.0690128803253,
+          343.189001083374
+        ],
+        [
+          346.58899903297424,
+          346.9879925251007
+        ],
+        [
+          344.14801001548767,
+          347.70798683166504
+        ],
+        [
+          354.1480004787445,
+          337.26799488067627
+        ]
+      ],
+      "cache_mode": "warm",
+      "duplicate_delta_min_max_us": [
+        -16.880005598068237,
+        3.559976816177368
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 16,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        16
+      ],
+      "prospective_BN4_workgroups": 4096,
+      "raw_empty_controls_us": [
+        2.91999988257885,
+        2.879000036045909,
+        2.79999990016222,
+        2.8800000436604023
+      ],
+      "routing": "uniform64",
+      "rows": 2,
+      "unique_experts": 16,
+      "useful_unique_weight_bytes": 67108864,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 194.51393549633414
+    },
+    {
+      "BN2_grid": [
+        512,
+        16
+      ],
+      "BN2_workgroups": 8192,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 341.4890021085739,
+      "baseline_BN2_KG16_us_all16": [
+        340.26798605918884,
+        334.94898676872253,
+        333.34898948669434,
+        345.0680077075958,
+        344.5490002632141,
+        337.3880088329315,
+        347.46798872947693,
+        342.34899282455444,
+        344.7889983654022,
+        341.6289985179901,
+        341.1490023136139,
+        340.6279981136322,
+        341.7089879512787,
+        341.3490056991577,
+        338.86900544166565,
+        345.26801109313965
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          349.82800483703613,
+          346.10798954963684
+        ],
+        [
+          335.90900897979736,
+          334.10799503326416
+        ],
+        [
+          336.3089859485626,
+          337.7079963684082
+        ],
+        [
+          349.1480052471161,
+          345.02801299095154
+        ]
+      ],
+      "cache_mode": "flushed256MiB",
+      "duplicate_delta_min_max_us": [
+        -4.119992256164551,
+        1.399010419845581
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 16,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        16
+      ],
+      "prospective_BN4_workgroups": 4096,
+      "raw_empty_controls_us": [
+        2.839999971911311,
+        3.000000026077032,
+        2.839999971911311,
+        2.91999988257885
+      ],
+      "routing": "uniform64",
+      "rows": 2,
+      "unique_experts": 16,
+      "useful_unique_weight_bytes": 67108864,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 196.51837565961563
+    },
+    {
+      "BN2_grid": [
+        512,
+        16
+      ],
+      "BN2_workgroups": 8192,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 264.99098539352417,
+      "baseline_BN2_KG16_us_all16": [
+        267.11100339889526,
+        265.31100273132324,
+        265.35099744796753,
+        265.4309868812561,
+        264.99098539352417,
+        265.6309902667999,
+        264.95200395584106,
+        264.5910084247589,
+        263.99099826812744,
+        263.91100883483887,
+        264.23200964927673,
+        264.9109959602356,
+        264.9509906768799,
+        265.7510042190552,
+        265.6309902667999,
+        264.99098539352417
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          264.831006526947,
+          263.95100355148315
+        ],
+        [
+          263.5110020637512,
+          263.5509967803955
+        ],
+        [
+          263.5509967803955,
+          263.91100883483887
+        ],
+        [
+          263.67101073265076,
+          263.99099826812744
+        ]
+      ],
+      "cache_mode": "warm",
+      "duplicate_delta_min_max_us": [
+        -0.8800029754638672,
+        0.3600120544433594
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 16,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        16
+      ],
+      "prospective_BN4_workgroups": 4096,
+      "raw_empty_controls_us": [
+        2.79999990016222,
+        2.79999990016222,
+        2.79999990016222,
+        2.919000107795
+      ],
+      "routing": "shared8",
+      "rows": 2,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 126.62480555770637
+    },
+    {
+      "BN2_grid": [
+        512,
+        16
+      ],
+      "BN2_workgroups": 8192,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 309.7290098667145,
+      "baseline_BN2_KG16_us_all16": [
+        311.3490045070648,
+        306.9489896297455,
+        306.43001198768616,
+        309.06999111175537,
+        308.789998292923,
+        308.1499934196472,
+        314.3489956855774,
+        311.6300106048584,
+        306.8700134754181,
+        309.39000844955444,
+        322.74898886680603,
+        310.3089928627014,
+        312.4699890613556,
+        310.0680112838745,
+        311.3900125026703,
+        306.74999952316284
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          316.989004611969,
+          310.18900871276855
+        ],
+        [
+          309.87000465393066,
+          314.8300051689148
+        ],
+        [
+          313.10999393463135,
+          308.30898880958557
+        ],
+        [
+          317.9889917373657,
+          310.589998960495
+        ]
+      ],
+      "cache_mode": "flushed256MiB",
+      "duplicate_delta_min_max_us": [
+        -7.3989927768707275,
+        4.960000514984131
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 16,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        16
+      ],
+      "prospective_BN4_workgroups": 4096,
+      "raw_empty_controls_us": [
+        2.7600000612437725,
+        2.79999990016222,
+        3.0400000978261232,
+        2.8800000436604023
+      ],
+      "routing": "shared8",
+      "rows": 2,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 108.33480536563063
+    },
+    {
+      "BN2_grid": [
+        512,
+        32
+      ],
+      "BN2_workgroups": 16384,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 661.2774729728699,
+      "baseline_BN2_KG16_us_all16": [
+        663.1760001182556,
+        654.017984867096,
+        660.3779792785645,
+        664.4970178604126,
+        673.6170053482056,
+        666.3380265235901,
+        654.6180248260498,
+        671.2980270385742,
+        653.1779766082764,
+        660.7769727706909,
+        655.9379696846008,
+        652.4980068206787,
+        650.5780220031738,
+        661.7779731750488,
+        670.976996421814,
+        664.4570231437683
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          666.9769883155823,
+          657.2979688644409
+        ],
+        [
+          674.576997756958,
+          650.9779691696167
+        ],
+        [
+          655.8979749679565,
+          658.7380170822144
+        ],
+        [
+          651.498019695282,
+          653.577983379364
+        ]
+      ],
+      "cache_mode": "warm",
+      "duplicate_delta_min_max_us": [
+        -23.59902858734131,
+        2.8400421142578125
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 32,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        32
+      ],
+      "prospective_BN4_workgroups": 8192,
+      "raw_empty_controls_us": [
+        2.839999971911311,
+        2.79999990016222,
+        2.91999988257885,
+        2.91999988257885
+      ],
+      "routing": "uniform64",
+      "rows": 4,
+      "unique_experts": 32,
+      "useful_unique_weight_bytes": 134217728,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 202.9673374424877
+    },
+    {
+      "BN2_grid": [
+        512,
+        32
+      ],
+      "BN2_workgroups": 16384,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 659.2569947242737,
+      "baseline_BN2_KG16_us_all16": [
+        667.9369807243347,
+        657.3780179023743,
+        651.0980129241943,
+        653.9779901504517,
+        664.6580100059509,
+        663.336992263794,
+        654.1780233383179,
+        658.4179997444153,
+        659.8960161209106,
+        674.7769713401794,
+        662.4169945716858,
+        662.4979972839355,
+        658.4979891777039,
+        657.5779914855957,
+        658.6179733276367,
+        667.2179698944092
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          659.417986869812,
+          655.3379893302917
+        ],
+        [
+          649.5779752731323,
+          670.4970002174377
+        ],
+        [
+          665.0580167770386,
+          672.7370023727417
+        ],
+        [
+          667.4569845199585,
+          648.2179760932922
+        ]
+      ],
+      "cache_mode": "flushed256MiB",
+      "duplicate_delta_min_max_us": [
+        -19.23900842666626,
+        20.91902494430542
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 32,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        32
+      ],
+      "prospective_BN4_workgroups": 8192,
+      "raw_empty_controls_us": [
+        2.8800000436604023,
+        2.79999990016222,
+        2.759000053629279,
+        2.8800000436604023
+      ],
+      "routing": "uniform64",
+      "rows": 4,
+      "unique_experts": 32,
+      "useful_unique_weight_bytes": 134217728,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 203.58938786252085
+    },
+    {
+      "BN2_grid": [
+        512,
+        32
+      ],
+      "BN2_workgroups": 16384,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 515.6830251216888,
+      "baseline_BN2_KG16_us_all16": [
+        515.5429840087891,
+        514.6629810333252,
+        515.7830119132996,
+        515.2230262756348,
+        515.1029825210571,
+        515.703022480011,
+        515.1829719543457,
+        516.5029764175415,
+        515.6630277633667,
+        529.4219851493835,
+        515.263020992279,
+        516.3030028343201,
+        515.1829719543457,
+        515.8630013465881,
+        517.5430178642273,
+        519.4630026817322
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          520.1029777526855,
+          520.5029845237732
+        ],
+        [
+          520.4629898071289,
+          521.5020179748535
+        ],
+        [
+          522.3029851913452,
+          521.3829874992371
+        ],
+        [
+          520.7030177116394,
+          519.8220014572144
+        ]
+      ],
+      "cache_mode": "warm",
+      "duplicate_delta_min_max_us": [
+        -0.9199976921081543,
+        1.0390281677246094
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 32,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        32
+      ],
+      "prospective_BN4_workgroups": 8192,
+      "raw_empty_controls_us": [
+        2.8800000436604023,
+        2.839999971911311,
+        2.8800000436604023,
+        2.79999990016222
+      ],
+      "routing": "shared8",
+      "rows": 4,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 65.06793973309856
+    },
+    {
+      "BN2_grid": [
+        512,
+        32
+      ],
+      "BN2_workgroups": 16384,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 560.6209933757782,
+      "baseline_BN2_KG16_us_all16": [
+        572.4610090255737,
+        560.3010058403015,
+        560.5409741401672,
+        559.0609908103943,
+        572.4210143089294,
+        560.0209832191467,
+        572.1009969711304,
+        557.7409863471985,
+        563.4610056877136,
+        562.421977519989,
+        572.7009773254395,
+        558.4610104560852,
+        560.3010058403015,
+        560.7010126113892,
+        557.0610165596008,
+        561.8209838867188
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          572.4610090255737,
+          561.4209771156311
+        ],
+        [
+          562.8209710121155,
+          572.659969329834
+        ],
+        [
+          557.3809742927551,
+          576.541006565094
+        ],
+        [
+          559.6609711647034,
+          572.659969329834
+        ]
+      ],
+      "cache_mode": "flushed256MiB",
+      "duplicate_delta_min_max_us": [
+        -11.040031909942627,
+        19.160032272338867
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 32,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        32
+      ],
+      "prospective_BN4_workgroups": 8192,
+      "raw_empty_controls_us": [
+        2.8800000436604023,
+        2.79999990016222,
+        2.8800000436604023,
+        2.8800000436604023
+      ],
+      "routing": "shared8",
+      "rows": 4,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 59.85225740112237
+    },
+    {
+      "BN2_grid": [
+        512,
+        64
+      ],
+      "BN2_workgroups": 32768,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 1281.5369963645935,
+      "baseline_BN2_KG16_us_all16": [
+        1291.7959690093994,
+        1278.4370183944702,
+        1280.7170152664185,
+        1277.197003364563,
+        1290.6370162963867,
+        1277.637004852295,
+        1278.1569957733154,
+        1280.8769941329956,
+        1280.9170484542847,
+        1297.1160411834717,
+        1284.8360538482666,
+        1280.0370454788208,
+        1289.957046508789,
+        1294.3559885025024,
+        1287.1960401535034,
+        1282.1569442749023
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          1288.316011428833,
+          1304.5560121536255
+        ],
+        [
+          1275.4369974136353,
+          1290.0760173797607
+        ],
+        [
+          1283.3969593048096,
+          1266.3179636001587
+        ],
+        [
+          1283.836007118225,
+          1286.476969718933
+        ]
+      ],
+      "cache_mode": "warm",
+      "duplicate_delta_min_max_us": [
+        -17.07899570465088,
+        16.24000072479248
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 64,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        64
+      ],
+      "prospective_BN4_workgroups": 16384,
+      "raw_empty_controls_us": [
+        2.8800000436604023,
+        2.839999971911311,
+        4.038999788463116,
+        2.839999971911311
+      ],
+      "routing": "uniform64",
+      "rows": 8,
+      "unique_experts": 64,
+      "useful_unique_weight_bytes": 268435456,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 209.46368053476849
+    },
+    {
+      "BN2_grid": [
+        512,
+        64
+      ],
+      "BN2_workgroups": 32768,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 1282.8564643859863,
+      "baseline_BN2_KG16_us_all16": [
+        1302.6360273361206,
+        1286.2370014190674,
+        1287.356972694397,
+        1279.5170545578003,
+        1287.4369621276855,
+        1284.875988960266,
+        1280.1170349121094,
+        1277.9170274734497,
+        1280.8369398117065,
+        1272.9970216751099,
+        1277.9970169067383,
+        1288.2369756698608,
+        1274.2769718170166,
+        1273.5170125961304,
+        1286.2370014190674,
+        1287.5950336456299
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          1289.9160385131836,
+          1267.1170234680176
+        ],
+        [
+          1289.9169921875,
+          1279.317021369934
+        ],
+        [
+          1286.1969470977783,
+          1299.8360395431519
+        ],
+        [
+          1274.0769386291504,
+          1283.8770151138306
+        ]
+      ],
+      "cache_mode": "flushed256MiB",
+      "duplicate_delta_min_max_us": [
+        -22.799015045166016,
+        13.639092445373535
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 64,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        64
+      ],
+      "prospective_BN4_workgroups": 16384,
+      "raw_empty_controls_us": [
+        2.8800000436604023,
+        2.79999990016222,
+        2.839999971911311,
+        2.838999964296818
+      ],
+      "routing": "uniform64",
+      "rows": 8,
+      "unique_experts": 64,
+      "useful_unique_weight_bytes": 268435456,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 209.24823895125422
+    },
+    {
+      "BN2_grid": [
+        512,
+        64
+      ],
+      "BN2_workgroups": 32768,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 1041.2649512290955,
+      "baseline_BN2_KG16_us_all16": [
+        1025.2859592437744,
+        1018.246054649353,
+        1034.2049598693848,
+        1039.4049882888794,
+        1029.1249752044678,
+        1037.0850563049316,
+        1041.124939918518,
+        1043.3249473571777,
+        1045.1639890670776,
+        1039.9249792099,
+        1041.4049625396729,
+        1044.1240072250366,
+        1044.9650287628174,
+        1045.3239679336548,
+        1043.8849925994873,
+        1045.5249547958374
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          1040.8849716186523,
+          1040.403962135315
+        ],
+        [
+          1042.08505153656,
+          1040.565013885498
+        ],
+        [
+          1040.8849716186523,
+          1040.565013885498
+        ],
+        [
+          1039.4450426101685,
+          1040.4850244522095
+        ]
+      ],
+      "cache_mode": "warm",
+      "duplicate_delta_min_max_us": [
+        -1.5200376510620117,
+        1.0399818420410156
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 64,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        64
+      ],
+      "prospective_BN4_workgroups": 16384,
+      "raw_empty_controls_us": [
+        2.959999954327941,
+        2.91999988257885,
+        2.839999971911311,
+        2.91999988257885
+      ],
+      "routing": "shared8",
+      "rows": 8,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 32.22468206616654
+    },
+    {
+      "BN2_grid": [
+        512,
+        64
+      ],
+      "BN2_workgroups": 32768,
+      "BN4_time_measured": false,
+      "baseline_BN2_KG16_median_us": 1069.5239901542664,
+      "baseline_BN2_KG16_us_all16": [
+        1070.7639455795288,
+        1067.9240226745605,
+        1065.9250020980835,
+        1074.5630264282227,
+        1072.2839832305908,
+        1066.4039850234985,
+        1065.3239488601685,
+        1065.0839805603027,
+        1075.8839845657349,
+        1069.2039728164673,
+        1071.6029405593872,
+        1067.5239562988281,
+        1072.5239515304565,
+        1073.083996772766,
+        1069.8440074920654,
+        1067.0039653778076
+      ],
+      "baseline_duplicate_pairs_us": [
+        [
+          1069.003939628601,
+          1064.6840333938599
+        ],
+        [
+          1064.244031906128,
+          1069.5639848709106
+        ],
+        [
+          1067.5640106201172,
+          1065.7240152359009
+        ],
+        [
+          1076.483964920044,
+          1069.324016571045
+        ]
+      ],
+      "cache_mode": "flushed256MiB",
+      "duplicate_delta_min_max_us": [
+        -7.159948348999023,
+        5.319952964782715
+      ],
+      "empty_or_duplicate_correction_applied": false,
+      "logical_routes": 64,
+      "physical_DRAM_rate_measured": false,
+      "prospective_BN4_grid": [
+        256,
+        64
+      ],
+      "prospective_BN4_workgroups": 16384,
+      "raw_empty_controls_us": [
+        2.7989998925477266,
+        2.79999990016222,
+        2.8800000436604023,
+        2.839999971911311
+      ],
+      "routing": "shared8",
+      "rows": 8,
+      "unique_experts": 8,
+      "useful_unique_weight_bytes": 33554432,
+      "useful_unique_weight_bytes_per_captured_second_decimal_GB_s": 31.37323922501277
+    }
+  ],
+  "captured_interval_scope": "Retained external HIP timing events around one captured native kernel; event/graph/device scheduling remains. No PM4 retained-backend inference.",
+  "causal_time_percentages_assigned": false,
+  "compile_executed": false,
+  "hardware_counters_used": false,
+  "hardware_peak_or_reference_qualified": false,
+  "input_pins": {
+    "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/audit-fp8-blockn-offline.py": "312a38dd9a230bec00ed2eaeeedda88a29284bf2983a530a2e5670618046737e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-offline-feasibility-v2.json": "53ae60564425961e81ba74b1a4865aeb19858ddfa3c78203c94045542a7d523f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-vk-independent-cpu-v1.json": "2635f563c7b923638b7944c45a679e788719e488e5b74cab37bce1cc7abd7c52",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-kg-independent-final-v2.json": "864055730e7ce2fcb38e6ca428c08976868b2bcb6d7743b5edd9d18061e1cb33",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-kg-root-final-v2.json": "97e230f0308c6680c42fac686c433bd185c4da5c8bef9b47c379ee8ee017796d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/blockn2.llir": "e228a1330520fe9b9a2742e3bcff185b7d6a824a79c29bc51fbf1870e8414885",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/blockn2.s": "090403169c2aa207fec7de3e6c2330dfdb7be4fe4e533d94263b7bb50ce0231e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/blockn2.ttgir": "65ac82f84b03a4aa4695c2d72712c84f445164652cc1dc0168731f141b66036f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/blockn2.ttir": "0ec73781563ef40d621807d70975c0f275b672d23722d00b6a495c38453d2ce9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/blockn4.llir": "7d13afc0f38f3202bb468921427c01675decac8d2407e218f8215675d2bf2661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/blockn4.s": "60c831627bb4a9d25993480bd9626b7248fc4539df7231c08aea7d235cde37db",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/blockn4.ttgir": "fbf7392ecfcd6e9ba0ce3cfdf8a83ae1b0aec4284e2b83ee6de89ec3410ca650",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/blockn4.ttir": "4683e0d65fafb1e5aa97a464c143adc858bf106d79c9ce03fca28dc56b71ad1c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/compile.json": "878bbc579cc5fc74bcfb7e4f8fa65e674ddf2cc7a670fdf484fc8a346e42b31e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/compiler-cache/ECP57C3CKADUUFKZ2VGDHBLJ5EGBZARYLBVO55S6ML3RAPWTRB3A/_gfx1151_fp8_moe_gemv.json": "3eec50f73356085529ee98ad3f99e671959e25647dfd990adb367734c2b839ff",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-offline-v2/compiler-cache/TTIKTNZNI7DRU77RYRRCDLX2WL3W2BN7Z2NG6VUQYOH6QOV5EKMA/_gfx1151_fp8_moe_gemv.json": "d0065315e71b6a7a94071c857e41c19a8113ed3f24d3fe976fd661e1cb6e11b1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-fp8-kg-graph-v2/fixture/graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-fp8-kg-graph-v2/fixture/native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-fp8-kg-graph-v2/gpu.json": "1034797a46793b7a8620e0361ae66a4e49d4d19162a401c4c6e5441cfd2ff507",
+    "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+    "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6"
+  },
+  "limits": [
+    "Static sequence counts \u00d72/BN normalize two KG16 loop trips by output tile width; they are not total dynamic instructions or physical traffic.",
+    "VOPD bundles have two explicit components; source .loc for one bundle may span mixed operations, so opcode-class counts are not time fractions or unambiguous per-component source attribution.",
+    "LLVM conversion counts include bitcasts/extensions and are not machine-instruction counts.",
+    "DS bpermute uses lane-routing hardware; counting it as LDS instructions does not make it a storage-byte transaction.",
+    "Waitcnt/barrier/delay opcode sites do not measure waiting time or prove a stall.",
+    "The event interval includes native graph scheduling; empty/duplicate/four-launch controls are retained raw, not subtracted.",
+    "Synthetic64-expert table256MiB is smaller than official288-expert table; no physical traffic, hardware peak, ceiling percentage or causal elapsed-time percentage is inferred.",
+    "This component omits model quantization/router/down/attention/collectives and cannot be summed across layers/ranks into a wall-clock roofline."
+  ],
+  "live_operations": false,
+  "missing_dynamic_evidence": [
+    "Actual executed wave/active-lane instruction counts and predicate masks",
+    "Per-instruction issue/stall cycles and conversion versus reduction critical spans",
+    "Observed residency/achieved occupancy and dependency latency hiding",
+    "DRAM transactions/bandwidth and cache hit/reuse boundaries",
+    "Actual measured BN4 finite/NaN equality and captured intervals",
+    "Official288-expert routing distribution, full-model per-family critical-path attribution and retained PM4 replay proof"
+  ],
+  "model_quality_pass": false,
+  "physical_DRAM_measured": false,
+  "saved_run_inventory_files_verified": 177,
+  "schema": "GLM53_FP8_BN2_BN4_SAVED_STATIC_DEMAND_V1",
+  "source_and_saved_ISA_correspondence": {
+    "actual_GPU_JIT_binary_identity_attested": false,
+    "runtime_FN_decoder_AST_body_equal": true,
+    "runtime_kernel_AST_body_equal": true,
+    "saved_BN2_offline_and_KG_fixture_full_ISA_opcode_operand_text_equal": true,
+    "saved_assembly_file_byte_identical": false
+  },
+  "source_supported_observations": [
+    "Per-route grid launches one GPU kernel containing 512 workgroups per valid route at BN2; BN4 proposes256, not fewer kernel-launch commands.",
+    "Weight byte-load sites remain32 per normalized output/full32groups; activation byte-load sites16\u21928 and scale dword load sites2\u21921.",
+    "FN is software widened to FP32 by magnitude/normal/subnormal/NaN/sign arithmetic; inspected ISA uses unsigned-byte conversion and vector bit operations, not a single FP8 dot/convert instruction.",
+    "Dot128 has lane permutation and barrier-protected LDS exchange plus seven FP32 add stages/sites per scalarized128 reduction; selected control/count checks are not full symbolic address equivalence.",
+    "Each logical output still accumulates all32 scaled groups in ascending order, exposing a serial recurrence despite reuse of activation work over more columns.",
+    "BN4 lowers normalized static work and workgroup count but raises VGPR102\u2192127 and dynamic shared128\u2192256; compiler occupancy12\u219210 is a static tradeoff, not an achieved occupancy measurement.",
+    "Completed BN2 KG16 shared8 M4/M8 intervals515.68/1041.26us versus distinct661.28/1281.54us show routing-dependent elapsed; neither path provides a physical traffic counter.",
+    "A useful-weight memory-only lower bound omits conversion/reduction/dependencies/scheduling. This source audit identifies demand that bound omits, not which demand is the observed bottleneck."
+  ],
+  "static_rows": [
+    {
+      "BLOCK_N": 2,
+      "LLVM_outer_source_origin_counts": {
+        "FN_activation_decode": {
+          "add": 16,
+          "and": 48,
+          "bitcast": 32,
+          "fmul": 16,
+          "icmp": 32,
+          "or": 16,
+          "select": 32,
+          "sext": 16,
+          "shl": 16,
+          "uitofp": 16,
+          "zext": 16
+        },
+        "FN_weight_decode": {
+          "add": 32,
+          "and": 96,
+          "bitcast": 64,
+          "fmul": 32,
+          "icmp": 64,
+          "or": 32,
+          "select": 64,
+          "sext": 32,
+          "shl": 32,
+          "uitofp": 32,
+          "zext": 32
+        },
+        "activation_times_weight_scale": {
+          "fmul": 16
+        },
+        "dot128_reduction": {
+          "bitcast": 192,
+          "call": 256,
+          "callee:llvm.amdgcn.permlanex16.i32": 32,
+          "callee:llvm.amdgcn.readlane.f32": 32,
+          "callee:llvm.amdgcn.s.barrier": 8,
+          "callee:llvm.amdgcn.update.dpp.f32": 128,
+          "callee:llvm.amdgcn.update.dpp.i32": 64,
+          "extractelement": 32,
+          "fadd": 224,
+          "insertelement": 32,
+          "load": 8
+        },
+        "dot_products": {
+          "fmul": 32
+        },
+        "dot_times_scale": {
+          "fmul": 16
+        },
+        "selected_activation_scale_sum": {
+          "bitcast": 128,
+          "call": 64,
+          "callee:llvm.amdgcn.update.dpp.i32": 64,
+          "fadd": 64
+        },
+        "serial_accumulator_add": {
+          "fadd": 16
+        }
+      },
+      "VGPR": 102,
+      "compiler_scratch_and_spills_zero": true,
+      "compiler_static_occupancy": 12,
+      "configured_wave32_waves_per_CTA": 4,
+      "dynamic_shared_bytes": 128,
+      "fixed_group_segment_bytes": 0,
+      "full_K4096_static_sequence_counts_divided_by_BN": {
+        "DS_bpermute_lane_crossbar": 32.0,
+        "FN_NaN_ISA_comparisons": 48.0,
+        "FN_decode_scalarized_LLVM_sites": 48.0,
+        "FN_normal_bit_construction_ISA_components": 48.0,
+        "FN_sign_recombine_ISA_components": 48.0,
+        "FN_subnormal_range_ISA_comparisons": 48.0,
+        "FN_unsigned_byte_to_float_ISA_components": 48.0,
+        "LDS_instructions": 57.0,
+        "LDS_load_b128": 8.0,
+        "LDS_load_b32": 1.0,
+        "LDS_store_b128": 16.0,
+        "SALU_instructions": 188.0,
+        "VALU_bundles": 993.0,
+        "VMEM_load_instructions": 50.0,
+        "activation_byte_loads": 16.0,
+        "compiler_delay_alu_sites": 116.0,
+        "scale_dword_loads": 2.0,
+        "waitcnt_sites": 48.0,
+        "weight_byte_loads": 32.0,
+        "workgroup_barrier_sites": 10.0
+      },
+      "full_K4096_two_trip_static_sequence_counts": {
+        "DS_bpermute_lane_crossbar": 64,
+        "FN_NaN_ISA_comparisons": 96,
+        "FN_decode_scalarized_LLVM_sites": 96,
+        "FN_normal_bit_construction_ISA_components": 96,
+        "FN_sign_recombine_ISA_components": 96,
+        "FN_subnormal_range_ISA_comparisons": 96,
+        "FN_unsigned_byte_to_float_ISA_components": 96,
+        "LDS_instructions": 114,
+        "LDS_load_b128": 16,
+        "LDS_load_b32": 2,
+        "LDS_store_b128": 32,
+        "SALU_instructions": 376,
+        "VALU_bundles": 1986,
+        "VMEM_load_instructions": 100,
+        "activation_byte_loads": 32,
+        "compiler_delay_alu_sites": 232,
+        "scale_dword_loads": 4,
+        "waitcnt_sites": 96,
+        "weight_byte_loads": 64,
+        "workgroup_barrier_sites": 20
+      },
+      "logical_activation_array_reads_per_route_before_cache": 2097152,
+      "logical_arithmetic_counts_are_not_machine_FLOPs_or_contraction_proof": true,
+      "logical_dot_reduction_binary_adds_if_expanded_as_source_tree": 4064,
+      "logical_per_output_FP8_products": 4096,
+      "logical_per_output_dot128_groups": 32,
+      "logical_per_output_serial_scale_dot_accumulator_updates": 32,
+      "main_loop_class_counts": {
+        "DS_bpermute_lane_crossbar": 32,
+        "FN_NaN_ISA_comparisons": 48,
+        "FN_decode_scalarized_LLVM_sites": 48,
+        "FN_normal_bit_construction_ISA_components": 48,
+        "FN_sign_recombine_ISA_components": 48,
+        "FN_subnormal_range_ISA_comparisons": 48,
+        "FN_unsigned_byte_to_float_ISA_components": 48,
+        "LDS_instructions": 57,
+        "LDS_load_b128": 8,
+        "LDS_load_b32": 1,
+        "LDS_store_b128": 16,
+        "SALU_instructions": 188,
+        "VALU_bundles": 993,
+        "VMEM_load_instructions": 50,
+        "activation_byte_loads": 16,
+        "compiler_delay_alu_sites": 116,
+        "scale_dword_loads": 2,
+        "waitcnt_sites": 48,
+        "weight_byte_loads": 32,
+        "workgroup_barrier_sites": 10
+      },
+      "main_loop_explicit_VOPD_components": {
+        "buffer_load_b32": 1,
+        "buffer_load_u8": 16,
+        "ds_bpermute_b32": 32,
+        "ds_load_b128": 8,
+        "ds_load_b32": 1,
+        "ds_store_b128": 16,
+        "global_load_b32": 1,
+        "global_load_u8": 32,
+        "s_and_b32": 1,
+        "s_barrier": 10,
+        "s_cbranch_vccnz": 1,
+        "s_clause": 8,
+        "s_delay_alu": 116,
+        "s_lshl_b32": 1,
+        "s_lshl_b64": 1,
+        "s_mov_b32": 2,
+        "s_waitcnt": 48,
+        "v_add_co_ci_u32_e64": 5,
+        "v_add_co_u32": 5,
+        "v_add_f32_dpp": 224,
+        "v_add_f32_e32": 23,
+        "v_and_b32_e32": 80,
+        "v_and_or_b32": 48,
+        "v_cmp_gt_u32_e32": 21,
+        "v_cmp_gt_u32_e64": 27,
+        "v_cmp_ne_u32_e32": 7,
+        "v_cmp_ne_u32_e64": 41,
+        "v_cndmask_b32_e32": 19,
+        "v_cndmask_b32_e64": 84,
+        "v_cvt_f32_ubyte0_e32": 48,
+        "v_dual_add_f32": 9,
+        "v_dual_and_b32": 16,
+        "v_dual_cndmask_b32": 9,
+        "v_dual_fmac_f32": 10,
+        "v_dual_lshlrev_b32": 5,
+        "v_dual_mov_b32": 19,
+        "v_dual_mul_f32": 24,
+        "v_fmac_f32_e32": 38,
+        "v_lshl_add_u32": 48,
+        "v_lshlrev_b32_e32": 44,
+        "v_mov_b32_dpp": 32,
+        "v_mov_b32_e32": 13,
+        "v_mul_f32_e32": 72,
+        "v_or_b32_e32": 4,
+        "v_permlanex16_b32": 32,
+        "v_readlane_b32": 32
+      },
+      "main_loop_opcode_counter": {
+        "buffer_load_b32": 1,
+        "buffer_load_u8": 16,
+        "ds_bpermute_b32": 32,
+        "ds_load_b128": 8,
+        "ds_load_b32": 1,
+        "ds_store_b128": 16,
+        "global_load_b32": 1,
+        "global_load_u8": 32,
+        "s_and_b32": 1,
+        "s_barrier": 10,
+        "s_cbranch_vccnz": 1,
+        "s_clause": 8,
+        "s_delay_alu": 116,
+        "s_lshl_b32": 1,
+        "s_lshl_b64": 1,
+        "s_mov_b32": 2,
+        "s_waitcnt": 48,
+        "v_add_co_ci_u32_e64": 5,
+        "v_add_co_u32": 5,
+        "v_add_f32_dpp": 224,
+        "v_add_f32_e32": 23,
+        "v_and_b32_e32": 80,
+        "v_and_or_b32": 48,
+        "v_cmp_gt_u32_e32": 21,
+        "v_cmp_gt_u32_e64": 27,
+        "v_cmp_ne_u32_e32": 7,
+        "v_cmp_ne_u32_e64": 41,
+        "v_cndmask_b32_e32": 19,
+        "v_cndmask_b32_e64": 84,
+        "v_cvt_f32_ubyte0_e32": 48,
+        "v_dual_add_f32": 4,
+        "v_dual_cndmask_b32": 8,
+        "v_dual_fmac_f32": 4,
+        "v_dual_mov_b32": 12,
+        "v_dual_mul_f32": 18,
+        "v_fmac_f32_e32": 38,
+        "v_lshl_add_u32": 48,
+        "v_lshlrev_b32_e32": 44,
+        "v_mov_b32_dpp": 32,
+        "v_mov_b32_e32": 13,
+        "v_mul_f32_e32": 72,
+        "v_or_b32_e32": 4,
+        "v_permlanex16_b32": 32,
+        "v_readlane_b32": 32
+      },
+      "mixed_source_VOPD_component_attribution_not_assumed": true,
+      "normalization_is_not_issued_wave_or_active_lane_or_cycle_count": true,
+      "source_workgroups_per_route": 512,
+      "static_per_loop_accumulator_FMA_sites": 16,
+      "unique_useful_weight_bytes_per_expert": 4194304
+    },
+    {
+      "BLOCK_N": 4,
+      "LLVM_outer_source_origin_counts": {
+        "FN_activation_decode": {
+          "add": 16,
+          "and": 48,
+          "bitcast": 32,
+          "fmul": 16,
+          "icmp": 32,
+          "or": 16,
+          "select": 32,
+          "sext": 16,
+          "shl": 16,
+          "uitofp": 16,
+          "zext": 16
+        },
+        "FN_weight_decode": {
+          "add": 64,
+          "and": 192,
+          "bitcast": 128,
+          "fmul": 64,
+          "icmp": 128,
+          "or": 64,
+          "select": 128,
+          "sext": 64,
+          "shl": 64,
+          "uitofp": 64,
+          "zext": 64
+        },
+        "activation_times_weight_scale": {
+          "fmul": 16
+        },
+        "dot128_reduction": {
+          "bitcast": 384,
+          "call": 512,
+          "callee:llvm.amdgcn.permlanex16.i32": 64,
+          "callee:llvm.amdgcn.readlane.f32": 64,
+          "callee:llvm.amdgcn.s.barrier": 16,
+          "callee:llvm.amdgcn.update.dpp.f32": 256,
+          "callee:llvm.amdgcn.update.dpp.i32": 128,
+          "extractelement": 64,
+          "fadd": 448,
+          "insertelement": 64,
+          "load": 16
+        },
+        "dot_products": {
+          "fmul": 64
+        },
+        "dot_times_scale": {
+          "fmul": 16
+        },
+        "selected_activation_scale_sum": {
+          "bitcast": 128,
+          "call": 64,
+          "callee:llvm.amdgcn.update.dpp.i32": 64,
+          "fadd": 64
+        },
+        "serial_accumulator_add": {
+          "fadd": 16
+        }
+      },
+      "VGPR": 127,
+      "compiler_scratch_and_spills_zero": true,
+      "compiler_static_occupancy": 10,
+      "configured_wave32_waves_per_CTA": 4,
+      "dynamic_shared_bytes": 256,
+      "fixed_group_segment_bytes": 0,
+      "full_K4096_static_sequence_counts_divided_by_BN": {
+        "DS_bpermute_lane_crossbar": 16.0,
+        "FN_NaN_ISA_comparisons": 40.0,
+        "FN_decode_scalarized_LLVM_sites": 40.0,
+        "FN_normal_bit_construction_ISA_components": 40.0,
+        "FN_sign_recombine_ISA_components": 40.0,
+        "FN_subnormal_range_ISA_comparisons": 40.0,
+        "FN_unsigned_byte_to_float_ISA_components": 40.0,
+        "LDS_instructions": 40.5,
+        "LDS_load_b128": 8.0,
+        "LDS_load_b32": 0.5,
+        "LDS_store_b128": 16.0,
+        "SALU_instructions": 135.0,
+        "VALU_bundles": 856.5,
+        "VMEM_load_instructions": 41.0,
+        "activation_byte_loads": 8.0,
+        "compiler_delay_alu_sites": 87.5,
+        "scale_dword_loads": 1.0,
+        "waitcnt_sites": 31.5,
+        "weight_byte_loads": 32.0,
+        "workgroup_barrier_sites": 9.0
+      },
+      "full_K4096_two_trip_static_sequence_counts": {
+        "DS_bpermute_lane_crossbar": 64,
+        "FN_NaN_ISA_comparisons": 160,
+        "FN_decode_scalarized_LLVM_sites": 160,
+        "FN_normal_bit_construction_ISA_components": 160,
+        "FN_sign_recombine_ISA_components": 160,
+        "FN_subnormal_range_ISA_comparisons": 160,
+        "FN_unsigned_byte_to_float_ISA_components": 160,
+        "LDS_instructions": 162,
+        "LDS_load_b128": 32,
+        "LDS_load_b32": 2,
+        "LDS_store_b128": 64,
+        "SALU_instructions": 540,
+        "VALU_bundles": 3426,
+        "VMEM_load_instructions": 164,
+        "activation_byte_loads": 32,
+        "compiler_delay_alu_sites": 350,
+        "scale_dword_loads": 4,
+        "waitcnt_sites": 126,
+        "weight_byte_loads": 128,
+        "workgroup_barrier_sites": 36
+      },
+      "logical_activation_array_reads_per_route_before_cache": 1048576,
+      "logical_arithmetic_counts_are_not_machine_FLOPs_or_contraction_proof": true,
+      "logical_dot_reduction_binary_adds_if_expanded_as_source_tree": 4064,
+      "logical_per_output_FP8_products": 4096,
+      "logical_per_output_dot128_groups": 32,
+      "logical_per_output_serial_scale_dot_accumulator_updates": 32,
+      "main_loop_class_counts": {
+        "DS_bpermute_lane_crossbar": 32,
+        "FN_NaN_ISA_comparisons": 80,
+        "FN_decode_scalarized_LLVM_sites": 80,
+        "FN_normal_bit_construction_ISA_components": 80,
+        "FN_sign_recombine_ISA_components": 80,
+        "FN_subnormal_range_ISA_comparisons": 80,
+        "FN_unsigned_byte_to_float_ISA_components": 80,
+        "LDS_instructions": 81,
+        "LDS_load_b128": 16,
+        "LDS_load_b32": 1,
+        "LDS_store_b128": 32,
+        "SALU_instructions": 270,
+        "VALU_bundles": 1713,
+        "VMEM_load_instructions": 82,
+        "activation_byte_loads": 16,
+        "compiler_delay_alu_sites": 175,
+        "scale_dword_loads": 2,
+        "waitcnt_sites": 63,
+        "weight_byte_loads": 64,
+        "workgroup_barrier_sites": 18
+      },
+      "main_loop_explicit_VOPD_components": {
+        "buffer_load_b32": 1,
+        "buffer_load_u8": 16,
+        "ds_bpermute_b32": 32,
+        "ds_load_b128": 16,
+        "ds_load_b32": 1,
+        "ds_store_b128": 32,
+        "global_load_b32": 1,
+        "global_load_u8": 64,
+        "s_and_b32": 1,
+        "s_barrier": 18,
+        "s_cbranch_vccnz": 1,
+        "s_clause": 8,
+        "s_delay_alu": 175,
+        "s_lshl_b32": 1,
+        "s_lshl_b64": 1,
+        "s_mov_b32": 2,
+        "s_waitcnt": 63,
+        "v_add_co_ci_u32_e64": 7,
+        "v_add_co_u32": 7,
+        "v_add_f32_dpp": 384,
+        "v_add_f32_e32": 42,
+        "v_and_b32_e32": 142,
+        "v_and_or_b32": 80,
+        "v_cmp_gt_u32_e32": 16,
+        "v_cmp_gt_u32_e64": 64,
+        "v_cmp_ne_u32_e32": 12,
+        "v_cmp_ne_u32_e64": 68,
+        "v_cndmask_b32_e32": 26,
+        "v_cndmask_b32_e64": 148,
+        "v_cvt_f32_ubyte0_e32": 80,
+        "v_dual_add_f32": 22,
+        "v_dual_and_b32": 18,
+        "v_dual_cndmask_b32": 2,
+        "v_dual_fmac_f32": 19,
+        "v_dual_lshlrev_b32": 14,
+        "v_dual_mov_b32": 26,
+        "v_dual_mul_f32": 31,
+        "v_fmac_f32_e32": 61,
+        "v_lshl_add_u32": 80,
+        "v_lshlrev_b32_e32": 67,
+        "v_mov_b32_dpp": 64,
+        "v_mov_b32_e32": 38,
+        "v_mul_f32_e32": 129,
+        "v_or_b32_e32": 4,
+        "v_permlanex16_b32": 64,
+        "v_readlane_b32": 64
+      },
+      "main_loop_opcode_counter": {
+        "buffer_load_b32": 1,
+        "buffer_load_u8": 16,
+        "ds_bpermute_b32": 32,
+        "ds_load_b128": 16,
+        "ds_load_b32": 1,
+        "ds_store_b128": 32,
+        "global_load_b32": 1,
+        "global_load_u8": 64,
+        "s_and_b32": 1,
+        "s_barrier": 18,
+        "s_cbranch_vccnz": 1,
+        "s_clause": 8,
+        "s_delay_alu": 175,
+        "s_lshl_b32": 1,
+        "s_lshl_b64": 1,
+        "s_mov_b32": 2,
+        "s_waitcnt": 63,
+        "v_add_co_ci_u32_e64": 7,
+        "v_add_co_u32": 7,
+        "v_add_f32_dpp": 384,
+        "v_add_f32_e32": 42,
+        "v_and_b32_e32": 142,
+        "v_and_or_b32": 80,
+        "v_cmp_gt_u32_e32": 16,
+        "v_cmp_gt_u32_e64": 64,
+        "v_cmp_ne_u32_e32": 12,
+        "v_cmp_ne_u32_e64": 68,
+        "v_cndmask_b32_e32": 26,
+        "v_cndmask_b32_e64": 148,
+        "v_cvt_f32_ubyte0_e32": 80,
+        "v_dual_add_f32": 16,
+        "v_dual_cndmask_b32": 2,
+        "v_dual_fmac_f32": 10,
+        "v_dual_mov_b32": 16,
+        "v_dual_mul_f32": 22,
+        "v_fmac_f32_e32": 61,
+        "v_lshl_add_u32": 80,
+        "v_lshlrev_b32_e32": 67,
+        "v_mov_b32_dpp": 64,
+        "v_mov_b32_e32": 38,
+        "v_mul_f32_e32": 129,
+        "v_or_b32_e32": 4,
+        "v_permlanex16_b32": 64,
+        "v_readlane_b32": 64
+      },
+      "mixed_source_VOPD_component_attribution_not_assumed": true,
+      "normalization_is_not_issued_wave_or_active_lane_or_cycle_count": true,
+      "source_workgroups_per_route": 256,
+      "static_per_loop_accumulator_FMA_sites": 16,
+      "unique_useful_weight_bytes_per_expert": 4194304
+    }
+  ],
+  "status": "SOURCE_AND_SAVED_DATA_DEMAND_AUDIT_NO_DYNAMIC_CAUSE_ASSIGNMENT"
+}

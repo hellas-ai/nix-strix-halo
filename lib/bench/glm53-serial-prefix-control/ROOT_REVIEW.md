@@ -40,3 +40,31 @@ and benign drop-ins, and absence of99 passed. The run remains invalid despite
 successful restoration. The separate
 [independent frozen review](results/private-freeze-independent-review-v1.json)
 has SHA256 `7c9a6a3cca386b1d95782e71b53a7411a29710d2d253722a2a6f8a1e9d0e76d4`.
+
+
+The narrow transport fix is independently integrated and all63 source CPU
+checks pass. The [root v3 CPU receipt](results/root-concrete-adapter-cpu-v3.json)
+has SHA256 `854f58cb47e334a4bbe9b76aad93f5d8409c230aa9101794914f1bab2961cc65`.
+Exact raw/sanitized mapping and flag schemas now survive both projections;
+strict typed readbacks, source hashes, partial/unknown refusal and independent
+query cleanup remain. The actual node/controller callbacks are exercised with
+SSH intercepted. Both modules set the bytecode flag before importing wire.
+
+Root separately prepared41 files in `serial-prefix-control-arm-v2`, manifest
+`f85f2f6b0d83bf572131f64b8796ed10e95340ba00ba8f3c64899619145ee288`.
+The plan is byte-identical to v1. The [root v2 freeze review](results/root-private-freeze-review-v2.json)
+has SHA256 `242a0a66f03b96da8703630649a13d32cce003341bfe7ecb8496cc14b8a7186f`;
+[actual frozen14 two-hop checks and16 query compilations](results/root-private-two-hop-v2.json)
+have SHA256 `7c9a4cf8e20575d7112809db74029ef0949b75204bde693deed61fe9fc546b91`.
+The [independent frozen review](results/private-freeze-independent-review-v2.json)
+has SHA256 `ade779da16e7f33bc6dd89f95800b3d8714aee7f0b6d2d8917af5aca7a1d21d4`.
+Runtime/package proof, interpreters, rank guard, fixed cohort, numerical gates
+and sampling settings are unchanged. This source/freeze evidence does not
+qualify the subsequently launched `codex-serial-prefix-control-v2` result.
+
+The preserved v1 bundle acquired one unlisted wire bytecode cache during its
+invalid attempt. The [pinned Python3.13 root cache audit](results/serial-v1-generated-cache-root-audit.json),
+SHA256 `8ff2b73303d756cbc74045aa1455ceb93c8801ae19751cf1ff58640774d2e485`,
+verifies its compiled code equals the listed wire source. All40 listed source
+pins and the cache remain intact. This supplement explains the extra artifact;
+it does not retroactively qualify the v1 inventory or numerical control.

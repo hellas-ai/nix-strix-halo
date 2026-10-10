@@ -1,0 +1,47 @@
+{
+  "GPU_initialized": false,
+  "helper_sha256": "4e9240710415d61ed95031fea0ebad6bc8e2cd1111cc42b3e91bf2991a0ca4df",
+  "interpreter": {
+    "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+  },
+  "live_actions": false,
+  "manifest_sha256": "e5847d6f71d858747a361aef90d31d93ff3c6e2f5b657d9787b2a4d3b35345a4",
+  "native_bit_pass": false,
+  "parent_sha256": "3d15be95ce14264109b339e7fc7a0d737cf42df7d9bb4a4d3876846d5dd95a2d",
+  "performance_gain_claim": false,
+  "plan_sha256": "2a93237ddc7b315343694713230275e13ef82a40f89f4c12a53e7021802dcde8",
+  "source_script_sha256": "1c425caeb8b73c8498a4a9cef52fa5981823c812f684284d6c2c1473b634104d",
+  "status": "PASS_51_ACTUAL_FROZEN_CPU_TESTS_NATIVE_UNTESTED",
+  "suites": {
+    "test-blockn.py": {
+      "source_sha256": "3cf467e438ed602fffd02321f7d860bc8cfd4a93f28d968f68d237299361df98",
+      "status": "PASS",
+      "stderr_sha256": "23b4ddec35e5930feef14c174abe1c88247c5061747b9f144a461c1cd13feb42",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 15
+    },
+    "test-graph.py": {
+      "source_sha256": "04fe538e429940d03d844ee0ead69f11cfa2c817e7fdd93e9fb666c233ca9d7d",
+      "status": "PASS",
+      "stderr_sha256": "caaf81bd508bba0a28fae8daa477e8df109a349a76812abf098532b587d43e12",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 11
+    },
+    "test-native.py": {
+      "source_sha256": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf",
+      "status": "PASS",
+      "stderr_sha256": "f0152d93774d8e8944f07c020047520e368e34dfbd2d7ed73a2a7facf7a166be",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 7
+    },
+    "test-parent-guardian.py": {
+      "source_sha256": "2693e74fb07673e79d50da1aa4029841b0f710579d545788e4516d7625d509de",
+      "status": "PASS",
+      "stderr_sha256": "68df80355d439563df4c47f823ca11776577db3a9dc1efb632fcbcc06578d5dc",
+      "stdout_sha256": "279daf4a136f100e1a1e18734b8bf47c653037cb86e2cc6424907fccdd80524a",
+      "tests": 18
+    }
+  },
+  "tests": 51
+}

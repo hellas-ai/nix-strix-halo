@@ -1,0 +1,286 @@
+{
+  "CPU_tests": {
+    "GPU_initialized": false,
+    "interpreter": {
+      "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+      "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+    },
+    "suites": {
+      "test-blockn.py": {
+        "log": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-vk-frozen-test-blockn.py.log",
+          "sha256": "fc8ba223d1b0549e519295e026f3a143783a5774c8731e838b4dc3b609fba219"
+        },
+        "source_sha256": "3cf467e438ed602fffd02321f7d860bc8cfd4a93f28d968f68d237299361df98",
+        "status": "PASS",
+        "tests": 15
+      },
+      "test-graph.py": {
+        "log": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-vk-frozen-test-graph.py.log",
+          "sha256": "452e8e5055a314bdba0ac833bdb3ab334611a90098bf5bc7941751571b4c3fe7"
+        },
+        "source_sha256": "04fe538e429940d03d844ee0ead69f11cfa2c817e7fdd93e9fb666c233ca9d7d",
+        "status": "PASS",
+        "tests": 11
+      },
+      "test-native.py": {
+        "log": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-vk-frozen-test-native.py.log",
+          "sha256": "2108dafadbb2359d47f756ea0a93c6c11f377b40b9e26d5a609eb4ee71194678"
+        },
+        "source_sha256": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf",
+        "status": "PASS",
+        "tests": 7
+      },
+      "test-parent-guardian.py": {
+        "log": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-vk-frozen-test-parent-guardian.py.log",
+          "sha256": "e0fb19ff23875339c39f3c8d332b02615ef5bc5d81430d4434a6eedba82b7ccb"
+        },
+        "source_sha256": "2693e74fb07673e79d50da1aa4029841b0f710579d545788e4516d7625d509de",
+        "status": "PASS",
+        "tests": 18
+      }
+    },
+    "total": 51
+  },
+  "GPU_initialized": false,
+  "GPU_run": false,
+  "actual_entrypoints": {
+    "helper_cpu_return_reproduced": true,
+    "helper_verify": true,
+    "parent_verify_manifest": true,
+    "torch_triton_imports_forbidden_during_entrypoint_checks": true
+  },
+  "analysis_source_sha256": "5d0e3c3fc81e8ac320ba03b3da12327aa7ce9fc5e4dbaf3ba02962ecfb67b90b",
+  "blockers": [],
+  "both_lanes_original_baseline": true,
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1",
+  "correctness_gate": {
+    "native_run": false,
+    "required": [
+      "Exact identity inventory",
+      "Non-NaN bits",
+      "NaN positions, sign, payload",
+      "Output canaries",
+      "Invalid/zero route masks",
+      "Changed input/scale replay",
+      "Group-order and128-row-scale negatives"
+    ],
+    "required_cases": 95,
+    "timer_follows_all_controls_and_exactness_and_dispatch": true
+  },
+  "device_compiler_executed": false,
+  "dynamic_shared": {
+    "JIT_AMD_source_pins": {
+      "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/backends/amd/compiler.py": "cc3802d4d64f406a2f3d666d50bba5208c97b5c3cd7a2b8126ed5149b7d44703",
+      "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/backends/amd/driver.c": "921ac82f0170b5405c131395b2900c6fdab84484da96c98cf1d688610007fc7c",
+      "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/backends/amd/driver.py": "24b908043301e5dfcdbc4cdb17b9b7313e650cdfd4098b2ebfb998af8994be4e",
+      "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/compiler/compiler.py": "6cc51bd06f1ccf592e052560d0f2f786eabb8ec1d333b1fa224f5eb38684e6a8",
+      "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/runtime/jit.py": "38b8151fcceec1a0210a696775b7c64d7fac5e9b69eee2dda7e93c1e2a377509"
+    },
+    "actual_allocation_native_measured": false,
+    "compiled_metadata_checked_per_host_submission": true,
+    "fixed_code_object_group_segment_does_not_replace_dynamic_shared": true,
+    "full_N1024_K4096_required_bytes": [
+      128,
+      256
+    ],
+    "source_flow": "returned compiled kernel.metadata.shared -> HIPBackend.pack_metadata -> kernel.packed_metadata -> AMD driver shared_memory -> hipModuleLaunchKernel"
+  },
+  "event_API_source_pins": [
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/streams.py",
+      "sha256": "28d90fd68be59e8dd9a30d230e7df6f61a4b020e6e2da9fa89839691a1cfced5"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/graphs.py",
+      "sha256": "2d803ca9636b8b30c796368d0e5c2de6866b3c056444270ded6e73e912c7eaef"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/include/c10/hip/HIPEvent.h",
+      "sha256": "3b547c854f73d2721c04f4316702ec1d8123897e7048d20e4968cba63072f3fa"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/include/hip/hip_runtime_api.h",
+      "sha256": "eedd1d07748a1fce0bea08c1f3c41ce8150b1c7c5cc7058e6605d178aa5773e7"
+    },
+    {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7",
+      "sha256": "1a8bcd00d05cce36bebcf4acf30289f36f6562ec532e9c618c42e9bd2d90ed05"
+    }
+  ],
+  "fleet_changes": false,
+  "full_source_correspondence": {
+    "baseline.py": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e"
+    },
+    "blockn-feasibility.json": {
+      "origin": "reviewed_saved_IR_feasibility",
+      "sha256": "53ae60564425961e81ba74b1a4865aeb19858ddfa3c78203c94045542a7d523f"
+    },
+    "candidate.py": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6"
+    },
+    "cpu.json": {
+      "origin": "actual_sealed_helper_cpu_return_reproduced",
+      "sha256": "f0104b51b12a7d29a3f87e248cf4a1e314f0867e8f7b8ac3da3ff5f5a6fb8046"
+    },
+    "graph-v1-helper.py": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf"
+    },
+    "graph-v1-plan.json": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003"
+    },
+    "native-v5-helper.py": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821"
+    },
+    "native-v5-plan.json": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f"
+    },
+    "parent-arm.py": {
+      "origin": "reviewed_commit_plus_exact_two_pin_substitutions",
+      "sha256": "3d15be95ce14264109b339e7fc7a0d737cf42df7d9bb4a4d3876846d5dd95a2d",
+      "source": "lib/bench/fp8-blockn-wrapper/parent-arm.py",
+      "substitutions": {
+        "HELPER_SHA='UNSEALED_BLOCK_N_DRAFT_NO_LIVE_RUN'": "HELPER_SHA='4e9240710415d61ed95031fea0ebad6bc8e2cd1111cc42b3e91bf2991a0ca4df'",
+        "PLAN_SHA='UNSEALED_BLOCK_N_DRAFT_NO_LIVE_RUN'": "PLAN_SHA='2a93237ddc7b315343694713230275e13ef82a40f89f4c12a53e7021802dcde8'"
+      }
+    },
+    "pinned-torch-order-test-source.py": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799"
+    },
+    "plan.json": {
+      "origin": "actual_sealed_helper_verify_complete_contract",
+      "sha256": "2a93237ddc7b315343694713230275e13ef82a40f89f4c12a53e7021802dcde8"
+    },
+    "qualification-cpu.json": {
+      "origin": "reviewed_commit",
+      "sha256": "e7f06282e2291a7ee8be382b30014cc7113dd797dbafd5701855614d583945d7",
+      "source": "lib/bench/results/glm53-fp8-blockn-draft-qualification.json"
+    },
+    "remote-guardian.py": {
+      "origin": "reviewed_commit",
+      "sha256": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+      "source": "lib/bench/fp8-blockn-wrapper/remote-guardian.py"
+    },
+    "remote-helper.py": {
+      "origin": "reviewed_commit",
+      "sha256": "4e9240710415d61ed95031fea0ebad6bc8e2cd1111cc42b3e91bf2991a0ca4df",
+      "source": "lib/bench/glm53-fp8-blockn-graph.py"
+    },
+    "source-reuse-audit.py": {
+      "origin": "reviewed_commit",
+      "sha256": "12b3d4a9afe0737246a742dec280a11fd2b9d01868294085494adb58aff05277",
+      "source": "lib/bench/fp8-blockn-wrapper/source-reuse-audit.py"
+    },
+    "source-review.json": {
+      "origin": "reviewed_commit",
+      "sha256": "aed6537fede229bc94ec4aaa63b6ee23bb4e9475af76ac2ffa0c65ded43fe424",
+      "source": "lib/bench/results/glm53-fp8-blockn-draft-source.json"
+    },
+    "test-blockn.py": {
+      "origin": "reviewed_commit",
+      "sha256": "3cf467e438ed602fffd02321f7d860bc8cfd4a93f28d968f68d237299361df98",
+      "source": "lib/bench/test-glm53-fp8-blockn-graph.py"
+    },
+    "test-graph.py": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "04fe538e429940d03d844ee0ead69f11cfa2c817e7fdd93e9fb666c233ca9d7d"
+    },
+    "test-native.py": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf"
+    },
+    "test-parent-guardian.py": {
+      "origin": "reviewed_KG_fixture_v2_byte_identical",
+      "sha256": "2693e74fb07673e79d50da1aa4029841b0f710579d545788e4516d7625d509de"
+    },
+    "test-parent-helper.py": {
+      "origin": "reviewed_commit",
+      "sha256": "3ff9ca800afad2d4c534aa597f23b670389abacf5eb06ea7eb42159e3e358ca7",
+      "source": "lib/bench/fp8-blockn-wrapper/test-parent-helper.py"
+    }
+  },
+  "installed_kernel_source": {
+    "decorator_stripped_kernel_and_decoder_AST_equal": true,
+    "live_runtime_loaded_attestation": false,
+    "runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+    "source_pins": {
+      "kernels/ops/moe/fused_moe_triton_kernels.py": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6"
+    }
+  },
+  "inventory": {
+    "actual_files_including_manifest": 22,
+    "exact": true,
+    "files": {
+      "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+      "blockn-feasibility.json": "53ae60564425961e81ba74b1a4865aeb19858ddfa3c78203c94045542a7d523f",
+      "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+      "cpu.json": "f0104b51b12a7d29a3f87e248cf4a1e314f0867e8f7b8ac3da3ff5f5a6fb8046",
+      "graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+      "graph-v1-plan.json": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+      "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+      "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+      "parent-arm.py": "3d15be95ce14264109b339e7fc7a0d737cf42df7d9bb4a4d3876846d5dd95a2d",
+      "pinned-torch-order-test-source.py": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799",
+      "plan.json": "2a93237ddc7b315343694713230275e13ef82a40f89f4c12a53e7021802dcde8",
+      "qualification-cpu.json": "e7f06282e2291a7ee8be382b30014cc7113dd797dbafd5701855614d583945d7",
+      "remote-guardian.py": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+      "remote-helper.py": "4e9240710415d61ed95031fea0ebad6bc8e2cd1111cc42b3e91bf2991a0ca4df",
+      "source-reuse-audit.py": "12b3d4a9afe0737246a742dec280a11fd2b9d01868294085494adb58aff05277",
+      "source-review.json": "aed6537fede229bc94ec4aaa63b6ee23bb4e9475af76ac2ffa0c65ded43fe424",
+      "test-blockn.py": "3cf467e438ed602fffd02321f7d860bc8cfd4a93f28d968f68d237299361df98",
+      "test-graph.py": "04fe538e429940d03d844ee0ead69f11cfa2c817e7fdd93e9fb666c233ca9d7d",
+      "test-native.py": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf",
+      "test-parent-guardian.py": "2693e74fb07673e79d50da1aa4029841b0f710579d545788e4516d7625d509de",
+      "test-parent-helper.py": "3ff9ca800afad2d4c534aa597f23b670389abacf5eb06ea7eb42159e3e358ca7"
+    },
+    "listed_files": 21,
+    "no_symlinks_or_directories": true
+  },
+  "lane_policy": {
+    "BLOCK_N": [
+      2,
+      4
+    ],
+    "KG": [
+      16,
+      16
+    ],
+    "changed_argument_index": 13,
+    "gather": false,
+    "matching_grid": "N//BLOCK_N,routes",
+    "num_stages": 1,
+    "num_warps": 4
+  },
+  "limits": [
+    "No native BLOCK_N equality, timing, actual allocation, residency or graph support qualification.",
+    "All51 are CPU/fake-backend tests; real tensor controls remain mandatory before timing.",
+    "The copied four-test parent-helper draft suite is historical source-contract evidence; its unsealed-refusal test is not counted in the51 frozen suites.",
+    "Static IR/DPP/LDS structure is not complete symbolic lane/address equivalence.",
+    "Captured event intervals include graph/event/device scheduling; raw AA/empty/four controls must remain intact.",
+    "No physical DRAM, hardware peak, roofline, official288-expert routing, retainedPM4, fleet-exclusivity or full-model quality claim."
+  ],
+  "live_operations": false,
+  "manifest_sha256": "e5847d6f71d858747a361aef90d31d93ff3c6e2f5b657d9787b2a4d3b35345a4",
+  "new_fixture_freeze": false,
+  "root_cpu_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-root-frozen-cpu-v1.json",
+    "sha256": "b75a71867c2f85392211ddf85bc59163520a6dc6f5e8a59bd1ea9e1c98ade4eb"
+  },
+  "schema": "GLM53_FP8_BLOCK_N_VK_INDEPENDENT_FROZEN_SOURCE_CPU_V1",
+  "source_commit": "a0c5ab15716f92767b572aa072851797b4023009",
+  "status": "PASS_COMPLETE_SEALED_INVENTORY_SOURCE_AND_51_CPU_TESTS_NATIVE_UNTESTED",
+  "unchanged_graph_helper_sha256": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+  "unused_candidate_loaded": false
+}

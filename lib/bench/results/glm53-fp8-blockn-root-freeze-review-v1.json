@@ -1,0 +1,133 @@
+{
+  "API_sources": {
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/include/hip/hip_runtime_api.h": "eedd1d07748a1fce0bea08c1f3c41ce8150b1c7c5cc7058e6605d178aa5773e7",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "1a8bcd00d05cce36bebcf4acf30289f36f6562ec532e9c618c42e9bd2d90ed05",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/graphs.py": "2d803ca9636b8b30c796368d0e5c2de6866b3c056444270ded6e73e912c7eaef",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/streams.py": "28d90fd68be59e8dd9a30d230e7df6f61a4b020e6e2da9fa89839691a1cfced5",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/include/c10/hip/HIPEvent.h": "3b547c854f73d2721c04f4316702ec1d8123897e7048d20e4968cba63072f3fa"
+  },
+  "CPU_receipt": {
+    "actual_frozen_tests": 51,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-blockn-root-frozen-cpu-v1.json",
+    "sha256": "b75a71867c2f85392211ddf85bc59163520a6dc6f5e8a59bd1ea9e1c98ade4eb"
+  },
+  "GPU_initialized": false,
+  "checks": [
+    "Exact recursively inventoried nonsymlink bundle; all21 pins verified",
+    "Actual sealed parent verifier and helper CPU verifier called",
+    "Prepared cpu.json independently reproduced exactly",
+    "Parent differs from root reviewed source only by two fixed hash substitutions",
+    "Immutable KGv2 dependencies verified and copied byte-identically",
+    "All95 native gates precede unchanged graph timing call",
+    "Both lanes load original baseline; only BN and corresponding N-grid adapt",
+    "Dynamic compiled shared metadata128/256 required at full gate/up geometry",
+    "Actual inherited exclusive flock attested by parent before fleet actions",
+    "Production service identity/drop-in checks and independent final chat/idle attempts retained"
+  ],
+  "files": {
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "blockn-feasibility.json": "53ae60564425961e81ba74b1a4865aeb19858ddfa3c78203c94045542a7d523f",
+    "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+    "cpu.json": "f0104b51b12a7d29a3f87e248cf4a1e314f0867e8f7b8ac3da3ff5f5a6fb8046",
+    "graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "graph-v1-plan.json": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "parent-arm.py": "3d15be95ce14264109b339e7fc7a0d737cf42df7d9bb4a4d3876846d5dd95a2d",
+    "pinned-torch-order-test-source.py": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799",
+    "plan.json": "2a93237ddc7b315343694713230275e13ef82a40f89f4c12a53e7021802dcde8",
+    "qualification-cpu.json": "e7f06282e2291a7ee8be382b30014cc7113dd797dbafd5701855614d583945d7",
+    "remote-guardian.py": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+    "remote-helper.py": "4e9240710415d61ed95031fea0ebad6bc8e2cd1111cc42b3e91bf2991a0ca4df",
+    "source-reuse-audit.py": "12b3d4a9afe0737246a742dec280a11fd2b9d01868294085494adb58aff05277",
+    "source-review.json": "aed6537fede229bc94ec4aaa63b6ee23bb4e9475af76ac2ffa0c65ded43fe424",
+    "test-blockn.py": "3cf467e438ed602fffd02321f7d860bc8cfd4a93f28d968f68d237299361df98",
+    "test-graph.py": "04fe538e429940d03d844ee0ead69f11cfa2c817e7fdd93e9fb666c233ca9d7d",
+    "test-native.py": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf",
+    "test-parent-guardian.py": "2693e74fb07673e79d50da1aa4029841b0f710579d545788e4516d7625d509de",
+    "test-parent-helper.py": "3ff9ca800afad2d4c534aa597f23b670389abacf5eb06ea7eb42159e3e358ca7"
+  },
+  "helper_sha256": "4e9240710415d61ed95031fea0ebad6bc8e2cd1111cc42b3e91bf2991a0ca4df",
+  "live_actions": false,
+  "manifest_sha256": "e5847d6f71d858747a361aef90d31d93ff3c6e2f5b657d9787b2a4d3b35345a4",
+  "native_bit_pass": false,
+  "original_bundle_sha256": "b38af5fc33a5112da31b936bd6e6141805c0c39c1c7c989d2b0cb4fa4a3239ff",
+  "parent_sealing_only": [
+    "HELPER_SHA",
+    "PLAN_SHA"
+  ],
+  "plan_sha256": "2a93237ddc7b315343694713230275e13ef82a40f89f4c12a53e7021802dcde8",
+  "source_correspondence": {
+    "baseline.py": {
+      "sha256": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/baseline.py"
+    },
+    "candidate.py": {
+      "sha256": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/candidate.py"
+    },
+    "graph-v1-helper.py": {
+      "sha256": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/graph-v1-helper.py"
+    },
+    "graph-v1-plan.json": {
+      "sha256": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/graph-v1-plan.json"
+    },
+    "native-v5-helper.py": {
+      "sha256": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/native-v5-helper.py"
+    },
+    "native-v5-plan.json": {
+      "sha256": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/native-v5-plan.json"
+    },
+    "pinned-torch-order-test-source.py": {
+      "sha256": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/pinned-torch-order-test-source.py"
+    },
+    "qualification-cpu.json": {
+      "sha256": "e7f06282e2291a7ee8be382b30014cc7113dd797dbafd5701855614d583945d7",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-fp8-blockn-draft-qualification.json"
+    },
+    "remote-guardian.py": {
+      "sha256": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/fp8-blockn-wrapper/remote-guardian.py"
+    },
+    "remote-helper.py": {
+      "sha256": "4e9240710415d61ed95031fea0ebad6bc8e2cd1111cc42b3e91bf2991a0ca4df",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-fp8-blockn-graph.py"
+    },
+    "source-reuse-audit.py": {
+      "sha256": "12b3d4a9afe0737246a742dec280a11fd2b9d01868294085494adb58aff05277",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/fp8-blockn-wrapper/source-reuse-audit.py"
+    },
+    "source-review.json": {
+      "sha256": "aed6537fede229bc94ec4aaa63b6ee23bb4e9475af76ac2ffa0c65ded43fe424",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-fp8-blockn-draft-source.json"
+    },
+    "test-blockn.py": {
+      "sha256": "3cf467e438ed602fffd02321f7d860bc8cfd4a93f28d968f68d237299361df98",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/test-glm53-fp8-blockn-graph.py"
+    },
+    "test-graph.py": {
+      "sha256": "04fe538e429940d03d844ee0ead69f11cfa2c817e7fdd93e9fb666c233ca9d7d",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/test-graph.py"
+    },
+    "test-native.py": {
+      "sha256": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/test-native.py"
+    },
+    "test-parent-guardian.py": {
+      "sha256": "2693e74fb07673e79d50da1aa4029841b0f710579d545788e4516d7625d509de",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-kg-graph-fixture-v2/test-parent-guardian.py"
+    },
+    "test-parent-helper.py": {
+      "sha256": "3ff9ca800afad2d4c534aa597f23b670389abacf5eb06ea7eb42159e3e358ca7",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/fp8-blockn-wrapper/test-parent-helper.py"
+    }
+  },
+  "source_script_sha256": "ca10a051dfc7ca15aa9d6afc7738474bb161762f21e42b1401ae2264a854864f",
+  "status": "ROOT_EXACT_21_FILE_FREEZE_REVIEW_PASS_GPU_NOT_RUN",
+  "timing_or_model_gain_claim": false
+}
