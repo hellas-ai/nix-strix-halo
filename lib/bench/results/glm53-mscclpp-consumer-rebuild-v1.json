@@ -1,0 +1,52 @@
+{
+  "MSAR": {
+    "ELF_dynamic": [
+      "0x000000000000001d (RUNPATH)            Library runpath: [/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0/lib:/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib:/nix/store/604gsr59rj7dzd0nrhp143rpvf7gyiaz-gcc-15.3.0-lib/lib:/nix/store/wkiqjb44n5k0fwhmc523dvflspd47q3b-gcc-15.3.0-libgcc/lib]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libmscclpp.so.0]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libamdhip64.so.7]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+      "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+    ],
+    "path": "/nix/store/5lg1khkrmj4mvjnqvzf11hbhqmj906vs-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/libdsv41_msar.so",
+    "sha256": "89be4fa47509e12811e97de23835829b7a46346130774bb69bd9efb36e60ae1e"
+  },
+  "build_logs": {
+    "/nix/store/203vp6bj4h6v2gmbjl82xrcayxp6af05-glm53-serve-wheels-check.drv": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/nix/store/7h5m0cjin1rfag15ljapviccmsjra6yv-sglang-rocm-gfx1151-0.5.20.drv": {
+      "bytes": 84607,
+      "sha256": "102ddd3f37d448db2b167d25ee7ba97b4024835d60a0ccdc4226faed93c11ef5"
+    },
+    "/nix/store/w3kzvcvzgmih8gxyd62bk9pj7zs6wx7h-glm53-serve.drv": {
+      "bytes": 27,
+      "sha256": "7301eae0ef5789dd6d7cc092defaae1acaa67c345a62a78ddf1540cc50a6980d"
+    }
+  },
+  "comparison_runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "comparison_scope": "Experimental ixij baseline sources only; this is not a qualification of the current production runtime.",
+  "library": "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0",
+  "live_packet_classification": "UNASSESSED",
+  "model_quality": "UNASSESSED",
+  "native_bootstrap": "NOT_RUN_WITH_THIS_LIBRARY",
+  "performance_gain": "UNASSESSED",
+  "production_activation": false,
+  "runtime": "/nix/store/5lg1khkrmj4mvjnqvzf11hbhqmj906vs-sglang-rocm-gfx1151-0.5.20",
+  "schema": "GLM53_MSCCLPP_CONSUMER_REBUILD_V1",
+  "serve": "/nix/store/lsgyf1m6dslr2qq98frra0mw15pngks1-glm53-serve",
+  "source_identity": {
+    "changed_files": [],
+    "compared_files": 3751,
+    "same_file_set": true,
+    "sorted_name_hash_pairs_sha256": "a0ddf4347aadc17ebc0e9b9b722cbdcc92adba09478fe532e0e6277d0e2c2484",
+    "subtree": "lib/python3.13/site-packages/sglang",
+    "suffixes": [
+      ".py",
+      ".cpp"
+    ]
+  },
+  "status": "PASS_NIX_CONSUMER_AND_LAUNCHER_BUILDS"
+}
