@@ -1,0 +1,2794 @@
+{
+  "32_exact_owned_policy_queries": {
+    "strix-1": {
+      "commands": [
+        "command-028",
+        "command-032",
+        "command-064",
+        "command-068",
+        "command-100",
+        "command-104",
+        "command-136",
+        "command-140"
+      ],
+      "count": 8,
+      "exact_query_argv_sha256": "baf4c73013eb396a1a06fa060129148b7edeca35fb4cc5cdd93bad4e07283dee"
+    },
+    "strix-2": {
+      "commands": [
+        "command-027",
+        "command-031",
+        "command-063",
+        "command-067",
+        "command-099",
+        "command-103",
+        "command-135",
+        "command-139"
+      ],
+      "count": 8,
+      "exact_query_argv_sha256": "6cbcb08d6f048f864caa9f9bfb70b93e7b85358b12ef25eff43040335175a808"
+    },
+    "strix-3": {
+      "commands": [
+        "command-025",
+        "command-029",
+        "command-061",
+        "command-065",
+        "command-097",
+        "command-101",
+        "command-133",
+        "command-137"
+      ],
+      "count": 8,
+      "exact_query_argv_sha256": "461584b3c89b9e424a352b6509860386db2cb01dd443c7bd55a826be112c935f"
+    },
+    "strix-4": {
+      "commands": [
+        "command-026",
+        "command-030",
+        "command-062",
+        "command-066",
+        "command-098",
+        "command-102",
+        "command-134",
+        "command-138"
+      ],
+      "count": 8,
+      "exact_query_argv_sha256": "077f8661ca1475f7e70c60028d683db3edbdd7de197175d2948b4de6108c8366"
+    }
+  },
+  "NIC_phase_counters_and_raw_hashes": {
+    "tc0-a": {
+      "strix-1": {
+        "after_raw_command_hashes_sha256": "149475184a224ba385f0606d4eb907b7799803681f4932fc65d37d273ccd3d4e",
+        "after_snapshot_sha256": "0e06ca60444a11189264b587b0bf0f1a14da888c1535aa52fe1f33ea0938772a",
+        "before_raw_command_hashes_sha256": "42cb5cf093279c65e05c43010a598b8d9161532bd7d71dc50f7bebe25a97b069",
+        "before_snapshot_sha256": "44dad56dceb0cce95e00dd3cb08c5ded62bfe913ff40d6f6250a9f2ad581d0f5",
+        "deltas": {
+          "rx_prio0_bytes": 8493757056,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 6812390,
+          "rx_prio3_bytes": 1119060,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 2406,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 8450702446,
+          "tx_prio0_packets": 6698377,
+          "tx_prio3_bytes": 3809720,
+          "tx_prio3_packets": 2632,
+          "tx_prio3_pause": 2,
+          "tx_prio3_pause_duration": 3
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-2": {
+        "after_raw_command_hashes_sha256": "e74542dbb4217da4815d195575b32f876e683dbd8e05299634750275282e7081",
+        "after_snapshot_sha256": "0e06ca60444a11189264b587b0bf0f1a14da888c1535aa52fe1f33ea0938772a",
+        "before_raw_command_hashes_sha256": "69edebbd9e39efed00b0c0c326a1a61a4d00963553cf713df1a6d6ea666a4c03",
+        "before_snapshot_sha256": "44dad56dceb0cce95e00dd3cb08c5ded62bfe913ff40d6f6250a9f2ad581d0f5",
+        "deltas": {
+          "rx_prio0_bytes": 8493744129,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 6812619,
+          "rx_prio3_bytes": 1156974,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 2421,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 8450760438,
+          "tx_prio0_packets": 6698989,
+          "tx_prio3_bytes": 3810560,
+          "tx_prio3_packets": 2642,
+          "tx_prio3_pause": 2,
+          "tx_prio3_pause_duration": 3
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-3": {
+        "after_raw_command_hashes_sha256": "66251b5cff8020d5409214d2f57857123095b2cbb15dcb37d9b7b34731ef7c87",
+        "after_snapshot_sha256": "0e06ca60444a11189264b587b0bf0f1a14da888c1535aa52fe1f33ea0938772a",
+        "before_raw_command_hashes_sha256": "e0e96c4b819d7ae7b3defdd83463c0846717b681d10663f4e7470637b59fe2a3",
+        "before_snapshot_sha256": "44dad56dceb0cce95e00dd3cb08c5ded62bfe913ff40d6f6250a9f2ad581d0f5",
+        "deltas": {
+          "rx_prio0_bytes": 8472191653,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 6809275,
+          "rx_prio3_bytes": 1189280,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 2418,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 8472002812,
+          "tx_prio0_packets": 6701245,
+          "tx_prio3_bytes": 3722790,
+          "tx_prio3_packets": 2619,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-4": {
+        "after_raw_command_hashes_sha256": "5256681533a11c639e10995f63410c5ea40b625bb2a5ce18012f021c4a10ef36",
+        "after_snapshot_sha256": "0e06ca60444a11189264b587b0bf0f1a14da888c1535aa52fe1f33ea0938772a",
+        "before_raw_command_hashes_sha256": "2e52c09cd0223bb1aa66338ebbd62f7f7bcb75f54e9848c80dc4fb2bcdb0840d",
+        "before_snapshot_sha256": "44dad56dceb0cce95e00dd3cb08c5ded62bfe913ff40d6f6250a9f2ad581d0f5",
+        "deltas": {
+          "rx_prio0_bytes": 8472089968,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 6806950,
+          "rx_prio3_bytes": 1117918,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 2393,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 8471696694,
+          "tx_prio0_packets": 6698735,
+          "tx_prio3_bytes": 3721560,
+          "tx_prio3_packets": 2604,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      }
+    },
+    "tc0-b": {
+      "strix-1": {
+        "after_raw_command_hashes_sha256": "f576e9d9582ba0ca48e704ea60971ce64a285264938249472e025b3cd6594fd9",
+        "after_snapshot_sha256": "52ab5b53f9d99d304a5fe2f107c97ce382ce290c8ee15124fc791839014dc366",
+        "before_raw_command_hashes_sha256": "919f41ebb6b53905fb07807cee066197d44cadf92f7c0cca5b301748d94340d2",
+        "before_snapshot_sha256": "c0f5a7d99c710fb3510fcf34e12498090a3f840b8cda2688ef6d34638bac6ed1",
+        "deltas": {
+          "rx_prio0_bytes": 8510500649,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 6881400,
+          "rx_prio3_bytes": 1112470,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 2321,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 8455867580,
+          "tx_prio0_packets": 6753091,
+          "tx_prio3_bytes": 3635902,
+          "tx_prio3_packets": 2535,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-2": {
+        "after_raw_command_hashes_sha256": "c36ca3200a516df9f6b03113a601566e796ae70acd05aabdb704d8aaa02ba2ef",
+        "after_snapshot_sha256": "52ab5b53f9d99d304a5fe2f107c97ce382ce290c8ee15124fc791839014dc366",
+        "before_raw_command_hashes_sha256": "0f5dd0b29fda4b1a801b73a98b543335acc32ea17c0d9c693f59b45703f38921",
+        "before_snapshot_sha256": "c0f5a7d99c710fb3510fcf34e12498090a3f840b8cda2688ef6d34638bac6ed1",
+        "deltas": {
+          "rx_prio0_bytes": 8510490590,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 6881301,
+          "rx_prio3_bytes": 1112614,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 2323,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 8455803640,
+          "tx_prio0_packets": 6752510,
+          "tx_prio3_bytes": 3636094,
+          "tx_prio3_packets": 2537,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-3": {
+        "after_raw_command_hashes_sha256": "b6f5e358d02bddc4aff6dafff3512d7000d1f622e952e06bf093f7f12866bf6c",
+        "after_snapshot_sha256": "52ab5b53f9d99d304a5fe2f107c97ce382ce290c8ee15124fc791839014dc366",
+        "before_raw_command_hashes_sha256": "ddbaf7d3d1c4c51a311c24eb33a1c9e1ac3cf0c56f5de5318c2ed048c0bb6442",
+        "before_snapshot_sha256": "c0f5a7d99c710fb3510fcf34e12498090a3f840b8cda2688ef6d34638bac6ed1",
+        "deltas": {
+          "rx_prio0_bytes": 8486975243,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 6872746,
+          "rx_prio3_bytes": 1109804,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 2334,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 8478001826,
+          "tx_prio0_packets": 6750288,
+          "tx_prio3_bytes": 3688648,
+          "tx_prio3_packets": 2558,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-4": {
+        "after_raw_command_hashes_sha256": "155bb53a8719520da3b153de1646657fc81247406131ff23503881d0809302c8",
+        "after_snapshot_sha256": "52ab5b53f9d99d304a5fe2f107c97ce382ce290c8ee15124fc791839014dc366",
+        "before_raw_command_hashes_sha256": "5c62bb483b5a023d8307816ab491a37d0dbd855ecabe959005050435eb68c434",
+        "before_snapshot_sha256": "c0f5a7d99c710fb3510fcf34e12498090a3f840b8cda2688ef6d34638bac6ed1",
+        "deltas": {
+          "rx_prio0_bytes": 8487166082,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 6874199,
+          "rx_prio3_bytes": 1109804,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 2334,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 8478099432,
+          "tx_prio0_packets": 6751088,
+          "tx_prio3_bytes": 3688648,
+          "tx_prio3_packets": 2558,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      }
+    },
+    "tc106-a": {
+      "strix-1": {
+        "after_raw_command_hashes_sha256": "148ab0e6c040981fe39f91df435b280a737a14366fe735b179c4d6c17119bcb5",
+        "after_snapshot_sha256": "112c0cd4e07d7f666e7fd8c0b343b2edaaa9e2c72e073611c6bb87f14d2d2239",
+        "before_raw_command_hashes_sha256": "d32ee7e8035d17216242f5c89fdae42d19f2a12631d3559091ce7909a6017c0e",
+        "before_snapshot_sha256": "23881687e279974c91b17721590fea0b083040955ba90a99708767c01d84adb2",
+        "deltas": {
+          "rx_prio0_bytes": 125318114,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 911049,
+          "rx_prio3_bytes": 8376742432,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 5943236,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 75130418,
+          "tx_prio0_packets": 799126,
+          "tx_prio3_bytes": 8379215938,
+          "tx_prio3_packets": 5941681,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-2": {
+        "after_raw_command_hashes_sha256": "3c18162fee4d95fe48d497f45a247e897d06028f59cd099dbbf7a8a776cea5bd",
+        "after_snapshot_sha256": "112c0cd4e07d7f666e7fd8c0b343b2edaaa9e2c72e073611c6bb87f14d2d2239",
+        "before_raw_command_hashes_sha256": "04a9ca1575cf4c595269d1728847f87c4b1c5f991052fd8fd0cb2d327e77c6d9",
+        "before_snapshot_sha256": "23881687e279974c91b17721590fea0b083040955ba90a99708767c01d84adb2",
+        "deltas": {
+          "rx_prio0_bytes": 125279001,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 910174,
+          "rx_prio3_bytes": 8376742432,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 5943236,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 74938160,
+          "tx_prio0_packets": 797083,
+          "tx_prio3_bytes": 8379215938,
+          "tx_prio3_packets": 5941681,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-3": {
+        "after_raw_command_hashes_sha256": "9025bf025d592f71ba4ccc8efc03d1aa77581ac9139387f42ebd67bf7ae7a7ac",
+        "after_snapshot_sha256": "112c0cd4e07d7f666e7fd8c0b343b2edaaa9e2c72e073611c6bb87f14d2d2239",
+        "before_raw_command_hashes_sha256": "36b9cfb2460e3cedfae299115aea2190b83dcbc138dcdc33b59308de13910997",
+        "before_snapshot_sha256": "23881687e279974c91b17721590fea0b083040955ba90a99708767c01d84adb2",
+        "deltas": {
+          "rx_prio0_bytes": 102636960,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 905223,
+          "rx_prio3_bytes": 8376617416,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 5941462,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 96711142,
+          "tx_prio0_packets": 792928,
+          "tx_prio3_bytes": 8379260422,
+          "tx_prio3_packets": 5943413,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-4": {
+        "after_raw_command_hashes_sha256": "1790d17a85c25a04852b2bd6daea4cb12934c05a32339ca8b9b08f4b325454bc",
+        "after_snapshot_sha256": "112c0cd4e07d7f666e7fd8c0b343b2edaaa9e2c72e073611c6bb87f14d2d2239",
+        "before_raw_command_hashes_sha256": "89d23778e3736f2943f3e3163af7fd6ae4dbeaf8b9ddf7c02a4385c6335d4aa5",
+        "before_snapshot_sha256": "23881687e279974c91b17721590fea0b083040955ba90a99708767c01d84adb2",
+        "deltas": {
+          "rx_prio0_bytes": 102677349,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 905942,
+          "rx_prio3_bytes": 8376617560,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 5941464,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 96834594,
+          "tx_prio0_packets": 793941,
+          "tx_prio3_bytes": 8379260614,
+          "tx_prio3_packets": 5943415,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      }
+    },
+    "tc106-b": {
+      "strix-1": {
+        "after_raw_command_hashes_sha256": "6f884d441aa1c3c97fa3a8eaca93de4e834b30daa57395a4d51bf9b8566e4a15",
+        "after_snapshot_sha256": "f1e403ab75263daa3f114c788d3d762c7206bd1d905b48966135c620c3709e33",
+        "before_raw_command_hashes_sha256": "8fb1059a017bd42bd629122fc5e9cbd054dad959a9d2ffe8757f865c4c4ba0d7",
+        "before_snapshot_sha256": "ccdffdd00b503372cb937b623c14734c941fe3863a70a65a2ba13cd50e19d6ba",
+        "deltas": {
+          "rx_prio0_bytes": 131077409,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 922137,
+          "rx_prio3_bytes": 8376718162,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 5942987,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 75099698,
+          "tx_prio0_packets": 792483,
+          "tx_prio3_bytes": 8379218352,
+          "tx_prio3_packets": 5941756,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-2": {
+        "after_raw_command_hashes_sha256": "ac6c349f9a4ed569e52a8ae0ceb3e6f3381c566804bc4b457fabc556f7dcb85e",
+        "after_snapshot_sha256": "f1e403ab75263daa3f114c788d3d762c7206bd1d905b48966135c620c3709e33",
+        "before_raw_command_hashes_sha256": "1200e4d20cad6f253ce8c127d0e11598dccfc40db02eaae57c75507139517bed",
+        "before_snapshot_sha256": "ccdffdd00b503372cb937b623c14734c941fe3863a70a65a2ba13cd50e19d6ba",
+        "deltas": {
+          "rx_prio0_bytes": 129733012,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 917607,
+          "rx_prio3_bytes": 8376703976,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 5942792,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 74837722,
+          "tx_prio0_packets": 789695,
+          "tx_prio3_bytes": 8378670468,
+          "tx_prio3_packets": 5941492,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-3": {
+        "after_raw_command_hashes_sha256": "dab42dd61b1772e955540c1c8afe775fbd61188cd19525b874eba199b7349520",
+        "after_snapshot_sha256": "f1e403ab75263daa3f114c788d3d762c7206bd1d905b48966135c620c3709e33",
+        "before_raw_command_hashes_sha256": "c634e1e7d0587ce9c49f8fc2731287725936bd1c5ae78c0ffc9eb70e240b4d69",
+        "before_snapshot_sha256": "ccdffdd00b503372cb937b623c14734c941fe3863a70a65a2ba13cd50e19d6ba",
+        "deltas": {
+          "rx_prio0_bytes": 107449298,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 920164,
+          "rx_prio3_bytes": 8376646498,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 5941599,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 96794010,
+          "tx_prio0_packets": 793541,
+          "tx_prio3_bytes": 8379292864,
+          "tx_prio3_packets": 5943292,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      },
+      "strix-4": {
+        "after_raw_command_hashes_sha256": "736357e8ca739cd12b174c703f5a2ea0b8bc7c4a25477431dccf3254f1358758",
+        "after_snapshot_sha256": "f1e403ab75263daa3f114c788d3d762c7206bd1d905b48966135c620c3709e33",
+        "before_raw_command_hashes_sha256": "a5f0a8f3208aa846ee85efdab0b6c6e956276d658b1c4dbace9ca28770e471cd",
+        "before_snapshot_sha256": "ccdffdd00b503372cb937b623c14734c941fe3863a70a65a2ba13cd50e19d6ba",
+        "deltas": {
+          "rx_prio0_bytes": 107413973,
+          "rx_prio0_discards": 0,
+          "rx_prio0_packets": 916726,
+          "rx_prio3_bytes": 8376646498,
+          "rx_prio3_discards": 0,
+          "rx_prio3_packets": 5941599,
+          "rx_prio3_pause": 0,
+          "rx_prio3_pause_duration": 0,
+          "tx_prio0_bytes": 96452828,
+          "tx_prio0_packets": 790743,
+          "tx_prio3_bytes": 8379292864,
+          "tx_prio3_packets": 5943292,
+          "tx_prio3_pause": 0,
+          "tx_prio3_pause_duration": 0
+        },
+        "missing_after": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ],
+        "missing_before": [
+          "rx_prio0_pause",
+          "rx_prio0_pause_duration",
+          "tx_prio0_discards",
+          "tx_prio0_pause",
+          "tx_prio0_pause_duration",
+          "tx_prio3_discards"
+        ]
+      }
+    }
+  },
+  "QoS_endpoint_tools_and_policy": {
+    "strix-1": {
+      "policy": {
+        "dscp_prio": [
+          [
+            26,
+            3
+          ]
+        ],
+        "pause": {
+          "autonegotiate": false,
+          "rx": false,
+          "tx": false
+        },
+        "pfc": {
+          "delay": 7,
+          "macsec_bypass": false,
+          "pfc_cap": 8,
+          "prio_pfc": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "tools": {
+        "dcb": {
+          "path": "/nix/store/1cl0hbvjcgy95vskd4q0cbspc1yly8ir-iproute2-7.1.0/bin/dcb",
+          "sha256": "c37ed64b16f0b26ca4c0701bf80928186567e7a411350ccd75fa0faac8869006"
+        },
+        "ethtool": {
+          "path": "/nix/store/8qc0z626mrnzfr6wl3qjcmjnad8p7yvy-ethtool-7.1/bin/ethtool",
+          "sha256": "2cde3af2e5533ab2171d685a48925c82e6dbd4a5647d809597ba57c9d3da4eaf"
+        }
+      }
+    },
+    "strix-2": {
+      "policy": {
+        "dscp_prio": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            25,
+            3
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            27,
+            3
+          ],
+          [
+            28,
+            3
+          ],
+          [
+            29,
+            3
+          ],
+          [
+            30,
+            3
+          ],
+          [
+            31,
+            3
+          ],
+          [
+            32,
+            4
+          ],
+          [
+            33,
+            4
+          ],
+          [
+            34,
+            4
+          ],
+          [
+            35,
+            4
+          ],
+          [
+            36,
+            4
+          ],
+          [
+            37,
+            4
+          ],
+          [
+            38,
+            4
+          ],
+          [
+            39,
+            4
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            41,
+            5
+          ],
+          [
+            42,
+            5
+          ],
+          [
+            43,
+            5
+          ],
+          [
+            44,
+            5
+          ],
+          [
+            45,
+            5
+          ],
+          [
+            46,
+            5
+          ],
+          [
+            47,
+            5
+          ],
+          [
+            48,
+            6
+          ],
+          [
+            49,
+            6
+          ],
+          [
+            50,
+            6
+          ],
+          [
+            51,
+            6
+          ],
+          [
+            52,
+            6
+          ],
+          [
+            53,
+            6
+          ],
+          [
+            54,
+            6
+          ],
+          [
+            55,
+            6
+          ],
+          [
+            56,
+            7
+          ],
+          [
+            57,
+            7
+          ],
+          [
+            58,
+            7
+          ],
+          [
+            59,
+            7
+          ],
+          [
+            60,
+            7
+          ],
+          [
+            61,
+            7
+          ],
+          [
+            62,
+            7
+          ],
+          [
+            63,
+            7
+          ]
+        ],
+        "pause": {
+          "autonegotiate": false,
+          "rx": false,
+          "tx": false
+        },
+        "pfc": {
+          "delay": 7,
+          "macsec_bypass": false,
+          "pfc_cap": 8,
+          "prio_pfc": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "tools": {
+        "dcb": {
+          "path": "/nix/store/1cl0hbvjcgy95vskd4q0cbspc1yly8ir-iproute2-7.1.0/bin/dcb",
+          "sha256": "c37ed64b16f0b26ca4c0701bf80928186567e7a411350ccd75fa0faac8869006"
+        },
+        "ethtool": {
+          "path": "/nix/store/8qc0z626mrnzfr6wl3qjcmjnad8p7yvy-ethtool-7.1/bin/ethtool",
+          "sha256": "2cde3af2e5533ab2171d685a48925c82e6dbd4a5647d809597ba57c9d3da4eaf"
+        }
+      }
+    },
+    "strix-3": {
+      "policy": {
+        "dscp_prio": [
+          [
+            26,
+            3
+          ]
+        ],
+        "pause": {
+          "autonegotiate": false,
+          "rx": false,
+          "tx": false
+        },
+        "pfc": {
+          "delay": 7,
+          "macsec_bypass": false,
+          "pfc_cap": 8,
+          "prio_pfc": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "tools": {
+        "dcb": {
+          "path": "/nix/store/1cl0hbvjcgy95vskd4q0cbspc1yly8ir-iproute2-7.1.0/bin/dcb",
+          "sha256": "c37ed64b16f0b26ca4c0701bf80928186567e7a411350ccd75fa0faac8869006"
+        },
+        "ethtool": {
+          "path": "/nix/store/8qc0z626mrnzfr6wl3qjcmjnad8p7yvy-ethtool-7.1/bin/ethtool",
+          "sha256": "2cde3af2e5533ab2171d685a48925c82e6dbd4a5647d809597ba57c9d3da4eaf"
+        }
+      }
+    },
+    "strix-4": {
+      "policy": {
+        "dscp_prio": [
+          [
+            26,
+            3
+          ]
+        ],
+        "pause": {
+          "autonegotiate": false,
+          "rx": false,
+          "tx": false
+        },
+        "pfc": {
+          "delay": 7,
+          "macsec_bypass": false,
+          "pfc_cap": 8,
+          "prio_pfc": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      },
+      "tools": {
+        "dcb": {
+          "path": "/nix/store/1cl0hbvjcgy95vskd4q0cbspc1yly8ir-iproute2-7.1.0/bin/dcb",
+          "sha256": "c37ed64b16f0b26ca4c0701bf80928186567e7a411350ccd75fa0faac8869006"
+        },
+        "ethtool": {
+          "path": "/nix/store/8qc0z626mrnzfr6wl3qjcmjnad8p7yvy-ethtool-7.1/bin/ethtool",
+          "sha256": "2cde3af2e5533ab2171d685a48925c82e6dbd4a5647d809597ba57c9d3da4eaf"
+        }
+      }
+    }
+  },
+  "actual_EX_attested_and_closed": true,
+  "auditor_sha256": "2a15c3717ff79c32707133233605d87bebf90a9233bb4b6aa359579b8fdad6d6",
+  "compiled_library": {
+    "16_saved_preexec_library_hash_and_IB_prerequisites": {
+      "strix-1": {
+        "commands": [
+          "command-017",
+          "command-053",
+          "command-089",
+          "command-125"
+        ],
+        "exact_query_argv_sha256": "70496504d06d69fdd2ad735f092e74c6d8f7b1e6c12591645b12ebfa1f4f6f74",
+        "known_success_ack": {
+          "bytes": 41,
+          "kind": "filtered_unknown",
+          "sha256": "0b391b5f26b87e548b7d63956184aaec3fc99d3c850c9b52dba8045e7d07ba22"
+        }
+      },
+      "strix-2": {
+        "commands": [
+          "command-013",
+          "command-049",
+          "command-085",
+          "command-121"
+        ],
+        "exact_query_argv_sha256": "51edeea0839c24cb8ae9157585ff9ac4faddf4798d6c2b769522422896ccda09",
+        "known_success_ack": {
+          "bytes": 41,
+          "kind": "filtered_unknown",
+          "sha256": "0b391b5f26b87e548b7d63956184aaec3fc99d3c850c9b52dba8045e7d07ba22"
+        }
+      },
+      "strix-3": {
+        "commands": [
+          "command-005",
+          "command-041",
+          "command-077",
+          "command-113"
+        ],
+        "exact_query_argv_sha256": "d5cc5424e90c33ed5c1bba45280bef223e8f0732f1966b0ffa773e59eea9c7ae",
+        "known_success_ack": {
+          "bytes": 41,
+          "kind": "filtered_unknown",
+          "sha256": "0b391b5f26b87e548b7d63956184aaec3fc99d3c850c9b52dba8045e7d07ba22"
+        }
+      },
+      "strix-4": {
+        "commands": [
+          "command-009",
+          "command-045",
+          "command-081",
+          "command-117"
+        ],
+        "exact_query_argv_sha256": "23633f3848b65cc082de76a6b608da5c828c2478d4658cf66904c0d1c583a54e",
+        "known_success_ack": {
+          "bytes": 41,
+          "kind": "filtered_unknown",
+          "sha256": "0b391b5f26b87e548b7d63956184aaec3fc99d3c850c9b52dba8045e7d07ba22"
+        }
+      }
+    },
+    "actual_env_library_realpath_readback": true,
+    "header_count": 35,
+    "header_pins_sha256": "9239812952b927804cacaddb49160bb96fada7a622defd287bce4b32747b4df7",
+    "output_ELF_pins": {
+      "baseline.so": "6a463554ccf722bd5df901529ab0998fb9829e4d3713944575cdce56b439030c",
+      "paired-native": "86df82741060db679fe483c3b2ad0523afae5a974c89d0866311da2b716f2d85"
+    },
+    "profile": {
+      "derivation": "/nix/store/4f5hkn8a333nq85z1iznd6mb2rzshlql-mscclpp-gfx1151-0.9.0.drv",
+      "derivation_sha256": "c0d331051287c69079b060eeaf85f6a1739d3066e9911f2f07c1e5334fe29816",
+      "library": "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0",
+      "library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+      "patches": {
+        "/nix/store/1xdpwwhwhwwy0a2r03yj9fqj9wxk445j-0003-bootstrap-pollerr-so-error.patch": "24865b246d96277a6d18ff0005c3b8e940549f19fee80a164230010ceebe7992",
+        "/nix/store/94rav97bs3ci0rjnp6i2w9jjsiwfll2c-0002-ib-traffic-class-env.patch": "aec817bd096fc1029a3f9f9f36e64ed9407fd179f74bc8769c913a3e875e5f7b",
+        "/nix/store/d6ip5awd5qd32xvq1mxbi9pr59im4bkl-0004-bootstrap-retry-nonblocking.patch": "8b5807c0134aca0219b8a03062f1035078543cfd1d759a6e4a0a19a6f7a8651d",
+        "/nix/store/n5mq8crwcmfa2lsz67pcbzqwm9x6d0mc-0001-rocm-host-memory-for-ib-gfx1151.patch": "66105250f462a73f83679c93d597332bd63aeb6712e6b40cccd9fe66ffe5c261"
+      },
+      "source": "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source"
+    },
+    "receipt_sha256": "bb4b948d134847544c07b70d800c19ad5db77ed184a9b31f488d26fb6cddf6a2",
+    "whole_past_process_memory_maps": "UNASSESSED"
+  },
+  "fleet_or_GPU_actions": false,
+  "frozen_inventory": {
+    "files": 11,
+    "sha256": "1c448727788745b83e262c9ae115da37fd63319857148f84e073b54a5395be17"
+  },
+  "latency_hidden4096": [
+    {
+      "C": 1,
+      "all_rank_core_metrics_sha256": "3ebd9e67e490b8ca57c477a67b11a9ff254529f77979d438aaff7ffb1a76c84a",
+      "bytes": 8192,
+      "dtype": "bf16",
+      "event_core_effects_us": [
+        {
+          "host": "strix-3",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": -0.21999999999999886
+        },
+        {
+          "host": "strix-3",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.0400000000000027
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": -0.14099999999999824
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.0799999999999983
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": -0.060499999999997556
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.05999999999999872
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": -0.14000000000000057
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.08049999999999713
+        }
+      ],
+      "hidden": 4096,
+      "summary": {
+        "eager_p50_us": {
+          "core_effect_range_us": [
+            -12.25200000000001,
+            0.20000000000000284
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 101.01775,
+          "median_tc106_minus_tc0_us": -5.693750000000003,
+          "median_tc106_us": 95.37499999999999,
+          "positive_window_gains": 16,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.05250000000000021
+        },
+        "event_p50_us": {
+          "core_effect_range_us": [
+            -0.21999999999999886,
+            0.08049999999999713
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 24.06175,
+          "median_tc106_minus_tc0_us": -0.010249999999997428,
+          "median_tc106_us": 24.0315,
+          "positive_window_gains": 12,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.04049999999999798
+        },
+        "event_p99_us": {
+          "core_effect_range_us": [
+            -3399.5265,
+            0.38049999999999784
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 5035.014749999999,
+          "median_tc106_minus_tc0_us": -891.0604999999997,
+          "median_tc106_us": 4144.14425,
+          "positive_window_gains": 16,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -1.7763568394002505e-15
+        },
+        "graph_max_us": {
+          "core_effect_range_us": [
+            3.524000000000001,
+            197.5865
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 381.79875,
+          "median_tc106_minus_tc0_us": 101.24275000000002,
+          "median_tc106_us": 482.74875000000003,
+          "positive_window_gains": 5,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -14.398500000000002
+        },
+        "graph_p50_us": {
+          "core_effect_range_us": [
+            0.010999999999999233,
+            21.294500000000028
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 88.07525,
+          "median_tc106_minus_tc0_us": 10.648000000000007,
+          "median_tc106_us": 98.72975,
+          "positive_window_gains": 8,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.40899999999999537
+        }
+      }
+    },
+    {
+      "C": 2,
+      "all_rank_core_metrics_sha256": "92146750db69f6ab764f1c1627538b7dccd92900817336fab5676da3b629fed3",
+      "bytes": 16384,
+      "dtype": "bf16",
+      "event_core_effects_us": [
+        {
+          "host": "strix-3",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.03999999999999915
+        },
+        {
+          "host": "strix-3",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.019999999999999574
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.060000000000002274
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.019999999999999574
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.060000000000002274
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.06050000000000111
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.12049999999999983
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.09999999999999787
+        }
+      ],
+      "hidden": 4096,
+      "summary": {
+        "eager_p50_us": {
+          "core_effect_range_us": [
+            -55.264999999999986,
+            -0.0660000000000025
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 142.85075,
+          "median_tc106_minus_tc0_us": -27.665250000000015,
+          "median_tc106_us": 115.18599999999999,
+          "positive_window_gains": 16,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.0004999999999988347
+        },
+        "event_p50_us": {
+          "core_effect_range_us": [
+            0.019999999999999574,
+            0.12049999999999983
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 29.1565,
+          "median_tc106_minus_tc0_us": 0.060000000000002274,
+          "median_tc106_us": 29.2265,
+          "positive_window_gains": 7,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.04100000000000037
+        },
+        "event_p99_us": {
+          "core_effect_range_us": [
+            -4738.781500000001,
+            11.020499999999998
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 7233.9085000000005,
+          "median_tc106_minus_tc0_us": -2157.7529999999997,
+          "median_tc106_us": 5080.874500000001,
+          "positive_window_gains": 22,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 83.5750000000003
+        },
+        "graph_max_us": {
+          "core_effect_range_us": [
+            -7.484999999999999,
+            176.22749999999996
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 486.95475000000005,
+          "median_tc106_minus_tc0_us": 89.26825,
+          "median_tc106_us": 574.90525,
+          "positive_window_gains": 16,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 0.20550000000000246
+        },
+        "graph_p50_us": {
+          "core_effect_range_us": [
+            -67.8905,
+            -0.021999999999998465
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 147.16425,
+          "median_tc106_minus_tc0_us": -31.430250000000008,
+          "median_tc106_us": 113.21350000000001,
+          "positive_window_gains": 16,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 0.014000000000001123
+        }
+      }
+    },
+    {
+      "C": 3,
+      "all_rank_core_metrics_sha256": "662e49a30f258d8ab7fc4dd039814a537c5ff423a219cbe6365bbfa045b9ea81",
+      "bytes": 24576,
+      "dtype": "bf16",
+      "event_core_effects_us": [
+        {
+          "host": "strix-3",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.01950000000000074
+        },
+        {
+          "host": "strix-3",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": -0.060000000000002274
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.039500000000003865
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.01999999999999602
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": -0.02049999999999841
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.04000000000000625
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.040500000000001535
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.04049999999999443
+        }
+      ],
+      "hidden": 4096,
+      "summary": {
+        "eager_p50_us": {
+          "core_effect_range_us": [
+            0.06550000000000011,
+            23.595499999999987
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 118.25375000000001,
+          "median_tc106_minus_tc0_us": 11.830750000000013,
+          "median_tc106_us": 130.08550000000002,
+          "positive_window_gains": 14,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.04100000000000037
+        },
+        "event_p50_us": {
+          "core_effect_range_us": [
+            -0.060000000000002274,
+            0.040500000000001535
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 34.181,
+          "median_tc106_minus_tc0_us": 0.029749999999999943,
+          "median_tc106_us": 34.19075,
+          "positive_window_gains": 10,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.03999999999999915
+        },
+        "event_p99_us": {
+          "core_effect_range_us": [
+            -9.05700000000001,
+            2838.5324999999993
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 6010.3365,
+          "median_tc106_minus_tc0_us": 96.82674999999917,
+          "median_tc106_us": 7027.2235,
+          "positive_window_gains": 17,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 0.1410000000000018
+        },
+        "graph_max_us": {
+          "core_effect_range_us": [
+            1.4259999999999948,
+            183.08500000000004
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 525.6195,
+          "median_tc106_minus_tc0_us": 97.48649999999992,
+          "median_tc106_us": 623.1099999999999,
+          "positive_window_gains": 14,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -6.062999999999995
+        },
+        "graph_p50_us": {
+          "core_effect_range_us": [
+            0.06449999999999889,
+            31.605500000000006
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 130.30499999999998,
+          "median_tc106_minus_tc0_us": 13.988499999999991,
+          "median_tc106_us": 146.085,
+          "positive_window_gains": 8,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.10749999999999993
+        }
+      }
+    },
+    {
+      "C": 4,
+      "all_rank_core_metrics_sha256": "90fd191d72330fef6686e1f86b1fc55a6950c7c066fdb37830aa4a59f54a8a2a",
+      "bytes": 32768,
+      "dtype": "bf16",
+      "event_core_effects_us": [
+        {
+          "host": "strix-3",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.07950000000000301
+        },
+        {
+          "host": "strix-3",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": -0.020000000000003126
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.11999999999999744
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": -0.02049999999999841
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.09999999999999432
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.0
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.14000000000000057
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.01999999999999602
+        }
+      ],
+      "hidden": 4096,
+      "summary": {
+        "eager_p50_us": {
+          "core_effect_range_us": [
+            0.011499999999998067,
+            95.8125
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 129.52625,
+          "median_tc106_minus_tc0_us": 23.98025000000001,
+          "median_tc106_us": 153.502,
+          "positive_window_gains": 9,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.0625
+        },
+        "event_p50_us": {
+          "core_effect_range_us": [
+            -0.02049999999999841,
+            0.14000000000000057
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 37.604,
+          "median_tc106_minus_tc0_us": 0.04974999999999952,
+          "median_tc106_us": 37.68375,
+          "positive_window_gains": 7,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.11900000000000333
+        },
+        "event_p99_us": {
+          "core_effect_range_us": [
+            -136.50950000000012,
+            2690.5160000000014
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 5476.714749999999,
+          "median_tc106_minus_tc0_us": 1.22025,
+          "median_tc106_us": 6039.078750000001,
+          "positive_window_gains": 9,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -2.041499999999999
+        },
+        "graph_max_us": {
+          "core_effect_range_us": [
+            -8.224499999999999,
+            476.4900000000001
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 492.73875000000004,
+          "median_tc106_minus_tc0_us": 239.57375000000002,
+          "median_tc106_us": 727.3085,
+          "positive_window_gains": 12,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -6.504000000000001
+        },
+        "graph_p50_us": {
+          "core_effect_range_us": [
+            -80.60500000000002,
+            0.1700000000000017
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 169.65474999999998,
+          "median_tc106_minus_tc0_us": -38.71449999999998,
+          "median_tc106_us": 129.435,
+          "positive_window_gains": 12,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.13649999999999807
+        }
+      }
+    },
+    {
+      "C": 1,
+      "all_rank_core_metrics_sha256": "ed65495d71d189836eb1e3e8db0616f17df62ebf33acaba4561449b84eeca1a2",
+      "bytes": 16384,
+      "dtype": "f32",
+      "event_core_effects_us": [
+        {
+          "host": "strix-3",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": -0.03950000000000031
+        },
+        {
+          "host": "strix-3",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.05999999999999872
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.0400000000000027
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.10000000000000142
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 3.552713678800501e-15
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.04049999999999798
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.11999999999999744
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.120000000000001
+        }
+      ],
+      "hidden": 4096,
+      "summary": {
+        "eager_p50_us": {
+          "core_effect_range_us": [
+            -162.63350000000003,
+            0.02599999999999625
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 205.372,
+          "median_tc106_minus_tc0_us": -67.81125,
+          "median_tc106_us": 124.10125,
+          "positive_window_gains": 23,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 0.12299999999999933
+        },
+        "event_p50_us": {
+          "core_effect_range_us": [
+            -0.03950000000000031,
+            0.120000000000001
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 29.26625,
+          "median_tc106_minus_tc0_us": 0.05024999999999835,
+          "median_tc106_us": 29.26375,
+          "positive_window_gains": 6,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.0600000000000005
+        },
+        "event_p99_us": {
+          "core_effect_range_us": [
+            -292.21750000000065,
+            1980.5539999999983
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 5776.509250000001,
+          "median_tc106_minus_tc0_us": 0.5107500000000016,
+          "median_tc106_us": 5801.501499999999,
+          "positive_window_gains": 15,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.47999999999999865
+        },
+        "graph_max_us": {
+          "core_effect_range_us": [
+            -9.130499999999998,
+            28.873500000000035
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 495.17900000000003,
+          "median_tc106_minus_tc0_us": 15.206750000000024,
+          "median_tc106_us": 506.98125,
+          "positive_window_gains": 13,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -2.6439999999999984
+        },
+        "graph_p50_us": {
+          "core_effect_range_us": [
+            -19.887999999999977,
+            0.1980000000000004
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 124.02525,
+          "median_tc106_minus_tc0_us": -9.863749999999994,
+          "median_tc106_us": 114.17625,
+          "positive_window_gains": 12,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.1039999999999992
+        }
+      }
+    },
+    {
+      "C": 2,
+      "all_rank_core_metrics_sha256": "2c07e67474e7e3d8497a372bc257634126fe0cde5fa41afa2b9cbf71eeeb2ff5",
+      "bytes": 32768,
+      "dtype": "f32",
+      "event_core_effects_us": [
+        {
+          "host": "strix-3",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.16050000000000608
+        },
+        {
+          "host": "strix-3",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.0
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.17999999999999972
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.05999999999999517
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.18099999999999739
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.13949999999999818
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.19950000000000045
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.11999999999999744
+        }
+      ],
+      "hidden": 4096,
+      "summary": {
+        "eager_p50_us": {
+          "core_effect_range_us": [
+            -14.701000000000022,
+            0.36949999999999505
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 140.3865,
+          "median_tc106_minus_tc0_us": -7.169499999999992,
+          "median_tc106_us": 133.21875,
+          "positive_window_gains": 12,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.32750000000000057
+        },
+        "event_p50_us": {
+          "core_effect_range_us": [
+            0.0,
+            0.19950000000000045
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 37.524,
+          "median_tc106_minus_tc0_us": 0.15000000000000213,
+          "median_tc106_us": 37.653999999999996,
+          "positive_window_gains": 1,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.13949999999999818
+        },
+        "event_p99_us": {
+          "core_effect_range_us": [
+            -3251.5684999999994,
+            2.600500000000004
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 7599.792,
+          "median_tc106_minus_tc0_us": -504.5145000000002,
+          "median_tc106_us": 6421.7335,
+          "positive_window_gains": 18,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 0.6005000000000003
+        },
+        "graph_max_us": {
+          "core_effect_range_us": [
+            -194.53149999999982,
+            -1.5360000000000014
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 614.36375,
+          "median_tc106_minus_tc0_us": -101.60199999999995,
+          "median_tc106_us": 514.40725,
+          "positive_window_gains": 22,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 9.241499999999998
+        },
+        "graph_p50_us": {
+          "core_effect_range_us": [
+            -59.678,
+            0.2085000000000008
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 153.68675000000002,
+          "median_tc106_minus_tc0_us": -29.727500000000006,
+          "median_tc106_us": 123.952,
+          "positive_window_gains": 20,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 0.9199999999999982
+        }
+      }
+    },
+    {
+      "C": 3,
+      "all_rank_core_metrics_sha256": "4b17aed4262284f03e596f6d0152a2af2b6dbb5445590c8ac5935b507e8a0b81",
+      "bytes": 49152,
+      "dtype": "f32",
+      "event_core_effects_us": [
+        {
+          "host": "strix-3",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.0799999999999983
+        },
+        {
+          "host": "strix-3",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.09949999999999903
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.1600000000000037
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.16049999999999898
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.14050000000000296
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.14050000000000296
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.1805000000000021
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.22050000000000125
+        }
+      ],
+      "hidden": 4096,
+      "summary": {
+        "eager_p50_us": {
+          "core_effect_range_us": [
+            -0.01950000000000074,
+            73.7305
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 203.488,
+          "median_tc106_minus_tc0_us": 36.59899999999999,
+          "median_tc106_us": 240.089,
+          "positive_window_gains": 11,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.33999999999999986
+        },
+        "event_p50_us": {
+          "core_effect_range_us": [
+            0.0799999999999983,
+            0.22050000000000125
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 47.413,
+          "median_tc106_minus_tc0_us": 0.15025000000000333,
+          "median_tc106_us": 47.543,
+          "positive_window_gains": 4,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.16099999999999426
+        },
+        "event_p99_us": {
+          "core_effect_range_us": [
+            -3501.5115000000005,
+            20.277500000000003
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 8155.758,
+          "median_tc106_minus_tc0_us": -463.95399999999944,
+          "median_tc106_us": 6696.222,
+          "positive_window_gains": 14,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -1.5814999999999984
+        },
+        "graph_max_us": {
+          "core_effect_range_us": [
+            -340.4240000000002,
+            1.7580000000000027
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 787.8275,
+          "median_tc106_minus_tc0_us": -169.40800000000004,
+          "median_tc106_us": 622.0545,
+          "positive_window_gains": 21,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 5.8210000000000015
+        },
+        "graph_p50_us": {
+          "core_effect_range_us": [
+            0.3049999999999926,
+            119.68749999999994
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 174.47825,
+          "median_tc106_minus_tc0_us": 59.99549999999999,
+          "median_tc106_us": 234.4755,
+          "positive_window_gains": 8,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.6134999999999984
+        }
+      }
+    },
+    {
+      "C": 4,
+      "all_rank_core_metrics_sha256": "6e02efc37767d53e2908c4dac103881f90902e1bd8429043d847608841e10620",
+      "bytes": 65536,
+      "dtype": "f32",
+      "event_core_effects_us": [
+        {
+          "host": "strix-3",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.10000000000000142
+        },
+        {
+          "host": "strix-3",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.09999999999999432
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.11999999999999034
+        },
+        {
+          "host": "strix-4",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.10000000000000142
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.11999999999999744
+        },
+        {
+          "host": "strix-2",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.14050000000000296
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 30,
+          "tc106_minus_tc0_us": 0.12000000000000455
+        },
+        {
+          "host": "strix-1",
+          "logical_cpu": 31,
+          "tc106_minus_tc0_us": 0.1799999999999926
+        }
+      ],
+      "hidden": 4096,
+      "summary": {
+        "eager_p50_us": {
+          "core_effect_range_us": [
+            0.1319999999999979,
+            256.4360000000001
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 258.48249999999996,
+          "median_tc106_minus_tc0_us": 105.64425,
+          "median_tc106_us": 364.12475,
+          "positive_window_gains": 5,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -62.977999999999994
+        },
+        "event_p50_us": {
+          "core_effect_range_us": [
+            0.09999999999999432,
+            0.1799999999999926
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 55.42,
+          "median_tc106_minus_tc0_us": 0.11999999999999389,
+          "median_tc106_us": 55.54025,
+          "positive_window_gains": 3,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": -0.08000000000000185
+        },
+        "event_p99_us": {
+          "core_effect_range_us": [
+            -638.2579999999998,
+            149.61450000000332
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 8159.495,
+          "median_tc106_minus_tc0_us": -6.371750000000002,
+          "median_tc106_us": 7885.953,
+          "positive_window_gains": 19,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 3.0234999999999985
+        },
+        "graph_max_us": {
+          "core_effect_range_us": [
+            -49.416499999999814,
+            2.1845
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 866.43175,
+          "median_tc106_minus_tc0_us": -28.64624999999991,
+          "median_tc106_us": 840.5832500000001,
+          "positive_window_gains": 17,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 0.8100000000000023
+        },
+        "graph_p50_us": {
+          "core_effect_range_us": [
+            -7.3419999999999845,
+            53.9615
+          ],
+          "dependent_window_contrasts": 32,
+          "median_tc0_us": 264.63349999999997,
+          "median_tc106_minus_tc0_us": 0.026000000000003354,
+          "median_tc106_us": 260.85249999999996,
+          "positive_window_gains": 20,
+          "same_core_groups": 8,
+          "same_handle_window_gain_median_us": 0.17000000000000526
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Four sequential fresh TC0/106/106/0 phases; correlated ranks/core groups are not independent trials.",
+    "Two identical baseline handles, including inactive second-proxy overhead; not the production one-proxy configuration.",
+    "Per-core class medians and same-handle paired-window contrasts are different descriptive estimators.",
+    "Eager/event/graph metrics retain distinct costs; no sampling-law, congestion or physical-bandwidth qualification.",
+    "All policy endpoints match; no proof excluding transient policy changes between endpoints.",
+    "Priority counters are shared-port/background evidence, not exclusive packet attribution; hosts are not summed.",
+    "Saved native reports are checked; output arrays are not re-read and no native executable is rerun."
+  ],
+  "manifest_sha256": "d25e153365963bc1c7539fb463354953a107f279e64f56624ff3c42786d21ecd",
+  "model_quality": "UNASSESSED",
+  "new_lease_or_child_opened": false,
+  "outer_owned_children": 1,
+  "outer_result_sha256": "2f6f26d3d08dad24cae54f3d94d456ebcfe85960c941a292d0b76500e4732751",
+  "parent_owned_children": 188,
+  "parent_result_sha256": "9bbd2a496a6b031920c50c652bc5c11ed70d3b0b03100969401997ef0994682d",
+  "physical_roofline": "UNASSESSED",
+  "production_health_and_cleanup_checks": {
+    "exact42_stop": true,
+    "local_owned_zero": true,
+    "remote_owned_zero": true,
+    "strict_seven_idle": true,
+    "tc0-a_native_bits_and_timing": true,
+    "tc0-b_native_bits_and_timing": true,
+    "tc106-a_native_bits_and_timing": true,
+    "tc106-b_native_bits_and_timing": true,
+    "unchanged_four_pid_birth_boot_dropins": true
+  },
+  "rank_reports": {
+    "tc0-a-strix-1": {
+      "TC": 0,
+      "environment": {
+        "baseline_ib_tc": 0,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 0,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 3,
+        "requested_ib_tc": 0
+      },
+      "numeric_sha256": "42a250c0cf8d31024db39cfd9c10b8906f9fc1e4847e8a0838321ba209755a3d",
+      "owners": {
+        "guardian": {
+          "birth": 1226766,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 570155
+        },
+        "native": {
+          "birth": 1226770,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 570158
+        }
+      },
+      "rank": 3,
+      "remote_result_sha256": "ad76bcf7fe66b41c3f9429199ae1bda56b467c3aea721545d06f764cfafb543a",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 0,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc0-a-strix-2": {
+      "TC": 0,
+      "environment": {
+        "baseline_ib_tc": 0,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 0,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 2,
+        "requested_ib_tc": 0
+      },
+      "numeric_sha256": "a34127f52947e199500399b8925adbec98aaae0fa2daaf6dd3c546df64680181",
+      "owners": {
+        "guardian": {
+          "birth": 1066057,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 453934
+        },
+        "native": {
+          "birth": 1066061,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 453937
+        }
+      },
+      "rank": 2,
+      "remote_result_sha256": "bdf9412dae68ded9412c3a5806db3a8b18261d96d0fe7e1bc2abff358c16e626",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 0,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc0-a-strix-3": {
+      "TC": 0,
+      "environment": {
+        "baseline_ib_tc": 0,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 0,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 0,
+        "requested_ib_tc": 0
+      },
+      "numeric_sha256": "fcbec1fb33b5164a40bc648725487de7c4a235c7d5931c01b50ec825599b3efa",
+      "owners": {
+        "guardian": {
+          "birth": 682367,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 302679
+        },
+        "native": {
+          "birth": 682375,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 302701
+        }
+      },
+      "rank": 0,
+      "remote_result_sha256": "9b45d3ca996ee729671a6fb1ddcb3357bd953875626a1471738c5171cde105c1",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 0,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc0-a-strix-4": {
+      "TC": 0,
+      "environment": {
+        "baseline_ib_tc": 0,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 0,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 1,
+        "requested_ib_tc": 0
+      },
+      "numeric_sha256": "915b65b912297ae9c755a6369f865d0d4f115df0b8c23ad42d19071495c8768c",
+      "owners": {
+        "guardian": {
+          "birth": 1227246,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 587951
+        },
+        "native": {
+          "birth": 1227253,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 587954
+        }
+      },
+      "rank": 1,
+      "remote_result_sha256": "5e0b5ad50e86433cf8e1dfb79e39379d5d8160fba96142622f83d38a702416d1",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 0,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc0-b-strix-1": {
+      "TC": 0,
+      "environment": {
+        "baseline_ib_tc": 0,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 0,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 3,
+        "requested_ib_tc": 0
+      },
+      "numeric_sha256": "4bec9e7abde208280593fa7e25a540418e0a10e05557ed45507e3a18f83219f1",
+      "owners": {
+        "guardian": {
+          "birth": 1239328,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 575832
+        },
+        "native": {
+          "birth": 1239333,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 575835
+        }
+      },
+      "rank": 3,
+      "remote_result_sha256": "3443f38485948169bd6237ac0d3945d5714e26ec555a272539edf62d09c22e38",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 0,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc0-b-strix-2": {
+      "TC": 0,
+      "environment": {
+        "baseline_ib_tc": 0,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 0,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 2,
+        "requested_ib_tc": 0
+      },
+      "numeric_sha256": "94bc6be8c878aaebec5e9dcaf07acb16b971f9bd75c4f8326d880bef0a6d220b",
+      "owners": {
+        "guardian": {
+          "birth": 1078619,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 459380
+        },
+        "native": {
+          "birth": 1078623,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 459392
+        }
+      },
+      "rank": 2,
+      "remote_result_sha256": "b556b6b272b462126f106e7f9cbf68ab26ddae05cf963898011b5f913f60bb7d",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 0,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc0-b-strix-3": {
+      "TC": 0,
+      "environment": {
+        "baseline_ib_tc": 0,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 0,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 0,
+        "requested_ib_tc": 0
+      },
+      "numeric_sha256": "89363857a5ff15a2c2ddb992100adf4d4113fdc3bef157678210e302213e653b",
+      "owners": {
+        "guardian": {
+          "birth": 694929,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 308312
+        },
+        "native": {
+          "birth": 694935,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 308315
+        }
+      },
+      "rank": 0,
+      "remote_result_sha256": "9acedc5672ea73a09bf982c0c7b745d523b646a89b869a3af97e564ab56652e8",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 0,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc0-b-strix-4": {
+      "TC": 0,
+      "environment": {
+        "baseline_ib_tc": 0,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 0,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 1,
+        "requested_ib_tc": 0
+      },
+      "numeric_sha256": "df532a040b00db899ffb849a955c04f3decec08864f590c3fbed7c10325ad154",
+      "owners": {
+        "guardian": {
+          "birth": 1239808,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 598253
+        },
+        "native": {
+          "birth": 1239815,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 598262
+        }
+      },
+      "rank": 1,
+      "remote_result_sha256": "fb294a9d5afeae4564fd35033dbd4ac87139453ee39990b06a19034dde8edf93",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 0,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc106-a-strix-1": {
+      "TC": 106,
+      "environment": {
+        "baseline_ib_tc": 106,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 106,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 3,
+        "requested_ib_tc": 106
+      },
+      "numeric_sha256": "457a252232bd3afbea30882f923eec8db22c0d8457f5a2c470379f70a9a2f336",
+      "owners": {
+        "guardian": {
+          "birth": 1230932,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 571969
+        },
+        "native": {
+          "birth": 1230936,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 571972
+        }
+      },
+      "rank": 3,
+      "remote_result_sha256": "c7d37ddfea4bcb8aac51a4cf9799cebdffb682eca05ed296183853343f1026a3",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 106,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc106-a-strix-2": {
+      "TC": 106,
+      "environment": {
+        "baseline_ib_tc": 106,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 106,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 2,
+        "requested_ib_tc": 106
+      },
+      "numeric_sha256": "8dad87151287a7b3c06670db37ad9f81ab5dd910a190a8ca4459adc329efefe5",
+      "owners": {
+        "guardian": {
+          "birth": 1070223,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 455746
+        },
+        "native": {
+          "birth": 1070227,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 455755
+        }
+      },
+      "rank": 2,
+      "remote_result_sha256": "07d96c63898befc9c60ff60e5398d687607d73b2c706891fa12b52dafb7e260b",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 106,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc106-a-strix-3": {
+      "TC": 106,
+      "environment": {
+        "baseline_ib_tc": 106,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 106,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 0,
+        "requested_ib_tc": 106
+      },
+      "numeric_sha256": "cba20581a02af8633e7f5fbcad81819fe56fa2b68924d9219492518f249e5d00",
+      "owners": {
+        "guardian": {
+          "birth": 686533,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 304555
+        },
+        "native": {
+          "birth": 686540,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 304558
+        }
+      },
+      "rank": 0,
+      "remote_result_sha256": "0b91e0571633fd222d62dd5af5967da79897e65a1d9b839d8cb67813e062ccb1",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 106,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc106-a-strix-4": {
+      "TC": 106,
+      "environment": {
+        "baseline_ib_tc": 106,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 106,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 1,
+        "requested_ib_tc": 106
+      },
+      "numeric_sha256": "964a9b61bf9e2a2e543c10d3253d5a3bb774aac64fb95fb974f46c71ae331d24",
+      "owners": {
+        "guardian": {
+          "birth": 1231412,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 591284
+        },
+        "native": {
+          "birth": 1231419,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 591287
+        }
+      },
+      "rank": 1,
+      "remote_result_sha256": "659edaf874faad02bb26032304a51931babe86e670ec2a9b6ae3136f131ff148",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 106,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc106-b-strix-1": {
+      "TC": 106,
+      "environment": {
+        "baseline_ib_tc": 106,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 106,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 3,
+        "requested_ib_tc": 106
+      },
+      "numeric_sha256": "85e44403e58f3f590de1dd8f2ca3f4e975a1822e18ed8e6766ac6f8744c4fe19",
+      "owners": {
+        "guardian": {
+          "birth": 1235120,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 573790
+        },
+        "native": {
+          "birth": 1235124,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 573799
+        }
+      },
+      "rank": 3,
+      "remote_result_sha256": "6fbfb344e97d9178be2a4527fde8669ad368d66aaae4cb84b4e7921ae39b5126",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 106,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc106-b-strix-2": {
+      "TC": 106,
+      "environment": {
+        "baseline_ib_tc": 106,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 106,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 2,
+        "requested_ib_tc": 106
+      },
+      "numeric_sha256": "ab53cf6275a743406f3968cca50707e3071e227a0b63c14d00340cdb2ac0eb88",
+      "owners": {
+        "guardian": {
+          "birth": 1074411,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 457560
+        },
+        "native": {
+          "birth": 1074415,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 457583
+        }
+      },
+      "rank": 2,
+      "remote_result_sha256": "8381893fd04740f05c6cd678a7a1c8eaef13cd8f9856c9982e6058f0026fa0d0",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 106,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc106-b-strix-3": {
+      "TC": 106,
+      "environment": {
+        "baseline_ib_tc": 106,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 106,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 0,
+        "requested_ib_tc": 106
+      },
+      "numeric_sha256": "63a14d670da6538b272aa25eba1f5d16c36287640bd041173c9471d657c38183",
+      "owners": {
+        "guardian": {
+          "birth": 690720,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 306444
+        },
+        "native": {
+          "birth": 690727,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 306447
+        }
+      },
+      "rank": 0,
+      "remote_result_sha256": "effa4efa3de02253cd072e8eb27ae3b64b21dd0507b8a07003e0d2e8f7f135a0",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 106,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    },
+    "tc106-b-strix-4": {
+      "TC": 106,
+      "environment": {
+        "baseline_ib_tc": 106,
+        "baseline_library_path_match": true,
+        "candidate_ib_tc": 106,
+        "candidate_library_path_match": true,
+        "expected_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+        "phase": "environment",
+        "rank": 1,
+        "requested_ib_tc": 106
+      },
+      "numeric_sha256": "8f7fde10a1a9890b7a1f6dc5ff22977f4ab1b0c9fa2adb76af5b8268efaa0f3e",
+      "owners": {
+        "guardian": {
+          "birth": 1235600,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 594657
+        },
+        "native": {
+          "birth": 1235607,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 594661
+        }
+      },
+      "rank": 1,
+      "remote_result_sha256": "dadf9b3b345d3d831e55cef0466302fdb0cab631c7f1c8cbeb915260f8d99403",
+      "strict_summary": {
+        "ABBA_core_swap_attested": true,
+        "affinity_attestations": 34,
+        "complete": true,
+        "ib_traffic_class": 106,
+        "loaded_env_library_path_attested": true,
+        "model_equivalence": "UNASSESSED",
+        "native_calls": 260,
+        "on_wire_traffic_class": "UNASSESSED",
+        "timing_rows": 32
+      },
+      "unknown_records": 0
+    }
+  },
+  "saved_inventory": {
+    "outer": {
+      "file_count": 9,
+      "sha256": "5cbddbb8afee72ca9de0a4bb811f78c0505344b2f6078a92f20afb3349e4cc7c"
+    },
+    "parent": {
+      "file_count": 1279,
+      "sha256": "68f09bf2c6add0333668b144cb437a419238fb3a2b13f33cf3e970b8621b00e5"
+    }
+  },
+  "schema": "GLM53_MSAR_TC_ABBA_INDEPENDENT_SAVED_AUDIT_V1",
+  "status": "SAVED_NATIVE_TC_CONTROL_CONSISTENCY_VERIFIED",
+  "whole_model_gain": "UNASSESSED"
+}
