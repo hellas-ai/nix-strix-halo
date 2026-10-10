@@ -78,6 +78,8 @@ def run(plan, adapter, out, collection, numeric, geometry):
         # Independent attempts: a failed journal/source/cleanup or remove
         # cannot bypass production readiness, chat, idle or all-four snapshots.
         operations = []
+        if hasattr(adapter, 'close_owned_queries'):
+            operations.append(('pending-remote-query-cleanup', adapter.close_owned_queries))
         if launch_attempted:
             operations += [('remove', lambda: adapter.remove(360)), ('ready', lambda: adapter.ready(600))]
         operations += [('exact-chat42', lambda: check(adapter.production_chat(600) == '42', 'EXACT_CHAT42')),

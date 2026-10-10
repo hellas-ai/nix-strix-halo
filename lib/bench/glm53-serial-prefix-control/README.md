@@ -1,10 +1,12 @@
 # Prospective serial-prefix control source
 
-This is a source-only collection, assessment and outer-parent contract. It has
-no live CLI, concrete transport/launcher adapter or runnable frozen bundle.
+This contains a source-only collection/assessment core and a prospective
+concrete transport/restoring parent, documented in [ADAPTER.md](ADAPTER.md).
+No runnable adapter bundle has been prepared or executed by this qualification.
 `source_plan()` leaves runtime and trace-package/schema bindings `None`.
-Root must review the finalized0063 package, bind the immutable adapter/private
-guards and exact source inventory, and qualify that concrete parent before
+The finalized0063 package has a separate independent root source review. Root
+must review this adapter, bind private guards and the exact source inventory,
+and qualify the resulting concrete parent before
 execution. No source preparation or CPU check here performs SSH, HTTP, service,
 GPU or tracing operations. Historical inputs and parser bytes are read locally.
 
@@ -95,8 +97,8 @@ numerical failure or permission for selective omission. Observed metadata does
 not attest state bytes, physical remapping, unlogged free operations or every
 layer's dispatch. Consistent label reuse is not proof of equal state contents.
 
-`parent.run()` is an injected-adapter call-order contract, not a deployable
-parent. The eventual adapter must reuse the reviewed immutable normal-forced
+`parent.run()` is the injected-adapter call-order contract used by the
+prospective `transport.py` parent. The adapter reuses reviewed immutable normal-forced
 bridge ownership/typed restoration machinery: actual inherited EX lease,
 durable exec-gated PID/birth ownership, WNOWAIT leader reservation, cleanup of
 successful-leader and escaped descendants, bounded node-side redaction, exact
@@ -110,13 +112,15 @@ backends with overlap scheduling enabled. The0063 trace is the sole prospective
 added flag. WAR/sanitation/original-LP presence, explicit value, effective value
 and pinned source default must match the proposed readback, without injecting
 them. PM4 requested1 is not actual retained-backend attestation. Runtime/schema,
-source/binary correspondence and deployed track interval remain unbound.
+source/binary correspondence are unbound in the core source plan. The concrete
+adapter requires the separate reviewed runtime-only binding; it cannot infer
+a deployed track interval or actual retained PM4 backend from that binding.
 
 Parent caps remain startup720s, configuration120s each, journals120s,
 assessment180s, removal360s and production chat600s. Candidate scheduler
 PID/birth/settings/source readbacks must match before/after collection.
 `launch_attempted` is set before partial installation/start can fail. Removal,
-readiness, exact untrimmed42, strict seven-key idle, all-four active/PID/birth/
+readiness, exact untrimmed42 with finish_reason stop, strict seven-key idle, all-four active/PID/birth/
 boot/benign-dropin/99-absence snapshots, unchanged boot/dropin/source and exact
 owner/cleanup checks are attempted independently inside the lease. A journal
 or removal error cannot skip later restoration gates. Production PIDs may be
@@ -129,15 +133,19 @@ real saved-input pins and immutable stdlib parser/vector functions; synthetic
 records passed through the actual committed trace checker; and mocked outer
 call-order/restoration adapters. Tests use an8-ID vocabulary only for small
 mocked vector cases; production has a fixed154880-ID constant and no CLI
-override. No owned-child/remote cleanup, actual package, sampler transparency,
-state bytes, model behavior or GPU timing is newly qualified by these tests.
-The existing reviewed ownership tests remain source dependencies; concrete
-adapter binding/qualification and root review are required before live use.
+override. The separate `test-adapter.py` exercises actual local owned CPU
+children, cleanup certificates, strict transport and concrete reset/chat
+contracts. `qualify-adapter.py --out FRESH.json` runs all49 checks and verifies
+the existing reviewed runtime-only binding locally without preparing a private
+bundle. Its current receipt is `results/concrete-adapter-cpu-v2.json`; v1 is
+retained as superseded evidence from before the cleanup-ledger closure fixes.
+Synthetic responses and traces do not qualify fleet execution, sampler
+transparency, state bytes, model behavior or GPU timing. Concrete frozen bundle
+binding, independent root review and execution qualification remain required.
 
-Root independently reproduced all 28 CPU tests from the committed source.
-The [root receipt](results/root-source-only-cpu-v1.json) has SHA256
-`01f2998ed27efeeebec38d4dcb44be11c0bc95a33c41b072b2ce49fba2901a26`.
-Source, policy and dependency fields match the original receipt; captured
-unittest-output hashes vary with elapsed times. This is source-core review.
-Concrete transport, ownership/restoration adapters and package bindings remain
-pending, so this core still has no live entrypoint.
+Root independently reproduced all 28 core CPU tests before the concrete
+adapter was added. The [historical root receipt](results/root-source-only-cpu-v1.json)
+has SHA256 `01f2998ed27efeeebec38d4dcb44be11c0bc95a33c41b072b2ce49fba2901a26`.
+Source, policy and dependency fields matched the original receipt; captured
+unittest-output hashes vary with elapsed times. That receipt qualifies the
+core source only and remains separate from concrete adapter qualification.
