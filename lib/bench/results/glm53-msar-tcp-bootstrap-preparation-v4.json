@@ -1,0 +1,86 @@
+{
+  "bootstrap_executable_executed": false,
+  "bootstrap_executable_sha256": "42aa8bea2cc83e1e12650b82526bb38f812e975fc40533edc0bb27f766c1996e",
+  "compile_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-tcp-bootstrap-patched-offline-build-v2/compile-receipt.json",
+    "sha256": "cc9638db75d4548645771731762c9c4562ecb7566878043dd9a337beede1ac8b"
+  },
+  "cpu_receipt": {
+    "groups": 7,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-tcp-bootstrap-v4-cpu-check-v1.json",
+    "sha256": "cffb61252463e2c6c2705757de12a0686a5058c1876d66dbc1193bfa60313b51"
+  },
+  "destructor_source_generated_matches": [
+    {
+      "archive_sha256": "a4a95c4847c13c21f5dfa9212f4e373e463b9fcf87bf9974e0e3dba30628a240",
+      "bytes": 139,
+      "host": "strix-3",
+      "rank": 0,
+      "seq": 51,
+      "sha256": "8b8fc763d6b69886128f0fd8ab9e3a5983490a4aa7b8b66cdb2e8cd4239b99b9",
+      "source_generated_match": true
+    },
+    {
+      "archive_sha256": "ebe1008307516b3322b483bea73fc924542ee61507ab1af8fa8f700534fd7969",
+      "bytes": 139,
+      "host": "strix-4",
+      "rank": 1,
+      "seq": 43,
+      "sha256": "c8a34bcf2fb5d4546b70550198b42b14ccca592e99fc233368e9bf858488fc45",
+      "source_generated_match": true
+    },
+    {
+      "archive_sha256": "1e6ea9af764fc25dbd29275ea98a8db5c139955f3086037d247343594d63ce92",
+      "bytes": 140,
+      "host": "strix-2",
+      "rank": 2,
+      "seq": 111,
+      "sha256": "626c66a23d59b4bfaad4f4da9669ec8750b2bf8521e7b4908a0c9f57a7a17ffb",
+      "source_generated_match": true
+    },
+    {
+      "archive_sha256": "ca3ec9a07965f1d2c774452e8058521dd2775322921fddb8ac6bf6bf4ca9bb01",
+      "bytes": 139,
+      "host": "strix-1",
+      "rank": 3,
+      "seq": 94,
+      "sha256": "925e5d183bda5e6dca930008f672b53df80b78e35f34c61123b337d7db4c297d",
+      "source_generated_match": true
+    }
+  ],
+  "fleet_or_gpu_actions": false,
+  "freezer_sha256": "068c0604b8feb19ab88879801e8adad79fabdcae160c8dc31eb0e591d61a0bb1",
+  "frozen_created": false,
+  "gpu_rdma_correctness": "UNASSESSED",
+  "guardian_identical": true,
+  "historical_unknown_raw_bytes_retrieved": false,
+  "historical_v3_failed_status_preserved": true,
+  "historical_v3_manifest_sha256": "59b0dd8772a5fc4153e196fa2b8ebf837b4765e688810b991090cce12ddfc04c",
+  "lease_opened": false,
+  "library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+  "native_observer_delta": "ONLY_RETRY_FD_NONNEGATIVE_GUARD",
+  "parser_identical": true,
+  "performance": "UNMEASURED",
+  "prospective_manifest_sha256": "5fadeab1718cac37ed95f622afd882714f6fe29b63f96fa167ddf1f0de26ceae",
+  "schema": "GLM53_MSAR_TCP_BOOTSTRAP_PREPARATION_V4",
+  "source_pins": {
+    "README.md": "42bf39918f21294d199378721be0ff2efbf42507d2ff7e51c64b05fd11d57d9d",
+    "baseline.hip.cpp": "fbfc86e322dd0c2a09b3ae7ed56ddea7af93b6ff2fb815ec9869788fe288fb09",
+    "bootstrap-parent-v4.py": "054b08a999bff3664d9137d12ebacbe100094cda47e4e8494bbff1e239077f3c",
+    "bootstrap-records.py": "d48d9bc0bbb8c709b04dd43a06b02f7601da040878d04ff3d2e71fa0f98b72e0",
+    "bootstrap-supervisor-v4.py": "49af04dfa53ac500b72ab06874717e69a7fbba739bbc7407599f6e076f81448a",
+    "build-bootstrap-local.py": "2a57dfe074ffc77007f92307887f238e389f1eef20014d39ca9a89282b3fc794",
+    "build-local.py": "deac7874d42761c41712a4d01293042a18db73cdfeadd42b950bb8e9ca0e68a9",
+    "freeze-local.py": "068c0604b8feb19ab88879801e8adad79fabdcae160c8dc31eb0e591d61a0bb1",
+    "interposer-cpu.cpp.in": "1c37f62c86b3cc29166fa00507fddefa57dc58a69e05d75f470cf5f892023700",
+    "library-profile.json": "37757641175b68bcb13f811634213063d717d52990b8eb50a8c39fa7c9a0d1f9",
+    "one-shot.hip.cpp": "738c8ea2db16ecb8ecb74b4062f23c7e6661667c714f16156e63da2586d193a0",
+    "paired-native.hip.cpp": "c5ebe53c01d3e5de60b0e6e04a433d604c9499f9a088f011787298b1ff406ff1",
+    "records.py": "2f763f13e51b6f70aaea6266dfd7229d5d0247d325bc2524714ead78aaa31836",
+    "remote-guardian.py": "c02f9b4934152abdf4a6fc07044653cb47c500df0e6d902778fc3b2c09691e58",
+    "tcp-bootstrap.cpp": "227cb1fd0c298097cf191a427d44f9e45f4c30d029007603ad1cc075805d2896",
+    "test-cpu.py": "8a20011142cc0ce12e728b78de4f5d4d53ff800ab53a16b807809d9ea520886d"
+  },
+  "status": "PASS_LOCAL_PREPARATION_ONLY",
+  "supervisor_sha256": "49af04dfa53ac500b72ab06874717e69a7fbba739bbc7407599f6e076f81448a"
+}
