@@ -369,6 +369,14 @@ let
         observerPatchName = "producer.patch";
         observerTestName = "test-producer.py";
       };
+      sglang-glm53-phase-observer-rocm = prev.callPackage ../pkgs/sglang/glm53/observer.nix {
+        pythonPackages = final.${therockPythonConfig.packagesAttr};
+        inherit (final) sglang-glm53-rocm;
+        observerName = "phase-clock";
+        observerDirectory = ../lib/bench/experiments/glm53-phase-clock-cohorts-v3;
+        observerPatchName = "phase-clock.patch";
+        observerTestName = "test_cohorts.py";
+      };
       sglang-v41-rocm = prev.callPackage ../pkgs/sglang/v41 {
         pythonPackages = final.${therockPythonConfig.packagesAttr};
         rocmSdk = final."therock-rocm-${suffix}";
@@ -412,6 +420,9 @@ let
         };
         glm53-moe-observer-serve = final.glm53-serve.override {
           sglang-glm53-rocm = final.sglang-glm53-moe-observer-rocm;
+        };
+        glm53-phase-observer-serve = final.glm53-serve.override {
+          sglang-glm53-rocm = final.sglang-glm53-phase-observer-rocm;
         };
       }
     )
