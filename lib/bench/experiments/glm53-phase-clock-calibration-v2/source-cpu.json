@@ -1,0 +1,55 @@
+{
+  "CPU_command": [
+    "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "-B",
+    "lib/bench/experiments/glm53-phase-clock-calibration-v2/test_source.py"
+  ],
+  "CPU_elapsed_seconds": 0.1,
+  "CPU_status": "PASS",
+  "CPU_test_groups": 9,
+  "GPU_initialized": false,
+  "PM4_retention": "UNASSESSED",
+  "clock_policy": {
+    "containment_RTC_ticks": 2,
+    "containment_floor_us": 1.0,
+    "interpretation": "EMPIRICAL_GUARD_NOT_PHYSICAL_CLOCK_PRECISION_PROOF",
+    "ratio_max": 1.05,
+    "ratio_min": 0.8,
+    "ratio_min_marker_nodes": 512
+  },
+  "files": {
+    "README.md": "1ce6d163d79baf58d350451e4e36f296f562479df83bc8309178e3b1fbada61d",
+    "component.py": "e77a00c36fd578bde9025bd89e4679e9998cfb8eac86898f7c851537890ff776",
+    "parent-arm.py": "35500cdf62a2e6003c4ec52d84cf827feacd00d6993d91ff751a365340deaf79",
+    "remote-guardian.py": "f5405654e04928827b035ff6f1e0680b25f58918af6a495b0ea108a477b4ab21",
+    "test_source.py": "c67bf8983ac53d1b492ba1fd5265d539e191389606627ef6ef40e4e84dbbdbe3"
+  },
+  "fleet_actions": false,
+  "frozen": false,
+  "guardian_byte_identical": true,
+  "lease_acquired": false,
+  "library_loaded": false,
+  "model_quality": "UNASSESSED",
+  "native_ELF_sha256": "8aa9d28ce32b0d764512ec0db8ca7ef60f7b7b00b895ebcb719b095b11347d55",
+  "native_run": false,
+  "new_controls": [
+    "actual Timer.submit rejects khz 1000x high and low and retains raw ratio",
+    "containment and two-sided ratio boundaries",
+    "actual Timer capture payload bracket for counts0/2/128/512/2048/4096",
+    "durable incremental topology and fixed capture stage on later mocked instantiate failure"
+  ],
+  "offline_compiler_receipt_sha256": "832abc3dbc8ae309e2d903fc54064f450addf61c1b5644a374d079c953c11426",
+  "parent_delta_only_bundle_path_and_schema": true,
+  "physical_clock_precision": "UNASSESSED",
+  "prepared": false,
+  "preserved_v1_commit": "68efddf61f2b740bcddfa979dd62ae9709d8fcff",
+  "prospective_bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-calibration-fixture-v2",
+  "required_empirical_coverage": {
+    "backpressure_two_sided_ratio_chains": 4,
+    "timed_enabled_chains": 80,
+    "timed_two_sided_ratio_chains": 48
+  },
+  "schema": "GLM53_PHASE_CLOCK_CALIBRATION_SOURCE_CPU_V2",
+  "status": "PASS_SOURCE_CPU_NATIVE_UNEXECUTED",
+  "v1_tree_byte_identical_to_commit": true
+}
