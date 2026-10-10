@@ -1,0 +1,82 @@
+{
+  "schema": "GLM53_BF16_LAYOUT_PREFILL_FROZEN_CPU_V1",
+  "status": "FROZEN_CPU_PASS_GPU_NOT_RUN",
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/bf16-layout-prefill-fixture-v1",
+  "manifest_sha256": "8ec61f65fb64ddae790294cbd5aae157d671a3505b3ee214fb734fc9ad1baf48",
+  "helper_sha256": "4636b3e38dcb34aa44cc46fd70b7170b0f9c215022d40bd417fae05c0d6a4cc4",
+  "plan_sha256": "b3d167d174a3803657fc134f64b9888bfcb9cf53dd2f6ffc2d0fcf40640a859d",
+  "parent_sha256": "09d693ac44cc1138f133b1c6b9b0be7b8dd11e5a3d5b79f890a64a4e46225292",
+  "supervisor_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/bf16-layout-prefill-supervisor-v1.py",
+  "supervisor_sha256": "f6eb35857c6865199263474a48b843456b998146d79e365bdc775f253c270aac",
+  "test_sha256": "1756b56f1c587a94f7727e912d8f019d75abe043f2d874c47784e053093b7222",
+  "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "node": "strix-3",
+  "files": {
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+    "cpu.json": "46108cfa7c5bd840847aa6dae5b49d57e1d2f636ea8980028f3f2e02770c21e2",
+    "graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "graph-v1-plan.json": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "parent-arm.py": "09d693ac44cc1138f133b1c6b9b0be7b8dd11e5a3d5b79f890a64a4e46225292",
+    "plan.json": "b3d167d174a3803657fc134f64b9888bfcb9cf53dd2f6ffc2d0fcf40640a859d",
+    "remote-guardian.py": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549",
+    "remote-helper.py": "4636b3e38dcb34aa44cc46fd70b7170b0f9c215022d40bd417fae05c0d6a4cc4"
+  },
+  "prior_bundle_manifest_sha256": "7dc05dac6b787aa7d6cdb7b4242c4a3635ed8a84ddbc5e12e126d00a8f695e2e",
+  "prior_supervisor_sha256": "40d8cc867e016d6a4879f27e65f81a5e4d5b7e7c0a1e1870ae3e11e737b1894b",
+  "support_sha256": "d6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95",
+  "identical_dependency_and_guardian_files": [
+    "baseline.py",
+    "candidate.py",
+    "graph-v1-helper.py",
+    "graph-v1-plan.json",
+    "native-v5-helper.py",
+    "native-v5-plan.json",
+    "remote-guardian.py"
+  ],
+  "parent_only_changed_function": [
+    "verify_manifest"
+  ],
+  "supervisor_only_changed_function": [
+    "validate_report"
+  ],
+  "supervisor_run_and_ownership_body_unchanged": true,
+  "parent_lifetime_health_and_ownership_bodies_unchanged": true,
+  "local_CPU_commands": [
+    "python3 -B lib/bench/glm53-bf16-layout-prefill-supervisor.py",
+    "python3 -B lib/bench/test-glm53-bf16-layout-prefill-supervisor.py"
+  ],
+  "focused_CPU_refusals": [
+    "incomplete_native",
+    "duplicate_native",
+    "missing_output_comparisons",
+    "empty_reference_metrics",
+    "missing_changed_input",
+    "partial_call_capture",
+    "missing_timing_group",
+    "nonfinite_timing",
+    "boolean_timing",
+    "memory_at_limit",
+    "quality_claim",
+    "unsupported_capture"
+  ],
+  "CPU_checks_passed": true,
+  "local_plan_only": true,
+  "native_cases": 12,
+  "timing_groups": 16,
+  "graph_shapes": 4,
+  "rows": [
+    32,
+    128,
+    512,
+    1024
+  ],
+  "GPU_initialized": false,
+  "GPU_run": false,
+  "lease_or_child_opened": false,
+  "fleet_staging": false,
+  "model_quality": "UNASSESSED",
+  "physical_roofline": "UNASSESSED"
+}
