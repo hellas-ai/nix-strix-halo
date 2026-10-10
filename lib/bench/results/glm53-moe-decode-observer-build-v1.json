@@ -1,0 +1,129 @@
+{
+  "actual_build_exit": 0,
+  "actual_build_tool_session_id": 90843,
+  "actual_reader_CPU_exit": 0,
+  "actual_reader_CPU_tool_session_id": 79644,
+  "build_log": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v1/build.log",
+    "sha256": "cffcb21c52887fe5de278969d7132ab89d6f914688556f276a4d0986d8d5361e"
+  },
+  "build_outputs": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v1/build-outputs.json",
+    "sha256": "31451f0c6953a93e820cf86a9082f43c6fd22b601997ac2a3be09b39e18c55bf"
+  },
+  "build_source_commit": "aa3e642c3d3f826de640255ee377404f60f4ff4d",
+  "build_source_note": "Clean committed Nix/observer inputs at launch; source-only staging adapter added afterward does not enter either derivation",
+  "capture_enabled_by_default": false,
+  "fleet_staging_or_activation_performed": false,
+  "installed_producer_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v1/installed-producer-cpu.json",
+    "sha256": "9bae083798a622e726410d99cc1e7e10d2ec563271e9dc7539072503fa97e972"
+  },
+  "installed_saved_reader_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v1/installed-reader-cpu.json",
+    "sha256": "0da7c09f7802041c63ac628780f24ca201fb9a0571f11c8bcd88a4411fec3bb0"
+  },
+  "launcher": "/nix/store/vibfqh6226242gcipjqr2jqzqn81xc39-glm53-serve",
+  "launcher_derivation": {
+    "path": "/nix/store/a7k409icbli69d95363zk3kdlrr7p5m6-glm53-serve.drv",
+    "sha256": "726c5a4f7c4f4ef834c81471657ed44f8fed7108221c12c7cbb7571abd0ef2ec"
+  },
+  "launcher_script": {
+    "path": "/nix/store/vibfqh6226242gcipjqr2jqzqn81xc39-glm53-serve/bin/glm53-serve",
+    "sha256": "6bc69c395d07c97f63300f61c4489cd925963ee078acf60a50bb907485375dbd"
+  },
+  "model_equivalence": "UNASSESSED",
+  "native_msar": {
+    "path": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/libdsv41_msar.so",
+    "sha256": "953a81e611cb1c59fca1465ff6dde48015b6f1d841feb01fdce2ec9ddce25372"
+  },
+  "native_msar_ELF_identical_to_baseline": false,
+  "native_msar_source": {
+    "path": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/dsv41_msar.hip.cpp",
+    "sha256": "fbfc86e322dd0c2a09b3ae7ed56ddea7af93b6ff2fb815ec9869788fe288fb09"
+  },
+  "native_msar_source_identical_to_baseline": true,
+  "observer_definition": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/pkgs/sglang/glm53/observer.nix",
+    "sha256": "f66e91343b12dda10b7836bb5682f8152cbd5fe65a36ac32594699bb6701cf22"
+  },
+  "patch": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-operands-v2/producer.patch",
+    "sha256": "408da61cd0465c825d0171c3df03254a2663ab6710bbb5a34c14175474da5e1c"
+  },
+  "performance_or_physical_DRAM_roofline_claim": "NONE",
+  "previous_failed_build": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-decode-observer-build-failed-v1.json",
+    "sha256": "ae1a5046b029bd48ed93bb38da4d8955c09d039cd155b19ab70e285cdf62a899"
+  },
+  "request_fixture": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-requests-v1/data/requests.json",
+    "sha256": "bee754a4e36d232c985f7f406515e2d3ead465029da3f5a931daa93f0e0bc8b9"
+  },
+  "runtime": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "runtime_derivation": {
+    "path": "/nix/store/0ndlgzkrdnxfx0sg0z44rwc02rvprg4m-sglang-rocm-gfx1151-moe-operands-0.5.20.drv",
+    "sha256": "c68ef356646173d9ee5dfee36f9d94bbea6954632dc59a0daa48e2893858b40d"
+  },
+  "runtime_plan_template": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-operands-v2/runtime-plan-unbound.json",
+    "sha256": "933599f4ed9ba4d17fbb7dc2ab20ec1e0c51719461f7e6e30e9f6e52f7959d23"
+  },
+  "schema": "GLM53_MOE_DECODE_OBSERVER_BUILD_V1",
+  "source_correspondence": {
+    "added": [
+      "srt/managers/glm53_moe_decode_operands.py"
+    ],
+    "baseline": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+    "baseline_files": 3739,
+    "changed": {
+      "kernels/ops/moe/fused_moe_triton_kernels.py": {
+        "baseline": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+        "observer": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f"
+      },
+      "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": {
+        "baseline": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f",
+        "observer": "6ec5374d76b0c0a60767c9cc57695ba91d8039c7e5a579da4d9476b8a9c28b8c"
+      },
+      "srt/model_executor/forward_batch_info.py": {
+        "baseline": "94165d7ee974180efc2a845e9847b8387fcb1c017564c54403fee58de6b1bc53",
+        "observer": "931883a01b778f15ceacab1a5f453308c49a2f9f5bc8336ae2b47081b92468a8"
+      },
+      "srt/models/glm5_next.py": {
+        "baseline": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8",
+        "observer": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce"
+      }
+    },
+    "deleted": [],
+    "installed_source_pins": {
+      "kernels/ops/attention/clamp_position.py": "c81d677bade616ca54dcddd52a07f6dd45ffc92fe693af33503f9169b8c65aa9",
+      "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+      "kernels/ops/moe/glm53_moe_grouped.py": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+      "kernels/ops/quantization/fp8_kernel.py": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+      "kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6",
+      "srt/distributed/parallel_state_wrapper.py": "910ac5af01eb34f2c2a5abf4699f5a40f637989d727bb3beb657e68e7ed72e8b",
+      "srt/environ.py": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8",
+      "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+      "srt/layers/moe/moe_runner/triton.py": "84f917798fe0fe9ac62351bb3c39858cd03834bda00d86aca294a6845afaac9c",
+      "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "6ec5374d76b0c0a60767c9cc57695ba91d8039c7e5a579da4d9476b8a9c28b8c",
+      "srt/layers/moe/token_dispatcher/base.py": "c9d4b8cd405f611507b22a372412079c9926b98d095e7a9eda71c29d350270c6",
+      "srt/layers/moe/token_dispatcher/standard.py": "07337519edb2dc17460a84c712e90b5be758af3c1cef7eab1797fa0d75bf8d42",
+      "srt/layers/moe/topk.py": "31927149260fb559d204dd3c4a61a45414d29d577a733bdab0ef25a7921c8b59",
+      "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+      "srt/managers/glm53_layer_input_capture.py": "f98d904d52ac8bed222bba6f865739e558c18a52917a920d78e17ba99eb82749",
+      "srt/managers/glm53_moe_decode_operands.py": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+      "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+      "srt/model_executor/forward_batch_info.py": "931883a01b778f15ceacab1a5f453308c49a2f9f5bc8336ae2b47081b92468a8",
+      "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+      "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+      "srt/models/glm5_next.py": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce",
+      "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+    },
+    "observer": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang",
+    "observer_files": 3740,
+    "schema": "GLM53_MOE_OBSERVER_INSTALLED_PYTHON_INVENTORY_V1",
+    "source_pin_count": 22,
+    "status": "PASS_EXACT_OBSERVER_SOURCE_DIFF"
+  },
+  "status": "PASS_CPU_PACKAGE_BUILD_AND_SOURCE_PINS"
+}

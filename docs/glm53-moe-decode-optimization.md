@@ -1,0 +1,32 @@
+The route-axis gate/up experiment needs actual eager C1/C4 operands at OMP
+context depths before any component speedup can qualify for a model trial.
+The observer retains BF16 inputs, quantized FP8 inputs/scales and unchanged
+gate/up outputs at layers3/24/44, plus route/dispatch data at all42 MoE layers.
+Four selected decode steps in each of four cohorts must complete on all ranks.
+The exact request fixture preserves a14.5K or115K main with three approximately
+8K review peers, ordinary temperature1/top-p.95 and independent request IDs.
+Observation uses blocking transfers and provides no serving performance result.
+
+Explicit Nix observer packages now build successfully (session90843, exit0).
+The actual receipt is `lib/bench/results/glm53-moe-decode-observer-build-v1.json`,
+SHA `1ab05cf6132bbc8a7e4a80d20b4048703f58194a2de62f7a529be4d111846f20`.
+Seven installed producer groups passed in the Nix sandbox. The installed
+saved-reader check also passed (session79644, exit0), including complete
+four-rank CPU writer fixtures and25 corruption controls. Full source inventory
+comparison finds exactly four hook insertions and one new observer among
+3739 baseline Python files; all22 planned installed source pins match.
+Native MSAR C++ is unchanged but its rebuilt ELF differs. Model numerical
+equivalence remains unassessed. The failed first build's missing companion-file
+error and terminal exit1 are preserved separately; the directory packaging fix
+does not weaken a source or installed qualification check.
+
+The runtime is `/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20`
+and launcher `/nix/store/vibfqh6226242gcipjqr2jqzqn81xc39-glm53-serve`.
+The fresh staging controller uses the reviewed owned lifecycle and26 exact
+remote file pins. Staging has no serving mutation or GPU initialization. Live
+collection still requires a source-bound root-owned arm, independent scheduler
+PID/birth/boot identities, complete reader coverage and healthy restoration.
+Checkpoint reconstruction must reproduce captured baseline C bit for bit
+before timing the route-axis candidate. Balanced component trials and model
+quality/OMP throughput checks remain prerequisites for promotion. Physical
+DRAM traffic and the hardware roofline remain unqualified.
