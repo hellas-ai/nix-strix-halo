@@ -1,0 +1,165 @@
+{
+  "GEMM_or_native_numerics_executed": false,
+  "GPU_initialized": false,
+  "Torch_or_Triton_imported": false,
+  "bounds": {
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "max_allocated_bytes_exclusive": 1073741824,
+    "max_reserved_bytes_exclusive": 1073741824,
+    "parent_seconds": 660
+  },
+  "bundle_prepared_or_frozen": false,
+  "focused_test_groups": 9,
+  "inherited_source_correspondence": {
+    "parent-arm.py": {
+      "adapted_function_names": [
+        "main",
+        "stage_manifest",
+        "verify_manifest"
+      ],
+      "original_path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/bf16-layout/parent-arm.py",
+      "original_sha256": "1bff32a335e49ab5e56669c35df5b608fe8bf736213d3976b1f1c5be6ee18622",
+      "source_sha256": "0a79072cff7e2dff5ed7ff4a01af95e1f8a97e3037a40f5f92df061f73f2e899",
+      "unchanged_function_and_class_count": 12,
+      "unchanged_function_and_class_names": [
+        "BoundedLog",
+        "BoundedWriter",
+        "atom",
+        "chat42",
+        "idle",
+        "local_ownership",
+        "lock_attested",
+        "run",
+        "run_owned",
+        "sha",
+        "snapshot",
+        "wait_idle"
+      ]
+    },
+    "projection.py": {
+      "adapted_function_names": [
+        "native_cases"
+      ],
+      "original_path": "/mnt/Home/src/nix-strix-halo-glm53-vk/lib/bench/experiments/bf16-projection-placement-v1/component.py",
+      "original_sha256": "ad6b0879b7eb583bb915b22f11da9e6657bd0c05ff65af106a7457982a28cdcb",
+      "source_sha256": "3fcf1e418a213d3b5f4aef94f446cb5a9eb0a0626698c6c3c348a38ffbe9cff5",
+      "unchanged_function_and_class_count": 9,
+      "unchanged_function_and_class_names": [
+        "bounded_memory",
+        "checked",
+        "input_bytes",
+        "main",
+        "raw_compare",
+        "segment_bytes",
+        "sha",
+        "snapshot",
+        "source_cpu"
+      ]
+    },
+    "remote-guardian.py": {
+      "adapted_function_names": [
+        "main"
+      ],
+      "original_path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/bf16-layout/remote-guardian.py",
+      "original_sha256": "aafb91568ee50c9eeb85e084f64187c595a4c6b02353b526c75d13ec30c7f549",
+      "source_sha256": "e2142cbf3e4e268f9f324f33c4a8205920d8ae9856ad3bd5f464d644c4654a2b",
+      "unchanged_function_and_class_count": 9,
+      "unchanged_function_and_class_names": [
+        "atom",
+        "cleanup",
+        "enable_subreaper",
+        "guard",
+        "launch",
+        "process",
+        "scan",
+        "signal_exact",
+        "stop_owned"
+      ]
+    },
+    "supervisor.py": {
+      "adapted_function_names": [
+        "plan",
+        "validate_report"
+      ],
+      "original_path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-bf16-layout-supervisor.py",
+      "original_sha256": "40d8cc867e016d6a4879f27e65f81a5e4d5b7e7c0a1e1870ae3e11e737b1894b",
+      "source_sha256": "2e2cce4974cf0c35b09cfc4ba9d53609502fe859b790dce607763dff023f35db",
+      "unchanged_function_and_class_count": 2,
+      "unchanged_function_and_class_names": [
+        "helper",
+        "run"
+      ]
+    }
+  },
+  "lease_acquired": false,
+  "model_quality": "UNASSESSED",
+  "native_library_loaded": false,
+  "network_or_fleet_action": false,
+  "outer_bounds_seconds": {
+    "parent": 2100,
+    "runtime_copy": 720
+  },
+  "passed_test_names": [
+    "test_actual_cpu_provider_binding_verifier_and_refusals",
+    "test_actual_producer_outer_contract_retains_differences",
+    "test_actual_unbound_entrypoints_before_io_or_children",
+    "test_exclusive_bounded_row_writer_and_segment_hashes",
+    "test_existing_output_and_protected_paths_refused",
+    "test_first_snapshot_checkpoint_survives_later_memory_failure",
+    "test_projection_delta_restores_original_ast",
+    "test_provider_source_and_dependency_pins_without_imports",
+    "test_unchanged_lifecycle_and_provider_files"
+  ],
+  "physical_roofline": "UNASSESSED",
+  "projection_cause": "UNASSIGNED",
+  "protocol_scope": {
+    "GEMM_executed": false,
+    "TP_shards_serial": 4,
+    "actual_projection_call_body_executed_with_cpu_byte_tensor_stubs": true,
+    "deliberate_output_differences_retained": true,
+    "injected_post_snapshot_memory_failure_preserves_partial_metadata": true,
+    "numerical_calls": 32,
+    "raw_and_metadata_saved_before_next_call_or_memory_check": true,
+    "raw_bytes": 615936,
+    "selected_rows": 48,
+    "shape_comparisons": 16
+  },
+  "provider_scope": "Prior observed module resolution plus current wrapper/file hashes. New process/image verification still required; no model-loaded weight or BLAS solution attestation.",
+  "python": {
+    "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+    "sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+  },
+  "schema": "GLM53_BF16_PROJECTION_PLACEMENT_OWNED_SOURCE_CPU_V1",
+  "source_inventory": {
+    "README.md": "ba063a76279be9a86de276231b5834f8237126d84fe2e07933b95d9be462646a",
+    "bf16-reference.py": "845fc61b2aa1c6b89daaece718540de70496f33981c21cf9e907fc33d7f1f774",
+    "data/input-row-bf16.bin": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "parent-arm.py": "0a79072cff7e2dff5ed7ff4a01af95e1f8a97e3037a40f5f92df061f73f2e899",
+    "plan-unbound.json": "bbd684ddbec7d9a02a04be3283fc4d5679a4c43848c9e76c7e6ce444c7e99643",
+    "projection-cpu.json": "978153be8d777898f8192b2bfd3847ab5894b1030f8fe0f15067c40c65697175",
+    "projection.py": "3fcf1e418a213d3b5f4aef94f446cb5a9eb0a0626698c6c3c348a38ffbe9cff5",
+    "provenance.json": "e6083db95576900071294c8de4f04baabc2271f478fb7c6793b0afb9a3a36b8e",
+    "provider-evidence.json": "eab1625f33e11f4edf55825b21f6c7346e97509c4293877ff76889feb2cb70e0",
+    "remote-guardian.py": "e2142cbf3e4e268f9f324f33c4a8205920d8ae9856ad3bd5f464d644c4654a2b",
+    "remote-helper.py": "1d596bb0f40adab3751a1ddd2b1a7e333a7506cf10861fa452e17819e8654c63",
+    "supervisor.py": "2e2cce4974cf0c35b09cfc4ba9d53609502fe859b790dce607763dff023f35db",
+    "test-adaptation.py": "93e7d51469a9ada6cbed46dafa738373a6c24c4ecd2a90fdd5eea7c7747e6014"
+  },
+  "source_tensor_payload_bytes": 77758464,
+  "status": "SOURCE_ONLY_DEFAULT_UNBOUND_CPU_PROTOCOL_PASS",
+  "test_command": [
+    "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+    "-B",
+    "lib/bench/experiments/bf16-projection-placement-owned-v1/test-adaptation.py"
+  ],
+  "unbound": {
+    "HIP_library": null,
+    "native_environment": null,
+    "parent_sha256": null,
+    "private_bundle_and_manifest": null,
+    "runtime": null,
+    "supervisor_lane": null
+  }
+}
