@@ -368,7 +368,7 @@ print(json.dumps(dict(source_pins_match=True,runtime=CONFIG['runtime'],hostname=
     def collect_filtered_trace_records(self, seconds):
         result = self.out / 'trace-stage-result.json'
         extra = ('--boots-json', json.dumps(self.boots, sort_keys=True), '--configuration-file',
-                 str(next(sorted(self.out.glob('configuration-stage-*.json'), reverse=True))))
+                 str(next(iter(sorted(self.out.glob('configuration-stage-*.json'), reverse=True)))))
         self._worker('trace', seconds, result, extra)
         return {rank: [json.loads(x) for x in (self.out / 'traces' / f'rank{rank}.jsonl').read_text().splitlines()] for rank in range(4)}
 

@@ -1,0 +1,36 @@
+{
+  "derivative": {
+    "base_manifest_sha256": "14409b4f95a1c864363da0081182119012c1f7ee422034e3fd616a9a5483ef70",
+    "changed_files": [
+      "guards/glm_arm.sh",
+      "src/transport.py"
+    ],
+    "listed_files": 53,
+    "live_actions": false,
+    "manifest_sha256": "b0ce72ef1ef724a83a14139b002edb429d9d837ab9c6eb07eadb37e26a6a5044",
+    "out": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v5",
+    "plan_sha256": "839714402ef0db59c9118144591594855575047b3dd37edefa8ede187f818abe",
+    "status": "SOURCE_DERIVATIVE_READY",
+    "transport_sha256": "1234dbb79a8937d68be1bb30bec35a305bd19416ca37cce778b9e9247c85c2d3"
+  },
+  "exact_64_hex_literals_preserved_except_explicit_pins": true,
+  "files": {
+    "lib/bench/glm53-fp8-route-transpose-t2-after-b5-supervisor.py": "4248184a4ac39ac3ef254f9fec1a3502b94ff4c107290f41309ac7be382c4936",
+    "lib/bench/glm53-serial-prefix-control/prepare-derivative-v5.py": "c0a7b25b70ea9f778e72f9514d1ca3caec591ad28e16c8f1f6ddf22fb486aa96",
+    "lib/bench/glm53-serial-prefix-control/transport.py": "1234dbb79a8937d68be1bb30bec35a305bd19416ca37cce778b9e9247c85c2d3",
+    "lib/bench/glm53-serial-prefix-v5-supervisor.py": "0fa080c7e695a94a76b61c7455d39888acb2be9ac2620026b5073905adb65d0c"
+  },
+  "freeze_performed": false,
+  "live_actions": false,
+  "new_T2_scope": "Reviewed T2 supervisor with B5 completed-result/support bindings and fresh after-b5 label; unchanged frozen component fixture and execution.",
+  "new_supervisor_scope": "Reviewed B4 supervisor with B5 path/hash/receipt labels; same recovery, Owned, completion, restoration, numerical and geometry gates.",
+  "prior_B4": {
+    "parent_result_sha256": "8193908d82c82ebde632df3a17fb1c0faf34226da98ae165b44a5b51959e2778",
+    "preserved": true,
+    "status": "INVALID_SERIAL_CONTROL"
+  },
+  "schema": "GLM53_SERIAL_PREFIX_B5_DERIVATIVE_SOURCE_V1",
+  "source_only": true,
+  "status": "COMPILE_AND_LOCAL_DERIVATIVE_PLAN_PASS",
+  "supersedes_unsafe_local_supervisor_copy_commit": "676ab5a8"
+}
