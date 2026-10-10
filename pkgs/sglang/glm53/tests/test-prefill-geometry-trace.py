@@ -17,6 +17,10 @@ import tempfile
 from types import SimpleNamespace as N
 from unittest.mock import patch
 
+# Set visibility before importing the ROCm-enabled torch package. Qualification
+# must fail if a tested method tries to initialize or select any GPU.
+for variable in ("ROCP_TOOL_LIBRARIES", "HIP_VISIBLE_DEVICES", "ROCR_VISIBLE_DEVICES", "CUDA_VISIBLE_DEVICES"):
+    os.environ[variable] = ""
 import torch
 
 sys.dont_write_bytecode = True
@@ -26,6 +30,39 @@ UNCHANGED_SOURCE_SHA256 = {
     'srt/sampling/glm53_forced_decode_reference.py': 'd7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5',
     'srt/sampling/sampling_batch_info.py': '0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d',
 }
+
+
+@contextlib.contextmanager
+def cpu_only():
+    assert not torch.cuda.is_initialized()
+    calls = []
+
+    def forbidden(*args, **kwargs):
+        calls.append(True)
+        raise AssertionError("GPU initialization/selection is forbidden in CPU qualification")
+
+    with contextlib.ExitStack() as stack:
+        for name in ("init", "_lazy_init", "set_device", "device", "device_of", "_exchange_device", "_maybe_exchange_device", "Stream", "Event"):
+            if hasattr(torch.cuda, name):
+                stack.enter_context(patch.object(torch.cuda, name, forbidden))
+        stack.enter_context(patch.object(torch, "set_default_device", forbidden))
+        # Verify the guards themselves, then require the actual checks to make
+        # zero forbidden calls, even if source code catches their exceptions.
+        for operation in (torch.cuda.init, lambda: torch.cuda.set_device(0), lambda: torch.cuda.device(0),
+                          lambda: torch.set_default_device("cuda"), lambda: torch.empty(1, device="cuda")):
+            fails(operation)
+        assert len(calls) == 5
+        calls.clear()
+        yield
+        assert not calls and not torch.cuda.is_initialized()
+
+
+def repository_checker():
+    for ancestor in Path(__file__).resolve().parents:
+        candidate = ancestor / "lib/bench/glm53-prefill-geometry-trace-check.py"
+        if candidate.is_file():
+            return candidate
+    raise ValueError("Standalone execution requires --checker with the immutable checker path")
 
 
 def load(path, name):
@@ -376,8 +413,8 @@ def actual_rank_flow(source, trace):
     fails(lambda:trace.guard_scheduler(owner,b))
 
 
-def journal_loss_checks(records):
-    checker=load(Path(__file__).parents[4]/"lib/bench/glm53-prefill-geometry-trace-check.py", "geometry_actual_inventory_check")
+def journal_loss_checks(records, checker_path):
+    checker=load(checker_path, "geometry_actual_inventory_check")
     data=[json.loads(line.split("GLM53_PREFILL_GEOMETRY ",1)[1]) for line in records]
     rids=["glm53-serial-prefix-control-v1-scores-NORMAL-warm-0", "glm53-serial-prefix-control-v1-scores-NORMAL-measure-1"]
     receipt=checker.validate(data, rids, 0)
@@ -445,7 +482,7 @@ def actual_cache_methods(source, trace):
     assert trace.request_sha(r2) in trace.ledger.finished and not trace.ledger.pending
 
 
-def qualify(source, baseline):
+def qualify(source, baseline, checker_path):
     with patch.dict(os.environ, {"SGLANG_GLM53_PREFILL_GEOMETRY_TRACE":"1"}):
         trace=load(source/"srt/managers/glm53_prefill_geometry_trace.py", "actual_prefill_geometry")
     # Disabled/ordinary paths never inspect model, request, logits or device fields.
@@ -459,7 +496,7 @@ def qualify(source, baseline):
     actual_source_order(source)
     for rank in range(4):actual_worker_preservation(source, trace,rank)
     actual_rank_flow(source,trace)
-    journal_loss_checks(records)
+    journal_loss_checks(records, checker_path)
     actual_cache_methods(source, trace)
     unchanged=("srt/layers/sampler.py", "srt/sampling/glm53_forced_decode_reference.py", "srt/sampling/sampling_batch_info.py")
     assert all((source/name).read_bytes() == (baseline/name).read_bytes() for name in unchanged)
@@ -474,6 +511,7 @@ def qualify(source, baseline):
         "srt/mem_cache/memory_pool.py", "srt/distributed/parallel_state.py",
         "srt/managers/scheduler_components/request_receiver.py", *unchanged)
     return {"status":"PASS_CPU_PREFILL_GEOMETRY_TRACE", "baseline":str(baseline),
+        "checker_sha256":hashlib.sha256(checker_path.read_bytes()).hexdigest(),
         "trace_sha256":hashlib.sha256((source/"srt/managers/glm53_prefill_geometry_trace.py").read_bytes()).hexdigest(),
         "source_sha256":{name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in source_files},
         "unchanged_sampler_and_reference":list(unchanged),
@@ -483,14 +521,17 @@ def qualify(source, baseline):
             "actual worker and ModelRunner enabled/disabled tokens/logits/RNG identical", "missing/dropped/duplicate journal records and wrong rank fail closed",
             "actual static pool identity properties and cache match/unfinished/finished methods",
             "actual PP1 singleton groups and worker execution on all four TP ranks; unsupported scheduler modes refuse"],
-        "lifecycle_records_tested":len(records), "gpu_qualified":False, "state_contents_attested":False}
+        "lifecycle_records_tested":len(records), "gpu_initialization_and_selection_forbidden":True,
+        "gpu_qualified":False, "state_contents_attested":False}
 
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--source",type=Path,required=True)
     p.add_argument("--baseline-source",type=Path)
+    p.add_argument("--checker",type=Path,help="Immutable checker input; defaults to the repository checker for local review")
     p.add_argument("--patch",type=Path,default=Path(__file__).parents[1]/"patches/0063-glm53-prefill-geometry-trace.patch")
     args=p.parse_args();baseline=(args.baseline_source or args.source).resolve()
+    checker_path=(args.checker or repository_checker()).resolve()
     with tempfile.TemporaryDirectory(prefix="glm53-0063-cpu-") as scratch:
         source=args.source.resolve()
         if not (source/"srt/managers/glm53_prefill_geometry_trace.py").exists():
@@ -506,7 +547,9 @@ def main():
             subprocess.run(["patch","--batch","--fuzz=0","-p1","-i",str(args.patch.resolve())],cwd=scratch,
                 check=True,stdout=subprocess.DEVNULL)
             source=copied
-        print(json.dumps(qualify(source,baseline),sort_keys=True))
+        with cpu_only():
+            receipt=qualify(source,baseline,checker_path)
+        print(json.dumps(receipt,sort_keys=True))
 
 
 if __name__ == "__main__": main()

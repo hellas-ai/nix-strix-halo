@@ -86,6 +86,7 @@
 #   0053       chunked continuations reuse their request row without consuming new-row admission budget
 #   0060       default-off host metadata diagnoses checkpoint depth and radix key alignment
 #   0061       default-off plain forced-token decode reference preserves raw target logprobs
+#   0063       default-off all-rank prefill geometry and completed checkpoint lifecycle trace
 let
   basePatches =
     let
@@ -143,6 +144,7 @@ let
       ./patches/0053-glm53-chunked-owned-row-admission.patch
       ./patches/0060-glm53-cache-depth-diagnostic.patch
       ./patches/0061-glm53-forced-decode-reference.patch
+      ./patches/0063-glm53-prefill-geometry-trace.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
@@ -176,6 +178,10 @@ base.overrideAttrs (old: {
     ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${./tests/test-forced-decode-reference.py} \
       --source "$out/${sitePackages}/sglang"
+    ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${./tests/test-prefill-geometry-trace.py} \
+      --source "$out/${sitePackages}/sglang" \
+      --checker ${../../../lib/bench/glm53-prefill-geometry-trace-check.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
       "$out/bin/sglang-python" ${./tests/spec-sampling-cpu.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
