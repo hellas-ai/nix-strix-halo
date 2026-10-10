@@ -37,6 +37,8 @@ CHECKS = {'approved_one_rank_reboot_and_ready', 'independent_exact42_stop', 'str
     'final_snapshots', 'final_original_configuration', 'new_rank0_and_stable_peers',
     'post_health_stable_identities', 'all_active_with_benign50', 'final_GPU_client_scope',
     'support_source_unchanged', 'owned_closure'}
+RESTORE_SOURCE = '3d083f50a37d1b5f532fc63bf30ad76db4a0254bd4219e74923960e0eb1e3fa9'
+REBOOT_SOURCE = '953e1d1cfa550d2dc8c2ab9daa36f7eba5525a2ea8cfdb88072691af61ab5b81'
 
 
 def need(value, code):
@@ -71,6 +73,75 @@ def zero(value):
         and value.get('remaining_owned_descendants') == [], 'LOCAL_OWNED_ZERO_REQUIRED')
 
 
+def composite_recovery(args, result_path, holder_path, result, holder, bound, pins):
+    """An authorized reboot failed its deadline; a separate owned restore passed."""
+    checks = {'one_new_rank0_and_stable_peers', 'ready', 'exact42_stop', 'strict_seven_integer_zero_idle',
+        'configuration_boot_and_GPU_client_scope', 'source_unchanged', 'owned_closure'}
+    source = args.recovery_controller_sha256
+    need(source == REBOOT_SOURCE == result['controller_source_sha256']
+        and result['restore_orchestration_source_sha256'] == RESTORE_SOURCE
+        and result['status'] == 'PASS_POST_REBOOT_PRODUCTION_RESTORE' and result['failure'] is None
+        and set(result['checks']) == checks and all(v is True for v in result['checks'].values())
+        and type(result['actual_reboots_this_run']) is int and result['actual_reboots_this_run'] == 0
+        and result['lock_closed_after_cleanup'] is True, 'COMPLETED_POST_REBOOT_RESTORE_REQUIRED')
+    restore_copy = bound(result_path.parent / 'restore-orchestration-source.py')
+    helper = G / 'codex/root-post-reboot-restore-v2.py'; pins[str(helper)] = digest(stable(helper))
+    need(type(restore_copy) is str and digest(restore_copy.encode()) == pins[str(helper)] == RESTORE_SOURCE,
+        'EXACT_RESTORE_JSON_SOURCE_STRING_AND_HELPER')
+    old = Path(result['authorized_reboot_attempt'])
+    need(old == G / 'runs/codex-rank0-approved-continuation-v4-20261010T1255Z', 'EXACT_AUTHORIZED_REBOOT_ATTEMPT')
+    failed = bound(old / 'result.json', result['authorized_reboot_result_sha256'])
+    before = bound(old / 'before.json', result['authorized_reboot_before_sha256'])
+    need(failed['status'] == 'FAIL_SINGLE_RANK0_REBOOT_RECOVERY' and failed['controller_source_sha256'] == source
+        and failed['mode'] == 'execute-approved' and failed['reboot_hosts'] == ['strix-3']
+        and failed['production_health_qualified'] is False, 'HISTORICAL_REBOOT_FAILURE_PRESERVED')
+    for p in (old / 'source.py', result_path.parent / 'source.py', holder_path.parent / 'controller-source.py'):
+        raw = stable(p); need(digest(raw) == source, 'COMPOSITE_CONTROLLER_SOURCE_COPY'); pins[str(p)] = source
+    contexts = list((old / 'contexts').glob('*-reboot.json'))
+    need(len(contexts) == 1 and contexts[0].name == '053-strix-3-reboot.json', 'ONE_AUTHORIZED_REBOOT_CONTEXT')
+    context = bound(contexts[0]); approval = bound(holder_path.parent / 'root-approval-pinned.json', context['approval_sha256'])
+    need(context['host'] == 'strix-3' and context['action'] == 'reboot' and context['source_sha256'] == source
+        and context['approved_reboot_hosts'] == ['strix-3']
+        and context['approval_path'] == str(holder_path.parent / 'root-approval-pinned.json')
+        and approval['schema'] == 'GLM53_RANK0_REBOOT_APPROVAL_V1' and approval['approved'] is True
+        and approval['reboot_hosts'] == ['strix-3'] and approval['controller_source_sha256'] == source,
+        'COMPOSITE_ONE_HOST_APPROVAL_BINDING')
+    need(bound(old / 'approval.json') == approval and bound(result_path.parent / 'before-authorized-reboot.json') == before,
+        'COMPOSITE_ORIGINAL_REBOOT_BINDING')
+    prepared, final = bound(result_path.parent / 'prepared.json'), bound(result_path.parent / 'final.json')
+    need(set(before) == set(prepared) == set(final) == HOSTS, 'COMPOSITE_ALL_FOUR_SNAPSHOTS')
+    for host in HOSTS:
+        need(before[host]['host'] == prepared[host]['host'] == final[host]['host'] == host
+            and BOOT.fullmatch(before[host]['boot']) and BOOT.fullmatch(final[host]['boot'])
+            and final[host]['boot'] == prepared[host]['boot']
+            and (before[host]['boot'] != final[host]['boot']) == (host == 'strix-3')
+            and final[host]['active_state'] == 'active' and final[host]['main'] is not None,
+            'COMPOSITE_NEW_RANK0_STABLE_PEERS_AND_HEALTH')
+    for directory in (old, result_path.parent):
+        cleanup = bound(directory / 'cleanup.json'); zero(cleanup['local'])
+        need(cleanup['remote_errors'] == [] and cleanup['remote_certificates'], 'COMPOSITE_REMOTE_ZERO')
+        for item in cleanup['remote_certificates']:
+            cert = item['certificate']
+            need((cert.get('status') == 'PASS' and cert.get('remaining_owned_descendants') == [])
+                or (cert.get('status') in ('PASS', 'OLD_BOOT_TERMINATED') and cert.get('owned_remaining') == []
+                    and cert.get('errors') == []), 'COMPOSITE_REMOTE_CERTIFICATE_ZERO')
+    need(holder['status'] == 'HOLDER_ERROR' and type(holder['failure']) is dict
+        and holder['holder_fd_closed_after_cleanup_attempt'] is True and holder['explicit_unlock_performed'] is False
+        and holder['cleanup']['owner_cleanup_bijection'] is True
+        and holder['cleanup']['individual_children'] == ['execute-approved', 'preflight'], 'TERMINAL_FAILED_HOLDER_WITH_ZERO')
+    zero(holder['cleanup']['aggregate'])
+    holder_plan = bound(holder_path.parent / 'source-plan.json')
+    need(holder_plan['wrapper_source_sha256'] == HOLDER_SOURCE and holder_plan['controller_source_sha256'] == source
+        and holder_plan['namespaces']['holder'] == str(holder_path.parent)
+        and holder_plan['namespaces']['approved'] == str(old), 'COMPOSITE_HOLDER_BINDING')
+    return {'result_path': str(result_path), 'holder_path': str(holder_path), 'controller_source_sha256': source, 'files': pins,
+        'before_boots': {h: before[h]['boot'] for h in sorted(HOSTS)},
+        'recovered_boots': {h: final[h]['boot'] for h in sorted(HOSTS)},
+        'recovery_kind': 'COMPLETED_RESTORE_AFTER_FAILED_AUTHORIZED_REBOOT',
+        'historical_reboot_status': failed['status'], 'historical_holder_status': holder['status'],
+        'scope': 'Sole authorized strix-3 reboot plus separate successful owned restore; old failures remain failures'}
+
+
 def recovery(args):
     """Read only pinned local artifacts; never authorize, query or restart anything."""
     pins = {}
@@ -82,11 +153,13 @@ def recovery(args):
         return json.loads(raw)
 
     result_path, holder_path = Path(args.recovery_result), Path(args.recovery_holder)
-    need(result_path.name == holder_path.name == 'result.json'
+    need(result_path.name in ('result.json', 'restore-result.json') and holder_path.name == 'result.json'
         and result_path.parent.parent == holder_path.parent.parent == G / 'runs'
         and result_path.parent != holder_path.parent, 'RECOVERY_NAMESPACE')
     result = bound(result_path, args.recovery_result_sha256)
     holder = bound(holder_path, args.recovery_holder_sha256)
+    if result_path.name == 'restore-result.json':
+        return composite_recovery(args, result_path, holder_path, result, holder, bound, pins)
     source = args.recovery_controller_sha256
     need(HEX.fullmatch(source or '') and result['controller_source_sha256'] == source
         and result['status'] == 'PASS_SINGLE_RANK0_REBOOT_RECOVERY'

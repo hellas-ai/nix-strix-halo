@@ -1,0 +1,28 @@
+{
+  "Owned_or_bundle_or_numerical_policy_changed": false,
+  "actual_restore_or_numerical_PASS_claim": false,
+  "controller_sha256": "953e1d1cfa550d2dc8c2ab9daa36f7eba5525a2ea8cfdb88072691af61ab5b81",
+  "lease_child_fleet_HTTP_GPU_or_service_calls": false,
+  "old_saved_failure_hashes_unchanged": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-continuation-v4-20261010T1255Z/before.json": "3b6f91af771cf3a9f051444161e3212add273152ff2d8a8f7f731a5f67911410",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-continuation-v4-20261010T1255Z/result.json": "550549e179f5d57c530a26bea542be320d159a35731829b1faa85d8433cd5729",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-continuation-v4-20261010T1255Z/result.json": "988f0fd6b50be542876b2ab80c156117780b327dc530b011d5ced4d6481efd99"
+  },
+  "positive_scope": "Synthetic completed restore with actual readonly old failed-reboot/holder bindings",
+  "refusals": [
+    "restore-not-PASS",
+    "missing-readiness",
+    "extra-reboot",
+    "root-FD-not-closed",
+    "old-holder-relabelled-PASS",
+    "peer-boot-changed",
+    "JSON-source-string-mismatch",
+    "remote-closure-missing"
+  ],
+  "restore_helper_sha256": "3d083f50a37d1b5f532fc63bf30ad76db4a0254bd4219e74923960e0eb1e3fa9",
+  "schema": "GLM53_B4_COMPOSITE_RECOVERY_CPU_V1",
+  "source_sha256": "d6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95",
+  "status": "PASS",
+  "temporary_artifacts": "/tmp/glm53-composite-gate-cpu-vfvzo0ld",
+  "test_sha256": "c703a805da47b2133ada156bdbc19195df3abf7f3025329ccee963ad76d4bf8f"
+}
