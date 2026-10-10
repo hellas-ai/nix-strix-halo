@@ -319,3 +319,16 @@ positive binding and wrong-launcher/missing-topology negatives. After actual
 staging is bound, root may run the v2 supervisor with the pinned standard
 Python command above and `--run`; no live retry is authorized by this source
 preparation alone.
+
+The fresh `glm53-layer-input-failure-journal-v4.py` collector defaults to a
+local plan. Its launch-through-restoration epochs remain unbound; `--run`
+refuses before ownership or queries until root sets both actual times. It
+reuses the stage's owned run/identity/idle/cleanup body with no closure copy,
+and saves only bounded source frames, exception/fatal classes, message hashes,
+unit/PID/boot/invocation/timestamps. Binary/null journal messages and `--all`
+are retained. Startup versus request failure and its cause remain unassigned.
+The journal plan checks the pinned ownership/health helpers and manifest,
+without requiring mutable producer paths in the historical build receipt;
+that receipt is only a legacy lifecycle pin, not build/runtime qualification.
+Two focused local checks exercise unbound refusal and the actual remote
+parser on binary/null/generic failures with private descriptions excluded.
