@@ -1,0 +1,61 @@
+{
+  "actual_capture_identity_scope_native_output_bindings": null,
+  "actual_lease_child_fleet_GPU_actions": false,
+  "baseline_gate": "None until four actual bitwise baseline reports exist",
+  "caller_seconds": 10200,
+  "declared_finite_subtotal_seconds": 8920,
+  "headroom_seconds": 1280,
+  "old_6600_sufficient": false,
+  "outer_cleanup_reserved_seconds": 35,
+  "outer_reuse": {
+    "original_run_sha256": "d89cb28484a001213ea321f65eb58c634fac5c2cc3eee8fd41f6e6ca2a0639c2",
+    "owned_EX_and_child_lifecycle": "Source-identical inherited descriptor, exec gate, WNOWAIT, child and aggregate cleanup, close without unlock; only replay bindings/status/receipt substitutions",
+    "replay_run_sha256": "1e5a23a37f8b8d6ba3fd4e46d74f15791dd284543dd5ba9daaf2cde40464ad48",
+    "sha256": "4981e66a3dc3184a1d9dcf135d58f66a3d90c8b8c399c20fe5e71aaf7a62d7b0",
+    "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/adaptive-session-supervisor-v1.py"
+  },
+  "owned_child_deadline_seconds": 10165,
+  "parent_reuse": {
+    "aggregate": "One actual all-owned birth set cleanup plus actual zero scan; reservation NOT_ASSERTED",
+    "changed_functions": [
+      "aggregate"
+    ],
+    "only_changed_constant": "CALLER_SECONDS",
+    "unchanged_function_ast_sha256": {
+      "bound": "82691e002e00523c90b9bf478000e17647f68e0230780a6d6381a349b5269a61",
+      "execute": "2d47b13d5fedf9a06e26cff52823d4e2f77b0acca6cdc2dde9f1c07dbef2d02d",
+      "fresh": "d4d2471fd52650782f310581de45e15441d0e7c4ead560776f9ea841fe55e12b",
+      "lane": "17363ccc25592a9888ea593eb9aab44a72527dcff42844c0f45b97a51dfec434",
+      "load": "f82dfa2b851427c89c56af797d0c4cdb44ba8c2ade8890fec5b2f1c7acb47781",
+      "main": "490cf105fa4c916bf89fbd757e665df6867ca75675e6bf9aba845f68443341db",
+      "ref": "07249eb454fbeb6f1c6fb52f7b67b08288b251d5545ab3e7816e791b6f17fea2",
+      "sha": "dea095f888fc12e5f2187d68be78584a748cff0db26ee4e55397ba1469cd00bf",
+      "validate_candidate": "009b5ded32ca72e03b3da950d3f7df66cdd34ec77984fa2d0624ca37d622ba58",
+      "write": "830e1ab779d103ceea812a3f9ba9c1b04c331cb580c5c8773d8208d8db7a982c"
+    }
+  },
+  "preserved_v1_source_sha256": {
+    "cpu.json": "04a6638c1436f28b116779e0072935c0969b7247370efe7a2f467eb85b14a4d1",
+    "parent.py": "eda78d2f8c3967c06d1126babdce78ea2fd1cb54b2205729a1e6bc2dfac1f6ed",
+    "remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049"
+  },
+  "qualification_scope": "Source and focused CPU controls only; temporary synthetic tests are not actual native evidence",
+  "schema": "GLM53_MOE_REPLAY_PARENT_OUTER_SOURCE_CPU_V2",
+  "sources": {
+    "README.md": "3495fb51818dbc005b32aafe0d220a64235546938cbeb51b3cdb3949973673a2",
+    "envelope.json": "ab73580fd74679be26247b33640f429a60b0cc7d69071b1a877cc654b85986ce",
+    "parent.py": "2566cf8bb7bde4e97b4bd600b329ef696e770e3b02266b5921da619d1bcf81c6",
+    "remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "supervisor.py": "aab55b5452d5dced8bd69e6ff74e8735f8f77e261476759729409bedd94d4189",
+    "test-supervisor.py": "f6190ea3b44824db280b648cee0faf13ae4ac5c4259b3bb67be3477f7651592d",
+    "test.py": "9f6a2cf210908d291a128f59d4680705636290dff4dd6a4e15ca9cbfcb31b767"
+  },
+  "status": "CPU_SOURCE_GUARDS_PASS_NATIVE_NOT_RUN",
+  "tests": {
+    "new_outer": 4,
+    "parent": 6,
+    "total": 10
+  }
+}

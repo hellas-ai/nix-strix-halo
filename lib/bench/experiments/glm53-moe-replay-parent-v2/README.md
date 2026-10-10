@@ -1,5 +1,5 @@
 This is a fresh unsealed, source-only v2 parent for the existing captured MoE route-axis
-component v2. It has not run on a GPU. It starts no service and changes no
+component v3. It has not run on a GPU. It starts no service and changes no
 production settings. The six reused focused CPU groups cover unbound refusal before
 ownership, actual guardian CLI compatibility, its four-constant-only source
 delta, the remote adapter's real component refusal, baseline failure suppressing
@@ -30,7 +30,7 @@ filesystem operations do not have a universal per-operation hard wall.
 
 The rank map is 0→strix-3, 1→strix-4, 2→strix-2, 3→strix-1. Baselines run serially
 on all four nodes. Only actual fetched baseline reports can populate
-`all-rank-baseline.json`; the unchanged v2 `baseline_gate` checks every one of
+`all-rank-baseline.json`; the unchanged `baseline_gate` checks every one of
 the 48 captured gate/up packets per rank before any candidate lane. A baseline
 failure aborts the remaining component work. Candidate lanes repeat the local
 48 baselines and compare 48 candidate packets before their 96 timing groups.
@@ -48,8 +48,8 @@ BF16 comparison bytes exact. Down projection, model quality, graph behavior,
 end-to-end throughput, physical traffic and roofline remain unassessed.
 
 Root must publish the original completed capture plan, independently bracketed
-four scheduler PID/birth/boot identities, root scope evidence and native
-environment references required by component v2. Preserve the original
+four scheduler PID/birth/boot identities, conditional source/config scope
+evidence and native environment references required by component v3. Preserve the original
 `capture_root`; its four complete directories must remain accessible on the
 shared filesystem. Rewriting the plan to another root changes its identity.
 The native environment records the actual interpreter used by 0wm's wrapper,
@@ -77,11 +77,18 @@ paths can supplement these facts, with their derivation stated explicitly:
 - The loader checks parameter `is_transposed` at line 1213. No dispatch record
   directly attests this attribute, `load_up_first`, or absence of a later reload.
 
-Do not fill those still-unobserved traits merely from defaults. Root's pinned
-source-plus-config derivation must rule out unsupported paths, recording any
-remaining uncertainty. Captured-C bitwise baseline replay is still mandatory to
-qualify the selected reconstructed layout and content; no configured flag or
-scope publisher replaces it. Final checks independently attempt strict idle,
+The v3 conditional contract explicitly records provenance per field and leaves
+`online_reload` and `loaded_object_state` UNATTESTED. Its expert-location mapping
+is the source-derived trivial identity mapping; the old v2 requirement for a
+literal absent object was incorrect because the runtime creates an identity
+metadata object even with EPLB disabled. Root publishes
+`GLM53_MOE_ROOT_CONDITIONAL_SCOPE_V2` / `CONDITIONAL_CAPTURE_AND_SOURCE_CONTRACT`,
+with the exact reconstruction-v3 SCOPE/SCOPE_PROVENANCE and hash-bound evidence.
+Do not convert a source derivation into a live object readback. Baseline mode
+uses that honest conditional contract to test checkpoint reconstruction against
+all192 selected captured C outputs. It asserts no loaded-weight identity or
+absence of reload. Candidate timing still requires every comparison to match
+bitwise; no scope publisher can replace the numerical gate. Final checks independently attempt strict idle,
 four unchanged PID/birth/boot/drop-in snapshots, exact untrimmed `42` with stop,
 then strict idle and identity checks again. Every actual owned command has a
 durable pre-exec receipt and zero cleanup; remote and local closure are checked.
@@ -137,3 +144,13 @@ CPU groups verify actual output/plan refusal before lease, inherited argv/EX
 lifecycle, real timeout-call budget correspondence, and one all-owned aggregate
 cleanup. All ten groups passed locally; no populated baseline gate, native run,
 lease or fleet operation was produced by qualification.
+
+
+Component-v3 binding update: the parent-v2 source was never executed or frozen.
+Commit73d's parent/component-v2 bindings and qualification remain in history;
+`cpu-before-component-v3.json` retains the original byte-identical receipt.
+The explicit follow-up changes only the component path/hash and the supervisor's
+parent hash, plus this interpretation. Helper, guardian, native/kernel bytes,
+request/capture arrays, numerical gates, policies, EX lifecycle and10200 envelope
+are unchanged. Four focused outer checks were rerun against the real v3 source
+and its unbound plan; the unchanged six parent controls retain prior source proof.
