@@ -1,0 +1,113 @@
+{
+  "bound_evidence": {
+    "failed_attempt_result_sha256": "28da576087cd101337701d50a0ff55abea59f1c4d2e8c8c31a65ee52e8ee58ca",
+    "failed_before_sha256": "b646b674cf50d14fa80295aa78fd5293a781db4da6722643d6c0a967e6b11e7d",
+    "failed_cleanup_sha256": "a6673fd07e6df18ee25edb6837f03dab6416fa79d6a255b4eefd158410a00d3e",
+    "failed_context_actions": [
+      "snapshot",
+      "stop"
+    ],
+    "failed_context_count": 16,
+    "failed_context_inventory_sha256": "11c28708eb213579bc10235d97586a150d3df32a4e4a062eb5e914a52c9d8e8f",
+    "inner_error_receipt_sha256": "9dff10ff9bbe02692a11422adfbfd75ad3548c2c48abc4005df626d306ef2007",
+    "no_reboot_context_or_submission_file": true,
+    "restart_cause_or_actor": "UNASSIGNED",
+    "specific_static_label": "PREFLIGHT_MAIN_BIRTH_CHANGED",
+    "user_authorization_receipt_sha256": "4b4432ac3024a085fcfc884ae6ed69078cc4d84d0ad657e8054e9fbde36cf2b4"
+  },
+  "created_UTC_ns": 1791635077854129150,
+  "documentation": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/docs/glm53-rank0-continuation-v1.md",
+    "sha256": "3d1abe8c606ea0a653707062ff43225eb98e3e2701309ff3dc3c57c60b474c6e"
+  },
+  "full_diff": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-continuation-controller-v1.diff",
+    "sha256": "524b8240874631f7bdf7a62deaa0bd6170016d62f0ed37ad6e2b01867cf3b11e"
+  },
+  "limits": {
+    "SSH_API_GPU_service_or_authorization_actions": false,
+    "actual_new_boot_measured": false,
+    "foreign_Claude_left_running": true,
+    "new_preflight_or_health_qualified": false,
+    "numerics_performance_or_fleet_exclusivity_claim": false,
+    "remote_modes_executed": false,
+    "same_open_EX_description_continuity": "ROOT_OWNED"
+  },
+  "previous_controller": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-recovery-controller-v2.py",
+    "sha256": "e05b69c27e0e5166db8b61f0ac54cb4ee30dc5c24029f81d4db42bc341957678",
+    "unchanged": true
+  },
+  "schema": "GLM53_RANK0_CONTINUATION_SOURCE_CPU_V1",
+  "source": {
+    "byte_identical_G_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-continuation-controller-v1.py",
+    "lines": 607,
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/glm53-rank0-continuation.py",
+    "sha256": "86f998353d883782b22f3f405c0c40d4073a69e2796eff12265a998209eca3d4"
+  },
+  "source_reuse": {
+    "added_functions": [
+      "failed_attempt",
+      "client_scope",
+      "entry_cohort",
+      "stable_cohorts",
+      "stop_cohort",
+      "actual_new_boot"
+    ],
+    "approval_packet_keys": 7,
+    "byte_exact_unchanged_functions": {
+      "Controller.all_snapshots": "98031d797f1dae53d7e6605acba91a8a83275327b76553df478f04f08863c08e",
+      "Controller.budget": "a09ef6f2ee6da636fa1997274508a6da2a2e203efc1cceb5757819436959c9c0",
+      "Controller.final_cleanup": "95d72cf5334d887b51db947527af58d97084e6319256d78d106761bc1bce2459",
+      "Controller.owned": "6ce01c2b3089168304c473f7cd7314b813f7008323951f5fa84f4417674bc087",
+      "Controller.remote": "e81085d022d20f5fd30eb9ffec79a42bc7ab04a23b5065e8cadef26432ab15b7",
+      "Controller.stopped": "e0c0cccf3212a3ad1cc3db045e0b0460993da0c1e3d51987fbd23b024971e3f3",
+      "clean_stopped": "8d7af3dcffc5a71a449c17b7a1aa16bff5605cb93f532b49c824699eab11037d",
+      "clients": "631b5999da0685d19a3fc73c3584367b8cfdf65d9e32ee2ef5311cc3802dd2ae",
+      "command": "872b6c3773e8ebfc6513300705ace4da6bc1b223d62e83d7fe8fe7ff76aeb238",
+      "digest": "5a4ee1934c1ff181edf1df267e7f63489c109e8c39864f05e7775fb6ed7f820a",
+      "equivalent": "f4ac63ab0777af3dadbad2393f1efb3e80f0d44a1254d879bf2b5144a3531e75",
+      "fresh": "0adc2e90d2bbe10be631160d77f6c06938d4012f15e82fda2299bb4f84387f71",
+      "load": "10cec4d1b5ad3c3af773e54f557df6d206feaca8ce47f66590d0c86530aafd7a",
+      "main": "b352015b7add8f03d23ef3c7b604788ec49b9bea754e121a80d1ff7bed7d3301",
+      "need": "a86c9b6700d4b85f693f6ddb954e84ccc8eb7100ba173a553f5460e477c62e43",
+      "node": "ad9051886e9afe6dfd476f6383b2884087ab897274fd9fc1e008bf13d6e366d0",
+      "proc": "ce22510858c509a0520e382d195b702661d45e8ca11aac8a1bd03c805682b26f",
+      "read": "af0cfd9c36580d13505d5d7a777f48fd535bdfb46a897ad9056bec0dfa09e13c",
+      "safe_record": "2c9fe7e1ff190b56a73c362c7a76a0cff4274aaee05452015b032975c8b01289",
+      "sha": "404ce9dfdfaa3cab437678ee6ecd5af4bcf925a4eaa5ffd5b11c53c4555ba9ab",
+      "snapshot": "00c5a0c8a003a4531c88a11da508d6d5281a4ffb05ab51ebf62790b9364b6e3d",
+      "support": "acec0d470a24c624ef3e62f06a11cd4091f156f8d50ed5da25bcb7a06105a586",
+      "ticket": "fe5dcc775e779b4443143433989e0f44a571421fc42b21a023f0a84dc79b0918"
+    },
+    "changed_functions": [
+      "local_plan",
+      "worker",
+      "Controller.__init__",
+      "preflight",
+      "approved",
+      "run"
+    ],
+    "remote_namespace": "/run/glm53-rank0-continuation-v1",
+    "single_reboot_site_preserved": true
+  },
+  "status": "SOURCE_AND_SIX_LOCAL_GUARDS_PASS_REMOTE_UNEXECUTED",
+  "tests": {
+    "actual_count": 6,
+    "actual_returncode": 0,
+    "argv": [
+      "/etc/profiles/per-user/grw/bin/python3",
+      "-B",
+      "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-continuation.py"
+    ],
+    "begin_UTC_ns": 1791635077747837505,
+    "end_UTC_ns": 1791635077854129150,
+    "network_or_device_calls": false,
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-continuation.py",
+    "real_worker_systemctl_call": "STUBBED_AND_ASSERTED_ONLY",
+    "sha256": "3152b225b4cacf77db8bcaedd00ef8b635b761d1687ab52213aba26991ae68b9",
+    "stderr_bytecount": 1182,
+    "stderr_sha256": "c6feaaeb88cdca0b323a6c654bd2b32e8849daf2131b44bdc300ace9c3b586e5",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
