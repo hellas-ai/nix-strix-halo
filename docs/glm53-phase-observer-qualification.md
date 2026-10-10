@@ -30,8 +30,8 @@ source agreement alone does not establish runtime numerical equivalence.
 This runtime includes the phase marker native source, not a newly built marker
 ELF. The external marker library, actual HIP provider, private output directory,
 scheduler identities, fleet staging and whole-arm workload/quality bindings
-remain unqualified. No phase runtime was staged or activated for this build.
-The live MoE operand collection retains the fleet experiment lease.
+remain unqualified. The build itself performed no fleet staging or activation.
+The failed MoE operand arm restored production before the package staging below.
 
 Before phase attribution, root must bind those inputs and qualify the observer
 with balanced OFF/ON controls, baseline reproducibility, full-vector sampling
@@ -41,6 +41,23 @@ prove physical GPU busy time or DRAM traffic. The existing strict timestamp
 calibration failure is preserved. No empirical clock correction, model
 performance improvement or hardware-roofline qualification follows from this
 CPU package build.
+
+Root then staged the package in tool session 93904 (terminal exit 0), after the
+MoE arm's lease was closed. All four nodes matched the exact 28 source/binary
+pins. Their production PID/birth/boot/drop-in identities were identical before
+and after staging and matched the MoE restoration snapshot. Both idle checks
+required all seven counters to be integer zero. All 16 command owner/cleanup
+pairs closed successfully; the same exclusive lease was retained through
+cleanup and closed before terminal completion.
+
+The independent stage archive is
+`lib/bench/results/glm53-phase-observer-runtime-stage-v1.json`, SHA256
+`bfb30f8c945235fe166ca2506ce551e089cce439a9a4975420c0411277e45743`.
+The actual stage result SHA256 is
+`543123dbeecb0c51bc2c09c451231ed9b5a98f006b27202f7a30d910faa4c538`.
+This stage copied and checked the package closure. It did not enable the
+observer or initialize GPU/RDMA work; external marker/provider/output/identity
+and live numerical/timing qualification remain unbound.
 
 The source-only staging adapter is
 `lib/bench/glm53-phase-observer-runtime-stage-v1.py`. Its default invocation
