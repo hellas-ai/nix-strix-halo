@@ -1,0 +1,259 @@
+{
+  "all_production_health_and_cleanup_checks": {
+    "cpu_bootstrap_payloads_and_phases": true,
+    "exact42_stop": true,
+    "local_owned_zero": true,
+    "remote_owned_zero": true,
+    "strict_seven_idle": true,
+    "unchanged_four_pid_birth_boot_dropins": true
+  },
+  "auditor_sha256": "bd543834bc727de238089ecbf3898e50cbfe7b87943c307eb7c263589a75b8b8",
+  "fleet_or_gpu_actions": false,
+  "frozen_inventory_files": 12,
+  "frozen_manifest_sha256": "5fadeab1718cac37ed95f622afd882714f6fe29b63f96fa167ddf1f0de26ceae",
+  "gpu_rdma_correctness": "UNASSESSED",
+  "historical_files_changed": false,
+  "library_identity": {
+    "compile_receipt_sha256": "cc9638db75d4548645771731762c9c4562ecb7566878043dd9a337beede1ac8b",
+    "derivation_sha256": "c0d331051287c69079b060eeaf85f6a1739d3066e9911f2f07c1e5334fe29816",
+    "elf_selected_library": "PINNED_B61P_RUNPATH_AND_NEEDED",
+    "four_preexec_library_hash_acknowledgments": [
+      {
+        "ack_sha256": "0023dd2bc3fd6d9dfdc5b2c9f5df8c36f1b317843750e418d29c34c3766d72c0",
+        "host": "strix-3",
+        "owner_sha256": "b3a01fe2cfe95da30f53323751b7a923fbe4e8e0cf0d5399dfee80c3ebd010c7",
+        "query_sha256": "2933457bd1e2c4f3ca48b0848de4da012656a62010ef376d2b37f1448da5299f"
+      },
+      {
+        "ack_sha256": "0023dd2bc3fd6d9dfdc5b2c9f5df8c36f1b317843750e418d29c34c3766d72c0",
+        "host": "strix-4",
+        "owner_sha256": "b6e2d3a46284630fddfb236448d9a5e4d53288ed73365aae7dc846726b3faa8f",
+        "query_sha256": "2933457bd1e2c4f3ca48b0848de4da012656a62010ef376d2b37f1448da5299f"
+      },
+      {
+        "ack_sha256": "0023dd2bc3fd6d9dfdc5b2c9f5df8c36f1b317843750e418d29c34c3766d72c0",
+        "host": "strix-2",
+        "owner_sha256": "9d03783c4e311012ebcc8ac7d1b4eb08d8b084e9d19b463f019f1d52fcf9e096",
+        "query_sha256": "2933457bd1e2c4f3ca48b0848de4da012656a62010ef376d2b37f1448da5299f"
+      },
+      {
+        "ack_sha256": "0023dd2bc3fd6d9dfdc5b2c9f5df8c36f1b317843750e418d29c34c3766d72c0",
+        "host": "strix-1",
+        "owner_sha256": "1ff013db515fa6eec1e0f3ace1bfe465b24b505f104db293e3755f5b7f2c2a20",
+        "query_sha256": "2933457bd1e2c4f3ca48b0848de4da012656a62010ef376d2b37f1448da5299f"
+      }
+    ],
+    "installed_header_count": 35,
+    "installed_header_pins_digest": "979b1d2660650dcffd8223da5553c162ee1957f3dc92da9a1358ddd76f5fae06",
+    "library_path": "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0/lib/libmscclpp.so.0",
+    "local_library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+    "past_process_loaded_library_maps": "UNASSESSED_NO_SAVED_MAPS",
+    "patch_pins": {
+      "/nix/store/1xdpwwhwhwwy0a2r03yj9fqj9wxk445j-0003-bootstrap-pollerr-so-error.patch": "24865b246d96277a6d18ff0005c3b8e940549f19fee80a164230010ceebe7992",
+      "/nix/store/94rav97bs3ci0rjnp6i2w9jjsiwfll2c-0002-ib-traffic-class-env.patch": "aec817bd096fc1029a3f9f9f36e64ed9407fd179f74bc8769c913a3e875e5f7b",
+      "/nix/store/d6ip5awd5qd32xvq1mxbi9pr59im4bkl-0004-bootstrap-retry-nonblocking.patch": "8b5807c0134aca0219b8a03062f1035078543cfd1d759a6e4a0a19a6f7a8651d",
+      "/nix/store/n5mq8crwcmfa2lsz67pcbzqwm9x6d0mc-0001-rocm-host-memory-for-ib-gfx1151.patch": "66105250f462a73f83679c93d597332bd63aeb6712e6b40cccd9fe66ffe5c261"
+    }
+  },
+  "model_quality": "UNASSESSED",
+  "new_lease_or_child_opened": false,
+  "original_native_failure_initiating_cause": "UNASSIGNED",
+  "outer_file_pins": {
+    "owned-zero.json": "e3b4d1fa8c289277c75d97e07349f89e03672e9173f0bb3d7c46b35a06f0d62d",
+    "result.json": "0d8da90faefd941b362cb720365fe5aa0e518d9a749ba9223032a09c90297602",
+    "source-plan.json": "03ddf73191ac0eee0f809238834abf3f586667d272e43bcdb7b2a5364b04764f"
+  },
+  "outer_owned_children": 1,
+  "parent_file_pins": {
+    "after-chat.json": "b657d433924dd95b34b9a2dfee49a6a0cb8c9561c16bc972a0029c0c683c5a88",
+    "after.json": "b657d433924dd95b34b9a2dfee49a6a0cb8c9561c16bc972a0029c0c683c5a88",
+    "before.json": "b657d433924dd95b34b9a2dfee49a6a0cb8c9561c16bc972a0029c0c683c5a88",
+    "lease-acquired.json": "29af809258143b8be2e3fd5391b750e76dd4026747c3f57eade5085043696696",
+    "owned-zero-and-retained-lease.json": "467717b8fdfa9221c77bf211c59f8a34597819e43d50eec3eedb59dbf9f1bfc2",
+    "parent-result.json": "8b97486bec9c21856ae658a323e25ec27ddddb06c371487405a040f557044777",
+    "production-chat.json": "075d5b7bcd8fba3d557577b107f82deb6bc5245ab4252e486cba6b03f987ab9f",
+    "source-plan.json": "8f12b9a922ed7f7a29b05074c6912a6679f80f4006adbacc3f082c08ca67b5c5"
+  },
+  "parent_owned_children": 49,
+  "performance": "UNMEASURED",
+  "physical_roofline": "UNASSESSED",
+  "preserved_v3_failure_pins": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-tcp-bootstrap-v3-supervisor/result.json": "d63693a38ccf14e61bddde18c312538ef038f7dcf71ee6f8b58c8ecbbe4bea63",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-tcp-bootstrap-v3/parent-result.json": "77bcb77d24c88e631e5fd90955bb8925a90cf5bc5b237ff594056fefb14b5178"
+  },
+  "prior_v3_failure_audit_sha256": "3f4de91ebc5f1378cd36f0ffca87a4b53776eedee649932484083ecefcedd4cc",
+  "rank_reports": {
+    "strix-1": {
+      "contiguous_sequences": true,
+      "file_pins": {
+        "launcher-result.json": "5359bafae44a5070a253177121ac10f4ffbe8a6f43170e932a249df11662e074",
+        "numeric.jsonl": "81b590237464c24447de384fda07f8e0d522e7b1b95262d4fa54e1ea6e5a6ab8",
+        "plan.json": "31c50997691546bdf3e5c8d97f62dea994377141470b74a0be79664e3a6b7a75",
+        "remote-result.json": "c3b5b4e87d788706ae4f03425624da9d8eb816bb50ab4efd9f3858c53d9576b0",
+        "tcp-bootstrap": "42aa8bea2cc83e1e12650b82526bb38f812e975fc40533edc0bb27f766c1996e"
+      },
+      "native_exit": 0,
+      "owners": {
+        "guardian": {
+          "birth": 1031932,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 449142
+        },
+        "native": {
+          "birth": 1031936,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "pid": 449145
+        }
+      },
+      "payload_steps": 35,
+      "retry_close_count": 1,
+      "retry_socket_count": 1,
+      "so_error_counts": {
+        "0": 10,
+        "111": 1
+      },
+      "strict_summary": {
+        "allgather_payloads_exact": true,
+        "diagnostic_counts": {
+          "poll": 1,
+          "retry": 2,
+          "so_error": 11
+        },
+        "directed_send_receive_pairs_per_instance": 12,
+        "gpu_rdma_correctness": "UNASSESSED",
+        "two_bootstrap_instances": true
+      },
+      "typed_rows": 49,
+      "unknown_rows": 0
+    },
+    "strix-2": {
+      "contiguous_sequences": true,
+      "file_pins": {
+        "launcher-result.json": "5359bafae44a5070a253177121ac10f4ffbe8a6f43170e932a249df11662e074",
+        "numeric.jsonl": "700826a973c59c2e94391b7cb39b03976e6911f6706266eebf9c838648e26e54",
+        "plan.json": "280ee79a84c4fb01f945e2867a437dde3ee1b97568e974aab366ef808c5aa21c",
+        "remote-result.json": "c3a35052d3f2295e7bc429042f5cb013730b3efe70d4f5e7e85b1df40c57328c",
+        "tcp-bootstrap": "42aa8bea2cc83e1e12650b82526bb38f812e975fc40533edc0bb27f766c1996e"
+      },
+      "native_exit": 0,
+      "owners": {
+        "guardian": {
+          "birth": 871222,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 373490
+        },
+        "native": {
+          "birth": 871227,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "pid": 373493
+        }
+      },
+      "payload_steps": 35,
+      "retry_close_count": 0,
+      "retry_socket_count": 0,
+      "so_error_counts": {
+        "0": 10
+      },
+      "strict_summary": {
+        "allgather_payloads_exact": true,
+        "diagnostic_counts": {
+          "poll": 0,
+          "retry": 0,
+          "so_error": 10
+        },
+        "directed_send_receive_pairs_per_instance": 12,
+        "gpu_rdma_correctness": "UNASSESSED",
+        "two_bootstrap_instances": true
+      },
+      "typed_rows": 45,
+      "unknown_rows": 0
+    },
+    "strix-3": {
+      "contiguous_sequences": true,
+      "file_pins": {
+        "launcher-result.json": "5359bafae44a5070a253177121ac10f4ffbe8a6f43170e932a249df11662e074",
+        "numeric.jsonl": "62aba5b52978cebeec4b5604e2b518e21eb611129f0e3f58ae7804ace587384f",
+        "plan.json": "e2785ce6dc02a5505c15ae906ad7deecb111c3b80527efe09be20db63d22d88c",
+        "remote-result.json": "b4f4238cb3bd9f49e1869f279d2c1dbc32dea9f088ee3bbb96efe8290b55e8ba",
+        "tcp-bootstrap": "42aa8bea2cc83e1e12650b82526bb38f812e975fc40533edc0bb27f766c1996e"
+      },
+      "native_exit": 0,
+      "owners": {
+        "guardian": {
+          "birth": 487532,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 219554
+        },
+        "native": {
+          "birth": 487539,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "pid": 219567
+        }
+      },
+      "payload_steps": 35,
+      "retry_close_count": 0,
+      "retry_socket_count": 0,
+      "so_error_counts": {
+        "0": 18
+      },
+      "strict_summary": {
+        "allgather_payloads_exact": true,
+        "diagnostic_counts": {
+          "poll": 0,
+          "retry": 0,
+          "so_error": 18
+        },
+        "directed_send_receive_pairs_per_instance": 12,
+        "gpu_rdma_correctness": "UNASSESSED",
+        "two_bootstrap_instances": true
+      },
+      "typed_rows": 53,
+      "unknown_rows": 0
+    },
+    "strix-4": {
+      "contiguous_sequences": true,
+      "file_pins": {
+        "launcher-result.json": "5359bafae44a5070a253177121ac10f4ffbe8a6f43170e932a249df11662e074",
+        "numeric.jsonl": "a34b5fa4341412869f7d3c657e4995a52d4350867701b2e367cf66c100e0f76d",
+        "plan.json": "5fe05eb760ed1fe988b78034aa8279cee2fb83fbf8cc5bfa7d793b32e9b0ff59",
+        "remote-result.json": "5a8b6cca2d80536330105286e39c98d92973645a569acd05c668d64a90d56a57",
+        "tcp-bootstrap": "42aa8bea2cc83e1e12650b82526bb38f812e975fc40533edc0bb27f766c1996e"
+      },
+      "native_exit": 0,
+      "owners": {
+        "guardian": {
+          "birth": 1032410,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 463047
+        },
+        "native": {
+          "birth": 1032417,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "pid": 463050
+        }
+      },
+      "payload_steps": 35,
+      "retry_close_count": 0,
+      "retry_socket_count": 0,
+      "so_error_counts": {
+        "0": 10
+      },
+      "strict_summary": {
+        "allgather_payloads_exact": true,
+        "diagnostic_counts": {
+          "poll": 0,
+          "retry": 0,
+          "so_error": 10
+        },
+        "directed_send_receive_pairs_per_instance": 12,
+        "gpu_rdma_correctness": "UNASSESSED",
+        "two_bootstrap_instances": true
+      },
+      "typed_rows": 45,
+      "unknown_rows": 0
+    }
+  },
+  "schema": "GLM53_TCP_BOOTSTRAP_V4_INDEPENDENT_SAVED_AUDIT_V1",
+  "status": "PASS_SAVED_CPU_TCP_BOOTSTRAP_ONLY",
+  "strict_parent_report_recomputed": true
+}
