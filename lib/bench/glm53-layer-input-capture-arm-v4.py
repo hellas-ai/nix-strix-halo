@@ -18,14 +18,14 @@ PLAN=ROOT_BENCH/'experiments/glm53-layer-input-capture-plan-v4.json'
 BUILD=ROOT_BENCH/'results/glm53-layer-input-capture-build-v4.json'
 STAGE=G/'runs/codex-glm53-layer-input-runtime-stage-v4/result.json'
 # Root fills these from the actual new build and completed stage, never v2.
-RUNTIME=None
-SERVE=None
-SERVE_BIN_SHA=None
-PLAN_SHA=None
-BUILD_SHA=None
+RUNTIME='/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20'
+SERVE='/nix/store/i0dwk6x0lpyiw9qfkclqw9scz004ph16-glm53-serve'
+SERVE_BIN_SHA='e432fdbddbaabb007328b3ec02e795d82c9914296ff7ff475472a012bd0e7d18'
+PLAN_SHA='7cd1d844cd4f9f58146f9077a279b1fb2db62b717444f376c7034e264acda2d7'
+BUILD_SHA='c2bc6e6d485bd9cc299e1b0d3ae2ab0d50c26f007ff659f884509bb1cbc98548'
 STAGE_SHA=None
 READER=ROOT_BENCH/'glm53-layer-input-capture-read-v4.py'
-READER_SHA=None
+READER_SHA='70271563b44dfe2f06ae9d518cdc2ac757df3979a383ce1a3ced4760d7e4c16d'
 CHECK_SHA='5daadf4eada5bbe240b0c2f58dd8a136ee2fe040ce6aee04b4453f855929762d'
 REQUEST_SOURCE='srt/managers/schedule_batch.py'
 

@@ -1,0 +1,96 @@
+{
+  "CPU_source_checks": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-layer-input-capture-empty-cpu-v4.json",
+    "sha256": "8dd81b8d0c3620c8fe9fbb668d210ccac8d1c55beeaae614482b1275ef830fde"
+  },
+  "GPU_capture": "PENDING",
+  "actual_build_exit": 0,
+  "actual_build_tool_session_id": 33518,
+  "build_source_note": "Nix snapshot started with all v4 source changes applied while the documentation cherry-pick conflict remained; only documentation was resolved afterward. Installed source and immutable derivation pins below are authoritative.",
+  "capture_enabled_by_default": false,
+  "fleet_staging_or_activation_performed": false,
+  "installed_CPU_check": "PASS actual installed 18 source pins, canonical CPU arrays, malformed/device refusal and disabled no-Torch import/calls; installed typed-empty writer matches CPU-tested source bytes",
+  "launcher": "/nix/store/i0dwk6x0lpyiw9qfkclqw9scz004ph16-glm53-serve",
+  "launcher_derivation": {
+    "path": "/nix/store/6ffsj196b4lvzfdbs1294sbfvlr9m7xq-glm53-serve.drv",
+    "sha256": "5eaed073977f96ae3f22931d0a32f2ab80ea8ccf073108c221113f90de008d80"
+  },
+  "launcher_script": {
+    "path": "/nix/store/i0dwk6x0lpyiw9qfkclqw9scz004ph16-glm53-serve/bin/glm53-serve",
+    "sha256": "e432fdbddbaabb007328b3ec02e795d82c9914296ff7ff475472a012bd0e7d18"
+  },
+  "metadata_reader": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-layer-input-capture-read-v4.py",
+    "sha256": "70271563b44dfe2f06ae9d518cdc2ac757df3979a383ce1a3ced4760d7e4c16d"
+  },
+  "metadata_wire_contract": {
+    "empty": "Present int32/int64/bool metadata tensor with zero shape/product/bytes, empty=true and SHA256(empty); distinct from absent=true.",
+    "sampled_empty": "Rejected; activation shape/dtype/device/row guards remain enabled.",
+    "zero_byte_packet": "Unsampled metadata only; offset unchanged, blocking_transfer=false, no transfer budget consumed."
+  },
+  "model_equivalence": "UNASSESSED",
+  "native_msar": {
+    "path": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/libdsv41_msar.so",
+    "sha256": "66d1fa3455e831a3b0abbb0a0043264905b50138fb0469a202a204854af0d9e1"
+  },
+  "native_msar_ELF_identical_to_failed_capture_consumer": false,
+  "native_msar_source_identical_to_failed_capture_consumer": {
+    "path": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/dsv41_msar.hip.cpp",
+    "sha256": "fbfc86e322dd0c2a09b3ae7ed56ddea7af93b6ff2fb815ec9869788fe288fb09"
+  },
+  "patch": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-layer-input-capture-v4.patch",
+    "sha256": "07fe13005d7fcd4bff1aae076ce2c534091c254d80552ae3844a9e53cf3b4271"
+  },
+  "plan": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-layer-input-capture-plan-v4.json",
+    "sha256": "7cd1d844cd4f9f58146f9077a279b1fb2db62b717444f376c7034e264acda2d7"
+  },
+  "prior_failed_runtime": "/nix/store/v9qq6lj0i3ypcwn7hydlm1756j6470ay-sglang-rocm-gfx1151-0.5.20",
+  "request_metadata": {
+    "CPU_contract": "Req retains tokenizer array; canonical integer-list digest, sealed IDs and prefix preserved; actual array TypeError reproduced before fix",
+    "actual_installed_source_pins": {
+      "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa"
+    }
+  },
+  "root_commit": "dd30b56b",
+  "runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "runtime_derivation": {
+    "path": "/nix/store/fwqqmwfdwdf85w5aj4yvvpp65sqycn6g-sglang-rocm-gfx1151-0.5.20.drv",
+    "sha256": "da62bf8e9e45245ddf29e4d7748dbb44ea6fc131ac10a81ec97c26048089a87d"
+  },
+  "schema": "GLM53_LAYER_INPUT_CAPTURE_BUILD_V4",
+  "source_correspondence": {
+    "added": [],
+    "changed_since_failed_capture": [
+      "srt/managers/glm53_layer_input_capture.py"
+    ],
+    "compared_python_files": 3739,
+    "installed_source_pins": {
+      "kernels/ops/layernorm/mhc.py": "48bd2b8a5629ae60576fcd7b1441efd4fdfdeb5a263aa882915c7ba0aeea4727",
+      "srt/layers/attention/hybrid_linear_attn_backend.py": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+      "srt/layers/attention/linear/kda_backend.py": "314aea6fa5b845db41aa91e953fc848c4d7427b3fe749083fba9a3f0a44241e6",
+      "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+      "srt/layers/communicator_mhc.py": "d1b8b711df8e486fa9fd6a0028ddcb0d2a863bb23300337b5d3cc2407d168fcf",
+      "srt/layers/linear.py": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47",
+      "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+      "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+      "srt/managers/glm53_layer_input_capture.py": "f98d904d52ac8bed222bba6f865739e558c18a52917a920d78e17ba99eb82749",
+      "srt/mem_cache/glm53_cache_depth_diagnostic.py": "df27aff75590bd629d92ae1af68c76fe53635e9326e94e36dbe1b8aa0f73ad07",
+      "srt/mem_cache/unified_radix_cache.py": "4f2ea48f6db04b835b3e0994f5f7aebd05d49841cca744a74798d7ea2876fe76",
+      "srt/model_executor/forward_batch_info.py": "94165d7ee974180efc2a845e9847b8387fcb1c017564c54403fee58de6b1bc53",
+      "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+      "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+      "srt/models/glm5_next.py": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8"
+    },
+    "removed": []
+  },
+  "status": "PASS_CPU_PACKAGE_BUILD_AND_SOURCE_PINS",
+  "topology_guard": {
+    "actual_installed_ParallelState": "PASS TP4/EP1/MoE-DP1/CP1; moe_tp_size absent",
+    "actual_installed_source_pins": {
+      "srt/distributed/parallel_state_wrapper.py": "910ac5af01eb34f2c2a5abf4699f5a40f637989d727bb3beb657e68e7ed72e8b",
+      "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+    }
+  }
+}
