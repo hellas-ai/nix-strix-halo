@@ -1,0 +1,91 @@
+{
+  "diagnostic_owned_zero_sha256": "e3b4d1fa8c289277c75d97e07349f89e03672e9173f0bb3d7c46b35a06f0d62d",
+  "diagnostic_result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-msar-native-failure-readonly-v1/result.json",
+  "diagnostic_result_sha256": "a4094fbe8562306035391b9ed49958ed55e46e2a3a44ae97b46e6c5643304ad0",
+  "diagnostic_script_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-native-failure-readonly-v1.py",
+  "diagnostic_script_sha256": "006cf3214d7d9dccd05b0799ac69e44f435ed6347faaad3c52cc998537ce6637",
+  "four_exact_launch_cleanup_pairs": true,
+  "gpu_rerun_or_signals_or_writes": false,
+  "known_error": {
+    "bytes": 72,
+    "formatter_line": 41,
+    "formatter_path": "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source/src/core/errors.cc",
+    "formatter_sha256": "9bd8df5f72c7c1f13f59d035314946d08d7babab41e421cc2fd6e940440f5791",
+    "predicate": "poll returns 1 with POLLOUT absent; raises InternalError",
+    "producer_line": 677,
+    "producer_path": "/nix/store/ipfjfbhlpa730gp1g040mfqsx8fwvmw3-source/src/core/bootstrap/socket.cc",
+    "producer_sha256": "0cd7aa43f7d888ff6f52ad0a739e7ad17b72522eedaa9682e560a0e844784dcd",
+    "source_literal": "dsv41_msar: create failed: poll failed (mscclpp failure: InternalError)",
+    "stderr_sha256": "4e40b328d89a8fcac59d4d61a8ca3411f2979334640e5a42b5f01259e8acf9ac"
+  },
+  "limits": [
+    "No native comparison or timing rows were emitted.",
+    "Saved error does not include poll revents, fd or errno.",
+    "Baseline versus candidate handle setup stage is not distinguished.",
+    "No clear harness/schema defect is established."
+  ],
+  "native_correctness": "UNASSESSED",
+  "original_run_status": "FAILED_NATIVE_COMPONENT",
+  "performance": "UNMEASURED",
+  "proposed_correction": "Do not relax the gate or patch numerical code. If root repeats, use a fresh bounded label; if setup failure repeats, a CPU-only pinned TCP-bootstrap control can distinguish bootstrap transport from GPU/RDMA setup before another native attempt.",
+  "results": {
+    "strix-1": {
+      "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+      "classified_error": "TCP_BOOTSTRAP_POLL_WITHOUT_POLLOUT",
+      "failure": {
+        "sha256": "1e16d0af5da7f294b40095494475cb0165480791fd40b9048a73f6528681183c",
+        "type": "AssertionError"
+      },
+      "launcher_result_sha256": "f2b650215e2a248f16f402f2a0bbfe253aa476f4cca644bdbe2901c762d05847",
+      "native_exit": 2,
+      "native_rows": 0,
+      "plan_sha256": "0ccead56d867196fa44c09751e02e6d752a858605dca4942e39708e0de521788",
+      "rank": 3,
+      "remote_result_sha256": "0793a2e9fddc2aa0a6edc4663c26ae2c0c352ea5459e01f308ff686dad4c89b0"
+    },
+    "strix-2": {
+      "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+      "classified_error": "TCP_BOOTSTRAP_POLL_WITHOUT_POLLOUT",
+      "failure": {
+        "sha256": "1e16d0af5da7f294b40095494475cb0165480791fd40b9048a73f6528681183c",
+        "type": "AssertionError"
+      },
+      "launcher_result_sha256": "f2b650215e2a248f16f402f2a0bbfe253aa476f4cca644bdbe2901c762d05847",
+      "native_exit": 2,
+      "native_rows": 0,
+      "plan_sha256": "379bb45197b621cd0f0601b5055ed5111b08218da8867094b1c64fa6ee1211d8",
+      "rank": 2,
+      "remote_result_sha256": "52601ccce2b547d8742b668e98109ad5da32853d9e767e62b4b47ff012ba5413"
+    },
+    "strix-3": {
+      "boot": "90fda3bd-5eae-4daf-a87a-b177a2b2fa61",
+      "classified_error": "PARENT_CLEANUP_INTERRUPTION",
+      "failure": {
+        "sha256": "53020f086479510987058a056f48a3e237c2ecc94ab65328feb67dc0bdf91145",
+        "type": "InterruptedError"
+      },
+      "launcher_result_sha256": "0d550abb71bacea8602319cac3dfb592e060257110e20ee5b46681b52b7907a2",
+      "native_exit": null,
+      "native_rows": 0,
+      "plan_sha256": "41882b0b461d2f1565972b8ac551fe2e2fb14672f436cce05cd00531810b56f6",
+      "rank": 0,
+      "remote_result_sha256": "5e387e1f4d2221ac1b0b90c1d5640f371f7aeee84811df1493992cfe5c118b22"
+    },
+    "strix-4": {
+      "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+      "classified_error": "PARENT_CLEANUP_INTERRUPTION",
+      "failure": {
+        "sha256": "53020f086479510987058a056f48a3e237c2ecc94ab65328feb67dc0bdf91145",
+        "type": "InterruptedError"
+      },
+      "launcher_result_sha256": "0d550abb71bacea8602319cac3dfb592e060257110e20ee5b46681b52b7907a2",
+      "native_exit": null,
+      "native_rows": 0,
+      "plan_sha256": "51c41ba317660988b9ac647f2d959b97efaadc982a16f7b210a168bcaada972e",
+      "rank": 1,
+      "remote_result_sha256": "15bc45da000c436e9b096199d97bd10d476d28bbe48c7ed82f8f5dc811cf3583"
+    }
+  },
+  "schema": "GLM53_MSAR_NATIVE_SETUP_FAILURE_V1",
+  "status": "FAILED_NATIVE_COMPONENT_SETUP"
+}
