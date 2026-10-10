@@ -14,7 +14,7 @@ G = Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign')
 ORIGINAL = G / 'codex/adaptive-session-supervisor-v1.py'
 ORIGINAL_SHA = '4981e66a3dc3184a1d9dcf135d58f66a3d90c8b8c399c20fe5e71aaf7a62d7b0'
 PARENT = G / 'codex/adaptive-numeric-arm-v1.py'
-PARENT_SHA = 'aabb70d1bd6f18303603205dff8ce115cebc3d00fe93e97d974110fb975a867b'
+PARENT_SHA = '8664b835d9cf0b4a9a9a496e5ba79c612758ab8fe07807cab62c694fe8b98929'
 
 
 def supervisor():

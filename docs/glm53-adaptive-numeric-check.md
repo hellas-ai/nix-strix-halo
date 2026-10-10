@@ -4,7 +4,9 @@ parent's restoration failed during subsequently reported fleet boot activity.
 The saved timing result does not establish numerical equivalence.
 
 This small check reuses the reviewed OMP parent's ownership, exclusive lease,
-startup and restoration paths on ixij/h3a3. The only OFF/ON environment difference
+startup and restoration paths on ixij/jf8. The jf8 launcher retains the same ixij runtime and adds the declarative shell
+tool dependencies; restoration removes 99 and falls back to the current
+y217/nsr2 production unit without creating 50. The only OFF/ON environment difference
 is `SGLANG_GLM53_ADAPTIVE_PREFILL`. Both numerical lanes enable the existing raw
 forced-DECODE reference and retain cadence 4, PM4, the 196608 pool and graph
 buckets 1/2/3/4. Diagnostics and prefill geometry tracing remain off.

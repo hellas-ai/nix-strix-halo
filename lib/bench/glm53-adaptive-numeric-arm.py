@@ -25,10 +25,11 @@ BUNDLE = G / 'codex/corrected-cache-tail-frozen-v5'
 BUNDLE_SHA = '8d9dd7b8b43237288d3e2362e613ab0838120d18bae2772057e9b50fa50e6e95'
 LOCK_SOURCE = G / 'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
 LOCK_SHA = '82703f4fc8cd541f39b740bdbddbf5576a303f72209f664d0e3f0e6473c45803'
-ENV_SOURCE = G / 'codex/serial-prefix-control-arm-v4/expected-env.json'
-ENV_SHA = 'f4c4759f6111a8f030bde7ee97317499d068b43cd2c2938d7ed485aa014ce765'
+ENV_SOURCE = G / 'codex/adaptive-numeric-env-v1.json'
+ENV_SHA = '9ff7d23887a8ec310ec1f577d042d005f57ef6139fca0472b2eb4bb620bf3899'
 RUNTIME = '/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20'
-SERVE = '/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve'
+SERVE = '/nix/store/jf8bjmfcrhx743nf38cphzl0ady67cm7-glm53-serve'
+SERVE_BIN_SHA = '18f7024b657d9f35523392ed441d059eafc65b53be87f2daaa09fd9260b53237'
 PYTHON = '/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3'
 HOSTS = ('strix-1', 'strix-2', 'strix-3', 'strix-4')
 SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', '-o', 'ControlMaster=no', '-o', 'ControlPath=none']
@@ -47,6 +48,7 @@ def module(name, path):
 
 def candidate_env(adaptive):
     assert adaptive in ('0', '1') and sha(ENV_SOURCE) == ENV_SHA
+    assert sha(Path(SERVE) / 'bin/glm53-serve') == SERVE_BIN_SHA
     env = json.loads(ENV_SOURCE.read_text())['plain']
     assert env['GLM_RUNTIME'] == RUNTIME and env['GLM_SERVE_BIN'] == SERVE + '/bin/glm53-serve'
     env.update(SGLANG_GLM53_ADAPTIVE_PREFILL=adaptive,
