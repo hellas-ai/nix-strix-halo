@@ -1,8 +1,14 @@
-This is an unexecuted REPORT_ONLY source draft. The frozen v2 calibration and
+This is an unexecuted REPORT_ONLY diagnostic. The frozen v2 calibration and
 its failed 1-microsecond containment assessment remain unchanged. The prospective
 path is G/codex/phase-clock-rate-diagnostic-fixture-v1, with versioned
 GLM53_PHASE_CLOCK_RATE_DIAGNOSTIC_PLAN_V1/BUNDLE_V1 schemas. Parent helper/plan
-hashes remain unbound; no preparation, freeze or native execution occurred.
+source-template hashes remain unbound. Root has prepared and frozen the
+11-file fixture with actual component/plan/parent bindings; no staging or
+native execution occurred. The preparation receipt is
+`lib/bench/results/glm53-phase-clock-rate-diagnostic-prepared-v1.json`.
+Its manifest SHA is
+`9e15d685062c85d516e6d79a880b1d6d566ffdbf74127ee3e94c9df052c61c34`.
+Root independently reran the seven persistence/structural/source CPU groups.
 
 The exact v2 native helper, ring, captured external events, payload placement,
 single-HIP-ELF API identity, inspector, canaries and publication controls remain.

@@ -1,0 +1,68 @@
+{
+  "backpressure_records": 4,
+  "calibration_qualification": "NOT_QUALIFIED_REPORT_ONLY",
+  "captured_graphs": 10,
+  "clock_armed_samples": 36,
+  "clock_parts": 1096,
+  "clock_publication_records_required": 1133,
+  "component_sha256": "96d5bbba09bc02b081edd66d03921b1c70acd1a24977a16bf319f2c45baf5075",
+  "deliberate_busy_drop": 1,
+  "durable_raw_replay_records_required": 100,
+  "fixture": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-rate-diagnostic-fixture-v1",
+  "frozen": true,
+  "inventory": {
+    "compile-receipt.json": "832abc3dbc8ae309e2d903fc54064f450addf61c1b5644a374d079c953c11426",
+    "cpu.json": "048a2ed8ee9ec94a6bda691dd77e72e3d9c0e05f41cecc198b74855a41c0818c",
+    "graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "parent-arm.py": "a2d9b3705d9638e79c0b4f37b3ee0cb4b1d601d698694c1e02fe83673491a38c",
+    "phase-clock.hip.cpp": "62a79d6c8ab3197fe6dcb60bf705c6d703a0250d595dbf4dd3504f326c5716ab",
+    "phase-clock.py": "fc1626e042b65c20a41446104eb143a6df299f646a83ad824d8421a11293fdd0",
+    "phase-clock.so": "8aa9d28ce32b0d764512ec0db8ca7ef60f7b7b00b895ebcb719b095b11347d55",
+    "plan.json": "149cdb1c47f258d757214c1600e9ed5875aca62f39b030dfc00a2fcbd5a1ce70",
+    "remote-guardian.py": "f5405654e04928827b035ff6f1e0680b25f58918af6a495b0ea108a477b4ab21",
+    "remote-helper.py": "96d5bbba09bc02b081edd66d03921b1c70acd1a24977a16bf319f2c45baf5075"
+  },
+  "lease_or_fleet_actions_for_this_preparation": false,
+  "manifest_sha256": "9e15d685062c85d516e6d79a880b1d6d566ffdbf74127ee3e94c9df052c61c34",
+  "model_quality": "UNASSESSED",
+  "native_executed": false,
+  "parent_sha256": "a2d9b3705d9638e79c0b4f37b3ee0cb4b1d601d698694c1e02fe83673491a38c",
+  "physical_busy_or_DRAM": "UNASSESSED",
+  "physical_clock_precision": "UNASSESSED",
+  "plan_sha256": "149cdb1c47f258d757214c1600e9ed5875aca62f39b030dfc00a2fcbd5a1ce70",
+  "predeclared_fit_policy": {
+    "corrected_timestamps": false,
+    "equation": "graph_us = intercept_us + slope_us_per_RTC_tick * tick_delta",
+    "later_counts": [
+      2,
+      512,
+      2048
+    ],
+    "later_reps": [
+      2,
+      3
+    ],
+    "long_held_out_count": 4096,
+    "numerical_or_physical_qualification": false,
+    "training_counts": [
+      2,
+      512,
+      2048
+    ],
+    "training_payload": false,
+    "training_reps": [
+      0,
+      1
+    ]
+  },
+  "prepared": true,
+  "root_CPU_command": "python3 -B lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/test_source.py",
+  "root_CPU_groups": 7,
+  "schema": "GLM53_PHASE_CLOCK_RATE_DIAGNOSTIC_PREPARATION_V1",
+  "source_CPU_persistence_receipt_sha256": "89e176089e624466043f5f2145474b0e6fca916d583a38006b9957ee165024b9",
+  "staged": false,
+  "status": "FROZEN_CPU_PASS_NATIVE_NOT_RUN",
+  "strict_failed_v2_manifest_unchanged": true,
+  "timed_raw_records": 96
+}
