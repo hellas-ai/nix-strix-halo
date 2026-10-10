@@ -451,3 +451,14 @@ passes. Pins and scope are recorded in
 `lib/bench/results/glm53-layer-input-capture-empty-cpu-v4.json`. Fresh
 `capture-plan-v4.json`, `capture-v4.patch` and reader-v4 leave historical
 artifacts intact; native capture and numerical equivalence remain pending.
+
+The actual v4 Nix runtime build is recorded in
+`lib/bench/results/glm53-layer-input-capture-build-v4.json`. Four-host staging
+completed in session7408 with terminal exit0:22 exact file pins per host,
+sixteen zero-descendant command closures, unchanged production identities,
+seven idle integer-zero counters and the same exclusive descriptor through
+cleanup, closed before terminal return. The independent archive is
+`lib/bench/results/glm53-layer-input-runtime-stage-v4.json`. Its completed
+stage result SHA is `17026b0b6b2d55c6760a4879b2a6ad3dd387ab9036bf5a591721c1654511da67`; the fresh capture arm and outer now
+bind that result. Staging changed no serving process and proves no numerical
+or model equivalence. The live capture and quality localization remain pending.
