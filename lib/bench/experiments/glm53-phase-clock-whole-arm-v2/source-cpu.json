@@ -1,0 +1,216 @@
+{
+  "CPU_driver_controls": [
+    "cumulative blocks not chunk counts",
+    "ordinaryEOS13",
+    "C4 common window",
+    "duplicate/zero/delayed progress",
+    "empty/missing/afterfinish/abort/decreasing/type errors",
+    "durable partial intent/event retention/no retry",
+    "ACK with actual suffix/status200",
+    "strict seven integer counters",
+    "shared cumulative deadline/no extension",
+    "actual SSE framing/DONE/bounds/socket timeout",
+    "fresh protected output",
+    "default unbound refusal"
+  ],
+  "CPU_test_transports": "Mocks only",
+  "Python": {
+    "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+    "sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+  },
+  "actual_PM4_backend": "UNASSESSED",
+  "actual_cadence_four_factory_begin_end_poll_filter_steps": [
+    4,
+    8,
+    12
+  ],
+  "actual_captured_whole_marker_nodes": 2,
+  "actual_timing_or_model_phase_sample_coverage_qualified": false,
+  "all_bindings_remain_None": true,
+  "clock_conversion": "RAW_QUERIED_RATE_ONLY_NO_EMPIRICAL_CORRECTION",
+  "commands": [
+    {
+      "argv": [
+        "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+        "-B",
+        "lib/bench/experiments/glm53-phase-clock-whole-arm-v2/test_handoff.py"
+      ],
+      "exit_code": 0,
+      "groups": 7,
+      "output_sha256": "993ef0769801fb3db95ef576600da0fd2c2e348de26697001df04737ebde0a9d"
+    },
+    {
+      "argv": [
+        "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+        "-B",
+        "lib/bench/experiments/glm53-phase-clock-whole-arm-v2/test_timing_driver.py"
+      ],
+      "exit_code": 0,
+      "groups": 6,
+      "output_sha256": "5f3c3535ec175af792c5af457f4d07f1ce68f7733e9bc098632b4c59962f8308"
+    }
+  ],
+  "files_sha256": {
+    "README.md": "19f95a332b7c209649d918d219a62ed46ccf250ff50f0cb59b1af987ccc55561",
+    "driver-local-plan.json": "bc12299112ff3419e84742f1a1babe4d6fb6d82c32900d5fac007c5413c86231",
+    "handoff.py": "56e40bb7511338961caeb0fbbd08c2ae3cf649f353b8633617aa3a0fadfdbc4d",
+    "local-plan.json": "6c765384bb779d073b4a5856a5913a2edbdd7ee52d9e10427a07f9e99d2dc1e8",
+    "reference-pins.json": "d0b69fb9c58fed84626ef2e5302f235670620446caa5f7f0e7d5ad70930daf0b",
+    "test_handoff-CPU.txt": "993ef0769801fb3db95ef576600da0fd2c2e348de26697001df04737ebde0a9d",
+    "test_handoff.py": "c44b8e6bc913ebd1b27a8380d4128fd90ddd56d176500085e897d264d626936b",
+    "test_timing_driver-CPU.txt": "5f3c3535ec175af792c5af457f4d07f1ce68f7733e9bc098632b4c59962f8308",
+    "test_timing_driver.py": "83ac4908252fb7573df32994e129f2d9117b7c72d982a0c35daa1aa9a1f5311f",
+    "timing_driver.py": "466d78e08dba40627a61ce169c79fcf7d1eb64e102820bb644dabbddf483fc23"
+  },
+  "observer_native_ring_slots_and_marker_semantics_unedited": true,
+  "observer_pins": {
+    "glm53_phase_clock.py": "14ce1a917cf5095df2086cc37410b94c457b6d48cb2fd4e19d02fe5d669ba759",
+    "phase_journal.py": "6eac5c46abed33ac338d857dbc4ae461f86623cc6035808c1308fe43b94f528d",
+    "support/phase-v1/glm53_phase_clock.hip.cpp": "62a79d6c8ab3197fe6dcb60bf705c6d703a0250d595dbf4dd3504f326c5716ab",
+    "whole-arm-handoff.json": "91dec29a9557e10612f64497392e66075637d73c7c37da178e030bd6c6243d01"
+  },
+  "pending": [
+    "actual source/provider/HIP same-process and installed package binding",
+    "private identity/PID-birth/boot brackets",
+    "owned parent/outer actual lease and absolute process deadline",
+    "static/fullvector/RID-salt/sampled-law quality policy",
+    "OFF absence check",
+    "matched-window performance aggregation/perturbation policy",
+    "observed >=2 complete context-compatible samples per ON rank/cohort"
+  ],
+  "prior_v1_bytes_preserved": {
+    "README.md": "bc560c2406b57a4e9386b1478be8fd01dd0215148214ddd14d062e72a04df49b",
+    "handoff.py": "f3f781c6329d532aff3599d9026fd26c5ef42598a0ed448241031b4125b599d5",
+    "local-plan.json": "4e23701842f81e108df37273d904f9d96603a77620ea7b523a4dfd35ecd686ea",
+    "reference-pins.json": "85eb2a7e9c99f0035819849fabbbdff89a472fc75930c076cef5d83dd2212561",
+    "source-cpu.json": "0b9d19364e55bb15759c1f4352d86f1eb13d532f034f78fcb04c0283bd234167",
+    "test_handoff.py": "8cfb595e0b33153180f399104001cfea4b96b681547298cf56e40b44bab1f370"
+  },
+  "prior_v1_commit": "96c1143a7b5d34f6798943112c9bb2013591003b",
+  "runtime_provider_identity_quality_parent_manifest_bound": false,
+  "saved_ordinary_EOS_evidence": {
+    "graph_coverage_or_model_capture_qualified": false,
+    "measured_counts": [
+      {
+        "cohort": "14k-c1",
+        "completion_tokens": [
+          13
+        ]
+      },
+      {
+        "cohort": "14k-c4",
+        "completion_tokens": [
+          13,
+          64,
+          64,
+          64
+        ]
+      },
+      {
+        "cohort": "long-c1",
+        "completion_tokens": [
+          13
+        ]
+      },
+      {
+        "cohort": "long-c4",
+        "completion_tokens": [
+          13,
+          64,
+          64,
+          64
+        ]
+      }
+    ],
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v1/session-long.json",
+    "sha256": "7e2c27c721c0fc387342c0ffdb1e35a2ba9aef7287c1aac6f2212d13b224a33b",
+    "status": "COMPLETE_REQUESTS"
+  },
+  "schema": "GLM53_WHOLE_PHASE_CLOCK_HANDOFF_SOURCE_CPU_V2",
+  "source_changes": [
+    "phase cadence64->4",
+    "fresh v2 RID namespace/schema",
+    "bounded actual native token-progress driver",
+    "explicit coverage-cap distinction"
+  ],
+  "source_default_native_load_GPU_HTTP_fleet_child_lease_or_build": false,
+  "source_references": {
+    "OMP_graph_journal_reference": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-omp-graph-journal.py",
+      "sha256": "2f3c181063712d29a9679414927db85a95a54a0519c7a4b1f93cd5ab04ff067e"
+    },
+    "OMP_graph_parent_reference": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-omp-session-graph-arm.py",
+      "sha256": "6251863311218e67601134ce51b107aa1c3f8d40d8229247b88eb774227e57f4"
+    },
+    "OMP_request_ID_fixture": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-requests-v1/data/requests.json",
+      "sha256": "bee754a4e36d232c985f7f406515e2d3ead465029da3f5a931daa93f0e0bc8b9"
+    },
+    "OMP_request_validator": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-requests-v1/prepare.py",
+      "sha256": "3a6f0e10c372f4c687a0206723691d1546b3c943954579902801a74cd21afad8"
+    },
+    "committed_token_window_reference": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-decode-check.py",
+      "sha256": "99ba635316342943396d2795d8a51c22c166948f2c2918b6596648ae982fea51"
+    },
+    "native_generate_metadata_source": {
+      "path": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/tokenizer_manager.py",
+      "sha256": "562a26cdc052ae7f98a194477e70e0277d41c1d08a18c81f5e0fd02ff48b75c5"
+    },
+    "native_reset_and_generate_server_source": {
+      "path": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/http_server.py",
+      "sha256": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7"
+    },
+    "native_source_ELF_compile_receipt": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-offline-build-v1/compile-receipt.json",
+      "sha256": "832abc3dbc8ae309e2d903fc54064f450addf61c1b5644a374d079c953c11426"
+    },
+    "old_cadence1_quality_protocol_REFERENCE_ONLY": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-quality-protocol-2026-10-09.json",
+      "sha256": "0ac745427685aae2d7d192a99b50795ccc520d411f565226b4a2d2fc9b689162"
+    },
+    "ordinary_request_driver_reference": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-moe-operand-requests-v1.py",
+      "sha256": "1ddea75f01c60bdf10f306c1ff41f16f0d82614625aebc5f8f087a4e816a15a9"
+    },
+    "owned_outer_reference": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-v4-supervisor-root-v2.py",
+      "sha256": "d6e2f1b7ea907d8c0d1c4c938082ac7dacbbee0151b1db1d35e41a1baa5bbf95"
+    },
+    "owned_parent_reference": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/adaptive-numeric-arm-v1.py",
+      "sha256": "95a233b2fc6fb29124df03d47b7a80436e21964ce58eb3c4410579f896dcd20c"
+    },
+    "quality_collect_replay_compare_draws": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-generated-prefix-check.py",
+      "sha256": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a"
+    },
+    "quality_selection_and_laws": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-quality-fixtures.py",
+      "sha256": "ffa34369d601a5aca56326858f5c4ad63816bde8da1ca21cf2b5400ac0a8df08"
+    },
+    "quality_snapshot_dependency": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-indexer-boundary-smoke.py",
+      "sha256": "5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef"
+    },
+    "unchanged_native_ELF": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-offline-build-v1/phase-clock.so",
+      "sha256": "8aa9d28ce32b0d764512ec0db8ca7ef60f7b7b00b895ebcb719b095b11347d55"
+    }
+  },
+  "static_numeric_full_vector_or_sampled_law_qualified": false,
+  "status": "PASS_SOURCE_CPU_PROPOSAL_ONLY",
+  "unchanged_bindings_deadlines_order_and_sample_requirement_ASTs": true,
+  "unchanged_handoff_function_ASTs": [
+    "quality_argv",
+    "context_compatible_sample_coverage",
+    "collect_with_identity_file",
+    "launch_argv",
+    "pending_bindings",
+    "refuse_unbound",
+    "source_contract",
+    "original_requests"
+  ]
+}
