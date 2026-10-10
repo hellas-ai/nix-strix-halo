@@ -1,0 +1,30 @@
+{
+  "copy_seconds_per_host": 120,
+  "cpu_receipt": {
+    "groups": 2,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-bootstrap-library-stage-cpu-v3-final.json",
+    "sha256": "6db41d27a5ae178ae18ffa970f001930e3d9b321ead0c65457aa54d82d90f208"
+  },
+  "fleet_or_gpu_actions": false,
+  "lease_or_child_opened": false,
+  "manifest": {
+    "external_pins": {
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-runtime-stage-v1.py": "125f1234de86b2860dcf9e5f85001f49af11a24de3aee47918c849baf1a00cfa",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-tcp-bootstrap-arm-v3/manifest.json": "59b0dd8772a5fc4153e196fa2b8ebf837b4765e688810b991090cce12ddfc04c",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/msar-tcp-bootstrap-patched-offline-build-v1/compile-receipt.json": "51fe17d867ee5362784425a1b7e87e07cbf07465e95b52a785f3767f42e38310"
+    },
+    "files": {
+      "stage-bootstrap-library-v3.md": "e4264d34045d3fa6fbf89997c844115fefe85b0d77767975375bd0d97a14c63c",
+      "stage-bootstrap-library-v3.py": "de6f9f53ddb4b83481b65b7b91d33645c20caa68e47535662a570681ffa1e4e5",
+      "test-stage-bootstrap-library-v3.py": "e592d8b0a4f3b5793d141808c06a0a76b3072eaaea4da4eb9fe2d977d9b7865c"
+    },
+    "schema": "GLM53_MSAR_LIBRARY_STAGE_SOURCE_MANIFEST_V3"
+  },
+  "manifest_sha256": "8f0625255c767e5f37ad7fed7a6845bd3036beeac73fc7a2c2df1a34df20df64",
+  "root_label": "codex-msar-bootstrap-library-stage-v3",
+  "schema": "GLM53_MSAR_LIBRARY_STAGE_PREPARATION_V3",
+  "source_sha256": "de6f9f53ddb4b83481b65b7b91d33645c20caa68e47535662a570681ffa1e4e5",
+  "staging_performed": false,
+  "status": "PASS_LOCAL_SOURCE_CALLBACK_CHECKS_ONLY",
+  "whole_parent_outer_seconds": 1000
+}
