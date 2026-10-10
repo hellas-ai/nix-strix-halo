@@ -1,0 +1,83 @@
+{
+  "schema": "GLM53_MOE_MODEL_TRANSPOSE_ACCEPTANCE_PLAN_V1",
+  "status": "SOURCE_ONLY_ROOT_BINDINGS_REQUIRED",
+  "live_execution_performed": false,
+  "bindings": {
+    "actual_production_selected_server_args_and_env": null,
+    "actual_production_runtime_and_launcher": null,
+    "actual_spec_algorithm_topk_steps_width_ragged_and_graph_buckets": null,
+    "baseline_and_candidate_runtime_launcher_source_pins": null,
+    "default_off_gate_up_transpose_selector": null,
+    "native_padding_and_actual_M_exactness_receipt": null,
+    "full_model_numerical_quality_receipt": null,
+    "same_forward_all_rank_interval_join": null,
+    "root_owned_harness_source_and_deadline": null
+  },
+  "source_assets": {
+    "exact_initial_chat_requests": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-requests-v1/data/requests.json",
+    "requests_sha256": "bee754a4e36d232c985f7f406515e2d3ead465029da3f5a931daa93f0e0bc8b9",
+    "owned_OMP_parent_template": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-omp-session-graph-arm.py",
+    "owned_OMP_outer_template": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-omp-static-graph-supervisor.py",
+    "lifecycle_reuse": "Retain reviewed actual EX, owned-child ledger, fresh outputs, independent finally restoration, original production snapshot, exact42/stop and strict idle. Root must substitute current pins and the measurement block; old ixij launcher/env/explicit1,2,3,4 buckets are not current production bindings. No new ownership framework."
+  },
+  "candidate_scope": {
+    "delta": "Only default-off gate-up N1024/K4096/M4 route-kernel program-ID axes and corresponding host grid transpose; BN2/KG16/W4/S1, FN decoding, dot128, ascending scale-FMA and output addressing unchanged. Other M and down retain baseline dispatch.",
+    "experimental_pair_base": "Both A/B use the same0wm-derived base, observer OFF, skip-zero TRUE. Restored nsr2 lacks skipping. Pair equality/padding controls do not qualify original nsr2 zero-route semantics; all-active source/CPU equality does not cover production padding.",
+    "production_compatibility_prerequisite": "Independently qualify this common experimental base against restored production with unchanged numerical limits and OMP controls before attributing any paired result to a production optimization.",
+    "gate_up_only_until_down_qualified": true,
+    "down_warning": "The original shared dispatch also serves down[288,4096,512]. A global kernel transpose changes down too; either constrain the new selector to gate-up or independently qualify down before a model arm.",
+    "all_other_flags_equal_between_A_and_B": true,
+    "unchanged": ["sampler", "spec algorithm/topk/steps/width", "graph buckets/padding", "PM4", "prefill chunk/adaptive", "pool/memory fraction", "router", "dense and KDA arithmetic", "grouped/down selectors", "collective transport", "request serialization"]
+  },
+  "quality_prerequisites": {
+    "native": "Require direct same-experimental-base original-vs-transpose BF16 bits/NaN policy, changed-input graph replay, output freshness, negative/canary controls at candidate M4 including padding/mask cases. Prove dispatch leaves other M/down unchanged. Existing captured M1/M4 gate-up equality is reusable only within its pinned source/content scope; padded/zero routes and restored nsr2 skip-zero-FALSE semantics are not filled in by AST equality.",
+    "model": "Use the existing matched topology numerical reference controls on baseline and candidate, exact input/output IDs and aligned prefixes. Preserve original limits and calibration requirements. Ordinary-sampling target/accept-reject correctness is also required if EAGLE is actually bound.",
+    "existing_limits": {"scores_floor": 0.002, "full_floor": 0.0005, "scores_cap": 0.02, "full_cap": 0.005},
+    "known_confound": "Packed-prefix construction already has a reproducible baseline numerical mismatch. Do not reinterpret it as candidate evidence, silently bypass the existing quality gate or relax thresholds. Root must establish the qualified numerical comparison before advancement.",
+    "source_AST_or_component_timing_is_model_quality_PASS": false
+  },
+  "narrow_primary_workload": {
+    "first_cohort": "14k-c4",
+    "prompt_tokens": [14500, 7586, 7586, 7586],
+    "C1_control": {"cohort": "14k-c1", "prompt_tokens": [14500]},
+    "fixed_length_params": {"temperature": 1.0, "top_p": 0.95, "max_new_tokens": 256, "ignore_eos": true},
+    "no_forced_tokens_grammar_min_new_tokens_or_reference_hook": true,
+    "output_count": "Require exactly256 tokens/request:1024 for C4 or256 for C1. Record finish_reason and actual emitted count. Early failure or fewer tokens invalidates the fixed-length performance comparison.",
+    "sampling_scope": "ignore_eos changes termination rather than token logits in pinned source; min_new_tokens is not used. This is ordinary sampling with a diagnostic stopping policy, not natural-EOS OMP equivalence. Generated IDs may differ between arms; forcing them is not a performance substitute.",
+    "warmup": "For each arm/cohort, sequential unselected fresh -warm RIDs with the same exact sealed input IDs and peer-specific salts, max_new_tokens1. Do not append warm outputs. Then submit measured explicit list RIDs and matching salt lists in one native batch. Separate namespaces but identical cache construction in A/B.",
+    "required_workload_evidence": ["exact initial ID hashes", "actual cached depths/residual prompt tokens", "all measured RID output counts", "running/queued admission", "actual simultaneous decode count and raw/captured token rows", "same cohort/context/cached geometry in both arms"],
+    "concurrency": "One batch submission is not C4 proof. Require all four concurrently decoding for the chosen steady window and retain the C3/C2/C1 drain separately; three real requests may still execute M4 because of graph padding.",
+    "page64_prompt_plus_output_bound": {"14k-c1": 14784, "14k-c4": 38400},
+    "per_request_context_limit": 131072
+  },
+  "optional_long_followup": {
+    "cohort": "long-c4",
+    "prompt_tokens": [114998, 7583, 7583, 7583],
+    "output_tokens_each": 256,
+    "page64_prompt_plus_output_bound": 138880,
+    "required_common_pool": 196608,
+    "common_memory_fraction_proposal": 0.83,
+    "scope": "An intentional common benchmark envelope in both arms; the declared production default131072 pool cannot hold this logical active bound. Cache/recurrent-state and real admission must be observed, not inferred from arithmetic. A long-C1 control has115264 page-rounded tokens.",
+    "do_not_compare_changed_pool_or_memory_fraction_between_A_and_B": true
+  },
+  "paired_run": {
+    "order": ["A", "B", "B", "A"],
+    "A": "qualified baseline, transpose selector OFF",
+    "B": "otherwise identical runtime/config, gate-up transpose ON",
+    "baseline_duplicate_control": "Retain an A/A repeated block and all samples; root selects finite existing-arm bounds before launch.",
+    "primary_metrics": ["client measured batch elapsed for equal total output count", "productive tokens/second over the verified joint decode window", "main and peer TTFT", "main decode gap p95 and max", "actual raw/captured batch-shape distribution and candidate dispatch hits"],
+    "prefill": "Report cold prompt tokens/TTFT/prefill rate separately; a warm decode result is not a cold-prefill optimization. Residual warm prefills must match between arms.",
+    "EAGLE_if_actually_enabled": "Record actual W/topk/steps, raw/padded verify rows and accepted/productive tokens per invocation; compare productive output rate, not processed draft-token throughput. Include draft, verify, draft-extend and sampler work in application timing.",
+    "all_rank_timing": "Only for source-qualified actual matched forward keys: record every rank for the same semantic invocation and take max(rank elapsed) per invocation before pooling. Keep rank distributions and peer-wait-containing intervals. Never sum rank intervals or take max of unrelated pooled rank means. If a verified join/whole-phase hook is absent, leave it UNASSESSED and use end-to-end client metrics as the primary result.",
+    "component_interval_limit": "The saved serial-rank16-repeat component graphs cannot supply whole-model or slowest-rank phase timing. Existing sampled plain OMP graphs have no actual verify coverage or cross-rank invocation join.",
+    "interference": "The campaign EX protects cooperating campaign work only; it does not attest fleet-wide exclusivity. Preserve paired control noise and report interruptions/config changes, including foreign activity."
+  },
+  "natural_OMP_secondary": {
+    "reuse": "Original rendered chat/tools/reasoning and generated multi-turn session harness; no ignore_eos override.",
+    "measure": "Main/agent TTFT, decode gaps, output counts/EOS and tool/protocol quality with identical initial context/concurrency/caps. Unequal realized outputs make full-wall speedup conditional; report them explicitly.",
+    "initial_chat_fixture_is_full_session_equivalence": false
+  },
+  "advancement": "Require quality, exact paired workload/config and complete health/ownership restoration. Advance only if repeated application-level benefit is distinguishable from retained A/A drift, with C1 and interactive gaps assessed separately. Mixed/small effects remain inconclusive; no new arbitrary speed threshold.",
+  "physical_DRAM_bandwidth_or_hardware_roofline_claim": false,
+  "whole_phase_timing_qualified": false
+}

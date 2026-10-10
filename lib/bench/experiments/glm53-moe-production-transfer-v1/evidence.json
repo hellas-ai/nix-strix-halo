@@ -1,0 +1,466 @@
+{
+  "CPU_work": "AST parsing and extracted real bucket generator only; no Torch/Triton import, native load, GPU initialization or network",
+  "FN_FP32_decoder_AST_equal": true,
+  "FN_FP32_decoder_AST_sha256": "f867f5d4bd5cf71d95d79f1f803b42e1e7d7a1d283c6c108001df16998598970",
+  "active_GEMV_arithmetic_subtree_AST_equal": true,
+  "active_subtree_AST_sha256": "000a16e0a95ce9ba0e922e6274c2fc5733bbeb5510449b9819ead1c8d7c871a3",
+  "actual_production_EAGLE_enabled": "UNBOUND; local unit/launcher source has no speculative arguments and Spec defaults to None",
+  "actual_production_server_args": "UNBOUND; health/PID/empty-dropin restoration is not selected argv/environment readback",
+  "capture_checkpoint": {
+    "config_path": "/models/GLM-5.3-Flash-FP8/config.json",
+    "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "header_archive_sha256": "b12b9a105aedf2a4454ab8768fb7b69bea74b3cbec76254000ceb3da36562b08",
+    "header_revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+    "index_path": "/models/GLM-5.3-Flash-FP8/model.safetensors.index.json",
+    "index_sha256": "3c3f40366a53c3fd7974b4eab7881a365a98c2a4329150befebab99fe7c18b05"
+  },
+  "capture_cohorts": [
+    {
+      "M": 1,
+      "active_page_tokens_bound": 14592,
+      "label": "14k-c1",
+      "output_cap": 64,
+      "prompt_tokens": [
+        14500
+      ]
+    },
+    {
+      "M": 4,
+      "active_page_tokens_bound": 37632,
+      "label": "14k-c4",
+      "output_cap": 64,
+      "prompt_tokens": [
+        14500,
+        7586,
+        7586,
+        7586
+      ]
+    },
+    {
+      "M": 1,
+      "active_page_tokens_bound": 115072,
+      "label": "long-c1",
+      "output_cap": 64,
+      "prompt_tokens": [
+        114998
+      ]
+    },
+    {
+      "M": 4,
+      "active_page_tokens_bound": 138112,
+      "label": "long-c4",
+      "output_cap": 64,
+      "prompt_tokens": [
+        114998,
+        7583,
+        7583,
+        7583
+      ]
+    }
+  ],
+  "capture_fixed_env": {
+    "GLM_CONTEXT_LENGTH": "131072",
+    "GLM_CUDA_GRAPH": "0",
+    "GLM_EXTRA_ARGS": "--prefill-decode-interval 4",
+    "GLM_MAX_REQUESTS": "4",
+    "GLM_MAX_TOTAL_TOKENS": "196608",
+    "GLM_MEMORY_FRACTION": "0.83",
+    "GLM_PM4": "1",
+    "GLM_PREFILL_CHUNK": "1024",
+    "GLM_RADIX_CACHE": "1",
+    "GLM_RUNTIME": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+    "SGLANG_GLM53_BF16_SHADOW_MIN_M": "16",
+    "SGLANG_GLM53_MOE_GEMV_MAX_ROWS": "16",
+    "SGLANG_GLM53_MOE_GROUPED": "1",
+    "SGLANG_GLM53_MOE_GROUPED_DOWN_MIN_ROWS": "1",
+    "SGLANG_GLM53_MOE_GROUPED_UP_MIN_ROWS": "24",
+    "SGLANG_GLM53_MOE_SKIP_ZERO_ROUTES": "1"
+  },
+  "capture_source_runtime": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "conditional_EAGLE_default_capture_buckets": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "conditional_uniform_EAGLE_geometry": [
+    {
+      "captured_M1_or4_geometry_only": true,
+      "gate_up_routes": 8,
+      "requests": 1,
+      "unpadded_token_rows": 1,
+      "width": 1
+    },
+    {
+      "captured_M1_or4_geometry_only": false,
+      "gate_up_routes": 16,
+      "requests": 2,
+      "unpadded_token_rows": 2,
+      "width": 1
+    },
+    {
+      "captured_M1_or4_geometry_only": false,
+      "gate_up_routes": 24,
+      "requests": 3,
+      "unpadded_token_rows": 3,
+      "width": 1
+    },
+    {
+      "captured_M1_or4_geometry_only": true,
+      "gate_up_routes": 32,
+      "requests": 4,
+      "unpadded_token_rows": 4,
+      "width": 1
+    },
+    {
+      "captured_M1_or4_geometry_only": false,
+      "gate_up_routes": 16,
+      "requests": 1,
+      "unpadded_token_rows": 2,
+      "width": 2
+    },
+    {
+      "captured_M1_or4_geometry_only": true,
+      "gate_up_routes": 32,
+      "requests": 2,
+      "unpadded_token_rows": 4,
+      "width": 2
+    },
+    {
+      "captured_M1_or4_geometry_only": false,
+      "gate_up_routes": 48,
+      "requests": 3,
+      "unpadded_token_rows": 6,
+      "width": 2
+    },
+    {
+      "captured_M1_or4_geometry_only": false,
+      "gate_up_routes": 64,
+      "requests": 4,
+      "unpadded_token_rows": 8,
+      "width": 2
+    },
+    {
+      "captured_M1_or4_geometry_only": true,
+      "gate_up_routes": 32,
+      "requests": 1,
+      "unpadded_token_rows": 4,
+      "width": 4
+    },
+    {
+      "captured_M1_or4_geometry_only": false,
+      "gate_up_routes": 64,
+      "requests": 2,
+      "unpadded_token_rows": 8,
+      "width": 4
+    },
+    {
+      "captured_M1_or4_geometry_only": false,
+      "gate_up_routes": 96,
+      "requests": 3,
+      "unpadded_token_rows": 12,
+      "width": 4
+    },
+    {
+      "captured_M1_or4_geometry_only": false,
+      "gate_up_routes": 128,
+      "requests": 4,
+      "unpadded_token_rows": 16,
+      "width": 4
+    }
+  ],
+  "extra_capture_argument": "SKIP_ZERO_ROUTE",
+  "files_sha256": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-requests-v1/data/requests.json": "bee754a4e36d232c985f7f406515e2d3ead465029da3f5a931daa93f0e0bc8b9",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-requests-v1/prepare.py": "3a6f0e10c372f4c687a0206723691d1546b3c943954579902801a74cd21afad8",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-moe-operand-capture-arm-bound-v2.py": "3b376daf7dbbd3096a338b3501e2b078c47bcc4150d8cd5b004bf92252c94862",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-omp-session-graph-arm.py": "6251863311218e67601134ce51b107aa1c3f8d40d8229247b88eb774227e57f4",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-omp-static-graph-supervisor.py": "5086976ff77f2c30d4f04b32b026ff1a443b50087b113f4c5c2ccff2c2d9579f",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-operand-capture-actual-v2.json": "fcd57b2469659b0c61bf9f44d4f106736cbc630fa4bc362ce68fd8c80b38064d",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-repeat16-captured-route-axis-actual-v1.json": "d19481bd83dfa2f5539da33a385db0841a8d54de68a919566b4d66cb3114c2a7",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-route-inventory-actual-v2.json": "013246e5b2b26328734ab5984f5f79711ed8a61b20142eddd97e978ffb1697c0",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-omp-static-graph-session-v2.json": "47a1a765cad193238b597c9553096e6199e2aea4d16fdbbb00a33451cf02f4dc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/candidate-selected-server-info-v2.json": "a8a731566a1d57b3c53f11638cba596963a52f1f9b6e432dc887ecc6b98aa6e2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/glm53-session-check.py": "ef8b7476d70c7e9fb42a9d363bd733a1f7a7bc743ec0100041207437182f3925",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/manifest.json": "77cd6ce3844f517f40953a18511c93edf85dbcdade140d757f534df8afed14c3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/expected-env.json": "b973e15d8f93a6ab4564ac73fd1396e0136fd693737e346e772a11ea3b9d8232",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v2/operand-plan.json": "cef8da227a31fb42375743a9e29f43410240e547176c0e60e4a21587cdbcbd01",
+    "/mnt/Home/src/nixos-config/machines/x86/strix-halo/glm53-serve.nix": "68a80e8494df32c1c521c2d74feec5679975a7954ca00e0e2cca3678f0b95b90",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/glm53_moe_grouped.py": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/cuda_graph_hook.py": "f11390ed5c0ecef2b107ec328b83ab796ad6837f096023c1b7da37a3f65f3ac9",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/schedule.py": "a63fd7948a8192adc30b08815d9207f9161ac394d2090eeaefb6d459354a9789",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/spec.py": "4e02869c9facecf1fcc4decaf6f98ce29c0fc5d23a775dac9c90777a2ff18143",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/speculative_hook.py": "e55de77834e204f287e6083a5039090a37d898fbcaa7fcff21f306c2a37ba000",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/validation_hook.py": "6dc750f571d679721d95da54689558c982d136c2e44a21a59137f0f4b5876aa2",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_moe_decode_operands.py": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/runner/base_cuda_graph_runner.py": "03098df21a963d28f8075e0630a2bc1c356560449f9ca5f9e74dfb5f9892b7ed",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_params.py": "7295f275a1a286ae5a4414bcedd1d48a3a9824a0c2a5c915e091ed06b6f74730",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/adaptive_runtime_state.py": "40cc025d7475cc0483ef595463a6bae39a4590a57de539bb80369d267be00d1c",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/adaptive_spec_params.py": "433229ac088abb2cc9195bd7b52869583db4fcb7788a0a0c3d789b53e36561db",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/eagle_info.py": "f84f8f120856889e074af029f251f8603a6b1ab82a4cfbfdb747345d78b4cb44",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/eagle_utils.py": "576c21c75ca847c59afee6b62c2b7577f4fcca3f37948ed638bb8f97c659b13f",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/eagle_worker_common.py": "c9ce9f0b0e1595c454fbefa74963f82fca147810c35f262fcdf6136d20b0c1f6",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/eagle_worker_v2.py": "668a641e80d77b01317fb98c3d67d336eb5d0490342290fecaa07066b625c8fd",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/spec_info.py": "70b5ad7da7caa65afd07e361dd936c6a13d6093a7eabf3a57e1ed534fbf92840",
+    "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/spec_utils.py": "a1884b812ab9f508d92be0f272a90439afed340b2fcb50e7aad258986bb1adbf",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/cuda_graph_hook.py": "f11390ed5c0ecef2b107ec328b83ab796ad6837f096023c1b7da37a3f65f3ac9",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/schedule.py": "a63fd7948a8192adc30b08815d9207f9161ac394d2090eeaefb6d459354a9789",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/spec.py": "4e02869c9facecf1fcc4decaf6f98ce29c0fc5d23a775dac9c90777a2ff18143",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/speculative_hook.py": "493bf5aa1703bdf93cf9b663c53f55dfc699ae2ad126cb4572b1c2fe940f8eef",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/validation_hook.py": "6dc750f571d679721d95da54689558c982d136c2e44a21a59137f0f4b5876aa2",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/schedule_batch.py": "06777e7b4c8a1d0b978a42c0370cf359a552fe7a23db411262f650db19755f7d",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/runner/base_cuda_graph_runner.py": "03098df21a963d28f8075e0630a2bc1c356560449f9ca5f9e74dfb5f9892b7ed",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py": "55892739b9c577ae43a60d5d31eac53f81e2b4aeca57ef5368b9c881117889d8",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_params.py": "7295f275a1a286ae5a4414bcedd1d48a3a9824a0c2a5c915e091ed06b6f74730",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/adaptive_runtime_state.py": "40cc025d7475cc0483ef595463a6bae39a4590a57de539bb80369d267be00d1c",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/adaptive_spec_params.py": "7dd3c58b38be53d24c991c2ad02cd4607dc2fa0683d91f65df7a4442f2c57121",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/eagle_info.py": "f84f8f120856889e074af029f251f8603a6b1ab82a4cfbfdb747345d78b4cb44",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/eagle_utils.py": "a822bb76c1a5d41fd305a67e2c0385e9b555025c1b54e9819d21b59e4c93fbce",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/eagle_worker_common.py": "c9ce9f0b0e1595c454fbefa74963f82fca147810c35f262fcdf6136d20b0c1f6",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/eagle_worker_v2.py": "8fc9285c458d746874c96da7b16bef2733509dea3d1170cbad9e787bcde67754",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/spec_info.py": "70b5ad7da7caa65afd07e361dd936c6a13d6093a7eabf3a57e1ed534fbf92840",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/speculative/spec_utils.py": "19fc4739de4385dda643dbc200eb3e9055bec2166845a86a0481e1b75cd86f96",
+    "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94",
+    "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve/bin/glm53-serve": "f444b04aae87fd95e7442ef0d223a390a904bbbaa4b7dcd16c66a213b59f97ec"
+  },
+  "kernel_whole_AST_equal": false,
+  "kernel_whole_AST_sha256": [
+    "4fcf4926e86a7ea8adf5c03275c6a5a8c80c7b5357990f086364a8d43c303231",
+    "a1df35c60fe9d7bf82a62f3fb2e98b10a9aae26d10be4b0dffb44b827cb8540f"
+  ],
+  "model_performance_or_hardware_roofline_claim": false,
+  "plain_default_graph_mapping": [
+    {
+      "captured_requests": 1,
+      "gate_up_physical_route_slots": 8,
+      "model_token_rows": 1,
+      "real_request_route_slots": 8,
+      "real_requests": 1
+    },
+    {
+      "captured_requests": 2,
+      "gate_up_physical_route_slots": 16,
+      "model_token_rows": 2,
+      "real_request_route_slots": 16,
+      "real_requests": 2
+    },
+    {
+      "captured_requests": 4,
+      "gate_up_physical_route_slots": 32,
+      "model_token_rows": 4,
+      "real_request_route_slots": 24,
+      "real_requests": 3
+    },
+    {
+      "captured_requests": 4,
+      "gate_up_physical_route_slots": 32,
+      "model_token_rows": 4,
+      "real_request_route_slots": 32,
+      "real_requests": 4
+    }
+  ],
+  "production_source_default_capture_buckets": [
+    1,
+    2,
+    4
+  ],
+  "production_source_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "saved_OMP_actual_sample_shapes": {
+    "strix-1": [
+      {
+        "captured_key_size": 1,
+        "captured_num_tokens": 1,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 1,
+        "raw_num_tokens": 1,
+        "samples": 39,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 2,
+        "captured_num_tokens": 2,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 2,
+        "raw_num_tokens": 2,
+        "samples": 2,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 3,
+        "captured_num_tokens": 3,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 3,
+        "raw_num_tokens": 3,
+        "samples": 2,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 4,
+        "captured_num_tokens": 4,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 4,
+        "raw_num_tokens": 4,
+        "samples": 14,
+        "worker": "target"
+      }
+    ],
+    "strix-2": [
+      {
+        "captured_key_size": 1,
+        "captured_num_tokens": 1,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 1,
+        "raw_num_tokens": 1,
+        "samples": 39,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 2,
+        "captured_num_tokens": 2,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 2,
+        "raw_num_tokens": 2,
+        "samples": 2,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 3,
+        "captured_num_tokens": 3,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 3,
+        "raw_num_tokens": 3,
+        "samples": 2,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 4,
+        "captured_num_tokens": 4,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 4,
+        "raw_num_tokens": 4,
+        "samples": 14,
+        "worker": "target"
+      }
+    ],
+    "strix-3": [
+      {
+        "captured_key_size": 1,
+        "captured_num_tokens": 1,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 1,
+        "raw_num_tokens": 1,
+        "samples": 39,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 2,
+        "captured_num_tokens": 2,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 2,
+        "raw_num_tokens": 2,
+        "samples": 2,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 3,
+        "captured_num_tokens": 3,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 3,
+        "raw_num_tokens": 3,
+        "samples": 2,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 4,
+        "captured_num_tokens": 4,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 4,
+        "raw_num_tokens": 4,
+        "samples": 14,
+        "worker": "target"
+      }
+    ],
+    "strix-4": [
+      {
+        "captured_key_size": 1,
+        "captured_num_tokens": 1,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 1,
+        "raw_num_tokens": 1,
+        "samples": 39,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 2,
+        "captured_num_tokens": 2,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 2,
+        "raw_num_tokens": 2,
+        "samples": 2,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 3,
+        "captured_num_tokens": 3,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 3,
+        "raw_num_tokens": 3,
+        "samples": 2,
+        "worker": "target"
+      },
+      {
+        "captured_key_size": 4,
+        "captured_num_tokens": 4,
+        "captured_tokens_per_request": 1,
+        "forward_mode": "DECODE",
+        "ragged_verify": false,
+        "raw_batch_size": 4,
+        "raw_num_tokens": 4,
+        "samples": 14,
+        "worker": "target"
+      }
+    ]
+  },
+  "saved_OMP_verify_samples": 0,
+  "saved_routes_all_nonzero_no_within_request_duplicates": true,
+  "schema": "GLM53_MOE_PRODUCTION_TRANSFER_SOURCE_EVIDENCE_V1",
+  "status": "SOURCE_AND_SAVED_ONLY_TRANSFER_LIMITS_ESTABLISHED",
+  "transfer": "Exact saved gate/up operand bits/layout, logical route inventory and component output equality in0wm plain M1/M4. EAGLE route correlation, padded rows, other M, draft/down/whole-model intervals and production loaded state are not established."
+}
