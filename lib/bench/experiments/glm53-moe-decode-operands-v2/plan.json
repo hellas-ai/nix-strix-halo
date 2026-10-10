@@ -1,0 +1,210 @@
+{
+  "actual_installed_hook_contract": {
+    "down_call_line": 850,
+    "first_call_line": 646,
+    "pre_quant_attachment_after_dispatch": true,
+    "sequence": "_fused_moe_kernel_sequence"
+  },
+  "checkpoint": {
+    "config": {
+      "path": "/models/GLM-5.3-Flash-FP8/config.json",
+      "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f"
+    },
+    "current_loaded_payload_identity": "PENDING; archive/config do not attest live loaded weights",
+    "header_archive": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/roofline-audit/checkpoint-headers.json.zst",
+      "sha256": "b12b9a105aedf2a4454ab8768fb7b69bea74b3cbec76254000ceb3da36562b08"
+    },
+    "header_revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+    "index": {
+      "path": "/models/GLM-5.3-Flash-FP8/model.safetensors.index.json",
+      "sha256": "3c3f40366a53c3fd7974b4eab7881a365a98c2a4329150befebab99fe7c18b05"
+    }
+  },
+  "cohorts": [
+    {
+      "actual_M": 1,
+      "context_kind": "Existing warmed ~14.5K control",
+      "label": "14k-c1",
+      "steps": 4
+    },
+    {
+      "actual_M": 4,
+      "context_kind": "Warmed ~14K main plus three independent-review peers ~8K",
+      "label": "14k-c4",
+      "steps": 4
+    },
+    {
+      "actual_M": 1,
+      "context_kind": "Existing OMP long main ~115K",
+      "label": "long-c1",
+      "steps": 4
+    },
+    {
+      "actual_M": 4,
+      "context_kind": "Existing OMP ~115K main plus three fresh ~7.5K agents",
+      "label": "long-c4",
+      "steps": 4
+    }
+  ],
+  "default_enabled": false,
+  "followup": "Native paired baseline/transpose graph on these exact operands: bitwise baseline reconstruction then bitwise candidate (NaNs checked separately), balanced warm/cache controls and per-layer route multiplicity. No automatic model promotion.",
+  "future_parent": {
+    "collection_bound_seconds": 600,
+    "command_or_namespace": "PENDING ROOT REVIEW; no live parent or freeze generated",
+    "reuse": "Existing root-owned OMP/capture owner, before/after all-four PID/birth/boot/dropin equality, exact42+stop, seven integer-zero idle fields, strict local/remote owner cleanup and retained EX",
+    "whole_parent_bound_seconds": 4600
+  },
+  "hooks": {
+    "BF16_and_routes": "_fused_moe_kernel_sequence: immediately before its first invoke_fused_moe_kernel; hidden_states and actual topk_ids/topk_weights",
+    "baseline_output": "Same selected per-route GEMV branch: after unchanged launch, before returning C to existing activation",
+    "existing_dispatch_hook_limit": "post-dispatch can observe BF16/TopK; pre_quant is attached afterward in fused_moe_triton/layer.py and is not attested by that hook",
+    "layer_identity": "Glm5NextDecoderLayer.forward: observer context only around existing self.mlp call; layer_id and prepared ForwardBatch packet",
+    "quantized_input": "invoke_fused_moe_kernel: after existing quantization and after grouped/WMMA eligibility decisions, immediately before per-route GEMV launch",
+    "request_identity": "ForwardBatch.init_new(batch, runner): snapshot CPU Req RID/origin hash/cache salt, CPU seq lengths; no prompt or origin token payload"
+  },
+  "installed_source_sha256": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+    "kernels/ops/moe/glm53_moe_grouped.py": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+    "kernels/ops/quantization/fp8_kernel.py": "c200f1c6d5e9d2568cff1329cb5f70a46ca6b6ff17ebf9b9ec62f8860dc97152",
+    "kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6",
+    "srt/distributed/parallel_state_wrapper.py": "910ac5af01eb34f2c2a5abf4699f5a40f637989d727bb3beb657e68e7ed72e8b",
+    "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+    "srt/layers/moe/moe_runner/triton.py": "84f917798fe0fe9ac62351bb3c39858cd03834bda00d86aca294a6845afaac9c",
+    "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f",
+    "srt/layers/moe/token_dispatcher/base.py": "c9d4b8cd405f611507b22a372412079c9926b98d095e7a9eda71c29d350270c6",
+    "srt/layers/moe/token_dispatcher/standard.py": "07337519edb2dc17460a84c712e90b5be758af3c1cef7eab1797fa0d75bf8d42",
+    "srt/layers/moe/topk.py": "31927149260fb559d204dd3c4a61a45414d29d577a733bdab0ef25a7921c8b59",
+    "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+    "srt/managers/glm53_layer_input_capture.py": "f98d904d52ac8bed222bba6f865739e558c18a52917a920d78e17ba99eb82749",
+    "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+    "srt/model_executor/forward_batch_info.py": "94165d7ee974180efc2a845e9847b8387fcb1c017564c54403fee58de6b1bc53",
+    "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+    "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+    "srt/models/glm5_next.py": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8",
+    "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+  },
+  "kernel_candidate": {
+    "BLOCK_N": 2,
+    "KG": 16,
+    "MUL_ROUTE": false,
+    "SKIP_ZERO_ROUTE": true,
+    "TOP_K": 8,
+    "baseline_grid": [
+      "N//2",
+      "M*8"
+    ],
+    "candidate_grid": [
+      "M*8",
+      "N//2"
+    ],
+    "path": "gate-up-route-axis.py",
+    "sha256": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258",
+    "source_proof": "Complete installed kernel AST equal after only two program-ID reversals; exact FN decoder AST"
+  },
+  "payload": {
+    "additional_route_bytes_for_39_unsampled_layers_per_rank": 99840,
+    "all_layer_route_bytes_per_rank": 107520,
+    "all_layers": "TopK IDs/weights only, with layer, rank, forward index, actual M, physical input rows and skip-zero setting; report per-rank active expert union/multiplicities without assuming rank equality",
+    "blocking": "Explicit diagnostic CPU transfers allowed only eager; exact transfer count and bytes required",
+    "full_selected_operand_bytes_per_rank": 3463680,
+    "sampled_layers": {
+      "BF16_input": "uint16 storage bits [M,4096]",
+      "FP8_input": "uint8 storage bits [M,4096]",
+      "activation_scales": "FP32 [M,32], actual strides recorded",
+      "baseline_gate_up": "uint16 storage bits [M*8,1024]",
+      "topk_ids": "int32 [M,8]",
+      "topk_weights": "FP32 [M,8], preserve zero-route values"
+    },
+    "semantic_metadata": "Numeric current input IDs/positions plus CPU sequence lengths, peer hashes and readonly request/state-slot labels; no full states",
+    "total_file_payload_bytes_limit_per_rank": 5242880,
+    "weights": "No full expert-weight copies; future component loads exact checkpoint shards/transforms and must reproduce captured baseline C before candidate comparison"
+  },
+  "proposal_source_sha256": "5a3234b8b92635126943bdf68a9a723abba646bedb1878cbf35f372ac020eb4f",
+  "runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "schema": "GLM53_MOE_DECODE_OPERAND_SOURCE_PROPOSAL_V1",
+  "scope": {
+    "BF16_shadow_min_M": 16,
+    "MoE_gemv_max_rows": 16,
+    "MoE_grouped": 1,
+    "PM4": 1,
+    "adaptive_prefill": 0,
+    "arithmetic_correspondence": "Pin same GEMV/quantization source and record actual branch/shape/strides. Eager source identity does not establish graph operand, route, state or output equivalence.",
+    "disable_cuda_graph": true,
+    "disable_overlap_schedule": false,
+    "eager_only": true,
+    "grouped_down_min_rows": 1,
+    "grouped_up_min_rows": 24,
+    "indexer16k": 0,
+    "max_running_requests": 4,
+    "memory_fraction": 0.83,
+    "mode": "plain DECODE only",
+    "numerical_quality": "UNASSESSED; no forced-reference or sampled-law PASS",
+    "other_settings": "Inherit and attest the frozen OMP normal settings; no prefill/quality hook enabled",
+    "performance": "UNASSESSED; blocking diagnostic capture cannot time model or establish DRAM/busy/roofline",
+    "pool_tokens": 196608,
+    "prefill_chunk": 1024,
+    "prefill_decode_interval": 4,
+    "reference_switch": 0,
+    "sampled_temperature": 1.0,
+    "sampled_top_p": 0.95,
+    "skip_zero_routes": 1,
+    "topology": "TP4/EP1/MoE-DP1/DP1/CP1/PP1; no TBO, no token-sharding, standard dispatcher/Triton runner"
+  },
+  "selection": {
+    "nonmatching_forwards": "No tensor copies; bounded by the parent collection timeout",
+    "required_before_launch": "Root freezes exact input fixture/ordered RID hashes, context ranges and normal-request JSON; proposal cannot launch",
+    "required_layers": [
+      3,
+      24,
+      44
+    ],
+    "route_only_layers": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "rule": "First four DECODE forwards satisfying all sealed cohort peers and exact actual M; no selection by route union, output or timing",
+    "unexpected_rows_or_missing_samples": "Fail cohort; do not relabel eager padding or partial C4 as qualified"
+  },
+  "status": "SOURCE_PROPOSAL_ONLY_NOT_WIRED_OR_FROZEN"
+}

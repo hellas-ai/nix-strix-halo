@@ -1,0 +1,28 @@
+{
+  "GPU_or_fleet_or_package_build": false,
+  "applied_source_sha256": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+    "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "6ec5374d76b0c0a60767c9cc57695ba91d8039c7e5a579da4d9476b8a9c28b8c",
+    "srt/managers/glm53_moe_decode_operands.py": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+    "srt/model_executor/forward_batch_info.py": "931883a01b778f15ceacab1a5f453308c49a2f9f5bc8336ae2b47081b92468a8",
+    "srt/models/glm5_next.py": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce"
+  },
+  "baseline_runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "baseline_source_sha256": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+    "srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f",
+    "srt/model_executor/forward_batch_info.py": "94165d7ee974180efc2a845e9847b8387fcb1c017564c54403fee58de6b1bc53",
+    "srt/models/glm5_next.py": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8"
+  },
+  "default_off_no_Torch_IO": "Qualified by CPU test; new observer import uses standard library only",
+  "install": "Apply producer.patch to installed-wheel root with zero fuzz/offset, then installed-source CPU test; Nix wiring/build is not included",
+  "numeric_kernel_and_activation_down_combine": "Exact source bytes after reversing only observer insertions; no modification to any kernel body",
+  "numerical_graph_or_model_equivalence": "UNASSESSED",
+  "patch_sha256": "408da61cd0465c825d0171c3df03254a2663ab6710bbb5a34c14175474da5e1c",
+  "prelease_check": "Import producer.py without PLAN env and call validate_plan on bound file before lease; current None bindings refuse",
+  "producer_sha256": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5",
+  "runtime_plan_sha256": "933599f4ed9ba4d17fbb7dc2ab20ec1e0c51719461f7e6e30e9f6e52f7959d23",
+  "runtime_plan_source_pin_count": 22,
+  "schema": "GLM53_MOE_DECODE_OPERAND_UNAPPLIED_BUILD_PLAN_V1",
+  "status": "SOURCE_ONLY_UNAPPLIED_UNBOUND"
+}
