@@ -1,0 +1,332 @@
+{
+  "GPU_or_network_or_native_execution": false,
+  "checkpoint": {
+    "checked_header_count": 72576,
+    "checked_headers_canonical_sha256": "fd2b9e48f40b80f50e6dffd28a456c83c2e0add964940cb775068493288abb72",
+    "header_archive": {
+      "decoded_bytes": 13936784,
+      "decoded_sha256": "7ba355088fcda0689d3665538d9e0c134f20829ca46b93393220b966f10bd455",
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/roofline-audit/checkpoint-headers.json.zst",
+      "sha256": "b12b9a105aedf2a4454ab8768fb7b69bea74b3cbec76254000ceb3da36562b08"
+    },
+    "revision": "eb9eb208eb0d988989d07a6a12d0fdeb5f52574a",
+    "selected_headers": {
+      "model.language_model.layers.24.mlp.experts.0.down_proj.weight": {
+        "data_offsets": [
+          3979617112,
+          3988005720
+        ],
+        "dtype": "F8_E4M3",
+        "file": "model-00022-of-00062.safetensors",
+        "shape": [
+          4096,
+          2048
+        ]
+      },
+      "model.language_model.layers.24.mlp.experts.0.down_proj.weight_scale_inv": {
+        "data_offsets": [
+          959832,
+          961880
+        ],
+        "dtype": "F32",
+        "file": "model-00022-of-00062.safetensors",
+        "shape": [
+          32,
+          16
+        ]
+      },
+      "model.language_model.layers.24.mlp.experts.0.gate_proj.weight": {
+        "data_offsets": [
+          3988005720,
+          3996394328
+        ],
+        "dtype": "F8_E4M3",
+        "file": "model-00022-of-00062.safetensors",
+        "shape": [
+          2048,
+          4096
+        ]
+      },
+      "model.language_model.layers.24.mlp.experts.0.gate_proj.weight_scale_inv": {
+        "data_offsets": [
+          961880,
+          963928
+        ],
+        "dtype": "F32",
+        "file": "model-00022-of-00062.safetensors",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "model.language_model.layers.24.mlp.experts.0.up_proj.weight": {
+        "data_offsets": [
+          3996394328,
+          4004782936
+        ],
+        "dtype": "F8_E4M3",
+        "file": "model-00022-of-00062.safetensors",
+        "shape": [
+          2048,
+          4096
+        ]
+      },
+      "model.language_model.layers.24.mlp.experts.0.up_proj.weight_scale_inv": {
+        "data_offsets": [
+          963928,
+          965976
+        ],
+        "dtype": "F32",
+        "file": "model-00022-of-00062.safetensors",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "model.language_model.layers.3.mlp.experts.0.down_proj.weight": {
+        "data_offsets": [
+          909817688,
+          918206296
+        ],
+        "dtype": "F8_E4M3",
+        "file": "model-00031-of-00062.safetensors",
+        "shape": [
+          4096,
+          2048
+        ]
+      },
+      "model.language_model.layers.3.mlp.experts.0.down_proj.weight_scale_inv": {
+        "data_offsets": [
+          187992,
+          190040
+        ],
+        "dtype": "F32",
+        "file": "model-00031-of-00062.safetensors",
+        "shape": [
+          32,
+          16
+        ]
+      },
+      "model.language_model.layers.3.mlp.experts.0.gate_proj.weight": {
+        "data_offsets": [
+          918206296,
+          926594904
+        ],
+        "dtype": "F8_E4M3",
+        "file": "model-00031-of-00062.safetensors",
+        "shape": [
+          2048,
+          4096
+        ]
+      },
+      "model.language_model.layers.3.mlp.experts.0.gate_proj.weight_scale_inv": {
+        "data_offsets": [
+          190040,
+          192088
+        ],
+        "dtype": "F32",
+        "file": "model-00031-of-00062.safetensors",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "model.language_model.layers.3.mlp.experts.0.up_proj.weight": {
+        "data_offsets": [
+          926594904,
+          934983512
+        ],
+        "dtype": "F8_E4M3",
+        "file": "model-00031-of-00062.safetensors",
+        "shape": [
+          2048,
+          4096
+        ]
+      },
+      "model.language_model.layers.3.mlp.experts.0.up_proj.weight_scale_inv": {
+        "data_offsets": [
+          192088,
+          194136
+        ],
+        "dtype": "F32",
+        "file": "model-00031-of-00062.safetensors",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "model.language_model.layers.44.mlp.experts.0.down_proj.weight": {
+        "data_offsets": [
+          3149144920,
+          3157533528
+        ],
+        "dtype": "F8_E4M3",
+        "file": "model-00053-of-00062.safetensors",
+        "shape": [
+          4096,
+          2048
+        ]
+      },
+      "model.language_model.layers.44.mlp.experts.0.down_proj.weight_scale_inv": {
+        "data_offsets": [
+          757080,
+          759128
+        ],
+        "dtype": "F32",
+        "file": "model-00053-of-00062.safetensors",
+        "shape": [
+          32,
+          16
+        ]
+      },
+      "model.language_model.layers.44.mlp.experts.0.gate_proj.weight": {
+        "data_offsets": [
+          3157533528,
+          3165922136
+        ],
+        "dtype": "F8_E4M3",
+        "file": "model-00053-of-00062.safetensors",
+        "shape": [
+          2048,
+          4096
+        ]
+      },
+      "model.language_model.layers.44.mlp.experts.0.gate_proj.weight_scale_inv": {
+        "data_offsets": [
+          759128,
+          761176
+        ],
+        "dtype": "F32",
+        "file": "model-00053-of-00062.safetensors",
+        "shape": [
+          16,
+          32
+        ]
+      },
+      "model.language_model.layers.44.mlp.experts.0.up_proj.weight": {
+        "data_offsets": [
+          3165922136,
+          3174310744
+        ],
+        "dtype": "F8_E4M3",
+        "file": "model-00053-of-00062.safetensors",
+        "shape": [
+          2048,
+          4096
+        ]
+      },
+      "model.language_model.layers.44.mlp.experts.0.up_proj.weight_scale_inv": {
+        "data_offsets": [
+          761176,
+          763224
+        ],
+        "dtype": "F32",
+        "file": "model-00053-of-00062.safetensors",
+        "shape": [
+          16,
+          32
+        ]
+      }
+    }
+  },
+  "conditions": [
+    "TP4, EP1, standard serialized FN/FP32 block128 layout, gated, no packing, no AITER padding, no EPLB/offload",
+    "Gate/up dimensions are checked by the captured dispatch; down dimensions are source/header-derived, not captured down tensors",
+    "Live loaded-weight identity and cache residency/transactions are not attested"
+  ],
+  "evidence_scope": "Conditional logical expert-storage/reference inventory only; no physical traffic, bandwidth, roofline, or speed claim",
+  "matrices": {
+    "down": {
+      "scale_bytes_per_expert": 512,
+      "scale_dtype": "F32",
+      "scale_shape": [
+        288,
+        32,
+        4
+      ],
+      "weight_bytes_per_expert": 2097152,
+      "weight_dtype": "F8_E4M3",
+      "weight_shape": [
+        288,
+        4096,
+        512
+      ]
+    },
+    "gate_up": {
+      "scale_bytes_per_expert": 1024,
+      "scale_dtype": "F32",
+      "scale_shape": [
+        288,
+        8,
+        32
+      ],
+      "weight_bytes_per_expert": 4194304,
+      "weight_dtype": "F8_E4M3",
+      "weight_shape": [
+        288,
+        1024,
+        4096
+      ]
+    }
+  },
+  "per_expert": {
+    "FP32_scale_bytes": 1536,
+    "FP8_weight_bytes": 6291456,
+    "total_bytes": 6292992
+  },
+  "schema": "GLM53_MOE_ROUTE_STORAGE_CONTRACT_V1",
+  "source_proof": {
+    "execution_scope": "Actual source allocation method, one import removed, shape-only allocation/registration surrogates; no tensor allocation or Torch import",
+    "shapes": {
+      "w13_weight": {
+        "dtype": "F8_E4M3",
+        "shape": [
+          288,
+          1024,
+          4096
+        ]
+      },
+      "w13_weight_scale_inv": {
+        "dtype": "F32",
+        "shape": [
+          288,
+          8,
+          32
+        ]
+      },
+      "w2_weight": {
+        "dtype": "F8_E4M3",
+        "shape": [
+          288,
+          4096,
+          512
+        ]
+      },
+      "w2_weight_scale_inv": {
+        "dtype": "F32",
+        "shape": [
+          288,
+          32,
+          4
+        ]
+      }
+    },
+    "source_sha256": {
+      "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+      "srt/layers/moe/utils.py": "b643498fc7278e1431cd82cec099113dfb9cfe38a9ac167fac62491de961170f",
+      "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c"
+    },
+    "source_sites": {
+      "allocation": [
+        1219,
+        1499
+      ],
+      "intermediate_partition": 381,
+      "weight_sizes": [
+        876,
+        905
+      ]
+    }
+  },
+  "status": "CPU_SOURCE_AND_HEADER_STORAGE_PROOF"
+}

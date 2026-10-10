@@ -1,0 +1,32 @@
+{
+  "GPU_or_network_or_native_execution": false,
+  "actual_capture_namespace": null,
+  "actual_native_result_emitted": false,
+  "command": "python3 -B lib/bench/experiments/glm53-moe-route-inventory-v1/test.py -v",
+  "fixture_datasets_deleted": true,
+  "logical_bytes_per_expert": {
+    "FN": 6291456,
+    "FP32_scales": 1536,
+    "total": 6292992
+  },
+  "observed_exit": 0,
+  "observed_test_elapsed_seconds": 3.287,
+  "physical_traffic_or_bandwidth_or_roofline_or_speed_claim": false,
+  "schema": "GLM53_MOE_ROUTE_INVENTORY_CPU_QUALIFICATION_V1",
+  "source_sha256": {
+    "README.md": "d1aaef8d5dd0e94ff532f8d45c2569c48677d65ebc8e86c434c17c69c32e3a24",
+    "analyze.py": "42f6c7536b4c6e9affdd24fcb04a5ae33838e56e71f365bc4c18d661767d5bd5",
+    "storage-contract.json": "5d438835ca2020f61b7e2b888f6be50b3f997cd1692bdf61c65a95bd01a1e6e1",
+    "storage-proof.py": "1254e76d432f66e558ac5a94f2ac607438f94687e6b031be752cbf9dc204ec73",
+    "test.py": "1e9b07a34beaeeddf52a11cf6bb9eaea0cfe8fe85102d6db9659952a17e88dd2"
+  },
+  "status": "PASS_SOURCE_ONLY_CPU_FIXTURES",
+  "test_scope": [
+    "Unchanged producer callbacks and Writer; CPU-backed packet tensor surrogates; four temporary ranks, 2818 records each, 672 route records each",
+    "Independent per-rank route sets, negative IDs, zero weights, duplicate-slot versus multi-request sharing, per-RID row permutation and four-step union/reuse",
+    "Strict reader rejects missing final record/rank, corrupted payload, wrong independently supplied birth identity and rewritten original plan",
+    "Raw original plan and identity SHA mismatch refusal; output freshness/symlink/source-tree refusal",
+    "Actual source allocation method shape-only execution and all 72576 expert weight/scale header checks"
+  ],
+  "tests": 7
+}
