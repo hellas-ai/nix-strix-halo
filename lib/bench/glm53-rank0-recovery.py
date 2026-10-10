@@ -85,12 +85,17 @@ def clients(service):
         before=proc(int(p.name))
         if before is None:gone+=1;continue
         try:
-            fds=list((p/'fd').iterdir());need(len(fds)<=8192,'FD_BOUND');devices=set()
-            for fd in fds:
-                try:target=os.readlink(fd)
-                except FileNotFoundError:
-                    errors['FD_DISAPPEARED']=errors.get('FD_DISAPPEARED',0)+1;continue
-                if re.fullmatch(r'/dev/(?:kfd|dri/(?:renderD|card)[0-9]+)',target):devices.add(target)
+            directory=os.open(p/'fd',os.O_RDONLY|os.O_DIRECTORY|os.O_CLOEXEC);devices=set();fd_count=0
+            try:
+                # Streaming reads keep scandir's own duplicate FD alive during a self-scan.
+                with os.scandir(directory) as entries:
+                    for fd in entries:
+                        fd_count+=1;need(fd_count<=8192,'FD_BOUND')
+                        try:target=os.readlink(fd.name,dir_fd=directory)
+                        except FileNotFoundError:
+                            errors['FD_DISAPPEARED']=errors.get('FD_DISAPPEARED',0)+1;continue
+                        if re.fullmatch(r'/dev/(?:kfd|dri/(?:renderD|card)[0-9]+)',target):devices.add(target)
+            finally:os.close(directory)
             count+=1
             if devices:
                 after=proc(before['pid'])

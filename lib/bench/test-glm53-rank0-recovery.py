@@ -1,5 +1,5 @@
-"""Five bounded local guards; never invoke a remote controller mode."""
-import ast, contextlib, importlib.util, io, json, sys, tempfile, time, unittest
+"""Seven bounded local guards; never invoke a remote controller mode."""
+import ast, contextlib, importlib.util, io, json, os, sys, tempfile, time, unittest
 from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -8,6 +8,9 @@ P=Path(__file__).with_name('glm53-rank0-recovery.py')
 s=importlib.util.spec_from_file_location('rank0_local_guard',P);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 
 class LocalGuards(unittest.TestCase):
+    def only_current_proc(self,path):
+        if path==Path('/proc'):return iter([Path('/proc')/str(os.getpid())])
+        return self.original_iterdir(path)
     def command(self):
         path='/nix/store/'+'a'*32+'-util-linux/bin/flock'
         return '{ path='+path+' ; argv[]='+path+' --exclusive --wait 600 /tmp/ds41-gpu.lock '+m.LAUNCHER+' 0 --host 192.168.23.25 ; ignore_errors=no ; start_time=[] ; pid=17 ; code=exited ; status=0 }'
@@ -72,5 +75,30 @@ class LocalGuards(unittest.TestCase):
             self.assertEqual(receipt['durable_tombstones'],['independent'])
             self.assertEqual(receipt['remote_errors'][0]['phase'],'shared_tombstone')
             self.assertEqual(receipt['remote_errors'][0]['name'],'failed');self.assertEqual(receipt['local']['status'],'PASS')
+
+    def test_actual_self_scan_v1_reproduces_disappearance_and_v2_keeps_enumerator_alive(self):
+        previous=m.G/'codex/rank0-recovery-controller-v1.py'
+        self.assertEqual(m.sha(previous),'ca4047ab32adfefa103babd95792108460ba9454d58df0871f05d751f9410533')
+        old=m.load('rank0_v1_self_scan_control',previous);self.original_iterdir=Path.iterdir
+        with patch.object(Path,'iterdir',lambda path:self.only_current_proc(path)):
+            old_result=old.clients(set());result=m.clients(set())
+        self.assertGreaterEqual(old_result['proc_read_errors'].get('FD_DISAPPEARED',0),1)
+        self.assertEqual(result['process_directories'],1);self.assertEqual(result['FD_directories_read'],1)
+        self.assertEqual(result['proc_read_errors'],{});self.assertEqual(result['GPU_clients'],[])
+
+    def test_actual_disappearing_external_fd_remains_a_strict_scan_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fd=os.open(Path(tmp)/'external-owned-file',os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+            closed=[];real_readlink=os.readlink;self.original_iterdir=Path.iterdir
+            def disappear(name,*,dir_fd=None):
+                if name==str(fd) and not closed:os.close(fd);closed.append(True)
+                return real_readlink(name,dir_fd=dir_fd)
+            try:
+                with patch.object(Path,'iterdir',lambda path:self.only_current_proc(path)),patch.object(m.os,'readlink',side_effect=disappear):result=m.clients(set())
+            finally:
+                if not closed:os.close(fd)
+            self.assertEqual(closed,[True]);self.assertEqual(result['proc_read_errors'],{'FD_DISAPPEARED':1})
+            stopped={'main':None,'active_state':'inactive','cgroup_processes':[],'GPU':result}
+            with self.assertRaisesRegex(ValueError,'GPU_CLIENTS_NOT_ZERO'):m.clean_stopped(stopped)
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -1,0 +1,91 @@
+{
+  "actual_self_process_scan_control": {
+    "only_mocked_boundary": "Path(/proc).iterdir restricted to current PID",
+    "process_only_actual_proc_stat_boot_and_FD_readlinks": true,
+    "v1": {
+      "FD_directories_read": 1,
+      "GPU_clients": [],
+      "complete_GPU_exclusivity_claim": false,
+      "device_opens": false,
+      "proc_read_errors": {
+        "FD_DISAPPEARED": 1
+      },
+      "process_directories": 1,
+      "processes_gone_before_read": 0
+    },
+    "v2": {
+      "FD_directories_read": 1,
+      "GPU_clients": [],
+      "complete_GPU_exclusivity_claim": false,
+      "device_opens": false,
+      "proc_read_errors": {},
+      "process_directories": 1,
+      "processes_gone_before_read": 0
+    }
+  },
+  "controller": {
+    "byte_identical_G_copy": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-recovery-controller-v2.py",
+    "lines": 544,
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/glm53-rank0-recovery.py",
+    "sha256": "e05b69c27e0e5166db8b61f0ac54cb4ee30dc5c24029f81d4db42bc341957678"
+  },
+  "created_UTC_ns": 1791604730003590518,
+  "delta": {
+    "AST_changed_top_level_functions": [
+      "clients"
+    ],
+    "CLI_ownership_approval_reboot_cleanup_health_configuration_guards_unchanged": true,
+    "FD_DISAPPEARED_or_other_errors_waived": false,
+    "FD_bound": 8192,
+    "retained_directory_and_streaming_iterator": true
+  },
+  "documentation": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/docs/glm53-rank0-recovery-controller-v2.md",
+    "sha256": "a033a7d55e16f5f42bb84a9809f55a2ecca52f99994ed8115d704e513689dcb1"
+  },
+  "limits": {
+    "SSH_API_GPU_or_service_actions": false,
+    "current_production_configuration_attested": false,
+    "health_numerics_performance_or_fleet_exclusivity_qualified": false,
+    "remote_modes_executed": false,
+    "same_open_EX_descriptor_continuity": "ROOT_OWNED_NOT_PROVEN_BY_DEVICE_INODE"
+  },
+  "previous": {
+    "failed_preflight_result_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-preflight-recovery-v1-20261010T0355Z/result.json",
+    "failed_preflight_result_sha256": "6969ca7fc70827105bf9d1ffcee6846f0136171e1c1e96edace391e88d20e40e",
+    "preserved_immutable": true,
+    "source_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-recovery-controller-v1.py",
+    "source_sha256": "ca4047ab32adfefa103babd95792108460ba9454d58df0871f05d751f9410533",
+    "status": "FAIL_PREFLIGHT"
+  },
+  "schema": "GLM53_RANK0_CONTROLLER_LOCAL_QUALIFICATION_V2",
+  "status": "CLIENT_SCAN_ONLY_CORRECTION_SEVEN_LOCAL_GUARDS_PASS_REMOTE_UNEXECUTED",
+  "support": {
+    "manifest_sha256": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549",
+    "pins": {
+      "src/owned.py": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7",
+      "src/ownership.py": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4",
+      "src/transport.py": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    }
+  },
+  "tests": {
+    "actual_returncode": 0,
+    "actual_test_count": 7,
+    "argv": [
+      "/etc/profiles/per-user/grw/bin/python3",
+      "-B",
+      "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-recovery.py"
+    ],
+    "begin_UTC_ns": 1791604729892896906,
+    "end_UTC_ns": 1791604730003590518,
+    "new_cases": [
+      "actual-v1-self-disappearance-reproduced-v2-absent",
+      "actual-independent-owned-FD-closed-before-readlink-error-and-strict-stopped-refusal"
+    ],
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/test-glm53-rank0-recovery.py",
+    "sha256": "d471dbf798818251e85541e053937f6803a8fb8e71b9e5fd1a5c989f02e3c06f",
+    "stderr_bytecount": 1312,
+    "stderr_sha256": "2d61e91b5a65d81e91d16bbecfa73f5009610ec330647c69e540e7fc733d28ff",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
