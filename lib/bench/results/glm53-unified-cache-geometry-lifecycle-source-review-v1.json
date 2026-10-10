@@ -1,0 +1,295 @@
+{
+  "cache_class_scope": "SOURCE_SELECTED_UNIFIED_FULL_MAMBA; concrete runtime Python class not observed. Default factory bodies tested with construction/import edges stubbed; nondefault alternatives were not exhaustively attested.",
+  "defaults_source_pins": [
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/memory.py",
+      "sha256": "9759df4285e48360a2357e929c09ad36064ce1bdb519cc2e8e88822188618402"
+    },
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/serving.py",
+      "sha256": "5aadb1eafd1e7fee1b53bd171055c9384ce19dc3b8b5f3abeeff5151b81fffa2"
+    },
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/environ.py",
+      "sha256": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-serial-prefix-control-v3-diagnostic-v4/result.json",
+      "sha256": "28ee4997877f1849b3a28615e7ba4e046844c6b7daec17d7e05311dadee66756"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-serial-prefix-control-v3/configuration-stage-1644771815616510.json",
+      "sha256": "f11c1b41b1438e907f512db373bd38a55c05610f6aae90af113f48d7310e0021"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/manifest.json",
+      "sha256": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/expected-env.json",
+      "sha256": "446e257ba84e03461b5fbab3f5218383b09a365df231be65446e42c4f5117473"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/results/glm53-unified-cache-geometry-lifecycle-cpu-v2.json",
+      "sha256": "4dd15196c52ca0f86d4d90f2876ee277a793583bbe5325108da0cb241b48a4a7"
+    }
+  ],
+  "model_state_corruption": "UNASSESSED; donor metadata coverage does not inspect full state or establish numerical equality.",
+  "nodes": {
+    "strix-1": {
+      "assertion_timestamp_us": 1791598184683310,
+      "candidate": {
+        "birth": 1431298,
+        "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+        "pid": 664099,
+        "rank": 3
+      },
+      "first_exit_timestamp_us": 1791598184881619,
+      "last_submitted": [
+        {
+          "event_id": 22,
+          "live_M": 716,
+          "mode": "EXTEND",
+          "record_sha256": "2d7f1caa3663f89cbf96ce32e9707474ccbf52639926c584715fdcf5ed438df3",
+          "serial": 45
+        },
+        {
+          "event_id": 23,
+          "live_M": 1,
+          "mode": "DECODE",
+          "record_sha256": "8bdd0b1ff49152c0b958c85760fdc5742266780026d2f114e2f12c4ce6263193",
+          "serial": 46
+        }
+      ],
+      "matched_expected_settings": {
+        "GLM_RADIX_CACHE": "1",
+        "SGLANG_GLM53_PREFILL_GEOMETRY_TRACE": "1"
+      },
+      "same_boot": true,
+      "trace_counts": {
+        "completed": 22,
+        "reset_completed": 1,
+        "submitted": 24
+      }
+    },
+    "strix-2": {
+      "assertion_timestamp_us": 1791598184671532,
+      "candidate": {
+        "birth": 5416635,
+        "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+        "pid": 2424889,
+        "rank": 2
+      },
+      "first_exit_timestamp_us": 1791598184891400,
+      "last_submitted": [
+        {
+          "event_id": 22,
+          "live_M": 716,
+          "mode": "EXTEND",
+          "record_sha256": "d3ef54c110faaa43ee3dabaa80b3db0921bdd8188f59b143de59e99503bd7529",
+          "serial": 45
+        },
+        {
+          "event_id": 23,
+          "live_M": 1,
+          "mode": "DECODE",
+          "record_sha256": "69ef64f05f0fc121d6ebb2b91bf02d75bdb1e0ebfd006a93e46bd9d0167e6b0a",
+          "serial": 46
+        }
+      ],
+      "matched_expected_settings": {
+        "GLM_RADIX_CACHE": "1",
+        "SGLANG_GLM53_PREFILL_GEOMETRY_TRACE": "1"
+      },
+      "same_boot": true,
+      "trace_counts": {
+        "completed": 22,
+        "reset_completed": 1,
+        "submitted": 24
+      }
+    },
+    "strix-3": {
+      "assertion_timestamp_us": 1791598184681594,
+      "candidate": {
+        "birth": 2372848,
+        "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+        "pid": 1073221,
+        "rank": 0
+      },
+      "first_exit_timestamp_us": 1791598251933805,
+      "last_submitted": [
+        {
+          "event_id": 22,
+          "live_M": 716,
+          "mode": "EXTEND",
+          "record_sha256": "87f56633287279350d1c0322e90103d89e1b1519f474e6509aff3db6321c51c7",
+          "serial": 45
+        },
+        {
+          "event_id": 23,
+          "live_M": 1,
+          "mode": "DECODE",
+          "record_sha256": "a6e295e387972aef9dcef8610367194a96d8a30e70c924a173ce72b3d97aac82",
+          "serial": 46
+        }
+      ],
+      "matched_expected_settings": {
+        "GLM_RADIX_CACHE": "1",
+        "SGLANG_GLM53_PREFILL_GEOMETRY_TRACE": "1"
+      },
+      "same_boot": true,
+      "trace_counts": {
+        "completed": 22,
+        "reset_completed": 1,
+        "submitted": 24
+      }
+    },
+    "strix-4": {
+      "assertion_timestamp_us": 1791598184675502,
+      "candidate": {
+        "birth": 1258249,
+        "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+        "pid": 612289,
+        "rank": 1
+      },
+      "first_exit_timestamp_us": 1791598184895924,
+      "last_submitted": [
+        {
+          "event_id": 22,
+          "live_M": 716,
+          "mode": "EXTEND",
+          "record_sha256": "dfc544a2cd0a0555bdbadfcc525951406dae3a478832c85de7d5d01c92c7e9e6",
+          "serial": 45
+        },
+        {
+          "event_id": 23,
+          "live_M": 1,
+          "mode": "DECODE",
+          "record_sha256": "3000f670912caa0d26b05cdbfb2b51dae601058825a4359102e9b595e8346378",
+          "serial": 46
+        }
+      ],
+      "matched_expected_settings": {
+        "GLM_RADIX_CACHE": "1",
+        "SGLANG_GLM53_PREFILL_GEOMETRY_TRACE": "1"
+      },
+      "same_boot": true,
+      "trace_counts": {
+        "completed": 22,
+        "reset_completed": 1,
+        "submitted": 24
+      }
+    }
+  },
+  "observed_failure": {
+    "class": "AssertionError",
+    "exact_literal": "COW source lacks a tracked cache donation",
+    "file": "srt/managers/glm53_prefill_geometry_trace.py",
+    "function": "complete",
+    "line": 310
+  },
+  "observer_defect": "Legacy lifecycle hooks do not execute along the default unified cache/component flow; shared forward hooks still execute. Actual method-body CPU replay reproduces the missing-donor assertion.",
+  "old_collection_qualification": "INVALID; no retry, replacement, numerical comparison or incomplete-cohort PASS.",
+  "proposal": {
+    "CPU_test": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/pkgs/sglang/glm53/tests/test-unified-cache-geometry-lifecycle.py",
+      "sha256": "0c6052020c5d12fded9cc6bfa421915e13aa489cac19f6af4bdffccdd4e3da82"
+    },
+    "complete310_preserved": true,
+    "default_off_CPU_effects_equal": true,
+    "deployed": false,
+    "live_qualification": false,
+    "package_wired_or_built": false,
+    "patch": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/pkgs/sglang/glm53/patches/0064-glm53-unified-cache-geometry-lifecycle.patch",
+      "sha256": "4af18bc8897f26c293dccb548adb4b915feec1392935c6fc41a9d3b09e88fa16"
+    },
+    "script": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-trace-lifecycle-fix/lib/bench/audit-glm53-unified-cache-geometry-lifecycle.py",
+      "sha256": "a9516cb8c7fc4218fa5ed56325b9c1bc03eff27ac0b62dfade92ab9d98e622a0"
+    },
+    "trace_sampler_reference_unchanged": true
+  },
+  "source_defaults": {
+    "SGLANG_EXPERIMENTAL_CPP_RADIX_TREE": {
+      "actual_scheduler_value_recorded": false,
+      "line": 657,
+      "source_relative": "srt/environ.py",
+      "value": false
+    },
+    "disable_radix_cache": {
+      "line": 65,
+      "source_relative": "srt/arg_groups/fields/memory.py",
+      "value": false
+    },
+    "enable_flexkv": {
+      "line": 242,
+      "source_relative": "srt/arg_groups/fields/memory.py",
+      "value": false
+    },
+    "enable_hierarchical_cache": {
+      "line": 102,
+      "source_relative": "srt/arg_groups/fields/memory.py",
+      "value": false
+    },
+    "enable_lmcache": {
+      "line": 231,
+      "source_relative": "srt/arg_groups/fields/memory.py",
+      "value": false
+    },
+    "enable_session_radix_cache": {
+      "line": 90,
+      "source_relative": "srt/arg_groups/fields/memory.py",
+      "value": false
+    },
+    "enable_streaming_session": {
+      "line": 269,
+      "source_relative": "srt/arg_groups/fields/serving.py",
+      "value": false
+    },
+    "enable_unified_cache_external_linker": {
+      "line": 204,
+      "source_relative": "srt/arg_groups/fields/memory.py",
+      "value": false
+    },
+    "radix_cache_backend": {
+      "line": 94,
+      "source_relative": "srt/arg_groups/fields/memory.py",
+      "value": null
+    }
+  },
+  "source_pins": [
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/mem_cache/registry.py",
+      "sha256": "a7f03456d406529d734ebeded7840b894b58f8eb193c048629f2f0e53b51acba"
+    },
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/mem_cache/mamba_radix_cache.py",
+      "sha256": "fe0e157f56deb12deef6ee5b926f2b6391fd59b6739058b5b4d71e05aa80f7d1"
+    },
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/mem_cache/unified_radix_cache.py",
+      "sha256": "92744ae4876479c3bf7838cb6c55888d2416629f9ea1b3b37a8d0c5288a3214b"
+    },
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/mem_cache/unified_cache/components/mamba.py",
+      "sha256": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e"
+    },
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_prefill_geometry_trace.py",
+      "sha256": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d"
+    },
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/schedule_batch.py",
+      "sha256": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa"
+    },
+    {
+      "path": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/mem_cache/common.py",
+      "sha256": "f19e6a19231e93246abcf0e9adde94e0cda0e68bb03fb91e3891a819d61eeb09"
+    }
+  ],
+  "status": "OBSERVED_TRACER_FAILURE_SOURCE_MISMATCH_CPU_REPRODUCED",
+  "version": 1
+}

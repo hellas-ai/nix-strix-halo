@@ -1,0 +1,78 @@
+--- a/sglang/srt/mem_cache/unified_radix_cache.py
++++ b/sglang/srt/mem_cache/unified_radix_cache.py
+@@ -11,6 +11,7 @@
+ import torch
+ 
+ from sglang.srt.mem_cache import glm53_cache_depth_diagnostic
++from sglang.srt.managers import glm53_prefill_geometry_trace as glm53_geometry
+ 
+ from sglang.srt.distributed.communication_tags import P2PTag
+ from sglang.srt.environ import envs
+@@ -570,6 +571,14 @@
+         assert not result.cache_actions
+         if self.linker is not None and params.req is not None:
+             result = self.linker.match(params.key, params.req, result)
++        if glm53_geometry.ENABLED and self.is_mamba_enabled and params.cow_mamba:
++            # Admission matches select the actual COW checkpoint. Internal
++            # post-insert rematches carry req but cow_mamba=False; they must
++            # not replace that admission binding with a different checkpoint.
++            glm53_geometry.cache_match(
++                params.req, params.key.raw_token_ids(), len(result.device_indices),
++                params.cow_mamba,
++            )
+         return result
+ 
+     def supports_fast_match_prefix(self) -> bool:
+@@ -957,6 +966,22 @@
+             return DecLockRefResult()
+         return self.tree_core.dec_host_lock_ref(node_id, params)
+ 
++    def _glm53_trace_mamba_donation(self, req, insert_params, result, *, finished):
++        if not (glm53_geometry.ENABLED and self.is_mamba_enabled
++                and glm53_geometry.marked(req)):
++            return
++        # An empty finish key or a declined insertion donated no checkpoint.
++        # Preserve the request_finished record, but do not invent a donor.
++        if result.rotation_tail_declined or len(insert_params.key) == 0:
++            return
++        assert self.enable_mamba_extra_buffer and not self.tree_core.is_eagle
++        assert insert_params.mamba_value is not None
++        glm53_geometry.cache_donation(
++            req, insert_params.key.raw_token_ids(), len(insert_params.key),
++            self.req_to_token_pool.get_mamba_ping_pong_keep_idx(req),
++            not result.mamba_exist, finished=finished,
++        )
++
+     @rank_consensus(same_params=["req.rid", "is_insert", "kv_len_to_handle"])
+     def cache_finished_req(
+         self, req: Req, is_insert: bool = True, *, kv_len_to_handle: int, **kwargs
+@@ -1026,6 +1051,9 @@
+                     raw_key_token_count=len(token_ids), key_floor=len(radix_key),
+                 )
+             result = self.insert(insert_params)
++            self._glm53_trace_mamba_donation(
++                req, insert_params, result, finished=True,
++            )
+ 
+             # Keep the prompt as an independent radix node. Finished requests
+             # append a short, request-specific output to a much longer prompt;
+@@ -1095,6 +1123,9 @@
+                 req, is_finished=True, insert_result=result, insert_params=insert_params
+             )
+ 
++        if glm53_geometry.ENABLED and self.is_mamba_enabled:
++            glm53_geometry.cache_finished(req)
++
+         if self.enable_session_radix_cache and result is not None:
+             from sglang.srt.managers.schedule_batch import FINISH_ABORT
+ 
+@@ -1188,6 +1219,9 @@
+                 key_floor=len(radix_key),
+             )
+         result = self.insert(insert_params)
++        self._glm53_trace_mamba_donation(
++            req, insert_params, result, finished=False,
++        )
+ 
+         if result.rotation_tail_declined:
+             # Rotation-base discontinuity with the matched chain (pipelined
