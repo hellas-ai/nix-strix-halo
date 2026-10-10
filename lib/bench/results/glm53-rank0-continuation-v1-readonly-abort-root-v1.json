@@ -1,0 +1,132 @@
+{
+  "all_contexts_are_snapshot": true,
+  "independent_final_health": "FAIL",
+  "main_cgroup_and_GPU_client_identities_unchanged_from_preflight": true,
+  "next_action": "Bounded read-only sampling requiring two complete zero-error stable cohorts before any mutation; preserve this failure",
+  "reboot_submissions": 0,
+  "references": [
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-continuation-v1-20261010T1225Z/result.json",
+      "sha256": "96d646a7927091563f6f2f9af59a40e7f394347473858c02a1e82e54819725e7"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-approved-continuation-v1-20261010T1225Z/cleanup.json",
+      "sha256": "5800c57f3bc620b15bffa8ba400999fff9bd34186016500bd9977871cb5b13ae"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-continuation-v1-20261010T1225Z/result.json",
+      "sha256": "272827b8cf3a53a401837103abbac205891c175809ab62dcb5caa4ea10522340"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-rank0-lease-continuation-v1-20261010T1225Z/owned-zero-and-retained-lease.json",
+      "sha256": "28223374d37ad9e2f1428d059c8e65b9bdd69466e860a5e82cc42a8dde3755cc"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/rank0-continuation-vk-independent-source-v1.json",
+      "sha256": "4c842931b0af91a929d1046805e52e73cf8da9bafd5793ab0062e2a80618b140"
+    }
+  ],
+  "run_result": {
+    "actual_new_rank0_boot_attested": false,
+    "checks": {
+      "all_active_with_benign50": false,
+      "approved_one_rank_reboot_and_ready": false,
+      "final_GPU_client_scope": false,
+      "final_original_configuration": true,
+      "final_snapshots": true,
+      "independent_exact42_stop": false,
+      "new_rank0_and_stable_peers": false,
+      "owned_closure": true,
+      "post_health_stable_identities": true,
+      "strict_seven_key_idle": false,
+      "support_source_unchanged": true
+    },
+    "controller_source_sha256": "86f998353d883782b22f3f405c0c40d4073a69e2796eff12265a998209eca3d4",
+    "failed_attempt_pins": {
+      "authorization_receipt_sha256": "4b4432ac3024a085fcfc884ae6ed69078cc4d84d0ad657e8054e9fbde36cf2b4",
+      "before.json": "b646b674cf50d14fa80295aa78fd5293a781db4da6722643d6c0a967e6b11e7d",
+      "cleanup.json": "a6673fd07e6df18ee25edb6837f03dab6416fa79d6a255b4eefd158410a00d3e",
+      "contexts_inventory_sha256": "11c28708eb213579bc10235d97586a150d3df32a4e4a062eb5e914a52c9d8e8f",
+      "inner_error_receipt_sha256": "9dff10ff9bbe02692a11422adfbfd75ad3548c2c48abc4005df626d306ef2007",
+      "result.json": "28da576087cd101337701d50a0ff55abea59f1c4d2e8c8c31a65ee52e8ee58ca",
+      "source.py": "e05b69c27e0e5166db8b61f0ac54cb4ee30dc5c24029f81d4db42bc341957678"
+    },
+    "failures": [
+      {
+        "error_sha256": "4871980e28514ffc196e48673bb5f768d940f213caa67b31b3d508cb5069fac6",
+        "phase": "approved_one_rank_reboot_and_ready",
+        "type": "ValueError"
+      },
+      {
+        "error_sha256": "789a31bf0e224d838f1ee918ef144e5264e326f7766e4c9a7138712e2253fa41",
+        "phase": "independent_exact42_stop",
+        "type": "TimeoutError"
+      },
+      {
+        "error_sha256": "789a31bf0e224d838f1ee918ef144e5264e326f7766e4c9a7138712e2253fa41",
+        "phase": "strict_seven_key_idle",
+        "type": "TimeoutError"
+      },
+      {
+        "error_sha256": "b4ff8634a228581eed1c2026fd3fdea8fb5207d3cf25a076dce248004911ed2f",
+        "phase": "new_rank0_and_stable_peers",
+        "type": "ValueError"
+      },
+      {
+        "error_sha256": "90419bf4b955ff2d14cf103583a1fdd4430e8133bb4d30c80a867d3208a5473d",
+        "phase": "all_active_with_benign50",
+        "type": "ValueError"
+      },
+      {
+        "error_sha256": "385c1f127f20e304f9b4c77da918fe8267db8e709a9625dee12bc8cc0800947c",
+        "phase": "final_GPU_client_scope",
+        "type": "ValueError"
+      }
+    ],
+    "fleet_exclusive": false,
+    "foreign_Claude_left_running": true,
+    "mode": "execute-approved",
+    "no_automatic_further_reboot_or_restart": true,
+    "numerical_or_performance_qualified": false,
+    "production_health_qualified": false,
+    "reboot_hosts": [
+      "strix-3"
+    ],
+    "runtime_default_thresholds_changed": false,
+    "status": "FAIL_SINGLE_RANK0_REBOOT_RECOVERY"
+  },
+  "schema": "GLM53_RANK0_CONTINUATION_READONLY_SCAN_ABORT_ROOT_V1",
+  "service_action_contexts": 0,
+  "specific_error": "CONTINUATION_GPU_CLIENT_PROOF",
+  "specific_observation": {
+    "FD_DISAPPEARED": 1
+  },
+  "status": "ABORTED_READONLY_BEFORE_SERVICE_ACTIONS",
+  "terminal_holder": {
+    "approval_or_authorization_created": false,
+    "cleanup": {
+      "aggregate": {
+        "anchor_reservation_claim": "NOT_ASSERTED",
+        "remaining_owned_descendants": [],
+        "scope": "aggregate prior birth identities and this controllers adopted children",
+        "status": "PASS"
+      },
+      "individual_children": [
+        "execute-approved",
+        "preflight"
+      ],
+      "owner_cleanup_bijection": true
+    },
+    "explicit_unlock_performed": false,
+    "failure": {
+      "sha256": "a656f0e9e11317e16e12715e8f6d27ccc5a137152960f895ee0a43e05604ac44",
+      "type": "ValueError"
+    },
+    "fleet_exclusive": false,
+    "foreign_or_service_PID_seeded": false,
+    "holder_fd_closed_after_cleanup_attempt": true,
+    "lease_id": "8ac6ed5e-9b8f-4ca5-a2e4-110c3a1b78ad",
+    "numerical_or_performance_qualified": false,
+    "status": "HOLDER_ERROR"
+  }
+}
