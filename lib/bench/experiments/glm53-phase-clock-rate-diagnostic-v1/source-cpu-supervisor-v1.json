@@ -1,0 +1,82 @@
+{
+  "CPU": {
+    "actual_default_status": "SOURCE_ONLY_UNBOUND_NO_LEASE",
+    "command": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/test_supervisor.py",
+    "complete_counts": {
+      "clock_records": 1133,
+      "sample_armed": 36,
+      "sample_dropped": 1,
+      "sample_parts": 1096,
+      "sampled_chains": 36,
+      "sidecars": 100
+    },
+    "fixture": "synthetic CPU event/stamp backends executing actual Timer/PhaseClock/checkpoint paths",
+    "groups": 7,
+    "negative_controls": [
+      "unbound support/lease refusal",
+      "actual outer owner PID mismatch",
+      "raw assessment and typed flag corruption",
+      "fit and held-out residual corruption",
+      "false calibration scope",
+      "outside/duplicate/missing/extra/symlink sidecars",
+      "rehashed raw/aggregate mismatch",
+      "missing or reordered publication",
+      "endpoint/control/topology/memory/HIP-symbol corruption"
+    ],
+    "observed_seconds": 2.013,
+    "status": "PASS"
+  },
+  "GPU_initialized": false,
+  "bindings": {
+    "label": "codex-phase-clock-rate-diagnostic-v1",
+    "manifest": null,
+    "parent": null,
+    "unbound_run_refused_before_support_import_or_lease": true
+  },
+  "calibration_qualification": "NOT_QUALIFIED_REPORT_ONLY",
+  "fleet_actions": false,
+  "frozen": false,
+  "frozen_fixtures_modified": false,
+  "lease_acquired": false,
+  "library_loaded": false,
+  "model_quality": "UNASSESSED",
+  "native_run": false,
+  "physical_clock_precision": "UNASSESSED",
+  "prepared": false,
+  "recomputation": {
+    "affine": "independent centered fsum evaluation; six predeclared points only",
+    "chronology": "all100 raw sidecars and1133 publication records",
+    "endpoint_hash": "all4096 uint64 little-endian values reconstructed from complete parts plus unused zeros",
+    "original_harvested_sidecars_required": true,
+    "queried_rate": "exact original v2 arithmetic and policy; disagreements retained",
+    "summary_comparison": {
+      "absolute": 1e-10,
+      "relative": 1e-12,
+      "scope": "serialized arithmetic consistency, not physical precision"
+    }
+  },
+  "retained_PM4": "UNASSESSED",
+  "reused_outer": {
+    "bounds": {
+      "component_seconds": 90,
+      "guardian_seconds": 120,
+      "parent_safety_seconds": 2100,
+      "parent_seconds": 150,
+      "runtime_copy_seconds": 720
+    },
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/bf16-layout-prefill-supervisor-v1.py",
+    "run_body": "loaded unchanged; only plan/validator/lane bindings overridden",
+    "sha256": "f6eb35857c6865199263474a48b843456b998146d79e365bdc775f253c270aac"
+  },
+  "schema": "GLM53_PHASE_CLOCK_REPORT_ONLY_SUPERVISOR_SOURCE_CPU_V1",
+  "source_inventory": {
+    "lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/SUPERVISOR.md": "9396f5f92d60e47dfb6d40c13e656ff4a539736544f09170daf5d234ca604b82",
+    "lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/component.py": "96d5bbba09bc02b081edd66d03921b1c70acd1a24977a16bf319f2c45baf5075",
+    "lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/parent-arm.py": "c2c39988883c12917fd3e4189634143d6626fc258923a4b663d4da9e6adb9347",
+    "lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/remote-guardian.py": "f5405654e04928827b035ff6f1e0680b25f58918af6a495b0ea108a477b4ab21",
+    "lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/test_supervisor.py": "a13428fbbcdc264351a0dc6565b427b312be546b1a5c12c5654efd43522e6616",
+    "lib/bench/glm53-phase-clock-rate-diagnostic-supervisor.py": "1e55eb80c3f13f4743cb6bc14df0381a62962c039d98fbaa091a359dac6d68b1"
+  },
+  "status": "PASS_SOURCE_CPU_NATIVE_UNEXECUTED",
+  "strict_v2_preserved": true
+}
