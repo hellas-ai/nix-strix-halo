@@ -1,0 +1,122 @@
+{
+  "checked_model_caches": [
+    {
+      "flags": 3,
+      "path": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/models/__pycache__/glm5_next.cpython-313.opt-1.pyc",
+      "runtime_loader_recompiles_source": true,
+      "sha256": "97bb6f938c501dedf0badbced1700726ef05e3af56df796e964778fe43eb9ec3",
+      "source_hash_matches": false
+    },
+    {
+      "flags": 3,
+      "path": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/models/__pycache__/glm5_next.cpython-313.pyc",
+      "runtime_loader_recompiles_source": true,
+      "sha256": "3f28bba8ff48d66d6399966c11aeb616571dd9e7610d13e1c853985208f17098",
+      "source_hash_matches": false
+    }
+  ],
+  "clean_resolution": {
+    "sglang": {
+      "path": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/__init__.py",
+      "sha256": "0c6bd1b5bc75da013d49d26f7799ca36d682779293405dce1adc193b97a0e6bd"
+    },
+    "sglang.kernels.ops.moe.fused_moe_triton_kernels": {
+      "path": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f"
+    },
+    "sglang.srt.layers.moe.moe_runner.triton_utils.fused_moe": {
+      "path": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py",
+      "sha256": "6ec5374d76b0c0a60767c9cc57695ba91d8039c7e5a579da4d9476b8a9c28b8c"
+    },
+    "sglang.srt.managers.glm53_moe_decode_operands": {
+      "path": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_moe_decode_operands.py",
+      "sha256": "a85695c8c51c54a7102ce5d3bb1db09de9ba6cda34eac913192135547707a1d5"
+    },
+    "sglang.srt.models.glm5_next": {
+      "path": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/models/glm5_next.py",
+      "sha256": "1a0324cddbb563397b2d3619eb3116cb1a388b2cda3cb186be2d3469d7c2a5ce"
+    }
+  },
+  "conditional_NIX_PYTHONPATH_negative": {
+    "observed_in_model_process": false,
+    "old_package_has_observer": false,
+    "path": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/models/glm5_next.py",
+    "sha256": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8"
+  },
+  "effective_SourceFileLoader_code_contains_observer": true,
+  "identical_site_preambles_per_leaf": 2,
+  "interpretation": "No stale-wrapper or checked-bytecode bypass on the clean source path. Inherited NIX_PYTHONPATH can shadow it; actual scheduler package/flag/context origin requires startup attestation.",
+  "launcher": "/nix/store/vibfqh6226242gcipjqr2jqzqn81xc39-glm53-serve/bin/glm53-serve",
+  "leaf_site_count": 166,
+  "leaf_sites_sha256": "ab016213e045fa96c8665116cab5a2bce50a20ef9966a2d6d01cdb105fc1cbe9",
+  "next_attestation": [
+    "same_scheduler_PID_birth_boot",
+    "loaded_sglang_model_helper_realpaths_and_SHA256",
+    "effective_model_callback_code_origin_hash",
+    "helper_ENABLED_and_plan_presence_bool_or_hash",
+    "actual_NIX_PYTHONPATH_absence_or_hash_only_inventory",
+    "selected_layer_context_and_callback_entry_fixed_counts"
+  ],
+  "pth_inventory": [
+    {
+      "path": "/nix/store/3z0gxz0bspc8rbhh8dw15vs75r7g5asb-python3.13-setuptools-80.10.2/lib/python3.13/site-packages/_distutils_hack/__init__.py",
+      "role": "DISTUTILS_META_FINDER_NO_SGLANG_HANDLER",
+      "sha256": "df81e6bcba34ee3e3952f776551fb669143b9490fdd6c4caeb32609f97e985b4"
+    },
+    {
+      "added_paths": [],
+      "import_lines": 1,
+      "path": "/nix/store/3z0gxz0bspc8rbhh8dw15vs75r7g5asb-python3.13-setuptools-80.10.2/lib/python3.13/site-packages/distutils-precedence.pth",
+      "sha256": "2638ce9e2500e572a5e0de7faed6661eb569d1b696fcba07b0dd223da5f5d224"
+    }
+  ],
+  "runtime": "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "saved_NIX_PYTHONPATH_attestation": false,
+  "schema": "GLM53_MOE_OBSERVER_IMPORT_RESOLUTION_CPU_V1",
+  "scope": {
+    "PM4_bootstrap_executed": false,
+    "Torch_Triton_HIP_native_library_loaded": false,
+    "actual_serving_package_or_missing_capture_cause_proved": false,
+    "fleet_network_GPU_lease_service_actions": false,
+    "package_initializers_or_model_functions_executed": false,
+    "pth_imports_executed": false
+  },
+  "script_wrapper_chain": [
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/sglang-python",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-python-wrapped_",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-python-wrapped",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/..sglang-python-wrapped-wrapped"
+  ],
+  "site_directories_containing_sglang": [
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages"
+  ],
+  "source_pins": {
+    "/mnt/Home/src/nix-strix-halo-glm53-vk/lib/bench/glm53-moe-observer-import-resolution.py": "03be0bbf58056172528d93dd951ed6c592553af12037dfbffd5646497025856f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/corrected-cache-tail-frozen-v5/src/pm4-bootstrap/sitecustomize.py": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v1/expected-env.json": "ec62ed99c06441f56a6f49377280c901724816fb7cbaf93f56ae5c926560f0fb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v1/src/build-result.json": "1ab05cf6132bbc8a7e4a80d20b4048703f58194a2de62f7a529be4d111846f20",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-operand-capture-v1/src/glm_rank.sh": "22759ae97f0d4b26273454a6f05ea8de9f446e60e8f5e38f8b5141080cf2ca30",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/..sglang-python-wrapped-wrapped": "fd2a2a534f114ae7bf204944337ef612a424e8b281496dcf1e012fc8c22cc427",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/..sglang-wrapped-wrapped": "418ed53145dc07d2d899f835e324fa89b6b49f57735059193e4415f5fd3ecf92",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-python-wrapped": "f7f24233bebd4bb17d826fdd0f686a079c66b3f88d6cc8a45f434efb1b65c364",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-python-wrapped_": "c262580fa61f39f5e5b9dbe2effc55763b1c216a2c27144a283a3c4721879d91",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-wrapped": "8c97fc06dfe94b9bf8ed6f7eb77ffd0c949532e701b38c0cd35fe8f3eadacc3a",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-wrapped_": "0ae0d6227afce1dc1313851c079bdc571f2c8256a748739d1fd27b68d84a5bfc",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/sglang": "d3e94cfbb9518c02472e98c9ea89c537fe5e6bbb420183bb33ea52e5f8fccc99",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/sglang-python": "7584b8cc6d6f550c3de8ab88785fdc221dae1eef9c24ece30566d9526a7d275d",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/cli/serve.py": "57adeb79edd00eb2fdd165126a7d3daf671bbd89a0f2a0f764a683eee3919c49",
+    "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap/sitecustomize.py": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28",
+    "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94",
+    "/nix/store/vibfqh6226242gcipjqr2jqzqn81xc39-glm53-serve/bin/glm53-serve": "6bc69c395d07c97f63300f61c4489cd925963ee078acf60a50bb907485375dbd",
+    "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/lib/python3.13/multiprocessing/spawn.py": "e38307ad8d7a6107ca90a943e2d7a01c9a16fbe4cbac6d0f5087a8bfef4ebf2a",
+    "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/lib/python3.13/site-packages/sitecustomize.py": "5778dbc0e4f80ab0f4767d316fc5c2dea842ee349cba02187ce5f88ab56ec078",
+    "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/lib/python3.13/site.py": "ea80b1f9fd676ec6d0c3ce8219d1ecfd103992e93e927c5d0a95a18443059f66"
+  },
+  "status": "PASS_CLEAN_SOURCE_RESOLUTION_CAUSE_UNASSIGNED",
+  "wrapper_chain": [
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/sglang",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-wrapped_",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/.sglang-wrapped",
+    "/nix/store/9dwlgp9bzb16p1xz0jp3bw3x59ya1v8z-sglang-rocm-gfx1151-moe-operands-0.5.20/bin/..sglang-wrapped-wrapped"
+  ]
+}
