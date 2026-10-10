@@ -1,0 +1,58 @@
+{
+  "CPU_method_qualification": {
+    "pollerr": "lib/bench/results/glm53-msar-socket-pollerr-cpu-v1.json",
+    "retry": "lib/bench/results/glm53-msar-socket-retry-cpu-v1.json",
+    "traffic_class": "pkgs/mscclpp/tests/ib-traffic-class-cpu.json"
+  },
+  "ELF_dynamic": [
+    "0x000000000000001d (RUNPATH)            Library runpath: [/nix/store/604gsr59rj7dzd0nrhp143rpvf7gyiaz-gcc-15.3.0-lib/lib:/nix/store/lm3pknxi0ipypy3lxh1wmm8wvvavdwrn-glibc-2.42-84/lib:/nix/store/fcnnn4w7sxx96liivqdsm1alwyh9x00d-numactl-2.0.18/lib:/nix/store/0nh7cq00nq607dyfh909ldfzj48xhnpi-rdma-core-usb4-64.0/lib:/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/lib]",
+    "0x0000000000000001 (NEEDED)             Shared library: [libamdhip64.so.7]",
+    "0x0000000000000001 (NEEDED)             Shared library: [libnuma.so.1]",
+    "0x0000000000000001 (NEEDED)             Shared library: [libdl.so.2]",
+    "0x0000000000000001 (NEEDED)             Shared library: [libibverbs.so.1]",
+    "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+    "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+    "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+    "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+    "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]",
+    "0x000000000000000e (SONAME)             Library soname: [libmscclpp.so.0]"
+  ],
+  "build_log_bytes": 61590,
+  "build_log_sha256": "ee97fda004b56ef56e0c9c46d692ea7e091aa74eecac67a6769b8f3ccb639fe4",
+  "cmakeFlags": "-DMSCCLPP_BYPASS_GPU_CHECK=ON -DMSCCLPP_USE_ROCM=ON -DMSCCLPP_USE_IB=ON -DMSCCLPP_BUILD_TESTS=OFF -DMSCCLPP_BUILD_PYTHON_BINDINGS=OFF -DCMAKE_CXX_COMPILER=/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0/bin/therock-hip-clang++ -DCMAKE_PREFIX_PATH=/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0 -DROCM_PATH=/nix/store/53gwy1bpnnfy0zkwqjd2q7s8klrky4lx-therock-rocm-sdk-gfx1151-10.0.0 -DFETCHCONTENT_SOURCE_DIR_JSON=/nix/store/zi53bipc60dzz2vf7459087bjxbag9md-source -DFETCHCONTENT_FULLY_DISCONNECTED=ON",
+  "derivation": "/nix/store/4f5hkn8a333nq85z1iznd6mb2rzshlql-mscclpp-gfx1151-0.9.0.drv",
+  "derivation_sha256": "c0d331051287c69079b060eeaf85f6a1739d3066e9911f2f07c1e5334fe29816",
+  "gpu_build_probe": "BYPASSED",
+  "installed_env_header_sha256": "a6a0b9fa92993d49e331486bcd839907647fbff5f1571e3243f060637b5b304b",
+  "library_sha256": "1766e76e9ceed8d7a2df97d8c1f8b5edd4d738b05951fe9d860dab25e8d49b30",
+  "live_packet_classification": "UNASSESSED",
+  "native_bootstrap": "NOT_RUN_WITH_THIS_LIBRARY",
+  "output": "/nix/store/b61p3g78rkw9xyzgmcf53zbildc44gcc-mscclpp-gfx1151-0.9.0",
+  "patches": [
+    {
+      "name": "0001-rocm-host-memory-for-ib-gfx1151.patch",
+      "sha256": "66105250f462a73f83679c93d597332bd63aeb6712e6b40cccd9fe66ffe5c261",
+      "store": "/nix/store/n5mq8crwcmfa2lsz67pcbzqwm9x6d0mc-0001-rocm-host-memory-for-ib-gfx1151.patch"
+    },
+    {
+      "name": "0002-ib-traffic-class-env.patch",
+      "sha256": "aec817bd096fc1029a3f9f9f36e64ed9407fd179f74bc8769c913a3e875e5f7b",
+      "store": "/nix/store/94rav97bs3ci0rjnp6i2w9jjsiwfll2c-0002-ib-traffic-class-env.patch"
+    },
+    {
+      "name": "0003-bootstrap-pollerr-so-error.patch",
+      "sha256": "24865b246d96277a6d18ff0005c3b8e940549f19fee80a164230010ceebe7992",
+      "store": "/nix/store/1xdpwwhwhwwy0a2r03yj9fqj9wxk445j-0003-bootstrap-pollerr-so-error.patch"
+    },
+    {
+      "name": "0004-bootstrap-retry-nonblocking.patch",
+      "sha256": "8b5807c0134aca0219b8a03062f1035078543cfd1d759a6e4a0a19a6f7a8651d",
+      "store": "/nix/store/d6ip5awd5qd32xvq1mxbi9pr59im4bkl-0004-bootstrap-retry-nonblocking.patch"
+    }
+  ],
+  "performance_gain": "UNASSESSED",
+  "production_activation": false,
+  "runtime_consumer_rebuild": "RUNNING_SEPARATELY",
+  "schema": "GLM53_MSCCLPP_NIX_PACKAGE_BUILD_V1",
+  "status": "PASS_NIX_PACKAGE_BUILD"
+}
