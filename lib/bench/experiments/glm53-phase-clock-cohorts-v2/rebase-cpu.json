@@ -1,0 +1,82 @@
+{
+  "GPU_initialized": false,
+  "build": false,
+  "fleet_actions": false,
+  "lease_acquired": false,
+  "native_library_loaded": false,
+  "observer_python_byte_identical": true,
+  "patch_byte_identical": true,
+  "previous_runtime": "/nix/store/v9qq6lj0i3ypcwn7hydlm1756j6470ay-sglang-rocm-gfx1151-0.5.20",
+  "python_closure": {
+    "added": [],
+    "changed": {
+      "srt/managers/glm53_layer_input_capture.py": {
+        "h6_sha256": "f98d904d52ac8bed222bba6f865739e558c18a52917a920d78e17ba99eb82749",
+        "v9qq_sha256": "5ce2768cbb00b4d16889e9471f280a51dcdbc0defe51fcacb5b465d8feaaf9ab"
+      }
+    },
+    "deleted": [],
+    "files_each": 3739,
+    "h6_inventory_sha256": "9ec8c640096382b35155157cd96751d4fa2b0b1ba1636605ecf4d0fad4aced0d",
+    "identical_files": 3738,
+    "inventory_algorithm": "sha256(json.dumps(relative-path -> sha256 map,sort_keys=True,separators=(comma,colon)).encode())",
+    "v9qq_inventory_sha256": "eedc95d338aab706b5c361c66ea7f4657e7356dc5af38571fa3386c9820faa5b"
+  },
+  "runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "schema": "GLM53_PHASE_CLOCK_FIXED_COHORT_REBASE_CPU_V2",
+  "status": "PASS_SOURCE_CPU_UNAPPLIED_NATIVE_UNEXECUTED",
+  "v1_inventory": {
+    "README.md": "cafba2d1eff71aa2d8611d9ef3055e4a689b966a96406c225f6fd9f61e74a464",
+    "cpu-source.json": "a435811d9426fcfbefdb6566b902335b8b6a7feac314afb7763ebb38def562fc",
+    "glm53_phase_clock.py": "78d0f1cb11a27b26724b23c36bcc8b659595b192aa8b2ffa9501b50f7e208e7b",
+    "phase-clock.patch": "41ac9ad0d789bb13e0e9306c4690a363a7f1ce9cabe3775ceffaabad1bd86459",
+    "prepare_patch.py": "878b350955cb068ef3e3ecbe53e2aa76912cf1011ae6c487b32016543b86613c",
+    "source-pins.json": "24b8849ef62eee700174aeceeadc47f7cbfc6dd479be418b87a89b25c4bc5a4e",
+    "test_cohorts.py": "cdc8066baf051f6d980695450a027c36192e2a3f6ba678ed7c5f2a541ecaf90c"
+  },
+  "v1_preserved": true,
+  "zero_fuzz_installed_mode_source_control": {
+    "applied_changed_or_added_files": 18,
+    "forward_patch_stdout_sha256": "ff7e5640b5a35d0dea875bc0fc078fae677a48e69ace10b0e4cef3d4306d8ba2",
+    "forward_zero_fuzz": true,
+    "forward_zero_offset": true,
+    "installed_mode_groups": 8,
+    "installed_mode_receipt": {
+      "GPU_initialized": false,
+      "installed_python_used_for_guards": true,
+      "native_library_loaded": false,
+      "postpatch_files": 24,
+      "restored_hook_modules": 16,
+      "restored_original_byte_pins": true,
+      "reverse_zero_fuzz": true,
+      "reverse_zero_offset": true,
+      "unchanged_context_files": 6
+    },
+    "installed_mode_status": "PASS_ON_MATERIALIZED_SOURCE_ONLY",
+    "installed_mode_stderr_sha256": "7bf8bf6998e0dcfd10926c22125b0ccb91b3e63c5815bca55b8095204c6c53a2",
+    "installed_package_built_or_qualified": false,
+    "native_helper_context_mutation_negatives": [
+      {
+        "path": "srt/model_executor/runner/glm53_phase_clock.py",
+        "refused": true,
+        "stderr_sha256": "d191a0ea8ef672321a7c7ba8283ddbdf87bdbc4b0a9317106213c57e287eeb36",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "srt/model_executor/runner/glm53_phase_clock.hip.cpp",
+        "refused": true,
+        "stderr_sha256": "d727bed7885cb18bd35961facb464ce8696534ce2a712edabe18961da7459437",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "srt/managers/glm53_layer_input_capture.py",
+        "refused": true,
+        "stderr_sha256": "89aed37302087f95e2aea2a4d642c6231040c14145a018b3101b915ec2639c0a",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "patch_tool": "/run/current-system/sw/bin/patch",
+    "patch_tool_sha256": "0f5f1349e2133304847fec8dd0638970de33a3ded06969d8ed9122f63acc4540",
+    "temporary_source_materialization": true
+  }
+}
