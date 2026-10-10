@@ -26,3 +26,5 @@ OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
 ```
 
 This is package and CPU source qualification. No deployment, fleet calls, model requests, state-content attestation, numerical control or sampled-law qualification occurred. All-rank runtime tracing and the restoring serial control remain pending root review and execution.
+
+Root independently executed the exact installed thirteen-group CPU gate, then reproduced the [complete source/artifact correspondence](glm53-package-source-correspondence-v1.md) receipt byte-for-byte and passed all eleven artifact mutation groups. The [root package review](../lib/bench/results/glm53-prefill-geometry-package-root-review-v1.json) binds those results and the unchanged checker. The [installed CPU receipt](../lib/bench/results/glm53-prefill-geometry-package-root-cpu-v1.json) retains its historical pending inventory label; the later review records completion. The new package remains undeployed, and no live quality or sampling-law result follows from this review.

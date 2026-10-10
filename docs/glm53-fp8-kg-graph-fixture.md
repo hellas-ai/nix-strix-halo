@@ -12,7 +12,7 @@ The 228 GB/s reference comes from inherited PLAN.md streaming-add evidence; its 
 
 CPU target compilation used explicit hip/gfx1151/wave32 with GPU initialization forbidden. The naive uint32 weight loader is discarded: VMEM instruction count remains 50, VGPR 102→130, and static VALU 1072→1093. Reinterpreting the same sparse byte-address layout does not produce the intended load packing and adds alignment/alias hazards.
 
-The KG8 result is more promising, with an unresolved tradeoff:
+The offline KG8 compilation showed this tradeoff before the completed throughput rejection:
 
 | Saved compiler or ISA field | Original KG16 | Original KG8 |
 | --- | ---: | ---: |
@@ -52,3 +52,5 @@ The first M1 outlier remains in the raw archive and medians. Under 256 MiB press
 The full [completed v2 archive](../lib/bench/results/glm53-fp8-kg-graph-v2-gpu.json) retains every numerical summary, graph receipt, raw AB/BA and AA pair, empty interval, source/data pin and health/ownership record. Ten saved-byte mutation/reproducibility tests qualify the [local auditor](../lib/bench/fp8-kg-wrapper/archive-saved-run.py). The root verification receipt is independently bound by SHA 97e230f0308c6680c42fac686c433bd185c4da5c8bef9b47c379ee8ee017796d. Full-model quality, achieved occupancy, physical bandwidth and fleet exclusivity remain unassessed.
 
 Current preparation/source pins are in [glm53-fp8-kg-graph-fixture-v2-preparation.json](../lib/bench/results/glm53-fp8-kg-graph-fixture-v2-preparation.json). The [v1 preparation receipt](../lib/bench/results/glm53-fp8-kg-graph-fixture-v1-preparation.json), already completed graph and all earlier frozen bundles remain unchanged.
+
+Root independently read the archived auditor and tests, ran all ten saved-byte checks, and reproduced the full archive byte-for-byte at SHA `864055730e7ce2fcb38e6ca428c08976868b2bcb6d7743b5edd9d18061e1cb33`. This review uses completed saved bytes and performs no new GPU or fleet operation.

@@ -1,0 +1,68 @@
+{
+  "status": "ROOT_PASS_INSTALLED_GEOMETRY_PACKAGE_CPU",
+  "package_receipt_sha256": "c512d33d84f19a46447be661a438ae52a242392957db37501ed550e29a20b06c",
+  "installed_CPU_result": {
+    "baseline": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+    "checker_sha256": "71289ee437e9cfa1c1f13f553d624472c275ea2816c3c72b6173aec3b2b78e1f",
+    "checks": [
+      "disabled and ordinary early returns preserve RNG",
+      "immutable all-peer CPU snapshots",
+      "readonly pre-consumption slot snapshot",
+      "actual result D2H before event record",
+      "actual processor completion wait before trace",
+      "padding before COW ordering",
+      "deferred donation bound after producer completion",
+      "COW match and reset lifecycle",
+      "fixed namespace/budgets/unsupported pools fail closed",
+      "actual worker and ModelRunner enabled/disabled tokens/logits/RNG identical",
+      "missing/dropped/duplicate journal records and wrong rank fail closed",
+      "actual static pool identity properties and cache match/unfinished/finished methods",
+      "actual PP1 singleton groups and worker execution on all four TP ranks; unsupported scheduler modes refuse"
+    ],
+    "gpu_initialization_and_selection_forbidden": true,
+    "gpu_qualified": false,
+    "lifecycle_records_tested": 11,
+    "source_sha256": {
+      "srt/distributed/parallel_state.py": "e6841d98a48cce6e211527fdc3b905dcd00f5aaf6b35be8b73a7e7b5417bc7b0",
+      "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+      "srt/managers/glm53_prefill_geometry_trace.py": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d",
+      "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+      "srt/managers/scheduler.py": "086b32124457eaf0d357b8e592e8602770dcf42d6a08641d82e38679d10ae0ea",
+      "srt/managers/scheduler_components/batch_result_processor.py": "7d7e18962fbb52508d9e44bcb7c27f7dfbdfd2209d51ca9b5ccc73c820e01307",
+      "srt/managers/scheduler_components/request_receiver.py": "245bbca67d02b18b334a2ddd6f2c2d21a0dd4cd57d86d7082e612fa026b8fa8a",
+      "srt/managers/tp_worker.py": "bbeea9cc0ee8be7927496cd3f8fd8e3ee47aa7f305a8ab4a960bc710ddbc4c7e",
+      "srt/managers/utils.py": "1efac9c70fc03a4c6a6af054bbbcd21ef22f9384be6665673dd4be73b5ee3091",
+      "srt/mem_cache/mamba_radix_cache.py": "fe0e157f56deb12deef6ee5b926f2b6391fd59b6739058b5b4d71e05aa80f7d1",
+      "srt/mem_cache/memory_pool.py": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+      "srt/model_executor/forward_batch_info.py": "9029c42bcac8e16d342a43a7fa59258544200e353fdb833958ed64d87554eb7d",
+      "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+      "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+      "srt/sampling/sampling_batch_info.py": "0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d"
+    },
+    "state_contents_attested": false,
+    "status": "PASS_CPU_PREFILL_GEOMETRY_TRACE",
+    "trace_sha256": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d",
+    "unchanged_sampler_and_reference": [
+      "srt/layers/sampler.py",
+      "srt/sampling/glm53_forced_decode_reference.py",
+      "srt/sampling/sampling_batch_info.py"
+    ]
+  },
+  "argv": [
+    "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/bin/sglang-python",
+    "/nix/store/s05xjkgs576lc3w39kw8js34801lrfvw-test-prefill-geometry-trace.py",
+    "--source",
+    "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+    "--baseline-source",
+    "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+    "--checker",
+    "/nix/store/p1b3a8yxixkvpf0fxj0lq4bxii09x3j5-glm53-prefill-geometry-trace-check.py"
+  ],
+  "stdout_sha256": "0fcd15b527015cd40345fffc86635ef584b5f2c69ed7d2349e13845c32c6590e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_build_log_derivation_inputs_verified": true,
+  "full_package_inventory_review": "PENDING",
+  "GPU_qualified": false,
+  "deployed": false,
+  "model_quality": "UNASSESSED"
+}
