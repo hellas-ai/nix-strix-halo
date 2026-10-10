@@ -87,6 +87,7 @@
 #   0060       default-off host metadata diagnoses checkpoint depth and radix key alignment
 #   0061       default-off plain forced-token decode reference preserves raw target logprobs
 #   0063       default-off all-rank prefill geometry and completed checkpoint lifecycle trace
+#   0064       complete the default-off geometry observer's unified Mamba cache lifecycle hooks
 let
   basePatches =
     let
@@ -145,6 +146,7 @@ let
       ./patches/0060-glm53-cache-depth-diagnostic.patch
       ./patches/0061-glm53-forced-decode-reference.patch
       ./patches/0063-glm53-prefill-geometry-trace.patch
+      ./patches/0064-glm53-unified-cache-geometry-lifecycle.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
@@ -182,6 +184,11 @@ base.overrideAttrs (old: {
       "$out/bin/sglang-python" ${./tests/test-prefill-geometry-trace.py} \
       --source "$out/${sitePackages}/sglang" \
       --checker ${../../../lib/bench/glm53-prefill-geometry-trace-check.py}
+    ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${./tests/test-unified-cache-geometry-lifecycle-v2.py} \
+      --source "$out/${sitePackages}/sglang" \
+      --patch ${./patches/0064-glm53-unified-cache-geometry-lifecycle.patch} \
+      --installed
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
       "$out/bin/sglang-python" ${./tests/spec-sampling-cpu.py}
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
