@@ -1,0 +1,308 @@
+{
+  "GPU_initialized": false,
+  "actual_retained_PM4_backend": "UNASSESSED_REQUIRE_SEPARATE_PROOF_OR_LABEL_UNATTESTED",
+  "baseline_runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "bindings": {
+    "PM4_bootstrap": null,
+    "exact_timing_payload_and_input_ID_sha256": null,
+    "expected_capture_key_inventory": null,
+    "expected_resolved_HIP_ELF": null,
+    "expected_resolved_HIP_ELF_sha256": null,
+    "experimental_runtime": null,
+    "identity_output_template": null,
+    "launcher": null,
+    "manifest": null,
+    "native_helper_deployed_path": null,
+    "numerical_control_source_manifest": null,
+    "package_installed_CPU_receipt": null,
+    "parent": null,
+    "phase_filter_owned_node_adapter": null,
+    "source_correspondence_receipt": null
+  },
+  "configured_PM4": "1",
+  "executed": false,
+  "first_measurement_proposal": {
+    "actual_graph_coverage": "raw_bs/raw_num_tokens/capture_key all C1 or C4 as intended; actual context lengths, mixed/tail batches retained separately",
+    "all_samples_per_rank_separate": true,
+    "clear_and_copies_inside_HIP_event_span": false,
+    "combined_collection_seconds": 300,
+    "empty_stamp_chain_reference": "existing REPORT_ONLY diagnostic; observed cost is not subtracted from model spans",
+    "no_timing_subtraction": true,
+    "normal_requests": true,
+    "output_cap_per_stream": 256,
+    "performance_metrics": [
+      "whole-graph HIP event span",
+      "host_graph_submit_ms",
+      "host_runner_submit_ms",
+      "common committed-token throughput",
+      "TTFT"
+    ],
+    "perturbation_gate_proposal": "predeclare 5% median regression limit for HIP-event span and common committed-token throughput per matched C1/C4; same-mode drift>5% is inconclusive, not a corrected gain",
+    "production_ready_seconds": 600,
+    "remove_seconds": 360,
+    "request_usage": "continuous committed completion-token increments; first/last committed token window, not chunk count",
+    "sample_cadence_removes_captured_nodes": false,
+    "shape_order": [
+      1,
+      4
+    ],
+    "startup_seconds": 720,
+    "trace_order": [
+      "OFF",
+      "ON",
+      "ON",
+      "OFF"
+    ],
+    "warm_reset_protocol": "same sealed per-stream prompt IDs and prescribed reset/warm before each pass; no result-dependent replacement",
+    "warmed_context_tokens_prospective": 14000
+  },
+  "fixed_common_environment_proposal": {
+    "GLM_CONTEXT_LENGTH": "131072",
+    "GLM_CUDA_GRAPH": "1",
+    "GLM_EXTRA_ARGS": "--prefill-decode-interval 4 --cuda-graph-bs-decode 1 2 3 4",
+    "GLM_MAX_REQUESTS": "4",
+    "GLM_MAX_TOTAL_TOKENS": "196608",
+    "GLM_MEMORY_FRACTION": "0.83",
+    "GLM_PM4": "1",
+    "GLM_PREFILL_CHUNK": "1024",
+    "GLM_RADIX_CACHE": "1",
+    "GLM_UNIT": "glm53-serve",
+    "NCCL_MAX_NCHANNELS": "4",
+    "NCCL_MIN_NCHANNELS": "4",
+    "SGLANG_DSV41_MSAR": "1",
+    "SGLANG_DSV41_MSAR_PROXY_CPU": "auto",
+    "SGLANG_GLM53_ADAPTIVE_PREFILL": "0",
+    "SGLANG_GLM53_BF16_SHADOW_MIN_M": "16",
+    "SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC": "0",
+    "SGLANG_GLM53_FORCE_DECODE_REFERENCE": "0",
+    "SGLANG_GLM53_FUSED_QKVBFG": "1",
+    "SGLANG_GLM53_GRAPH_TIMING": "1",
+    "SGLANG_GLM53_GRAPH_TIMING_EVERY": "32",
+    "SGLANG_GLM53_GRAPH_TIMING_SLOTS": "8",
+    "SGLANG_GLM53_HIP_PARALLEL_SPEC_SAMPLING": "0",
+    "SGLANG_GLM53_HIP_SPEC_SAMPLING": "1",
+    "SGLANG_GLM53_INDEXER_16K_GRAPH": "0",
+    "SGLANG_GLM53_KDA_NOSYNC": "1",
+    "SGLANG_GLM53_LAYER_INPUT_CAPTURE": "0",
+    "SGLANG_GLM53_LIVE_ROWS": "1",
+    "SGLANG_GLM53_MHC_COMBINE_NORM": "1",
+    "SGLANG_GLM53_MHC_PREFILL": "1",
+    "SGLANG_GLM53_MHC_SINGLE_PART": "1",
+    "SGLANG_GLM53_MOE_GEMV_MAX_ROWS": "16",
+    "SGLANG_GLM53_MOE_GROUPED": "1",
+    "SGLANG_GLM53_MOE_SKIP_ZERO_ROUTES": "1",
+    "SGLANG_GLM53_MOE_WMMA": "1",
+    "SGLANG_GLM53_MTP_VERIFY_WIDTHS": "4,4,2,2",
+    "SGLANG_GLM53_PHASE_CLOCK_COHORT": "whole",
+    "SGLANG_GLM53_PHASE_CLOCK_EVERY": "64",
+    "SGLANG_GLM53_PREFILL_GEOMETRY_TRACE": "0",
+    "SGLANG_GLM53_ROUTER_GEMV": "1",
+    "SGLANG_GLM53_ROUTER_GEMV_MAX_ROWS": "32",
+    "SGLANG_GLM53_SPARSE_MLA_RDNA": "1",
+    "SGLANG_GLM53_WMMA_GEMV": "1",
+    "SGLANG_GLM53_WMMA_GEMV_MAX_ROWS": "32",
+    "SGLANG_GLM53_WMMA_GEMV_MIN_ROWS": "1",
+    "SGLANG_GLM53_WMMA_GEMV_TUNED": "1",
+    "SGLANG_GLM53_WMMA_PAD_WEIGHTS": "1",
+    "SGLANG_ROCM_TRITON_RMSNORM": "1",
+    "SPT_NOENV": "1"
+  },
+  "fleet_actions": false,
+  "lease_acquired": false,
+  "loaded_HIP_identity_required": {
+    "PM4_environment_is_backend_proof": false,
+    "api_symbol_entries": 31,
+    "contract": "helper HIP allocation/launch/copy/register symbols and Torch graph/event symbols resolve by dladdr to one expected realpath/SHA/base; own-process mapped HIP inventory stable",
+    "current_proposal_automatically_emits_identity": true,
+    "default_stream_zero_valid": true,
+    "durable_file_mode": "EXCLUSIVE_0600_FILE_AND_DIRECTORY_FSYNC_NOFOLLOW",
+    "forward_stream_and_snapshot_completion": "actual current replay stream retained; snapshot and retained completion event on that stream; read/free only after completed query",
+    "output_filename_template": "identity-rank{rank}-pid{pid}.json",
+    "private_output_required": true,
+    "required_fields": [
+      "PID",
+      "birth",
+      "boot",
+      "resolved_path",
+      "sha256",
+      "symbol",
+      "address",
+      "ELF_base"
+    ],
+    "same_process_after_Torch_before_model_capture": true,
+    "source_function": "resolved_HIP_identity",
+    "source_pin_key": "v3_observer",
+    "standalone_identity_is_model_identity": false
+  },
+  "loaded_configuration_required": {
+    "OFF_inventory": "no phase clock owner or capture inventory; original callable identity",
+    "ON_inventory": "exactly one full_forward layer=-1 ordinal=0 pair / two markers per captured C1..C4 graph; registry<=4",
+    "PDMUX": false,
+    "PP": 1,
+    "TBO": false,
+    "TP": 4,
+    "backend": "FullCudaGraphBackend",
+    "before_after_equality_scope": "fixed configuration and loaded files only; dynamic usage/startup clocks separately typed",
+    "decode_graph_bs": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "hc_mult": 4,
+    "hidden_size": 4096,
+    "layers": 45,
+    "loaded_checkpoint_config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "loaded_source_runtime_and_complete_effective_fixed_flags": true,
+    "rank_map": {
+      "strix-1": 3,
+      "strix-2": 2,
+      "strix-3": 0,
+      "strix-4": 1
+    },
+    "scheduler_PID_birth_boot_and_cgroup": true,
+    "speculative_algorithm": "NONE",
+    "target_only": true,
+    "tokens_per_request": 1,
+    "torch_compile": false
+  },
+  "memory_and_timing_scope": {
+    "D2H_snapshot_bytes": 32768,
+    "H2D_disable_bytes": 4,
+    "H2D_select_bytes": 4,
+    "clock_precision": "UNQUALIFIED",
+    "conversion": "raw_tick_delta*1000/actual_queried_kHz only; no empirical100001.49 fit correction",
+    "device_control_bytes": 4,
+    "device_ticks_bytes": 131072,
+    "event_driver_allocation": "UNQUANTIFIED",
+    "immutable_pinned_selectors_bytes": 20,
+    "marker_nodes_per_complete_forward_ON": 2,
+    "physical_busy_DRAM_roofline": "UNASSESSED",
+    "pinned_ticks_bytes": 131072,
+    "registry_pair_cap": 4,
+    "retained_events": 4,
+    "sample_clear_bytes": 32768,
+    "slots": 4,
+    "whole_forward_scope": "target.forward source boundaries; differs from complete replay, which also contains runner copies and callback code"
+  },
+  "mode_difference": {
+    "OFF": {
+      "SGLANG_GLM53_PHASE_CLOCK": "0"
+    },
+    "ON": {
+      "SGLANG_GLM53_PHASE_CLOCK": "1"
+    }
+  },
+  "native_library_loaded": false,
+  "numerical_gate_required": {
+    "all_observed_numerical_outputs_and_usage_required": true,
+    "baseline_reproducibility_required": true,
+    "current_model_quality_or_law_PASS": false,
+    "existing_mechanism": "root-reviewed frozen ordinary-ID seal and chosen/full-vector comparison; identical reset/prefix/geometry protocol for OFF/OFF and OFF/ON",
+    "force_decode_reference_enabled": false,
+    "original_thresholds_retained": true,
+    "protocol_binding": null,
+    "timing_observer_mathematical_source_preservation_is_numerical_qualification": false,
+    "unassessed_on_any_invalid_or_missing_geometry": true
+  },
+  "ownership_and_restore_required": {
+    "existing_owned_lifecycle_reused": true,
+    "four_boot_dropin_and_loaded_config_checks": true,
+    "gated_durable_PID_birth_receipts": true,
+    "idle": "seven typed integer zeros",
+    "independent_remove_ready_chat_idle_and_four_identity_attempts": true,
+    "local_remote_certificate_bijection_and_zero": true,
+    "new_actual_inherited_exclusive_FD_through_all_stages": true,
+    "production_chat": "untrimmed42 with finish_reason=stop",
+    "scope_exact_owned_children_only": true
+  },
+  "package_gate_required": {
+    "CPU_groups": 15,
+    "base_capture_pins_weakened": false,
+    "installed_command": "python3 -B test_cohorts.py --source /actual/site-packages/sglang --installed",
+    "installed_exact_files": 24,
+    "native_loading": false,
+    "order": "all unchanged base capture postFixup gates first; apply observer zero-fuzz/zero-offset at end; actual installed phase gate last",
+    "relative_dependencies_self_contained": true,
+    "reverse_in_temporary_CPU_baseline": true
+  },
+  "package_modified": false,
+  "reference_source_pins": {
+    "existing_completion_and_API_proof_source": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-vk/lib/bench/experiments/glm53-phase-clock-rate-diagnostic-v1/component.py",
+      "sha256": "96d5bbba09bc02b081edd66d03921b1c70acd1a24977a16bf319f2c45baf5075"
+    },
+    "existing_graph_filter": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/numeric-graph-filter.py",
+      "sha256": "d61365f1d424817fe1188ac9ca0b16ca70397af05337cf4cd3ac8b1b6204ffbc"
+    },
+    "existing_graph_fixture_manifest": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/manifest.json",
+      "sha256": "77cd6ce3844f517f40953a18511c93edf85dbcdade140d757f534df8afed14c3"
+    },
+    "existing_graph_fixture_plan": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/plan.json",
+      "sha256": "cc7e93e57bf5af4b9014994bd9af5c005e961af2f12dcc44feb6ebc04c8c6c53"
+    },
+    "existing_graph_journal": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/glm53-omp-graph-journal.py",
+      "sha256": "e01512e8ffcecd079323cab5c42ade3da38eed63debaae46c499353d25d7a5b3"
+    },
+    "existing_graph_parent": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/parent-arm.py",
+      "sha256": "0f8e5ebaf6c7a2ca33287a909f744fc764fc5bd8487e6fea6b172218a6e2398c"
+    },
+    "existing_graph_summary": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/glm53-graph-timing-summary.py",
+      "sha256": "0dcead11e4410b886ae963eb7e0b83ac64dca34a421592558fd60a427a7b772f"
+    },
+    "existing_session_driver": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/glm53-session-check.py",
+      "sha256": "ef8b7476d70c7e9fb42a9d363bd733a1f7a7bc743ec0100041207437182f3925"
+    },
+    "existing_typed_environment": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/adaptive-numeric-env-v1.json",
+      "sha256": "9ff7d23887a8ec310ec1f577d042d005f57ef6139fca0472b2eb4bb620bf3899"
+    },
+    "reused_native_ELF": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-offline-build-v1/phase-clock.so",
+      "sha256": "8aa9d28ce32b0d764512ec0db8ca7ef60f7b7b00b895ebcb719b095b11347d55"
+    },
+    "reused_native_compile_receipt": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-offline-build-v1/compile-receipt.json",
+      "sha256": "832abc3dbc8ae309e2d903fc54064f450addf61c1b5644a374d079c953c11426"
+    },
+    "reviewed_arm_installer": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/corrected-cache-tail-frozen-v5/src/glm_arm.sh",
+      "sha256": "c4e5a4d66e2c551d3fb97afdc36fe3c59999e99c3eb40474aefd4ba6b643963f"
+    },
+    "reviewed_rank_launcher": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/corrected-cache-tail-frozen-v5/src/glm_rank.sh",
+      "sha256": "22759ae97f0d4b26273454a6f05ea8de9f446e60e8f5e38f8b5141080cf2ca30"
+    },
+    "v3_observer": {
+      "path": "glm53_phase_clock.py",
+      "sha256": "14ce1a917cf5095df2086cc37410b94c457b6d48cb2fd4e19d02fe5d669ba759"
+    },
+    "v3_phase_filter": {
+      "path": "phase_journal.py",
+      "sha256": "6eac5c46abed33ac338d857dbc4ae461f86623cc6035808c1308fe43b94f528d"
+    }
+  },
+  "schema": "GLM53_PHASE_CLOCK_WHOLE_ARM_SOURCE_HANDOFF_V3",
+  "status": "UNBOUND_SOURCE_ONLY_NOT_RUNNABLE",
+  "transport_required": {
+    "counts": "complete armed->part inventory, cadence, all four slots, no partial/drop/unknown/truncation accepted as a complete sample",
+    "existing_graph_filter_handles_phase_records": false,
+    "filter_bound_reference": "10000 records/32MiB/65536 bytes per line/35s query; publication grace<=30s",
+    "graph_and_phase_scope_different": true,
+    "implemented_source": "phase_journal.py",
+    "late_publication": "poll on later execute; final pending samples must be explicitly accounted; no unrelated-stream read or forced slot freedom",
+    "node_side_only_before_transport_or_storage": true,
+    "phase_capture_inventory_harvest_window": "startup/capture bracket separate from timed replay bracket",
+    "query_owned_child_scope": "only its own unreaped journalctl PID; existing root-owned node controller still required",
+    "raw_journal_or_env_persistence": false,
+    "same_scheduler_PID_birth_boot_bracket": "bind all records to start/end typed per-node monotonic/realtime windows before restoration",
+    "small_new_source_work": "IMPLEMENTED_TYPED_WHOLE_FILTER_SOURCE_ONLY"
+  }
+}

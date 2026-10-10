@@ -1,0 +1,141 @@
+{
+  "config_path": "/models/GLM-5.3-Flash-FP8/config.json",
+  "config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+  "files": {
+    "kernels/ops/attention/fla/fused_norm_gate.py": {
+      "h6_sha256": "ac673c57861ebe80d9d23175648f7aed793563759119ad3b329541f8509bc45c",
+      "hooks": {
+        "FusedRMSNormGated.forward": "phase(\"kda_norm_gate\")"
+      },
+      "proposed_sha256": "88a311056d8774af4d6ab6df3ecf65fa51389b16b01b76425b45416dad88b9b9"
+    },
+    "kernels/ops/attention/kda_fused_decode.py": {
+      "h6_sha256": "0038e4b82f74ff2569a29e09b1b9f4a8d5b0008b2b6784a67152b190f36fe7f3",
+      "hooks": {
+        "kda_fused_decode": "phase(\"kda_fused_conv_state\")"
+      },
+      "proposed_sha256": "a54608165b8e9ce451fcbb1903426b71546ba8190bf1a9885d219634ee3cc346"
+    },
+    "kernels/ops/attention/kda_fused_decode_aiter_hip.py": {
+      "h6_sha256": "5d3148f31319b02ce9ba99dd4e1c86e863ae53cd58da1f30d1d8b98bf685f824",
+      "hooks": {
+        "run": "phase(\"kda_fused_conv_state\")"
+      },
+      "proposed_sha256": "ebadb3b111774eff95241b589ac2f2906ae82b7fa3b36b8b3c1ed6cd9eb75772"
+    },
+    "kernels/ops/mamba/causal_conv1d_triton.py": {
+      "h6_sha256": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+      "hooks": {
+        "causal_conv1d_update": "phase(\"kda_conv\")"
+      },
+      "proposed_sha256": "44281d687c5e00ca5c92fae186e9dcdf214e454a89e3978748ff46c0d26f5aca"
+    },
+    "kernels/ops/moe/fused_moe_triton_kernels.py": {
+      "h6_sha256": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "hooks": {
+        "act_and_mul_triton": "phase(\"routed_activation\")",
+        "invoke_fused_moe_kernel": "phase(\"routed_gemm\")",
+        "moe_sum_reduce_triton": "phase(\"routed_combine\")"
+      },
+      "proposed_sha256": "89e528e0c5f54b2da675fbcee569967da7277706d2fafbf06e0702c18915264e"
+    },
+    "srt/layers/attention/dsa/dsa_indexer.py": {
+      "h6_sha256": "3032f3d0feb0bd7d9fd41c68c1399ebf7ae7f6dc151002aeff158880a963f2eb",
+      "hooks": {
+        "Indexer._get_topk_paged": "phase(\"dsa_logits_and_topk\")",
+        "Indexer.forward_cuda": "phase(\"dsa_indexer_total\")"
+      },
+      "proposed_sha256": "26074684dcb4c979dda0cd7a83658014edf359d96a6017da182613ad5063cd1b"
+    },
+    "srt/layers/attention/dsa/dsa_topk_backend.py": {
+      "h6_sha256": "d226b4579f302c295bce614e6df2525a9e1d79ba9dc3711d3f723e5b5627b203",
+      "hooks": {
+        "DSATopKBackend.topk_transform": "phase(\"dsa_topk_transform\")"
+      },
+      "proposed_sha256": "3638c67b41e9c5678cbeb0e502ab415e95442e3c891a793292aad6cf0dfeed2f"
+    },
+    "srt/layers/attention/dsa_backend.py": {
+      "h6_sha256": "36a0fe80c437a85669c8efe7f8bc56a9a7a70ee311eee42fd6d25db06c03ba32",
+      "hooks": {
+        "DeepseekSparseAttnBackend._forward_aiter": "phase(\"sparse_attention\")",
+        "DeepseekSparseAttnBackend._forward_triton_decode": "phase(\"sparse_attention\")"
+      },
+      "proposed_sha256": "aead5fd8dca82d8ed45c49c0c0acb9bb2ff1989f9803219de2618b0dafa9a519"
+    },
+    "srt/layers/attention/hybrid_linear_attn_backend.py": {
+      "h6_sha256": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+      "hooks": {
+        "MambaAttnBackendBase._track_mamba_state_decode": "phase(\"kda_checkpoint_copy\")"
+      },
+      "proposed_sha256": "81e181001fef84847bbaf4cf265a65cb55c6c25e3c1c4110d6e2aa58419c613c"
+    },
+    "srt/layers/attention/linear/kda_backend.py": {
+      "h6_sha256": "314aea6fa5b845db41aa91e953fc848c4d7427b3fe749083fba9a3f0a44241e6",
+      "hooks": {
+        "KDAAttnBackend.forward_decode": "phase(\"kda_core_total\")",
+        "KDAKernelDispatcher.decode": "phase(\"kda_recurrence\")",
+        "KDAKernelDispatcher.packed_decode": "phase(\"kda_recurrence\")"
+      },
+      "proposed_sha256": "16895dba3851f10960b6a0531cfa9212d52e4e355e078f18494ca8ff6b0e14c7"
+    },
+    "srt/layers/moe/topk.py": {
+      "h6_sha256": "31927149260fb559d204dd3c4a61a45414d29d577a733bdab0ef25a7921c8b59",
+      "hooks": {
+        "TopK.forward_cuda": "phase(\"moe_topk\")"
+      },
+      "proposed_sha256": "26a1eb45f1fde392369405995e41297596e97723cf7b86ae133b9c007185a109"
+    },
+    "srt/layers/quantization/fp8.py": {
+      "h6_sha256": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+      "hooks": {
+        "Fp8LinearMethod.apply": "phase(\"dense_compute\")"
+      },
+      "proposed_sha256": "05e56b292e721a052f6cb0bea44a496ce0743413f57a4200462eee64f0850e08"
+    },
+    "srt/layers/quantization/unquant.py": {
+      "h6_sha256": "9f071f09eba9522e8d2b3e26fa0f12c0a6564da22b8062d5c8a12df9db4202bb",
+      "hooks": {
+        "UnquantizedLinearMethod.apply": "phase(\"dense_compute\")",
+        "UnquantizedLinearMethod.apply_into": "phase(\"dense_compute\")",
+        "UnquantizedLinearMethod.apply_with_addend": "phase(\"dense_compute\")"
+      },
+      "proposed_sha256": "81368710a28a6f1b85cce02de7a7d21ac4eca60921633bd412f4c0a09cfd056f"
+    },
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": {
+      "h6_sha256": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+      "hooks": {},
+      "proposed_sha256": "cd1ab4454664d104652e9c80753cb74de36d64a8018fbd610471b5d589d07358"
+    },
+    "srt/models/deepseek_v2.py": {
+      "h6_sha256": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+      "hooks": {
+        "DeepseekV2AttentionMLA.forward_core": "phase(\"mla_core_total\")",
+        "DeepseekV2AttentionMLA.forward_prepare": "phase(\"mla_prepare\")",
+        "DeepseekV2MoE._forward_shared_experts": "phase(\"shared_expert\")",
+        "DeepseekV2MoE.forward": "phase(\"moe_total_joined\")",
+        "MoEGate.forward": "phase(\"moe_router\")"
+      },
+      "proposed_sha256": "7a57febf29c0fed8d129085bcba107e97f1fa1bc90336b4d391528ce32c9ea07"
+    },
+    "srt/models/glm5_next.py": {
+      "h6_sha256": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8",
+      "hooks": {
+        "Glm5NextDecoderLayer.forward": "layer_forward",
+        "Glm5NextForConditionalGeneration.forward": "target_forward",
+        "Glm5NextLinearAttention.forward_qkvbfg": "phase(\"kda_input_projections\")",
+        "Glm5NextLinearAttention.forward_qkvbfg_fused": "phase(\"kda_input_projections\")"
+      },
+      "proposed_sha256": "35f06945f1908f5f855316dbed7a7e524c3e724d306025c2a6480ab1ca44a03f"
+    }
+  },
+  "patch_sha256": "96c78198ddddb39bd2876b4f03ce0a773bd2d733e867bff8bb9e02135f832362",
+  "runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "unchanged_context_sha256": {
+    "kernels/ops/moe/glm53_moe_grouped.py": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+    "srt/managers/glm53_layer_input_capture.py": "f98d904d52ac8bed222bba6f865739e558c18a52917a920d78e17ba99eb82749",
+    "srt/model_executor/forward_batch_info.py": "94165d7ee974180efc2a845e9847b8387fcb1c017564c54403fee58de6b1bc53",
+    "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+    "srt/model_executor/runner/glm53_graph_timing.py": "5aafc87462aa26e48bcb6d3ef18ca1557da9315ba70d9686e8fc9d5ee2ad9da1",
+    "srt/model_executor/runner_backend/full_cuda_graph_backend.py": "0dc52a9a581636a20f5070cbb81d921bc56e4fb3394a9a1cf601747271c6905b"
+  }
+}
