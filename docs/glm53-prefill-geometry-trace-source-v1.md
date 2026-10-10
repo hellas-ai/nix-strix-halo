@@ -35,3 +35,11 @@ env ROCR_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 ```
 
 The source/patch/test/checker hashes and CPU result are archived in `lib/bench/results/glm53-prefill-geometry-trace-source-v1.json`. Parent review and Nix integration/build remain required before freezing a runnable serial driver. Existing sealed controls, failed arms, anchors and numerical limits remain unchanged.
+
+Root independently reproduced all 13 CPU groups against the pinned installed
+baseline, with GPU initialization and selection explicitly forbidden. The
+[root CPU receipt](../lib/bench/results/glm53-prefill-geometry-trace-root-cpu-v1.json)
+has SHA256 `155d85b0c4419efcbdd4f00f91e7b8874276c7a4ba59691817e22146db85e717`;
+its reported source hashes and check results match the original qualification.
+This verifies the reviewed source and CPU stubs. Nix store-path test wiring,
+package build and live GPU qualification remain pending.
