@@ -1,0 +1,522 @@
+{
+  "all_source_deltas": [
+    {
+      "new": {
+        "bytes": 18663,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d"
+      },
+      "old": null,
+      "path": "srt/managers/glm53_prefill_geometry_trace.py"
+    },
+    {
+      "new": {
+        "bytes": 163830,
+        "kind": "file",
+        "mode": 365,
+        "sha256": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa"
+      },
+      "old": {
+        "bytes": 163409,
+        "kind": "file",
+        "mode": 365,
+        "sha256": "1dcb045b54f6edbf656c0d940c2d5fba7379496d6fcb65bf66e912b8f9c34879"
+      },
+      "path": "srt/managers/schedule_batch.py"
+    },
+    {
+      "new": {
+        "bytes": 261107,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "086b32124457eaf0d357b8e592e8602770dcf42d6a08641d82e38679d10ae0ea"
+      },
+      "old": {
+        "bytes": 260873,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "e9c4b436f08649a5e4254f7b4f9fed56cb1ecd277ead28cbce42a337c1ab87e8"
+      },
+      "path": "srt/managers/scheduler.py"
+    },
+    {
+      "new": {
+        "bytes": 65139,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "7d7e18962fbb52508d9e44bcb7c27f7dfbdfd2209d51ca9b5ccc73c820e01307"
+      },
+      "old": {
+        "bytes": 64975,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "ee4d4a595f769c7063e964b43a033dbe85db14c06ed1df909b2e59a304d65ba2"
+      },
+      "path": "srt/managers/scheduler_components/batch_result_processor.py"
+    },
+    {
+      "new": {
+        "bytes": 29220,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "bbeea9cc0ee8be7927496cd3f8fd8e3ee47aa7f305a8ab4a960bc710ddbc4c7e"
+      },
+      "old": {
+        "bytes": 28996,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "3fd8496b1d7b122bfc30edf9f31b9529e96903fc0da26b7217beb29054044f12"
+      },
+      "path": "srt/managers/tp_worker.py"
+    },
+    {
+      "new": {
+        "bytes": 19702,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "1efac9c70fc03a4c6a6af054bbbcd21ef22f9384be6665673dd4be73b5ee3091"
+      },
+      "old": {
+        "bytes": 19535,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "4d4de1f3ad96e44150deb62467d9fc9aaedd3d0b20ce940319fac25a4e50a0ec"
+      },
+      "path": "srt/managers/utils.py"
+    },
+    {
+      "new": {
+        "bytes": 60282,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "fe0e157f56deb12deef6ee5b926f2b6391fd59b6739058b5b4d71e05aa80f7d1"
+      },
+      "old": {
+        "bytes": 59414,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "1b0f5eafa71598f688154ec07d7eb168f9d556defa935f0f783f1622b590f0e3"
+      },
+      "path": "srt/mem_cache/mamba_radix_cache.py"
+    },
+    {
+      "new": {
+        "bytes": 84013,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "9029c42bcac8e16d342a43a7fa59258544200e353fdb833958ed64d87554eb7d"
+      },
+      "old": {
+        "bytes": 83962,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "6da11b9fda45d2589e409de77707562b744be60a6092e5dc05cfd2db7ab41f6d"
+      },
+      "path": "srt/model_executor/forward_batch_info.py"
+    },
+    {
+      "new": {
+        "bytes": 92817,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a"
+      },
+      "old": {
+        "bytes": 92343,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "60f0b1a1f85f76d2d1fb1ef5e6ae179f4a62c08da94e75f110b7bfc41a9eda54"
+      },
+      "path": "srt/model_executor/model_runner.py"
+    }
+  ],
+  "auditor_sha256": "d7dfbc069cf4b0db8a6c0470720ad3de75fb9962100b47ed2e674d73842d8b2c",
+  "baseline_runtime": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20",
+  "baseline_serve": "/nix/store/fz2x8xncsh9gd9mfsld4j8mfil5p8ff1-glm53-serve",
+  "candidate_runtime": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20",
+  "candidate_serve": "/nix/store/i03zhxwxvbdd45g3hmvpdmy61q1wkh2s-glm53-serve",
+  "generated_bytecode": {
+    "all_candidate_edited_source_caches_checked_and_invalid": true,
+    "all_code_equal_after_only_co_filename_normalization": true,
+    "changed_headers": [
+      {
+        "new_header_hex": "f30d0d0a000000002889c96ac7040000",
+        "old_header_hex": "f30d0d0a000000000a58c96ac7040000",
+        "path": "srt/arg_groups/__pycache__/glm53_adaptive_prefill.cpython-313.pyc"
+      }
+    ],
+    "edited_source_cache_validation": [
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a030000007aad692a54d56c3c",
+        "matches_source": false,
+        "root": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/schedule_batch.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a030000007aad692a54d56c3c",
+        "matches_source": false,
+        "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/schedule_batch.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000cb3ac317b5b15f88",
+        "matches_source": false,
+        "root": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/scheduler.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000cb3ac317b5b15f88",
+        "matches_source": false,
+        "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/scheduler.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a030000009fcb96f3c6f0a922",
+        "matches_source": false,
+        "root": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/scheduler_components/batch_result_processor.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a030000009fcb96f3c6f0a922",
+        "matches_source": false,
+        "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/scheduler_components/batch_result_processor.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a030000009f366f56844e5047",
+        "matches_source": true,
+        "root": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/tp_worker.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a030000009f366f56844e5047",
+        "matches_source": false,
+        "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/tp_worker.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000f16f220a89598250",
+        "matches_source": true,
+        "root": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/utils.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000f16f220a89598250",
+        "matches_source": false,
+        "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/managers/utils.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a030000008476df384db80ee5",
+        "matches_source": true,
+        "root": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/mem_cache/mamba_radix_cache.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a030000008476df384db80ee5",
+        "matches_source": false,
+        "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/mem_cache/mamba_radix_cache.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000094ad4297ae3fdd0",
+        "matches_source": true,
+        "root": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/model_executor/forward_batch_info.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000094ad4297ae3fdd0",
+        "matches_source": false,
+        "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/model_executor/forward_batch_info.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000db240362a1e071cb",
+        "matches_source": false,
+        "root": "/nix/store/zm7d3v2fi4wn4xswc0b5pxsj8wy896gx-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/model_executor/model_runner.py"
+      },
+      {
+        "checked": true,
+        "flags": 3,
+        "header_hex": "f30d0d0a03000000db240362a1e071cb",
+        "matches_source": false,
+        "root": "/nix/store/5m3ik9zgcdfks27k2zzpjbs7nx7pdrcb-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+        "source": "srt/model_executor/model_runner.py"
+      }
+    ],
+    "files": 7445,
+    "normalized_code_manifest_sha256": "3ac1f2a67180de409c6f51d959186748f2dfddc7b7a0050aa4f0a81998f8c3b1"
+  },
+  "gpu_initialization_or_execution": false,
+  "inventory": {
+    "new_all_files": 12083,
+    "new_all_manifest_sha256": "6cd902ad97ab003262fc9c9ad3a36c6b57c0c2c627d5e797e078c1a098a7bfdb",
+    "new_source_and_data_files": 4633,
+    "new_source_manifest_sha256": "776fbf64f91d223a117dd1554edb92e17d17442c0c120983fb26075ef3247be7",
+    "old_all_files": 12082,
+    "old_all_manifest_sha256": "97c4657c780b2e43894d969e8c36ab5d1ee182a5a6786049c6c0825b4e021db6",
+    "old_source_and_data_files": 4632,
+    "old_source_manifest_sha256": "ee305ea8afb11f9fb90e793ce47e5c0ac57d2a0048fca34b0ee3e60a08f9935a",
+    "old_suffix_counts": {
+      "": 8,
+      ".cpp": 13,
+      ".css": 1,
+      ".cu": 10,
+      ".cuh": 173,
+      ".h": 34,
+      ".hpp": 1,
+      ".html": 1,
+      ".in": 1,
+      ".jinja2": 5,
+      ".js": 4,
+      ".json": 586,
+      ".md": 42,
+      ".orig": 5,
+      ".py": 3737,
+      ".pyc": 7445,
+      ".s": 2,
+      ".sample": 1,
+      ".sh": 2,
+      ".so": 5,
+      ".toml": 1,
+      ".txt": 1,
+      ".yaml": 4
+    }
+  },
+  "launcher_entrypoints": [
+    {
+      "byte_identical": false,
+      "new_sha256": "e534a8eea3edc1c8f53868560d22ca4385beb96a7832f72417f9f98f18a7de32",
+      "old_sha256": "3a3d38a6cae69f0cea0040960884e307d24a7c9f5b26359b30a0d92de429e1f9",
+      "path": "bin/glm53-serve",
+      "runtime_path_only_change": true
+    }
+  ],
+  "limits": [
+    "Source/artifact correspondence only; it does not prove model repeatability or runtime trace completeness.",
+    "The rebuilt MSCCL++ ELF has different generated identifiers/linker metadata and is not byte-identical."
+  ],
+  "network_or_fleet_actions": false,
+  "numerical_control_pass": false,
+  "patch_sha256": "7a184ed5d28114bd0e2d94711f57823c7c5fe6c24e8bb2fec05dac5430490492",
+  "python_optimize": 0,
+  "runtime_entrypoints": [
+    {
+      "byte_identical": false,
+      "new_sha256": "d27c0948fa6c3d6a1ca555d761f24e67221efafca280cd76b54c81ade923beea",
+      "old_sha256": "a412def1444f98f484a048d15241c754f9b4fd093eece17dc74eb8bc6e59aa3a",
+      "path": "..killall_sglang-wrapped-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "29127c1f7a908a396f059bee3bda619e9572abafa84e229ebb142c8f60779399",
+      "old_sha256": "c8fcdecd461b12e501e7d9398a8d74d6e1c879090628a755645dc40b7a918895",
+      "path": "..sglang-python-wrapped-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "b512b33fc26cc83d50914273e486045dcb0ba37e89bcee499f92f718dc29d763",
+      "old_sha256": "ecebe7cf2874f70f9751b30c98be0959cf9b9250fa8a870202856d3c15a8f34d",
+      "path": "..sglang-wrapped-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "56a05611740e635e7c957be2891ef5155ae640006adfa6cadf9d404cbf6f4e2d",
+      "old_sha256": "f94df26a9e5f2453dd80889f23cc99ced22a8936b2ca672e5488480840502885",
+      "path": ".killall_sglang-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "b47e3d9c68915c4e8e293c2cecfa79aaf478c06fe0dfcf5eac303165a729e903",
+      "old_sha256": "a730f4a91f746b823a60dc002da30d543def109411237d34619892a7f7f99131",
+      "path": ".killall_sglang-wrapped_",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "251ace7a4a9edf1908be94803e1948e171569b0b72064f5572926a362aa5e9a7",
+      "old_sha256": "a97b295a72f9e2f6ca77545b1220466eb91575392a9236cfa4bac42b63e89e08",
+      "path": ".sglang-python-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "a5d761b425c687f201b45c31e6e21bf7e6f572c9e9de47c4f457f95f8f9d33ab",
+      "old_sha256": "b6f5237e3cc2d37f524d99ed1907aa202f01dcce9cd16bed7f668323ce167574",
+      "path": ".sglang-python-wrapped_",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "6c7cecac2bd17f5b0c198c7d21bcc7906454cbb997b69cd0e8b1012ad1b03257",
+      "old_sha256": "194661bc970aad5a326797e6ec1cc6f9c9753f6cfe24dd83a0ec2c307bc925a3",
+      "path": ".sglang-wrapped",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "33ade3e30799f9f6da278b39026b255b3e7449e322b5351362a71338239a62e0",
+      "old_sha256": "9df38907f30329815b5b6e951dddc9d2537ef947c4dd1258382c11dab8c60f01",
+      "path": ".sglang-wrapped_",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "943ed1cd1a6810da9d3973a81c1cfb9c26956d312cafc450e08eebacfbbcb315",
+      "old_sha256": "78709f0681b39aba12cc628438584918d85a28d3fb991c6b33789562948d44f8",
+      "path": "killall_sglang",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "4b706c7c3f0aa9c49e7767ae2b13fa0bc55770b0a7b47c2f987d69bc29e30333",
+      "old_sha256": "7945af2e8e482626dfa3dac1681ecdbd9441d5de8c96b107de3cdfef4f0e6db8",
+      "path": "sglang",
+      "runtime_path_only_change": true
+    },
+    {
+      "byte_identical": false,
+      "new_sha256": "55a7415df30eed70f113fb2577ebc3e7b3ef1b072f5bb44aaa9018ba8e954cec",
+      "old_sha256": "e4c17a704a079080d2da727c65b96d7df4e63e214dc7fcaf5ff4e1e08a20ad25",
+      "path": "sglang-python",
+      "runtime_path_only_change": true
+    }
+  ],
+  "sampled_law_pass": false,
+  "schema": "glm53-package-source-correspondence-v1",
+  "shared_objects": {
+    "delta": {
+      "added": [],
+      "changed": [
+        "srt/distributed/device_communicators/libdsv41_msar.so"
+      ],
+      "deleted": []
+    },
+    "files": 5,
+    "rebuilt_msar": {
+      "byte_identical": false,
+      "generated_hip_cuid": {
+        "new": "e3a7220f5aac5485",
+        "old": "44cb06c569fc0c56"
+      },
+      "levels": [
+        {
+          "canonical_symbol_and_relocation_identity_equal": true,
+          "changed_sections": [
+            ".gnu.hash",
+            ".rela.dyn",
+            ".rela.plt",
+            ".hip_fatbin",
+            ".strtab",
+            ".dynstr",
+            ".dynsym"
+          ],
+          "level": "host",
+          "rodata_sha256": "17e5787c8d633b6f4b5c4d8f252725e97477d31d810ea9ce62cea2d1083b661f",
+          "symbol_hash_tables_valid": true,
+          "text_and_rodata_identical": true,
+          "text_sha256": "b807347afb2657e6ea6570939264a2fcf0bf3bac1eb9863d90a6d209fde96077",
+          "unexplained_changes": []
+        },
+        {
+          "canonical_symbol_and_relocation_identity_equal": true,
+          "changed_sections": [
+            ".gnu.hash",
+            ".hash",
+            ".dynstr",
+            ".strtab"
+          ],
+          "level": "gfx1151",
+          "rodata_sha256": "e76dd54a56a29a9f1957da0959b6a30108009348fc92ab0db6f238c1c3254706",
+          "symbol_hash_tables_valid": true,
+          "text_and_rodata_identical": true,
+          "text_sha256": "347f931bb87f670995713d6a62556a1cc9e75174e91fa7a5a4758dd773f41eb9",
+          "unexplained_changes": []
+        }
+      ],
+      "new_sha256": "f8900d2a79abd6fc0603f3de94665c202366ae4ad11c13fcf9cae6ff1f3a5f37",
+      "old_sha256": "05ca36c870b0a9de294cf4c78920122162137841fb5eb089912eb7c53b7ee745",
+      "scope": "Instruction/data sections identical; generated CUID labels, symbol order, valid hash tables and relocated symbol identities checked. No execution qualification."
+    }
+  },
+  "source_delta": {
+    "added": [
+      "srt/managers/glm53_prefill_geometry_trace.py"
+    ],
+    "changed": [
+      "srt/managers/schedule_batch.py",
+      "srt/managers/scheduler.py",
+      "srt/managers/scheduler_components/batch_result_processor.py",
+      "srt/managers/tp_worker.py",
+      "srt/managers/utils.py",
+      "srt/mem_cache/mamba_radix_cache.py",
+      "srt/model_executor/forward_batch_info.py",
+      "srt/model_executor/model_runner.py"
+    ],
+    "deleted": []
+  },
+  "status": "PASS_COMPLETE_SOURCE_CORRESPONDENCE",
+  "unchanged_launcher_dependencies": {
+    "node_script": "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh",
+    "node_script_sha256": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94",
+    "pm4_bootstrap": "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap",
+    "pm4_bootstrap_inventory": {
+      "sitecustomize.py": {
+        "bytes": 1582,
+        "kind": "file",
+        "mode": 292,
+        "sha256": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28"
+      }
+    }
+  },
+  "unchanged_numerical_source": {
+    "files": 2088,
+    "forced_reference_sha256": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+    "manifest_sha256": "19cf43b254544f26929602910cc954214f7b6434dc0d2db77ae0adcc33c082c0",
+    "prefixes": [
+      "kernels/",
+      "srt/layers/",
+      "srt/models/",
+      "srt/sampling/",
+      "srt/speculative/"
+    ],
+    "sampler_sha256": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e"
+  },
+  "zero_fuzz_patch_reproduces_every_changed_source": true
+}
