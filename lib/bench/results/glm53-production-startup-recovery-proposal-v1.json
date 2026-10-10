@@ -1,0 +1,216 @@
+{
+  "PM4_off": {
+    "base_ExecStart_changes": false,
+    "controlled_off_starts_per_host": 1,
+    "controlled_original_restoration_starts_per_host": 1,
+    "dropin_path": "/run/systemd/system/glm53-serve.service.d/99-codex-pm4-off-startup-v1.conf",
+    "exact_UTF8_bytes": "[Service]\nEnvironment=GLM_PM4=0\nUnsetEnvironment=DS41_PM4_CLR DS41_PM4_ROCR DS41_PM4_SITE DEBUG_HIP_GRAPH_PM4 DEBUG_HIP_GRAPH_PM4_UNQUALIFIED DEBUG_HIP_GRAPH_PM4_SPLIT PYTHONPATH\nRestart=no\n",
+    "native_graphs_disabled": false,
+    "outer_deadline_seconds": 3000,
+    "rank_hosts": {
+      "strix-1": 3,
+      "strix-2": 2,
+      "strix-3": 0,
+      "strix-4": 1
+    },
+    "same_boot_GPU_reset": false,
+    "same_bytes_on_all_four_hosts": true,
+    "sha256": "9fe73cfa18bfc34b337d7b40f590c360cd7b126f4204e1844149f2a1af19c0bb"
+  },
+  "cause_assigned": null,
+  "context_receipts": {
+    "v17_v18_independent": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/startup-diagnostics-prefill-v17-v18-review-v1.json",
+      "sha256": "dd61c76f9f43f16552cd575b0908cd6fc6a3256e2c080a5df4d8ff812b3c1a67"
+    },
+    "v24_saved_kernel_projection": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-serial-prefix-control-v3-diagnostic-v24/result.json",
+      "sha256": "d2431ac795f52f28448ec3b498c0721dba57703eaf12e098f0e31e5a7de2466f"
+    }
+  },
+  "eligible_launcher": "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve",
+  "eligible_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "eligible_source_equals_current_ExecStart_attested": false,
+  "exact_finish_reason": "stop",
+  "exact_untrimmed_health_answer": "42",
+  "fleet_exclusive": false,
+  "foreign_Claude_left_running": true,
+  "fresh_SH_and_EX_negative_probes_required": true,
+  "implementation_review_requirements": [
+    "New narrow fixed-action mutation guardian schema; frozen B3 query guardian remains read-only",
+    "Per-host checked stop/start results, durable intent/cancellation markers and ownership receipts before exec",
+    "No glm_arm re-provision/restart loop or weak substring42 gate",
+    "Unknown logs hashed before persistence",
+    "Independent bounded final health and cleanup attempts on all failure paths",
+    "No further reboot/restart upon hardware-client or boot/source mismatch"
+  ],
+  "inherited_EX_same_open_description_required": true,
+  "initial_unavailable_API_is_idle_PASS": false,
+  "known_expected_service_snapshots_not_live_attestation": {
+    "strix-1": {
+      "birth": 1606596,
+      "boot": "84394516-a48d-42ce-8f2b-4465f0cbc3c7",
+      "pgid": 740109,
+      "pid": 740109,
+      "ppid": 1,
+      "session": 740109,
+      "state": "S"
+    },
+    "strix-2": {
+      "birth": 5591933,
+      "boot": "e47d82ae-3950-4456-8405-1d60bc5f5ff8",
+      "pgid": 2515318,
+      "pid": 2515318,
+      "ppid": 1,
+      "session": 2515318,
+      "state": "S"
+    },
+    "strix-3": {
+      "birth": 2547827,
+      "boot": "6adc61c4-b18e-4537-b802-2773abfef4ec",
+      "pgid": 1151388,
+      "pid": 1151388,
+      "ppid": 1,
+      "session": 1151388,
+      "state": "S"
+    },
+    "strix-4": {
+      "birth": 1433216,
+      "boot": "d08497ff-a91c-4b6c-ba04-428299a0b674",
+      "pgid": 690808,
+      "pid": 690808,
+      "ppid": 1,
+      "session": 690808,
+      "state": "S"
+    }
+  },
+  "limits": [
+    "Source guards require root live attestation before action; saved identities do not attest current state",
+    "Wheel HIP/HSA selection must be checked in actual maps; GLM_PM4=0 or empty env dictionaries alone cannot prove it",
+    "Same-boot PM4-off does not clear persistent GPU/driver faults",
+    "Single reboot can naturally start rank0 production before SSH; this transient is disclosed",
+    "Restoring configuration does not prove healthy serving; failed health remains failure",
+    "User permits separate Claude/hardware activity, so external interference cannot be excluded"
+  ],
+  "phase_bounds_seconds": {
+    "each_complete_stop": 360,
+    "each_dropin_change": 60,
+    "each_start_submission": 30,
+    "final_snapshots": 120,
+    "independent_chat": 60,
+    "owned_cleanup": 90,
+    "preflight": 120,
+    "ready": 600,
+    "strict_idle": 30
+  },
+  "post_restart_PID_birth_stability_required": true,
+  "proposal_document_sha256": "42798046b6e0c2b57100c8906f623397edf398e420056a9f5f2ebc508e18387f",
+  "root_reported_native_CPU_interpretation_not_independently_archived_here": "Rank0 mainTID sampled HSA InterruptSignal::WaitRelaxed during BlitKernel::SubmitLinearCopyCommand, RegionMemory::Freeze and executable load for WORLD torch.ones",
+  "runtime_production_health_model_quality_performance_attested": false,
+  "saved_PID_preservation_across_authorized_restart_required": false,
+  "schema": "GLM53_PRODUCTION_STARTUP_RECOVERY_PROPOSAL_V1",
+  "seven_strict_idle_keys": [
+    "num_running_reqs",
+    "num_waiting_reqs",
+    "num_waiting_uncached_tokens",
+    "num_used_tokens",
+    "num_total_tokens",
+    "num_active_tokens",
+    "num_prealloc_ready_tokens"
+  ],
+  "single_reboot": {
+    "all_four_TP_peers_stopped_and_clients_absent_first": true,
+    "benign_PATH_dropin_sha256": "004b712a80eaee4b45ea92e07ad6a7e441444599faaf87c11ffd02db99ae009a",
+    "exact_benign_PATH_dropin_bytes": "[Service]\nEnvironment=PATH=/run/current-system/sw/bin\n",
+    "explicit_rank0_post_boot_stop_before_synchronized_start": true,
+    "hardware_authorization_obtained": false,
+    "new_rank0_boot_required": true,
+    "one_reboot_only": true,
+    "other_hosts_rebooted": false,
+    "outer_deadline_seconds": 2100,
+    "peer_boots_unchanged_required": true,
+    "persistent_mask_image_change_GPU_reset_or_driver_unload": false,
+    "rank0_auto_boot_start_can_occur": true,
+    "reboot_host": "strix-3",
+    "reconnect_deadline_seconds": 180
+  },
+  "source_citations": {
+    "Owned.__init__": {
+      "begin_line": 32,
+      "end_line": 88,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/owned.py",
+      "sha256": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7"
+    },
+    "Owned.close": {
+      "begin_line": 100,
+      "end_line": 119,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/owned.py",
+      "sha256": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7"
+    },
+    "_chat": {
+      "begin_line": 413,
+      "end_line": 425,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/transport.py",
+      "sha256": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    },
+    "lease": {
+      "begin_line": 40,
+      "end_line": 53,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/transport.py",
+      "sha256": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    },
+    "node_guardian.run": {
+      "begin_line": 90,
+      "end_line": 147,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/node-query.py",
+      "sha256": "4fa5adbdaccb64de9e9dd5000ef4a07eea66345d71eda76ea366600badcad0c6"
+    },
+    "owned_cleanup_zero": {
+      "begin_line": 427,
+      "end_line": 462,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/transport.py",
+      "sha256": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    },
+    "remove": {
+      "begin_line": 402,
+      "end_line": 404,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/transport.py",
+      "sha256": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    },
+    "strict_idle": {
+      "begin_line": 182,
+      "end_line": 184,
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/transport.py",
+      "sha256": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25"
+    }
+  },
+  "source_pins": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/recover-production-path-v5.py": "22da20ac736bac89144d8f32b05e7bc1ece2df64a118f3cecd9b39a0fd2c69cf",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/root-recover-production-after-serial-v3-v1.py": "c15b891c52c53210fc900f39503542c22c7382404ca9f10c165e4dc222f9c8d4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/guards/glm_arm.sh": "23ad4335ea1819f047f52aba381f12ce62cfb4a8f3189482f5a8b303abc0f4a1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/manifest.json": "1d61ecc25d69ee5c81f2c329c0e8f87c944a54da7d0ec35d8bad3e6a06be7549",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/snapshot.py": "b12329c5f8716eb7027f2ec5064dc5958577e5908b74569b460481171bae4a35",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/node-query.py": "4fa5adbdaccb64de9e9dd5000ef4a07eea66345d71eda76ea366600badcad0c6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/owned.py": "da659f581e66a7646e03cb014e5328d0544cb66dc5d1ec359245d74a256cd9a7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/ownership.py": "8ce2e63d83d0681d2214a6c2ead9f10c3ecfb9ef72dfa029beeb9b75c9257da4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/transport.py": "caf25feccace2e40a0acd9061893d325e8342bcf04e3b8e39bbfd4a7fe7b5c25",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/serial-prefix-control-arm-v3/src/wire.py": "75166b0209c0d603d516329cab1cece95e338f525176a84ee196b06c61428880",
+    "/mnt/Home/src/nixos-config/machines/x86/strix-halo/glm53-serve.nix": "544630a9def5bbc21827e69515b7a470ebb11e057d503a896b1ee145374b08e8",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "1a8bcd00d05cce36bebcf4acf30289f36f6562ec532e9c618c42e9bd2d90ed05",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/lib/libhsa-runtime64.so.1": "815364af872593e577206ff22a29141af63e800a78488b2ee02cf04532e14a46",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/rocm_sdk/__init__.py": "ed87e36cc153b7811133fb934ff1f018114c394f32a56aa040663ef66c147c3d",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/rocm_sdk/_dist_info.py": "de0065098100898af4ffc558f0d54190d89923840bc074c4c194673d0915206d",
+    "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap/sitecustomize.py": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28",
+    "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve": "528acc561584a09bcf6261a18a281dab795a7fb7c88d8d9e82309f8ce1cbd96f",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/bin/sglang-python": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52",
+    "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+  },
+  "status": "SOURCE_REVIEWED_PROPOSAL_NO_IMPLEMENTATION_OR_LIVE_AUTHORIZATION",
+  "this_preparation": {
+    "GPU_initialized": false,
+    "build_deploy_or_frozen_evidence_mutation": false,
+    "live_calls": false,
+    "service_or_hardware_actions": false,
+    "source_and_saved_file_reads_only": true
+  }
+}
