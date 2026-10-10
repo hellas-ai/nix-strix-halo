@@ -29,6 +29,8 @@ stdenv.mkDerivation {
   patches = [
     ./0001-rocm-host-memory-for-ib-gfx1151.patch
     ./0002-ib-traffic-class-env.patch
+    ./0003-bootstrap-pollerr-so-error.patch
+    ./0004-bootstrap-retry-nonblocking.patch
   ];
   nativeBuildInputs = [
     cmake
