@@ -1,0 +1,19 @@
+{
+  "GPU_or_network_or_native_execution": false,
+  "both_outputs_byte_identical_to_original_receipts": true,
+  "commands": [
+    "python3 -B lib/bench/experiments/glm53-moe-callback-diagnostic-v1/check.py --sealed",
+    "python3 -B lib/bench/experiments/glm53-moe-callback-diagnostic-v1/check.py --eager"
+  ],
+  "live_ENABLEMENT_module_and_grouping": "UNASSESSED",
+  "observed_exit": 0,
+  "schema": "GLM53_MOE_CALLBACK_DIAGNOSTIC_SOURCE_RECEIPT_V1",
+  "source_cause_scope": "Sufficient eager packet-copy source defect, not observed sole live cause",
+  "source_sha256": {
+    "README.md": "7c3e37bd27a571d7a79f94f6c64d6244d9cc994a00d8534bbe8b8a7b5ceeae95",
+    "check.py": "d7509194e92a06e0c7a54352dab7db92ddd0b10fa55bda7548abaef19f381d8e",
+    "eager-copy-cpu-original.json": "0106817278876cef7f00153fb23dd3ba224d12ea65bd7f58272b51574d30ff59",
+    "sealed-callbacks-cpu-original.json": "d1882f2d92588c3694282661baccfb52499e07afc704bb6714eecc5ef9c76307"
+  },
+  "status": "PASS_REPRODUCED_ORIGINAL_CPU_BYTES"
+}

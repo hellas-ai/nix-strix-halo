@@ -1,0 +1,41 @@
+{
+  "GPU_or_network_or_native_execution": false,
+  "actual_installed_sources_match_plan": true,
+  "assumptions": "ENABLED explicitly true; injected validated plan with fresh temporary capture_root; CPU-simulated DECODE grouping, position/seq_len and topology; quantizer/kernel surrogates",
+  "cohorts": [
+    {
+      "actual_M": 1,
+      "cohort": "14k-c1",
+      "exact_sealed_RID_origin_salt_binding": true,
+      "selected_decode_steps": 4
+    },
+    {
+      "actual_M": 4,
+      "cohort": "14k-c4",
+      "exact_sealed_RID_origin_salt_binding": true,
+      "selected_decode_steps": 4
+    },
+    {
+      "actual_M": 1,
+      "cohort": "long-c1",
+      "exact_sealed_RID_origin_salt_binding": true,
+      "selected_decode_steps": 4
+    },
+    {
+      "actual_M": 4,
+      "cohort": "long-c4",
+      "exact_sealed_RID_origin_salt_binding": true,
+      "selected_decode_steps": 4
+    }
+  ],
+  "live_callback_execution_and_grouping": "NOT_ATTESTED",
+  "original_plan_sha256": "ef58d121f170908eae53d8e8b5d56ba97b2ee575988b9cc4989dc0b33f013e21",
+  "payload_bytes": 3564480,
+  "route_dispatches": 672,
+  "schema": "GLM53_MOE_CALLBACK_SEALED_FIXTURE_CPU_DIAGNOSIS_V1",
+  "selected_functions": "Installed full prepare; actual ForwardBatch attachment if-block; actual GLM layer with-context; actual fused sequence prefix and invoke body",
+  "session_sha256": "7e2c27c721c0fc387342c0ffdb1e35a2ba9aef7287c1aac6f2212d13b224a33b",
+  "status": "PASS_CALLBACKS_ON_ELIGIBLE_CPU_SURROGATE_FORWARDS",
+  "temporary_complete_writer_created": true,
+  "transfers": 784
+}

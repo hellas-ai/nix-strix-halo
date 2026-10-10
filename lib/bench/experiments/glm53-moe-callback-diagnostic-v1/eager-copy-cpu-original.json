@@ -1,0 +1,32 @@
+{
+  "GPU_or_network_or_native_execution": false,
+  "actual_declared_fields": 101,
+  "actual_failed_run_callback_execution": "NOT_OBSERVED",
+  "assumptions": "Actual declared field AST compiled as field-only standard dataclass; mixin/methods not imported; actual full load_batch/extract_buffer bodies; CPU shape-only inputs and empty slot registry, no GPU tensor copies",
+  "causal_scope": "Source defect sufficient to discard packet on normal eager decode; not proof that live ENABLED was true or this was the only cause",
+  "default_registry_extract_drops_dynamic_packet": true,
+  "existing_declared_layer_capture_survives": true,
+  "no_copy_replace_drops_dynamic_packet": true,
+  "prospective_one_declared_field_preserves_same_packet_object_both_paths": true,
+  "schema": "GLM53_MOE_EAGER_PACKET_COPY_CPU_DIAGNOSIS_V1",
+  "source_lines": {
+    "eager_load_batch": [
+      183,
+      211
+    ],
+    "field_declarations": [
+      401,
+      1837
+    ],
+    "registry_extract_buffer": [
+      473,
+      506
+    ]
+  },
+  "source_sha256": {
+    "srt/model_executor/cuda_graph_buffer_registry.py": "585bdcbff8153ea7d48650843095fdfa3f8c9a57d9e933001240302763a58995",
+    "srt/model_executor/forward_batch_info.py": "931883a01b778f15ceacab1a5f453308c49a2f9f5bc8336ae2b47081b92468a8",
+    "srt/model_executor/runner/eager_runner.py": "9868a79ab6c7f637a88659caa6beba50006dba557ce916e65b940b13daf37683"
+  },
+  "status": "PROVED_SOURCE_PACKET_LOSS_IN_EAGER_FB_COPY"
+}
