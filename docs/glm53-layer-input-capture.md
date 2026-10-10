@@ -461,4 +461,42 @@ cleanup, closed before terminal return. The independent archive is
 `lib/bench/results/glm53-layer-input-runtime-stage-v4.json`. Its completed
 stage result SHA is `17026b0b6b2d55c6760a4879b2a6ad3dd387ab9036bf5a591721c1654511da67`; the fresh capture arm and outer now
 bind that result. Staging changed no serving process and proves no numerical
-or model equivalence. The live capture and quality localization remain pending.
+or model equivalence. The subsequent completed capture is recorded below.
+
+The v4 capture completed in actual session66605 with terminal exit0. The
+parent's five checks passed, including exact42/stop production restoration,
+seven typed integer-zero idle counters, unchanged four boots and empty
+dropins. Root independently checked all24 parent command closures and the
+outer command closure; each has zero remaining owned descendants. The same
+exclusive descriptor remained held through cleanup and closed before the
+actual terminal return. The evidence archive is
+`lib/bench/results/glm53-layer-input-capture-actual-v4.json`, SHA
+`fbb2b93773555b5a2ddf094e0f2e384fc323757b91c2209feafc36a8d9883fe9`.
+
+Each rank has2994 records,65349192 payload bytes and2992 blocking D2H
+transfers. All3536 required sampled fields are present within5696 observed
+sampled fields. Root independently verified raw/fetched hashes, contiguous
+packet offsets, field hashes, semantic token/position rows, source pins,
+finite values and complete budgets. Capture collection and forced-mode
+coverage passed. Blocking diagnostic transfers provide no serving performance
+measurement.
+
+On every rank, the aligned seed at position1023 and aligned cached row at
+position1276 are bitexact against the corresponding cold reference for all
+sampled fields. The original and packed seed comparisons first differ at
+layer0 `kda_projection_rows:qkv`; packed seed and cold original shapes are
+[448,6144] and[1024,6144]. The original partial seed also differs despite
+matching total shape; this does not establish equal selected-row placement or
+GEMM tiling. At position1276 the original and packed cached comparisons first
+differ at layer0 `kda_core_rows:core`, shape[1,253,16,128]. Current-row
+projections match, but prior input/state histories were not captured. Root
+independently recomputed all24 first-difference summaries from raw BF16 bytes.
+Neither observation assigns a component cause.
+
+Model quality remains `FAIL_BOUNDED_CHOSEN_ID_CHECK`; full-vector and sampled
+law checks fail. Static A/B controls remain exact. The packed cached score
+comparison reproduces max absolute delta0.09251024760305882, and sampled raw
+distribution TV reaches0.27177730552338736 with differing top-p supports.
+Capture completeness therefore does not qualify packed-prefill numerical
+equivalence. The candidate remains unpromoted; model performance, physical
+DRAM traffic and the hardware roofline remain unassessed by this experiment.

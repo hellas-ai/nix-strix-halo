@@ -1,0 +1,1596 @@
+{
+  "actual_outer_terminal_after_descriptor_close": true,
+  "actual_terminal_exit": 0,
+  "actual_tool_session": 66605,
+  "component_cause": "UNASSIGNED; first recorded row divergence is a localization boundary, not proof of its cause or the preceding-state contribution",
+  "evidence_sha256": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4-supervisor/lease-acquired.json": "96c9446a627ce0b62560d3cdb344b4f57806b1c7708d49ddf32eac4a41c206ac",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4-supervisor/owned-zero-and-retained-lease.json": "cab9d19f372f6a67255488ada051b3cc8f24ff840b195092a395405c10c5f9b9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4-supervisor/owned/off-parent-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4-supervisor/owned/off-parent-owner.json": "3aa714a28fe9bb887802e5e555b599c234d935c89013e0245285b04bad28bfdf",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4-supervisor/result.json": "7823e72450d9c1061157e2906e8a59b4ce312f8361327f134aa223434df4bd5e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/after-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/after-strix-1.jsonl.owner.json": "b225bc52cb833cedfe537bd33da94c5b5ac6ddb287a0b680b5e381a85860b71c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/after-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/after-strix-2.jsonl.owner.json": "e094fd1429b0b6109b565574830a26a185d9afd6f6579147ba864b630189e743",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/after-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/after-strix-3.jsonl.owner.json": "739758a98c3467f27e4ac9b14caa2046400fd1974cdd50f31a9b774a9a5c8283",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/after-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/after-strix-4.jsonl.owner.json": "349261288037cfd6e596072e8c0c56811d210d6ea8ec99192cec816f08e15ca0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/after.json": "cc92a3a3decff722299b9863f64ee7b26c0b5f9c9aa428f301a1f49e491d4eb4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/before-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/before-strix-1.jsonl.owner.json": "18b50d26495c704f6e81a3c787850ab94bcbb68ecd6e294cb05de7ad631b8cef",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/before-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/before-strix-2.jsonl.owner.json": "76584bf8e2ed650a1da669361057706ff67835ffc3e84aa57f015cadf5ab9ee3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/before-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/before-strix-3.jsonl.owner.json": "23a68896c56a0afacde20cc884ed3442c5fa945b493f357374a028b36b50c4f7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/before-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/before-strix-4.jsonl.owner.json": "fcca1c5682918498dcfc7b1d9a6c05ea9e54522f71f774461073ae6ec71ad1b1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/before.json": "c4b17cb96fdf441345060871088e45e2e1fc2b4f08f8e575a670483914ac906d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-collection.json": "a50e00abc1b5ed20913bed2475cf244f612f6997a4733832d945544dfd1c8b8c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-fetch-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-fetch-strix-1.jsonl.owner.json": "b8a23c37961eb1e4358ab04e974f473b1ef48a43df2fa77d13001cfd25a220b3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-fetch-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-fetch-strix-2.jsonl.owner.json": "dbe07509a6739ee3629a7889af46e98183f9ea450905d494aa0e9c82dc4b6eec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-fetch-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-fetch-strix-3.jsonl.owner.json": "112a1c493e3fa15a48ffdfa4e5d323ae104bbc48fafbdaaab3ce3056e39b548c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-fetch-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-fetch-strix-4.jsonl.owner.json": "a65b1aeeef5d1d98e9c5d758acce3c687ebd7f03ca0ba1d287d077824c3ddb79",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-localization.json": "7d0b2949777c8efe345eeb57c9b92c0deb9fb77e86b3ecb34e539a372bd7b288",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-plan.json": "879793772dc8bc6230662903e02aa219967849ee82e1a1c339a4553456a3a1fb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-read.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-read.jsonl.owner.json": "19866b026b8f6d56bf9b1861a0f8a45779d4a39346492b9bd107652ce22e0ae5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-1/fetch.json": "6fba59f7dcb76a1306902b01850bbeebe9a6504aac3c7687eb93677b7c1152e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-1/samples.bin": "8c90df5e05b4ba832218a536c78edfa4f29110dd1dbaa5aa94a134de86fa73a2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-1/samples.jsonl": "5f7fc11109aa32b4a24e4a1ed681d89900f3435c0bbf118c097ceae565c348a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-2/fetch.json": "0e4faf52d0fa9e04e398f01961f3f8cdb9e1265161c5a435d4869ae42cff997d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-2/samples.bin": "4751a319738a0e7e44577439d4786824559295b4cc649b87a6ac9c3d4af521c7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-2/samples.jsonl": "628271e05d6992c9e5bd57de928a5e9b9a79f6d8f5a8bf7e3e4d32280ce42cc9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-3/fetch.json": "68806dd4620a06d0152ca5ee847ff3c34ace10718263349852160a7c8de5df4d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-3/samples.bin": "e2b873eca3ff1986d454dda7ad712e993c0ef649dcedf93593e9449a5062c1b5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-3/samples.jsonl": "4c20543d6140c934e5d3fb16b15cab5a8c37388c998670e0d079bcd0a535aaab",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-4/fetch.json": "64695cceb74bd3c6f0d45fc030951251c404f042f1db29d9425b8ffc0b88a2f3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-4/samples.bin": "02f7c45dc1a737f20c6f4aca6c2caf791683bbed4c22d4349c71186fa1b63a5f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-4/samples.jsonl": "2bfc42033718f3ea36a967347683641b6d7124a6bb2e2e5ed5859eefad63faee",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/depth-collect-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/depth-collect-strix-1.jsonl.owner.json": "e4a1cc4a4e37360c86fddcddbfe84134544200d781ee9e516e82b44a2b7396dc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/depth-collect-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/depth-collect-strix-2.jsonl.owner.json": "21ce7a3938ba2ae92ede737ee8127a1f0f3e81ed081d2a9747eb522c74819ddc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/depth-collect-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/depth-collect-strix-3.jsonl.owner.json": "ee72d70a26b68cc4d27fa1c30cd7ee54114436e9823a0b602205953e3ad486e9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/depth-collect-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/depth-collect-strix-4.jsonl.owner.json": "008978e71855c8a29372f8d38ce4ed16c8d7cb3794a89187243b2ba69cd1d34f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/forced-coverage.json": "c9c343a317b588c90d8c8896b9e60a95ca855908ab26199f8cdb0d42df4367cb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/forced-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/forced-strix-1.jsonl.owner.json": "4d2dc6db55c30a2dc30d739bca8256d96a6413da6c7c125f9e193769b2d991c3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/forced-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/forced-strix-2.jsonl.owner.json": "64353d557463d1267c35b42f1874565fbbfa7f1f70b5935a4a691613ebe4a0ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/forced-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/forced-strix-3.jsonl.owner.json": "7c476f48068163124030f3e04625ac2c97703f80cdf725596b89c3e0d8521f66",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/forced-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/forced-strix-4.jsonl.owner.json": "10108becce6aabe8e284b088ca9339ea60387126fd6a010ade855d3c11385395",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/idle-after-restored-chat.json": "e59277eb6b3228f08aea6ce3839d74186d76fbdf6f67a29954c753b8732fc52a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/launch.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/launch.jsonl.owner.json": "80d0a97c910d3b4dc46e6f9fabd54a027aceeb3d006ee43cb58726bf66510d22",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/numeric/A-full.json": "f0588469712b2376eea9274377e27e03a15cf0affd1c001e005769329e548e8f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/numeric/A-scores.json": "e29cd16eabd59aa403f527a0bb293a7407b8dbe695918cc4c72b47e3ae8807e2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/numeric/B-full.json": "4b85675a552359ce5602ab1397d8ab0e57e0e6ec8d78976511965ae4f3d56854",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/numeric/B-scores.json": "52c8add025cc887267d8308708db4366df7be981c7b25490ee2ad5a4673235c9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/numeric/assessment.json": "c3c25b92570c99423c659e2ba4bd40068ca5b48cae50d51f83f438ded0377332",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/numeric/server.json": "a92e6280a98118bd1b5e6284634496eb70177f167248fc85790262c262385516",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/parent-result.json": "cdd4c8ece806e50e94c756c9e44d7ad05cecc23a8e9a1351c70a9ac6fde95635",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/production-chat.json": "28eb1a9f5eace0b1c7c592f4c2aee166d2502b4eddfdf72b7dc213329e737675",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/restore.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/restore.jsonl.owner.json": "1f70557beae5b57a80b847140c8a985e4e608a0fa3e51472cf8b804960d751fd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/session.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/session.jsonl.owner.json": "d1c12f1026ecfb464416388de9e8c978e4b387aaf2db4d28b0649efbc09317c4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/source-sha256.json": "6a38a2da7b5dd379f544c7f3aaff413be112f1d0de31294548db933548eac73c"
+  },
+  "first_differences_independently_recomputed": {
+    "strix-1": {
+      "1023:partial-aligned-seed1024": {
+        "all_sampled_fields_bitexact": true
+      },
+      "1023:partial-packed1024-seed": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1024,
+          6144
+        ],
+        "layer": 0,
+        "max_abs_delta": 3.0517578125e-05,
+        "name": "qkv",
+        "relative_l2": 1.5240460538051385e-06,
+        "rms_delta": 4.0141047358939746e-07,
+        "stage": "kda_projection_rows",
+        "target_original_shape": [
+          448,
+          6144
+        ]
+      },
+      "1023:partial-seed": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1024,
+          6144
+        ],
+        "layer": 0,
+        "max_abs_delta": 3.0517578125e-05,
+        "name": "qkv",
+        "relative_l2": 1.5240460538051385e-06,
+        "rms_delta": 4.0141047358939746e-07,
+        "stage": "kda_projection_rows",
+        "target_original_shape": [
+          1024,
+          6144
+        ]
+      },
+      "1276:partial-aligned-cached": {
+        "all_sampled_fields_bitexact": true
+      },
+      "1276:partial-cached-branch": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ],
+        "layer": 0,
+        "max_abs_delta": 4.76837158203125e-07,
+        "name": "core",
+        "relative_l2": 0.00017581859748408142,
+        "rms_delta": 2.836332159646053e-08,
+        "stage": "kda_core_rows",
+        "target_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ]
+      },
+      "1276:partial-packed1024-cached": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ],
+        "layer": 0,
+        "max_abs_delta": 4.76837158203125e-07,
+        "name": "core",
+        "relative_l2": 0.00017581859748408142,
+        "rms_delta": 2.836332159646053e-08,
+        "stage": "kda_core_rows",
+        "target_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ]
+      }
+    },
+    "strix-2": {
+      "1023:partial-aligned-seed1024": {
+        "all_sampled_fields_bitexact": true
+      },
+      "1023:partial-packed1024-seed": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1024,
+          6144
+        ],
+        "layer": 0,
+        "max_abs_delta": 0.00390625,
+        "name": "qkv",
+        "relative_l2": 0.00017143072429238025,
+        "rms_delta": 4.9834998674526435e-05,
+        "stage": "kda_projection_rows",
+        "target_original_shape": [
+          448,
+          6144
+        ]
+      },
+      "1023:partial-seed": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1024,
+          6144
+        ],
+        "layer": 0,
+        "max_abs_delta": 0.00390625,
+        "name": "qkv",
+        "relative_l2": 0.00017143072429238025,
+        "rms_delta": 4.9834998674526435e-05,
+        "stage": "kda_projection_rows",
+        "target_original_shape": [
+          1024,
+          6144
+        ]
+      },
+      "1276:partial-aligned-cached": {
+        "all_sampled_fields_bitexact": true
+      },
+      "1276:partial-cached-branch": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ],
+        "layer": 0,
+        "max_abs_delta": 1.9073486328125e-06,
+        "name": "core",
+        "relative_l2": 0.00025474336551510113,
+        "rms_delta": 1.0588637545469154e-07,
+        "stage": "kda_core_rows",
+        "target_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ]
+      },
+      "1276:partial-packed1024-cached": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ],
+        "layer": 0,
+        "max_abs_delta": 1.9073486328125e-06,
+        "name": "core",
+        "relative_l2": 0.00025474336551510113,
+        "rms_delta": 1.0588637545469154e-07,
+        "stage": "kda_core_rows",
+        "target_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ]
+      }
+    },
+    "strix-3": {
+      "1023:partial-aligned-seed1024": {
+        "all_sampled_fields_bitexact": true
+      },
+      "1023:partial-packed1024-seed": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1024,
+          6144
+        ],
+        "layer": 0,
+        "max_abs_delta": 3.814697265625e-06,
+        "name": "qkv",
+        "relative_l2": 1.8771427617996086e-07,
+        "rms_delta": 5.0187832062346785e-08,
+        "stage": "kda_projection_rows",
+        "target_original_shape": [
+          448,
+          6144
+        ]
+      },
+      "1023:partial-seed": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1024,
+          6144
+        ],
+        "layer": 0,
+        "max_abs_delta": 3.814697265625e-06,
+        "name": "qkv",
+        "relative_l2": 1.8771427617996086e-07,
+        "rms_delta": 5.0187832062346785e-08,
+        "stage": "kda_projection_rows",
+        "target_original_shape": [
+          1024,
+          6144
+        ]
+      },
+      "1276:partial-aligned-cached": {
+        "all_sampled_fields_bitexact": true
+      },
+      "1276:partial-cached-branch": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ],
+        "layer": 0,
+        "max_abs_delta": 9.5367431640625e-07,
+        "name": "core",
+        "relative_l2": 0.00029261103741269834,
+        "rms_delta": 4.683979190019154e-08,
+        "stage": "kda_core_rows",
+        "target_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ]
+      },
+      "1276:partial-packed1024-cached": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ],
+        "layer": 0,
+        "max_abs_delta": 9.5367431640625e-07,
+        "name": "core",
+        "relative_l2": 0.00029261103741269834,
+        "rms_delta": 4.683979190019154e-08,
+        "stage": "kda_core_rows",
+        "target_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ]
+      }
+    },
+    "strix-4": {
+      "1023:partial-aligned-seed1024": {
+        "all_sampled_fields_bitexact": true
+      },
+      "1023:partial-packed1024-seed": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1024,
+          6144
+        ],
+        "layer": 0,
+        "max_abs_delta": 0.001953125,
+        "name": "qkv",
+        "relative_l2": 9.001597098073388e-05,
+        "rms_delta": 2.5162862166921393e-05,
+        "stage": "kda_projection_rows",
+        "target_original_shape": [
+          448,
+          6144
+        ]
+      },
+      "1023:partial-seed": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1024,
+          6144
+        ],
+        "layer": 0,
+        "max_abs_delta": 0.001953125,
+        "name": "qkv",
+        "relative_l2": 9.001597098073388e-05,
+        "rms_delta": 2.5162862166921393e-05,
+        "stage": "kda_projection_rows",
+        "target_original_shape": [
+          1024,
+          6144
+        ]
+      },
+      "1276:partial-aligned-cached": {
+        "all_sampled_fields_bitexact": true
+      },
+      "1276:partial-cached-branch": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ],
+        "layer": 0,
+        "max_abs_delta": 3.814697265625e-06,
+        "name": "core",
+        "relative_l2": 0.0008235424878901764,
+        "rms_delta": 1.5216038687403499e-07,
+        "stage": "kda_core_rows",
+        "target_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ]
+      },
+      "1276:partial-packed1024-cached": {
+        "all_sampled_fields_bitexact": false,
+        "cold_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ],
+        "layer": 0,
+        "max_abs_delta": 3.814697265625e-06,
+        "name": "core",
+        "relative_l2": 0.0008235424878901764,
+        "rms_delta": 1.5216038687403499e-07,
+        "stage": "kda_core_rows",
+        "target_original_shape": [
+          1,
+          253,
+          16,
+          128
+        ]
+      }
+    }
+  },
+  "model_numerical_equivalence": "NOT_QUALIFIED_PACKED_PREFILL_QUALITY_FAILED",
+  "numerical_assessment": {
+    "comparisons": {
+      "full": {
+        "A-partial-aligned-cached-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-aligned-cached",
+              "max_abs_logprob_delta": 2.7548656463623047,
+              "plain_boundary": {
+                "cutoff_margin": 1.9867835441944592e-05,
+                "cutoff_tie": false,
+                "support": 41
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 2.8749999552965164,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.021752087518735145,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.03585483321113041,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.03155881001953986,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-aligned-cached",
+              "max_abs_logprob_delta": 2.7777938842773438,
+              "plain_boundary": {
+                "cutoff_margin": 4.999367405345012e-05,
+                "cutoff_tie": false,
+                "support": 67
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.25,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.339888367442494,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.27177730552338736,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.2824146086736807,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.521143913269043,
+          "mean_nll_delta": -0.3086615602175395,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.012208404950797558,
+          "rms_delta": 0.3827418940781904
+        },
+        "A-partial-cached-branch-minus-partial-aligned-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 2.135435104370117,
+              "plain_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 3.1250001043081284,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.013197516908162956,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.028734596453575588,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.025898019455829167,
+              "trace_boundary": {
+                "cutoff_margin": 1.5314789271858587e-05,
+                "cutoff_tie": false,
+                "support": 42
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 2.3897972106933594,
+              "plain_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.8749999105930328,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.04072215177655346,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.07456997347920928,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.0745549022187773,
+              "trace_boundary": {
+                "cutoff_margin": 0.00024531422881401976,
+                "cutoff_tie": false,
+                "support": 26
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.13481736183166504,
+          "mean_nll_delta": -0.03902712961037954,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.007894828915596008,
+          "rms_delta": 0.079745952496689
+        },
+        "A-partial-cached-branch-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 1.283493995666504,
+              "plain_boundary": {
+                "cutoff_margin": 1.9867835441944592e-05,
+                "cutoff_tie": false,
+                "support": 41
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 2.8749999552965164,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.006391030793556366,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.02103528640142354,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.018414606677495452,
+              "trace_boundary": {
+                "cutoff_margin": 1.5314789271858587e-05,
+                "cutoff_tie": false,
+                "support": 42
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 2.1184654235839844,
+              "plain_boundary": {
+                "cutoff_margin": 4.999367405345012e-05,
+                "cutoff_tie": false,
+                "support": 67
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.25,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.1774981344583938,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.24444268064467534,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.2515227418341444,
+              "trace_boundary": {
+                "cutoff_margin": 0.00024531422881401976,
+                "cutoff_tie": false,
+                "support": 26
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.655961275100708,
+          "mean_nll_delta": -0.347688689827919,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.0043135760352015495,
+          "rms_delta": 0.4381343832314855
+        },
+        "A-partial-fresh-a-minus-partial-aligned-cached": {
+          "chosen_ID_within_static_limits": true,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 3.1250001043081284,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.8749999105930328,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.0,
+          "mean_nll_delta": -0.0,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.0,
+          "rms_delta": 0.0
+        },
+        "A-partial-fresh-a-minus-partial-cached-branch": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 2.135435104370117,
+              "plain_boundary": {
+                "cutoff_margin": 1.5314789271858587e-05,
+                "cutoff_tie": false,
+                "support": 42
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 3.1875,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.012874345884581865,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.028734596453575588,
+              "right": "partial-cached-branch",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.025898019455829167,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 2.3897972106933594,
+              "plain_boundary": {
+                "cutoff_margin": 0.00024531422881401976,
+                "cutoff_tie": false,
+                "support": 26
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 2.3125,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.04751297505908667,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.07456997347920928,
+              "right": "partial-cached-branch",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.0745549022187773,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.13481736183166504,
+          "mean_nll_delta": 0.03902712961037954,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.007894828915596008,
+          "rms_delta": 0.079745952496689
+        },
+        "A-partial-fresh-a-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 2.7548656463623047,
+              "plain_boundary": {
+                "cutoff_margin": 1.9867835441944592e-05,
+                "cutoff_tie": false,
+                "support": 41
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 2.8749999552965164,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.021752087518735145,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.03585483321113041,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.03155881001953986,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 2.7777938842773438,
+              "plain_boundary": {
+                "cutoff_margin": 4.999367405345012e-05,
+                "cutoff_tie": false,
+                "support": 67
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.25,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.339888367442494,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.27177730552338736,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.2824146086736807,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.521143913269043,
+          "mean_nll_delta": -0.3086615602175395,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.012208404950797558,
+          "rms_delta": 0.3827418940781904
+        },
+        "B-partial-aligned-cached-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-aligned-cached",
+              "max_abs_logprob_delta": 2.7548656463623047,
+              "plain_boundary": {
+                "cutoff_margin": 1.9867835441944592e-05,
+                "cutoff_tie": false,
+                "support": 41
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 2.8749999552965164,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.021752087518735145,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.03585483321113041,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.03155881001953986,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-aligned-cached",
+              "max_abs_logprob_delta": 2.7777938842773438,
+              "plain_boundary": {
+                "cutoff_margin": 4.999367405345012e-05,
+                "cutoff_tie": false,
+                "support": 67
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.25,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.339888367442494,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.27177730552338736,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.2824146086736807,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.521143913269043,
+          "mean_nll_delta": -0.3086615602175395,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.012208404950797558,
+          "rms_delta": 0.3827418940781904
+        },
+        "B-partial-cached-branch-minus-partial-aligned-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 2.135435104370117,
+              "plain_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 3.1250001043081284,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.013197516908162956,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.028734596453575588,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.025898019455829167,
+              "trace_boundary": {
+                "cutoff_margin": 1.5314789271858587e-05,
+                "cutoff_tie": false,
+                "support": 42
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 2.3897972106933594,
+              "plain_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.8749999105930328,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.04072215177655346,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.07456997347920928,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.0745549022187773,
+              "trace_boundary": {
+                "cutoff_margin": 0.00024531422881401976,
+                "cutoff_tie": false,
+                "support": 26
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.13481736183166504,
+          "mean_nll_delta": -0.03902712961037954,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.007894828915596008,
+          "rms_delta": 0.079745952496689
+        },
+        "B-partial-cached-branch-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 1.283493995666504,
+              "plain_boundary": {
+                "cutoff_margin": 1.9867835441944592e-05,
+                "cutoff_tie": false,
+                "support": 41
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 2.8749999552965164,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.006391030793556366,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.02103528640142354,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.018414606677495452,
+              "trace_boundary": {
+                "cutoff_margin": 1.5314789271858587e-05,
+                "cutoff_tie": false,
+                "support": 42
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 2.1184654235839844,
+              "plain_boundary": {
+                "cutoff_margin": 4.999367405345012e-05,
+                "cutoff_tie": false,
+                "support": 67
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.25,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.1774981344583938,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.24444268064467534,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.2515227418341444,
+              "trace_boundary": {
+                "cutoff_margin": 0.00024531422881401976,
+                "cutoff_tie": false,
+                "support": 26
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.655961275100708,
+          "mean_nll_delta": -0.347688689827919,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.0043135760352015495,
+          "rms_delta": 0.4381343832314855
+        },
+        "B-partial-fresh-a-minus-partial-aligned-cached": {
+          "chosen_ID_within_static_limits": true,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 3.1250001043081284,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.8749999105930328,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.0,
+          "mean_nll_delta": -0.0,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.0,
+          "rms_delta": 0.0
+        },
+        "B-partial-fresh-a-minus-partial-cached-branch": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 2.135435104370117,
+              "plain_boundary": {
+                "cutoff_margin": 1.5314789271858587e-05,
+                "cutoff_tie": false,
+                "support": 42
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 3.1875,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.012874345884581865,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.028734596453575588,
+              "right": "partial-cached-branch",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.025898019455829167,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 2.3897972106933594,
+              "plain_boundary": {
+                "cutoff_margin": 0.00024531422881401976,
+                "cutoff_tie": false,
+                "support": 26
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 2.3125,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.04751297505908667,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.07456997347920928,
+              "right": "partial-cached-branch",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.0745549022187773,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.13481736183166504,
+          "mean_nll_delta": 0.03902712961037954,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.007894828915596008,
+          "rms_delta": 0.079745952496689
+        },
+        "B-partial-fresh-a-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 2.7548656463623047,
+              "plain_boundary": {
+                "cutoff_margin": 1.9867835441944592e-05,
+                "cutoff_tie": false,
+                "support": 41
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 2.8749999552965164,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.021752087518735145,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.03585483321113041,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.03155881001953986,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 2.7777938842773438,
+              "plain_boundary": {
+                "cutoff_margin": 4.999367405345012e-05,
+                "cutoff_tie": false,
+                "support": 67
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.25,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.339888367442494,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.27177730552338736,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": false,
+              "top_p_tv": 0.2824146086736807,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.521143913269043,
+          "mean_nll_delta": -0.3086615602175395,
+          "positive_positions": 3,
+          "prefill_max_abs_delta": 0.012208404950797558,
+          "rms_delta": 0.3827418940781904
+        }
+      },
+      "scores": {
+        "A-partial-aligned-cached-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.09251024760305882,
+          "mean_nll_delta": 0.006280656113484574,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.012208404950797558,
+          "rms_delta": 0.019536007424704217
+        },
+        "A-partial-cached-branch-minus-partial-aligned-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.09308660589158535,
+          "mean_nll_delta": -0.004781743335526346,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.007894828915596008,
+          "rms_delta": 0.018061540474246268
+        },
+        "A-partial-cached-branch-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.031538695096969604,
+          "mean_nll_delta": 0.0014989127779582276,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.0043135760352015495,
+          "rms_delta": 0.007586824764789655
+        },
+        "A-partial-fresh-a-minus-partial-aligned-cached": {
+          "chosen_ID_within_static_limits": true,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.0,
+          "mean_nll_delta": -0.0,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.0,
+          "rms_delta": 0.0
+        },
+        "A-partial-fresh-a-minus-partial-cached-branch": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.09308660589158535,
+          "mean_nll_delta": 0.004781743335526346,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.007894828915596008,
+          "rms_delta": 0.018061540474246268
+        },
+        "A-partial-fresh-a-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.09251024760305882,
+          "mean_nll_delta": 0.006280656113484574,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.012208404950797558,
+          "rms_delta": 0.019536007424704217
+        },
+        "B-partial-aligned-cached-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.09251024760305882,
+          "mean_nll_delta": 0.006280656113484574,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.012208404950797558,
+          "rms_delta": 0.019536007424704217
+        },
+        "B-partial-cached-branch-minus-partial-aligned-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.09308660589158535,
+          "mean_nll_delta": -0.004781743335526346,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.007894828915596008,
+          "rms_delta": 0.018061540474246268
+        },
+        "B-partial-cached-branch-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.031538695096969604,
+          "mean_nll_delta": 0.0014989127779582276,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.0043135760352015495,
+          "rms_delta": 0.007586824764789655
+        },
+        "B-partial-fresh-a-minus-partial-aligned-cached": {
+          "chosen_ID_within_static_limits": true,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.0,
+          "mean_nll_delta": -0.0,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.0,
+          "rms_delta": 0.0
+        },
+        "B-partial-fresh-a-minus-partial-cached-branch": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.09308660589158535,
+          "mean_nll_delta": 0.004781743335526346,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.007894828915596008,
+          "rms_delta": 0.018061540474246268
+        },
+        "B-partial-fresh-a-minus-partial-packed1024-cached": {
+          "chosen_ID_within_static_limits": false,
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.09251024760305882,
+          "mean_nll_delta": 0.006280656113484574,
+          "positive_positions": 31,
+          "prefill_max_abs_delta": 0.012208404950797558,
+          "rms_delta": 0.019536007424704217
+        }
+      }
+    },
+    "controls": {
+      "full": {
+        "abs_mean_nll_limit": 0.0005,
+        "caps": {
+          "abs_mean_nll": 0.005,
+          "max_abs": 0.02
+        },
+        "max_abs_limit": 0.002,
+        "static_A_minus_B": {
+          "full_vector_diagnostics": [
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 3.1250001043081284,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-fresh-a",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-fresh-a",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.8749999105930328,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-fresh-a",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            },
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 1.5314789271858587e-05,
+                "cutoff_tie": false,
+                "support": 42
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 3.1875,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-cached-branch",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 1.5314789271858587e-05,
+                "cutoff_tie": false,
+                "support": 42
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-cached-branch",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.00024531422881401976,
+                "cutoff_tie": false,
+                "support": 26
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 2.3125,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-cached-branch",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.00024531422881401976,
+                "cutoff_tie": false,
+                "support": 26
+              },
+              "trace_top1": 1788
+            },
+            {
+              "left": "partial-aligned-cached",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 3.1250001043081284,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 5.810893571223108e-05,
+                "cutoff_tie": false,
+                "support": 21
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-aligned-cached",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.8749999105930328,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-aligned-cached",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.00014808280298506116,
+                "cutoff_tie": false,
+                "support": 10
+              },
+              "trace_top1": 1788
+            },
+            {
+              "left": "partial-packed1024-cached",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 1.9867835441944592e-05,
+                "cutoff_tie": false,
+                "support": 41
+              },
+              "plain_top1": 33,
+              "plain_top1_logprob_margin": 2.8749999552965164,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 1.9867835441944592e-05,
+                "cutoff_tie": false,
+                "support": 41
+              },
+              "trace_top1": 33
+            },
+            {
+              "left": "partial-packed1024-cached",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 4.999367405345012e-05,
+                "cutoff_tie": false,
+                "support": 67
+              },
+              "plain_top1": 1788,
+              "plain_top1_logprob_margin": 1.25,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "right": "partial-packed1024-cached",
+              "top_p_support_equal": true,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 4.999367405345012e-05,
+                "cutoff_tie": false,
+                "support": 67
+              },
+              "trace_top1": 1788
+            }
+          ],
+          "max_abs_delta": 0.0,
+          "mean_nll_delta": -0.0,
+          "positive_positions": 12,
+          "prefill_max_abs_delta": 0.0,
+          "rms_delta": 0.0
+        }
+      },
+      "scores": {
+        "abs_mean_nll_limit": 0.0005,
+        "caps": {
+          "abs_mean_nll": 0.005,
+          "max_abs": 0.02
+        },
+        "max_abs_limit": 0.002,
+        "static_A_minus_B": {
+          "full_vector_diagnostics": [],
+          "max_abs_delta": 0.0,
+          "mean_nll_delta": -0.0,
+          "positive_positions": 124,
+          "prefill_max_abs_delta": 0.0,
+          "rms_delta": 0.0
+        }
+      }
+    },
+    "full_vector_pass": false,
+    "sampled_law_pass": false,
+    "static_A_B_score_and_full_controls_max_abs_zero": true,
+    "status": "FAIL_BOUNDED_CHOSEN_ID_CHECK"
+  },
+  "owned_receipt_ledgers_independently_verified": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4": {
+      "all_remaining_owned_descendants_zero": true,
+      "children": 24,
+      "owner_cleanup_bijection": true
+    },
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4-supervisor/owned": {
+      "all_remaining_owned_descendants_zero": true,
+      "children": 1,
+      "owner_cleanup_bijection": true
+    }
+  },
+  "parent_checks": {
+    "owned_cleanup_zero": true,
+    "restored_exact42_stop": true,
+    "restored_strict_idle": true,
+    "same_four_boots_and_dropins": true,
+    "session_completed": true
+  },
+  "performance_claim": false,
+  "physical_DRAM_or_roofline": "UNASSESSED",
+  "plan_sha256": "f4fa565fca76641f670dbb177afe6b9ce78b806e0a3e46f8c1a0243189182629",
+  "production_health_exact42_stop": true,
+  "production_restart_identity": {
+    "strix-1": {
+      "birth": 1991433,
+      "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+      "dropins": [],
+      "pid": 909918
+    },
+    "strix-2": {
+      "birth": 1830725,
+      "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+      "dropins": [],
+      "pid": 791025
+    },
+    "strix-3": {
+      "birth": 1447036,
+      "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+      "dropins": [],
+      "pid": 649236
+    },
+    "strix-4": {
+      "birth": 1991915,
+      "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+      "dropins": [],
+      "pid": 1026307
+    }
+  },
+  "ranks": {
+    "strix-1": {
+      "actual_sample_fields": 5696,
+      "all_field_and_packet_hashes_independently_verified": true,
+      "binary_sha256": "8c90df5e05b4ba832218a536c78edfa4f29110dd1dbaa5aa94a134de86fa73a2",
+      "blocking_D2H": 2992,
+      "observed_present_empty_metadata": {
+        "track_ssm_h_dst": 102,
+        "track_ssm_h_src": 102
+      },
+      "payload_bytes": 65349192,
+      "rank": 3,
+      "record_bytes": 5046849,
+      "records": 2994,
+      "records_sha256": "5f7fc11109aa32b4a24e4a1ed681d89900f3435c0bbf118c097ceae565c348a9",
+      "required_fields": 3536,
+      "semantic_rows_independently_verified": true
+    },
+    "strix-2": {
+      "actual_sample_fields": 5696,
+      "all_field_and_packet_hashes_independently_verified": true,
+      "binary_sha256": "4751a319738a0e7e44577439d4786824559295b4cc649b87a6ac9c3d4af521c7",
+      "blocking_D2H": 2992,
+      "observed_present_empty_metadata": {
+        "track_ssm_h_dst": 102,
+        "track_ssm_h_src": 102
+      },
+      "payload_bytes": 65349192,
+      "rank": 2,
+      "record_bytes": 5046849,
+      "records": 2994,
+      "records_sha256": "628271e05d6992c9e5bd57de928a5e9b9a79f6d8f5a8bf7e3e4d32280ce42cc9",
+      "required_fields": 3536,
+      "semantic_rows_independently_verified": true
+    },
+    "strix-3": {
+      "actual_sample_fields": 5696,
+      "all_field_and_packet_hashes_independently_verified": true,
+      "binary_sha256": "e2b873eca3ff1986d454dda7ad712e993c0ef649dcedf93593e9449a5062c1b5",
+      "blocking_D2H": 2992,
+      "observed_present_empty_metadata": {
+        "track_ssm_h_dst": 102,
+        "track_ssm_h_src": 102
+      },
+      "payload_bytes": 65349192,
+      "rank": 0,
+      "record_bytes": 5046849,
+      "records": 2994,
+      "records_sha256": "4c20543d6140c934e5d3fb16b15cab5a8c37388c998670e0d079bcd0a535aaab",
+      "required_fields": 3536,
+      "semantic_rows_independently_verified": true
+    },
+    "strix-4": {
+      "actual_sample_fields": 5696,
+      "all_field_and_packet_hashes_independently_verified": true,
+      "binary_sha256": "02f7c45dc1a737f20c6f4aca6c2caf791683bbed4c22d4349c71186fa1b63a5f",
+      "blocking_D2H": 2992,
+      "observed_present_empty_metadata": {
+        "track_ssm_h_dst": 102,
+        "track_ssm_h_src": 102
+      },
+      "payload_bytes": 65349192,
+      "rank": 1,
+      "record_bytes": 5046849,
+      "records": 2994,
+      "records_sha256": "2bfc42033718f3ea36a967347683641b6d7124a6bb2e2e5ed5859eefad63faee",
+      "required_fields": 3536,
+      "semantic_rows_independently_verified": true
+    }
+  },
+  "retained_EX_closed_after_cleanup_before_terminal": true,
+  "same_four_boots_and_empty_dropins": true,
+  "schema": "GLM53_LAYER_INPUT_CAPTURE_ACTUAL_V4",
+  "scope": "Bounded sampled prefill rows and selected KDA host/GPU indices; no full preceding hidden/state history or model timing",
+  "seven_idle_integer_zero": true,
+  "status": "COMPLETE_CAPTURE_RESTORED_PRODUCTION_LOCALIZED_QUALITY_FAILED"
+}
