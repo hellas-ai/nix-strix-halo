@@ -1,0 +1,186 @@
+{
+  "CPU": {
+    "command": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B lib/bench/experiments/glm53-phase-clock-cohorts-v1/test_cohorts.py",
+    "controls": [
+      "OFF identity and no Torch/native load",
+      "excluded before device/geometry/ordinal/registry",
+      "selected-layer/warmup/phase maxima and unchanged peer returns",
+      "dense-module identity and phase/registry overflow",
+      "four slot completion/backpressure/partial records/raw99810 conversion",
+      "actual factory target/draft/dimension/bucket guards",
+      "actual installed routed GEMV/grouped/WMMA body with CPU stubs",
+      "single captured forward source and unchanged snapshot core"
+    ],
+    "entire_installed_ASTs_restored": 16,
+    "existing_capture_diagnostic_preserved": true,
+    "groups": 8,
+    "observed_seconds": 0.72,
+    "status": "PASS"
+  },
+  "GPU_initialized": false,
+  "actual_loaded_module_flags": "published only from selected runtime objects on future capture; not measured here",
+  "baseline_source_sha256": {
+    "kernels/ops/attention/fla/fused_norm_gate.py": "ac673c57861ebe80d9d23175648f7aed793563759119ad3b329541f8509bc45c",
+    "kernels/ops/attention/kda_fused_decode.py": "0038e4b82f74ff2569a29e09b1b9f4a8d5b0008b2b6784a67152b190f36fe7f3",
+    "kernels/ops/attention/kda_fused_decode_aiter_hip.py": "5d3148f31319b02ce9ba99dd4e1c86e863ae53cd58da1f30d1d8b98bf685f824",
+    "kernels/ops/mamba/causal_conv1d_triton.py": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+    "srt/layers/attention/dsa/dsa_indexer.py": "3032f3d0feb0bd7d9fd41c68c1399ebf7ae7f6dc151002aeff158880a963f2eb",
+    "srt/layers/attention/dsa/dsa_topk_backend.py": "d226b4579f302c295bce614e6df2525a9e1d79ba9dc3711d3f723e5b5627b203",
+    "srt/layers/attention/dsa_backend.py": "36a0fe80c437a85669c8efe7f8bc56a9a7a70ee311eee42fd6d25db06c03ba32",
+    "srt/layers/attention/hybrid_linear_attn_backend.py": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+    "srt/layers/attention/linear/kda_backend.py": "314aea6fa5b845db41aa91e953fc848c4d7427b3fe749083fba9a3f0a44241e6",
+    "srt/layers/moe/topk.py": "31927149260fb559d204dd3c4a61a45414d29d577a733bdab0ef25a7921c8b59",
+    "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+    "srt/layers/quantization/unquant.py": "9f071f09eba9522e8d2b3e26fa0f12c0a6564da22b8062d5c8a12df9db4202bb",
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": "7022dd5e5e769c95bb53c5937a49b80c4ccb4e36be3c429b54a8a6920f757f86",
+    "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+    "srt/models/glm5_next.py": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8"
+  },
+  "build": false,
+  "clock_rate_qualification": "QUERIED_RATE_ONLY_NOT_CALIBRATED",
+  "clock_units": "raw ticks plus actual queried kHz conversion only; no fit-corrected timestamps",
+  "cohorts": {
+    "dsa": {
+      "cumulative_registry_pair_cap": 28,
+      "max_intervals": 7,
+      "max_marker_nodes": 14,
+      "phase_limits": {
+        "dsa_indexer_total": 1,
+        "dsa_logits_and_topk": 1,
+        "dsa_topk_transform": 1,
+        "full_forward": 1,
+        "mla_core_total": 1,
+        "mla_prepare": 1,
+        "sparse_attention": 1
+      },
+      "selected_layer": 23
+    },
+    "kda": {
+      "cumulative_registry_pair_cap": 40,
+      "max_intervals": 10,
+      "max_marker_nodes": 20,
+      "phase_limits": {
+        "full_forward": 1,
+        "kda_checkpoint_copy": 1,
+        "kda_conv": 1,
+        "kda_core_total": 1,
+        "kda_fused_conv_state": 1,
+        "kda_input_projections": 1,
+        "kda_norm_gate": 1,
+        "kda_output_projection": 2,
+        "kda_recurrence": 1
+      },
+      "selected_layer": 24
+    },
+    "moe": {
+      "cumulative_registry_pair_cap": 36,
+      "max_intervals": 9,
+      "max_marker_nodes": 18,
+      "phase_limits": {
+        "full_forward": 1,
+        "moe_router": 1,
+        "moe_topk": 1,
+        "moe_total_joined": 1,
+        "routed_activation": 1,
+        "routed_combine": 1,
+        "routed_down": 1,
+        "routed_gate_up": 1,
+        "shared_expert": 1
+      },
+      "selected_layer": 24
+    },
+    "whole": {
+      "cumulative_registry_pair_cap": 4,
+      "max_intervals": 1,
+      "max_marker_nodes": 2,
+      "phase_limits": {
+        "full_forward": 1
+      },
+      "selected_layer": -1
+    }
+  },
+  "config": {
+    "DSA_layer": 23,
+    "KDA_conv_width": 4,
+    "KDA_head_dim": 128,
+    "KDA_layer": 24,
+    "KDA_local_heads_at_TP4": 16,
+    "MoE_layer": 24,
+    "hc_mult": 4,
+    "hidden_size": 4096,
+    "model_type": "glm5_next_text",
+    "num_hidden_layers": 45,
+    "num_routed_experts": 288,
+    "path": "/models/GLM-5.3-Flash-FP8/config.json",
+    "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+    "topk": 8
+  },
+  "default": {
+    "Torch_import_when_OFF": false,
+    "cadence": 64,
+    "callable_identity_when_OFF": true,
+    "cohort": "whole",
+    "enabled": false
+  },
+  "fleet_actions": false,
+  "installed_row_capture_qualification": "UNASSESSED_EXISTING_BODY_PRESERVED",
+  "lease_acquired": false,
+  "library_loaded": false,
+  "live_parent_bindings": null,
+  "model_quality": "UNASSESSED",
+  "native_run": false,
+  "package_or_runtime_modified": false,
+  "physical_busy_DRAM_roofline": "UNASSESSED",
+  "reuse": {
+    "CPU_stub_support_path": "/mnt/Home/src/nix-strix-halo-glm53-vk/lib/bench/experiments/glm53-phase-clock-v1/test_phase_clock.py",
+    "CPU_stub_support_sha256": "20dbeccc8cc6d2e3db330fe675deffa285d824d9bfd35c4cd8f892f968a06692",
+    "PhaseClock_end_Native_checked_Native_read_AST_exact": true,
+    "actual_future_model_HIP_identity": "UNASSESSED",
+    "actual_future_model_retained_PM4": "UNASSESSED",
+    "native_ELF_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-offline-build-v1/phase-clock.so",
+    "native_ELF_sha256": "8aa9d28ce32b0d764512ec0db8ca7ef60f7b7b00b895ebcb719b095b11347d55",
+    "native_source_sha256": "62a79d6c8ab3197fe6dcb60bf705c6d703a0250d595dbf4dd3504f326c5716ab",
+    "offline_compile_receipt_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/phase-clock-offline-build-v1/compile-receipt.json",
+    "offline_compile_receipt_sha256": "832abc3dbc8ae309e2d903fc54064f450addf61c1b5644a374d079c953c11426",
+    "original_Python_path": "/mnt/Home/src/nix-strix-halo-glm53-vk/lib/bench/experiments/glm53-phase-clock-v1/glm53_phase_clock.py",
+    "original_Python_sha256": "fc1626e042b65c20a41446104eb143a6df299f646a83ad824d8421a11293fdd0",
+    "source_or_binary_recompiled": false
+  },
+  "runtime": "/nix/store/v9qq6lj0i3ypcwn7hydlm1756j6470ay-sglang-rocm-gfx1151-0.5.20",
+  "schema": "GLM53_PHASE_CLOCK_FIXED_COHORT_SOURCE_CPU_V1",
+  "source_inventory": {
+    "lib/bench/experiments/glm53-phase-clock-cohorts-v1/README.md": "cafba2d1eff71aa2d8611d9ef3055e4a689b966a96406c225f6fd9f61e74a464",
+    "lib/bench/experiments/glm53-phase-clock-cohorts-v1/glm53_phase_clock.py": "78d0f1cb11a27b26724b23c36bcc8b659595b192aa8b2ffa9501b50f7e208e7b",
+    "lib/bench/experiments/glm53-phase-clock-cohorts-v1/phase-clock.patch": "41ac9ad0d789bb13e0e9306c4690a363a7f1ce9cabe3775ceffaabad1bd86459",
+    "lib/bench/experiments/glm53-phase-clock-cohorts-v1/prepare_patch.py": "878b350955cb068ef3e3ecbe53e2aa76912cf1011ae6c487b32016543b86613c",
+    "lib/bench/experiments/glm53-phase-clock-cohorts-v1/source-pins.json": "24b8849ef62eee700174aeceeadc47f7cbfc6dd479be418b87a89b25c4bc5a4e",
+    "lib/bench/experiments/glm53-phase-clock-cohorts-v1/test_cohorts.py": "cdc8066baf051f6d980695450a027c36192e2a3f6ba678ed7c5f2a541ecaf90c"
+  },
+  "status": "PASS_SOURCE_CPU_UNAPPLIED_NATIVE_UNEXECUTED",
+  "transport": {
+    "additional_event_driver_bytes": "UNQUANTIFIED",
+    "allocated_marker_capacity": 4096,
+    "cadence_removes_captured_launches": false,
+    "collectives_cohort": "DEFERRED",
+    "completion": "retained event after forward-stream snapshot; only completed query allows read/free",
+    "device_control_bytes": 4,
+    "device_ticks_bytes": 131072,
+    "max_parts_per_complete_sample": 1,
+    "per_sample_D2H_snapshot_bytes": 32768,
+    "per_sample_H2D_disable_bytes": 4,
+    "per_sample_H2D_select_bytes": 4,
+    "per_sample_clear_bytes": 32768,
+    "pinned_host_ticks_bytes": 131072,
+    "pinned_selector_bytes": 20,
+    "slots": 4
+  },
+  "unchanged_context_source_sha256": {
+    "kernels/ops/moe/glm53_moe_grouped.py": "e369e043c5f8c724c5af2b62ca46fa34fe85e06c6aadb810a1c4f824b5b2c4e3",
+    "srt/managers/glm53_layer_input_capture.py": "5ce2768cbb00b4d16889e9471f280a51dcdbc0defe51fcacb5b465d8feaaf9ab",
+    "srt/model_executor/forward_batch_info.py": "94165d7ee974180efc2a845e9847b8387fcb1c017564c54403fee58de6b1bc53",
+    "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+    "srt/model_executor/runner/glm53_graph_timing.py": "5aafc87462aa26e48bcb6d3ef18ca1557da9315ba70d9686e8fc9d5ee2ad9da1",
+    "srt/model_executor/runner_backend/full_cuda_graph_backend.py": "0dc52a9a581636a20f5070cbb81d921bc56e4fb3394a9a1cf601747271c6905b"
+  }
+}
