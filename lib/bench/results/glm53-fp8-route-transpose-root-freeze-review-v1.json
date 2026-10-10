@@ -1,0 +1,183 @@
+{
+  "API_sources": {
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/include/hip/hip_runtime_api.h": "eedd1d07748a1fce0bea08c1f3c41ce8150b1c7c5cc7058e6605d178aa5773e7",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7": "1a8bcd00d05cce36bebcf4acf30289f36f6562ec532e9c618c42e9bd2d90ed05",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/graphs.py": "2d803ca9636b8b30c796368d0e5c2de6866b3c056444270ded6e73e912c7eaef",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/cuda/streams.py": "28d90fd68be59e8dd9a30d230e7df6f61a4b020e6e2da9fa89839691a1cfced5",
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/include/c10/hip/HIPEvent.h": "3b547c854f73d2721c04f4316702ec1d8123897e7048d20e4968cba63072f3fa"
+  },
+  "CPU_asset_relocation": {
+    "CONTRACT": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-graph-fixture-v1/transpose-contract.py",
+      "sha256": "44b231a2ffa5382d8f6280acb9883d28a5da7febe7ab5248e7a90c23a06c4ae2"
+    },
+    "FEASIBILITY": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-graph-fixture-v1/transpose-feasibility.json",
+      "sha256": "848f8e2f3b6121d8cefbdfe00adb42f331c4e6b89d997630af5a395382141342"
+    },
+    "TRANSPOSED": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-graph-fixture-v1/transposed.py",
+      "sha256": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258"
+    }
+  },
+  "CPU_receipt": {
+    "actual_frozen_tests": 52,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-root-frozen-cpu-v1.json",
+    "sha256": "e4e2880df7ef7b9915f15c98fa87605ca2d27b0b8e18f81e9ce77470679fb8a0"
+  },
+  "GPU_initialized": false,
+  "checks": [
+    "Exact flat nonsymlink F23 inventory and all hashes",
+    "Actual sealed parent verifier and helper verify/cpu called; cpu.json reproduced",
+    "Reviewed root worktree sources and parent only two hash substitutions",
+    "Immutable BN21 origin dependencies copied byte-identically",
+    "Actual52 CPU methods:16 transpose +18 parent/guardian +11 graph +7 native; separate4 bridge review not counted",
+    "Prepare-only CPU asset paths relocated to three bound flat copies; helper and test bytes unchanged",
+    "Actual two-axis-only AST contract and full address bijection invoked by helper CPU check",
+    "Native95 and actual dispatch metadata128 both lanes gate unchanged external graph timer",
+    "No physical dispatch-order, cache-locality, bandwidth, model-quality or performance claim"
+  ],
+  "files": {
+    "baseline.py": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+    "candidate.py": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+    "cpu.json": "27afbf4ea0c5032eca5f176bed4bdde224dc7d100c7ca883501812d349a083ff",
+    "graph-v1-helper.py": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "graph-v1-plan.json": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "native-v5-plan.json": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+    "parent-arm.py": "82703f4fc8cd541f39b740bdbddbf5576a303f72209f664d0e3f0e6473c45803",
+    "pinned-torch-order-test-source.py": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799",
+    "plan.json": "f863cc36f212535f7df95370e0e23263c3aae2509e4f6ef470bf97c5bf57d3af",
+    "qualification-cpu.json": "0f0c5b4bf6ffccf182241f85b1ac9393c7fa5bd9161991e71bcdb4ed1d89f74b",
+    "remote-guardian.py": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+    "remote-helper.py": "fd71f836b3e495ffa38dc26f05215c716f745c04d2d5dd2149afc6ecc46d3079",
+    "source-reuse-audit.py": "47b4b8f29d6901dcb0e260c64528e65a18e89e4c8d079d5937fbced220bb1d8b",
+    "source-review.json": "42d13fafea09778289705dc7490e9d29bbd81e04269607ab521f7c9c7b23c7fd",
+    "test-graph.py": "04fe538e429940d03d844ee0ead69f11cfa2c817e7fdd93e9fb666c233ca9d7d",
+    "test-native.py": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf",
+    "test-parent-guardian.py": "2693e74fb07673e79d50da1aa4029841b0f710579d545788e4516d7625d509de",
+    "test-parent-helper.py": "6bdfea21327e182cc9f96adbda3bfb71d839a0e8dbe36930f5043eb309d7cc90",
+    "test-transpose.py": "15d8c078af22cf24685081e44db6640f092ab9265dc0a3e4d017b2474fde7428",
+    "transpose-contract.py": "44b231a2ffa5382d8f6280acb9883d28a5da7febe7ab5248e7a90c23a06c4ae2",
+    "transpose-feasibility.json": "848f8e2f3b6121d8cefbdfe00adb42f331c4e6b89d997630af5a395382141342",
+    "transposed.py": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258"
+  },
+  "helper_sha256": "fd71f836b3e495ffa38dc26f05215c716f745c04d2d5dd2149afc6ecc46d3079",
+  "live_actions": false,
+  "manifest_sha256": "b954155bd0d77764614c968b5d1a0c8ffc1206544d39a10baf0a09370da61e3f",
+  "native_bit_pass": false,
+  "original_bundle_sha256": "e5847d6f71d858747a361aef90d31d93ff3c6e2f5b657d9787b2a4d3b35345a4",
+  "parent_sealing_only": [
+    "HELPER_SHA",
+    "PLAN_SHA"
+  ],
+  "plan_sha256": "f863cc36f212535f7df95370e0e23263c3aae2509e4f6ef470bf97c5bf57d3af",
+  "reviews": {
+    "fp8-route-transpose-independent-review-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-independent-review-v1.json",
+      "sha256": "11dbd5defc68a79032fa8ca2bd9336836df71d5e7240b23682368c3b58ff48ad"
+    },
+    "fp8-route-transpose-offline-root-review-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-offline-root-review-v1.json",
+      "sha256": "02d52a0c69ba7af6c717a48c1adec1b650f2224e347c98c7dac353d6ea4a3c04"
+    },
+    "fp8-route-transpose-root-source-repro-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-root-source-repro-v1.json",
+      "sha256": "42d13fafea09778289705dc7490e9d29bbd81e04269607ab521f7c9c7b23c7fd"
+    },
+    "fp8-route-transpose-vk-independent-draft-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-vk-independent-draft-v1.json",
+      "sha256": "ce57e3d71b43f33e311e6e8feccb6889b628559a6b9e6add224fdb0237cd114a"
+    },
+    "root_draft_review": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-root-draft-review-v1.json",
+      "sha256": "4e947ae0a27e83fabd4c1e34ecda43b01ce9f91f62475e4bcf2d3bb6f5920b13"
+    }
+  },
+  "source_correspondence": {
+    "baseline.py": {
+      "sha256": "16a8fb2fe2ba67117f48a815ec42d71e091659dc7d030ed29c140c26ccd89e8e",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/baseline.py"
+    },
+    "candidate.py": {
+      "sha256": "e71bd0493a8c2ccc06353ada1b85041daf5c22e1488bc467631dac2d281a8ee6",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/candidate.py"
+    },
+    "graph-v1-helper.py": {
+      "sha256": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/graph-v1-helper.py"
+    },
+    "graph-v1-plan.json": {
+      "sha256": "40d0f9e50b8fbf69ca7df8cb74e2712d5101a951fd36cc6764a4d3fdcad74003",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/graph-v1-plan.json"
+    },
+    "native-v5-helper.py": {
+      "sha256": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/native-v5-helper.py"
+    },
+    "native-v5-plan.json": {
+      "sha256": "7c895e173ea3988dbd58b0fc4e15ee04b27d43ac4ba9d8d872189adcaf4edd8f",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/native-v5-plan.json"
+    },
+    "pinned-torch-order-test-source.py": {
+      "sha256": "2d8e8e737d4128c52d69f97fab2856f9b83ad2d59d0a78fcc7b0cd7d38dc7799",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/pinned-torch-order-test-source.py"
+    },
+    "qualification-cpu.json": {
+      "sha256": "0f0c5b4bf6ffccf182241f85b1ac9393c7fa5bd9161991e71bcdb4ed1d89f74b",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-fp8-route-transpose-draft-qualification.json"
+    },
+    "remote-guardian.py": {
+      "sha256": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/fp8-route-transpose-wrapper/remote-guardian.py"
+    },
+    "remote-helper.py": {
+      "sha256": "fd71f836b3e495ffa38dc26f05215c716f745c04d2d5dd2149afc6ecc46d3079",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-fp8-route-transpose-graph.py"
+    },
+    "source-reuse-audit.py": {
+      "sha256": "47b4b8f29d6901dcb0e260c64528e65a18e89e4c8d079d5937fbced220bb1d8b",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/fp8-route-transpose-wrapper/source-reuse-audit.py"
+    },
+    "source-review.json": {
+      "sha256": "42d13fafea09778289705dc7490e9d29bbd81e04269607ab521f7c9c7b23c7fd",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-fp8-route-transpose-draft-source.json"
+    },
+    "test-graph.py": {
+      "sha256": "04fe538e429940d03d844ee0ead69f11cfa2c817e7fdd93e9fb666c233ca9d7d",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/test-graph.py"
+    },
+    "test-native.py": {
+      "sha256": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/test-native.py"
+    },
+    "test-parent-guardian.py": {
+      "sha256": "2693e74fb07673e79d50da1aa4029841b0f710579d545788e4516d7625d509de",
+      "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-blockn-graph-fixture-v1/test-parent-guardian.py"
+    },
+    "test-parent-helper.py": {
+      "sha256": "6bdfea21327e182cc9f96adbda3bfb71d839a0e8dbe36930f5043eb309d7cc90",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/fp8-route-transpose-wrapper/test-parent-helper.py"
+    },
+    "test-transpose.py": {
+      "sha256": "15d8c078af22cf24685081e44db6640f092ab9265dc0a3e4d017b2474fde7428",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/test-glm53-fp8-route-transpose-graph.py"
+    },
+    "transpose-contract.py": {
+      "sha256": "44b231a2ffa5382d8f6280acb9883d28a5da7febe7ab5248e7a90c23a06c4ae2",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-fp8-route-transpose-contract.py"
+    },
+    "transpose-feasibility.json": {
+      "sha256": "848f8e2f3b6121d8cefbdfe00adb42f331c4e6b89d997630af5a395382141342",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-fp8-route-transpose-offline-feasibility.json"
+    },
+    "transposed.py": {
+      "sha256": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258",
+      "source": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-fp8-route-transposed-kernel.py"
+    }
+  },
+  "source_script_sha256": "c8119153ddb628ff505be15209fc04351da7efbc4c08964beb1d6d4a61563228",
+  "status": "ROOT_EXACT23_FILE_FREEZE_AND52_CPU_REVIEW_PASS_GPU_NOT_RUN",
+  "timing_or_model_gain_claim": false,
+  "unsealed_bridge_frozen_tests": false
+}

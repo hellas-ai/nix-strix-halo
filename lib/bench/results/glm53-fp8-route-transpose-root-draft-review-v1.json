@@ -1,0 +1,63 @@
+{
+  "GPU_actions": false,
+  "auditor_sha256": "aa3a5165370fb77d279ce3b5f9fb45d642323a535ab18231b8ffb90a4b0b1b13",
+  "code_source_correspondence_to_c0bddb3d": true,
+  "model_quality_pass": false,
+  "native_numerical_pass": false,
+  "new_freeze": false,
+  "numerical_controls": 95,
+  "parent_UNSEALED_markers": 2,
+  "performance_pass": false,
+  "reviewed_receipts": {
+    "draft_secondary": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-vk-independent-draft-v1.json",
+      "sha256": "ce57e3d71b43f33e311e6e8feccb6889b628559a6b9e6add224fdb0237cd114a"
+    },
+    "offline_root": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-offline-root-review-v1.json",
+      "sha256": "02d52a0c69ba7af6c717a48c1adec1b650f2224e347c98c7dac353d6ea4a3c04"
+    },
+    "offline_secondary": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-independent-review-v1.json",
+      "sha256": "11dbd5defc68a79032fa8ca2bd9336836df71d5e7240b23682368c3b58ff48ad"
+    }
+  },
+  "roofline_pass": false,
+  "root_observed_actual_CPU_tests": [
+    {
+      "exit_code": 0,
+      "status": "PASS",
+      "suite": "test-glm53-fp8-route-transpose-graph.py",
+      "tests": 16,
+      "tool_session_id": 17978
+    },
+    {
+      "exit_code": 0,
+      "status": "PASS",
+      "suite": "fp8-route-transpose-wrapper/test-parent-helper.py",
+      "tests": 4,
+      "tool_session_id": 59097
+    }
+  ],
+  "root_test_evidence_scope": "Actual command completion observed earlier in this same root run; session IDs are historical tool receipts, not filesystem logs. No tests repeated by this saved audit.",
+  "root_test_total": 20,
+  "source_files": {
+    "docs/glm53-fp8-route-transpose-control.md": "e58bcafa62b22ab0114c49e32db0bcdea213a1ecbf46d49440c8e69d157f8105",
+    "lib/bench/fp8-route-transpose-wrapper/parent-arm.py": "469ad8b922c85bd7dc7cb293a94477061f7c0f44ef5a4f35a0a9d3cbc94f4600",
+    "lib/bench/fp8-route-transpose-wrapper/remote-guardian.py": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+    "lib/bench/fp8-route-transpose-wrapper/source-reuse-audit.py": "47b4b8f29d6901dcb0e260c64528e65a18e89e4c8d079d5937fbced220bb1d8b",
+    "lib/bench/fp8-route-transpose-wrapper/test-parent-helper.py": "6bdfea21327e182cc9f96adbda3bfb71d839a0e8dbe36930f5043eb309d7cc90",
+    "lib/bench/glm53-fp8-route-transpose-graph.py": "fd71f836b3e495ffa38dc26f05215c716f745c04d2d5dd2149afc6ecc46d3079",
+    "lib/bench/results/glm53-fp8-route-transpose-draft-qualification.json": "0f0c5b4bf6ffccf182241f85b1ac9393c7fa5bd9161991e71bcdb4ed1d89f74b",
+    "lib/bench/results/glm53-fp8-route-transpose-draft-source.json": "42d13fafea09778289705dc7490e9d29bbd81e04269607ab521f7c9c7b23c7fd",
+    "lib/bench/test-glm53-fp8-route-transpose-graph.py": "15d8c078af22cf24685081e44db6640f092ab9265dc0a3e4d017b2474fde7428"
+  },
+  "source_head": "0d3bca1103a497397d398317493d27fb0f462572",
+  "source_reuse_byte_reproduced": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-root-source-repro-v1.json",
+    "sha256": "42d13fafea09778289705dc7490e9d29bbd81e04269607ab521f7c9c7b23c7fd",
+    "unchanged_functions": 21
+  },
+  "status": "ROOT_REVIEWED_UNSEALED_SOURCE_CPU_PASS_NATIVE_UNTESTED",
+  "timing_groups": 16
+}

@@ -31,3 +31,27 @@ python3 -B lib/bench/fp8-route-transpose-wrapper/source-reuse-audit.py --out /tm
 ```
 
 Draft receipts are `lib/bench/results/glm53-fp8-route-transpose-draft-source.json` and `glm53-fp8-route-transpose-draft-qualification.json`. All previous frozen/completed artifacts and applied defaults remain unchanged; root owns any later bounded native run.
+
+Root subsequently prepared the separate flat23-file bundle
+`G/prefill/codex/fp8-route-transpose-graph-fixture-v1`, manifest SHA256
+`b954155bd0d77764614c968b5d1a0c8ffc1206544d39a10baf0a09370da61e3f`.
+The [root draft review](../lib/bench/results/glm53-fp8-route-transpose-root-draft-review-v1.json)
+and [independent draft review](../lib/bench/results/glm53-fp8-route-transpose-vk-independent-draft-v1.json)
+bind the unchanged lifecycle, numerical gates and installed API sources.
+The [root frozen CPU receipt](../lib/bench/results/glm53-fp8-route-transpose-root-frozen-cpu-v1.json)
+records52 actual frozen checks:16 transpose,18 parent/guardian,11 graph and7
+native-helper CPU tests. Three prepare-only test asset paths were explicitly
+relocated to their verified flat copies; test and helper bytes are unchanged.
+The four historical unsealed bridge tests are preserved for review and are
+excluded from the frozen52 count.
+
+The [root freeze audit](../lib/bench/results/glm53-fp8-route-transpose-root-freeze-review-v1.json)
+checks the exact23-file inventory plus manifest, the two authorized parent
+pin substitutions, source correspondence, existing review/API pins and the
+actual CPU runner/interpreter. The
+[independent offline review](../lib/bench/results/glm53-fp8-route-transpose-offline-independent-review-v1.json)
+also confirms the separate offline source/IR evidence. Frozen CPU tests use
+mock tensors and fleet responses with real Torch/Triton imports forbidden.
+Native equality, GPU timing and production health remain unassessed by
+these receipts. The existing parent chat guard checks content42; a later
+saved live audit must independently require `finish_reason=stop`.

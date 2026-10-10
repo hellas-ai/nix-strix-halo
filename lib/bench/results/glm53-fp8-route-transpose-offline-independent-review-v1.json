@@ -1,0 +1,201 @@
+{
+  "GPU_actions": false,
+  "Torch_Triton_imported": false,
+  "baseline_kernel_and_decoder_exact_installed_AST": true,
+  "complete_IR": [
+    {
+      "complete_normalized_equal": true,
+      "level": "ttir",
+      "normalized_sha256": "24308c7673f04d0ef914a4259c7622ff6fa82d7ad450044bc67c06372cfdce2b"
+    },
+    {
+      "complete_normalized_equal": true,
+      "level": "ttgir",
+      "normalized_sha256": "80325ffba843ffe2c524d0b2cb5f3555446b4fd06ff90404496d204a36fb4190"
+    },
+    {
+      "complete_normalized_equal": true,
+      "level": "llir",
+      "normalized_sha256": "93603b03667244c5d34ae7fe1bf82dc46bc7d2e8b2451e19548fd2b9cffc9fa4"
+    }
+  ],
+  "dependencies": {
+    "author_saved_audit_reproduction": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-offline-author-root-repro-v1.json",
+      "sha256": "848f8e2f3b6121d8cefbdfe00adb42f331c4e6b89d997630af5a395382141342"
+    },
+    "root_independent_compile_audit": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-offline-root-feasibility-v1.json",
+      "sha256": "e7e45f30e9ce2ecdbb07d4c5ab939baf8f200a703e849f1f146f8ea7e762f9f7"
+    },
+    "root_review": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-offline-root-review-v1.json",
+      "sha256": "02d52a0c69ba7af6c717a48c1adec1b650f2224e347c98c7dac353d6ea4a3c04"
+    },
+    "source_qualification": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-fp8-route-transpose-offline-qualification.json",
+      "sha256": "7733d95a24af5cec5eb9d06c680fa9d834b20882ab3c9704595fd8bcf9858c2a"
+    }
+  },
+  "fleet_actions": false,
+  "guard_review": {
+    "Torch_four_initialization_selection_entrypoints_trapped": true,
+    "Triton_active_default_properties_trapped_before_kernel_import_compile": true,
+    "explicit_CPU_target": "hip/gfx1151/wave32",
+    "prior_initialized_or_selected_state_refused": true,
+    "scope": "Source and saved assertions; not a general OS capability or direct HIP-library access sandbox"
+  },
+  "limits": [
+    "Candidate must use grid [routes,N/2]; old grid with new axes is invalid.",
+    "Output bijection assumes contiguous route-major C with no alias of read inputs; gate/up caller allocates a fresh output.",
+    "One compiled compact-scale skipOFF N1024/K4096 specialization; other masks, strides and shapes remain native-unqualified.",
+    "128 is dynamic shared metadata; static group segment is0. Compiler occupancy12 is not achieved occupancy.",
+    "SGPR54/52 does not establish a bottleneck or gain; no hardware scheduling/cache/physical-DRAM claim.",
+    "Component95 native equality and16 capture/timing controls are pending; no runtime/default/model change or quality PASS."
+  ],
+  "mapping_cases": [
+    {
+      "N": 128,
+      "elements": 1024,
+      "routes": 8,
+      "workgroups": 512
+    },
+    {
+      "N": 128,
+      "elements": 2048,
+      "routes": 16,
+      "workgroups": 1024
+    },
+    {
+      "N": 128,
+      "elements": 4096,
+      "routes": 32,
+      "workgroups": 2048
+    },
+    {
+      "N": 128,
+      "elements": 8192,
+      "routes": 64,
+      "workgroups": 4096
+    },
+    {
+      "N": 256,
+      "elements": 2048,
+      "routes": 8,
+      "workgroups": 1024
+    },
+    {
+      "N": 256,
+      "elements": 4096,
+      "routes": 16,
+      "workgroups": 2048
+    },
+    {
+      "N": 256,
+      "elements": 8192,
+      "routes": 32,
+      "workgroups": 4096
+    },
+    {
+      "N": 256,
+      "elements": 16384,
+      "routes": 64,
+      "workgroups": 8192
+    },
+    {
+      "N": 1024,
+      "elements": 8192,
+      "routes": 8,
+      "workgroups": 4096
+    },
+    {
+      "N": 1024,
+      "elements": 16384,
+      "routes": 16,
+      "workgroups": 8192
+    },
+    {
+      "N": 1024,
+      "elements": 32768,
+      "routes": 32,
+      "workgroups": 16384
+    },
+    {
+      "N": 1024,
+      "elements": 65536,
+      "routes": 64,
+      "workgroups": 32768
+    },
+    {
+      "N": 4096,
+      "elements": 32768,
+      "routes": 8,
+      "workgroups": 16384
+    },
+    {
+      "N": 4096,
+      "elements": 65536,
+      "routes": 16,
+      "workgroups": 32768
+    },
+    {
+      "N": 4096,
+      "elements": 131072,
+      "routes": 32,
+      "workgroups": 65536
+    },
+    {
+      "N": 4096,
+      "elements": 262144,
+      "routes": 64,
+      "workgroups": 131072
+    }
+  ],
+  "new_compile": false,
+  "resources_from_actual_saved_ISA_and_metadata": [
+    {
+      "SGPR": 54,
+      "VGPR": 102,
+      "code_bytes": 10168,
+      "compiler_occupancy": 12,
+      "dynamic_shared_bytes": 128,
+      "lane": "baseline",
+      "metadata_sha256": "d0065315e71b6a7a94071c857e41c19a8113ed3f24d3fe976fd661e1cb6e11b1",
+      "private_segment_bytes": 0,
+      "spills": 0,
+      "static_group_segment_bytes": 0
+    },
+    {
+      "SGPR": 52,
+      "VGPR": 102,
+      "code_bytes": 10168,
+      "compiler_occupancy": 12,
+      "dynamic_shared_bytes": 128,
+      "lane": "transposed",
+      "metadata_sha256": "30076cf9761ebcc69e8b04beecac3409d7fbb8da269b7fca56a3771827dd5cef",
+      "private_segment_bytes": 0,
+      "spills": 0,
+      "static_group_segment_bytes": 0
+    }
+  ],
+  "review_script_sha256": "84024bd03e2c4ac13ca414cc1d3431e26d11f22392792b463d8ec17d2e6c2172",
+  "root_author_all_six_IRs_equal_after_directory_only_normalization": true,
+  "root_saved_files": 29,
+  "root_saved_inventory_exact": true,
+  "root_seven_tests_source_and_saved_PASS_reviewed": true,
+  "root_source_commit": "1d594cf6162534d757b3919765b952d3c889b7fe",
+  "saved_source_and_artifacts_unchanged": true,
+  "schema": "GLM53_FP8_ROUTE_TRANSPOSE_INDEPENDENT_SAVED_REVIEW_V1",
+  "source_pins": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-fp8-blockn-offline.py": "a5586f557335cdc7a867dbde9444f210b8eeede81f59a5d7e92e1dad2c8d02b1",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-fp8-route-transpose-contract.py": "44b231a2ffa5382d8f6280acb9883d28a5da7febe7ab5248e7a90c23a06c4ae2",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-fp8-route-transpose-offline.py": "acfdaaf083f6e485fe993711f0b317682318f3b595a53071fe1bae79c5ca5a9f",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/test-audit-fp8-route-transpose-offline.py": "ee54a8b9eea9ece04d1c255ed1c69f3d2e554e10f5d6d9b175f5f4337d6ff717",
+    "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+    "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6",
+    "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f"
+  },
+  "status": "PASS_SOURCE_COMPLETE_IR_SAVED_RESOURCES_NATIVE_UNTESTED",
+  "tests_reexecuted": false,
+  "whole_module_only_two_axis_integer_changes": true
+}

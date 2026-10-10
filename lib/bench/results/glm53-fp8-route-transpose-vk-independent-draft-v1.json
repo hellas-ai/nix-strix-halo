@@ -1,0 +1,119 @@
+{
+  "GPU_initialized": false,
+  "auditor": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/vk-audit-fp8-route-transpose-draft-v1.py",
+    "sha256": "28280ba56362150b29604f9723b0c09b018442f8f090eadf59c05aac983d11d9"
+  },
+  "compile_performed": false,
+  "dispatch": {
+    "actual_retained_native_launch_executed_by_CPU_controls": true,
+    "dynamic_LDS_source_pins": {
+      "backends/amd/compiler.py": "cc3802d4d64f406a2f3d666d50bba5208c97b5c3cd7a2b8126ed5149b7d44703",
+      "backends/amd/driver.c": "921ac82f0170b5405c131395b2900c6fdab84484da96c98cf1d688610007fc7c",
+      "runtime/jit.py": "38b8151fcceec1a0210a696775b7c64d7fac5e9b69eee2dda7e93c1e2a377509"
+    },
+    "fullN_metadata_shared_required": 128,
+    "host_receipts_scope": "JIT/capture-time submissions; not replay execution counts"
+  },
+  "findings": [],
+  "fleet_actions": false,
+  "guardian_byte_identical": true,
+  "guardian_sha256": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+  "helper_sha256": "fd71f836b3e495ffa38dc26f05215c716f745c04d2d5dd2149afc6ecc46d3079",
+  "kernel_changes": {
+    "BLOCK_N": 2,
+    "KG16_at_K4096": true,
+    "W4_S1": true,
+    "baseline": {
+      "N": 0,
+      "grid": "[N/2,routes]",
+      "route": 1
+    },
+    "candidate": {
+      "N": 1,
+      "grid": "[routes,N/2]",
+      "route": 0
+    },
+    "exact_literal_axes_only": true,
+    "gather_OFF_both_lanes": true,
+    "positional_arguments_unchanged": 16
+  },
+  "lifecycle": {
+    "UNSEALED_parent_refuses_before_lease_or_fleet": true,
+    "WNOWAIT_and_owned_cleanup_unchanged": true,
+    "actual_inherited_EX_guard_unchanged": true,
+    "private_output_freshness_symlink_sidecar_refusals_unchanged": true
+  },
+  "limitations": [
+    "CPU bridge uses mocked fleet/tensors/metadata and explicitly fake comparison rows; no native equality evidence.",
+    "Axes/grid/address correspondence assumes separate output storage; the numerical fixture uses separate outputs.",
+    "Source/IR equality does not prove hardware WG execution order, cache traffic, occupancy or gain.",
+    "No current-model quality, end-to-end performance, physical bandwidth/roofline or retained-PM4 replay qualification."
+  ],
+  "model_quality_pass": false,
+  "native_numerical_pass": false,
+  "new_freeze": false,
+  "numerical_implementation_changes": "Only reported BLOCK_N labels2/4\u21922/2; all95 identities/NaN payload/canary/negative/replay gates otherwise unchanged",
+  "origin_manifest_sha256": "e5847d6f71d858747a361aef90d31d93ff3c6e2f5b657d9787b2a4d3b35345a4",
+  "parent_sha256": "469ad8b922c85bd7dc7cb293a94477061f7c0f44ef5a4f35a0a9d3cbc94f4600",
+  "parent_whole_AST_deltas": [
+    "BUNDLE",
+    "HELPER_SHA",
+    "PLAN_SHA",
+    "FROZEN_FILES",
+    "verify_manifest"
+  ],
+  "performance_pass": false,
+  "preserved_scope_note": "Parent chat42 tests untrimmed content42 only; saved final audit must additionally inspect finish_reason stop if claiming that stronger condition.",
+  "roofline_pass": false,
+  "schema": "GLM53_FP8_ROUTE_TRANSPOSE_VK_DRAFT_REVIEW_V1",
+  "source_commit": "c0bddb3d",
+  "source_files": {
+    "docs/glm53-fp8-route-transpose-control.md": "d8cef728f3ec5848bbd481aada2c5a4d5b1ba6bdc69ae133bbdf83024a9e010b",
+    "lib/bench/fp8-route-transpose-wrapper/parent-arm.py": "469ad8b922c85bd7dc7cb293a94477061f7c0f44ef5a4f35a0a9d3cbc94f4600",
+    "lib/bench/fp8-route-transpose-wrapper/remote-guardian.py": "32872f826e66de80ab8aa8bb41e6c6e279f14861614b2c174dc81eabbfa46fb5",
+    "lib/bench/fp8-route-transpose-wrapper/source-reuse-audit.py": "47b4b8f29d6901dcb0e260c64528e65a18e89e4c8d079d5937fbced220bb1d8b",
+    "lib/bench/fp8-route-transpose-wrapper/test-parent-helper.py": "6bdfea21327e182cc9f96adbda3bfb71d839a0e8dbe36930f5043eb309d7cc90",
+    "lib/bench/glm53-fp8-route-transpose-graph.py": "fd71f836b3e495ffa38dc26f05215c716f745c04d2d5dd2149afc6ecc46d3079",
+    "lib/bench/results/glm53-fp8-route-transpose-draft-qualification.json": "0f0c5b4bf6ffccf182241f85b1ac9393c7fa5bd9161991e71bcdb4ed1d89f74b",
+    "lib/bench/results/glm53-fp8-route-transpose-draft-source.json": "42d13fafea09778289705dc7490e9d29bbd81e04269607ab521f7c9c7b23c7fd",
+    "lib/bench/test-glm53-fp8-route-transpose-graph.py": "15d8c078af22cf24685081e44db6640f092ab9265dc0a3e4d017b2474fde7428"
+  },
+  "source_only": true,
+  "source_reuse_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/fp8-route-transpose-vk-source-reuse-v1.json",
+    "sha256": "42d13fafea09778289705dc7490e9d29bbd81e04269607ab521f7c9c7b23c7fd",
+    "unchanged_boundaries": 21
+  },
+  "status": "PASS_SOURCE_ONLY_DRAFT_REVIEW_NATIVE_UNTESTED",
+  "test_total": 20,
+  "tests": [
+    {
+      "path": "lib/bench/test-glm53-fp8-route-transpose-graph.py",
+      "sha256": "15d8c078af22cf24685081e44db6640f092ab9265dc0a3e4d017b2474fde7428",
+      "status": "PASS",
+      "test_log_sha256": "b581a5d3c299826a29767cd01020ecb728fccbb68bebe382d71d6255bcda39fc",
+      "tests": 16
+    },
+    {
+      "path": "lib/bench/fp8-route-transpose-wrapper/test-parent-helper.py",
+      "sha256": "6bdfea21327e182cc9f96adbda3bfb71d839a0e8dbe36930f5043eb309d7cc90",
+      "status": "PASS",
+      "test_log_sha256": "094349d57badb630b3312e745ea2a6409a8c17e8a00ae92e12e29b9f217ee888",
+      "tests": 4
+    }
+  ],
+  "timing": {
+    "AA_pairs_per_group": 4,
+    "captured_timing_groups": 16,
+    "dispatch_gate_before_timing": true,
+    "empty_samples_per_group": 4,
+    "empty_subtracted": false,
+    "native95_gate_before_timing": true,
+    "native_helper_sha256": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "per_replay_event_read_before_reuse": true,
+    "raw_AB_BA_pairs_per_group": 16,
+    "unchanged_graph_helper_sha256": "4f9ce22647155faa8f71f610a3c142b3cd6a3e5aaa0d61afff902769eb8a47bf",
+    "zero_one_four_controls_preserved": true
+  }
+}

@@ -144,3 +144,33 @@ and journal inputs were mocked; no GPU scoring or numerical qualification
 is supplied. The root launcher pins these protocol source hashes directly
 alongside the three independent/frozen preconditions before its inherited
 exclusive-lock execution of the fresh v3 attempt.
+
+The completed v3 attempt is **INVALID_SERIAL_CONTROL** and did not restore
+healthy production. All21 initial server fields and all16 node configuration,
+mapping, flag and source frames pass. Four NORMAL warm score responses and
+their reset are saved; the first measured request disconnects. There are no
+measured rows, ordinary-ID seal, closing reset, complete trace cohort or
+numerical assessment. The [root final audit](results/serial-control-v3-root-final-audit.json)
+and [independent saved audit](results/serial-control-v3-vk-independent-final-audit.json)
+pin the same441 files,60 local owner/cleanup pairs and24 remote query/cleanup
+certificates, all reporting zero descendants. The
+[independent root binding](results/serial-control-v3-vk-root-bound-final-audit.json)
+preserves both original audits and checks the identical complete inventory.
+
+Both snapshots show four active units, stable boots and unchanged benign
+drop-ins, with the experimental99 drop-in absent. Readiness, independent
+chat and final strict idle fail; active systemd units therefore do not supply
+the missing health evidence. The
+[historical source diagnosis](results/serial-control-v3-source-diagnosis-v1.json)
+was written before the later journal investigation and retains its original
+unassigned-cause status. Later bounded, redacted journal diagnostics observe
+the geometry observer's `COW source lacks a tracked cache donation` assertion
+at installed `complete:310` on all four original candidate schedulers, before
+the intentional restore. Partial trace counts and tail projections do not
+establish a valid complete trace cohort. This observer failure supplies no
+model-state corruption, numerical-quality or performance conclusion.
+
+Production recovery is a separate root-owned run with synchronized restart,
+exact untrimmed42/stop, independent chat and strict idle checks. Its result
+must be audited separately; the immutable failed control is never promoted
+by later recovery or by source-only observer tests.

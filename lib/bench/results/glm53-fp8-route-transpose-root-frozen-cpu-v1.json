@@ -1,0 +1,75 @@
+{
+  "CPU_runner_sha256": "99eec8a45d7009e67f9e886dcf437ed1a632c3bbf2d5c038ea1f9bfe70e47bcb",
+  "GPU_initialized": false,
+  "helper_sha256": "fd71f836b3e495ffa38dc26f05215c716f745c04d2d5dd2149afc6ecc46d3079",
+  "interpreter": {
+    "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+  },
+  "live_actions": false,
+  "manifest_sha256": "b954155bd0d77764614c968b5d1a0c8ffc1206544d39a10baf0a09370da61e3f",
+  "native_bit_pass": false,
+  "parent_sha256": "82703f4fc8cd541f39b740bdbddbf5576a303f72209f664d0e3f0e6473c45803",
+  "performance_gain_claim": false,
+  "plan_sha256": "f863cc36f212535f7df95370e0e23263c3aae2509e4f6ef470bf97c5bf57d3af",
+  "real_torch_triton_imports_forbidden": true,
+  "relocation_scope": "Only three prepare-only asset Path globals on the imported frozen CPU test helper; helper and test source bytes unchanged.",
+  "source_script_sha256": "835f36cd19100a117bf9893d8208001b3fd16b5d6737eaef05e39dbe28b5a7d9",
+  "status": "PASS_52_ACTUAL_FROZEN_CPU_TESTS_NATIVE_UNTESTED",
+  "suites": {
+    "test-graph.py": {
+      "returncode": 0,
+      "source_sha256": "04fe538e429940d03d844ee0ead69f11cfa2c817e7fdd93e9fb666c233ca9d7d",
+      "status": "PASS",
+      "stderr_sha256": "23b5559a0c3b6e52902627752dbc357e330c83aad503b981b786cfdd21dbf8a9",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 11
+    },
+    "test-native.py": {
+      "returncode": 0,
+      "source_sha256": "0da8a5315b87e0db209393a685a1713045f5b78870ff653933a72c3a3c1efcaf",
+      "status": "PASS",
+      "stderr_sha256": "1ccb020fbb10f826d3eb990cffd3d87ab98c1178638cd1974958a5716affb0d2",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 7
+    },
+    "test-parent-guardian.py": {
+      "returncode": 0,
+      "source_sha256": "2693e74fb07673e79d50da1aa4029841b0f710579d545788e4516d7625d509de",
+      "status": "PASS",
+      "stderr_sha256": "0e3b43034b55696b945e27b6dbbf281a7bc8cde4f62963521220e41a78ae0266",
+      "stdout_sha256": "947ab099c8f7e4db7c2a4039ba0aa7f74b8a8cabb9f3724919a13e8ef4ae9cb5",
+      "tests": 18
+    },
+    "test-transpose.py": {
+      "returncode": 0,
+      "source_sha256": "15d8c078af22cf24685081e44db6640f092ab9265dc0a3e4d017b2474fde7428",
+      "status": "PASS",
+      "stderr_sha256": "75d6935f7f6532b8148e7f233ce718b06a5455c6693ca2001505781a0f81dd6c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 16
+    }
+  },
+  "tests": 52,
+  "transpose_CPU_asset_relocation": {
+    "CONTRACT": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-graph-fixture-v1/transpose-contract.py",
+      "sha256": "44b231a2ffa5382d8f6280acb9883d28a5da7febe7ab5248e7a90c23a06c4ae2"
+    },
+    "FEASIBILITY": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-graph-fixture-v1/transpose-feasibility.json",
+      "sha256": "848f8e2f3b6121d8cefbdfe00adb42f331c4e6b89d997630af5a395382141342"
+    },
+    "TRANSPOSED": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-graph-fixture-v1/transposed.py",
+      "sha256": "a42ebc3543404d6c5f240791722bf474da3d3762d999dbba2e1e068ae2ed9258"
+    }
+  },
+  "unsealed_bridge": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-graph-fixture-v1/test-parent-helper.py",
+    "reviewed_tests": 4,
+    "run_in_frozen_52": false,
+    "scope": "Preserved review source; its repository layout contracts are not claimed as flat sealed tests.",
+    "sha256": "6bdfea21327e182cc9f96adbda3bfb71d839a0e8dbe36930f5043eb309d7cc90"
+  }
+}
