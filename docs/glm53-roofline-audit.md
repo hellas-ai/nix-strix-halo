@@ -71,12 +71,20 @@ byte-identical. It has not been staged or model-qualified; occurrence of the
 metadata defect in the saved model run remains unproven. Kernel arithmetic,
 production selection and numerical thresholds remain unchanged.
 
+The next matched metadata control has CPU-complete
+[grid OFF](../lib/bench/results/glm53-nsr2-cache-depth-grid-off-nix-build-actual.json)
+and [grid ON](../lib/bench/results/glm53-nsr2-cache-depth-grid-on-nix-build-actual.json)
+packages, both with admission correction and cache-depth collection support.
+These build receipts establish source/installed CPU closure only; model
+qualification remains pending. The existing NSR2 guide owns the procedure.
+
 Consolidation uses these three guides and the existing Nix build, staging and
 bridge entrypoints. Two duplicate adaptive-session scripts have been retired
 after their active test was redirected to the exact preserved source; frozen
-receipts and imported historical sources remain available. Preparation removes
-22 launch flags with no consumers in the candidate's pinned source, recording
-their former values in the bundle. Fabric QoS remains enabled.
+receipts and imported historical sources remain available. Fresh proven
+admission variants remove the fixed unsupported launch flags and record their
+former values. The completed logger-OFF control removed 22; logger-ON retains
+the source-proven diagnostic flag and removes 21. Fabric QoS remains enabled.
 
 Keep one current operational procedure per lane. Extend the existing build
 and run entrypoints, store bulky evidence outside Git, and retire superseded
@@ -116,9 +124,14 @@ Use [the evidence manifest](../lib/bench/results/glm53-roofline-evidence-2026-10
 Reproduce from the root of the repository, using the root of the archived `glm53-campaign` evidence:
 
 ```sh
-python3 lib/bench/glm53-roofline-evidence.py --campaign-root /path/to/glm53-campaign
-python3 lib/bench/glm53-roofline-c1-audit.py --campaign-root /path/to/glm53-campaign
-python3 lib/bench/glm53-roofline-batch-audit.py --campaign-root /path/to/glm53-campaign
+audit_out="$(mktemp -d /tmp/glm53-roofline-audit.XXXXXX)"
+python3 lib/bench/glm53-roofline-evidence.py --campaign-root /path/to/glm53-campaign --output-dir "$audit_out/provenance"
+python3 lib/bench/glm53-roofline-c1-audit.py --campaign-root /path/to/glm53-campaign --output "$audit_out/c1.json"
+python3 lib/bench/glm53-roofline-batch-audit.py --campaign-root /path/to/glm53-campaign --output "$audit_out/batch.json"
 ```
 
-The C1 and batch scripts accept `--output /tmp/result.json`; the provenance script accepts `--output-dir /tmp/provenance`. Default output is the committed result files. The scripts fail on missing or mismatched evidence rather than quietly treating a new checkpoint/source version as this recorded audit.
+These commands write fresh outputs instead of the scripts' default committed
+result paths. The batch audit still reads the pinned committed C1 ledger; it
+does not consume the newly generated `c1.json`. The scripts fail on missing or
+mismatched evidence rather than treating a new checkpoint/source version as
+this recorded audit.
