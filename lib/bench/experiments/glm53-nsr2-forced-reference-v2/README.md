@@ -18,6 +18,30 @@ These are launcher/source defaults, not a new readback of running processes or m
 
 `NEXTN` explicitly selects native MTP through `EAGLEWorkerV2`. External DFlash2/DSpark are separate. None is enabled by production or this plain bridge.
 
+## Isolated mHC prefill control
+
+The existing builder now accepts `mhcPrefill = true`, default false. It adds
+only patch0017 to the same NSR2+0061+admission+0016 package; patch0019 and the
+single-part shortcut are omitted. The 0017 hunk header was corrected so forward
+and reverse application have zero offsets, without changing applied arithmetic.
+
+The [actual package build](../../results/glm53-nsr2-mhc-prefill-nix-build-actual-v1.json)
+and [actual launcher build](../../results/glm53-nsr2-mhc-prefill-launcher-build-actual-v1.json)
+passed their CPU/source gates. Seven Python sources change, two modules are
+added, fourteen stale bytecode files are removed, and all five native libraries
+retain their original bytes. The mHC flag defaults OFF. Its eligible path uses
+three BF16 parts for contiguous inputs with more than 32 rows; changed reduction
+and projection arithmetic still requires numerical qualification.
+
+The existing launcher, stage, preparer and prefill parent own this control.
+Fresh `--mhc-prefill 0`/`1` preparation binds fixed tiles `32,32,64,4`, with MoE
+WMMA held at 1. Both choices use one common package and stage. The
+[source and actual stage receipt](../../results/glm53-nsr2-mhc-prefill-source-and-stage-actual-v1.json)
+verifies 41 file pins on every host, unchanged production identities and all
+16 owned child cleanups. The stage did not activate the candidate. Actual
+invocation, model quality and performance remain pending; these results do
+not establish recovery of the historical 505.67 tok/s result.
+
 ## Current shared-reference WMMA control
 
 Both lanes use the same built/staged NSR2+0061+admission+0016 package and

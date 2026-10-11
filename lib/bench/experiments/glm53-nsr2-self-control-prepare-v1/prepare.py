@@ -142,6 +142,42 @@ def moe_wmma_binding(runtime, proof):
     return selected
 
 
+def mhc_prefill_binding(runtime, proof):
+    selected = proof.get('mhc_prefill')
+    check(runtime.get('mhc_prefill') == selected, 'MHC_PREFILL_VARIANT_NOT_BOUND')
+    if selected is not None:
+        profile = read(REFERENCE / 'profile.json')
+        expected = {'enabled': True, **{name: profile['mhc_prefill'][name] for name in
+            ('source','baseline_source_sha256','patched_source_sha256','patch_sha256')}}
+        check(selected == expected and selected['enabled'] is True
+            and proof.get('schema') == 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1'
+            and proof.get('status') == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+            and proof.get('candidate_runtime') == runtime['runtime']
+            and proof.get('baseline_runtime') == profile['baseline_runtime'], 'MHC_PREFILL_VARIANT_NOT_BOUND')
+    return selected
+
+
+def mhc_prefill_preparation(runtime, stage, flag):
+    """Fresh flag selection; fixed0017 tiles, immutable completed stage plan."""
+    check(flag is None or (type(flag) is str and flag in ('0','1')), 'MHC_PREFILL_RUNTIME_FLAG')
+    if flag is None:
+        return None
+    check(type(stage) is dict and stage.get('bindings',{}).get('runtime') == runtime['runtime']
+        and stage.get('kda_observer') is None, 'MHC_PREFILL_PREPARATION_RUNTIME_CHANGED')
+    proof = pinned(runtime['construction_correspondence'])
+    check(mhc_prefill_binding(runtime,proof) is not None, 'MHC_PREFILL_VARIANT_NOT_BOUND')
+    marker = stage.get('mhc_prefill')
+    if marker is not None:
+        check(type(marker) is dict and set(marker) == {'runtime_flag','tiles'}
+            and type(marker['runtime_flag']) is str and marker['runtime_flag'] in ('0','1')
+            and marker['tiles'] == '32,32,64,4', 'MHC_PREFILL_RUNTIME_FLAG_OR_TILES')
+        check(marker['runtime_flag'] == flag, 'MHC_PREFILL_PREPARATION_CONFLICT')
+    return {'schema':'GLM53_NSR2_MHC_PREFILL_PREPARATION_SELECTION_V1','runtime_flag':flag,
+        'tiles':'32,32,64,4','runtime':runtime['runtime'],
+        'construction_correspondence':dict(runtime['construction_correspondence']),
+        'stage_plan_sha256':sha(PLAN)}
+
+
 def sources():
     adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
     check(sha(REFERENCE / 'bridge-rebinding.py') ==
@@ -152,11 +188,28 @@ def sources():
     runtime = pinned(binding['runtime_build_receipt'])
     launcher = pinned(binding['launcher_build_receipt'])
     observer = stage.get('kda_observer') is not None
-    check(observer or (runtime['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1'
-          and runtime['status'] == 'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE'
-          and type(runtime['actual_tool_exit']) is int and runtime['actual_tool_exit'] == 0
-          and runtime['runtime'] == binding['runtime']
-          and runtime['production_baseline'] == plan['production_baseline']), 'RUNTIME_BUILD_NOT_ACTUAL_PASS')
+    if not observer and runtime.get('schema') == 'GLM53_NSR2_MHC_PREFILL_ROOT_BUILD_ACTUAL_V1':
+        proof_ref = runtime['construction_correspondence']
+        proof = pinned(proof_ref)
+        check(type(runtime['runtime']) is str and runtime['runtime'] == binding['runtime']
+            and runtime['status'] == 'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE'
+            and type(runtime['actual_tool_exit']) is int and runtime['actual_tool_exit'] == 0
+            and proof_ref == {'path':str(Path(binding['runtime'])/'share/nsr2-forced-reference/correspondence.json'),
+                'sha256':'83a0f18aa0451525b34d66848df58615c62976c6a0b78fbd59a474fd0fa4631c'}
+            and proof['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1'
+            and proof['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+            and proof['candidate_runtime'] == binding['runtime']
+            and proof['baseline_runtime'] == plan['production_baseline']
+                == '/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20'
+            and runtime.get('mhc_prefill') == proof.get('mhc_prefill')
+            and type(proof.get('mhc_prefill')) is dict and proof['mhc_prefill'].get('enabled') is True,
+            'RUNTIME_BUILD_NOT_ACTUAL_PASS')
+    else:
+        check(observer or (runtime['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1'
+              and runtime['status'] == 'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE'
+              and type(runtime['actual_tool_exit']) is int and runtime['actual_tool_exit'] == 0
+              and runtime['runtime'] == binding['runtime']
+              and runtime['production_baseline'] == plan['production_baseline']), 'RUNTIME_BUILD_NOT_ACTUAL_PASS')
     check(launcher['schema'] == 'GLM53_NSR2_DIAGNOSTIC_LAUNCHER_ROOT_BUILD_ACTUAL_V1'
           and launcher['status'] == 'PASS_CPU_NIX_LAUNCHER_BUILD_AND_SOURCE_GATE'
           and type(launcher['actual_tool_exit']) is int and launcher['actual_tool_exit'] == 0
@@ -164,7 +217,7 @@ def sources():
           and launcher['runtime_build_receipt'] == binding['runtime_build_receipt'], 'LAUNCHER_BUILD_NOT_ACTUAL_PASS')
     reader = load(LAUNCH / 'launcher-source.py', 'nsr2_prepare_launcher_source')
     check(sha(LAUNCH / 'launcher-source.py') ==
-          '5cb415c9adedc7d60ca6796ab92485d39fc5f78c8620195cdcafe075fd895e89', 'LAUNCHER_GATE_CHANGED')
+          '68b3392c8ea496d1c5cff9ebb380615c7b0728c4db569285d8b2d6b0da4c3aa5', 'LAUNCHER_GATE_CHANGED')
     evidence = reader.qualify(Path(binding['runtime']), Path(binding['launcher']), stage)
     stored = pinned(launcher['launcher_source'])
     check(stored['file_pins'] == evidence['file_pins'] and stored['status'] == evidence['status'],
@@ -182,6 +235,7 @@ def sources():
     checkpoint = checkpoint_binding(policy, proof)
     diagnostic = cache_depth_binding(policy, proof)
     wmma = moe_wmma_binding(policy, proof)
+    mhc = mhc_prefill_binding(policy, proof)
     pins = dict(evidence['file_pins'])
     pins[launcher['launcher_source']['path']] = launcher['launcher_source']['sha256']
     if observer:
@@ -194,7 +248,8 @@ def sources():
         check(pins == exact, 'WRONG_OBSERVER_STAGE_PIN_UNION')
     else:
         check(len(pins) == 36 + int(admission is not None) + int(checkpoint is not None)
-              + 3 * int(diagnostic is not None) + 3 * int(wmma is not None), 'WRONG_STAGE_PIN_COUNT')
+              + 3 * int(diagnostic is not None) + 3 * int(wmma is not None)
+              + int(mhc is not None), 'WRONG_STAGE_PIN_COUNT')
     return adapter, plan, stage, pins, runtime
 
 
@@ -219,10 +274,11 @@ def moe_wmma_preparation(runtime, stage, flag):
             'stage_plan_sha256': sha(PLAN)}
 
 
-def launch_environment(expected, runtime, stage=None, *, moe_wmma=None, quality_envelope=None):
+def launch_environment(expected, runtime, stage=None, *, moe_wmma=None, quality_envelope=None, mhc_prefill=None):
     check(quality_envelope is None or (type(quality_envelope) is str
           and quality_envelope == 'current-nsr2'), 'QUALITY_ENVELOPE_SELECTION')
     selection = moe_wmma_preparation(runtime, stage, moe_wmma)
+    mhc_selection = mhc_prefill_preparation(runtime, stage, mhc_prefill)
     if stage is not None and stage.get('kda_observer') is not None:
         reader = load(LAUNCH / 'launcher-source.py', 'nsr2_prepare_policy_chain')
         _, runtime, _ = observer_build(runtime, stage, reader)
@@ -232,6 +288,7 @@ def launch_environment(expected, runtime, stage=None, *, moe_wmma=None, quality_
     checkpoint_binding(runtime, proof)
     diagnostic = cache_depth_binding(runtime, proof)
     wmma = moe_wmma_binding(runtime, proof)
+    mhc = mhc_prefill_binding(runtime, proof)
     result = dict(expected)
     if quality_envelope is not None:
         adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_envelope_source')
@@ -249,6 +306,17 @@ def launch_environment(expected, runtime, stage=None, *, moe_wmma=None, quality_
         result['SGLANG_GLM53_MOE_WMMA'] = marker['runtime_flag']
     else:
         check('moe_wmma' not in (stage or {}), 'MOE_WMMA_VARIANT_NOT_BOUND')
+    if mhc is not None:
+        marker = ({'runtime_flag':mhc_selection['runtime_flag'],'tiles':mhc_selection['tiles']}
+                  if mhc_selection is not None else (stage or {}).get('mhc_prefill',
+                    {'runtime_flag':'0','tiles':'32,32,64,4'}))
+        check(type(marker) is dict and set(marker) == {'runtime_flag','tiles'}
+            and type(marker['runtime_flag']) is str and marker['runtime_flag'] in ('0','1')
+            and marker['tiles'] == '32,32,64,4', 'MHC_PREFILL_RUNTIME_FLAG_OR_TILES')
+        result['SGLANG_GLM53_MHC_PREFILL'] = marker['runtime_flag']
+        result['SGLANG_GLM53_MHC_TILES'] = marker['tiles']
+    else:
+        check('mhc_prefill' not in (stage or {}), 'MHC_PREFILL_VARIANT_NOT_BOUND')
     if admission is None:
         return result, {}
     profile = read(REFERENCE / 'profile.json')
@@ -264,7 +332,8 @@ def launch_environment(expected, runtime, stage=None, *, moe_wmma=None, quality_
     check(UNSUPPORTED_NSR2_ENV <= expected.keys(), 'UNSUPPORTED_ENV_SET_CHANGED')
     unsupported = UNSUPPORTED_NSR2_ENV - ({'SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'}
                                         if diagnostic is not None else set()) - \
-        ({'SGLANG_GLM53_MOE_WMMA'} if wmma is not None else set())
+        ({'SGLANG_GLM53_MOE_WMMA'} if wmma is not None else set()) - \
+        ({'SGLANG_GLM53_MHC_PREFILL'} if mhc is not None else set())
     removed = {name: result.pop(name) for name in sorted(unsupported)}
     return result, removed
 
@@ -284,11 +353,15 @@ def stage_receipt(path, digest, stage, pins):
                       'files': {name: True for name in pins}, 'GPU_or_RDMA_initialization': False,
                       'serving_mutations': False}, 'STAGE_HASH_READBACK_CHANGED')
     saved = read(path.parent / 'source-plan.json')
-    stage_sources = {sha(HERE / 'stage.py')}
+    # Retain the authenticated historical wrapper for completed old stages;
+    # its bytes/hash are not reclassified as the changed current source.
+    stage_sources = {sha(HERE / 'stage.py'),
+        '98e6ebd515501f701e475531d86e8db4e8c4a6a75defa84764b3e8080fee123a'}
     if stage.get('kda_observer') is not None:
-        direct_source = '09e4cfdecea4706bf458d98110e9b80a6ee950caf6106a16ac824e1fed5fbee3'
+        direct_source = 'e47c58752242148025d0bbb4eadbef405fe9ea018672b46f5e45d7a99ef4f7d4'
         check(sha(LAUNCH / 'stage.py') == direct_source, 'STAGE_SOURCE_BINDING_CHANGED')
-        stage_sources.add(direct_source)
+        stage_sources.update({direct_source,
+            '09e4cfdecea4706bf458d98110e9b80a6ee950caf6106a16ac824e1fed5fbee3'})
     check(saved['source_sha256'] in stage_sources and saved['binding_plan_sha256'] == sha(PLAN)
           and saved['file_pins'] == pins and saved['runtime'] == stage['bindings']['runtime']
           and saved['copy_store_path'] == stage['bindings']['launcher'], 'STAGE_SOURCE_BINDING_CHANGED')
@@ -328,13 +401,15 @@ def rebinding_source():
 
 
 def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None,
-            ordinary_prefix_reference=None, ordinary_prefix_reference_sha256=None):
+            ordinary_prefix_reference=None, ordinary_prefix_reference_sha256=None, mhc_prefill=None):
     check((ordinary_prefix_reference is None) == (ordinary_prefix_reference_sha256 is None),
           'SHARED_REFERENCE_ALL_OR_NONE')
     check(quality_envelope is None or (type(quality_envelope) is str
           and quality_envelope == 'current-nsr2'), 'QUALITY_ENVELOPE_SELECTION')
     check(moe_wmma is None or (type(moe_wmma) is str and moe_wmma in ('0', '1')),
           'MOE_WMMA_RUNTIME_FLAG')
+    check(mhc_prefill is None or (type(mhc_prefill) is str and mhc_prefill in ('0','1')),
+          'MHC_PREFILL_RUNTIME_FLAG')
     adapter, plan, stage, pins, runtime = sources()
     reference = None
     if ordinary_prefix_reference is not None:
@@ -343,6 +418,7 @@ def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None,
         shared = adapter.shared_reference(reference)
     envelope = adapter.quality_envelope_selection(plan, quality_envelope)
     selection = moe_wmma_preparation(runtime, stage, moe_wmma)
+    mhc_selection = mhc_prefill_preparation(runtime, stage, mhc_prefill)
     receipt = stage_receipt(stage_path, stage_sha, stage, pins)
     check(not os.path.lexists(BUNDLE) and not os.path.lexists(BINDING), 'FRESH_NAMESPACE_REQUIRED')
     old = Path(plan['historical_bundle']); manifest = read(old / 'bundle.json')
@@ -359,6 +435,8 @@ def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None,
     plan['status'] = 'ROOT_PREPARED_NOT_LIVE_ACTUAL_BUILD_AND_STAGE_BOUND'
     if selection is not None:
         plan['moe_wmma_preparation'] = selection
+    if mhc_selection is not None:
+        plan['mhc_prefill_preparation'] = mhc_selection
     if envelope is not None:
         plan['quality_envelope'] = envelope
         plan['configuration'].update(control_geometry='Current NSR2 131072/.75/chunk1024/cadence0; live qualification pending.',
@@ -381,7 +459,7 @@ def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None,
     arm.write_text(arm.read_text().replace(needle, 'G=' + str(BUNDLE / 'guards')))
     expected = read(old / 'expected-env.json')
     expected['plain'], removed_environment = launch_environment(expected['plain'], runtime, stage,
-        moe_wmma=moe_wmma, quality_envelope=quality_envelope)
+        moe_wmma=moe_wmma, quality_envelope=quality_envelope, mhc_prefill=mhc_prefill)
     expected['plain'].update(GLM_RUNTIME=plan['bindings']['runtime'],
                              GLM_SERVE_BIN=plan['bindings']['launcher'] + '/bin/glm53-serve')
     if observer:
@@ -394,6 +472,9 @@ def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None,
     manifest['experimental_changes'].update(runtime=manifest['runtime'], serve=manifest['serve'])
     if selection is not None:
         manifest['experimental_changes']['SGLANG_GLM53_MOE_WMMA'] = selection['runtime_flag']
+    if mhc_selection is not None:
+        manifest['experimental_changes'].update(SGLANG_GLM53_MHC_PREFILL=mhc_selection['runtime_flag'],
+                                              SGLANG_GLM53_MHC_TILES=mhc_selection['tiles'])
     if envelope is not None:
         manifest['experimental_changes']['quality_envelope'] = envelope
     if reference is not None:
@@ -455,6 +536,8 @@ def main():
     parser.add_argument('--bundle-name', help='Fresh nsr2- bundle and matched output names')
     parser.add_argument('--moe-wmma', choices=('0', '1'),
                         help='Fresh preparation flag; requires the exact0016 package proof, default OFF')
+    parser.add_argument('--mhc-prefill', choices=('0','1'),
+                        help='Fresh0017 flag with fixed32,32,64,4 tiles; exact same-package proof required, default OFF')
     parser.add_argument('--quality-envelope', choices=('current-nsr2',),
                         help='Fresh current-production envelope; default retains historical controls')
     parser.add_argument('--ordinary-prefix-reference', type=Path,
@@ -473,7 +556,7 @@ def main():
     if args.prepare:
         value = prepare(args.stage_receipt, args.stage_receipt_sha256, moe_wmma=args.moe_wmma,
                         quality_envelope=args.quality_envelope, ordinary_prefix_reference=args.ordinary_prefix_reference,
-                        ordinary_prefix_reference_sha256=args.ordinary_prefix_reference_sha256)
+                        ordinary_prefix_reference_sha256=args.ordinary_prefix_reference_sha256, mhc_prefill=args.mhc_prefill)
     else:
         adapter, plan, stage, pins, runtime = sources()
         value = {'status': 'SOURCE_ONLY_ACTUAL_BUILDS_BOUND_STAGE_PENDING',
@@ -485,6 +568,9 @@ def main():
         selection = moe_wmma_preparation(runtime, stage, args.moe_wmma)
         if selection is not None:
             value['moe_wmma_preparation'] = selection
+        mhc_selection = mhc_prefill_preparation(runtime, stage, args.mhc_prefill)
+        if mhc_selection is not None:
+            value['mhc_prefill_preparation'] = mhc_selection
         envelope = adapter.quality_envelope_selection(plan, args.quality_envelope)
         if envelope is not None:
             value['quality_envelope'] = envelope

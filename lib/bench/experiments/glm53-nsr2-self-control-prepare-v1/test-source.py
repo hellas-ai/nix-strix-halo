@@ -128,8 +128,8 @@ def wmma_flag_preparation(module):
                          if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
     old_defs, new_defs = defs(before), defs(after)
     changed = {name for name in old_defs if old_defs[name] != new_defs[name]}
-    assert changed == {'launch_environment', 'prepare', 'main'}
-    assert set(new_defs) - set(old_defs) == {'moe_wmma_preparation'}
+    assert changed == {'sources','launch_environment','prepare','main','stage_receipt'}
+    assert set(new_defs) - set(old_defs) == {'moe_wmma_preparation','mhc_prefill_binding','mhc_prefill_preparation'}
     path = module.G / 'codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-stage-plan-v2.json'
     raw = module.G / 'runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json'
     plan_pin = '4cd069a3329e5df3dbbe59b818ef1f21210b3856bfbc85b4fdf1346acdea8b37'
@@ -267,10 +267,10 @@ def current_envelope_preparation(module):
     exec(compile(source,original.__file__,'exec'),original.__dict__)
     defs=lambda s:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(s).body if isinstance(n,ast.FunctionDef)}
     old_defs,new_defs=defs(source),defs((HERE/'prepare.py').read_text())
-    assert set(old_defs)==set(new_defs)
+    assert set(new_defs)-set(old_defs)=={'mhc_prefill_binding','mhc_prefill_preparation'}
     changed={name for name in old_defs if old_defs[name]!=new_defs[name]}
-    assert changed=={'sources','launch_environment','prepare','main'}
-    assert old_defs['stage_receipt']==new_defs['stage_receipt']
+    assert changed=={'sources','launch_environment','prepare','main','stage_receipt'}
+    # Focused mHC controls compare every closure predicate outside the explicit stage-source allowlist.
     path=module.G/'codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-stage-plan-v2.json'
     raw=module.G/'runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json'
     stage_pin='4cd069a3329e5df3dbbe59b818ef1f21210b3856bfbc85b4fdf1346acdea8b37'
@@ -330,7 +330,7 @@ def current_envelope_preparation(module):
             'actual_scheduler_env_body_exercised':True,'actual_CLI_source_plan_selection':True,
             'invalid_constructor_refused_before_sources_or_writes':True,
             'unchanged_functions':sorted(set(old_defs)-changed),'changed_functions':sorted(changed),
-            'completed_stage_receipt_function_AST_unchanged':True,
+            'completed_stage_closure_predicates_AST_unchanged_outside_source_allowlist':True,
             'private_bundle_preparation_and_live_actions':False,'local_git_source_reads':1}
 
 
@@ -349,8 +349,8 @@ def shared_reference_preparation(module):
     defs=lambda text:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(text).body
                      if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
     before,after=defs(baseline),defs(actual)
-    assert set(before)==set(after)
-    assert {n for n in before if before[n]!=after[n]}=={'prepare','main'}
+    assert set(after)-set(before)=={'mhc_prefill_binding','mhc_prefill_preparation'}
+    assert {n for n in before if before[n]!=after[n]}=={'sources','launch_environment','prepare','main','stage_receipt'}
     stage_path=module.G/'codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-stage-plan-v2.json'
     stage_result=module.G/'runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json'
     stage_pin='d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d'
@@ -400,15 +400,172 @@ def shared_reference_preparation(module):
         assert json.loads(stream.getvalue())['ordinary_prefix_reference']=={'path':str(reference),'sha256':reference_pin}
         assert before_stage==(stage_path.read_bytes(),stage_result.read_bytes())
     return {'actual_closed_reference':{'path':str(reference),'sha256':reference_pin},
-        'default_stdout_exact_against_immutable131d7820':True,'stage_receipt_and_other_functions_AST_exact':True,
+        'default_stdout_exact_against_immutable131d7820':True,'stage_closure_predicates_AST_unchanged_outside_source_allowlist_and_other_functions_exact':True,
         'all_or_none_wrong_hash_and_missing_current_envelope_refuse_before_bundle_write':True,
         'actual_closed_stage_proof_unchanged_for_both_flags':True,
         'actual_constructor_prefix_and_optional_CLI_exercised':True,'campaign_bundle_generation':False,
         'network_native_lease_model_actions':0}
 
 
+def mhc_prefill_preparation_controls(module):
+    """Actual package pins, synthetic stage binding only; no bundle/stage claim."""
+    import io
+    import subprocess
+    from contextlib import redirect_stdout
+    relative=str((HERE/'prepare.py').relative_to(HERE.parents[3]))
+    source=subprocess.check_output(['git','show','bd3e191ee7e839fa2b0cec80db9bc7d04c7b0cb0:'+relative],cwd=HERE.parents[3])
+    assert hashlib.sha256(source).hexdigest()=='633060b994d546921d6d3c830a71182af3bc8b6058368eca409d6a73809bdfcc'
+    original=ModuleType('immutable_pre_mhc_preparation');original.__file__=str(HERE/'prepare.py')
+    exec(compile(source,original.__file__,'exec'),original.__dict__)
+    definitions=lambda raw:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef)}
+    before,after=definitions(source),definitions((HERE/'prepare.py').read_bytes())
+    assert set(after)-set(before)=={'mhc_prefill_binding','mhc_prefill_preparation'}
+    assert {n for n in before if before[n]!=after[n]}=={'sources','launch_environment','prepare','main','stage_receipt'}
+    assert before['rebinding_source']==after['rebinding_source']
+    def without_stage_source_allowlist(raw):
+        node=deepcopy(next(n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name=='stage_receipt'))
+        node.body=[n for n in node.body if not (isinstance(n,ast.Assign) and
+            any(isinstance(target,ast.Name) and target.id=='stage_sources' for target in n.targets))
+            and not (isinstance(n,ast.If) and ast.unparse(n.test)=="stage.get('kda_observer') is not None")]
+        return ast.dump(node,include_attributes=False)
+    assert without_stage_source_allowlist(source)==without_stage_source_allowlist((HERE/'prepare.py').read_bytes())
+    runtime_path=Path('/nix/store/8j7hmswnk40m27lgc05cx4n92ffr6yz6-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-mhc-prefill-0.5.20')
+    proof_path=runtime_path/'share/nsr2-forced-reference/correspondence.json'
+    assert module.sha(proof_path)=='83a0f18aa0451525b34d66848df58615c62976c6a0b78fbd59a474fd0fa4631c'
+    proof=module.read(proof_path)
+    runtime={'runtime':str(runtime_path),'construction_correspondence':{'path':str(proof_path),'sha256':module.sha(proof_path)},
+             **{name:proof[name] for name in ('admission_fix','moe_wmma','mhc_prefill')}}
+    stage={'bindings':{'runtime':str(runtime_path)}}
+    stage_bytes=json.dumps(stage,sort_keys=True)
+    expected={name:'1' for name in module.UNSUPPORTED_NSR2_ENV};expected['GLM_CONTEXT_LENGTH']='131072'
+    off,removed=module.launch_environment(expected,runtime,stage)
+    assert off['SGLANG_GLM53_MHC_PREFILL']=='0' and off['SGLANG_GLM53_MHC_TILES']=='32,32,64,4'
+    assert off['SGLANG_GLM53_MOE_WMMA']=='0'
+    assert set(removed)==module.UNSUPPORTED_NSR2_ENV-{'SGLANG_GLM53_MOE_WMMA','SGLANG_GLM53_MHC_PREFILL'}
+    for flag in ('0','1'):
+        selected=module.mhc_prefill_preparation(runtime,stage,flag)
+        actual,_=module.launch_environment(dict(expected,SGLANG_GLM53_MHC_TILES='ambient-wrong'),runtime,stage,
+            moe_wmma='1',mhc_prefill=flag)
+        assert selected['runtime_flag']==flag and selected['tiles']=='32,32,64,4'
+        assert actual['SGLANG_GLM53_MHC_PREFILL']==flag and actual['SGLANG_GLM53_MHC_TILES']=='32,32,64,4'
+        assert actual['SGLANG_GLM53_MOE_WMMA']=='1' and json.dumps(stage,sort_keys=True)==stage_bytes
+        legacy=dict(stage,mhc_prefill={'runtime_flag':flag,'tiles':'32,32,64,4'})
+        assert module.launch_environment(expected,runtime,legacy)[0]['SGLANG_GLM53_MHC_PREFILL']==flag
+    for bad in (True,False,0,1,'','true','2',[],{}):
+        refused(lambda:module.mhc_prefill_preparation(runtime,stage,bad),'MHC_PREFILL_RUNTIME_FLAG')
+        with patch.object(module,'sources',side_effect=AssertionError('SOURCES_BEFORE_VALIDATION')):
+            refused(lambda:module.prepare(None,None,mhc_prefill=bad),'MHC_PREFILL_RUNTIME_FLAG')
+    for marker in ({'runtime_flag':'1','tiles':'wrong'},{'runtime_flag':1,'tiles':'32,32,64,4'},
+                   {'runtime_flag':'1','tiles':'32,32,64,4','extra':True}):
+        refused(lambda:module.launch_environment(expected,runtime,dict(stage,mhc_prefill=marker)),
+                'MHC_PREFILL_RUNTIME_FLAG_OR_TILES')
+    wrong=deepcopy(runtime);wrong['mhc_prefill']['patch_sha256']='0'*64
+    refused(lambda:module.mhc_prefill_preparation(wrong,stage,'1'),'MHC_PREFILL_VARIANT_NOT_BOUND')
+    refused(lambda:module.mhc_prefill_preparation(runtime,dict(stage,bindings={'runtime':'/wrong'}),'1'),
+            'MHC_PREFILL_PREPARATION_RUNTIME_CHANGED')
+    refused(lambda:module.mhc_prefill_preparation(runtime,dict(stage,mhc_prefill={'runtime_flag':'0','tiles':'32,32,64,4'}),'1'),
+            'MHC_PREFILL_PREPARATION_CONFLICT')
+    # Compare marker-free and existing0016 policies to the immutable original.
+    for path in ('/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20',
+                 '/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20'):
+        row=module.read(Path(path)/'share/nsr2-forced-reference/correspondence.json')
+        old_runtime={'runtime':path,'construction_correspondence':{'path':str(Path(path)/'share/nsr2-forced-reference/correspondence.json'),
+            'sha256':module.sha(Path(path)/'share/nsr2-forced-reference/correspondence.json')},
+            **{name:row[name] for name in ('admission_fix','moe_wmma') if name in row}}
+        assert module.launch_environment(expected,old_runtime)==original.launch_environment(expected,old_runtime)
+        refused(lambda:module.mhc_prefill_preparation(old_runtime,{'bindings':{'runtime':path}},'1'),
+                'MHC_PREFILL_VARIANT_NOT_BOUND')
+    # Source-only CLI: real proof selection, no synthetic completed-stage PASS.
+    adapter=module.load(module.REFERENCE/'bridge-rebinding.py','mhc_prepare_current_adapter_CPU')
+    plan=adapter.contract()
+    cli_stage=dict(stage,bindings=dict(stage['bindings'],launcher='/CPU-unbuilt-launcher',stage_receipt=None))
+    forbidden=lambda *a,**k:(_ for _ in ()).throw(AssertionError('BUNDLE_STAGE_CHILD_LEASE_NETWORK_FORBIDDEN'))
+    for flag in ('0','1'):
+        with patch.object(module,'sources',return_value=(adapter,deepcopy(plan),cli_stage,{},runtime)), \
+             patch.object(Path,'mkdir',forbidden),patch.object(module.shutil,'copyfile',forbidden), \
+             patch.object(sys,'argv',['prepare.py','--mhc-prefill',flag]),redirect_stdout(stream:=io.StringIO()):
+            module.main()
+        assert json.loads(stream.getvalue())['mhc_prefill_preparation']==module.mhc_prefill_preparation(runtime,stage,flag)
+    # Exercise the actual sources()/stage.plan() entry bodies against real
+    # completed package and launcher packets, never synthetic successful ones.
+    root=HERE.parents[1]/'results'
+    runtime_receipt=root/'glm53-nsr2-mhc-prefill-nix-build-actual-v1.json'
+    launcher_receipt=root/'glm53-nsr2-mhc-prefill-launcher-build-actual-v1.json'
+    runtime_pin='9a8f25ef1a0a7a9afca935e89f60e11d9e67062a477e861da2362026044f08e9'
+    launcher_pin='e492c2e02c05c3b9d4d093effb86144a29aab0712f9aaf875765b58365a75152'
+    assert module.sha(runtime_receipt)==runtime_pin and module.sha(launcher_receipt)==launcher_pin
+    runtime_actual=module.read(runtime_receipt);launcher_actual=module.read(launcher_receipt)
+    stage_plan=module.G/'codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-stage-plan-v2.json'
+    assert module.sha(stage_plan)=='791e97a85b03c3ef2401905cc2b18f37fcfabe21abf2309fd0aa4d77ae78572c'
+    bound=module.read(stage_plan)
+    assert bound['bindings']['runtime_build_receipt']=={'path':str(runtime_receipt),'sha256':runtime_pin}
+    assert bound['bindings']['launcher_build_receipt']=={'path':str(launcher_receipt),'sha256':launcher_pin}
+    assert bound['bindings']['runtime']==str(runtime_path) and bound['bindings']['launcher']==launcher_actual['launcher']
+    assert bound['bindings']['stage_receipt'] is None and 'mhc_prefill' not in bound
+    stage_wrapper=module.load(HERE/'stage.py','mhc_actual_stage_wrapper_CPU')
+    stage_controller=stage_wrapper.controller()
+    owned=stage_controller.controller()
+    old_read=module.read;stage_read=owned.read
+    with patch.object(module,'PLAN',stage_plan), \
+         patch.object(stage_controller,'CONTRACT',stage_plan), \
+         patch.object(stage_controller,'LABEL','codex-nsr2-mhc-prefill-CPU-receipt-boundary-only'), \
+         patch.object(owned,'G',Path('/CPU-no-campaign-or-live-operations')):
+        actual_adapter,actual_plan,actual_stage,pins,actual_runtime=module.sources()
+        actual_stage_plan=stage_controller.plan(owned,require_frozen=True)
+        assert actual_runtime==runtime_actual and actual_stage['bindings']==bound['bindings']
+        assert len(pins)==41 and actual_stage_plan['file_pins']==pins
+        assert actual_stage_plan['runtime_build_receipt_sha256']==runtime_pin
+        assert actual_stage_plan['launcher_build_receipt_sha256']==launcher_pin
+        assert actual_stage_plan['whole_root_outer_bound_seconds']==1000
+        assert actual_stage_plan['lease_or_child_opened'] is False
+        for mutation in ('schema','runtime_type','exit_bool','status','baseline','proof_pin'):
+            wrong_runtime=deepcopy(runtime_actual);wrong_proof=deepcopy(proof)
+            if mutation=='schema':wrong_runtime['schema']='WRONG_BUILD_SCHEMA'
+            if mutation=='runtime_type':wrong_runtime['runtime']=True
+            if mutation=='exit_bool':wrong_runtime['actual_tool_exit']=False
+            if mutation=='status':wrong_runtime['status']='WRONG_BUILD_STATUS'
+            if mutation=='baseline':wrong_proof['baseline_runtime']='/wrong-baseline'
+            if mutation=='proof_pin':wrong_runtime['construction_correspondence']['sha256']='0'*64
+            def modified_read(path):
+                if Path(path)==runtime_receipt:return wrong_runtime
+                if Path(path)==proof_path:return wrong_proof
+                return old_read(path)
+            def modified_stage_read(path):
+                if Path(path)==runtime_receipt:return wrong_runtime
+                if Path(path)==proof_path:return wrong_proof
+                return stage_read(path)
+            with patch.object(module,'read',modified_read),patch.object(owned,'read',modified_stage_read):
+                for check_boundary in (module.sources,lambda:stage_controller.plan(owned,require_frozen=True)):
+                    try:check_boundary()
+                    except (AssertionError,ValueError):pass
+                    else:raise AssertionError('WRONG_ACTUAL_RECEIPT_BOUNDARY_ACCEPTED_'+mutation)
+    # Pin historical source provenance explicitly; newer current bytes are
+    # never reported as the old completed-stage controller or wrapper.
+    old_stage=subprocess.check_output(['git','show','bd3e191ee7e839fa2b0cec80db9bc7d04c7b0cb0:'+str(
+        (module.LAUNCH/'stage.py').relative_to(HERE.parents[3]))],cwd=HERE.parents[3])
+    old_wrapper=subprocess.check_output(['git','show','bd3e191ee7e839fa2b0cec80db9bc7d04c7b0cb0:'+str(
+        (HERE/'stage.py').relative_to(HERE.parents[3]))],cwd=HERE.parents[3])
+    assert hashlib.sha256(old_stage).hexdigest()=='09e4cfdecea4706bf458d98110e9b80a6ee950caf6106a16ac824e1fed5fbee3'
+    assert hashlib.sha256(old_wrapper).hexdigest()=='98e6ebd515501f701e475531d86e8db4e8c4a6a75defa84764b3e8080fee123a'
+    old_stage_defs=definitions(old_stage);new_stage_defs=definitions((module.LAUNCH/'stage.py').read_bytes())
+    assert old_stage_defs.keys()==new_stage_defs.keys()
+    assert all(old_stage_defs[name]==new_stage_defs[name] for name in old_stage_defs if name!='plan')
+    # Existing real closed observer stage remains qualified only in its marked
+    # scope after the controller metadata update.
+    observer_stage_receipt(module)
+    return dict(actual_package_proof_sha256=module.sha(proof_path),synthetic_stage_binding_not_qualified=True,
+        marker_free_and_existing_WMMA_defaults_equal_immutable_bd3=True,
+        explicit_flags_same_package_fixed_tiles_and_unchanged_stage=True,
+        wrong_option_proof_runtime_marker_tiles_and_uninstalled_option_refused=True,
+        real_actual_sources_and_stage_plan_41pins_same_receipt_paths_checked=True,
+        wrong_actual_schema_type_exit_status_baseline_and_proof_refused=True,
+        stage_controller_and_owned_bodies_unchanged_except_plan_metadata=True,
+        historical_stage_receipt_full_predicates_preserved=True,bundle_generation_or_live_actions=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--mhc-prefill-only',action='store_true')
     parser.add_argument('--wmma-flag-only', action='store_true')
     parser.add_argument('--quality-envelope-only', action='store_true')
     parser.add_argument('--shared-reference-only', action='store_true')
@@ -419,7 +576,7 @@ def main():
     import urllib.request
     def forbidden(*args, **kwargs):
         raise AssertionError('CHILD_LEASE_NETWORK_OR_PREPARATION_FORBIDDEN')
-    if args.wmma_flag_only or args.quality_envelope_only or args.shared_reference_only:
+    if args.mhc_prefill_only or args.wmma_flag_only or args.quality_envelope_only or args.shared_reference_only:
         # Source-only git retrieval is explicitly scoped; all campaign child,
         # write, network and lease operations below remain prohibited.
         original_popen = subprocess.Popen
@@ -429,8 +586,15 @@ def main():
         with patch.object(subprocess, 'Popen', source_popen), patch.object(fcntl, 'flock', forbidden), \
              patch.object(urllib.request, 'urlopen', forbidden), patch.object(module.shutil, 'copyfile', forbidden), \
              patch.object(Path, 'mkdir', forbidden):
-            result = (shared_reference_preparation(module) if args.shared_reference_only else
+            result = (mhc_prefill_preparation_controls(module) if args.mhc_prefill_only else
+                      shared_reference_preparation(module) if args.shared_reference_only else
                       current_envelope_preparation(module) if args.quality_envelope_only else wmma_flag_preparation(module))
+        if args.mhc_prefill_only:
+            value=dict(schema='GLM53_NSR2_MHC_PREFILL_PREPARATION_SOURCE_CPU_V1',status='PASS_SOURCE_CPU_ONLY',
+                source_sha256={name:module.sha(HERE/name) for name in ('prepare.py','test-source.py')},checks=result,
+                private_fixture_generation_performed=False,quality_or_performance_qualification=False)
+            with args.out.open('x') as stream:json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+            print(json.dumps({'status':value['status'],'sha256':module.sha(args.out)}));return
         if args.shared_reference_only:
             value={'schema':'GLM53_NSR2_SHARED_ORDINARY_REFERENCE_PREPARATION_CPU_V1',
                 'status':'PASS_CLOSED_REFERENCE_SELECTION_AND_PRE_WRITE_REFUSALS_CPU_ONLY',

@@ -34,6 +34,8 @@ RUNTIME = SERVE = STAGE = STAGE_SHA = LABEL = None
 SEMANTIC_NONCE = None
 # Explicit0/1 selects the same reviewed0016 overlay; None keeps plain NSR2.
 MOE_WMMA = None
+# Explicit0/1 requires the same reviewed0016+0017 package with MOE_WMMA1.
+MHC_PREFILL = None
 # A single native first-output distribution; no additional prompt rendering.
 NATIVE_FIRST_OUTPUT = False
 FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None
@@ -87,12 +89,21 @@ def effective_nonce():
 def plan():
     nonce = effective_nonce()  # Invalid explicit input refuses before source/lock/HTTP work.
     need(MOE_WMMA is None or (type(MOE_WMMA) is str and MOE_WMMA in ('0','1')), 'INVALID_MOE_WMMA_FLAG')
+    need(MHC_PREFILL is None or (type(MHC_PREFILL) is str and MHC_PREFILL in ('0','1')), 'INVALID_MHC_PREFILL_FLAG')
+    need(MHC_PREFILL is None or MOE_WMMA == '1', 'MHC_PREFILL_REQUIRES_MOE_WMMA1')
     value = json.loads((HERE/'source-plan.json').read_bytes())
+    if MHC_PREFILL is None:
+        value.pop('optional_mhc_prefill', None)
     for path, pin in value['source_pins'].items():
         need(sha(path) == pin, 'SOURCE_PIN')
     bindings = {k: globals()[k] for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')}
     if MOE_WMMA is not None:
         bindings['MOE_WMMA'] = MOE_WMMA
+    if MHC_PREFILL is not None:
+        bindings['MHC_PREFILL'] = MHC_PREFILL
+        value['eligibility'] = dict(value['eligibility'], no_model_flags_changed=False)
+        value['optional_moe_wmma'] = dict(value['optional_moe_wmma'],
+            scope='Same optional0016+0017 NSR2 package with fixed MOE_WMMA1; mHC OFF/ON source selection only, model numerics and invocation unqualified.')
     diagnostic = first_output_plan()
     if diagnostic is not None:
         value = dict(value, native_first_output=diagnostic)
@@ -130,6 +141,20 @@ def wmma_scope(runtime, serve, stage_path):
         ('srt/layers/sampler.py','srt/model_executor/model_runner.py','srt/sampling/sampling_batch_info.py')}
     if proof.get('admission_fix') is not None:
         changed.add(site+'sglang/srt/managers/scheduler.py')
+    mhc = None
+    if MHC_PREFILL is not None:
+        mhc = plan()['optional_mhc_prefill']
+        source = mhc['source_proof']
+        need(MOE_WMMA == '1' and proof.get('mhc_prefill') == source and source['enabled'] is True,
+             'MHC_PREFILL_SOURCE_PROOF')
+        changed.add(site+source['source'])
+        removed = {str(Path(name).parent/'__pycache__'/(Path(name).stem+suffix))
+                   for name in changed for suffix in ('.cpython-313.opt-1.pyc','.cpython-313.pyc')}
+        need(set(proof['removed_stale_hook_bytecode']) == removed and
+             all(not (runtime/name).exists() for name in removed), 'MHC_PREFILL_STALE_BYTECODE')
+        need(sha(Path(NSR2)/site/source['source']) == source['baseline_source_sha256']
+             and sha(runtime/site/source['source']) == source['patched_source_sha256'], 'MHC_PREFILL_SOURCE_PIN')
+        need(proof['library_bytes_identical'] == mhc['library_bytes_identical'], 'MHC_PREFILL_FIVE_LIBRARY_CLOSURE')
     need(set(proof['changed_python_files']) == changed and set(proof['added_python_files']) ==
          {site+'sglang/srt/sampling/glm53_forced_decode_reference.py',site+'sglang/kernels/ops/moe/glm53_moe_wmma.py'},
          'MOE_WMMA_OTHER_SOURCE_CHANGES')
@@ -138,7 +163,13 @@ def wmma_scope(runtime, serve, stage_path):
          and cpu['runtime'] == str(runtime) and cpu['baseline'] == NSR2
          and cpu['correspondence'] == proof and cpu['GPU_initialization_selection_sync_forbidden'] is True
          and cpu['moe_wmma']['status'] == 'PASS_ACTUAL_SOURCE_DISPATCH_CPU_STUBS_ONLY', 'MOE_WMMA_INSTALLED_CPU')
+    if mhc is not None:
+        need(cpu.get('mhc_prefill') == mhc['installed_cpu'] and all(
+            cpu['source_sha256'].get(k) == pin for k,pin in mhc['installed_cpu_source_sha256'].items()),
+            'MHC_PREFILL_INSTALLED_CPU')
     required = {str(runtime/site/n):pin for n,pin in expected['patched_sources_sha256'].items()}
+    if mhc is not None:
+        required[str(runtime/site/mhc['source_proof']['source'])] = mhc['source_proof']['patched_source_sha256']
     required.update({str(p):sha(p) for p in (proof_path,cpu_path,serve/'bin/glm53-serve')})
     stage = json.loads(stage_path.read_bytes())
     source = json.loads((stage_path.parent/'source-plan.json').read_bytes())
@@ -167,8 +198,12 @@ def wmma_scope(runtime, serve, stage_path):
          'MOE_WMMA_LAUNCHER_REBASE')
     for name,pin in proof['library_bytes_identical'].items():
         need(sha(Path(NSR2)/name) == sha(runtime/name) == pin, 'MOE_WMMA_LIBRARY_CHANGED')
-    return dict(source_proof=expected, same_package_runtime=str(runtime), flag=MOE_WMMA,
-                native_dispatch_numerics_or_performance_qualified=False)
+    result = dict(source_proof=expected, same_package_runtime=str(runtime), flag=MOE_WMMA,
+                  native_dispatch_numerics_or_performance_qualified=False)
+    if mhc is not None:
+        result['mhc_prefill'] = dict(source_proof=mhc['source_proof'], flag=MHC_PREFILL,
+                                     tiles=mhc['tiles'], native_invocation_observed=False)
+    return result
 
 
 def instrumentation(enabled=False):

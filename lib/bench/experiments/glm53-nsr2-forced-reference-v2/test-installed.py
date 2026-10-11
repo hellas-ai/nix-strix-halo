@@ -127,6 +127,98 @@ def qualify_moe_wmma(runtime, profile):
         no_Torch_Triton_or_native_module_import=True, native_or_numerical_qualification=False)
 
 
+def qualify_mhc_prefill(runtime, profile):
+    """Actual0017 dispatch body only; tensor operations are CPU shape stubs."""
+    selected = profile['mhc_prefill']
+    raw = (Path(runtime) / 'lib/python3.13/site-packages' / selected['source']).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == selected['patched_source_sha256']
+    tree = ast.parse(raw)
+    calls = []
+    class Tensor:
+        def __init__(self, shape, dtype='bf16', contiguous=True):
+            self.shape, self.dtype, self.contiguous = tuple(shape), dtype, contiguous
+        def is_contiguous(self): return self.contiguous
+        def reshape(self, *shape): return Tensor(shape, self.dtype)
+        view = reshape
+        def float(self): return Tensor(self.shape, 'fp32')
+        def to(self, dtype): return Tensor(self.shape, dtype)
+        def square(self): return self
+        def unsqueeze(self, dim): return Tensor(self.shape[:dim] + (1,) + self.shape[dim:], self.dtype)
+        def mean(self, dim, keepdim=False):
+            dim %= len(self.shape)
+            return Tensor(self.shape[:dim] + ((1,) if keepdim else ()) + self.shape[dim+1:], self.dtype)
+        def sum(self, dim): return self.mean(dim)
+        def __add__(self, other): return self
+        def __mul__(self, other):
+            return Tensor(tuple(max(a,b) for a,b in zip(self.shape, other.shape)), self.dtype)
+    def projection(label):
+        def apply(residual, fn, eps):
+            calls.append(label); return Tensor((residual.shape[0], fn.shape[0]), 'fp32')
+        return apply
+    def linear(x, fn):
+        calls.append('baseline_linear'); return Tensor((x.shape[0], fn.shape[0]), 'fp32')
+    def sinkhorn(mixes, scale, base, n, repeat, eps):
+        calls.append('sinkhorn')
+        rows = mixes.shape[1]
+        return Tensor((1,rows,n),'fp32'), Tensor((1,rows,n),'fp32'), Tensor((1,rows,n,n),'fp32')
+    def combine(residual, pre, n, dtype):
+        calls.append('prefill_combine')
+        assert residual.shape[1] == 16384 and pre.shape == (residual.shape[0],4) and n == 4
+        return Tensor((residual.shape[0],4096),dtype)
+    scope = dict(torch=SimpleNamespace(bfloat16='bf16',float32='fp32',rsqrt=lambda x:x,
+        nn=SimpleNamespace(functional=SimpleNamespace(linear=linear))),
+        _mhc_project_hip=projection('existing_small'), _mhc_project_prefill_hip=projection('prefill_project'),
+        _hc_split_sinkhorn_triton=sinkhorn, hc_combine=combine)
+    def actual_method(source_tree, name):
+        node = copy.deepcopy(next(n for n in source_tree.body if isinstance(n,ast.FunctionDef) and n.name == name))
+        node.decorator_list = []; node.returns = None
+        for arg in (*node.args.posonlyargs,*node.args.args,*node.args.kwonlyargs): arg.annotation = None
+        exec(compile(ast.fix_missing_locations(ast.Module([node],type_ignores=[])),name,'exec'),scope)
+        return scope[name]
+    actual_method(tree,'_glm53_mhc_prefill_enabled')
+    invoke = actual_method(tree,'_mhc_pre_hip')
+    def run(rows=1024, residual=None, fn=None):
+        calls.clear()
+        output = invoke(residual if residual is not None else Tensor((rows,4,4096)),
+            fn if fn is not None else Tensor((24,16384),'fp32'),None,None,1e-6,1e-6,1e-6,2.0,20)
+        return [(t.shape,t.dtype) for t in output], list(calls)
+    # Run the exact pre0017 dispatcher under the same stubs to attest OFF
+    # behavior, including the existing <=32-row optimization and fallback.
+    baseline_raw = (Path(profile['baseline_runtime']) / 'lib/python3.13/site-packages' / selected['source']).read_bytes()
+    assert hashlib.sha256(baseline_raw).hexdigest() == selected['baseline_source_sha256']
+    baseline_invoke = actual_method(ast.parse(baseline_raw),'_mhc_pre_hip')
+    scope['_mhc_pre_hip'] = invoke
+    with patch.dict(os.environ, {}, clear=True):
+        assert not scope['_glm53_mhc_prefill_enabled']()
+        for rows in (0,1,3,16,32,33,1024):
+            candidate = run(rows)
+            active = invoke; invoke = baseline_invoke
+            baseline = run(rows); invoke = active
+            assert candidate == baseline
+        os.environ['SGLANG_GLM53_MHC_PREFILL'] = '0'
+        assert run()[1] == ['baseline_linear','sinkhorn']
+        os.environ['SGLANG_GLM53_MHC_PREFILL'] = '1'
+        for rows in (33,128,1024):
+            output, events = run(rows)
+            assert events == ['prefill_project','sinkhorn','prefill_combine']
+            assert output == [((rows,4,1),'fp32'),((rows,4,4),'fp32'),((rows,4096),'bf16')]
+        for rows in (1,3,16,32):
+            assert run(rows)[1] == ['existing_small','sinkhorn']
+        invalid = [dict(residual=Tensor((1024,3,4096))),dict(residual=Tensor((1024,4,2048))),
+            dict(residual=Tensor((1024,4,4096),'fp32')),dict(residual=Tensor((1024,4,4096),contiguous=False)),
+            dict(fn=Tensor((24,8192),'fp32')),dict(fn=Tensor((20,16384),'fp32')),
+            dict(fn=Tensor((24,16384),'bf16')),dict(fn=Tensor((24,16384),'fp32',False))]
+        for changes in invalid:
+            assert run(**changes)[1] == ['baseline_linear','sinkhorn']
+        for flag in ('0','true','2','-1',''):
+            os.environ['SGLANG_GLM53_MHC_PREFILL'] = flag
+            assert not scope['_glm53_mhc_prefill_enabled']() and run()[1] == ['baseline_linear','sinkhorn']
+    return dict(status='PASS_ACTUAL_SOURCE_DISPATCH_CPU_STUBS_ONLY',default_disabled=True,
+        default_dispatch_matches_actual_NSR2=True,eligible_rows=[33,128,1024],small_rows_unchanged=[1,3,16,32],
+        negative_geometry_dtype_contiguity_controls=len(invalid),negative_flag_controls=5,
+        no_Torch_Triton_or_native_module_import=True,native_or_numerical_qualification=False)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--runtime', type=Path, required=True)
@@ -147,6 +239,8 @@ def main():
     p.add_argument('--cache-depth-test', type=Path)
     p.add_argument('--moe-wmma', action='store_true')
     p.add_argument('--moe-wmma-patch', type=Path)
+    p.add_argument('--mhc-prefill', action='store_true')
+    p.add_argument('--mhc-prefill-patch', type=Path)
     p.add_argument('--out', type=Path, required=True)
     a = p.parse_args()
     audit = load(a.auditor, 'installed_nsr2_source_correspondence')
@@ -158,6 +252,7 @@ def main():
     audit.checkpoint_inputs(profile, a.checkpoint_grid_fix, a.checkpoint_grid_patch)
     audit.diagnostic_inputs(profile, a.cache_depth_diagnostic, a.cache_depth_patch)
     audit.wmma_inputs(profile, a.moe_wmma, a.moe_wmma_patch)
+    audit.mhc_inputs(profile, a.mhc_prefill, a.mhc_prefill_patch)
     if a.admission_fix:
         audit.check(a.admission_test is not None and audit.digest(a.admission_test.read_bytes()) ==
                     profile['admission_fix']['cpu_test_sha256'], 'ADMISSION_CPU_TEST_CHANGED_OR_MISSING')
@@ -176,10 +271,12 @@ def main():
     else:
         audit.check(a.cache_depth_test is None, 'DIAGNOSTIC_CPU_SOURCE_WITH_OPTION_OFF')
     correspondence = audit.correspondence(a.baseline, a.runtime, profile, a.admission_fix, a.checkpoint_grid_fix,
-                                         a.cache_depth_diagnostic, a.moe_wmma)
+                                         a.cache_depth_diagnostic, a.moe_wmma, a.mhc_prefill)
     source = a.runtime / audit.SITE / 'sglang'
     if a.moe_wmma:
         wmma_result = qualify_moe_wmma(a.runtime, profile)
+    if a.mhc_prefill:
+        mhc_result = qualify_mhc_prefill(a.runtime, profile)
     # Probe the real wrapper's module resolution without initializing the model.
     spec = importlib.machinery.PathFinder.find_spec('sglang', sys.path)
     audit.check(spec is not None and spec.origin == str(source / '__init__.py'),
@@ -248,7 +345,7 @@ def main():
     # Reverse installed bytes, not a guessed baseline generated by a mock.
     with tempfile.TemporaryDirectory(prefix='nsr2-installed-reverse-CPU-') as tmp:
         root = Path(tmp)
-        for name in (*audit.changed_sources(a.admission_fix, a.checkpoint_grid_fix, a.cache_depth_diagnostic, a.moe_wmma),
+        for name in (*audit.changed_sources(a.admission_fix, a.checkpoint_grid_fix, a.cache_depth_diagnostic, a.moe_wmma, a.mhc_prefill),
                      *audit.added_sources(a.cache_depth_diagnostic, a.moe_wmma)):
             dest = root / audit.SITE / name
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -261,9 +358,11 @@ def main():
             audit.exact_diagnostic_patch(root, a.cache_depth_patch, profile, reverse=True)
         if a.moe_wmma:
             audit.exact_wmma_patch(root, a.moe_wmma_patch, profile, reverse=True)
+        if a.mhc_prefill:
+            audit.exact_mhc_patch(root, a.mhc_prefill_patch, profile, reverse=True)
         audit.exact_patch(root, a.patch, reverse=True)
         assert all(not (root / audit.SITE / name).exists() for name in audit.added_sources(a.cache_depth_diagnostic, a.moe_wmma))
-        for name in audit.changed_sources(a.admission_fix, a.checkpoint_grid_fix, a.cache_depth_diagnostic, a.moe_wmma):
+        for name in audit.changed_sources(a.admission_fix, a.checkpoint_grid_fix, a.cache_depth_diagnostic, a.moe_wmma, a.mhc_prefill):
             assert (root / audit.SITE / name).read_bytes() == (a.baseline / audit.SITE / name).read_bytes()
     value = dict(schema='GLM53_NSR2_FORCED_REFERENCE_INSTALLED_CPU_V1',
         status='PASS_INSTALLED_ACTUAL_METHOD_AND_EXACT_NSR2_SOURCE_CPU',
@@ -306,6 +405,10 @@ def main():
         value['moe_wmma'] = wmma_result
         value['groups'].append('actual installed0016 flag/alignment/gate-up/down dispatch with CPU-only tensor stubs')
         value['source_sha256']['moe_wmma_patch'] = audit.digest(a.moe_wmma_patch.read_bytes())
+    if a.mhc_prefill:
+        value['mhc_prefill'] = mhc_result
+        value['groups'].append('actual installed0017 flag/large-row/ineligible dispatch with CPU-only tensor stubs')
+        value['source_sha256']['mhc_prefill_patch'] = audit.digest(a.mhc_prefill_patch.read_bytes())
     with a.out.open('x') as stream:
         json.dump(value, stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write('\n')

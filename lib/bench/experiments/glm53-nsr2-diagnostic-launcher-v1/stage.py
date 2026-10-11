@@ -66,6 +66,21 @@ def plan(module, require_frozen=False):
         assert upstream['candidate_runtime'] == chain['proof_runtime'] == marker['immediate_base']
         assert upstream['baseline_runtime'] == value['production_baseline']
         assert upstream['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+    elif built.get('schema') == 'GLM53_NSR2_MHC_PREFILL_ROOT_BUILD_ACTUAL_V1':
+        assert built['status'] == 'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE'
+        assert type(built['actual_tool_exit']) is int and built['actual_tool_exit'] == 0
+        assert type(built['runtime']) is str and built['runtime'] == binding['runtime']
+        proof_ref = built['construction_correspondence']
+        assert proof_ref == {'path':str(Path(binding['runtime'])/'share/nsr2-forced-reference/correspondence.json'),
+            'sha256':'83a0f18aa0451525b34d66848df58615c62976c6a0b78fbd59a474fd0fa4631c'}
+        assert sha(proof_ref['path']) == proof_ref['sha256']
+        proof = module.read(proof_ref['path'])
+        assert proof['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1'
+        assert proof['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+        assert proof['candidate_runtime'] == binding['runtime']
+        assert proof['baseline_runtime'] == value['production_baseline'] == '/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20'
+        assert built['mhc_prefill'] == proof['mhc_prefill'] == reader.MHC_PREFILL_PROFILE
+        assert built['mhc_prefill']['enabled'] is True
     else:
         assert built['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1'
         assert built['status'] == 'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE'

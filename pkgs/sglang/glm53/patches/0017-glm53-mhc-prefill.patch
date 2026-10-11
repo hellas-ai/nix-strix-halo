@@ -95,7 +95,7 @@
  def _mhc_pre_hip(
      residual: torch.Tensor,
      fn: torch.Tensor,
-@@ -1899,6 +1981,22 @@
+@@ -1899,6 +1987,22 @@
          # Generic BLAS launches only two workgroups for this skinny projection.
          # Split its reduction to use the device; prefill retains the BLAS path.
          mixes = _mhc_project_hip(residual, fn, rms_eps)

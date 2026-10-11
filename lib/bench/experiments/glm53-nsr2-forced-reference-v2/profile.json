@@ -55,6 +55,19 @@
     ]
   },
   "historical_source_derivation_scope": "Original immutable nsr2 output, GLM0001..0015; no0061/0038. Native libraries are copied byte-identically, not rebuilt.",
+  "mhc_prefill": {
+    "baseline_source_sha256": "1c65bd324c0de4d868015317b84b1eb44339da3c1729f5b3aba86a55695a3ccf",
+    "default_enabled": false,
+    "original0017_patch_sha256": "30bad3e7df402e2c9756feead81ef9efe8a33d56bd4e2cbbeca78b279dbce7a4",
+    "patch_sha256": "c5d60ab00f591a2c5832a94dd15e9f2a96b796dc341b434f1d89ee3cc5ca211c",
+    "patched_source_sha256": "b5807aff08093ef60dfe22d60dfe2ea59ebd480ef1b4f671f2ed9b5b9e10b40e",
+    "scope": "Exact0017 default-off large-row mHC arithmetic candidate only; no0019 single-part or0036 small-row combine/norm overlay. Source/CPU dispatch checks do not establish native execution, numerical compatibility, model quality, performance or roofline.",
+    "source": "sglang/kernels/ops/layernorm/mhc.py",
+    "stale_bytecode": [
+      "lib/python3.13/site-packages/sglang/kernels/ops/layernorm/__pycache__/mhc.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/kernels/ops/layernorm/__pycache__/mhc.cpython-313.pyc"
+    ]
+  },
   "moe_wmma": {
     "baseline_sources_sha256": {
       "sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7",

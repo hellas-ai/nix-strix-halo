@@ -17,6 +17,8 @@ HISTORICAL_AUDITOR = '88cc102753f027c9b09bf7067474f8105af0cdd0b4b0c30edf26f00fc5
 HISTORICAL_COMMIT = 'e8bdcf335cefd8dfc954ef0dce43ae989fbf48b8'
 PRE_WMMA_COMMIT = '5ec77397fdfc95f1da718e5a6548c98126bebaa1'
 PRE_WMMA_AUDITOR_SHA256 = '12761e747836d87acdb5f9ac4cae6151468c7d27ebe8a26f1f42d9ddf75c3f67'
+PRE_MHC_COMMIT = 'bd3e191ee7e839fa2b0cec80db9bc7d04c7b0cb0'
+PRE_MHC_AUDITOR_SHA256 = '731371876e69ee80704e902601bc0fbcd159d95d5309696d0c67a038d7e10cbd'
 BASELINE_CANDIDATE = Path('/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20')
 
 def load(path, name):
@@ -117,9 +119,124 @@ def wmma_controls(out):
     print(json.dumps({'status':value['status'],'out':str(out)}))
 
 
+def mhc_controls(out):
+    """Pure source overlays and actual dispatch stubs; no runtime imports."""
+    m = load(HERE / 'package-source.py','nsr2_mhc_policy_CPU')
+    qualifier = load(HERE / 'test-installed.py','nsr2_mhc_actual_dispatch_CPU')
+    real = json.loads((HERE / 'profile.json').read_bytes())
+    base = Path(real['baseline_runtime'])
+    patches = HERE.parents[3] / 'pkgs/sglang/glm53/patches'
+    mhc_patch = patches / '0017-glm53-mhc-prefill.patch'
+    wmma_patch = patches / '0016-glm53-moe-wmma-prefill.patch'
+    admission_patch = patches / '0053-glm53-chunked-owned-row-admission.patch'
+    forced_patch = HERE.parent / 'glm53-nsr2-forced-reference-v1/assets/0061.patch'
+    m.mhc_inputs(real,True,mhc_patch)
+    for value in (None,0,1,'true'):
+        fails(lambda value=value:m.changed_sources(False,False,False,False,value))
+    fails(lambda:m.mhc_inputs(real,True,None))
+    fails(lambda:m.mhc_inputs(real,False,mhc_patch))
+    bad_profile = json.loads(json.dumps(real));bad_profile['mhc_prefill']['source'] = m.WMMA_SOURCES[0]
+    fails(lambda:m.mhc_inputs(bad_profile,True,mhc_patch))
+    for a in (False,True):
+        for c in (False,True):
+            for d in (False,True):
+                for w in (False,True):
+                    assert m.changed_sources(a,c,d,w,True) == (*m.changed_sources(a,c,d,w),m.MHC_SOURCE)
+    bindings = []
+    for wmma in (False,True):
+        for mhc in (False,True):
+            expr = 'import ' + str(HERE / 'default.nix') + ''' {
+                python3 = "/CPU/python"; patch = "/CPU/patch";
+                runCommand = name: attrs: script: { inherit name script;
+                    inherit (attrs.passthru) mhcPrefill newArithmeticOrRecompiledLibraries; };
+                moeWmma = ''' + str(wmma).lower() + '; mhcPrefill = ' + str(mhc).lower() + '; }'
+            row = json.loads(subprocess.check_output(['nix-instantiate','--eval','--strict','--json','--expr',expr]))
+            assert row['mhcPrefill'] is mhc and row['newArithmeticOrRecompiledLibraries'] is (wmma or mhc)
+            assert ('--mhc-prefill ' in row['script']) is mhc
+            assert row['name'] == 'sglang-rocm-gfx1151-nsr2-forced-reference' + \
+                ('-moe-wmma' if wmma else '') + ('-mhc-prefill' if mhc else '') + '-0.5.20'
+            bindings.append({k:row[k] for k in ('name','mhcPrefill','newArithmeticOrRecompiledLibraries')})
+    historical = subprocess.check_output(['git','show',PRE_MHC_COMMIT + ':' +
+        'lib/bench/experiments/glm53-nsr2-forced-reference-v2/package-source.py'],cwd=HERE)
+    assert m.digest(historical) == PRE_MHC_AUDITOR_SHA256
+    original_patch = subprocess.check_output(['git','show',PRE_MHC_COMMIT + ':' +
+        'pkgs/sglang/glm53/patches/0017-glm53-mhc-prefill.patch'],cwd=HERE)
+    assert m.digest(original_patch) == real['mhc_prefill']['original0017_patch_sha256']
+    assert mhc_patch.read_bytes() == original_patch.replace(b'@@ -1899,6 +1981,22 @@',b'@@ -1899,6 +1987,22 @@')
+    proofs = []; dispatch = None
+    with tempfile.TemporaryDirectory(prefix='nsr2-0017-source-CPU-') as tmp:
+        root = Path(tmp); prior = root / 'prior-policy.py';prior.write_bytes(historical)
+        old = load(prior,'nsr2_pre_mhc_policy_CPU')
+        default_proof = old.correspondence(base,BASELINE_CANDIDATE,real)
+        assert m.correspondence(base,BASELINE_CANDIDATE,real) == default_proof
+        common = Path('/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20')
+        assert m.correspondence(base,common,real,True,moe_wmma=True) == \
+            old.correspondence(base,common,real,True,moe_wmma=True)
+        for wmma in (False,True):
+            candidate = root / ('common-mhc' if wmma else 'mhc-only')
+            proof = m.construct(base,candidate,forced_patch,real,wmma,admission_patch if wmma else None,
+                moe_wmma=wmma,wmma_patch=wmma_patch if wmma else None,mhc_prefill=True,mhc_patch=mhc_patch)
+            assert len(proof['changed_python_files']) == (7 if wmma else 4)
+            assert len(proof['added_python_files']) == (2 if wmma else 1)
+            assert len(proof['removed_stale_hook_bytecode']) == (14 if wmma else 8)
+            assert proof['kernel_source_files_byte_identical'] == default_proof['kernel_source_files_byte_identical'] - (2 if wmma else 1)
+            assert proof['library_bytes_identical'] == default_proof['library_bytes_identical']
+            dispatch = qualifier.qualify_mhc_prefill(candidate,real)
+            fails(lambda:m.correspondence(base,candidate,real,wmma,moe_wmma=wmma))
+            selected = candidate/m.SITE/m.MHC_SOURCE;saved = selected.read_bytes();selected.write_bytes(saved+b'\n')
+            fails(lambda:m.correspondence(base,candidate,real,wmma,moe_wmma=wmma,mhc_prefill=True));selected.write_bytes(saved)
+            stale = candidate/real['mhc_prefill']['stale_bytecode'][0];stale.write_bytes(b'stale')
+            fails(lambda:m.correspondence(base,candidate,real,wmma,moe_wmma=wmma,mhc_prefill=True));stale.unlink()
+            unrelated = candidate/m.SITE/'sglang/kernels/ops/attention/fla/kda.py'
+            untouched = unrelated.read_bytes();unrelated.chmod(unrelated.stat().st_mode|0o200);unrelated.write_bytes(untouched+b'\n')
+            fails(lambda:m.correspondence(base,candidate,real,wmma,moe_wmma=wmma,mhc_prefill=True));unrelated.write_bytes(untouched)
+            bad = root/'wrong.patch';bad.write_bytes(mhc_patch.read_bytes()+b'\n')
+            fails(lambda:m.exact_mhc_patch(candidate,bad,real,reverse=True));bad.unlink()
+            reverse = root/('reverse-common' if wmma else 'reverse-mhc')
+            for name in (*m.changed_sources(wmma,moe_wmma=wmma,mhc_prefill=True),*m.added_sources(moe_wmma=wmma)):
+                path=reverse/m.SITE/name;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(candidate/m.SITE/name,path)
+            if wmma:
+                m.exact_admission_patch(reverse,admission_patch,real,reverse=True)
+                m.exact_wmma_patch(reverse,wmma_patch,real,reverse=True)
+            m.exact_mhc_patch(reverse,mhc_patch,real,reverse=True)
+            m.exact_patch(reverse,forced_patch,reverse=True)
+            assert all((reverse/m.SITE/name).read_bytes()==(base/m.SITE/name).read_bytes()
+                       for name in m.changed_sources(wmma,moe_wmma=wmma,mhc_prefill=True))
+            assert all(not (reverse/m.SITE/name).exists() for name in m.added_sources(moe_wmma=wmma))
+            # Verify historical0017 produces exactly the same changed source;
+            # normalization changes only patch metadata, never model code.
+            if not wmma:
+                original = root/'original.patch';original.write_bytes(original_patch)
+                m.exact_mhc_patch(reverse,mhc_patch,real)
+                normalized_bytes=(reverse/m.SITE/m.MHC_SOURCE).read_bytes()
+                m.exact_mhc_patch(reverse,mhc_patch,real,reverse=True)
+                import_result=subprocess.run(['patch','--batch','--fuzz=0','-p1','--input',str(original)],
+                    cwd=reverse/m.SITE,capture_output=True,text=True)
+                assert import_result.returncode==0 and import_result.stdout=='patching file '+m.MHC_SOURCE+'\n' and import_result.stderr==''
+                assert (reverse/m.SITE/m.MHC_SOURCE).read_bytes()==normalized_bytes
+            proofs.append(proof)
+    assert 'torch' not in sys.modules and 'triton' not in sys.modules
+    value = dict(schema='GLM53_NSR2_MHC_PREFILL_PACKAGE_SOURCE_CPU_V1',status='PASS_SOURCE_CPU_ONLY',
+        default_correspondence_exactly_preserved=True,existing_common_WMMA_correspondence_exactly_preserved=True,
+        original0017_applied_source_exactly_preserved=True,normalized_patch_forward_reverse_zero_offset=True,
+        source_constructed_variants=proofs,actual_source_dispatch_CPU=dispatch,Nix_expression_bindings=bindings,
+        historical_auditor_commit=PRE_MHC_COMMIT,historical_auditor_sha256=m.digest(historical),
+        source_sha256={name:m.digest((HERE/name).read_bytes()) for name in
+            ('default.nix','package-source.py','profile.json','test-installed.py','test-package-source.py')},
+        patch_sha256=m.digest(mhc_patch.read_bytes()),original0017_patch_sha256=m.digest(original_patch),
+        package_build_native_GPU_network_lease_model_or_service_actions=False,
+        default_OFF_numerical_equivalence_assessed=False,native_or_numerical_qualification=False)
+    with out.open('x') as stream:json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+    print(json.dumps({'status':value['status'],'out':str(out)}))
+
+
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--out', type=Path, required=True)
-    p.add_argument('--moe-wmma-only',action='store_true'); a = p.parse_args()
+    modes = p.add_mutually_exclusive_group()
+    modes.add_argument('--moe-wmma-only',action='store_true')
+    modes.add_argument('--mhc-prefill-only',action='store_true'); a = p.parse_args()
+    if a.mhc_prefill_only:
+        mhc_controls(a.out); return
     if a.moe_wmma_only:
         wmma_controls(a.out); return
     m = load(HERE / 'package-source.py', 'nsr2_overlay_policy_CPU')

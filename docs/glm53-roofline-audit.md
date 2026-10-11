@@ -59,6 +59,16 @@ performance reference. The 49.0% figure describes recovery from common OFF,
 not recovery of the previous performance level. No individual mHC/configuration
 contribution has yet been isolated.
 
+The optional mHC prefill control now has
+[completed package](../lib/bench/results/glm53-nsr2-mhc-prefill-nix-build-actual-v1.json)
+and [launcher builds](../lib/bench/results/glm53-nsr2-mhc-prefill-launcher-build-actual-v1.json).
+It adds only0017, leaves the flag OFF by default and omits0019. The existing
+build/stage/prepare/parent path will compare mHC0/1 with MoE WMMA1 and the current
+configuration fixed. The [source and actual stage receipt](../lib/bench/results/glm53-nsr2-mhc-prefill-source-and-stage-actual-v1.json)
+closes CPU controls, 41 file pins on each of four hosts, unchanged production
+identities and 16 owned child cleanups. Native invocation, numerical
+compatibility and performance remain pending.
+
 The current-envelope shared-reference controls for
 [WMMA OFF](../lib/bench/results/glm53-nsr2-moe-wmma-quality-off-shared-actual-v1.json)
 and [WMMA ON](../lib/bench/results/glm53-nsr2-moe-wmma-quality-on-shared-actual-v1.json)

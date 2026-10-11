@@ -26,15 +26,16 @@ HERE = Path(__file__).resolve().parent
 BENCH = Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench')
 ASSETS = BENCH / 'experiments/glm53-prefill-measurement-v1'
 MEASURE = ASSETS / 'measure.py'
-MEASURE_SHA = 'af8e14066fb33afc5ac6ce63677b20179783e5d934e233d7280ba727be45ba41'
+MEASURE_SHA = '07b043e7497d8634a0c37a1f918e851cd44a1c9e68dbdfef447a631cb18a4d86'
 SOURCE_PLAN = ASSETS / 'source-plan.json'
-SOURCE_PLAN_SHA = 'd10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2'
+SOURCE_PLAN_SHA = '323bdb7d0264e23a255a20297202810ac973946cdd7a2bb8f4abc7e82baec230'
 W = G / 'codex/omp-static-graph-fixture-v2'
 IDENTITY_SOURCE = BENCH / 'glm53-moe-operand-capture-arm-v2.py'
 IDENTITY_SHA = '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799'
 LABEL = 'codex-prefill-current-nsr2-v3'
 SEMANTIC_NONCE = None  # Original LABEL behavior unless root binds a common nonce.
 MOE_WMMA = None  # Explicit0/1 only after same-package overlay/stage binding.
+MHC_PREFILL = None  # Explicit0/1 only with MOE_WMMA1 and exact0017 package/stage.
 NATIVE_FIRST_OUTPUT = False  # Explicit one-token native distribution diagnostic.
 FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None  # Immutable exact original OMP IDs.
 COLLECTION_PLAN = COLLECTION_PLAN_SHA = None  # Optional original ordinary token seal only.
@@ -335,6 +336,10 @@ def candidate_env(adaptive):
             SGLANG_GLM53_MOE_WMMA_BLOCK_N='0', SGLANG_GLM53_MOE_WMMA_WARPS='0',
             SGLANG_GLM53_MOE_WMMA_BLOCK_K='0', SGLANG_GLM53_MOE_WMMA_GROUP_M='8',
             SGLANG_GLM53_MOE_WMMA_STAGES='1')
+    if MHC_PREFILL is not None:
+        assert type(MHC_PREFILL) is str and MHC_PREFILL in ('0','1'), 'INVALID_MHC_PREFILL_FLAG'
+        assert MOE_WMMA == '1', 'MHC_PREFILL_REQUIRES_MOE_WMMA1'
+        result.update(SGLANG_GLM53_MHC_PREFILL=MHC_PREFILL, SGLANG_GLM53_MHC_TILES='32,32,64,4')
     return result
 
 
@@ -380,10 +385,16 @@ def selected_environment(raw, expected):
     tuning={'SGLANG_GLM53_MOE_WMMA_BLOCK_M':'auto','SGLANG_GLM53_MOE_WMMA_BLOCK_N':'0',
         'SGLANG_GLM53_MOE_WMMA_WARPS':'0','SGLANG_GLM53_MOE_WMMA_BLOCK_K':'0',
         'SGLANG_GLM53_MOE_WMMA_GROUP_M':'8','SGLANG_GLM53_MOE_WMMA_STAGES':'1'}
-    assert set(expected) in (metric_keys, metric_keys|set(tuning)|{'SGLANG_GLM53_MOE_WMMA'})
+    wmma_keys = metric_keys|set(tuning)|{'SGLANG_GLM53_MOE_WMMA'}
+    mhc_keys = {'SGLANG_GLM53_MHC_PREFILL','SGLANG_GLM53_MHC_TILES'}
+    assert set(expected) in (metric_keys, wmma_keys, wmma_keys|mhc_keys)
     if set(expected)!=metric_keys:
         assert expected['SGLANG_GLM53_MOE_WMMA'] in ('0','1')
         assert all(expected[k]==v for k,v in tuning.items())
+    if set(expected)==wmma_keys|mhc_keys:
+        assert expected['SGLANG_GLM53_MOE_WMMA'] == '1'
+        assert type(expected['SGLANG_GLM53_MHC_PREFILL']) is str and expected['SGLANG_GLM53_MHC_PREFILL'] in ('0','1')
+        assert expected['SGLANG_GLM53_MHC_TILES'] == '32,32,64,4'
     seen={}
     for item in raw.split(b'\0'):
         key,sep,value=item.partition(b'=')
@@ -411,6 +422,7 @@ def source_plan():
     assert sha(IDENTITY_SOURCE)==IDENTITY_SHA and sha(LOCK_SOURCE)==LOCK_SHA
     helper=module('prefill_measurement_source',MEASURE)
     helper.LABEL,helper.SEMANTIC_NONCE,helper.MOE_WMMA=LABEL,SEMANTIC_NONCE,MOE_WMMA
+    helper.MHC_PREFILL=MHC_PREFILL
     helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
     helper.FIRST_OUTPUT_INPUTS,helper.FIRST_OUTPUT_INPUTS_SHA=FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA
     return helper.plan()
@@ -421,6 +433,7 @@ def binding():
     helper=module('prefill_measurement_binding',MEASURE)
     helper.RUNTIME,helper.SERVE,helper.STAGE,helper.STAGE_SHA,helper.LABEL=RUNTIME,SERVE,STAGE,STAGE_SHA,LABEL
     helper.SEMANTIC_NONCE,helper.MOE_WMMA=SEMANTIC_NONCE,MOE_WMMA
+    helper.MHC_PREFILL=MHC_PREFILL
     helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
     helper.FIRST_OUTPUT_INPUTS,helper.FIRST_OUTPUT_INPUTS_SHA=FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA
     assert type(NATIVE_FIRST_OUTPUT) is bool and not (NATIVE_FIRST_OUTPUT and COLLECTION_PLAN is not None), 'EXCLUSIVE_REQUEST_DIAGNOSTIC'
@@ -472,6 +485,8 @@ def bind_helper(destination):
     text=text.replace('SEMANTIC_NONCE = None','SEMANTIC_NONCE = '+repr(SEMANTIC_NONCE))
     assert text.count('MOE_WMMA = None')==1
     text=text.replace('MOE_WMMA = None','MOE_WMMA = '+repr(MOE_WMMA))
+    assert text.count('MHC_PREFILL = None')==1
+    text=text.replace('MHC_PREFILL = None','MHC_PREFILL = '+repr(MHC_PREFILL))
     assert text.count('NATIVE_FIRST_OUTPUT = False')==1
     text=text.replace('NATIVE_FIRST_OUTPUT = False','NATIVE_FIRST_OUTPUT = '+repr(NATIVE_FIRST_OUTPUT))
     assert text.count('FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None')==1
@@ -493,6 +508,8 @@ def identity_code(destination, rank):
     expected={'GLM_RUNTIME':RUNTIME,'SGLANG_ENABLE_METRICS_DEVICE_TIMER':'1','SPT_NOENV':'1'}
     if MOE_WMMA is not None:
         expected.update({k:v for k,v in candidate_env('0').items() if k.startswith('SGLANG_GLM53_MOE_WMMA')})
+    if MHC_PREFILL is not None:
+        expected.update({k:v for k,v in candidate_env('0').items() if k.startswith('SGLANG_GLM53_MHC_')})
     return inspect.getsource(selected_environment)+'\n'+text+'\nidentity_query('+repr(str(destination))+','+str(rank)+','+repr(expected)+')\n'
 
 

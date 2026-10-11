@@ -91,6 +91,56 @@
     "missing_or_foreign_rank_metrics": "REFUSE",
     "tokens": "SSE original input IDs length equals final prompt_tokens; unique new cache salt, n=1, cache reporting enabled; cache count zero corroborated by all-four effective-input deltas=N and tier deltas=0"
   },
+  "optional_mhc_prefill": {
+    "default": null,
+    "explicit_values": [
+      "0",
+      "1"
+    ],
+    "installed_cpu": {
+      "default_disabled": true,
+      "default_dispatch_matches_actual_NSR2": true,
+      "eligible_rows": [
+        33,
+        128,
+        1024
+      ],
+      "native_or_numerical_qualification": false,
+      "negative_flag_controls": 5,
+      "negative_geometry_dtype_contiguity_controls": 8,
+      "no_Torch_Triton_or_native_module_import": true,
+      "small_rows_unchanged": [
+        1,
+        3,
+        16,
+        32
+      ],
+      "status": "PASS_ACTUAL_SOURCE_DISPATCH_CPU_STUBS_ONLY"
+    },
+    "installed_cpu_source_sha256": {
+      "auditor": "44dfa9c3f58fd3b1d6da1dfe40425731654fe4090e96d8693799845d063713f2",
+      "mhc_prefill_patch": "c5d60ab00f591a2c5832a94dd15e9f2a96b796dc341b434f1d89ee3cc5ca211c",
+      "profile": "f46cb15f0a574fe817486751a42af40e07e1f4b031aecf023ba6051f2055a433",
+      "test": "de0478fdab39839b73a380d400545654671a7f186d33610b39bdd554666eb4f4"
+    },
+    "library_bytes_identical": {
+      "lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/libdsv41_msar.so": "b0db1d7d872b24b600de389f0873fc9a49b48ffa3e665fa138a84e06eb402592",
+      "lib/python3.13/site-packages/sglang/srt/mem_cache/rust_tree_core/mem_cache.cpython-313-x86_64-linux-gnu.so": "81af1f4474a6d5fc5b9acede68f815d96e8595bc43975bd5424df4fbfea1c6b5",
+      "lib/python3.13/site-packages/sglang/srt/rust_extensions/_grpc.cpython-313-x86_64-linux-gnu.so": "e667854342595d9eb304d5336a18a9f194069263f9142cddcbee8a5bc57bc8d4",
+      "lib/python3.13/site-packages/sglang/srt/rust_extensions/_multimodal.cpython-313-x86_64-linux-gnu.so": "f5b18166b693c3602460d251c35eb0e639d454025e77c7a5ac7466677ff1844d",
+      "lib/python3.13/site-packages/sglang/srt/rust_extensions/_server.cpython-313-x86_64-linux-gnu.so": "38a754264b3fbd1df84e96683afb55df4110d7fc89f65d8d5c57729e761851ab"
+    },
+    "requires_moe_wmma": "1",
+    "scope": "Same optional0016+0017 package and completed stage for mHC OFF/ON; fixed WMMA1 and tiles. Only source/CPU/readback selection, never loaded invocation, model-quality, full OMP or timing qualification.",
+    "source_proof": {
+      "baseline_source_sha256": "1c65bd324c0de4d868015317b84b1eb44339da3c1729f5b3aba86a55695a3ccf",
+      "enabled": true,
+      "patch_sha256": "c5d60ab00f591a2c5832a94dd15e9f2a96b796dc341b434f1d89ee3cc5ca211c",
+      "patched_source_sha256": "b5807aff08093ef60dfe22d60dfe2ea59ebd480ef1b4f671f2ed9b5b9e10b40e",
+      "source": "sglang/kernels/ops/layernorm/mhc.py"
+    },
+    "tiles": "32,32,64,4"
+  },
   "optional_moe_wmma": {
     "default": null,
     "explicit_values": [

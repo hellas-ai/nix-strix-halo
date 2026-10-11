@@ -1,0 +1,76 @@
+{
+  "MHC_PREFILL_invocation": "UNOBSERVED",
+  "actual_build_schema_independent_source_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-actual-build-schema-independent-source-review-v1.json",
+    "sha256": "4ed4ead25e2df49c534232a54563d47855b7f4c966f5ba2b6dea1ef8f1e44586"
+  },
+  "actual_stage_result": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-mhc-prefill-runtime-stage-v1/result.json",
+    "sha256": "18a6f4146c586e3f91a0c98a558a6d09b6bfdea5d4c2fde2cf7b5ae799fe3988"
+  },
+  "actual_stage_root_closure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-runtime-stage-root-closure-v1.json",
+    "sha256": "e9015f60654b611ebda6fa5d1211f65534acaaa438655cef823d788ef0414a51"
+  },
+  "actual_stage_terminal_chunk": "5c6e4d",
+  "actual_stage_tool_session": 77629,
+  "default_mhc_prefill_enabled": false,
+  "empty_production_dropins": true,
+  "file_pins_per_host": 41,
+  "launcher_build": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-mhc-prefill-launcher-build-actual-v1.json",
+    "sha256": "e492c2e02c05c3b9d4d093effb86144a29aab0712f9aaf875765b58365a75152"
+  },
+  "model_quality": "UNASSESSED",
+  "owned_pairs": 16,
+  "performance": "UNASSESSED",
+  "preserved_failed_checks": [
+    "Initial helper negative test expected the wrong rejection label; only that expectation was corrected.",
+    "Initial launcher receipt metadata was corrected before binding/staging; original packet remains archived.",
+    "Independent live EX observer missed completed PID; live kernel EX observation is not asserted."
+  ],
+  "production_activation": false,
+  "runtime_build": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-mhc-prefill-nix-build-actual-v1.json",
+    "sha256": "9a8f25ef1a0a7a9afca935e89f60e11d9e67062a477e861da2362026044f08e9"
+  },
+  "same_four_production_identities": true,
+  "schema": "GLM53_NSR2_MHC_PREFILL_SOURCE_AND_STAGE_ACTUAL_V1",
+  "seven_typed_idle_integer_zeros_before_and_after": true,
+  "source_cpu_root_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-maintained-integration-root-tools-v1.json",
+    "sha256": "db7878186f7278aa641c8d60702ad8f42ca32c5cb6a1a4a17872b73e1445e96b"
+  },
+  "source_cpu_scope": "Package eligibility, launcher/preparer receipt gates, measurement/parent binding controls; source CPU only.",
+  "source_sha256": {
+    "lib/bench/experiments/glm53-nsr2-diagnostic-launcher-v1/launcher-source.py": "68b3392c8ea496d1c5cff9ebb380615c7b0728c4db569285d8b2d6b0da4c3aa5",
+    "lib/bench/experiments/glm53-nsr2-diagnostic-launcher-v1/stage.py": "e47c58752242148025d0bbb4eadbef405fe9ea018672b46f5e45d7a99ef4f7d4",
+    "lib/bench/experiments/glm53-nsr2-diagnostic-launcher-v1/test-source.py": "e71ecb2a40c555981ba51ed5d0b73e9a81ce400128f0631f7d349df1c237d265",
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/default.nix": "dfddc0bbba3d0fe195f5b30237bef73227435a1a3c98dc58f717730195a4a0b2",
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/package-source.py": "44dfa9c3f58fd3b1d6da1dfe40425731654fe4090e96d8693799845d063713f2",
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/profile.json": "f46cb15f0a574fe817486751a42af40e07e1f4b031aecf023ba6051f2055a433",
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/test-installed.py": "de0478fdab39839b73a380d400545654671a7f186d33610b39bdd554666eb4f4",
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/test-package-source.py": "23abe7b02b56fa607ce23f386beeae0fe23ab330d16523d4ce4b898c3cee1e87",
+    "lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/prepare.py": "437f37dbd3800258ece9ea090117fd06a603be75db64b629b0978ab6fbfc9b27",
+    "lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/stage.py": "f9db0df656eea274e72f7234066476a3e19b703369f49344bf884d83bc1153ac",
+    "lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/test-source.py": "b87e2998627fa5e42d83e66328a932fbb2a139587f0718f06517ef4fd128e915",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "cb1a95c2f87e620ce95cf8b12a4b9f5dffc9c2c59ea24adf15f1dffaa6f9ed5c",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "8882372e46d8d63ea0a48941ed9d8c47fdce810b23cdd934ba602eb4c615c6f9",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/measure.py": "07b043e7497d8634a0c37a1f918e851cd44a1c9e68dbdfef447a631cb18a4d86",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json": "323bdb7d0264e23a255a20297202810ac973946cdd7a2bb8f4abc7e82baec230",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/test.py": "e4d0f3b4bf32a0ccc1ce2e0a4650bea63d66f7ec63c1cb2879427369e9b735be",
+    "pkgs/sglang/glm53/patches/0017-glm53-mhc-prefill.patch": "c5d60ab00f591a2c5832a94dd15e9f2a96b796dc341b434f1d89ee3cc5ca211c"
+  },
+  "stage_binding_plan": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-stage-plan-v2.json",
+    "sha256": "791e97a85b03c3ef2401905cc2b18f37fcfabe21abf2309fd0aa4d77ae78572c"
+  },
+  "stage_tool_exit": 0,
+  "status": "PASS_SOURCE_CPU_AND_ACTUAL_FOUR_HOST_STAGE",
+  "verified_hosts": [
+    "strix-1",
+    "strix-2",
+    "strix-3",
+    "strix-4"
+  ]
+}

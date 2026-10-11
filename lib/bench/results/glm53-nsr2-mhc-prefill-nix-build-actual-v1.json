@@ -1,0 +1,79 @@
+{
+  "actual_derivation_scope": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-build-derivation-scope-v1.json",
+    "sha256": "1097427e5b972036649accb1128ec43833563e763d160875ff050d431f3a843d"
+  },
+  "actual_mhc_invocation": "UNOBSERVED",
+  "actual_tool": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-build-tool-v1.json",
+    "sha256": "c9fe765a9c08fed79962d256242afe2f8dd888d8298c81c128db3ffb31a060e4"
+  },
+  "actual_tool_exit": 0,
+  "actual_tool_session": 48853,
+  "added_modules": 2,
+  "admission_fix": {
+    "baseline_source_sha256": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a",
+    "enabled": true,
+    "patch_sha256": "a348a0cb678ef55e2d68c1bd06fa0b5081f7e7070166dc6d25e2e3f78b2de041",
+    "patched_source_sha256": "8d2ca6640aa407a5b6de7a1d8d9ae64a9e1da84eaa04ef32644238d6e8db1e44",
+    "source": "sglang/srt/managers/scheduler.py"
+  },
+  "build_log": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-build-log-v1.txt",
+    "sha256": "bcbe04b8f0b003673121f3829a58f581fe64d16574d139d0b3d6570dffa679b0"
+  },
+  "changed_python_files": 7,
+  "construction_correspondence": {
+    "path": "/nix/store/8j7hmswnk40m27lgc05cx4n92ffr6yz6-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-mhc-prefill-0.5.20/share/nsr2-forced-reference/correspondence.json",
+    "sha256": "83a0f18aa0451525b34d66848df58615c62976c6a0b78fbd59a474fd0fa4631c"
+  },
+  "default_mhc_prefill_flag": "OFF",
+  "derivation": "/nix/store/3lm68qgslk2rfm7cynzplk493dzxa0fn-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-mhc-prefill-0.5.20.drv",
+  "installed_cpu": {
+    "path": "/nix/store/8j7hmswnk40m27lgc05cx4n92ffr6yz6-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-mhc-prefill-0.5.20/share/nsr2-forced-reference/installed-cpu.json",
+    "sha256": "b28b9b2142bdc033711d8a9ed7d02739f7c09c83556f6010a7bf229f72cce5b3"
+  },
+  "mhc_prefill": {
+    "baseline_source_sha256": "1c65bd324c0de4d868015317b84b1eb44339da3c1729f5b3aba86a55695a3ccf",
+    "enabled": true,
+    "patch_sha256": "c5d60ab00f591a2c5832a94dd15e9f2a96b796dc341b434f1d89ee3cc5ca211c",
+    "patched_source_sha256": "b5807aff08093ef60dfe22d60dfe2ea59ebd480ef1b4f671f2ed9b5b9e10b40e",
+    "source": "sglang/kernels/ops/layernorm/mhc.py"
+  },
+  "model_quality": "UNASSESSED",
+  "moe_wmma": {
+    "baseline_sources_sha256": {
+      "sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7",
+      "sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "848cef37fe1367ce17b45265fe79e34039e1b76372e0c1081759e35ee61f8204"
+    },
+    "enabled": true,
+    "patch_sha256": "4dd34aa71e228daaeac7a9e46d1b254a2d92da7f6eaa1dc2687ad01e2ae54b91",
+    "patched_sources_sha256": {
+      "sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "c91daf26af40984f70a64c13e0815b80e75ef3a26f0d2345270fd3ff50664852",
+      "sglang/kernels/ops/moe/glm53_moe_wmma.py": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7",
+      "sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f"
+    }
+  },
+  "native_GPU_or_model_work": false,
+  "native_libraries_byte_identical": 5,
+  "numerical_compatibility": "UNASSESSED",
+  "other_kernel_sources_byte_identical": 1016,
+  "performance": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "remote_builders_disabled": true,
+  "removed_stale_pycs": 14,
+  "root_launch_commit": "bd3e191ee7e839fa2b0cec80db9bc7d04c7b0cb0",
+  "runtime": "/nix/store/8j7hmswnk40m27lgc05cx4n92ffr6yz6-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-mhc-prefill-0.5.20",
+  "schema": "GLM53_NSR2_MHC_PREFILL_ROOT_BUILD_ACTUAL_V1",
+  "scope": "Actual local Nix build of reviewed frozen sources, including installed CPU/source-reversal gate. Isolated0017 added to common NSR2+0061+admission+0016; no0019. Maintained source application and launcher/stage/readback remain pending.",
+  "serving_activation": false,
+  "source_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-0017-package-source-draft-cpu-v1.json",
+    "sha256": "c11d16de01c0a175dec353cfa884d063f2bb682236535ab2e7ec22c94bceb858"
+  },
+  "source_preparation": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-package-source-preparation-v1.json",
+    "sha256": "26de1f33d03ab2683eac4a58fd064d0776c30b2c4a82439951cf1dbe497934c3"
+  },
+  "status": "PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE"
+}

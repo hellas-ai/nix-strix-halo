@@ -20,6 +20,35 @@ OBSERVER_HOOKS = {
     'srt/mem_cache/unified_cache/components/mamba.py',
 }
 
+# Exact reviewed0017 input profile and installed CPU contract; no runtime-name list.
+MHC_PREFILL_PROFILE = {'baseline_source_sha256': '1c65bd324c0de4d868015317b84b1eb44339da3c1729f5b3aba86a55695a3ccf',
+ 'enabled': True,
+ 'patch_sha256': 'c5d60ab00f591a2c5832a94dd15e9f2a96b796dc341b434f1d89ee3cc5ca211c',
+ 'patched_source_sha256': 'b5807aff08093ef60dfe22d60dfe2ea59ebd480ef1b4f671f2ed9b5b9e10b40e',
+ 'source': 'sglang/kernels/ops/layernorm/mhc.py'}
+MHC_PREFILL_BYTECODE = ['lib/python3.13/site-packages/sglang/kernels/ops/layernorm/__pycache__/mhc.cpython-313.opt-1.pyc',
+ 'lib/python3.13/site-packages/sglang/kernels/ops/layernorm/__pycache__/mhc.cpython-313.pyc']
+MHC_PREFILL_WMMA = {'baseline_sources_sha256': {'sglang/kernels/ops/moe/fused_moe_triton_kernels.py': '49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7',
+                             'sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py': '848cef37fe1367ce17b45265fe79e34039e1b76372e0c1081759e35ee61f8204'},
+ 'enabled': True,
+ 'patch_sha256': '4dd34aa71e228daaeac7a9e46d1b254a2d92da7f6eaa1dc2687ad01e2ae54b91',
+ 'patched_sources_sha256': {'sglang/kernels/ops/moe/fused_moe_triton_kernels.py': 'c91daf26af40984f70a64c13e0815b80e75ef3a26f0d2345270fd3ff50664852',
+                            'sglang/kernels/ops/moe/glm53_moe_wmma.py': '9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7',
+                            'sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py': '34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f'}}
+MHC_PREFILL_CPU = {'default_disabled': True,
+ 'default_dispatch_matches_actual_NSR2': True,
+ 'eligible_rows': [33, 128, 1024],
+ 'native_or_numerical_qualification': False,
+ 'negative_flag_controls': 5,
+ 'negative_geometry_dtype_contiguity_controls': 8,
+ 'no_Torch_Triton_or_native_module_import': True,
+ 'small_rows_unchanged': [1, 3, 16, 32],
+ 'status': 'PASS_ACTUAL_SOURCE_DISPATCH_CPU_STUBS_ONLY'}
+MHC_PREFILL_CPU_INPUTS = {'auditor': '44dfa9c3f58fd3b1d6da1dfe40425731654fe4090e96d8693799845d063713f2',
+ 'mhc_prefill_patch': 'c5d60ab00f591a2c5832a94dd15e9f2a96b796dc341b434f1d89ee3cc5ca211c',
+ 'profile': 'f46cb15f0a574fe817486751a42af40e07e1f4b031aecf023ba6051f2055a433',
+ 'test': 'de0478fdab39839b73a380d400545654671a7f186d33610b39bdd554666eb4f4'}
+
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -68,6 +97,10 @@ def ordinary_runtime_evidence(runtime, plan):
         and cpu['GPU_initialization_selection_sync_forbidden'] is True
         and cpu['wrapper_module_origin'] == str(runtime / 'lib/python3.13/site-packages/sglang/__init__.py')
         and cpu['wrapper_cache_numerics_id'] == str(runtime), 'WRONG_INSTALLED_RUNTIME_CPU_GATE')
+    if 'mhc_prefill' in proof:
+        mhc_prefill_evidence(runtime, plan, proof, cpu)
+    else:
+        require('mhc_prefill' not in cpu, 'MHC_PREFILL_UNMARKED_CPU')
     pins = {}
     for name, row in proof['wrapper_rebase_only'].items():
         pins[str(runtime / name)] = row['new_sha256']
@@ -81,7 +114,8 @@ def ordinary_runtime_evidence(runtime, plan):
     return dict(proof=proof, cpu=cpu, proof_runtime=str(runtime),
         file_pins=pins, runtime_file_pins=pins,
         correspondence_sha256=sha(package / 'correspondence.json'),
-        installed_CPU_sha256=sha(package / 'installed-cpu.json'))
+        installed_CPU_sha256=sha(package / 'installed-cpu.json'),
+        **(dict(mhc_prefill=proof['mhc_prefill']) if 'mhc_prefill' in proof else {}))
 
 
 def inventory(root):
@@ -100,6 +134,47 @@ def inventory(root):
 
 def canonical_sha(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+
+
+def mhc_prefill_evidence(runtime, plan, proof, cpu):
+    """Exact0017 source/byte closure only; no executed-dispatch claim."""
+    selected = proof.get('mhc_prefill')
+    require(selected == MHC_PREFILL_PROFILE and selected.get('enabled') is True,
+            'MHC_PREFILL_PACKAGE_PROOF_CHANGED')
+    require(cpu.get('correspondence') == proof and cpu.get('mhc_prefill') == MHC_PREFILL_CPU
+        and all(cpu['mhc_prefill'][key] is True for key in
+            ('default_disabled','default_dispatch_matches_actual_NSR2','no_Torch_Triton_or_native_module_import'))
+        and cpu['mhc_prefill']['native_or_numerical_qualification'] is False
+        and all(type(row) is int for name in ('eligible_rows','small_rows_unchanged') for row in cpu['mhc_prefill'][name])
+        and all(cpu['source_sha256'].get(name) == pin for name,pin in MHC_PREFILL_CPU_INPUTS.items()),
+        'MHC_PREFILL_INSTALLED_CPU_CHANGED')
+    base = Path(plan['production_baseline'])
+    source = 'lib/python3.13/site-packages/' + selected['source']
+    require(sha(base/source) == selected['baseline_source_sha256']
+        and sha(runtime/source) == selected['patched_source_sha256']
+        and source in proof['changed_python_files']
+        and set(MHC_PREFILL_BYTECODE) <= set(proof['removed_stale_hook_bytecode'])
+        and all(not (runtime/name).exists() for name in MHC_PREFILL_BYTECODE), 'MHC_PREFILL_SOURCE_OR_BYTECODE_CHANGED')
+    old,new = inventory(base),inventory(runtime)
+    kernels = {name for name in old if '/kernels/' in name and not name.endswith('.pyc')}
+    new_kernels = {name for name in new if '/kernels/' in name and not name.endswith('.pyc')}
+    changed = {source}; added = set()
+    if proof.get('moe_wmma') is not None:
+        require(proof['moe_wmma'] == MHC_PREFILL_WMMA and proof['moe_wmma'].get('enabled') is True,
+                'MHC_PREFILL_WMMA_PACKAGE_PROOF_CHANGED')
+        changed.add('lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py')
+        added.add('lib/python3.13/site-packages/sglang/kernels/ops/moe/glm53_moe_wmma.py')
+        for name,pin in MHC_PREFILL_WMMA['patched_sources_sha256'].items():
+            require(sha(runtime/'lib/python3.13/site-packages'/name) == pin, 'MHC_PREFILL_WMMA_SOURCE_CHANGED')
+    libraries = {name for name in old if name.endswith('.so')}
+    require(new_kernels == kernels|added and all(old[name] == new[name] for name in kernels-changed)
+        and type(proof['kernel_source_files_byte_identical']) is int
+        and proof['kernel_source_files_byte_identical'] == len(kernels-changed)
+        and {name for name in new if name.endswith('.so')} == libraries
+        and all(old[name] == new[name] for name in libraries)
+        and proof['library_bytes_identical'] == {name:old[name]['sha256'] for name in libraries},
+        'MHC_PREFILL_OTHER_KERNEL_OR_ELF_CHANGED')
+    return selected
 
 
 def observer_asset(row, override, code):
@@ -274,6 +349,7 @@ def qualify(runtime, launcher, plan, builder=None, node_source=None, observer_pl
         source_asserted_cache_ID=str(runtime) + '-pm4',
         activated_staged_built_by_this_reader=False,
         numerical_model_sampling_law_performance_roofline_assessed=False,
+        **(dict(mhc_prefill=chain['mhc_prefill']) if 'mhc_prefill' in chain else {}),
         **(dict(proof_runtime=chain['proof_runtime'], runtime_file_pins=chain['runtime_file_pins'],
             observer_source_plan=chain['observer_source_plan'], observer_installed_CPU=chain['observer_installed_CPU'],
             observer_correspondence=chain['observer_correspondence'], kda_observer=dict(immediate_base=chain['proof_runtime'],

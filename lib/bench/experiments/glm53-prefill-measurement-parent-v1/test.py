@@ -147,20 +147,23 @@ class Controls(unittest.TestCase):
         self.assertEqual(hashlib.sha256(old_parent).hexdigest(),'2d4358d7739d2cda975107e8982caa8dda2248ee67453de2aafb8f8e4eb82595')
         self.assertEqual(old_outer,(HERE/'supervisor.py').read_bytes())
         helper=load('native_first_output_default_companion',P.MEASURE)
-        old={'__file__':str(P.MEASURE),'__name__':'immutable_prefill_default'}
-        exec(compile(old_helper,'immutable-e624-prefill-helper','exec'),old)
-        self.assertEqual(helper.plan(),old['plan']())
-        a=io.StringIO();b=io.StringIO()
-        with patch.object(sys,'argv',['measure.py']),contextlib.redirect_stdout(a):old['main']()
-        with patch.object(sys,'argv',['measure.py']),contextlib.redirect_stdout(b):helper.main()
-        self.assertEqual(a.getvalue(),b.getvalue())
+        with tempfile.TemporaryDirectory(prefix='immutable-prefill-default-CPU-') as tmp:
+            original_helper=Path(tmp)/'measure.py'
+            (Path(tmp)/'source-plan.json').write_bytes(immutable('glm53-prefill-measurement-v1/source-plan.json'))
+            old={'__file__':str(original_helper),'__name__':'immutable_prefill_default'}
+            exec(compile(old_helper,'immutable-e624-prefill-helper','exec'),old)
+            self.assertEqual(helper.plan(),old['plan']())
+            a=io.StringIO();b=io.StringIO()
+            with patch.object(sys,'argv',['measure.py']),contextlib.redirect_stdout(a):old['main']()
+            with patch.object(sys,'argv',['measure.py']),contextlib.redirect_stdout(b):helper.main()
+            self.assertEqual(a.getvalue(),b.getvalue())
         old_tree=ast.parse(old_helper)
-        for name in ('cold_request','assess','bound','query','samples','wmma_scope'):
+        for name in ('cold_request','assess','bound','query','samples'):
             self.assertTrue(same(next(n for n in old_tree.body if isinstance(n,ast.FunctionDef) and n.name==name),
                                  function(P.MEASURE,name)),name)
         previous=ast.parse(old_parent)
-        for name in ('candidate_env','launch_argv','request_owned','selected_environment','identity_code',
-                     'collect_ordinary','ordinary_seal','ordinary_completion','ordinary_failure_evidence'):
+        for name in ('launch_argv','request_owned','collect_ordinary','ordinary_seal',
+                     'ordinary_completion','ordinary_failure_evidence'):
             self.assertTrue(same(next(n for n in previous.body if isinstance(n,ast.FunctionDef) and n.name==name),
                                  function(HERE/'parent.py',name)),name)
         before=next(n for n in previous.body if isinstance(n,ast.FunctionDef) and n.name=='execute')
@@ -432,6 +435,66 @@ Path(sys.argv[3]).write_text(json.dumps(v))
         self.assertTrue(same(prior,cold_only(function(HERE/'parent.py','execute'))))
         self.assertTrue(same(function(HERE/'parent.py','request_owned'),next(n for n in ast.parse(previous).body
             if isinstance(n,ast.FunctionDef) and n.name=='request_owned')))
+
+    def test_optional_mhc_parent_copy_readback_and_default_control_invariants(self):
+        with patch.object(P,'RUNTIME','/CPU-only-common-runtime'),patch.object(P,'SERVE','/CPU-only-common-serve'), \
+             patch.object(P,'MOE_WMMA','1'),tempfile.TemporaryDirectory(prefix='tmp') as tmp:
+            baseline=P.candidate_env('0')
+            for flag in ('0','1'):
+                with patch.object(P,'MHC_PREFILL',flag):
+                    environment=P.candidate_env('0')
+                    self.assertEqual({k:v for k,v in environment.items() if not k.startswith('SGLANG_GLM53_MHC_')},baseline)
+                    self.assertEqual(environment['SGLANG_GLM53_MHC_PREFILL'],flag)
+                    self.assertEqual(environment['SGLANG_GLM53_MHC_TILES'],'32,32,64,4')
+                    self.assertIn('SGLANG_GLM53_MHC_PREFILL='+flag,P.launch_argv(Path('/CPU-only'),environment))
+                    copied=P.bind_helper(Path(tmp)/('mhc-'+flag+'.py'))
+                    self.assertEqual(copied.MHC_PREFILL,flag)
+                    self.assertEqual(copied.plan()['bindings']['MHC_PREFILL'],flag)
+                    self.assertEqual(copied.plan()['bindings']['MOE_WMMA'],'1')
+                    invocation=ast.parse(P.identity_code(Path(tmp)/'not-executed.json',0)).body[-1].value
+                    expected=ast.literal_eval(invocation.args[-1])
+                    self.assertEqual(expected['SGLANG_GLM53_MHC_PREFILL'],flag)
+                    self.assertEqual(expected['SGLANG_GLM53_MHC_TILES'],'32,32,64,4')
+                    raw=b'\0'.join(k.encode()+b'='+v.encode() for k,v in expected.items())+b'\0PROMETHEUS_MULTIPROC_DIR='+tmp.encode()+b'\0'
+                    stat=Path(tmp).stat();fixed=NS(st_mode=stat.st_mode,st_uid=1000,st_dev=stat.st_dev,st_ino=stat.st_ino)
+                    with patch.object(Path,'stat',return_value=fixed):
+                        selected=P.selected_environment(raw,expected)
+                        for key in ('SGLANG_GLM53_MHC_PREFILL','SGLANG_GLM53_MHC_TILES'):
+                            self.assertEqual(selected[key]['value_sha256'],hashlib.sha256(expected[key].encode()).hexdigest())
+                            bad=raw.replace(key.encode()+b'='+expected[key].encode()+b'\0',key.encode()+b'=wrong\0')
+                            with self.assertRaisesRegex(AssertionError,'FIXED_METRIC_ENVIRONMENT'):P.selected_environment(bad,expected)
+                        wrong=dict(expected,SGLANG_GLM53_MOE_WMMA='0')
+                        with self.assertRaises(AssertionError):P.selected_environment(raw,wrong)
+                        wrong=dict(expected,SGLANG_GLM53_MHC_TILES='32,32,128,4')
+                        with self.assertRaises(AssertionError):P.selected_environment(raw,wrong)
+            for flag in (False,0,'2'):
+                with patch.object(P,'MHC_PREFILL',flag):
+                    with self.assertRaisesRegex(AssertionError,'INVALID_MHC_PREFILL_FLAG'):P.candidate_env('0')
+            with patch.object(P,'MHC_PREFILL','0'),patch.object(P,'MOE_WMMA','0'):
+                with self.assertRaisesRegex(AssertionError,'MHC_PREFILL_REQUIRES_MOE_WMMA1'):P.candidate_env('0')
+        commit='bd3e191ee7e839fa2b0cec80db9bc7d04c7b0cb0'
+        old_parent=subprocess.check_output(['git','show',commit+':lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py'],cwd=HERE)
+        old_helper=subprocess.check_output(['git','show',commit+':lib/bench/experiments/glm53-prefill-measurement-v1/measure.py'],cwd=HERE)
+        helper=load('mhc_default_control_companion',P.MEASURE)
+        current_parent=ast.parse((HERE/'parent.py').read_bytes());prior_parent=ast.parse(old_parent)
+        allowed={'candidate_env','selected_environment','source_plan','binding','bind_helper','identity_code'}
+        for old in (n for n in prior_parent.body if isinstance(n,ast.FunctionDef) and n.name not in allowed):
+            self.assertTrue(same(old,next(n for n in current_parent.body if isinstance(n,ast.FunctionDef) and n.name==old.name)),old.name)
+        prior_helper=ast.parse(old_helper)
+        for old in (n for n in prior_helper.body if isinstance(n,ast.FunctionDef) and n.name not in {'plan','wmma_scope'}):
+            self.assertTrue(same(old,function(P.MEASURE,old.name)),old.name)
+        # Compare old default views against its real immutable plan bytes,
+        # never the extended mutable plan reinterpreted as historical output.
+        with tempfile.TemporaryDirectory(prefix='immutable-mhc-default-CPU-') as tmp:
+            old_plan=subprocess.check_output(['git','show',commit+':lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json'],cwd=HERE)
+            (Path(tmp)/'source-plan.json').write_bytes(old_plan)
+            old={'__file__':str(Path(tmp)/'measure.py'),'__name__':'immutable_mhc_default'}
+            exec(compile(old_helper,'immutable-bd3-helper','exec'),old)
+            self.assertEqual(helper.plan(),old['plan']())
+            a=io.StringIO();b=io.StringIO()
+            with patch.object(sys,'argv',['measure.py']),contextlib.redirect_stdout(a):old['main']()
+            with patch.object(sys,'argv',['measure.py']),contextlib.redirect_stdout(b):helper.main()
+            self.assertEqual(a.getvalue(),b.getvalue())
 
     def test_unbound_before_lock_or_owned_work(self):
         p=P.local_plan()

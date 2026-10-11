@@ -309,6 +309,25 @@ from the ordinary 1024-token output budget. It does not qualify positive
 DECODE/C4, ordinary full sampling behavior, chat/EOS/tools, full OMP, timing,
 actual WMMA invocation or physical roofline.
 
+## Isolated mHC measurement
+
+Use the existing helper/parent's optional `MHC_PREFILL='0'` or `'1'`, with
+`MOE_WMMA='1'` in both arms. Omission preserves the prior plan and request path.
+The [package](../../results/glm53-nsr2-mhc-prefill-nix-build-actual-v1.json) and
+[launcher](../../results/glm53-nsr2-mhc-prefill-launcher-build-actual-v1.json)
+builds add only0017 to the common package; no0019 single-part path is present.
+Both arms bind `SGLANG_GLM53_MHC_PREFILL` and fixed
+`SGLANG_GLM53_MHC_PREFILL_TILES=32,32,64,4`, including four-rank hashed readback.
+
+The current 131072/.75/chunk1024/cadence0 envelope, identical rendered input
+IDs and common semantic nonce must remain fixed. Source/CPU controls qualify
+selection and saved stage proof only. The [actual four-host stage](../../results/glm53-nsr2-mhc-prefill-source-and-stage-actual-v1.json)
+verified all 41 file pins per host, unchanged production identities, idle
+counters and 16 owned child cleanups. Fresh source-bound parent/outer copies
+are required before live measurement. Actual mHC invocation,
+numerical compatibility and throughput are unmeasured; the historical 505.67
+rate remains a performance reference, not an attributed mHC gain.
+
 ## Historical entrypoints and preserved evidence
 
 | Entry or artifact | Status and use |

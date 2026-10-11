@@ -378,6 +378,79 @@ class Controls(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'INVALID_MOE_WMMA_FLAG'):M.cold_request(HERE/'not-created.json')
         self.assertNotIn('MOE_WMMA',M.plan()['bindings'])
 
+    def test_optional_mhc_exact_source_CPU_and_stage_gate(self):
+        runtime=Path('/nix/store/8j7hmswnk40m27lgc05cx4n92ffr6yz6-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-mhc-prefill-0.5.20')
+        package=runtime/'share/nsr2-forced-reference'
+        self.assertEqual(M.sha(package/'correspondence.json'),'83a0f18aa0451525b34d66848df58615c62976c6a0b78fbd59a474fd0fa4631c')
+        self.assertEqual(M.sha(package/'installed-cpu.json'),'b28b9b2142bdc033711d8a9ed7d02739f7c09c83556f6010a7bf229f72cce5b3')
+        with patch.object(M,'MOE_WMMA','1'),patch.object(M,'MHC_PREFILL','0'):
+            mhc=M.plan()['optional_mhc_prefill']
+        proof=json.loads((package/'correspondence.json').read_bytes())
+        self.assertEqual(proof['mhc_prefill'],mhc['source_proof'])
+        self.assertEqual(len(mhc['library_bytes_identical']),5)
+        with tempfile.TemporaryDirectory(prefix='mhc-measurement-source-CPU-') as tmp:
+            root=Path(tmp);serve=root/'serve';launcher=serve/'bin/glm53-serve'
+            launcher.parent.mkdir(parents=True)
+            launcher.write_bytes(Path(M.PRODUCTION_SERVE+'/bin/glm53-serve').read_bytes().replace(
+                M.NSR2.encode(),str(runtime).encode()))
+            site='lib/python3.13/site-packages/'
+            expected=M.plan()['optional_moe_wmma']['source_proof']
+            pins={str(runtime/site/n):pin for n,pin in expected['patched_sources_sha256'].items()}
+            pins[str(runtime/site/mhc['source_proof']['source'])]=mhc['source_proof']['patched_source_sha256']
+            pins.update({str(q):M.sha(q) for q in (package/'correspondence.json',package/'installed-cpu.json',launcher)})
+            source=dict(runtime=str(runtime),copy_store_path=str(serve),binding_plan_sha256='1'*64,file_pins=pins)
+            lease=dict(device=41,inode=123,inherited_fd=4,same_open_description_EX=True,
+                       separate_shared_and_exclusive_opens_blocked=True)
+            # Synthetic saved stage metadata exercises the existing gate only;
+            # this is not an actual staged/owned/loaded/model qualification.
+            stage=dict(schema='GLM53_NSR2_DIAGNOSTIC_RUNTIME_STAGE_RESULT_V1',
+                status='PINNED_NSR2_DIAGNOSTIC_RUNTIME_STAGED',failures=[],same_four_production_identities=True,
+                changes_to_serving=False,GPU_or_RDMA_initialization=False,copy_store_path=str(serve),
+                binding_plan_sha256='1'*64,verified_hosts={host:{'files':{q:True for q in pins}} for host in M.HOSTS},
+                owned_closure={'cleanup':{'status':'PASS','remaining_owned_descendants':[]},'lease':lease})
+            stage_path=root/'stage/result.json';stage_path.parent.mkdir()
+            (stage_path.parent/'source-plan.json').write_text(json.dumps(source))
+            (stage_path.parent/'lease-acquired.json').write_text(json.dumps(lease))
+            stage_path.write_text(json.dumps(stage))
+            for flag in ('0','1'):
+                with patch.object(M,'MOE_WMMA','1'),patch.object(M,'MHC_PREFILL',flag):
+                    result=M.wmma_scope(runtime,serve,stage_path)
+                    self.assertEqual(result['mhc_prefill']['flag'],flag)
+                    self.assertEqual(result['mhc_prefill']['tiles'],'32,32,64,4')
+                    self.assertIs(result['mhc_prefill']['native_invocation_observed'],False)
+            real_loads=json.loads
+            for target,mutate,code in (
+                ('proof',lambda value:value['mhc_prefill'].update(patch_sha256='0'*64),'MHC_PREFILL_SOURCE_PROOF'),
+                ('proof',lambda value:value['changed_python_files'].append(site+'unexpected.py'),'MOE_WMMA_OTHER_SOURCE_CHANGES'),
+                ('proof',lambda value:value['removed_stale_hook_bytecode'].pop(),'MHC_PREFILL_STALE_BYTECODE'),
+                ('proof',lambda value:value['library_bytes_identical'].pop(next(iter(value['library_bytes_identical']))),'MHC_PREFILL_FIVE_LIBRARY_CLOSURE'),
+                ('cpu',lambda value:value['mhc_prefill'].update(default_disabled=False),'MHC_PREFILL_INSTALLED_CPU'),
+                ('cpu',lambda value:value['source_sha256'].update(mhc_prefill_patch='0'*64),'MHC_PREFILL_INSTALLED_CPU')):
+                def modified_loads(raw,*args,**kwargs):
+                    value=real_loads(raw,*args,**kwargs)
+                    if value.get('schema')==('GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1' if target=='proof'
+                        else 'GLM53_NSR2_FORCED_REFERENCE_INSTALLED_CPU_V1'):mutate(value)
+                    return value
+                with patch.object(M,'MOE_WMMA','1'),patch.object(M,'MHC_PREFILL','0'),patch.object(M.json,'loads',modified_loads):
+                    with self.assertRaisesRegex(ValueError,code):M.wmma_scope(runtime,serve,stage_path)
+            source['file_pins'].pop(str(runtime/site/mhc['source_proof']['source']))
+            (stage_path.parent/'source-plan.json').write_text(json.dumps(source))
+            with patch.object(M,'MOE_WMMA','1'),patch.object(M,'MHC_PREFILL','0'):
+                with self.assertRaisesRegex(ValueError,'MOE_WMMA_STAGE_SOURCE_PINS'):M.wmma_scope(runtime,serve,stage_path)
+            with patch.object(M,'MOE_WMMA','1'),patch.object(M,'MHC_PREFILL',None):
+                with self.assertRaisesRegex(ValueError,'MOE_WMMA_OTHER_SOURCE_CHANGES'):M.wmma_scope(runtime,serve,stage_path)
+
+    def test_optional_mhc_preaction_selection_refusals(self):
+        for wmma,flag,code in ((None,'0','MHC_PREFILL_REQUIRES_MOE_WMMA1'),('0','1','MHC_PREFILL_REQUIRES_MOE_WMMA1'),
+                               ('1',False,'INVALID_MHC_PREFILL_FLAG'),('1',0,'INVALID_MHC_PREFILL_FLAG'),
+                               ('1','true','INVALID_MHC_PREFILL_FLAG'),('1','2','INVALID_MHC_PREFILL_FLAG')):
+            with patch.object(M,'MOE_WMMA',wmma),patch.object(M,'MHC_PREFILL',flag), \
+                 patch.object(M,'sha',side_effect=AssertionError('NO_SOURCE_LOCK_OR_HTTP_WORK')), \
+                 patch.object(M,'load',side_effect=AssertionError('NO_SOURCE_LOCK_OR_HTTP_WORK')):
+                with self.assertRaisesRegex(ValueError,code):M.cold_request(HERE/'not-created.json')
+        self.assertNotIn('MHC_PREFILL',M.plan()['bindings'])
+        self.assertNotIn('optional_mhc_prefill',M.plan())
+
     def test_default_unbound_and_original_messages(self):
         self.assertEqual(M.plan()['bindings'],dict.fromkeys(('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')))
         self.assertIsNone(M.plan()['effective_semantic_nonce'])

@@ -38,10 +38,68 @@ def fails(call, code=None):
         raise AssertionError('EXPECTED_REFUSAL')
 
 
+def mhc_controls():
+    """Real package bytes; CPU-only source negatives, no launcher/stage claim."""
+    import subprocess
+    from types import ModuleType
+    previous = subprocess.check_output(['git','show','bd3e191ee7e839fa2b0cec80db9bc7d04c7b0cb0:'+
+        'lib/bench/experiments/glm53-nsr2-diagnostic-launcher-v1/launcher-source.py'],cwd=HERE)
+    assert hashlib.sha256(previous).hexdigest() == '5cb415c9adedc7d60ca6796ab92485d39fc5f78c8620195cdcafe075fd895e89'
+    sys.addaudithook(forbid)
+    reader = load(HERE/'launcher-source.py','actual0017_launcher_source_CPU')
+    old = ModuleType('immutable_pre0017_launcher');old.__file__=str(HERE/'launcher-source.py')
+    exec(compile(previous,old.__file__,'exec'),old.__dict__)
+    runtime = Path('/nix/store/8j7hmswnk40m27lgc05cx4n92ffr6yz6-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-mhc-prefill-0.5.20')
+    plan={'production_baseline':'/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20'}
+    proof_path=runtime/'share/nsr2-forced-reference/correspondence.json'
+    cpu_path=runtime/'share/nsr2-forced-reference/installed-cpu.json'
+    assert reader.sha(proof_path)=='83a0f18aa0451525b34d66848df58615c62976c6a0b78fbd59a474fd0fa4631c'
+    assert reader.sha(cpu_path)=='b28b9b2142bdc033711d8a9ed7d02739f7c09c83556f6010a7bf229f72cce5b3'
+    evidence=reader.ordinary_runtime_evidence(runtime,plan);proof=evidence['proof'];cpu=evidence['cpu']
+    assert evidence['mhc_prefill']==proof['mhc_prefill']
+    source=runtime/'lib/python3.13/site-packages/sglang/kernels/ops/layernorm/mhc.py'
+    assert evidence['file_pins'][str(source)]==reader.MHC_PREFILL_PROFILE['patched_source_sha256']
+    for ordinary in ('/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20',
+        '/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20'):
+        assert reader.ordinary_runtime_evidence(Path(ordinary),plan)==old.ordinary_runtime_evidence(Path(ordinary),plan)
+    for field in ('patch_sha256','patched_source_sha256','baseline_source_sha256'):
+        wrong=copy.deepcopy(proof);wrong['mhc_prefill'][field]='0'*64
+        fails(lambda:reader.mhc_prefill_evidence(runtime,plan,wrong,cpu),'MHC_PREFILL_PACKAGE_PROOF_CHANGED')
+    for change in (lambda c:c['mhc_prefill'].update(default_disabled=False),
+                   lambda c:c['mhc_prefill'].update(native_or_numerical_qualification=True),
+                   lambda c:c['source_sha256'].update(profile='0'*64),
+                   lambda c:c.pop('mhc_prefill')):
+        wrong=copy.deepcopy(cpu);change(wrong)
+        fails(lambda:reader.mhc_prefill_evidence(runtime,plan,proof,wrong),'MHC_PREFILL_INSTALLED_CPU_CHANGED')
+    cached={Path(plan['production_baseline']):reader.inventory(Path(plan['production_baseline'])),runtime:reader.inventory(runtime)}
+    unrelated='lib/python3.13/site-packages/sglang/kernels/ops/attention/fla/kda.py'
+    library=next(iter(proof['library_bytes_identical']))
+    for name in (unrelated,library):
+        changed=copy.deepcopy(cached[runtime]);changed[name]['sha256']='0'*64
+        with patch.object(reader,'inventory',lambda root:changed if root==runtime else cached[root]):
+            fails(lambda:reader.mhc_prefill_evidence(runtime,plan,proof,cpu),'MHC_PREFILL_OTHER_KERNEL_OR_ELF_CHANGED')
+    exists=Path.exists;stale=runtime/reader.MHC_PREFILL_BYTECODE[0]
+    with patch.object(Path,'exists',lambda p:True if p==stale else exists(p)):
+        fails(lambda:reader.mhc_prefill_evidence(runtime,plan,proof,cpu),'MHC_PREFILL_SOURCE_OR_BYTECODE_CHANGED')
+    return dict(real_package_correspondence_sha256=reader.sha(proof_path),real_installed_CPU_sha256=reader.sha(cpu_path),
+        default_and_existing_WMMA_evidence_equal_immutable_bd3=True,exact0017_source_and_two_pycs_checked=True,
+        other_kernels_and_same_five_ELFs_checked=True,wrong_proof_CPU_kernel_ELF_and_stale_bytecode_refused=True,
+        launcher_stage_native_or_model_qualification=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
-    args = parser.parse_args(); sys.addaudithook(forbid)
+    parser.add_argument('--mhc-prefill-only',action='store_true')
+    args = parser.parse_args()
+    if args.mhc_prefill_only:
+        checks=mhc_controls()
+        value=dict(schema='GLM53_NSR2_MHC_PREFILL_LAUNCH_SOURCE_CPU_V1',status='PASS_SOURCE_CPU_ONLY',
+            checks=checks,source_sha256={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest()
+                for name in ('launcher-source.py','test-source.py')},build_native_network_fleet_or_lease_actions=False)
+        with args.out.open('x') as stream:json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+        print(json.dumps({'status':value['status'],'out':str(args.out)}));return
+    sys.addaudithook(forbid)
     reader = load(HERE / 'launcher-source.py', 'actual_nsr2_launch_source')
     stage = load(HERE / 'stage.py', 'actual_nsr2_source_stage')
     plan = json.loads((HERE / 'plan-unbound.json').read_bytes())
