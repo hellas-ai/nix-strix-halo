@@ -6,6 +6,8 @@ Root completed the NSR2-only forced-reference overlay build in session 77311, ex
 
 The build runs a stdlib-only gate: the complete generated script must equal the immutable ordinary NSR2 `y217` launcher byte for byte, replacing only the runtime path. The historical `l32` launcher has an empty tool PATH; `y217` adds the already-reviewed minimal systemd tool PATH while retaining the same executable body. Source receipts distinguish these two versions. The gate also requires the completed overlay's installed CPU/module/cache-identity receipts and checks bounded file pins for its twelve wrappers, three hooks/helper, five native libraries and original bootstrap/dependencies. It never imports Torch, HIP or serving.
 
+The first root launcher build (58888, exit 1) could not open `l32` inside the Nix sandbox: proof-only JSON paths had no declared dependency. The corrected recipe retains ten explicit `builtins.storePath` proof roots in `proofInputs` and consumes them in the builder. They cover both historical launchers, the frozen node file, bootstrap, HIP/HSA, both interpreters, wheel site and old xfcs MSCCL++ dependency. Repository builder/node sources and the actual diagnostic output remain interpolated inputs. The gate, script comparison, plan and all source pins are unchanged. `results/proof-inputs-v2.json` records only the exact dependency delta and actual storePath-context evaluation; final derivation `inputSrcs` and rebuild still require root inspection. Original failed-build evidence and v1 preparation receipts remain historical.
+
 After integration, root can build the launcher with:
 
 ```sh

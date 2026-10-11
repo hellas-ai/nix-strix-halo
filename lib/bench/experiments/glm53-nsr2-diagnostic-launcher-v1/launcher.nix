@@ -9,6 +9,20 @@ assert builtins.hashFile "sha256" ../../../../lib/bench/glm53-node.sh
   == "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94";
 let
   fixed = builtins.storePath;
+  # Every absolute store root opened by launcher-source.py, including proof-only
+  # historical inputs. JSON path strings alone do not carry a Nix dependency.
+  proofInputs = map fixed [
+    "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve"
+    "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve"
+    "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh"
+    "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap"
+    "/nix/store/gf68zwwwdsp8yd7fcrg3rdz4yg42j6p3-clr-sdk10-pm4-split-7.15.26333-pm4-7dda3ac-kpack"
+    "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1"
+    "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15"
+    "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7"
+    "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0"
+    "/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0"
+  ];
   serving = callPackage ../../../../pkgs/sglang/glm53/serve.nix {
     sglang-glm53-rocm = diagnosticRuntime;
     therock-python-wheels = fixed "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0";
@@ -24,12 +38,16 @@ let
   };
 in serving.overrideAttrs (old: {
   name = "glm53-serve-nsr2-forced-reference";
+  inherit proofInputs;
   passthru = (old.passthru or {}) // {
     experimentalDiagnosticOnly = true;
     exactRuntime = diagnosticRuntime;
     liveModuleAndMappedLibraryIdentityAssessed = false;
   };
   buildCommand = old.buildCommand + ''
+    for proof in ${builtins.concatStringsSep " " proofInputs}; do
+      test -e "$proof"
+    done
     PYTHONDONTWRITEBYTECODE=1 ${python3}/bin/python3 ${./launcher-source.py} \
       --runtime ${diagnosticRuntime} --launcher "$out" --plan ${./plan-unbound.json} \
       --builder ${../../../../pkgs/sglang/glm53/serve.nix} \
