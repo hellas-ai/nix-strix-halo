@@ -1,7 +1,9 @@
 # One cold OMP prefill using existing NSR2 metrics
 
-Source/CPU preparation only. No runtime patch, build, stage, request, lease or GPU
-work was performed. `measure.py` defaults to a local source plan; its live modes
+This is the metric and request contract, not a standalone operational runner.
+Use the [current prefill entrypoint](../glm53-prefill-measurement-parent-v1/README.md)
+for bound source, status, restoration and the root run command. The helper adds
+no runtime patch or new instrumentation package. `measure.py` defaults to a local source plan; its live modes
 refuse while the five root binding constants are null. `source-plan.json` pins
 36 actual source/evidence files. `cpu.json` records five focused CPU groups using
 the pinned scheduler, timer, request-time and streaming-usage bodies. The small
@@ -124,64 +126,31 @@ count plus output reserve. This is C1; the long C4 diagnostic's137747 prompt
 tokens would exceed the pool. No new model allocation or kernel workspace is
 introduced; event/Prometheus overhead remains part of the instrumentation.
 
-## Root-owned reuse and commands
+## Source and saved assessment
 
-Use a fresh derivative of the completed OMP parent and supervisor pinned in
-`source-plan.json`, retaining their actual inherited EX, owned child cleanup,
-finally removal, exact untrimmed42/stop, strict idle and original boots/dropins
-checks. Replace only candidate environment/current runtime binding and the
-measurement block. The historical OMP arm used ixij/jf8, cadence4 and a larger
-pool: do not run it unmodified or import its old kernel opt-ins into NSR2.
-Use current NSR2/y217 with its original source-bound production options, add
-only the metric flags/environment, and omit the DECODE journal-harvest block.
-The existing `glm_arm.sh` constructs `GLM_KEEP_ENV` from the explicit candidate
-environment; metrics timer must be among those explicit names. Restoration
-removes99 and starts the original declarative y217 unit, with no50 repair.
+The current parent reuses the completed OMP ownership/restoration helpers and
+forwards its same open EX descriptor only to the request child. Historical
+ixij/jf8 launch instructions and deadline calculations are superseded by the
+[current entrypoint](../glm53-prefill-measurement-parent-v1/README.md).
+The helper itself starts no service, opens no lease and stages no runtime.
+Tracked bindings stay null; the parent copies the helper with only constant
+bindings changed. Do not run a bare `--request` command or reopen a lock to
+work around inherited-descriptor refusal.
 
-Root binds a fresh copy of `measure.py` to actual runtime/serve scope evidence,
-its SHA and a fresh `codex-prefill-*` label before running. `STAGE` is the
-root-reviewed completed existing-runtime/config attestation, not a new build or
-staging action. Those bindings remain null in this proposal. The helper opens
-no lease, child, model library or service control; the parent owns all those
-operations and independently validates actual runtime scope.
-
-Default local preparation and focused CPU checks:
+Local source/CPU checks remain:
 
 ```sh
 python3 -B lib/bench/experiments/glm53-prefill-measurement-v1/measure.py
 python3 -B lib/bench/experiments/glm53-prefill-measurement-v1/test.py
 ```
 
-Measurement-block argv for the existing parent's `run_owned`, after root's
-fresh source bindings and candidate readiness (the placeholder must be replaced
-by the fresh copied source):
+Once root supplies the completed run and closure, use its copied helper and
+saved maps for local assessment, with no HTTP or GPU work:
 
 ```sh
-/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B ROOT_BOUND_MEASURE.py --request --campaign-lock-held --out FRESH_RUN/cold.json
+python3 -B RUN/src/measure.py --assess --before RUN/metrics-before.json --after RUN/metrics-after.json --after-repeat RUN/metrics-after-repeat.json --request-report RUN/cold.json
 ```
 
-For each of the four hosts, run through the existing owned SSH path on that
-host, before the request and twice after completion/strict idle. The parser
-retains only allowlisted scalars plus a digest of the complete metric response:
-
-```sh
-/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B ROOT_BOUND_MEASURE.py --query-host strix-3 --campaign-lock-held
-```
-
-Collect the four parsed packets into before/after/after-repeat maps keyed by
-the exact host names, then run locally:
-
-```sh
-python3 -B ROOT_BOUND_MEASURE.py --assess --before FRESH_RUN/metrics-before.json --after FRESH_RUN/metrics-after.json --after-repeat FRESH_RUN/metrics-after-repeat.json --request-report FRESH_RUN/cold.json
-```
-
-Use a fresh outer deadline of4200s for the root derivative. Primary candidate
-startup/request/removal/restoration bounds720/900/360/600 sum2580s. Five
-four-host production/candidate snapshot sets at12s add240; twelve exporter
-queries at10s add120; existing idle gates reserve50. At most37 owned commands
-at19s cleanup grace add703, plus outer19: total3712, leaving488 for local setup
-and checks. This is a declared conservative envelope for the minimal derivative
-without historical graph-journal commands; the outer timeout remains the final
-bound, not a universal filesystem latency guarantee. Root must account for any
-extra commands before execution. Only the root-owned derivative executes; this
-deliverable adds no controller or separate audit workflow.
+The helper's numerical test inputs and five-group CPU receipt remain test
+evidence. Saved historical cold rates and their limits remain in the
+[saved rate note](../../../../docs/glm53-prefill-rate-saved-2026-10-11.md).
