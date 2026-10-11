@@ -2,6 +2,8 @@
 """Actual reviewed-body reuse, fake collection handles and pre-lease refusals."""
 import argparse
 import ast
+import contextlib
+import io
 import importlib.util
 import json
 from pathlib import Path
@@ -40,6 +42,93 @@ def finally_body(node):
     return result
 
 
+def journal_controls(adapter, plan, old):
+    reference = load(old / 'src/lib/bench/glm53-forced-reference-arm-v2.py', 'journal_CPU_original')
+    parser_source = (HERE.parents[1] / 'glm53-cache-depth-check.py').read_text()
+    original = reference.journal_source(123)
+    augmented = adapter.diagnostic_journal_source(original, parser_source)
+    fails(lambda: adapter.diagnostic_journal_source(original, parser_source + '\n'))
+    fails(lambda: adapter.diagnostic_journal_source(original.replace('rows.append(row)', 'rows.extend([row])'), parser_source))
+    depth = dict(rid_sha256='a'*64, host_monotonic_ns=10, stage='before_insert',
+        finished=False, prefix_tokens=576, extend_start=576, extend_end=1600,
+        branching_depth=None, raw_tracked_depth=1600, effective_cache_depth=1600,
+        available_raw_token_count_at_stage=1600, raw_key_token_count=1024,
+        key_floor=1024, key_floor_basis='actual_aligned_key', page_size=1024, is_bigram=False)
+    forced = dict(row=0, position=0, token_id=42, seq_len=1600, request_sha256='a'*64,
+        forward_mode='EXTEND', rank=0, raw_batch_size=4, raw_logprobs_before_forcing=True,
+        unknown_secret='discard-this-value')
+    entries = [dict(MESSAGE='WARNING ordinary discarded-secret', _PID='99', _BOOT_ID='b'*32)]
+    entries.append(dict(MESSAGE='[TP0] GLM53_CACHE_DEPTH '+json.dumps(depth), _PID='99', _BOOT_ID='b'*32))
+    entries.append(dict(MESSAGE='GLM53_FORCED_DECODE '+json.dumps(forced), _PID='99', _BOOT_ID='b'*32))
+    # Keep malformed/unknown rows visible as hashes without persisting raw data.
+    for changes, identity in [({'effective_cache_depth':True}, {}),
+                              ({'effective_cache_depth':float('nan')}, {}),
+                              ({'effective_cache_depth':float('inf')}, {}),
+                              ({'unknown_secret':'discard-this-value'}, {}),
+                              ({}, {'_PID':'bad'}), ({}, {'_BOOT_ID':'bad'})]:
+        entries.append(dict(MESSAGE='[TP0] GLM53_CACHE_DEPTH '+json.dumps(dict(depth, **changes)),
+            **dict({'_PID':'99', '_BOOT_ID':'b'*32}, **identity)))
+    entries.append(dict(MESSAGE='[TP9] GLM53_CACHE_DEPTH '+json.dumps(depth), _PID='99', _BOOT_ID='b'*32))
+    entries.append(dict(MESSAGE='GLM53_FORCED_DECODE malformed discarded-secret', _PID='99'))
+    entries.append(dict(MESSAGE='GLM53_FORCED_DECODE '+json.dumps(forced), _PID='99'))
+    raw = '\n'.join(json.dumps(entry) for entry in entries)
+    import subprocess
+    def capture(text):
+        calls = []
+        def output(command, **kwargs):
+            assert command == ['journalctl','-u','glm53-serve','--no-pager','-o','json','--since','@123']
+            assert kwargs == {'text':True}
+            calls.append(command)
+            return raw
+        stream = io.StringIO()
+        with patch.object(subprocess, 'check_output', output), contextlib.redirect_stdout(stream):
+            exec(compile(text, '<source-bound-journal-CPU>', 'exec'), {})
+        assert len(calls) == 1
+        return json.loads(stream.getvalue())
+    prior, current = capture(original), capture(augmented)
+    assert {key:current[key] for key in prior} == prior
+    assert set(current) - set(prior) == {'cache_depth_records','forced_journal_indices','forced_journal_boot_ids'}
+    assert current['forced_journal_indices'] == [3,12]
+    assert current['forced_journal_boot_ids'] == ['b'*32,None]
+    rows = current['cache_depth_records']
+    assert rows[0] == dict(kind='depth', tp_rank=0, row=depth, pid=99, boot_id='b'*32, journal_index=2)
+    assert len(rows) == 8 and all(set(row) == {'kind','line_sha256','journal_index'} for row in rows[1:])
+    assert 'discard-this-value' not in json.dumps(current) and 'discarded-secret' not in json.dumps(current)
+    assert adapter.driver(Path('/unused-CPU-only'), plan).base(None).journal_source(123) == original
+    with tempfile.TemporaryDirectory(prefix='nsr2-cache-parser-CPU-') as tmp:
+        bundle = Path(tmp) / 'bundle'; bundle.mkdir()
+        ordinary = json.loads(json.dumps(plan))
+        adapter.prepare_diagnostic_assets(bundle, ordinary)
+        assert ordinary == plan and not list(bundle.rglob('*'))
+        diagnostic = json.loads(json.dumps(plan))
+        proof_path = Path(tmp) / 'proof.json'
+        package = dict(status='PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE',
+            baseline_runtime=plan['production_baseline'], candidate_runtime='CPU-runtime',
+            cache_depth_diagnostic=adapter.CACHE_DEPTH_PROOF)
+        proof_path.write_text(json.dumps(package))
+        diagnostic['bindings'].update(runtime='CPU-runtime', bundle_path=str(bundle),
+            package_correspondence={'path':str(proof_path),'sha256':adapter.sha(proof_path)})
+        fails(lambda: adapter.validate_diagnostic_assets(diagnostic))
+        adapter.prepare_diagnostic_assets(bundle, diagnostic)
+        adapter.validate_diagnostic_assets(diagnostic)
+        assert adapter.driver(bundle, diagnostic).base(None).journal_source(123) == augmented
+        assert len(list(bundle.rglob('*.py'))) == 1
+        wrong = json.loads(json.dumps(diagnostic)); wrong['cache_depth_journal']['parser']['sha256'] = '0'*64
+        fails(lambda: adapter.validate_diagnostic_assets(wrong))
+        wrong = json.loads(json.dumps(diagnostic)); wrong['bindings']['runtime'] = 'wrong-runtime'
+        fails(lambda: adapter.validate_diagnostic_assets(wrong))
+        package['cache_depth_diagnostic'] = dict(adapter.CACHE_DEPTH_PROOF, unknown=True)
+        proof_path.write_text(json.dumps(package))
+        diagnostic['bindings']['package_correspondence']['sha256'] = adapter.sha(proof_path)
+        fails(lambda: adapter.validate_diagnostic_assets(diagnostic))
+        parser_path = Path(diagnostic['cache_depth_journal']['parser']['path'])
+        parser_path.write_text(parser_source + '\n')
+        package['cache_depth_diagnostic'] = adapter.CACHE_DEPTH_PROOF
+        proof_path.write_text(json.dumps(package))
+        diagnostic['bindings']['package_correspondence']['sha256'] = adapter.sha(proof_path)
+        fails(lambda: adapter.validate_diagnostic_assets(diagnostic))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
@@ -58,6 +147,7 @@ def main():
         manifest = json.loads((old / 'bundle.json').read_bytes())
         for name, pin in manifest['files'].items():
             assert adapter.sha(old / name) == pin
+        journal_controls(adapter, plan, old)
         for name, factory, changed in [('bridge', adapter.bridge_source, {'live', 'assess'}),
                                       ('outer', adapter.outer_source, {'control_receipt', 'output_paths', 'main'})]:
             original = functions(Path(plan['reviewed_sources'][name]['path']).read_text())
@@ -127,7 +217,9 @@ def main():
         groups=['reviewed complete historical manifest/source bytes',
             'all untouched functions and exact owned/restoration finally AST retained',
             'actual ordinary collector and all320 forced-ID derivation on fake handles',
-            'pre-lease null binding, widened limit, nonfinite and reference-default refusals'],
+            'pre-lease null binding, widened limit, nonfinite and reference-default refusals',
+            'same journal query and exact original numerical records with typed metadata sidecars',
+            'conditional exact parser/package binding and malformed identity/schema/hash refusals'],
         source_sha256={name:adapter.sha(HERE/name) for name in
             ('bridge-rebinding.py','bridge-driver.py','bridge-outer.py','bridge-plan-unbound.json','test-bridge.py')},
         no_actual_model_numerical_sampling_law_C4_graph_or_health_qualification=True,

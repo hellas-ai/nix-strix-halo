@@ -11,6 +11,22 @@ from types import ModuleType
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 CONTRACT = HERE / 'bridge-plan-unbound.json'
+CACHE_DEPTH_PARSER_SHA = '801bdd9f150f896d6ae7e10e0d8c81a3fea1f3b2ca15a2605d2688aff8feb2b2'
+CACHE_DEPTH_PROOF = {
+    'enabled': True,
+    'patch_sha256': '71f92514318697b95b2480110e3356947c1c8e1220e5f9147e0bc52f1269f08e',
+    'baseline_sources_sha256': {
+        'sglang/srt/mem_cache/unified_cache/components/mamba.py':
+            '1235889c687b8ca6fce95992e5f5ac4bb25dcaa7610f168ae21e6ffb9371d095',
+        'sglang/srt/mem_cache/unified_radix_cache.py':
+            'df8b72f0382c452d58497d3020c9f666f03ec1d6e5979ec4ea6efc3dbafc9b41'},
+    'patched_sources_sha256': {
+        'sglang/srt/mem_cache/unified_cache/components/mamba.py':
+            'ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e',
+        'sglang/srt/mem_cache/unified_radix_cache.py':
+            '92744ae4876479c3bf7838cb6c55888d2416629f9ea1b3b37a8d0c5288a3214b',
+        'sglang/srt/mem_cache/glm53_cache_depth_diagnostic.py':
+            'df27aff75590bd629d92ae1af68c76fe53635e9326e94e36dbe1b8aa0f73ad07'}}
 
 
 def sha(path):
@@ -49,7 +65,106 @@ def contract(path=CONTRACT, bound=False):
               and package['baseline_runtime'] == plan['production_baseline'], 'WRONG_NSR2_PACKAGE_CLOSURE')
         check(sha(Path(binding['bundle_path']) / 'bundle.json') == binding['bundle_sha256'],
               'FRESH_BRIDGE_BUNDLE_CHANGED')
+    validate_diagnostic_assets(plan)
     return plan
+
+
+def diagnostic_package(plan):
+    pin = plan['bindings'].get('package_correspondence')
+    if pin is None:
+        return None
+    check(sha(pin['path']) == pin['sha256'], 'BOUND_PACKAGE_RECEIPT_CHANGED')
+    package = json.loads(Path(pin['path']).read_bytes())
+    proof = package.get('cache_depth_diagnostic')
+    if proof is None:
+        return None
+    check(package['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+          and package['candidate_runtime'] == plan['bindings']['runtime']
+          and package['baseline_runtime'] == plan['production_baseline'], 'WRONG_DIAGNOSTIC_PACKAGE')
+    check(proof == CACHE_DEPTH_PROOF and proof['enabled'] is True, 'WRONG_CACHE_DEPTH_SOURCE_PROOF')
+    return proof
+
+
+def prepare_diagnostic_assets(bundle, plan):
+    """Copy one existing parser only for the exact installed diagnostic proof."""
+    proof = diagnostic_package(plan)
+    if proof is None:
+        check('cache_depth_journal' not in plan and 'cache_depth_parser' not in plan['reviewed_sources'],
+              'UNPROVEN_CACHE_DEPTH_COLLECTOR')
+        return
+    check(str(bundle) == plan['bindings']['bundle_path'], 'WRONG_DIAGNOSTIC_BUNDLE')
+    source = HERE.parents[1] / 'glm53-cache-depth-check.py'
+    check(sha(source) == CACHE_DEPTH_PARSER_SHA, 'CACHE_DEPTH_PARSER_CHANGED')
+    target = bundle / 'src/lib/bench/glm53-cache-depth-check.py'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open('xb') as stream:
+        stream.write(source.read_bytes())
+    parser = {'path': str(target), 'sha256': CACHE_DEPTH_PARSER_SHA}
+    plan['reviewed_sources']['cache_depth_parser'] = parser
+    plan['cache_depth_journal'] = {'parser': parser, 'package_diagnostic': proof}
+
+
+def validate_diagnostic_assets(plan):
+    proof = diagnostic_package(plan)
+    marker = plan.get('cache_depth_journal')
+    if proof is None:
+        check(marker is None and 'cache_depth_parser' not in plan['reviewed_sources'],
+              'UNPROVEN_CACHE_DEPTH_COLLECTOR')
+        return
+    parser = {'path': str(Path(plan['bindings']['bundle_path']) /
+                         'src/lib/bench/glm53-cache-depth-check.py'),
+              'sha256': CACHE_DEPTH_PARSER_SHA}
+    check(marker == {'parser': parser, 'package_diagnostic': proof}
+          and plan['reviewed_sources'].get('cache_depth_parser') == parser,
+          'MISSING_OR_WRONG_CACHE_DEPTH_COLLECTOR')
+    check(sha(parser['path']) == parser['sha256'], 'CACHE_DEPTH_PARSER_CHANGED')
+
+
+def diagnostic_journal_source(original, parser_source):
+    """Augment the same query with typed metadata; retain the numerical rows."""
+    check(hashlib.sha256(parser_source.encode()).hexdigest() == CACHE_DEPTH_PARSER_SHA,
+          'CACHE_DEPTH_PARSER_CHANGED')
+    names = {'FIELDS', 'OPTIONAL_INTS', 'INTS', 'validate', 'journal_record'}
+    selected = []
+    found = set()
+    for node in ast.parse(parser_source).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            name = node.targets[0].id
+        elif isinstance(node, ast.FunctionDef):
+            name = node.name
+        else:
+            continue
+        if name in names:
+            selected.append(node); found.add(name)
+    check(found == names and len(selected) == len(names), 'CACHE_DEPTH_PARSER_BODY_CHANGED')
+    definitions = ast.unparse(ast.Module(body=selected, type_ignores=[])) + '\n'
+    text = edited(original, 'rows=[];invalid=[];warnings=errors=0\n', definitions +
+        'rows=[];invalid=[];warnings=errors=0\ncache_depth_records=[];forced_journal_indices=[];forced_journal_boot_ids=[]\n')
+    text = edited(text, 'for line in raw.splitlines():\n',
+                  'for journal_index,line in enumerate(raw.splitlines(),1):\n')
+    text = edited(text, " if 'GLM53_FORCED_DECODE ' not in message: continue\n", """ if 'GLM53_CACHE_DEPTH ' in message:
+  depth=journal_record(message)
+  pid=entry.get('_PID');boot=entry.get('_BOOT_ID')
+  if (depth.get('kind')!='depth' or type(depth.get('tp_rank')) is not int or not 0<=depth['tp_rank']<4
+      or not str(pid).isdigit() or int(pid)<=0 or not isinstance(boot,str) or not re.fullmatch('[0-9a-f]{32}',boot)):
+   depth={'kind':'invalid_depth','line_sha256':hashlib.sha256(message.encode()).hexdigest()}
+  else:
+   depth.update(pid=int(pid),boot_id=boot)
+  depth['journal_index']=journal_index
+  cache_depth_records.append(depth)
+ if 'GLM53_FORCED_DECODE ' not in message: continue
+""")
+    text = edited(text, '  rows.append(row)\n', """  rows.append(row)
+  forced_journal_indices.append(journal_index)
+  boot=entry.get('_BOOT_ID')
+  forced_journal_boot_ids.append(boot if isinstance(boot,str) and re.fullmatch('[0-9a-f]{32}',boot) else None)
+""")
+    text = edited(text,
+        "print(json.dumps({'records':rows,'invalid_hook_sha256':invalid,'warning_lines':warnings,'error_lines':errors}))",
+        "print(json.dumps({'records':rows,'invalid_hook_sha256':invalid,'warning_lines':warnings,'error_lines':errors,"
+        "'cache_depth_records':cache_depth_records,'forced_journal_indices':forced_journal_indices,"
+        "'forced_journal_boot_ids':forced_journal_boot_ids}))")
+    return text
 
 
 def edited(text, old, new):
@@ -130,6 +245,7 @@ def validate_current_reference_flags(initial):
 
 
 def verify_bundle(bundle, plan):
+    validate_diagnostic_assets(plan)
     binding = plan['bindings']
     check(str(bundle) == binding['bundle_path'] and sha(bundle / 'bundle.json') == binding['bundle_sha256'],
           'WRONG_FRESH_BRIDGE_BUNDLE')
@@ -184,6 +300,11 @@ def driver(bundle, plan):
     reference.RUNTIME = plan['bindings']['runtime']
     reference.SERVE = plan['bindings']['launcher']
     reference.verify = lambda actual: verify_bundle(actual, plan)
+    validate_diagnostic_assets(plan)
+    if 'cache_depth_journal' in plan:
+        original_journal = reference.journal_source
+        parser_source = Path(plan['cache_depth_journal']['parser']['path']).read_text()
+        reference.journal_source = lambda since: diagnostic_journal_source(original_journal(since), parser_source)
     bridge = view(bridge_source(plan), bundle / 'src/lib/bench/glm53-normal-forced-bridge-arm.py',
                   'nsr2_diagnostic_bridge_view')
     bridge.base = lambda _: reference
