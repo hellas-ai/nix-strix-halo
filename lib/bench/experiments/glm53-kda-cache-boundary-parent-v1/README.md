@@ -54,3 +54,14 @@ all4 unchanged production identities, zero owned closure and30 files/host
 must exactly equal the fresh lane's `raw-capture` directory. After bindings
 change, the supervisor's parent source hash must be updated. No stage, build,
 lease, model request or GPU work was performed by this proposal.
+
+The separate `stage.py` now binds root's completed build receipt
+`e9f8d20b…acf92` for runtime9ffm… and launcher499v…. It adapts only the existing
+v2 staging plan's source map/count and schema/status strings; the entire
+run/ownership/snapshot/idle/finally/cleanup body remains the same after those
+string substitutions. Its default path hashes local files and prints the30-pin
+plan; only explicit `--run` enables the existing root-owned staging body.
+`test-stage.py` checks the actual build map, unchanged run AST, null/wrong-build
+refusal before Ops, integer build exit, literal true verification rows and
+integer-zero idle counters. No stage was executed here. Parent build/stage
+bindings remain null until root binds the successful stage result.
