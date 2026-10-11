@@ -198,6 +198,16 @@ or shared seal exists. Published cleanup can lag HTTP completion; this does not
 establish the cause or exclude requests outside the campaign lease. Numerical
 assessment requires separate qualification. Default cold measurement remains unchanged.
 
+The [reviewed bounded-idle correction](../../results/glm53-nsr2-original-ordinary-bounded-idle-source-actual-v1.json)
+reuses the pinned 15-second wait before/after each collector, with fresh sample
+paths and all attempts retained. Every successful row still requires seven
+exact integer-zero counters; persistent busy, float zero and boolean false fail.
+Sample-ledger transport errors become type/hash/length records before persistence.
+Four focused CPU controls plus two privacy/failure controls passed, with an
+independent AST review. Generation requests, 300-second owned children,
+150-second HTTP and 4200-second outer bounds, and restoration stay unchanged.
+This source correction does not qualify a reference seal or model numerics.
+
 Root prints the plan with `parent.py --ordinary-seal-plan-template`, freezes
 its bytes, and binds a fresh source copy's runtime, launcher, scope attestation,
 label and `COLLECTION_PLAN/COLLECTION_PLAN_SHA`. The existing outer's local plan

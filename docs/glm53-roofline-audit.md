@@ -95,7 +95,10 @@ post-collection load snapshot showed one running request and 4224 active tokens;
 all seven counter types were integers. Restoration, 16 owned pairs, 66 recorded
 process births and retained EX independently closed. A successful reference
 seal remains absent; the snapshot does not assign the cause or exclude external
-requests. The current prefill guide owns the bounded idle-wait correction.
+requests. The [reviewed bounded idle wait](../lib/bench/results/glm53-nsr2-original-ordinary-bounded-idle-source-actual-v1.json)
+requires the same seven exact integer-zero counters within 15 seconds and retains
+safe sample evidence. CPU/source checks passed; actual seal qualification is
+still outstanding. The current prefill guide owns this procedure.
 The default cold path and restored production stay intact.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)

@@ -524,6 +524,7 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
         template=P.ordinary_source_plan();source_modules=P.ordinary_modules;actual_module=P.module
         observed=[];receipt=dict(inherited_fd=4,device=41,inode=1,
             same_open_description_exclusive=True,separate_shared_open_blocked=True)
+        secret='SECRET_TRANSPORT_TEXT_NOT_TO_PERSIST'
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);label='codex-prefill-ordinary-cpu-only';out=root/'runs'/label;out.mkdir(parents=True)
             plan=root/'plan.json';plan.write_text(json.dumps(template));(out/'caller-lock.json').write_text(json.dumps(receipt))
@@ -531,7 +532,24 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
             def load(name,path):
                 if name=='original_ordinary_inherited_lock':
                     def attested():observed.append('EX-attested');return dict(receipt)
-                    return NS(lock_attested=attested)
+                    lock=actual_module(name,path);lock.lock_attested=attested
+                    queries=[];clock={'now':0.0}
+                    def published(url,timeout):
+                        self.assertIn('EX-attested',observed)
+                        self.assertEqual(url,'http://strix-3:31041/v1/loads?include=core,spec')
+                        self.assertGreater(timeout,0);self.assertLessEqual(timeout,5)
+                        row=dict.fromkeys(('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens',
+                            'num_used_tokens','num_total_tokens','num_active_tokens','num_prealloc_ready_tokens'),0)
+                        if len(queries)==1:
+                            self.assertTrue(any(u.endswith('/generate') for u in seen_http))
+                            row.update(num_running_reqs=1,num_used_tokens=4224,num_total_tokens=4224,num_active_tokens=4224)
+                        if len(queries)==2:
+                            queries.append(None);raise OSError(secret)
+                        queries.append(row)
+                        return io.BytesIO(json.dumps({'loads':[row]}).encode())
+                    lock.urllib=NS(request=NS(urlopen=published))
+                    lock.time=NS(monotonic=lambda:clock['now'],sleep=lambda seconds:clock.update(now=clock['now']+seconds))
+                    return lock
                 return actual_module(name,path)
             vocab=154880;lp=-math.log(vocab);vector=[[lp,i] for i in range(vocab)]
             expected_groups=[];seen_http=[]
@@ -573,6 +591,18 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                         '--out',str(out/('ordinary-'+kind+'.json'))]),contextlib.redirect_stdout(io.StringIO()):
                         self.assertEqual(P.main(),0)
                 self.assertEqual(expected_groups,[[1,1,4,4],[1,1,4]])
+                for kind in ('scores','full'):
+                    samples=out/('ordinary-'+kind+'-strict_idle_after-idle.samples.jsonl')
+                    rows=[json.loads(line) for line in samples.read_text().splitlines()]
+                    self.assertEqual([row['passed'] for row in rows],[False,False,True])
+                    raw=[json.loads((out/row['raw_file']).read_bytes()) for row in rows if row['raw_file'] is not None]
+                    self.assertEqual(raw[0]['loads'][0]['num_active_tokens'],4224)
+                    self.assertTrue(all(type(v) is int and v==0 for v in raw[1]['loads'][0].values()))
+                    self.assertIsNone(rows[1]['raw_file']);self.assertEqual(rows[1]['error']['type'],'OSError')
+                    self.assertEqual(rows[1]['error']['message_sha256'],hashlib.sha256(secret.encode()).hexdigest())
+                    self.assertNotIn(secret,samples.read_text())
+                    self.assertTrue(all(type(row['attempt']) is int and type(row['monotonic']) is float for row in rows))
+                self.assertEqual(sum(u.endswith('/generate') for u in seen_http),24)
                 seal=P.ordinary_seal(out)
                 self.assertEqual(seal['status'],'COMPLETE_ORIGINAL_NSR2_ORDINARY_TOKEN_SEAL')
                 self.assertFalse(seal['numerical_quality_or_performance_qualified'])
@@ -600,7 +630,9 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
         global ORDINARY_REPRODUCTION
         ORDINARY_REPRODUCTION=dict(actual_child_CLI_and_checker_collect=True,outputs={'scores':320,'full':24},
             fake_network_only=True,all_full_vectors_parsed=True,EX_rejection_before_HTTP=True,
-            wrong_geometry_nonfinite_refused=True,ordinary_seal_is_not_quality_or_metrics_PASS=True)
+            wrong_geometry_nonfinite_refused=True,ordinary_seal_is_not_quality_or_metrics_PASS=True,
+            actual_pinned_wait_idle_after_HTTP_busy_then_seven_zero=True,no_generation_retry=True)
+        ORDINARY_REPRODUCTION.update(secret_transport_retry_ledger_hashed_before_persist=True)
 
     def test_ordinary_failure_retention_and_actual_parent_attachment(self):
         import math
@@ -610,16 +642,24 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
               'num_total_tokens','num_active_tokens','num_prealloc_ready_tokens')
         lease=dict(inherited_fd=4,device=41,inode=1,same_open_description_exclusive=True,separate_shared_open_blocked=True)
         sentinel='SECRET_RESPONSE_OR_EXCEPTION_TEXT_NOT_TO_PERSIST'
-        for fault in ('nonzero','float','configuration','collect','monitor'):
+        for fault in ('nonzero','float','false','configuration','collect','monitor','transport'):
             with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temporary:
                 root=Path(temporary);label='codex-prefill-observability-'+fault+'-cpu';out=root/'runs'/label;out.mkdir(parents=True)
                 plan=root/'plan.json';plan.write_text(json.dumps(template));pin=P.sha(plan)
                 (out/'parent-arm.py').write_bytes((HERE/'parent.py').read_bytes())
                 (out/'caller-lock.json').write_text(json.dumps(lease))
                 counters={'strict':0,'info':0,'generates':0}
-                monitor_failed=threading.Event();returned={}
+                monitor_failed=threading.Event();returned={};transport={};clock={'now':0.0}
                 def module(name,path):
-                    if name=='original_ordinary_inherited_lock':return NS(lock_attested=lambda:dict(lease))
+                    if name=='original_ordinary_inherited_lock':
+                        lock=actual_module(name,path);lock.lock_attested=lambda:dict(lease)
+                        def published(url,timeout):
+                            if fault=='transport' and counters['strict']>=1:
+                                counters['strict']+=1;raise OSError(sentinel)
+                            return io.BytesIO(json.dumps(transport['http'](url,timeout=timeout)).encode())
+                        lock.urllib=NS(request=NS(urlopen=published))
+                        lock.time=NS(monotonic=lambda:clock['now'],sleep=lambda seconds:clock.update(now=clock['now']+seconds))
+                        return lock
                     return actual_module(name,path)
                 def sources(value):
                     checker,bridge,adapter=actual_sources(value);info=copy.deepcopy(adapter.CURRENT_QUALITY_SERVER)
@@ -635,9 +675,10 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                             row=dict.fromkeys(keys,0);row['unrelated_private_field']=sentinel
                             if 'include=core,spec' in url:
                                 counters['strict']+=1
-                                if counters['strict']==2:
+                                if counters['strict']>=2:
                                     if fault in ('nonzero','monitor'):row['num_active_tokens']=1
                                     if fault=='float':row['num_waiting_uncached_tokens']=0.0
+                                    if fault=='false':row['num_running_reqs']=False
                             return {'loads':[row],'unrelated_private_field':sentinel}
                         self.assertEqual(url,'http://192.168.23.25:31041/generate')
                         self.assertEqual(timeout,150);self.assertNotIn('custom_params',body['sampling_params'])
@@ -648,6 +689,7 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                             'completion_tokens':n,'output_token_logprobs':[[lp,0]]*n,
                             'output_top_logprobs':[[[lp,0],[lp,1],[lp,2]]]*n,'cached_tokens':0,'finish_reason':'length'}}
                     checker.http_json=http
+                    transport['http']=http
                     if fault=='collect':checker.collect=lambda args:(_ for _ in ()).throw(RuntimeError(sentinel))
                     if fault=='monitor':
                         original_collect=checker.collect
@@ -666,7 +708,8 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                         P.collect_ordinary('scores',out/'ordinary-scores.json')
                     path=out/'ordinary-scores-failure.json';failure=json.loads(path.read_bytes())
                     self.assertEqual(failure['phase'],{'nonzero':'strict_idle_after','float':'strict_idle_after',
-                        'configuration':'configuration_after','collect':'collect','monitor':'strict_idle_after'}[fault])
+                        'false':'strict_idle_after','configuration':'configuration_after','collect':'collect',
+                        'monitor':'strict_idle_after','transport':'strict_idle_after'}[fault])
                     self.assertFalse((out/'ordinary-scores.json').exists());self.assertFalse((out/'ordinary-token-seal.json').exists())
                     self.assertNotIn(sentinel,path.read_text());self.assertNotIn('input_ids',path.read_text())
                     self.assertNotIn('output_ids',path.read_text());self.assertNotIn('unrelated_private_field',path.read_text())
@@ -684,7 +727,7 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                         self.assertEqual(sum(len(r['output_ids']) for r in rows),320)
                         self.assertEqual([len(g) for g in retained['trace']['groups']],[1,1,4,4])
                         self.assertEqual(counters['generates'],14)  # Four original warmups + ten original scored requests.
-                        self.assertEqual(failure['loads']['phase'],'strict_idle_after')
+                        self.assertEqual(failure['loads']['phase'],'strict_idle_before' if fault=='transport' else 'strict_idle_after')
                         if fault=='monitor':
                             raw_error='RuntimeError: '+sentinel
                             original_errors=returned['trace']['observations']['errors']
@@ -695,6 +738,19 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                                 for error in original_errors])
                     if fault=='nonzero':self.assertEqual(failure['loads']['rows'][0]['num_active_tokens'],{'type':'int','value':1})
                     if fault=='float':self.assertEqual(failure['loads']['rows'][0]['num_waiting_uncached_tokens'],{'type':'float','value':None})
+                    if fault=='false':self.assertEqual(failure['loads']['rows'][0]['num_running_reqs'],{'type':'bool','value':None})
+                    if fault in ('nonzero','float','false','monitor','transport'):
+                        self.assertEqual(failure['exception']['type'],'RuntimeError')
+                        self.assertEqual(clock['now'],15.0)
+                        samples=out/'ordinary-scores-strict_idle_after-idle.samples.jsonl'
+                        attempts=[json.loads(line) for line in samples.read_text().splitlines()]
+                        self.assertEqual(len(attempts),60);self.assertTrue(all(not row['passed'] for row in attempts))
+                        self.assertTrue(all((out/row['raw_file']).is_file() for row in attempts if row['raw_file'] is not None))
+                        if fault=='transport':
+                            self.assertTrue(all(row['raw_file'] is None for row in attempts))
+                            self.assertTrue(all(row['error']['type']=='OSError' and
+                                row['error']['message_sha256']==hashlib.sha256(sentinel.encode()).hexdigest() for row in attempts))
+                            self.assertNotIn(sentinel,samples.read_text())
                     # Execute the real parent's failure handler, without running lifecycle or commands.
                     node=function(HERE/'parent.py','execute');handler=next(n for n in node.body if isinstance(n,ast.Try)).handlers
                     attempt=ast.Try(body=ast.parse("raise RuntimeError('CPU parent child failed')").body,
@@ -718,7 +774,9 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
             returned320_positions_retained_unqualified=True,no_final_trace_or_seal_on_failure=True,
             actual_parent_failure_handler_authenticates_refs=True,corrupt_plan_or_partial_ref_refused=True,
             raw_sensitive_response_and_exception_text_absent=True,collect_failure_without_return_does_not_invent_trace=True)
-        ORDINARY_FAILURE_REPRODUCTION.update(actual_returned_monitor_error_hashed=True,original_returned_trace_unmodified=True)
+        ORDINARY_FAILURE_REPRODUCTION.update(actual_returned_monitor_error_hashed=True,original_returned_trace_unmodified=True,
+            actual_pinned_wait_idle_persistent_busy_and_malformed_expire=True,all_samples_retained=True)
+        ORDINARY_FAILURE_REPRODUCTION.update(secret_transport_expiry_ledger_diagnostic_partial_hashed=True)
 
     def test_actual_setup_prefix_and_bound_helper(self):
         node=copy.deepcopy(function(HERE/'parent.py','execute'))

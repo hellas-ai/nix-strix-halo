@@ -186,8 +186,20 @@ def collect_ordinary(kind, out):
         return {key: observed[key] for key in adapter.CURRENT_QUALITY_SERVER}
     def idle():
         nonlocal loads
-        data = checker.http_json(url+'/v1/loads?include=core,spec', timeout=5)
-        loads = sanitized(data)
+        sample = out.with_name('ordinary-'+kind+'-'+phase+'-idle.json')
+        assert not sample.exists() and not sample.is_symlink() \
+            and not sample.with_suffix('.samples.jsonl').exists() and not sample.with_suffix('.samples.jsonl').is_symlink() \
+            and not any(sample.parent.glob(sample.stem+'-sample-*.json')), 'FRESH_ORDINARY_IDLE_SAMPLES'
+        try:
+            # Preserve the pinned loop; its ledger repr(last) must not persist transport text.
+            from types import FunctionType
+            wait = FunctionType(lock.wait_idle.__code__, dict(lock.wait_idle.__globals__, repr=error_metadata),
+                                argdefs=lock.wait_idle.__defaults__)
+            wait(sample, budget=15)
+        finally:
+            if sample.exists():
+                data = json.loads(sample.read_bytes())
+                loads = sanitized(data)
         assert type(data.get('loads')) is list and data['loads'] and all(
             type(row.get(key)) is int and row[key] == 0 for row in data['loads'] for key in helper.IDLE_KEYS), 'ORDINARY_STRICT_IDLE'
         return data
