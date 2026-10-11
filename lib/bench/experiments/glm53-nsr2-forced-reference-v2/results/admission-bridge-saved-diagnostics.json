@@ -1,0 +1,1134 @@
+{
+  "actionable_findings": [
+    "C1 forcedA/B are bit-exact for both corpora. Every C4 case with an A/B difference over .002 already differs at forced position0EXTEND; later-only positiveDECODE does not explain the starting divergence.",
+    "Scores sampled peers0/1/2 differ in A, while B matches NORMAL within7.75e-7; greedy peers0/1/2 match NORMAL in A and differ in B. Score peer3 is forcedA/B bit-exact.",
+    "Full C4 peers0/1/2/3 all differ between forcedA/B, with max positive chosen-ID delta1.046554923 and max selected rawTV .244225738.",
+    "Recorded first-EXTEND peer order and raw_batch_size differ despite identical declared groups and cached-token counts. The journal does not attest every prefill chunk, tokenM, checkpoint/state contents, or ordinary graph C4 geometry.",
+    "This is one unbalanced NORMAL\u2192A\u2192B sequence with cache reset before each pass and ordinary prefix warms before each corpus. It cannot assign an A/B order effect or prove state corruption versus shape-dependent arithmetic.",
+    "0053 has fulfilled the actualC4 admission coverage gate in this control; the remaining numerical failure is not the original missing-live-C4 coverage failure. No threshold or gate is widened."
+  ],
+  "completed_control_valid": true,
+  "detail_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-admission-independent-saved-diagnosis/summary.json",
+    "sha256": "d074983f72161f37703c2f1aab36ba67058356a38bf6625ed67df0ab69ba3bae"
+  },
+  "existing_assessment_exact_equal": true,
+  "existing_coverage_exact_equal": true,
+  "forced_coverage": {
+    "full_c4_geometry": "Reported counts; no claim if zero.",
+    "per_rank": {
+      "strix-1": {
+        "decode_positions": 656,
+        "forced_positions": 688,
+        "passes": {
+          "A": {
+            "c4_score_decode_records": [
+              119,
+              119
+            ],
+            "decode_positions": 328,
+            "forced_positions": 344,
+            "full_c4_decode_records": [
+              7
+            ]
+          },
+          "B": {
+            "c4_score_decode_records": [
+              119,
+              119
+            ],
+            "decode_positions": 328,
+            "forced_positions": 344,
+            "full_c4_decode_records": [
+              7
+            ]
+          }
+        },
+        "rank": 3
+      },
+      "strix-2": {
+        "decode_positions": 656,
+        "forced_positions": 688,
+        "passes": {
+          "A": {
+            "c4_score_decode_records": [
+              119,
+              119
+            ],
+            "decode_positions": 328,
+            "forced_positions": 344,
+            "full_c4_decode_records": [
+              7
+            ]
+          },
+          "B": {
+            "c4_score_decode_records": [
+              119,
+              119
+            ],
+            "decode_positions": 328,
+            "forced_positions": 344,
+            "full_c4_decode_records": [
+              7
+            ]
+          }
+        },
+        "rank": 2
+      },
+      "strix-3": {
+        "decode_positions": 656,
+        "forced_positions": 688,
+        "passes": {
+          "A": {
+            "c4_score_decode_records": [
+              119,
+              119
+            ],
+            "decode_positions": 328,
+            "forced_positions": 344,
+            "full_c4_decode_records": [
+              7
+            ]
+          },
+          "B": {
+            "c4_score_decode_records": [
+              119,
+              119
+            ],
+            "decode_positions": 328,
+            "forced_positions": 344,
+            "full_c4_decode_records": [
+              7
+            ]
+          }
+        },
+        "rank": 0
+      },
+      "strix-4": {
+        "decode_positions": 656,
+        "forced_positions": 688,
+        "passes": {
+          "A": {
+            "c4_score_decode_records": [
+              119,
+              119
+            ],
+            "decode_positions": 328,
+            "forced_positions": 344,
+            "full_c4_decode_records": [
+              7
+            ]
+          },
+          "B": {
+            "c4_score_decode_records": [
+              119,
+              119
+            ],
+            "decode_positions": 328,
+            "forced_positions": 344,
+            "full_c4_decode_records": [
+              7
+            ]
+          }
+        },
+        "rank": 1
+      }
+    },
+    "sampling_distribution_tested": false,
+    "status": "PASS_DUPLICATE_DECODE_COVERAGE"
+  },
+  "forced_position0_geometry": {
+    "full": {
+      "A": {
+        "declared_submission_groups": [
+          [
+            "c1-greedy-code"
+          ],
+          [
+            "c1-sampled-code"
+          ],
+          [
+            "c4-sampled-0",
+            "c4-sampled-1",
+            "c4-sampled-2",
+            "c4-sampled-3"
+          ]
+        ],
+        "first_EXTEND_records": [
+          {
+            "label": "c1-greedy-code",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c1-sampled-code",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-sampled-1",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3788
+          },
+          {
+            "label": "c4-sampled-0",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-sampled-2",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 4708
+          },
+          {
+            "label": "c4-sampled-3",
+            "raw_batch_size": 2,
+            "row": 1,
+            "seq_len": 4168
+          }
+        ],
+        "same_recorded_order_on_all_four_ranks": true
+      },
+      "B": {
+        "declared_submission_groups": [
+          [
+            "c1-greedy-code"
+          ],
+          [
+            "c1-sampled-code"
+          ],
+          [
+            "c4-sampled-0",
+            "c4-sampled-1",
+            "c4-sampled-2",
+            "c4-sampled-3"
+          ]
+        ],
+        "first_EXTEND_records": [
+          {
+            "label": "c1-greedy-code",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c1-sampled-code",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-sampled-0",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-sampled-3",
+            "raw_batch_size": 3,
+            "row": 0,
+            "seq_len": 4168
+          },
+          {
+            "label": "c4-sampled-2",
+            "raw_batch_size": 3,
+            "row": 1,
+            "seq_len": 4708
+          },
+          {
+            "label": "c4-sampled-1",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3788
+          }
+        ],
+        "same_recorded_order_on_all_four_ranks": true
+      }
+    },
+    "scores": {
+      "A": {
+        "declared_submission_groups": [
+          [
+            "c1-greedy-code"
+          ],
+          [
+            "c1-sampled-code"
+          ],
+          [
+            "c4-sampled-0",
+            "c4-sampled-1",
+            "c4-sampled-2",
+            "c4-sampled-3"
+          ],
+          [
+            "c4-greedy-0",
+            "c4-greedy-1",
+            "c4-greedy-2",
+            "c4-greedy-3"
+          ]
+        ],
+        "first_EXTEND_records": [
+          {
+            "label": "c1-greedy-code",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c1-sampled-code",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-sampled-1",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3788
+          },
+          {
+            "label": "c4-sampled-0",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-sampled-2",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 4708
+          },
+          {
+            "label": "c4-sampled-3",
+            "raw_batch_size": 2,
+            "row": 1,
+            "seq_len": 4168
+          },
+          {
+            "label": "c4-greedy-1",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3788
+          },
+          {
+            "label": "c4-greedy-0",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-greedy-2",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 4708
+          },
+          {
+            "label": "c4-greedy-3",
+            "raw_batch_size": 2,
+            "row": 1,
+            "seq_len": 4168
+          }
+        ],
+        "same_recorded_order_on_all_four_ranks": true
+      },
+      "B": {
+        "declared_submission_groups": [
+          [
+            "c1-greedy-code"
+          ],
+          [
+            "c1-sampled-code"
+          ],
+          [
+            "c4-sampled-0",
+            "c4-sampled-1",
+            "c4-sampled-2",
+            "c4-sampled-3"
+          ],
+          [
+            "c4-greedy-0",
+            "c4-greedy-1",
+            "c4-greedy-2",
+            "c4-greedy-3"
+          ]
+        ],
+        "first_EXTEND_records": [
+          {
+            "label": "c1-greedy-code",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c1-sampled-code",
+            "raw_batch_size": 1,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-sampled-0",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-sampled-1",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3788
+          },
+          {
+            "label": "c4-sampled-2",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 4708
+          },
+          {
+            "label": "c4-sampled-3",
+            "raw_batch_size": 2,
+            "row": 1,
+            "seq_len": 4168
+          },
+          {
+            "label": "c4-greedy-0",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3869
+          },
+          {
+            "label": "c4-greedy-1",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 3788
+          },
+          {
+            "label": "c4-greedy-2",
+            "raw_batch_size": 2,
+            "row": 0,
+            "seq_len": 4708
+          },
+          {
+            "label": "c4-greedy-3",
+            "raw_batch_size": 2,
+            "row": 1,
+            "seq_len": 4168
+          }
+        ],
+        "same_recorded_order_on_all_four_ranks": true
+      }
+    }
+  },
+  "frozen_bundle_files": 63,
+  "independent_closure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-admission-bridge-root/independent-closure.json",
+    "sha256": "cbd005e15e4c220a9cfc1a0658b3c3d365846ba9b20f7ec20d8172ec72eb04ce"
+  },
+  "large_details": {
+    "assessment.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-admission-independent-saved-diagnosis/assessment.json",
+      "sha256": "a1732b1f4ffdd328b882a7f1a2e497b091b663cd0e45f43cd0afe0ad854b67b3"
+    },
+    "per-case-and-geometry.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-admission-independent-saved-diagnosis/per-case-and-geometry.json",
+      "sha256": "80163bce9257cf83b52ef06a93b276bdf7ea77bfc844d9058113b84e3475a459"
+    }
+  },
+  "limits_unchanged": {
+    "full": {
+      "abs_mean_nll": 0.0005,
+      "absolute_cap": 0.02,
+      "max_abs_logprob": 0.002,
+      "mean_cap": 0.005
+    },
+    "scores": {
+      "abs_mean_nll": 0.0005,
+      "absolute_cap": 0.02,
+      "max_abs_logprob": 0.002,
+      "mean_cap": 0.005
+    }
+  },
+  "no_native_network_lease_or_original_mutations": true,
+  "numeric_summary": {
+    "full": {
+      "A_minus_B": {
+        "full_vectors": {
+          "different_top1_points": 1,
+          "different_top_p_support_points": 3,
+          "max_full_logprob_delta": 4.562081336975098,
+          "max_raw_tv": 0.24422573788348179,
+          "max_top_p_tv": 0.2529539315302145,
+          "points": 12
+        },
+        "max_abs_delta": 1.0465549230575562,
+        "mean_nll_delta": -0.09585175250928539,
+        "outputs_after_prefill": 18,
+        "prefill_max_abs_delta": 0.14790856838226318,
+        "rms_delta": 0.29102715640205346
+      },
+      "NORMAL_minus_A": {
+        "full_vectors": {
+          "different_top1_points": 1,
+          "different_top_p_support_points": 1,
+          "max_full_logprob_delta": 2.8606443405151367,
+          "max_raw_tv": 0.10814214222287709,
+          "max_top_p_tv": 0.10542449662814365,
+          "points": 12
+        },
+        "max_abs_delta": 0.09733152389526367,
+        "mean_nll_delta": 0.007325831697218948,
+        "outputs_after_prefill": 18,
+        "prefill_max_abs_delta": 0.25463569164276123,
+        "rms_delta": 0.025548423124449673
+      },
+      "NORMAL_minus_B": {
+        "full_vectors": {
+          "different_top1_points": 0,
+          "different_top_p_support_points": 3,
+          "max_full_logprob_delta": 4.562080383300781,
+          "max_raw_tv": 0.18609805581258193,
+          "max_top_p_tv": 0.1890016858679041,
+          "points": 12
+        },
+        "max_abs_delta": 1.0463362336158752,
+        "mean_nll_delta": -0.08852592081206644,
+        "outputs_after_prefill": 18,
+        "prefill_max_abs_delta": 0.39039909839630127,
+        "rms_delta": 0.2793657295746234
+      }
+    },
+    "scores": {
+      "A_minus_B": {
+        "max_abs_delta": 0.7319233417510986,
+        "mean_nll_delta": 0.006461198583245904,
+        "outputs_after_prefill": 310,
+        "prefill_max_abs_delta": 0.09204137325286865,
+        "rms_delta": 0.11937956295403665
+      },
+      "NORMAL_minus_A": {
+        "max_abs_delta": 0.7319231033325195,
+        "mean_nll_delta": -0.008125055641960444,
+        "outputs_after_prefill": 310,
+        "prefill_max_abs_delta": 0.0920417308807373,
+        "rms_delta": 0.10358235796227835
+      },
+      "NORMAL_minus_B": {
+        "max_abs_delta": 0.3832680583000183,
+        "mean_nll_delta": -0.001663857058714539,
+        "outputs_after_prefill": 310,
+        "prefill_max_abs_delta": 0.03295862674713135,
+        "rms_delta": 0.059347896381286624
+      }
+    }
+  },
+  "numerical_bridge_qualified": false,
+  "original_outer_qualified": true,
+  "outer_qualification_scope": "Completed/restored structurally valid control; numerical status remains FAIL_NORMAL_FORCED_BRIDGE.",
+  "per_case": {
+    "columns": [
+      "corpus",
+      "label",
+      "comparison",
+      "position0_delta",
+      "positive_max_abs_delta",
+      "positive_mean_nll_delta",
+      "first_nonzero_position",
+      "first_position_over_002",
+      "positive_nonzero_positions"
+    ],
+    "rows": [
+      [
+        "full",
+        "c1-greedy-code",
+        "A_minus_B",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "full",
+        "c1-greedy-code",
+        "NORMAL_minus_A",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "full",
+        "c1-greedy-code",
+        "NORMAL_minus_B",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "full",
+        "c1-sampled-code",
+        "A_minus_B",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "full",
+        "c1-sampled-code",
+        "NORMAL_minus_A",
+        4.76837158203125e-07,
+        1.1362135410308838e-07,
+        -7.047007481257121e-08,
+        0,
+        null,
+        2
+      ],
+      [
+        "full",
+        "c1-sampled-code",
+        "NORMAL_minus_B",
+        4.76837158203125e-07,
+        1.1362135410308838e-07,
+        -7.047007481257121e-08,
+        0,
+        null,
+        2
+      ],
+      [
+        "full",
+        "c4-sampled-0",
+        "A_minus_B",
+        -0.14790856838226318,
+        0.040851324796676636,
+        -0.009554096808036169,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-0",
+        "NORMAL_minus_A",
+        -0.0157163143157959,
+        0.04411858320236206,
+        0.00912018958479166,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-0",
+        "NORMAL_minus_B",
+        -0.16362488269805908,
+        0.003267258405685425,
+        -0.0004339072232445081,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-1",
+        "A_minus_B",
+        -0.008596912026405334,
+        1.0465549230575562,
+        -0.5665245839821486,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-1",
+        "NORMAL_minus_A",
+        3.129243850708008e-07,
+        0.09733152389526367,
+        0.032516697460475065,
+        0,
+        3,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-1",
+        "NORMAL_minus_B",
+        -0.008596599102020264,
+        1.0463362336158752,
+        -0.5340078865216734,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-2",
+        "A_minus_B",
+        -0.13576340675354004,
+        0.014874055981636047,
+        0.0023935350279013314,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-2",
+        "NORMAL_minus_A",
+        -0.25463569164276123,
+        0.00574001669883728,
+        -0.0017633022119601567,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-2",
+        "NORMAL_minus_B",
+        -0.39039909839630127,
+        0.020614072680473328,
+        0.0006302328159411749,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-3",
+        "A_minus_B",
+        -0.036386191844940186,
+        0.0023560523986816406,
+        -0.0014253692934289575,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-3",
+        "NORMAL_minus_A",
+        -0.06797033548355103,
+        0.008395001292228699,
+        0.00408147582008193,
+        0,
+        0,
+        3
+      ],
+      [
+        "full",
+        "c4-sampled-3",
+        "NORMAL_minus_B",
+        -0.10435652732849121,
+        0.006038948893547058,
+        0.0026561065266529718,
+        0,
+        0,
+        3
+      ],
+      [
+        "scores",
+        "c1-greedy-code",
+        "A_minus_B",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c1-greedy-code",
+        "NORMAL_minus_A",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c1-greedy-code",
+        "NORMAL_minus_B",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c1-sampled-code",
+        "A_minus_B",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c1-sampled-code",
+        "NORMAL_minus_A",
+        4.76837158203125e-07,
+        2.086162567138672e-07,
+        -2.9029427922420926e-08,
+        0,
+        null,
+        25
+      ],
+      [
+        "scores",
+        "c1-sampled-code",
+        "NORMAL_minus_B",
+        4.76837158203125e-07,
+        2.086162567138672e-07,
+        -2.9029427922420926e-08,
+        0,
+        null,
+        25
+      ],
+      [
+        "scores",
+        "c4-sampled-0",
+        "A_minus_B",
+        -0.09204137325286865,
+        0.6463661193847656,
+        0.013798240755814702,
+        0,
+        0,
+        30
+      ],
+      [
+        "scores",
+        "c4-sampled-0",
+        "NORMAL_minus_A",
+        0.0920417308807373,
+        0.6463661193847656,
+        -0.013798308361424644,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-sampled-0",
+        "NORMAL_minus_B",
+        3.5762786865234375e-07,
+        4.76837158203125e-07,
+        -6.760560994177556e-08,
+        0,
+        null,
+        29
+      ],
+      [
+        "scores",
+        "c4-sampled-1",
+        "A_minus_B",
+        -0.015156552195549011,
+        0.7319233417510986,
+        0.08147418027466859,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-sampled-1",
+        "NORMAL_minus_A",
+        0.01515689492225647,
+        0.7319231033325195,
+        -0.08147427626976599,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-sampled-1",
+        "NORMAL_minus_B",
+        3.427267074584961e-07,
+        7.748603820800781e-07,
+        -9.59950974051495e-08,
+        0,
+        null,
+        25
+      ],
+      [
+        "scores",
+        "c4-sampled-2",
+        "A_minus_B",
+        0.008984804153442383,
+        0.44353246688842773,
+        -0.014022225800630395,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-sampled-2",
+        "NORMAL_minus_A",
+        -0.00898444652557373,
+        0.44353246688842773,
+        0.014022175464176709,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-sampled-2",
+        "NORMAL_minus_B",
+        3.5762786865234375e-07,
+        7.152557373046875e-07,
+        -5.033645368624298e-08,
+        0,
+        null,
+        27
+      ],
+      [
+        "scores",
+        "c4-sampled-3",
+        "A_minus_B",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c4-sampled-3",
+        "NORMAL_minus_A",
+        2.980232238769531e-07,
+        4.76837158203125e-07,
+        -1.1822316258574925e-07,
+        0,
+        null,
+        28
+      ],
+      [
+        "scores",
+        "c4-sampled-3",
+        "NORMAL_minus_B",
+        2.980232238769531e-07,
+        4.76837158203125e-07,
+        -1.1822316258574925e-07,
+        0,
+        null,
+        28
+      ],
+      [
+        "scores",
+        "c4-greedy-0",
+        "A_minus_B",
+        0.03295862674713135,
+        0.3832680583000183,
+        -0.01584645699641706,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-greedy-0",
+        "NORMAL_minus_A",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c4-greedy-0",
+        "NORMAL_minus_B",
+        0.03295862674713135,
+        0.3832680583000183,
+        -0.01584645699641706,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-greedy-1",
+        "A_minus_B",
+        -0.015156552195549011,
+        0.3489777520298958,
+        0.024782683389906697,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-greedy-1",
+        "NORMAL_minus_A",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c4-greedy-1",
+        "NORMAL_minus_B",
+        -0.015156552195549011,
+        0.3489777520298958,
+        0.024782683389906697,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-greedy-2",
+        "A_minus_B",
+        0.008984804153442383,
+        0.3821391463279724,
+        -0.025574435790883487,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-greedy-2",
+        "NORMAL_minus_A",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c4-greedy-2",
+        "NORMAL_minus_B",
+        0.008984804153442383,
+        0.3821391463279724,
+        -0.025574435790883487,
+        0,
+        0,
+        31
+      ],
+      [
+        "scores",
+        "c4-greedy-3",
+        "A_minus_B",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c4-greedy-3",
+        "NORMAL_minus_A",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ],
+      [
+        "scores",
+        "c4-greedy-3",
+        "NORMAL_minus_B",
+        0.0,
+        0.0,
+        -0.0,
+        null,
+        null,
+        0
+      ]
+    ]
+  },
+  "phase_start_order": [
+    "launch",
+    "configuration",
+    "reset-NORMAL",
+    "collect-NORMAL-scores",
+    "collect-NORMAL-full",
+    "seal-generated-IDs",
+    "reset-A",
+    "collect-A-scores",
+    "collect-A-full",
+    "reset-B",
+    "collect-B-scores",
+    "collect-B-full",
+    "configuration-after",
+    "journals",
+    "assess",
+    "restore"
+  ],
+  "prefix_cache_counts": {
+    "full": {
+      "c1-greedy-code": 3072,
+      "c1-sampled-code": 3072,
+      "c4-sampled-0": 3072,
+      "c4-sampled-1": 3072,
+      "c4-sampled-2": 4096,
+      "c4-sampled-3": 4096
+    },
+    "scores": {
+      "c1-greedy-code": 3072,
+      "c1-sampled-code": 3072,
+      "c4-greedy-0": 3072,
+      "c4-greedy-1": 3072,
+      "c4-greedy-2": 4096,
+      "c4-greedy-3": 4096,
+      "c4-sampled-0": 3072,
+      "c4-sampled-1": 3072,
+      "c4-sampled-2": 4096,
+      "c4-sampled-3": 4096
+    }
+  },
+  "root_receipt": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-admission-normal-forced-bridge-actual.json",
+    "sha256": "73d370cef9d45fcdc5c3227d147f8805b5f9d231abad0b82d0e530a38253ba0c"
+  },
+  "schema": "GLM53_NSR2_ADMISSION_BRIDGE_SAVED_DIAGNOSTIC_V1",
+  "scope": [
+    "One NORMAL\u2192A\u2192B sequence; one collection per corpus/pass, not replicated or balanced.",
+    "Group labels are declared submission order; recorded EXTEND rows are server observation order, not client arrival timestamps.",
+    "Position0 forced EXTEND attested; positive forced DECODE attested. Ordinary graph C4 remains unassessed.",
+    "No every-chunk prefill shape/cache-state contents/loaded tensor immutability proof.",
+    "Reference flag1 throughout; no flag-off equivalence, sampling-law, model-quality or performance PASS.",
+    "Numeric cause unassigned; all original failures and files preserved."
+  ],
+  "sealed_run_files": 81,
+  "source_script": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-admission-independent-saved-diagnosis/recompute.py",
+    "sha256": "0d37026b1fe6424496e65e0d532e01a31732af8f8ead03686a4be7245605ad8d"
+  },
+  "status": "COMPLETE_REAL_C4_CONTROL_NUMERICAL_FAIL",
+  "whole_root_closure_files_verified": 222
+}
