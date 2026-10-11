@@ -95,8 +95,7 @@ passed their installed CPU and independent byte/source gates. The
 [completed common stage](../../results/glm53-nsr2-moe-wmma-runtime-stage-actual-v1.json)
 verified 40 exact pins per node, unchanged production identities, strict idle
 and owned/EX closure. The same closed stage is valid for both runtime flags.
-Model dispatch,
-common OFF compatibility, ON numerical checks and the full matched sequence remain pending.
+Model dispatch, common OFF compatibility and ON numerical checks remain pending.
 Keep MoE AUTO tiles and all
 other kernel opt-ins unchanged. The earlier four-lane ixij/mHC proposal is
 superseded; historical runtime/results retain their original scope.
@@ -150,24 +149,25 @@ Scheduler readback must match the flag and six identical AUTO tuning defaults;
 unset bindings retain the original NSR2/y217 path. The
 [four fresh source bindings](../../results/glm53-nsr2-moe-wmma-prefill-source-binding-actual-v1.json)
 passed their single-lane local dry plans and binding-only AST checks.
-The [first completed OFF control](../../results/glm53-nsr2-moe-wmma-prefill-off-1-actual-v1.json)
-measured 291.833670 tok/s by TTFT (394.025816s), with the exact reference input
-hash, zero cache hits and 113 eager chunks on every rank. Root independently
-closed metric assessment, restored production health, all 32 owned pairs and
-75 recorded births. This single observation is 0.56% below the saved ordinary
-NSR2 rate; it does not qualify common-OFF numerical neutrality or a speedup.
-The [first completed ON control](../../results/glm53-nsr2-moe-wmma-prefill-on-1-actual-v1.json)
-measured 434.395578 tok/s by TTFT (264.712640s), with the same actual input
-IDs and all four metric scopes. Independent closure passed restoration,
-32 owned pairs and 72 recorded births. This first pair has 48.85% higher
-throughput and 32.82% shorter TTFT with ON; repeats, OFF drift and numerical
-qualification remain pending. Actual kernel invocation was not recorded.
-The [second completed ON control](../../results/glm53-nsr2-moe-wmma-prefill-on-2-actual-v1.json)
-measured 440.523230 tok/s by TTFT (261.030503s), 1.41% above ON1, with the same
-114990 input IDs, zero cache hits and 113 eager chunks per rank. Independent
-closure passed restored production, 32 owned pairs and 76 recorded births.
-The final OFF drift control still needs a completed receipt; these descriptive
-timings do not establish model numerical agreement or actual WMMA dispatch.
+The [completed matched sequence](../../results/glm53-nsr2-moe-wmma-prefill-matched-four-arm-actual-v1.json)
+retains four descriptive observations in the prescribed order:
+
+| Run | Input tok/s by TTFT | TTFT seconds |
+|---|---:|---:|
+| [OFF1](../../results/glm53-nsr2-moe-wmma-prefill-off-1-actual-v1.json) | 291.833670 | 394.025816 |
+| [ON1](../../results/glm53-nsr2-moe-wmma-prefill-on-1-actual-v1.json) | 434.395578 | 264.712640 |
+| [ON2](../../results/glm53-nsr2-moe-wmma-prefill-on-2-actual-v1.json) | 440.523230 | 261.030503 |
+| [OFF2](../../results/glm53-nsr2-moe-wmma-prefill-off-2-actual-v1.json) | 295.357500 | 389.324801 |
+
+Every run has the same actual 114,990 input-ID hash, zero cache hits and 113 eager
+chunks per rank. All four independently passed saved metric assessment,
+production restoration and owned/EX cleanup. Total input divided by total TTFT
+within each flag gives 293.585011 OFF and 437.437946 ON: 48.9987% higher throughput.
+OFF drift was 1.2075%; ON repeat differed 1.4106%. Common-OFF numerical neutrality,
+ON model quality, executing kernel roles, compiler-cache effects and a full
+multi-turn OMP improvement remain unqualified. Actual WMMA invocation was not
+recorded. These timings do not establish a physical roofline or promotion.
+
 Use fixed OFF/ON/ON/OFF order in four separate existing
 single-lane outers; keep `adaptive=0` and retain both OFF drift and every loss.
 Derivatives retain the same control/restore functions, 4200-second
@@ -178,10 +178,10 @@ lane bound and original y217 restoration. Root alone binds and runs fresh lanes.
 The [reviewed optional collector](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-source-actual-v1.json)
 uses this existing parent and outer for one original NSR2/y217 scores/full
 token seal in the current envelope. It preserves the original checker, fixtures,
-sampling, warmups and groups: 320 score outputs and24 full outputs. Two bounded
+sampling, warmups and groups: 320 score outputs and 24 full outputs. Two bounded
 300-second owned children replace the cold measurement block; both attest the
-same inherited EX before HTTP. Actual collection and numerical assessment are
-separate qualifications. Default cold measurement remains unchanged.
+same inherited EX before HTTP. Actual collection is in progress; numerical
+assessment requires separate qualification. Default cold measurement remains unchanged.
 
 Root prints the plan with `parent.py --ordinary-seal-plan-template`, freezes
 its bytes, and binds a fresh source copy's runtime, launcher, scope attestation,
@@ -195,7 +195,7 @@ Completion records `ordinary-scores.json`, `ordinary-full.json` and
 It reports collection only; cold timing/metric files are not produced.
 
 Shared-reference import into OFF/ON quality arms, common-OFF ordinary neutrality,
-position0 and114990-token cold-prefix qualification remain separate work. The
+position0 and 114,990-token cold-prefix qualification remain separate work. The
 short reference fixtures do not qualify full OMP chat/EOS/tool behavior.
 
 ## Historical entrypoints and preserved evidence

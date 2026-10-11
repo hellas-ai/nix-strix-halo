@@ -1,0 +1,98 @@
+{
+  "OFF_second_vs_first_rate_percent": 1.207478888272684,
+  "ON_second_vs_first_rate_percent": 1.410615603775578,
+  "all_four_independent_restoration_and_owned_closures_pass": true,
+  "cached_tokens_per_lane": 0,
+  "combined_OFF_input_tok_per_ttft_s": 293.58501139470974,
+  "combined_ON_input_tok_per_ttft_s": 437.4379456847492,
+  "combined_TTFT_reduction_percent": 32.88533509932646,
+  "combined_rate_definition": "Sum of uncached input tokens divided by sum of TTFT seconds within each flag group.",
+  "combined_throughput_gain_percent": 48.99873246479763,
+  "commonOFF_numerical_neutrality": "UNQUALIFIED",
+  "common_launcher": "/nix/store/zgcrxkngbcgmx04603m8w97p7sf3l7yw-glm53-serve-nsr2-forced-reference/bin/glm53-serve",
+  "common_runtime": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20",
+  "decode_graph_batches": [
+    1,
+    2,
+    4
+  ],
+  "eager_chunks_per_rank_per_lane": 113,
+  "eager_prefill": true,
+  "flags": [
+    "0",
+    "1",
+    "1",
+    "0"
+  ],
+  "input_ids_sha256": "a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a",
+  "input_tokens_per_lane": 114990,
+  "lanes": [
+    {
+      "flag": "0",
+      "input_tok_per_ttft_s": 291.83366995696997,
+      "lane": "off-1",
+      "launcher": "/nix/store/zgcrxkngbcgmx04603m8w97p7sf3l7yw-glm53-serve-nsr2-forced-reference/bin/glm53-serve",
+      "receipt": {
+        "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-moe-wmma-prefill-off-1-actual-v1.json",
+        "sha256": "9bc241a5ac244c31930a4323a41f5fa4a5c0f0bb90d7c9c5e86560342e05fbf6"
+      },
+      "runtime": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20",
+      "ttft_s": 394.02581620193087
+    },
+    {
+      "flag": "1",
+      "input_tok_per_ttft_s": 434.3955778409459,
+      "lane": "on-1",
+      "launcher": "/nix/store/zgcrxkngbcgmx04603m8w97p7sf3l7yw-glm53-serve-nsr2-forced-reference/bin/glm53-serve",
+      "receipt": {
+        "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-moe-wmma-prefill-on-1-actual-v1.json",
+        "sha256": "b448b8353ce755ac5214d8c68af3da51dbaeddb5d31cb726cec50896a3d9267d"
+      },
+      "runtime": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20",
+      "ttft_s": 264.71263950597495
+    },
+    {
+      "flag": "1",
+      "input_tok_per_ttft_s": 440.5232296440814,
+      "lane": "on-2",
+      "launcher": "/nix/store/zgcrxkngbcgmx04603m8w97p7sf3l7yw-glm53-serve-nsr2-forced-reference/bin/glm53-serve",
+      "receipt": {
+        "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-moe-wmma-prefill-on-2-actual-v1.json",
+        "sha256": "7319be9e94fc5cdf3d41e4a76cb36cd33dbda97fc6ccaf501b3af50158643890"
+      },
+      "runtime": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20",
+      "ttft_s": 261.03050250699744
+    },
+    {
+      "flag": "0",
+      "input_tok_per_ttft_s": 295.3574999105718,
+      "lane": "off-2",
+      "launcher": "/nix/store/zgcrxkngbcgmx04603m8w97p7sf3l7yw-glm53-serve-nsr2-forced-reference/bin/glm53-serve",
+      "receipt": {
+        "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-moe-wmma-prefill-off-2-actual-v1.json",
+        "sha256": "2348458672faedb53ec2fd4c51a3afd88f5bcf412bdc3d3cb43a84fea75d78f1"
+      },
+      "runtime": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20",
+      "ttft_s": 389.32480141799897
+    }
+  ],
+  "memory_fraction": 0.75,
+  "model_WMMA_dispatch": "UNOBSERVED",
+  "model_quality": "UNASSESSED",
+  "order": [
+    "off-1",
+    "on-1",
+    "on-2",
+    "off-2"
+  ],
+  "physical_roofline": "UNASSESSED",
+  "pool_context": 131072,
+  "prefill_chunk": 1024,
+  "prefill_decode_cadence": 0,
+  "production_promotion": false,
+  "schema": "GLM53_NSR2_MOE_WMMA_PREFILL_MATCHED_FOUR_ARM_ROOT_ACTUAL_V1",
+  "sequential_only_changed_variable": "SGLANG_GLM53_MOE_WMMA",
+  "status": "COMPLETE_FOUR_DESCRIPTIVE_TIMINGS_AND_INDEPENDENT_RESTORATION",
+  "timers_JIT_cache_and_machine_drift": "UNASSESSED",
+  "whole_OMP_multi_turn": "NOT_MEASURED_BY_THIS_CONTROL"
+}

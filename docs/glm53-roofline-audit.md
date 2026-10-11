@@ -31,7 +31,7 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Ordinary NSR2 293.47 tok/s; matched OFF/ON/ON 291.83/434.40/440.52 tok/s, all restored; final OFF drift and quality pending |
+| Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); shared ordinary reference running, quality pending |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Capture, replay and saved analysis complete; isolated same-input whole/split controls are bit-exact; captured core/state reproduction has losses and projection operands already differ; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
@@ -58,17 +58,14 @@ and [four-node stage](../lib/bench/results/glm53-nsr2-moe-wmma-runtime-stage-act
 passed CPU, exact source/byte and ownership gates without historical mHC
 patches. Staging verified 40 pins per node, unchanged production identities,
 strict idle and complete owned/EX closure. The
-[first common-package OFF control](../lib/bench/results/glm53-nsr2-moe-wmma-prefill-off-1-actual-v1.json)
-completed at291.83 tok/s with identical input IDs and independently closed
-metrics, restoration and cleanup. The
-[first ON control](../lib/bench/results/glm53-nsr2-moe-wmma-prefill-on-1-actual-v1.json)
-closed at434.40 tok/s: 48.85% higher throughput and32.82% shorter TTFT in this
-pair. The [second ON control](../lib/bench/results/glm53-nsr2-moe-wmma-prefill-on-2-actual-v1.json)
-closed at440.52 tok/s, 1.41% above the first ON observation, with the same
-114990-token input and zero cache hits. All three runs independently closed
-production restoration and owned cleanup. Actual kernel invocation remains
-unobserved. Common OFF compatibility, ON numerical checks and the final OFF
-drift control remain pending. The earlier
+[completed matched sequence](../lib/bench/results/glm53-nsr2-moe-wmma-prefill-matched-four-arm-actual-v1.json)
+measured OFF/ON/ON/OFF at 291.83/434.40/440.52/295.36 tok/s with identical 114,990
+input IDs, zero cache hits and 113 eager chunks per rank. All four independently
+closed saved metrics, production restoration and owned/EX cleanup. Total input
+divided by total TTFT gives 293.585 OFF and 437.438 ON: a descriptive 49.0% gain,
+with 1.21% OFF drift and 1.41% ON variation. Actual kernel invocation remains
+unobserved. Common OFF compatibility, ON numerical checks and full multi-turn
+OMP qualification remain pending. The earlier
 four-lane historical-runtime proposal is superseded.
 The [source integration receipt](../lib/bench/results/glm53-nsr2-moe-wmma-source-integration-actual-v1.json)
 binds the frozen source, CPU checks, independent reviews and completed stages.
@@ -83,8 +80,9 @@ actual shared-seal quality controls remain pending.
 The [reviewed original ordinary collector](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-source-actual-v1.json)
 reuses the same prefill parent/outer to retain one original NSR2/y217 scores/full
 token seal. Focused CPU checks and independent review passed, including a corrected
-plan-forwarding defect. Actual collection, shared-reference import and numerical
-controls remain pending; the default cold path and restored production stay intact.
+plan-forwarding defect. Original reference collection is in progress;
+shared-reference import and numerical controls remain pending.
+The default cold path and restored production stay intact.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
 binds the completed grid-OFF control and the incomplete grid-ON control.
