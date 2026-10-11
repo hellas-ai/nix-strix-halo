@@ -1,0 +1,41 @@
+{ callPackage, python3, diagnosticRuntime ? null }:
+
+# Root supplies the completed exact NSR2 overlay. No current SGLang package
+# default or newly selected ROCm/PM4 dependency enters this experiment.
+assert diagnosticRuntime != null;
+assert builtins.hashFile "sha256" ../../../../pkgs/sglang/glm53/serve.nix
+  == "ee79c52433e0ba5113e289228cd008f37e7354c1afb9247eaf19579a70bc871a";
+assert builtins.hashFile "sha256" ../../../../lib/bench/glm53-node.sh
+  == "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94";
+let
+  fixed = builtins.storePath;
+  serving = callPackage ../../../../pkgs/sglang/glm53/serve.nix {
+    sglang-glm53-rocm = diagnosticRuntime;
+    therock-python-wheels = fixed "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0";
+    rocm-pm4-bootstrap = fixed "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap";
+    rocm-pm4-clr-split = fixed "/nix/store/gf68zwwwdsp8yd7fcrg3rdz4yg42j6p3-clr-sdk10-pm4-split-7.15.26333-pm4-7dda3ac-kpack";
+    rocm-pm4-rocr-split = fixed "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1";
+    python3 = fixed "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7";
+    bash = fixed "/nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15";
+    coreutils = fixed "/nix/store/xjl7p8dvyk2j53kqf7f43kdj4ypbxz7g-coreutils-9.11";
+    gawk = fixed "/nix/store/9zib1q94gka8i5q530364cvy25504qz5-gawk-5.4.1";
+    gnugrep = fixed "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12";
+    hostname = fixed "/nix/store/3nlhbp13v0hz8277463qrb5g08mbzhmm-hostname-hostname-debian-3.25";
+  };
+in serving.overrideAttrs (old: {
+  name = "glm53-serve-nsr2-forced-reference";
+  passthru = (old.passthru or {}) // {
+    experimentalDiagnosticOnly = true;
+    exactRuntime = diagnosticRuntime;
+    liveModuleAndMappedLibraryIdentityAssessed = false;
+  };
+  buildCommand = old.buildCommand + ''
+    PYTHONDONTWRITEBYTECODE=1 ${python3}/bin/python3 ${./launcher-source.py} \
+      --runtime ${diagnosticRuntime} --launcher "$out" --plan ${./plan-unbound.json} \
+      --builder ${../../../../pkgs/sglang/glm53/serve.nix} \
+      --node-source ${../../../../lib/bench/glm53-node.sh} \
+      --out "$TMPDIR/launcher-source.json"
+    mkdir -p "$out/share/nsr2-forced-reference"
+    cp "$TMPDIR/launcher-source.json" "$out/share/nsr2-forced-reference/launcher-source.json"
+  '';
+})
