@@ -1,0 +1,70 @@
+{
+  "CPU_setproctitle_extension_loaded": true,
+  "actual_CPU_setproctitle_reproduction": [
+    {
+      "before_fixed": true,
+      "guard": "FIXED_METRIC_ENVIRONMENT",
+      "proc_fixed": false,
+      "python_fixed": true,
+      "title": "sglang::scheduler_TP0",
+      "torch_or_triton_loaded": false
+    },
+    {
+      "before_fixed": true,
+      "guard": "PASS",
+      "proc_fixed": true,
+      "python_fixed": true,
+      "title": "sglang::scheduler_TP0",
+      "torch_or_triton_loaded": false
+    }
+  ],
+  "actual_full_request_API_reproduction": {
+    "actual_OMP_request_and_parse_stream": true,
+    "actual_helper_main_and_cold_request": true,
+    "actual_original_messages": true,
+    "cases": [
+      {
+        "case": "good",
+        "http_calls": 1,
+        "outcome": "CPU_EXPECTED"
+      },
+      {
+        "case": "wrong_graph",
+        "http_calls": 0,
+        "outcome": "CPU_EXPECTED"
+      },
+      {
+        "case": "no_done",
+        "http_calls": 1,
+        "outcome": "CPU_EXPECTED"
+      },
+      {
+        "case": "missing_ids",
+        "http_calls": 1,
+        "outcome": "CPU_EXPECTED"
+      }
+    ],
+    "model_or_performance_evidence": false,
+    "real_temporary_EX_attestation": true,
+    "transport_stubbed": true
+  },
+  "actual_owned_same_description_reproduction": {
+    "actual_two_child_cleanup_zero": true,
+    "old_child_rejected": true,
+    "original_run_owned_unchanged": true,
+    "parent_still_exclusive": true,
+    "same_open_child_attested": true,
+    "temporary_local_lock_only": true
+  },
+  "actual_setup_prefix_exercised": true,
+  "groups": 6,
+  "lease_http_GPU_native_model_or_service_actions": false,
+  "original_outer_sha256": "5086976ff77f2c30d4f04b32b026ff1a443b50087b113f4c5c2ccff2c2d9579f",
+  "original_parent_sha256": "0f8e5ebaf6c7a2ca33287a909f744fc764fc5bd8487e6fea6b172218a6e2398c",
+  "source_pins": {
+    "parent.py": "439e7d135d3ca69af952f05dab8ecb8aa7f8e147bdef0919de66e945bf6cb997",
+    "supervisor.py": "af6d7285863dba0e19e7f2d7f97843e74ae980910b9ddaf3b25145764d3a5705",
+    "test.py": "5777ee3c386a3bd2264bae4bbd9c86e8e8922b86eb8fc428af9506945a3c54ec"
+  },
+  "status": "PASS_SOURCE_CPU_ONLY"
+}

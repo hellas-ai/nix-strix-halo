@@ -1,0 +1,58 @@
+{
+  "added_parent_functions": [
+    "request_owned"
+  ],
+  "all_other_parent_functions_and_all_outer_functions_AST_unchanged": true,
+  "arithmetic_environment_request_bounds_removal_restoration_unchanged": true,
+  "bindings": {
+    "RUNTIME": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+    "SERVE": "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve",
+    "STAGE": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json",
+    "STAGE_SHA": "cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f"
+  },
+  "bound_source_pins": {
+    "parent.py": "a3e50665cc413187213e66d4cb10032ab2d9dca0ddf60b8d3ed9792f39b4d7d7",
+    "supervisor.py": "4f556a5ef23337c16b8c54ee79f64eaa31a148ae3128543f480a01798602e3c4"
+  },
+  "changed_parent_functions": [
+    "execute"
+  ],
+  "default_dry_command": [
+    "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "-B",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v3/supervisor.py"
+  ],
+  "dry_exit_code": 0,
+  "dry_plan_sha256": "76c8e4b58a74c2493b25f87f434c317435cf8812a23f7d72b975d4c33f607c9d",
+  "execute_only_delta": "request run_owned derives optional inherited_fds and forwards the original attested EX descriptor",
+  "historical_source_v2_pins": {
+    "parent.py": "44f18b67a19d1b0d5333482f739f57ae70ecc68c36fe4ec31bde9dea61e3646f",
+    "supervisor.py": "e2cc57f3053e5f45aadda661b569aada08165bc298fa82ca6d02d6ae0007494d"
+  },
+  "label": "codex-prefill-current-nsr2-v3",
+  "live_actions_performed": false,
+  "model_quality_or_performance_claim": false,
+  "original_run_owned_and_owned_cleanup_unchanged": true,
+  "root_run_command": [
+    "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "-B",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v3/supervisor.py",
+    "--run"
+  ],
+  "run_owned_only_source_deltas": [
+    "optional keyword-only inherited_fds=()",
+    "pass_fds=(gate_read,*inherited_fds)"
+  ],
+  "schema": "GLM53_PREFILL_CURRENT_NSR2_LOCAL_BINDING_V3",
+  "shared_binding_receipt_sha256": "1b1ba14a643f9c1c6532f2b281fa41928e20ac34b910e55fcbd10f9d9ba0fc86",
+  "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v3",
+  "source_pins": {
+    "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-prefill-measurement-parent-v1/cpu-v3.json": "6dd7b369cd71858d1e92109cb15d4d2d7863598f698b8bd8b156d572ec4960f7",
+    "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "439e7d135d3ca69af952f05dab8ecb8aa7f8e147bdef0919de66e945bf6cb997",
+    "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py": "af6d7285863dba0e19e7f2d7f97843e74ae980910b9ddaf3b25145764d3a5705",
+    "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "5777ee3c386a3bd2264bae4bbd9c86e8e8922b86eb8fc428af9506945a3c54ec"
+  },
+  "stage_scope": "Same completed closure availability: 4x36 strict true source/file pins, no serving mutation; y217 refers to NSR2. No ajv2 substitution or loaded-module/numerical claim",
+  "status": "BOUND_REQUEST_FD_CORRECTED_SOURCE_AND_LOCAL_DRY_PLAN_PASS_NO_LIVE_WORK",
+  "temporary_CPU_lock_only": true
+}

@@ -5,6 +5,10 @@ import copy
 import hashlib
 import importlib.util
 import json
+import contextlib
+import fcntl
+import io
+import os
 import subprocess
 from pathlib import Path
 import tempfile
@@ -41,6 +45,146 @@ def same(a,b):
 
 
 class Controls(unittest.TestCase):
+    def test_actual_owned_child_same_description_forwarding(self):
+        base=load('prefill_actual_original_owned',P.BUNDLE/'src/parent-arm.py')
+        ownership=load('prefill_actual_child_ownership',P.BUNDLE/'src/owned-process.py')
+        lock=load('prefill_actual_original_lock',P.LOCK_SOURCE)
+        original_code=base.run_owned.__code__
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);(root/'cluster.lock').touch()
+            fd=os.open(root/'cluster.lock',os.O_RDWR)
+            try:
+                fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                with patch.object(lock,'G',root):receipt=lock.lock_attested()
+                self.assertEqual(receipt['inherited_fd'],fd)
+                child_code='''import importlib.util,json,sys
+from pathlib import Path
+sys.dont_write_bytecode=True
+s=importlib.util.spec_from_file_location('actual_lock',sys.argv[1])
+m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+m.G=Path(sys.argv[2])
+v=m.lock_attested()
+Path(sys.argv[3]).write_text(json.dumps(v))
+'''
+                def argv(name):return [sys.executable,'-B','-c',child_code,str(P.LOCK_SOURCE),str(root),str(root/name)]
+                with self.assertRaises(subprocess.CalledProcessError):
+                    base.run_owned(argv('old.json'),root/'old.jsonl',10,ownership)
+                self.assertFalse((root/'old.json').exists())
+                logs=[json.loads(line) for line in (root/'old.jsonl').read_text().splitlines()]
+                expected=hashlib.sha256(b'RuntimeError: Inherited caller cluster.lock descriptor required\n').hexdigest()
+                self.assertTrue(any(row.get('redacted_line_sha256')==expected for row in logs))
+                P.request_owned(base,argv('new.json'),root/'new.jsonl',10,ownership,receipt)
+                self.assertEqual(json.loads((root/'new.json').read_bytes()),receipt)
+                self.assertIs(base.run_owned.__code__,original_code)
+                for label in ('old','new'):
+                    cert=json.loads((root/(label+'.jsonl.cleanup.json')).read_bytes())
+                    self.assertEqual(cert['status'],'PASS');self.assertEqual(cert['remaining_owned_descendants'],[])
+                with (root/'cluster.lock').open('r') as other:
+                    with self.assertRaises(BlockingIOError):fcntl.flock(other,fcntl.LOCK_SH|fcntl.LOCK_NB)
+                # Same gate, unchanged full cleanup body; only signature/pass_fds differ.
+                source=P.inspect.getsource(base.run_owned)
+                derived=source.replace('depth=None):','depth=None,*,inherited_fds=()):').replace(
+                    'pass_fds=(gate_read,)','pass_fds=(gate_read,*inherited_fds)')
+                node=ast.parse(derived).body[0]
+                self.assertEqual(node.args.kwonlyargs[0].arg,'inherited_fds')
+                node.args.kwonlyargs=[];node.args.kw_defaults=[]
+                calls=[n for n in ast.walk(node) if isinstance(n,ast.Call) and ast.unparse(n.func)=='subprocess.Popen']
+                self.assertEqual(len(calls),1)
+                kw=next(k for k in calls[0].keywords if k.arg=='pass_fds')
+                self.assertEqual(ast.unparse(kw.value),'(gate_read, *inherited_fds)')
+                kw.value.elts=kw.value.elts[:1]
+                self.assertTrue(same(node,ast.parse(source).body[0]))
+                global FD_REPRODUCTION
+                FD_REPRODUCTION=dict(old_child_rejected=True,same_open_child_attested=True,
+                    parent_still_exclusive=True,actual_two_child_cleanup_zero=True,
+                    original_run_owned_unchanged=True,temporary_local_lock_only=True)
+            finally:os.close(fd)
+
+    def test_actual_request_cli_messages_and_stream_parser_with_transport_stubs(self):
+        helper=load('prefill_full_request_helper',P.MEASURE)
+        lock=load('prefill_full_request_lock',P.LOCK_SOURCE)
+        stage=G/'runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json'
+        helper.RUNTIME,helper.SERVE,helper.STAGE,helper.STAGE_SHA,helper.LABEL=(
+            helper.NSR2,helper.PRODUCTION_SERVE,str(stage),
+            'cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f',P.LABEL)
+        # Controlled API fixture, not a live readback or model receipt.
+        info=dict(tp_size=4,pp_size=1,dp_size=1,enable_metrics=True,
+            enable_metrics_for_all_schedulers=True,enable_cache_report=True,context_length=131072,
+            mem_fraction_static=.75,chunked_prefill_size=1024,max_running_requests=4,
+            prefill_decode_interval=0,enable_mixed_chunk=False,disable_overlap_schedule=False,
+            disable_radix_cache=False,page_size=64,speculative_algorithm=None,max_total_tokens=131072,
+            cuda_graph_config={'prefill':{'backend':'disabled'},'decode':{'backend':'full','bs':[1,2,4]}})
+        ids=[17]*115002
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);(root/'cluster.lock').touch()
+            fd=os.open(root/'cluster.lock',os.O_RDWR)
+            try:
+                fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                packets=[]
+                for case in ('good','wrong_graph','no_done','missing_ids'):
+                    bench=load('prefill_actual_omp_'+case,helper.FIXTURE/'glm53-session-check.py')
+                    queries=[];submissions=[]
+                    def get_json(url,timeout=10):
+                        queries.append((url,timeout))
+                        if url.endswith('/server_info'):
+                            value=copy.deepcopy(info)
+                            if case=='wrong_graph':value['cuda_graph_config']['decode']['bs']=[1,2,3,4]
+                            return value
+                        self.assertEqual((url,timeout),('http://192.168.23.25:31041/v1/loads?include=core,spec',5))
+                        return {'loads':[dict.fromkeys(helper.IDLE_KEYS,0)]}
+                    def transport(request,timeout):
+                        self.assertEqual(request.full_url,'http://192.168.23.25:31041/v1/chat/completions')
+                        self.assertEqual(timeout,600)
+                        payload=json.loads(request.data);submissions.append(payload)
+                        self.assertEqual(payload['messages'],helper.original_messages(
+                            (helper.FIXTURE/'code115k.txt').read_text(),P.LABEL))
+                        self.assertEqual(payload['tools'],bench.TOOLS)
+                        self.assertEqual({k:payload[k] for k in ('model','temperature','top_p','reasoning_effort',
+                            'max_tokens','stream','tool_choice','n','return_input_ids_in_sglext')},
+                            dict(model='glm-5.3-flash',temperature=1.,top_p=.95,reasoning_effort='low',
+                                 max_tokens=1024,stream=True,tool_choice='auto',n=1,return_input_ids_in_sglext=True))
+                        self.assertEqual(payload['rid'],P.LABEL+'-cold')
+                        self.assertEqual(payload['cache_salt'],P.LABEL+'-cold-cache')
+                        self.assertEqual(payload['stream_options'],{'include_usage':True,'continuous_usage_stats':True})
+                        first=dict(choices=[{'delta':{'content':'controlled CPU stream'},'finish_reason':None}],
+                            usage={'prompt_tokens':len(ids),'completion_tokens':1})
+                        if case!='missing_ids':first['sglext']={'input_ids':ids}
+                        last=dict(choices=[{'delta':{},'finish_reason':'stop'}],
+                            usage={'prompt_tokens':len(ids),'completion_tokens':2,'prompt_tokens_details':None})
+                        raw=b''.join(b'data: '+json.dumps(row).encode()+b'\n\n' for row in (first,last))
+                        if case!='no_done':raw+=b'data: [DONE]\n\n'
+                        return io.BytesIO(raw)
+                    def loader(name,path):
+                        if name=='prefill_existing_lock':return lock
+                        self.assertEqual((name,path),('prefill_original_omp',helper.FIXTURE/'glm53-session-check.py'))
+                        return bench
+                    out=root/(case+'.json')
+                    argv=P.measurement_argv(root,root)
+                    self.assertEqual(argv[3:6],['--request','--campaign-lock-held','--out'])
+                    with patch.object(lock,'G',root),patch.object(helper,'load',loader),patch.object(bench,'get_json',get_json),\
+                         patch.object(bench.urllib.request,'urlopen',transport),patch.object(sys,'argv',[argv[2],*argv[3:-1],str(out)]),\
+                         contextlib.redirect_stdout(io.StringIO()):
+                        if case=='good':helper.main()
+                        else:
+                            expected={'wrong_graph':'OBSERVED_EAGER_PREFILL_FULL_DECODE',
+                                'no_done':'ORIGINAL_OMP_REQUEST_FAILED','missing_ids':'PROMPT_USAGE_IDS'}[case]
+                            with self.assertRaisesRegex(ValueError,expected):helper.main()
+                    if case=='good':
+                        report=json.loads(out.read_bytes())
+                        self.assertEqual((report['prompt_tokens'],report['cached_tokens'],report['uncached_tokens']),(115002,0,115002))
+                        self.assertEqual(report['finish_reason'],'stop')
+                        self.assertEqual(report['page_rounded_prompt_and_output_reserve'],116032)
+                        self.assertEqual(report['model_quality'],'UNASSESSED')
+                    else:self.assertFalse(out.exists())
+                    self.assertEqual(len(submissions),0 if case=='wrong_graph' else 1)
+                    packets.append(dict(case=case,http_calls=len(submissions),outcome='CPU_EXPECTED'))
+                global REQUEST_API_REPRODUCTION
+                REQUEST_API_REPRODUCTION=dict(actual_helper_main_and_cold_request=True,
+                    actual_OMP_request_and_parse_stream=True,actual_original_messages=True,
+                    real_temporary_EX_attestation=True,transport_stubbed=True,cases=packets,
+                    model_or_performance_evidence=False)
+            finally:os.close(fd)
+
     def test_unbound_before_lock_or_owned_work(self):
         p=P.local_plan()
         self.assertTrue(p['binding_pending'])
@@ -189,6 +333,8 @@ if __name__=='__main__':
         original_parent_sha256=P.sha(ORIGINAL_PARENT),original_outer_sha256=P.sha(ORIGINAL_OUTER),
         actual_setup_prefix_exercised=True,
         actual_CPU_setproctitle_reproduction=globals().get('TITLE_REPRODUCTION'),
+        actual_owned_same_description_reproduction=globals().get('FD_REPRODUCTION'),
+        actual_full_request_API_reproduction=globals().get('REQUEST_API_REPRODUCTION'),
         CPU_setproctitle_extension_loaded=True,
         lease_http_GPU_native_model_or_service_actions=False),sort_keys=True))
     raise SystemExit(not result.wasSuccessful())

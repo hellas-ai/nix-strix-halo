@@ -56,13 +56,16 @@ python3 -B lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py
 python3 -B lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py
 ```
 
-Four groups pass: null refusal before ownership, actual original restoration
+Six groups pass: null refusal before ownership, actual original restoration
 and outer-cleanup AST equality, and the assembled execute setup prefix with
 real copied helper/source assets, plus the actual installed `setproctitle`
 extension with the exact installed scheduler title statement. Only inherited
 lock/binding are mocked in the temporary CPU setup. It does not produce GPU
-or passing health data. The original three-group `cpu.json` is retained;
-`cpu-v2.json` covers the corrected source.
+or passing health data. The original three-group `cpu.json` and four-group
+`cpu-v2.json` remain historical. `cpu-v3.json` adds the original `run_owned`
+child/lock reproduction and the helper's complete request CLI, actual initial
+messages, OMP request serialization and SSE parser with a controlled fake
+transport. It rejects wrong graph configuration, missing DONE and absent IDs.
 
 After review, root prepares two fresh source copies by replacing only binding
 constants. This local-only preparation is not performed by the agent. Supply
@@ -74,7 +77,7 @@ build/stage is implied:
 from pathlib import Path
 import hashlib
 src=Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-parent-v1')
-dst=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v2')
+dst=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v3')
 scope=Path('ROOT_ACTUAL_SUCCESSFUL_RUNTIME_SCOPE_FILE')
 scope_sha='ROOT_ACTUAL_SCOPE_SHA256'
 assert hashlib.sha256(scope.read_bytes()).hexdigest()==scope_sha
@@ -101,8 +104,8 @@ if occupied, change the same `LABEL` constant in both fresh copies before
 computing the parent pin):
 
 ```sh
-/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v2/supervisor.py
-/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v2/supervisor.py --run
+/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v3/supervisor.py
+/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v3/supervisor.py --run
 ```
 
 The reviewed existing outer acquires EX and passes that same open descriptor to
@@ -141,3 +144,24 @@ function retain their ASTs, with request/configuration/restoration/bounds
 unchanged. The exact delta and pins are saved in
 `results/glm53-current-nsr2-prefill-source-binding-v2.json`. Source-v1 copies and
 all failed-attempt artifacts remain unchanged; no v2 live action was performed.
+
+Root's later v2 attempt reached all four candidate identities and metrics-before
+packets, then failed before HTTP. The original pinned `run_owned` passes only
+its exec-gate descriptor to children. The request helper consequently rejected
+its missing caller EX descriptor. V3 adds `request_owned`: it derives that exact
+function with only an optional `inherited_fds` parameter and an augmented
+`pass_fds` tuple, forwarding the previously attested same open description.
+It also verifies the inherited descriptor's device/inode and existing receipt.
+Only the request call uses this derivative; all other commands and the original
+ownership/gate/cancellation/removal/restoration code remain unchanged. No
+campaign lock is reopened or attestation weakened.
+
+The real local CPU child control reproduces the exact missing-descriptor error
+with the original runner. The derivative passes the original lock attestation,
+both children finish with actual zero cleanup, and the parent remains exclusive.
+Its only lock is a fresh temporary local file. V3 uses the fresh label
+`codex-prefill-current-nsr2-v3` and source directory above, with the same completed
+stage `cfc49703…`, runtime, server settings, metrics helper and 4200-second bound.
+V2 source/run bytes remain unchanged. Binding/dry correspondence is recorded in
+`results/glm53-current-nsr2-prefill-source-binding-v3.json`; no v3 live work is
+performed by this agent.

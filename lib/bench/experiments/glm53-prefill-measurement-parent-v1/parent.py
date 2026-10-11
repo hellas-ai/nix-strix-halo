@@ -32,7 +32,7 @@ SOURCE_PLAN_SHA = '1a206d29330c33c067195a9dbba276405a8203d5e1a44307986fbbf2d8aa1
 W = G / 'codex/omp-static-graph-fixture-v2'
 IDENTITY_SOURCE = BENCH / 'glm53-moe-operand-capture-arm-v2.py'
 IDENTITY_SHA = '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799'
-LABEL = 'codex-prefill-current-nsr2-v2'
+LABEL = 'codex-prefill-current-nsr2-v3'
 BUNDLE = G / 'codex/corrected-cache-tail-frozen-v5'
 BUNDLE_SHA = '8d9dd7b8b43237288d3e2362e613ab0838120d18bae2772057e9b50fa50e6e95'
 LOCK_SOURCE = G / 'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
@@ -80,6 +80,24 @@ def launch_argv(src, env):
 def measurement_argv(src, out):
     return [PYTHON, '-B', str(src/'measure.py'), '--request', '--campaign-lock-held',
             '--out', str(out/'cold.json')]
+
+
+def request_owned(base, argv, log, timeout, ownership, lock_receipt):
+    """Forward the caller's same open EX description to this request child only."""
+    fd = lock_receipt['inherited_fd']
+    assert type(fd) is int and fd >= 0
+    row = os.fstat(fd)
+    assert (row.st_dev, row.st_ino) == (lock_receipt['device'], lock_receipt['inode'])
+    assert lock_receipt['separate_shared_open_blocked'] is True
+    assert lock_receipt['same_open_description_exclusive'] is True
+    text = inspect.getsource(base.run_owned)
+    old = 'def run_owned(argv,log,timeout,ownership,record_mode=None,depth=None):'
+    assert text.count(old) == text.count('pass_fds=(gate_read,)') == 1
+    text = text.replace(old, old[:-2] + ',*,inherited_fds=()):')
+    text = text.replace('pass_fds=(gate_read,)', 'pass_fds=(gate_read,*inherited_fds)')
+    namespace = dict(base.__dict__)
+    exec(compile(text, '<pinned-run-owned-request-fd-forwarding>', 'exec'), namespace)
+    return namespace['run_owned'](argv, log, timeout, ownership, inherited_fds=(fd,))
 
 
 def selected_environment(raw, expected):
@@ -256,7 +274,7 @@ def execute(args):
         assert all((candidate_before[h]['main_pid'],candidate_before[h]['main_birth'])!=(before[h]['pid'],before[h]['birth'])
                    for h in HOSTS), 'FRESH_CANDIDATE_GENERATION'
         metric_before=metrics('metrics-before')
-        run(measurement_argv(src, out), 'request.jsonl', 900)
+        request_owned(base, measurement_argv(src, out), out/'request.jsonl', 900, ownership, lock_receipt)
         checks['session_completed'] = True
         support.wait_idle(out / 'idle-after-session.json')
         metric_after=metrics('metrics-after')
