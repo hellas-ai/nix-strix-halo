@@ -162,7 +162,12 @@ IDs and all four metric scopes. Independent closure passed restoration,
 32 owned pairs and 72 recorded births. This first pair has 48.85% higher
 throughput and 32.82% shorter TTFT with ON; repeats, OFF drift and numerical
 qualification remain pending. Actual kernel invocation was not recorded.
-The second ON lane and final OFF drift control still need completed receipts.
+The [second completed ON control](../../results/glm53-nsr2-moe-wmma-prefill-on-2-actual-v1.json)
+measured 440.523230 tok/s by TTFT (261.030503s), 1.41% above ON1, with the same
+114990 input IDs, zero cache hits and 113 eager chunks per rank. Independent
+closure passed restored production, 32 owned pairs and 76 recorded births.
+The final OFF drift control still needs a completed receipt; these descriptive
+timings do not establish model numerical agreement or actual WMMA dispatch.
 Use fixed OFF/ON/ON/OFF order in four separate existing
 single-lane outers; keep `adaptive=0` and retain both OFF drift and every loss.
 Derivatives retain the same control/restore functions, 4200-second
