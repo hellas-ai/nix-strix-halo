@@ -26,8 +26,8 @@ receipts retain their historical scope.
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
 | Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | V3 completed: 293.47 tok/s through first output, 294.49 tok/s over the host prefill window; production restored |
-| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | V2 collected all four source shards: 368 snapshots /551288832 bytes; health and cleanup verified, saved arithmetic analysis running |
-| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | V2 restored and closed; all six traces collected, but real C4 coverage failed. The existing admission fix is the next candidate |
+| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Saved analysis complete: observed convolution and repeats exact; initial-state differences dominate isolated suffix differences, with a separate Extend arithmetic discrepancy |
+| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Admission candidate built, staged on all four hosts and sealed for the unchanged-threshold bridge; previous V2 remains failed |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
 measured 114990 uncached input tokens in 391.826 seconds to first productive

@@ -6,7 +6,7 @@ KDA replay guide. The completed supervisor remains
 `G/codex/kda-boundary-replay-supervisor-root-v2.py`, where
 `G=/mnt/Home/src/nixos-config/artifacts/glm53-campaign`. The v1 run failed a
 frontend assertion; its partial data and restoration receipt remain historical
-evidence. This result calls for saved analysis, not another native replay.
+evidence. The next investigation uses saved data to distinguish initial-state production and Extend arithmetic.
 
 Root owns review, serial scheduling and execution. The supervisor uses its
 existing exclusive lease and unchanged production restoration machinery; this
