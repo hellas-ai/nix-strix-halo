@@ -213,9 +213,9 @@ bodies remain unchanged. The saved analyzer requires a closed actual replay
 receipt and `--packed-owned-sha256 SHA`; native completion alone cannot assign
 causality or qualify model quality/performance.
 
-The source correction adds matching `intermediate_state_indices` to the
+The historical convolution API correction added matching `intermediate_state_indices` to the
 validated convolution update call; no intermediate window/tree flags are
-introduced. Corrected component SHA is
+introduced. Its component SHA at that correction was
 `f3ff5a07dcf650a9d2a7766cbebc564bce784b9c7808bc2ac41ff44a8b949835`.
 The twelve arithmetic files, reduction order, clones and native counts are
 unchanged. The targeted installed-frontend evidence is

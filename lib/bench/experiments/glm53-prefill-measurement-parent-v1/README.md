@@ -75,7 +75,7 @@ The exact metric/export/cache predicates live in the
 
 ## Minimum matched cold-prefill control
 
-Reuse this parent/outer for two fresh sequential OFF/ON lanes. Keep the current
+Reuse this parent/outer for fresh sequential OFF/ON/ON/OFF lanes. Keep the current
 131072/.75/chunk1024/cadence0 C1 envelope, eager prefill, full decode [1,2,4],
 ordinary T1/top-p .95, output reserve 1024, overlap and default PM4 in every lane.
 The historical 196608/.83/cadence4 result is not the matched control.
@@ -96,7 +96,7 @@ passed their installed CPU and independent byte/source gates. The
 verified 40 exact pins per node, unchanged production identities, strict idle
 and owned/EX closure. The same closed stage is valid for both runtime flags.
 Model dispatch,
-common OFF compatibility, ON numerical checks and the cold runs remain pending.
+common OFF compatibility, ON numerical checks and the full matched sequence remain pending.
 Keep MoE AUTO tiles and all
 other kernel opt-ins unchanged. The earlier four-lane ixij/mHC proposal is
 superseded; historical runtime/results retain their original scope.
@@ -150,7 +150,14 @@ Scheduler readback must match the flag and six identical AUTO tuning defaults;
 unset bindings retain the original NSR2/y217 path. The
 [four fresh source bindings](../../results/glm53-nsr2-moe-wmma-prefill-source-binding-actual-v1.json)
 passed their single-lane local dry plans and binding-only AST checks.
-Actual timing and restoration results remain separate pending receipts. Use fixed OFF/ON/ON/OFF order in four separate existing
+The [first completed OFF control](../../results/glm53-nsr2-moe-wmma-prefill-off-1-actual-v1.json)
+measured 291.833670 tok/s by TTFT (394.025816s), with the exact reference input
+hash, zero cache hits and 113 eager chunks on every rank. Root independently
+closed metric assessment, restored production health, all 32 owned pairs and
+75 recorded births. This single observation is 0.56% below the saved ordinary
+NSR2 rate; it does not qualify common-OFF numerical neutrality or a speedup.
+The ON lanes and final OFF drift control still need completed receipts.
+Use fixed OFF/ON/ON/OFF order in four separate existing
 single-lane outers; keep `adaptive=0` and retain both OFF drift and every loss.
 Derivatives retain the same control/restore functions, 4200-second
 lane bound and original y217 restoration. Root alone binds and runs fresh lanes.

@@ -1,0 +1,80 @@
+{
+  "actual_terminal_chunk": "d90550",
+  "actual_tool_exit": 0,
+  "actual_tool_input": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-prefill-off-1-tool-input-v1.json",
+    "sha256": "f8062ac9d21edc5f0c19031fffdc961740437fc6f79b97422443f38191374547"
+  },
+  "actual_tool_session": 82827,
+  "checks": {
+    "actual_reference_114990_input_ids": true,
+    "actual_successful_terminal_correspondence": true,
+    "all_owned_and_aggregate_zero": true,
+    "cold_request_and_113_eager_chunks_per_rank": true,
+    "exact42_stop": true,
+    "four_candidate_runtime_flag_tunes_and_stable_private_directories": true,
+    "independent_original_local_births_absent": true,
+    "independent_saved_metric_assessment_matches": true,
+    "original_four_boots_and_dropins_restored": true,
+    "same_EX_through_cleanup_closed": true,
+    "seven_idle_integer_zero": true,
+    "source_files_unchanged": true,
+    "three_ordered_four_rank_native_exporter_sets": true
+  },
+  "cold_request": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-moe-wmma-off-1-v1/cold.json",
+    "sha256": "7c8e8c99c1fc4e3d716b3656ea610dfae741fa01042f52d1c50bba0fc5190375"
+  },
+  "comparison_scope": "single descriptive OFF observation; commonOFF neutrality unqualified",
+  "fleet_exclusive": false,
+  "host_input_tok_per_s": [
+    292.8437310460506,
+    292.84438277280685,
+    292.84413445788584,
+    292.84394182577074
+  ],
+  "independent_closure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-prefill-off-1-independent-closure-v1.json",
+    "sha256": "ebbe9ab44899a33f829a98940136bede1085a240fa47cd111835d1c5e337634f"
+  },
+  "independent_local_births": 75,
+  "input_ids_sha256": "a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a",
+  "input_tok_per_ttft_s": 291.83366995696997,
+  "input_tokens": 114990,
+  "lane": "off-1",
+  "launcher": "/nix/store/zgcrxkngbcgmx04603m8w97p7sf3l7yw-glm53-serve-nsr2-forced-reference/bin/glm53-serve",
+  "model_WMMA_dispatch": "UNOBSERVED",
+  "model_quality": "UNASSESSED",
+  "moe_wmma_flag": "0",
+  "normal_owned_pairs": 31,
+  "outer_owned_pairs": 1,
+  "outer_result": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-moe-wmma-off-1-v1-supervisor/result.json",
+    "sha256": "a414679dad07098ce62f01a621fbda9a349cd54b7638940bb7e27a9926b4eade"
+  },
+  "parent_result": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-moe-wmma-off-1-v1/parent-result.json",
+    "sha256": "52d7cf854b0e0b2de3f06a64e60e60a8f8c4e21e43cd920ecf9265707e13ab72"
+  },
+  "physical_roofline": "UNASSESSED",
+  "prefill_metrics": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-moe-wmma-off-1-v1/prefill-metrics.json",
+    "sha256": "3155f215c29b5151633003c1825f7ef7f3bd2df2acb94486c8801804f5520331"
+  },
+  "rank_event_input_tok_per_s": [
+    293.10248533706635,
+    293.1137324922373,
+    293.05441888327505,
+    293.2143482853726
+  ],
+  "root_launch_commit": "698f47890d184d0999e5e2f87acb5ec4124f113e",
+  "runtime": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20",
+  "schema": "GLM53_NSR2_MOE_WMMA_PREFILL_ROOT_ACTUAL_V1",
+  "source_bindings": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-prefill-four-lane-source-bindings-v1.json",
+    "sha256": "1d734bf9cee998049053ef5206fde7cdf6693ec5e32231d1a57fb557c6312c05"
+  },
+  "status": "ACTUAL_COLD_PREFILL_COUNTER_SCOPE_AND_RESTORATION_PASS",
+  "timer_perturbation": "UNASSESSED",
+  "ttft_s": 394.02581620193087
+}
