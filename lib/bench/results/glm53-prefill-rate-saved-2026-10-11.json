@@ -1,0 +1,185 @@
+{
+  "gpu_measurement_scope": {
+    "OMP_graph_samples": "DECODE_ONLY",
+    "full115K_OMP_prefill": "NOT_RETAINED",
+    "historical_EXTEND_trace_directories": [
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/p-prefill8/torchprof-prefill",
+      "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/prefill-prof-c4096/torchprof-prefill"
+    ],
+    "historical_scope": "Different older14.5K/configuration instrumented EXTEND traces; not requalified here and not substituted as current GPU-only prefill. Standalone component timings are not whole-model prefill."
+  },
+  "live_calls": false,
+  "numeric_scope": {
+    "OMP_equivalence": "UNASSESSED",
+    "OMP_model_quality": "UNASSESSED",
+    "adaptive_followup_numeric_gate": "FAIL_THRESHOLDS_UNCHANGED",
+    "static_followup_partial_packed_control": "MISMATCH_RETAINED"
+  },
+  "rows": [
+    {
+      "all_recorded_prefill_busy_counters_zero": true,
+      "all_recorded_uncached_token_counters_zero": true,
+      "config": {
+        "actual_PM4_backend": "UNATTESTED",
+        "adaptive": "0",
+        "cadence": 4,
+        "cold_scheduling_budget_source_tokens": 1024,
+        "configured_PM4": "1",
+        "context": 131072,
+        "max_requests": 4,
+        "memory_fraction": 0.83,
+        "pool": 196608,
+        "prefill_ceiling_knob": 1024,
+        "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+        "serve": "/nix/store/jf8bjmfcrhx743nf38cphzl0ady67cm7-glm53-serve/bin/glm53-serve",
+        "speculative_algorithm": null,
+        "tp": 4
+      },
+      "expected_env": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/expected-env.json",
+        "sha256": "542cbe4a8ee01737c9b0402de353eecbd995a6e6935abc40d0d8543e4175c618"
+      },
+      "first_request": {
+        "finish_reason": "tool_calls",
+        "label": "r0-main-t0",
+        "output_tokens": 13,
+        "prompt_tokens": 115002,
+        "prompt_tokens_per_ttft_second": 505.67119451644993,
+        "reported_prompt_cache_details": null,
+        "ttft_seconds": 227.424463262083
+      },
+      "gpu_only_full_prefill_seconds": null,
+      "independently_observed_uncached_prompt_tokens": null,
+      "parent_checks": {
+        "graph_spans_complete": true,
+        "owned_cleanup_zero": true,
+        "restored_exact42_stop": true,
+        "restored_strict_idle": true,
+        "same_four_boots_and_dropins": true,
+        "session_completed": true
+      },
+      "parent_result": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/parent-result.json",
+        "sha256": "bbb54479adf309db7456c5f7141507be7d3ca19dfe5628597de342c21f77d80b"
+      },
+      "raw_session": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-omp-static-graph-v2/session-long.json",
+        "sha256": "56fb701b9e12d4408de96517a41ae7307cb3c250a6feb61a4783d73a7d9ac0fd"
+      },
+      "retained_load_sample_count": 764,
+      "run": "codex-omp-static-graph-v2"
+    },
+    {
+      "all_recorded_prefill_busy_counters_zero": true,
+      "all_recorded_uncached_token_counters_zero": true,
+      "config": {
+        "actual_PM4_backend": "UNATTESTED",
+        "adaptive": "0",
+        "cadence": 4,
+        "cold_scheduling_budget_source_tokens": 1024,
+        "configured_PM4": "1",
+        "context": 131072,
+        "max_requests": 4,
+        "memory_fraction": 0.83,
+        "pool": 196608,
+        "prefill_ceiling_knob": 1024,
+        "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+        "serve": "/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve/bin/glm53-serve",
+        "speculative_algorithm": null,
+        "tp": 4
+      },
+      "expected_env": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-adaptive-session-off-v1/expected-env.json",
+        "sha256": "767be8046b50de745964f29b59d66e192b8e2695ff1ca34525ffdfb3f91e3bad"
+      },
+      "first_request": {
+        "finish_reason": "tool_calls",
+        "label": "r0-main-t0",
+        "output_tokens": 13,
+        "prompt_tokens": 114999,
+        "prompt_tokens_per_ttft_second": 474.8655049199597,
+        "reported_prompt_cache_details": null,
+        "ttft_seconds": 242.17172822309658
+      },
+      "gpu_only_full_prefill_seconds": null,
+      "independently_observed_uncached_prompt_tokens": null,
+      "parent_checks": {
+        "owned_cleanup_zero": true,
+        "restored_exact42_stop": true,
+        "restored_strict_idle": true,
+        "same_four_boots_and_dropins": true,
+        "session_completed": true
+      },
+      "parent_result": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-adaptive-session-off-v1/parent-result.json",
+        "sha256": "cdd4c8ece806e50e94c756c9e44d7ad05cecc23a8e9a1351c70a9ac6fde95635"
+      },
+      "raw_session": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-adaptive-session-off-v1/session-long.json",
+        "sha256": "b9715e157cd07de7634370da297af4d6bfd78b98c84d0011876d0661e8736042"
+      },
+      "retained_load_sample_count": 758,
+      "run": "codex-adaptive-session-off-v1"
+    },
+    {
+      "all_recorded_prefill_busy_counters_zero": true,
+      "all_recorded_uncached_token_counters_zero": true,
+      "config": {
+        "actual_PM4_backend": "UNATTESTED",
+        "adaptive": "1",
+        "cadence": 4,
+        "cold_scheduling_budget_source_tokens": 4096,
+        "configured_PM4": "1",
+        "context": 131072,
+        "max_requests": 4,
+        "memory_fraction": 0.83,
+        "pool": 196608,
+        "prefill_ceiling_knob": 1024,
+        "runtime": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+        "serve": "/nix/store/h3a3jwwr71z9ii7m2lwyy55mj7cd59b6-glm53-serve/bin/glm53-serve",
+        "speculative_algorithm": null,
+        "tp": 4
+      },
+      "expected_env": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-adaptive-session-on-v1/expected-env.json",
+        "sha256": "9fbf3bc65bfc207301ed15c52974869e99cf629dc68b4a614e3d3978681ffb41"
+      },
+      "first_request": {
+        "finish_reason": "tool_calls",
+        "label": "r0-main-t0",
+        "output_tokens": 24,
+        "prompt_tokens": 115000,
+        "prompt_tokens_per_ttft_second": 589.3208491394433,
+        "reported_prompt_cache_details": null,
+        "ttft_seconds": 195.1398803689517
+      },
+      "gpu_only_full_prefill_seconds": null,
+      "independently_observed_uncached_prompt_tokens": null,
+      "parent_checks": {
+        "owned_cleanup_zero": true,
+        "restored_exact42_stop": false,
+        "restored_strict_idle": false,
+        "same_four_boots_and_dropins": false,
+        "session_completed": true
+      },
+      "parent_result": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-adaptive-session-on-v1/parent-result.json",
+        "sha256": "4f279c6036ed495fcdd87d7b4e67f029ec1079a9be4b07a3eeafbf8564a28d74"
+      },
+      "raw_session": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-adaptive-session-on-v1/session-long.json",
+        "sha256": "67b3d7befb6e54b52fe986b0d9d6f07a5c5e3ece6fd6b40f84767a9882412442"
+      },
+      "retained_load_sample_count": 649,
+      "run": "codex-adaptive-session-on-v1"
+    }
+  ],
+  "schema": "GLM53_SAVED_COLD_PREFILL_RATE_REVIEW_V1",
+  "scope": "Saved first-request prompt-token/first-productive-SSE TTFT rates only; not GPU-only prefill, current-production measurement, model quality, or physical roofline.",
+  "source_refs": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/docs/glm53-omp-static-graph-completed-v2.md": "c4c5eed974810156d7bc24a30b2669296376ce82a34a0c9c4992be6e9837b42a",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/docs/glm53-omp-static-graph-saved-analysis-v1.md": "ee37ecbaf1ef2fa045357ba078fb919e6fc0b3a154deb4e6be9698f2c5cdf4a3",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-adaptive-numeric-prefill-attribution-2026-10-10.json": "5620c1b41829280aea692819ff12264f23c48f6e13bcb6b314096a51efb4abed",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-adaptive-session-off-on-2026-10-10.json": "08dd05f1d2fe8a585f37c8a5015b2696ca146242bb36250a4174d076944372ae"
+  }
+}
