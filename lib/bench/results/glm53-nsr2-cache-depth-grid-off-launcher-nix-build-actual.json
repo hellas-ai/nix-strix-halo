@@ -1,0 +1,144 @@
+{
+  "actual_build_log": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/actual-launcher-build-log.txt",
+    "sha256": "17750d5265feb625c1f913ca3eff838a95689ed12c31182f9d1b905608445dc6"
+  },
+  "actual_declared_proof_inputs": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/actual-launcher-proof-inputs.json",
+    "sha256": "78129791e1895620caa8236eca4bca6bdbe601ad920f58f1cd1683e728876722"
+  },
+  "actual_derivation": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/actual-launcher-derivation.json",
+    "sha256": "0e89543642da6d4118de5918b336b69b39725e294ddebc665669c2702beb6952"
+  },
+  "actual_terminal_chunk": "9311cb",
+  "actual_tool_chunks": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/actual-launcher-tool-chunks.json",
+    "sha256": "3c64c834695a93bc77fb7c8a9a33e0ed37f1e3048dd9835c22d3753352f8e43f"
+  },
+  "actual_tool_exit": 0,
+  "actual_tool_session": 99287,
+  "actual_tool_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/actual-launcher-tool-terminal.json",
+    "sha256": "0690321aa5a738cdd5cba1a53743b01e0e66294e8aae322da08a3841c1c43c03"
+  },
+  "admission_fix": {
+    "baseline_source_sha256": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a",
+    "enabled": true,
+    "patch_sha256": "a348a0cb678ef55e2d68c1bd06fa0b5081f7e7070166dc6d25e2e3f78b2de041",
+    "patched_source_sha256": "8d2ca6640aa407a5b6de7a1d8d9ae64a9e1da84eaa04ef32644238d6e8db1e44",
+    "source": "sglang/srt/managers/scheduler.py"
+  },
+  "cache_depth_diagnostic": {
+    "baseline_sources_sha256": {
+      "sglang/srt/mem_cache/unified_cache/components/mamba.py": "1235889c687b8ca6fce95992e5f5ac4bb25dcaa7610f168ae21e6ffb9371d095",
+      "sglang/srt/mem_cache/unified_radix_cache.py": "df8b72f0382c452d58497d3020c9f666f03ec1d6e5979ec4ea6efc3dbafc9b41"
+    },
+    "enabled": true,
+    "patch_sha256": "71f92514318697b95b2480110e3356947c1c8e1220e5f9147e0bc52f1269f08e",
+    "patched_sources_sha256": {
+      "sglang/srt/mem_cache/glm53_cache_depth_diagnostic.py": "df27aff75590bd629d92ae1af68c76fe53635e9326e94e36dbe1b8aa0f73ad07",
+      "sglang/srt/mem_cache/unified_cache/components/mamba.py": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+      "sglang/srt/mem_cache/unified_radix_cache.py": "92744ae4876479c3bf7838cb6c55888d2416629f9ea1b3b37a8d0c5288a3214b"
+    }
+  },
+  "common_OFF_compatibility": "UNASSESSED",
+  "derivation": "/nix/store/8n27kaa1mhlh4hqqhvbf4w1s7hwgrndg-glm53-serve-nsr2-forced-reference.drv",
+  "exact_original_launcher_body_with_runtime_path_only": true,
+  "hardware_roofline": "UNASSESSED",
+  "immutable_declared_source_refs": {
+    "builder": {
+      "path": "/nix/store/y3483mnfwmhzsylsn66qdl2j3p9xw8iy-serve.nix",
+      "sha256": "ee79c52433e0ba5113e289228cd008f37e7354c1afb9247eaf19579a70bc871a"
+    },
+    "node_source": {
+      "path": "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh",
+      "sha256": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+    },
+    "source_plan": {
+      "path": "/nix/store/wmgdq34pzrm58kzjw12hhiwk2jn9q734-launcher-source-plan.json",
+      "sha256": "4112e703da1086de3666c60a8e7d70905ac72df9388fcea55bb580f72b90a857"
+    },
+    "source_qualifier": {
+      "path": "/nix/store/02874anz122l30nl1k3m0j4xspdfs3l3-launcher-source.py",
+      "sha256": "5ce76121670aa2d2a9b190c1ba0bcd38f279ca2ec259e4b6a11ac9f6115284f0"
+    }
+  },
+  "independent_comparison_normalization": [
+    "original_sources.builder.path",
+    "original_sources.node_source.path"
+  ],
+  "independent_source_qualification": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/independent-launcher-source.json",
+    "sha256": "6632bf3ded95b48cfc67c04be9b1f7e31547e3bb83434d9e8c9dcb81690a7b6c"
+  },
+  "independent_source_qualification_tool": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/actual-independent-launcher-audit-tool.json",
+    "sha256": "304eff4b11834b63cc98e801b08ba9a2f36981144d89d4f002252e8d5bd5cd70"
+  },
+  "independently_rehashed_file_count": 39,
+  "launcher": "/nix/store/yscrnbm3qi3z8hcrqgmrq9vib49b1rnb-glm53-serve-nsr2-forced-reference",
+  "launcher_source": {
+    "path": "/nix/store/yscrnbm3qi3z8hcrqgmrq9vib49b1rnb-glm53-serve-nsr2-forced-reference/share/nsr2-forced-reference/launcher-source.json",
+    "sha256": "4b72cc06e9babb60c8ee0d00d6fd8f2c047e82ea754e621aa3abc53b4b81e77e"
+  },
+  "live_GPU_or_RDMA_initialization": false,
+  "model_quality": "UNASSESSED",
+  "ordinary_C4_clock_marker_coverage": "UNASSESSED",
+  "performance": "UNASSESSED",
+  "recipe": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/launcher-sources/launcher.nix",
+    "sha256": "082779c8c71a735bc359c8fc06f502d90fa9d2698947c999ac753005bf410624"
+  },
+  "reused_archive_reader": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-admission-launcher-build-root/archive-build.py",
+    "sha256": "6c6077a4ad7eee8a1acc13f000d1568dfa8faa77bdbeffaae4d1b4fa908d75e7"
+  },
+  "root_archive_source": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/archive-launcher.py",
+    "sha256": "affaffe2aeab95e4a561c0b322dff849d49263218ea4ee0af0edc5c86835fe4f"
+  },
+  "root_launch_commit": "bae5cbf9",
+  "runtime": "/nix/store/d41w9z0hjcrkklvg8vh7bip0q2shkswf-sglang-rocm-gfx1151-nsr2-forced-reference-admission-cache-depth-0.5.20",
+  "runtime_build_receipt": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-cache-depth-grid-off-nix-build-actual.json",
+    "sha256": "373a0ed21860e039d098d7cb650e5b1df709d4c41585206cca1931c32cf873dd"
+  },
+  "same_package_normal_forced_DECODE_equivalence": "UNASSESSED",
+  "sampling_law": "UNASSESSED",
+  "schema": "GLM53_NSR2_DIAGNOSTIC_LAUNCHER_ROOT_BUILD_ACTUAL_V1",
+  "scope": "Actual CPU Nix launcher build, declared dependencies and exact source closure only; live qualification pending.",
+  "serving_activation_performed": false,
+  "source_plan": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/launcher-sources/launcher-source-plan.json",
+    "sha256": "4112e703da1086de3666c60a8e7d70905ac72df9388fcea55bb580f72b90a857"
+  },
+  "source_qualifier": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/launcher-sources/launcher-source.py",
+    "sha256": "5ce76121670aa2d2a9b190c1ba0bcd38f279ca2ec259e4b6a11ac9f6115284f0"
+  },
+  "source_refs": {
+    "glm53-node.sh": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/launcher-sources/glm53-node.sh",
+      "sha256": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+    },
+    "launcher-source-plan.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/launcher-sources/launcher-source-plan.json",
+      "sha256": "4112e703da1086de3666c60a8e7d70905ac72df9388fcea55bb580f72b90a857"
+    },
+    "launcher-source.py": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/launcher-sources/launcher-source.py",
+      "sha256": "5ce76121670aa2d2a9b190c1ba0bcd38f279ca2ec259e4b6a11ac9f6115284f0"
+    },
+    "launcher.nix": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/launcher-sources/launcher.nix",
+      "sha256": "082779c8c71a735bc359c8fc06f502d90fa9d2698947c999ac753005bf410624"
+    },
+    "serve.nix": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-grid-off-build-root-v1/launcher-sources/serve.nix",
+      "sha256": "ee79c52433e0ba5113e289228cd008f37e7354c1afb9247eaf19579a70bc871a"
+    }
+  },
+  "staging_performed": false,
+  "status": "PASS_CPU_NIX_LAUNCHER_BUILD_AND_SOURCE_GATE"
+}
