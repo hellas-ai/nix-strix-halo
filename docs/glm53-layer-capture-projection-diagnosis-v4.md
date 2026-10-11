@@ -94,9 +94,19 @@ Inside every M1024 call, rows447 and1023 differ by3/9/5/4 BF16 elements across
 the four shards. Row447 matches between M1024 and M448 in all16 comparisons.
 Every repeated same-geometry call is bitexact. This reproduces stable
 row-placement dependence within one call, without original temporal input
-differences or recurrent-state lookup. The explicit raw comparison against the
-original cold/seed samples is the next saved-byte check. Actual allocated and
-reserved Torch peaks remained below1GiB (157450240/169869312 bytes). Loaded
+differences or recurrent-state lookup. The subsequent authenticated saved-byte
+comparison is `lib/bench/results/glm53-bf16-projection-capture-comparison-v1.json`,
+SHA256 `cb2ad1ac6932c2770b03cfcf35048c5875813f0b4ef99f241b780c10b61a7b7a`.
+Root independently repeated its CLI with the actual completed terminal/closure
+packet and reproduced the same report bytes. All48 rows and144 reference
+comparisons are retained. In every repetition on every shard, M1024 row1023
+matches the original cold full QKV6144 bits; M1024 row447 matches seed; M448
+row447 matches both seed and packed. Each Q/K/V segment also matches exactly.
+The remaining272 fused channels lack an equivalent raw captured reference.
+This isolates the observed projection row-placement discrepancy in the
+reconstructed component; it does not establish the full prefix-quality cause.
+Actual allocated and reserved Torch peaks remained below1GiB
+(157450240/169869312 bytes). Loaded
 HIP identity matched before/after, while model-loaded weights and the actual
 BLAS solution remain unobserved. Other GEMM rows repeat the captured row;
 the original full temporal GEMM is not reconstructed.
