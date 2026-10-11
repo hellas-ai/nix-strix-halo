@@ -25,15 +25,25 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Bound v3 measurement running; v1/v2 failed before the cold HTTP request and restored production |
+| Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | V3 completed: 293.47 tok/s through first output, 294.49 tok/s over the host prefill window; production restored |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | V2 prepared and locally checked; four-rank native replay pending |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Diagnostic closure staged and bridge v2 prepared; ordinary-versus-forced numerical control pending |
 
-The [last saved static cold OMP run](glm53-prefill-rate-saved-2026-10-11.md)
+The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
+measured 114990 uncached input tokens in391.826 seconds to first productive
+output: **293.47 tok/s**, including request overhead and TP waits. All four
+ranks' counters match 113 eager chunks and zero cache hits; stable scheduler
+identities and private metric directories were verified. Host prefill windows
+were390.470 seconds, or294.49 tok/s. Model-event sums were389.976–390.195
+seconds, including TP waits and stream gaps. Timer perturbation, GPU busy time,
+numerical equivalence and physical roofline remain unassessed.
+
+The [older static cold OMP run](glm53-prefill-rate-saved-2026-10-11.md)
 measured about506 input tokens/s (115002 tokens /227.424 seconds to first
-productive output). It used an older configuration and includes request
-overhead and TP waits. Current NSR2 prefill remains unmeasured until the running
-arm closes and its counters are assessed.
+productive output). Its ixij/jf8 runtime and196608/.83/cadence4 settings differ
+from current NSR2/y217 and131072/.75/cadence0. It enabled later custom MoE WMMA
+and mHC prefill paths absent in NSR2. These are confirmed differences; their
+individual contributions to the rate difference require a matched control.
 
 Adaptive prefill failed its numerical gate. BN1 lost performance; BN2 gains
 were shape-dependent and did not establish an OMP improvement. These results
