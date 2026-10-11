@@ -1,4 +1,17 @@
 {
+  "admission_fix": {
+    "baseline_source_sha256": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a",
+    "cpu_test_sha256": "a58e96c3ea96c2903707723cfbe15e4ecf833e2f83913233e05007d13aa41a24",
+    "default_enabled": false,
+    "patch_sha256": "a348a0cb678ef55e2d68c1bd06fa0b5081f7e7070166dc6d25e2e3f78b2de041",
+    "patched_source_sha256": "8d2ca6640aa407a5b6de7a1d8d9ae64a9e1da84eaa04ef32644238d6e8db1e44",
+    "scope": "Optional0053 only, after identical0061; no new model/kernel/native arithmetic. Source and CPU checks require fresh liveC4/numeric/restoration qualification.",
+    "source": "sglang/srt/managers/scheduler.py",
+    "stale_bytecode": [
+      "lib/python3.13/site-packages/sglang/srt/managers/__pycache__/scheduler.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/srt/managers/__pycache__/scheduler.cpython-313.pyc"
+    ]
+  },
   "baseline_bytecode_files": 7444,
   "baseline_deriver": "/nix/store/sq8pi55hhw2w4l36d73x106rs52jpkwv-sglang-rocm-gfx1151-0.5.20.drv",
   "baseline_files": 12088,

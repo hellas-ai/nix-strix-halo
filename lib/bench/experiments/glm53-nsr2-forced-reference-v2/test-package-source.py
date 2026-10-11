@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """Small exact correspondence policy fixtures; not installed/native evidence."""
 import argparse
+from contextlib import redirect_stdout
 import importlib.util
+import io
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
+HISTORICAL_AUDITOR = '88cc102753f027c9b09bf7067474f8105af0cdd0b4b0c30edf26f00fc56af90d'
+HISTORICAL_COMMIT = 'e8bdcf335cefd8dfc954ef0dce43ae989fbf48b8'
+BASELINE_CANDIDATE = Path('/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20')
 
 def load(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -26,11 +33,61 @@ def main():
     rows = m.baseline(Path(real['baseline_runtime']), real)
     assert len(rows) == 12088 and real['baseline_python_files'] == 3729
     assert len(real['wrappers']) == 12 and len(real['stale_hook_bytecode']) == 6
+    admission_patch = HERE.parents[3] / 'pkgs/sglang/glm53/patches/0053-glm53-chunked-owned-row-admission.patch'
+    admission_test = HERE.parents[1] / 'test-glm53-chunked-admission.py'
+    m.admission_inputs(real, True, admission_patch)
+    assert m.digest(admission_test.read_bytes()) == real['admission_fix']['cpu_test_sha256']
+    assert m.changed_sources() == m.CHANGED
+    assert m.changed_sources(True) == (*m.CHANGED, m.ADMISSION_SOURCE)
+    for option in (None, 0, 1, 'true'):
+        fails(lambda option=option: m.changed_sources(option))
+    fails(lambda: m.admission_inputs(real, False, admission_patch))
+    fails(lambda: m.admission_inputs(real, True, None))
     with tempfile.TemporaryDirectory(prefix='nsr2-overlay-policy-CPU-') as tmp:
         root = Path(tmp); base = root / 'base'; base.mkdir(); candidate = root / 'candidate'
+        historical = subprocess.run(['git', 'show', HISTORICAL_COMMIT + ':' +
+            'lib/bench/experiments/glm53-nsr2-forced-reference-v2/package-source.py'],
+            cwd=HERE, capture_output=True, check=True).stdout
+        assert m.digest(historical) == HISTORICAL_AUDITOR
+        saved_auditor = root / 'historical-auditor.py'; saved_auditor.write_bytes(historical)
+        old_policy = load(saved_auditor, 'historical_nsr2_overlay_policy_CPU')
+        actual_candidate_rows = m.inventory(BASELINE_CANDIDATE)
+        def saved_inventory(path):
+            assert path in (Path(real['baseline_runtime']), BASELINE_CANDIDATE)
+            return rows if path == Path(real['baseline_runtime']) else actual_candidate_rows
+        with patch.object(m, 'inventory', side_effect=saved_inventory), \
+             patch.object(old_policy, 'inventory', side_effect=saved_inventory):
+            default_result = m.correspondence(Path(real['baseline_runtime']), BASELINE_CANDIDATE, real)
+            assert default_result == old_policy.correspondence(
+                Path(real['baseline_runtime']), BASELINE_CANDIDATE, real)
+        assert 'admission_fix' not in default_result
+        scheduler_root = root / 'scheduler-only'
+        scheduler = scheduler_root / m.SITE / m.ADMISSION_SOURCE
+        scheduler.parent.mkdir(parents=True)
+        scheduler.write_bytes((Path(real['baseline_runtime']) / m.SITE / m.ADMISSION_SOURCE).read_bytes())
+        actual_test = load(admission_test, 'actual_nsr2_admission_option_CPU')
+        outputs = []
+        for old in (True, False):
+            if not old:
+                m.exact_admission_patch(scheduler_root, admission_patch, real)
+            out = io.StringIO()
+            argv = [str(admission_test), '--source', str(Path(real['baseline_runtime']) / m.SITE / 'sglang'),
+                    '--scheduler', str(scheduler)] + (['--expect-bug'] if old else [])
+            with patch.object(sys, 'argv', argv), redirect_stdout(out):
+                actual_test.main()
+            outputs.append(out.getvalue().strip())
+        m.exact_admission_patch(scheduler_root, admission_patch, real, reverse=True)
+        assert scheduler.read_bytes() == (Path(real['baseline_runtime']) / m.SITE / m.ADMISSION_SOURCE).read_bytes()
+        bad_patch = root / 'bad.patch'; bad_patch.write_bytes(admission_patch.read_bytes() + b'\n')
+        fails(lambda: m.exact_admission_patch(scheduler_root, bad_patch, real))
+        scheduler.write_bytes(scheduler.read_bytes() + b'\n')
+        fails(lambda: m.exact_admission_patch(scheduler_root, admission_patch, real))
         def put(name, b):
             dest = base / name; dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(b)
         for name in m.CHANGED: put(m.SITE + '/' + name, b'old CPU policy fixture')
+        put(m.SITE + '/' + m.ADMISSION_SOURCE, b'old scheduler CPU policy fixture')
+        for suffix in ('cpython-313.pyc', 'cpython-313.opt-1.pyc'):
+            put(m.SITE + '/sglang/srt/managers/__pycache__/scheduler.' + suffix, b'old scheduler cache')
         put(m.SITE + '/sglang/models/unchanged.py', b'unchanged model')
         put(m.SITE + '/sglang/kernels/test.py', b'unchanged kernel')
         put(m.SITE + '/sglang/libtest.so', b'unchanged ELF fixture')
@@ -45,6 +102,10 @@ def main():
             wrappers={'bin/entry': {'sha256':old['bin/entry']['sha256'], 'old_root_occurrences':1}},
             patched_sources={name.removeprefix('sglang/'):m.digest(b'new CPU policy fixture')
                 for name in (*m.CHANGED, m.ADDED)})
+        profile['admission_fix'] = dict(default_enabled=False, source=m.ADMISSION_SOURCE,
+            baseline_source_sha256=m.digest(b'old scheduler CPU policy fixture'),
+            patched_source_sha256=m.digest(b'new scheduler CPU policy fixture'),
+            stale_bytecode=sorted(m.stale_bytecode(old, True) - m.stale_bytecode(old)))
         shutil.copytree(base, candidate)
         for name in (*m.CHANGED, m.ADDED):
             target = candidate / m.SITE / name; target.parent.mkdir(parents=True, exist_ok=True)
@@ -52,8 +113,25 @@ def main():
         for name in profile['stale_hook_bytecode']: (candidate / name).unlink()
         (candidate / 'bin/entry').write_bytes((base / 'bin/entry').read_bytes().replace(str(base).encode(), str(candidate).encode()))
         valid = m.correspondence(base, candidate, profile)
-        assert valid['other_python_files_byte_identical'] == 2
+        assert valid['other_python_files_byte_identical'] == 3
         assert len(valid['library_bytes_identical']) == 1
+        selected = candidate / m.SITE / m.ADMISSION_SOURCE
+        selected.write_bytes(b'new scheduler CPU policy fixture')
+        for name in profile['admission_fix']['stale_bytecode']: (candidate / name).unlink()
+        profile['admission_fix']['patch_sha256'] = real['admission_fix']['patch_sha256']
+        variant = m.correspondence(base, candidate, profile, True)
+        assert len(variant['changed_python_files']) == 4 and len(variant['removed_stale_hook_bytecode']) == 5
+        assert variant['admission_fix']['enabled'] is True
+        assert variant['library_bytes_identical'] == valid['library_bytes_identical']
+        fails(lambda: m.correspondence(base, candidate, profile))
+        selected.write_bytes(b'wrong scheduler')
+        fails(lambda: m.correspondence(base, candidate, profile, True))
+        selected.write_bytes(b'new scheduler CPU policy fixture')
+        cached = candidate / profile['admission_fix']['stale_bytecode'][0]; cached.write_bytes(b'old scheduler cache')
+        fails(lambda: m.correspondence(base, candidate, profile, True)); cached.unlink()
+        selected.write_bytes(b'old scheduler CPU policy fixture')
+        for name in profile['admission_fix']['stale_bytecode']: (candidate / name).write_bytes(b'old scheduler cache')
+        assert m.correspondence(base, candidate, profile) == valid
         for name in [m.SITE + '/sglang/models/unchanged.py', m.SITE + '/sglang/kernels/test.py',
                      m.SITE + '/sglang/libtest.so', m.SITE + '/' + m.CHANGED[0], 'bin/entry']:
             target = candidate / name; saved = target.read_bytes(); target.write_bytes(saved + b'wrong')
@@ -69,14 +147,21 @@ def main():
         fails(lambda: m.correspondence(base, candidate, profile)); target.unlink(); target.write_bytes(saved)
         wrong = dict(profile, baseline_runtime=str(root/'other'))
         fails(lambda: m.baseline(base, wrong))
-    value = {'schema':'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_SOURCE_CPU_V1',
+    value = {'schema':'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_SOURCE_CPU_V2',
         'status':'PASS_SAVED_BASELINE_AND_SMALL_POLICY_FIXTURES_ONLY',
         'baseline_tree_sha256':real['baseline_tree_sha256'],
         'groups':['actual12088 baseline file closure and12 wrapper/six bytecode scope',
             'small positive source/binary/wrapper correspondence fixture',
             'model/kernel/ELF/changed-hook/wrapper byte mutation refusals',
             'missing helper/stale bytecode/extra source/symlink refusals',
-            'wrong production store base refusal'],
+            'wrong production store base refusal',
+            'default actual ajv2 closure equals pinned historical auditor policy',
+            'actual NSR2 scheduler0053 zero-fuzz forward/reverse and old/new admission methods',
+            'opt-in four-source/two-extra-bytecode scope, mode/source/cache/input refusals'],
+        'admission_regression_outputs':outputs,
+        'default_policy_historical_auditor_sha256':HISTORICAL_AUDITOR,
+        'admission_sources':{'patch':m.digest(admission_patch.read_bytes()),
+                             'existing_actual_source_test':m.digest(admission_test.read_bytes())},
         'no_new_package_constructed_or_executed':True,
         'installed_gate_pending_root_build':True,
         'GPU_network_lease_build_calls':0,

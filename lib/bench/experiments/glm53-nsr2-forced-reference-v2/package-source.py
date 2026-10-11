@@ -15,6 +15,7 @@ ADDED = 'sglang/srt/sampling/glm53_forced_decode_reference.py'
 CHANGED = ('sglang/srt/layers/sampler.py',
            'sglang/srt/model_executor/model_runner.py',
            'sglang/srt/sampling/sampling_batch_info.py')
+ADMISSION_SOURCE = 'sglang/srt/managers/scheduler.py'
 RECEIPTS = {'share/nsr2-forced-reference/correspondence.json',
             'share/nsr2-forced-reference/installed-cpu.json'}
 
@@ -46,21 +47,33 @@ def inventory(root):
     return rows
 
 
-def stale_bytecode(rows):
+def changed_sources(admission_fix=False):
+    check(type(admission_fix) is bool, 'ADMISSION_OPTION_NOT_BOOLEAN')
+    return CHANGED + ((ADMISSION_SOURCE,) if admission_fix else ())
+
+
+def stale_bytecode(rows, admission_fix=False):
     result = set()
-    for changed in CHANGED:
+    for changed in changed_sources(admission_fix):
         source = Path(SITE) / changed
         prefix = str(source.parent / '__pycache__' / (source.stem + '.'))
         result.update(name for name in rows if name.startswith(prefix) and name.endswith('.pyc'))
     return result
 
 
-def baseline(root, profile):
+def baseline(root, profile, admission_fix=False):
+    changed_sources(admission_fix)
     check(str(root) == profile['baseline_runtime'], 'NOT_EXACT_NSR2_STORE_BASE')
     rows = inventory(root)
     check(len(rows) == profile['baseline_files'] and
           digest(canonical(rows)) == profile['baseline_tree_sha256'], 'BASELINE_TREE_CHANGED')
     check(sorted(stale_bytecode(rows)) == profile['stale_hook_bytecode'], 'BASELINE_BYTECODE_CHANGED')
+    if admission_fix:
+        selected = profile['admission_fix']
+        check(rows[SITE + '/' + ADMISSION_SOURCE]['sha256'] == selected['baseline_source_sha256'],
+              'ADMISSION_BASELINE_SOURCE_CHANGED')
+        check(sorted(stale_bytecode(rows, True) - stale_bytecode(rows)) == selected['stale_bytecode'],
+              'ADMISSION_BASELINE_BYTECODE_CHANGED')
     check(set(profile['wrappers']) == {name for name in rows if name.startswith('bin/')},
           'WRAPPER_CLOSURE_CHANGED')
     for name, pin in profile['wrappers'].items():
@@ -79,9 +92,38 @@ def exact_patch(root, patch, reverse=False):
           'PATCH_NOT_ZERO_FUZZ_ZERO_OFFSET')
 
 
-def construct(base, candidate, patch, profile):
+def exact_admission_patch(root, patch, profile, reverse=False):
+    check(patch is not None and digest(patch.read_bytes()) == profile['admission_fix']['patch_sha256'],
+          'ADMISSION_PATCH_CHANGED_OR_MISSING')
+    source = root / SITE / ADMISSION_SOURCE
+    pins = profile['admission_fix']
+    before, after = ('patched_source_sha256', 'baseline_source_sha256') if reverse else \
+                    ('baseline_source_sha256', 'patched_source_sha256')
+    check(digest(source.read_bytes()) == pins[before], 'ADMISSION_PATCH_INPUT_CHANGED')
+    result = subprocess.run(['patch', '--batch', '--fuzz=0', *(['--reverse'] if reverse else []),
+        '-p1', '--input', str(patch)], cwd=root / SITE, capture_output=True, text=True)
+    check(result.returncode == 0 and result.stdout == 'patching file ' + ADMISSION_SOURCE + '\n'
+          and result.stderr == '', 'ADMISSION_PATCH_NOT_ZERO_FUZZ_ZERO_OFFSET')
+    check(digest(source.read_bytes()) == pins[after], 'ADMISSION_PATCH_OUTPUT_CHANGED')
+
+
+def admission_inputs(profile, admission_fix=False, admission_patch=None):
+    changed_sources(admission_fix)
+    if admission_fix:
+        check(profile['admission_fix']['default_enabled'] is False and
+              profile['admission_fix']['source'] == ADMISSION_SOURCE,
+              'ADMISSION_PROFILE_SCOPE_CHANGED')
+        check(admission_patch is not None
+              and digest(admission_patch.read_bytes()) == profile['admission_fix']['patch_sha256'],
+              'ADMISSION_PATCH_CHANGED_OR_MISSING')
+    else:
+        check(admission_patch is None, 'ADMISSION_PATCH_WITH_OPTION_OFF')
+
+
+def construct(base, candidate, patch, profile, admission_fix=False, admission_patch=None):
     """Called by the Nix builder only. The installed store base is never modified."""
-    baseline(base, profile)
+    baseline(base, profile, admission_fix)
+    admission_inputs(profile, admission_fix, admission_patch)
     check(digest(patch.read_bytes()) == profile['patch_sha256'], 'PATCH_CHANGED')
     check(not candidate.exists(), 'CANDIDATE_EXISTS')
     shutil.copytree(base, candidate, symlinks=True)
@@ -92,28 +134,37 @@ def construct(base, candidate, patch, profile):
         old = (base / name).read_bytes()
         target.chmod(target.stat().st_mode | 0o200)
         target.write_bytes(old.replace(str(base).encode(), str(candidate).encode()))
-    for name in CHANGED:
+    for name in changed_sources(admission_fix):
         path = candidate / SITE / name
         path.chmod(path.stat().st_mode | 0o200)
     exact_patch(candidate, patch)
-    for name in profile['stale_hook_bytecode']:
+    if admission_fix:
+        exact_admission_patch(candidate, admission_patch, profile)
+    removed = profile['stale_hook_bytecode'] + (profile['admission_fix']['stale_bytecode'] if admission_fix else [])
+    for name in removed:
         (candidate / name).unlink()
-    return correspondence(base, candidate, profile)
+    return correspondence(base, candidate, profile, admission_fix)
 
 
-def correspondence(base, candidate, profile):
-    old = baseline(base, profile)
+def correspondence(base, candidate, profile, admission_fix=False):
+    changed_sources(admission_fix)
+    old = baseline(base, profile, admission_fix)
     new = inventory(candidate)
     removed = set(profile['stale_hook_bytecode'])
+    if admission_fix:
+        removed.update(profile['admission_fix']['stale_bytecode'])
     allowed_extra = RECEIPTS & new.keys()
     check(new.keys() - old.keys() == {SITE + '/' + ADDED} | allowed_extra,
           'UNEXPECTED_ADDED_PACKAGE_FILE')
     check(old.keys() - new.keys() == removed, 'UNEXPECTED_DELETED_PACKAGE_FILE')
     changed = {name for name in old.keys() & new.keys() if old[name] != new[name]}
-    expected = {SITE + '/' + name for name in CHANGED} | set(profile['wrappers'])
+    expected = {SITE + '/' + name for name in changed_sources(admission_fix)} | set(profile['wrappers'])
     check(changed == expected, 'UNEXPECTED_PACKAGE_BYTE_CHANGE')
     for name, pin in profile['patched_sources'].items():
         check(new[SITE + '/sglang/' + name]['sha256'] == pin, 'PATCHED_SOURCE_CHANGED')
+    if admission_fix:
+        check(new[SITE + '/' + ADMISSION_SOURCE]['sha256'] == profile['admission_fix']['patched_source_sha256'],
+              'ADMISSION_PATCHED_SOURCE_CHANGED')
     for name in profile['wrappers']:
         raw = (base / name).read_bytes()
         check((candidate / name).read_bytes() == raw.replace(str(base).encode(), str(candidate).encode()),
@@ -125,15 +176,15 @@ def correspondence(base, candidate, profile):
     check(all(old[name] == new[name] for name in python if name not in expected),
           'OTHER_MODEL_KERNEL_PYTHON_CHANGED')
     check(all(old[name] == new[name] for name in kernels + libraries), 'KERNEL_OR_ELF_CHANGED')
-    return {'schema': 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1',
+    result = {'schema': 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1',
         'status': 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE',
         'baseline_runtime': str(base), 'candidate_runtime': str(candidate),
         'baseline_tree_sha256': profile['baseline_tree_sha256'],
         'candidate_tree_sha256': digest(canonical(new)),
         'baseline_files': len(old), 'candidate_files': len(new),
-        'changed_python_files': sorted(SITE + '/' + name for name in CHANGED),
+        'changed_python_files': sorted(SITE + '/' + name for name in changed_sources(admission_fix)),
         'added_python_files': [SITE + '/' + ADDED],
-        'other_python_files_byte_identical': len(python) - len(CHANGED),
+        'other_python_files_byte_identical': len(python) - len(changed_sources(admission_fix)),
         'kernel_source_files_byte_identical': len(kernels),
         'library_bytes_identical': {name: old[name]['sha256'] for name in libraries},
         'wrapper_rebase_only': {name: {'old_sha256': old[name]['sha256'],
@@ -142,6 +193,12 @@ def correspondence(base, candidate, profile):
         'unchanged_other_bytecode_retains_historical_co_filename': True,
         'additional_receipts': sorted(allowed_extra),
         'loaded_runtime_model_numerical_equivalence_assessed': False}
+    if admission_fix:
+        result['admission_fix'] = {'enabled': True, 'source': ADMISSION_SOURCE,
+            'baseline_source_sha256': profile['admission_fix']['baseline_source_sha256'],
+            'patched_source_sha256': profile['admission_fix']['patched_source_sha256'],
+            'patch_sha256': profile['admission_fix']['patch_sha256']}
+    return result
 
 
 def main():
@@ -151,17 +208,20 @@ def main():
     parser.add_argument('--profile', type=Path, required=True)
     parser.add_argument('--candidate', type=Path)
     parser.add_argument('--patch', type=Path)
+    parser.add_argument('--admission-fix', action='store_true')
+    parser.add_argument('--admission-patch', type=Path)
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
     profile = json.loads(args.profile.read_bytes())
+    admission_inputs(profile, args.admission_fix, args.admission_patch)
     if args.mode == 'baseline':
-        rows = baseline(args.baseline, profile)
+        rows = baseline(args.baseline, profile, args.admission_fix)
         result = {'status': 'PASS_BASELINE_BYTE_INVENTORY', 'files': len(rows),
                   'sha256': digest(canonical(rows))}
     else:
         check(args.candidate is not None, 'CANDIDATE_REQUIRED')
-        result = construct(args.baseline, args.candidate, args.patch, profile) if args.mode == 'construct' \
-            else correspondence(args.baseline, args.candidate, profile)
+        result = construct(args.baseline, args.candidate, args.patch, profile, args.admission_fix, args.admission_patch) if args.mode == 'construct' \
+            else correspondence(args.baseline, args.candidate, profile, args.admission_fix)
     data = json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + '\n'
     if args.out:
         with args.out.open('x') as stream:

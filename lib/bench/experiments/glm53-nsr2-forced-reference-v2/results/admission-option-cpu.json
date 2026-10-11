@@ -1,0 +1,34 @@
+{
+  "GPU_network_lease_build_calls": 0,
+  "admission_regression_outputs": [
+    "PASS: actual source reproduces three decoders + waiting request, one free row, stale full flag",
+    "PASS: actual scheduler/continuation/allocator/filter/merge C3->C4; pool, PP, pending beam, beam, split-prefill and full-chunk bounds"
+  ],
+  "admission_sources": {
+    "existing_actual_source_test": "a58e96c3ea96c2903707723cfbe15e4ecf833e2f83913233e05007d13aa41a24",
+    "patch": "a348a0cb678ef55e2d68c1bd06fa0b5081f7e7070166dc6d25e2e3f78b2de041"
+  },
+  "baseline_tree_sha256": "7dcceaf60b38421129f8fe5abdf2676d33b7c4c98331c48b685a0409e5119f68",
+  "default_policy_historical_auditor_sha256": "88cc102753f027c9b09bf7067474f8105af0cdd0b4b0c30edf26f00fc56af90d",
+  "groups": [
+    "actual12088 baseline file closure and12 wrapper/six bytecode scope",
+    "small positive source/binary/wrapper correspondence fixture",
+    "model/kernel/ELF/changed-hook/wrapper byte mutation refusals",
+    "missing helper/stale bytecode/extra source/symlink refusals",
+    "wrong production store base refusal",
+    "default actual ajv2 closure equals pinned historical auditor policy",
+    "actual NSR2 scheduler0053 zero-fuzz forward/reverse and old/new admission methods",
+    "opt-in four-source/two-extra-bytecode scope, mode/source/cache/input refusals"
+  ],
+  "installed_gate_pending_root_build": true,
+  "no_new_package_constructed_or_executed": true,
+  "schema": "GLM53_NSR2_FORCED_REFERENCE_PACKAGE_SOURCE_CPU_V2",
+  "source_sha256": {
+    "default.nix": "e7c7c02a30966939699dec199e0be3f485ca5ab721e4937f0a093c330a489361",
+    "package-source.py": "aa57a34892ecf25648214dd355cf5141ad30cb8c36e98e6ea37a6af003299181",
+    "profile.json": "971e933dcdf0b23b360660c148a2089f6940a31a9c50bcc77af88444b075a4c7",
+    "test-installed.py": "f65f7809737084fb53e727910d6028937f6852c650a32f94055255bbf3cdb99d",
+    "test-package-source.py": "acee6b7bc36d029f1c07bf6b756f3b5d8e661331ade458621a091110f9db9b06"
+  },
+  "status": "PASS_SAVED_BASELINE_AND_SMALL_POLICY_FIXTURES_ONLY"
+}
