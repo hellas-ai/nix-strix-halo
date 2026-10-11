@@ -95,7 +95,8 @@ passed their installed CPU and independent byte/source gates. The
 [completed common stage](../../results/glm53-nsr2-moe-wmma-runtime-stage-actual-v1.json)
 verified 40 exact pins per node, unchanged production identities, strict idle
 and owned/EX closure. The same closed stage is valid for both runtime flags.
-Model dispatch, common OFF compatibility and ON numerical checks remain pending.
+Model dispatch and native cold-prefix compatibility remain unassessed; the
+completed short OFF/ON numerical controls both failed, as recorded below.
 Keep MoE AUTO tiles and all
 other kernel opt-ins unchanged. The earlier four-lane ixij/mHC proposal is
 superseded; historical runtime/results retain their original scope.
@@ -168,6 +169,14 @@ ON model quality, executing kernel roles, compiler-cache effects and a full
 multi-turn OMP improvement remain unqualified. Actual WMMA invocation was not
 recorded. These timings do not establish a physical roofline or promotion.
 
+The completed current-envelope shared-reference OFF and ON controls both retain
+numerical FAIL, including every fixed first-token comparison. Saved CPU
+reassessment exactly reproduces both results, and both independently restored
+production and closed owned/EX cleanup. The
+[NSR2 bridge guide](../glm53-nsr2-forced-reference-v2/README.md#current-shared-reference-wmma-control)
+owns those compact outcomes and numerical gates. OFF's failure prevents assigning
+these losses to WMMA; the short fixtures do not qualify the measured cold prefix.
+
 Future invocation collection belongs in the existing opt-in kernel module and
 quality-arm journal. Require both gate/up and down roles on every rank, joined to
 an eager window and a normal return from the exact kernel call: Triton's AMD exit
@@ -231,9 +240,9 @@ Completion records `ordinary-scores.json`, `ordinary-full.json` and
 It reports collection only; cold timing/metric files are not produced.
 
 The [NSR2 bridge guide](../glm53-nsr2-forced-reference-v2/README.md) owns the
-reviewed shared-reference import and fixed first-token checks for OFF/ON quality
-arms. Actual model controls, common-OFF ordinary neutrality and the 114,990-token
-cold prefix remain unqualified. These short fixtures do not qualify full OMP
+reviewed shared-reference import, fixed first-token gates and completed OFF/ON
+numerical failures. Common-OFF ordinary neutrality and the 114,990-token cold
+prefix remain unqualified. These short fixtures do not qualify full OMP
 chat/EOS/tool behavior.
 
 ## Historical entrypoints and preserved evidence

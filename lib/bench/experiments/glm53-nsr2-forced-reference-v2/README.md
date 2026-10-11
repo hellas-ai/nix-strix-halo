@@ -1,6 +1,6 @@
 # NSR2 production baseline and current numerical bridge
 
-Production remains ordinary GLM-5.3-Flash FP8 target decoding. The grid-OFF diagnostic control completed with real forced C4 coverage and healthy restoration, but failed the unchanged numerical limits. Grid ON failed at reset-B after NORMAL and A completed, leaving B absent and the control unqualified. Both lanes now have independent healthy restoration and cleanup closure. Neither lane is qualified for production promotion. The [paired outcome](../../results/glm53-nsr2-cache-depth-matched-control-actual.json) binds both completed closures and their distinct failure scopes.
+Production remains ordinary GLM-5.3-Flash FP8 target decoding. The current-envelope patch0016 common-package WMMA OFF and ON controls both completed with real C4 coverage and numerical FAIL. Both independently restored production and closed owned/EX cleanup. The matched prefill timing gain is 49.0%, but neither candidate is qualified for promotion; native cold-prefix compatibility and full-session quality remain unassessed.
 
 Production is selected by [the NixOS serving module](/mnt/Home/src/nixos-config/machines/x86/strix-halo/glm53-serve.nix) through the separate `nix-strix-halo-glm53` input. [The NixOS flake](/mnt/Home/src/nixos-config/flake.nix) and lock pin commit `56383bb7ea650dc4494c7fc428ef271edfd1d3e6`. That commit applies GLM patches 0001–0015; its immutable runtime is `/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20`, bound by [profile.json](profile.json). The current development `sglang-glm53-rocm` output has later changes and is a different closure. Its separately named MoE/phase observer packages are not selected by this production input.
 
@@ -18,7 +18,43 @@ These are launcher/source defaults, not a new readback of running processes or m
 
 `NEXTN` explicitly selects native MTP through `EAGLEWorkerV2`. External DFlash2/DSpark are separate. None is enabled by production or this plain bridge.
 
-The completed OFF/ON controls keep admission and cache-depth diagnostics enabled, changing only `checkpointGridFix`. Their matched diagnostic configuration is `196608/.83/chunk1024/cadence1`, graph buckets 1/2/3/4 and overlap enabled; it differs from production defaults.
+## Current shared-reference WMMA control
+
+Both lanes use the same built/staged NSR2+0061+admission+0016 package and
+131072/.75/chunk1024/cadence0 envelope, eager prefill and full decode graphs
+[1,2,4]. Only the WMMA flag changes. They authenticate and import the same
+[original ordinary reference](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-actual-v3.json),
+then derive the same prescribed IDs and complete forced A/B.
+
+| Lane | Actual result | Fixed first-token gates | Coverage and closure |
+|---|---|---|---|
+| WMMA OFF | Root64400 exit1: [completed numerical FAIL](../../results/glm53-nsr2-moe-wmma-quality-off-shared-actual-v1.json). | All six score/full comparisons fail. | Four-rank C4 PASS; independently restored and owned/EX closed. |
+| WMMA ON | Root30303 exit1: [completed numerical FAIL](../../results/glm53-nsr2-moe-wmma-quality-on-shared-actual-v1.json). | All six score/full comparisons fail. | Four-rank C4 PASS; independently restored and owned/EX closed. |
+
+Independent saved CPU reassessment exactly reproduces both native objects.
+The [OFF review](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-off-shared-saved-numerical-review-v1.json)
+and [ON review](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-on-shared-saved-numerical-review-v1.json)
+retain complete deltas, unchanged thresholds and actual tool provenance.
+Each lane has 688 forced/656 DECODE positions per rank, positive C4 records in
+both score groups of each pass, 14 inner/8 outer owner-cleanup pairs and 23
+recorded original local births absent. Independent final health returned exact42
+with stop and seven integer-zero counters under a separate post-run EX lease.
+That lease is distinguished from the recorded live native EX and its final absence.
+Independent saved-scope reviews for
+[OFF](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-off-shared-independent-scope-review-v1.json)
+and [ON](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-on-shared-independent-scope-review-v1.json)
+rehash all 231 closure pins per lane and preserve those distinctions.
+
+This diagnostic compares saved original NORMAL with prescribed A/B IDs;
+same-hook NORMAL/forced assessment is explicitly false. OFF also fails, so this
+pair cannot assign the losses to WMMA. These short prefixes do not qualify the
+114990-token native cold-prefix distribution, ordinary common-OFF sampling law,
+full OMP behavior or actual WMMA kernel invocation. The
+[prefill guide](../glm53-prefill-measurement-parent-v1/README.md) owns matched timing.
+
+## Historical cache-grid control
+
+The completed grid OFF/ON controls keep admission and cache-depth diagnostics enabled, changing only `checkpointGridFix`. Their matched diagnostic configuration is `196608/.83/chunk1024/cadence1`, graph buckets 1/2/3/4 and overlap enabled; it differs from production defaults. The [paired outcome](../../results/glm53-nsr2-cache-depth-matched-control-actual.json) retains the numerical failure and incomplete reset-B failure as distinct outcomes.
 
 | Lane | Actual control | Saved cache metadata | Installed reader/stage pins |
 | --- | --- | --- | --- |
@@ -39,6 +75,8 @@ Both CPU construction and staging chains completed before the controls:
 | ON | [Runtime](../../results/glm53-nsr2-cache-depth-grid-on-nix-build-actual.json), [launcher](../../results/glm53-nsr2-cache-depth-grid-on-launcher-nix-build-actual.json), [stage](../../results/glm53-nsr2-cache-depth-grid-on-runtime-stage-actual.json), [64-file preparation](../../results/glm53-nsr2-cache-depth-grid-on-bridge-preparation-actual.json). |
 
 The runtime, launcher, stage, bundle and run namespaces are consumed; both runs are closed, with their distinct numerical-failure and failed-stage outcomes retained. Preserve them. Detailed source snapshots, tool records, derivations and traces remain outside Git, pinned by the compact receipts.
+
+## Shared construction and acceptance
 
 The numerical sequence and acceptance gates remain unchanged:
 
@@ -66,9 +104,9 @@ For a fresh control, reuse the existing [builder](default.nix), [launcher](../gl
 
 Fresh preparation now binds the reviewed [reset helper](../../glm53-forced-reference-arm-v2.py) and an explicit `cache_reset_policy`. It makes one POST with server idle-wait timeout 10 seconds, retains the 15-second client default and 30-second outer reset budget, and requires strict idle before/after plus the success acknowledgment. Rejections remain failures with bounded, fixed reason labels. The server wait bounds pending idle time; client expiry does not cancel a pending server flush. This source fix has CPU coverage and does not complete the failed ON control or establish a live success rate.
 
-For the proven patch0016 common package, preparation accepts `--moe-wmma 0|1` independently of the completed stage plan. It requires exact same-runtime construction correspondence and seals the selected flag into the fresh bundle's source contract and expected environment; conflicting prebound selections refuse before writes. Omission preserves default OFF. The [reviewed source and CPU receipt](../../results/glm53-nsr2-moe-wmma-quality-flag-source-actual-v1.json) qualifies this binding API only. The [original ordinary reference](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-actual-v3.json) is now closed and available to both current-envelope lanes. Ordinary/common-OFF compatibility and explicit cold-prefill position0 coverage remain pending; the inherited short bridge does not qualify the 114990-token cold prefix.
+For the proven patch0016 common package, preparation accepts `--moe-wmma 0|1` independently of the completed stage plan. It requires exact same-runtime construction correspondence and seals the selected flag into the fresh bundle's source contract and expected environment; conflicting prebound selections refuse before writes. Omission preserves default OFF. The [reviewed source and CPU receipt](../../results/glm53-nsr2-moe-wmma-quality-flag-source-actual-v1.json) qualifies this binding API only. Both current-envelope controls now use the closed original ordinary reference above. Their fixed position0 gates fail; ordinary/common-OFF compatibility and native cold114990 first-output distribution coverage remain unqualified.
 
-The same preparer accepts `--quality-envelope current-nsr2` for a fresh 131072/.75/chunk1024/cadence0 control with eager prefill and full decode graphs [1,2,4]. Its pinned configuration view checks typed, observed pool/page/TP/PP/DP/overlap and resolved graph settings plus scheduler cadence. The marker is sealed into the source contract, expected environment and manifest while the completed stage plan stays unchanged. The [source/CPU and independent review receipt](../../results/glm53-nsr2-moe-wmma-quality-current-envelope-source-actual-v1.json) qualifies this option; matched OFF/ON model controls remain pending. Omission retains the historical envelope. The [reference collection procedure](../glm53-prefill-measurement-parent-v1/README.md#original-ordinary-reference-collection) owns the completed original seal and preserved failed attempts.
+The same preparer accepts `--quality-envelope current-nsr2` for a fresh 131072/.75/chunk1024/cadence0 control with eager prefill and full decode graphs [1,2,4]. Its pinned configuration view checks typed, observed pool/page/TP/PP/DP/overlap and resolved graph settings plus scheduler cadence. The marker is sealed into the source contract, expected environment and manifest while the completed stage plan stays unchanged. The [source/CPU and independent review receipt](../../results/glm53-nsr2-moe-wmma-quality-current-envelope-source-actual-v1.json) qualifies this option; the completed controls above retain numerical FAIL. Omission retains the historical envelope. The [reference collection procedure](../glm53-prefill-measurement-parent-v1/README.md#original-ordinary-reference-collection) owns the completed original seal and preserved failed attempts.
 
 Reuse that reference with paired `--ordinary-prefix-reference PATH` and `--ordinary-prefix-reference-sha256 SHA`, together with `--quality-envelope current-nsr2`. The [reviewed import and CPU receipt](../../results/glm53-nsr2-moe-wmma-quality-shared-reference-source-actual-v1.json) binds authentication before bundle writes, exact copied traces and archived source resolution by original path/hash. Original immutable campaign evidence remains a required dependency. Both lanes import the same NORMAL bytes without a model submission or owned child, then retain reset, derived fixtures, forced A/B, C4, restoration and cleanup. The reported same-hook NORMAL/forced scope is false; this control compares the saved original ordinary reference with prescribed A/B IDs. Each of NORMAL−A, NORMAL−B and A−B separately checks all ten score/six full first-token logprobs at fixed .002/.0005 limits, with six full-vector diagnostics; positive-position checks and .02/.005 caps stay unchanged. Omission preserves the historical path and completed stage pins. This source qualification does not establish ordinary common-OFF sampling compatibility or cold114990/full-session quality.
 

@@ -31,9 +31,9 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); original shared reference closed, OFF/ON quality pending |
+| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); both short shared-reference controls fail numerically; cold-prefix native distribution remains unqualified |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay and full saved analysis closed; 304 snapshots and all numerical rank results equal wheel; model numerical FAIL retained |
-| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
+| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Current-envelope WMMA OFF and ON complete with real C4 coverage and numerical FAIL; both independently restored and closed; cause unassigned |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
 measured 114990 uncached input tokens in 391.826 seconds to first productive
@@ -44,123 +44,40 @@ were 390.470 seconds, or 294.49 tok/s. Model-event sums were 389.976–390.195
 seconds, including TP waits and stream gaps. Timer perturbation, GPU busy time,
 numerical equivalence and physical roofline remain unassessed.
 
-The [older static cold OMP run](glm53-prefill-rate-saved-2026-10-11.md)
-measured about 506 input tokens/s (115002 tokens /227.424 seconds to first
-productive output). Its ixij/jf8 runtime and 196608/.83/cadence4 settings differ
-from current NSR2/y217 and 131072/.75/cadence0. It enabled later custom MoE WMMA
-and mHC prefill paths absent in NSR2. These are confirmed differences; their
-individual contributions to the rate difference require a matched control.
-The current prefill guide uses one common NSR2-derived patch0016 runtime for
-OFF/ON, with only the MoE WMMA flag changed. The actual
-[runtime build](../lib/bench/results/glm53-nsr2-moe-wmma-nix-build-actual-v1.json),
-[launcher build](../lib/bench/results/glm53-nsr2-moe-wmma-launcher-build-actual-v1.json)
-and [four-node stage](../lib/bench/results/glm53-nsr2-moe-wmma-runtime-stage-actual-v1.json)
-passed CPU, exact source/byte and ownership gates without historical mHC
-patches. Staging verified 40 pins per node, unchanged production identities,
-strict idle and complete owned/EX closure. The
-[completed matched sequence](../lib/bench/results/glm53-nsr2-moe-wmma-prefill-matched-four-arm-actual-v1.json)
-measured OFF/ON/ON/OFF at 291.83/434.40/440.52/295.36 tok/s with identical 114,990
-input IDs, zero cache hits and 113 eager chunks per rank. All four independently
-closed saved metrics, production restoration and owned/EX cleanup. Total input
-divided by total TTFT gives 293.585 OFF and 437.438 ON: a descriptive 49.0% gain,
-with 1.21% OFF drift and 1.41% ON variation. Actual kernel invocation remains
-unobserved. Common OFF compatibility, ON numerical checks and full multi-turn
-OMP qualification remain pending. The earlier
-four-lane historical-runtime proposal is superseded.
-The [source integration receipt](../lib/bench/results/glm53-nsr2-moe-wmma-source-integration-actual-v1.json)
-binds the frozen source, CPU checks, independent reviews and completed stages.
-The [current prefill procedure](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md#original-ordinary-reference-collection)
-owns original NSR2/y217 reference collection and both earlier failed attempts.
-The [completed shared reference](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-actual-v3.json)
-closed actual exit0, 320 scores/24 full outputs, exact configuration and candidate
-identities, four idle ledgers, original boots/drop-ins, restored exact42/stop,
-seven integer-zero loads and 21 owned pairs/74 recorded births. The
-[reviewed bounded idle wait](../lib/bench/results/glm53-nsr2-original-ordinary-bounded-idle-source-actual-v1.json)
-requires all seven exact integer-zero counters within 15 seconds and retains safe
-samples. The final scores gate reached zero on its second sample. The seal
-qualifies original unforced-token collection only.
-The [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md)
-owns the reviewed WMMA/current-envelope preparation options, authenticated
-shared-reference import and fixed first-token checks. Actual OFF/ON model quality,
-ordinary compatibility and full OMP qualification remain pending.
+The [completed matched sequence](../lib/bench/results/glm53-nsr2-moe-wmma-prefill-matched-four-arm-actual-v1.json)
+uses one common NSR2-derived patch0016 package with only the MoE WMMA flag
+changed. OFF/ON/ON/OFF measured 291.83/434.40/440.52/295.36 tok/s on identical
+114990 input IDs, zero cache hits and 113 eager chunks per rank. Pooled input/TTFT
+gives **293.585 OFF and 437.438 ON**, a descriptive 49.0% gain; OFF drift is 1.21%
+and ON variation 1.41%. All four arms closed metrics, restoration and owned/EX
+cleanup. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
+owns build/stage provenance, the original ordinary seal and earlier attempts.
+The [older 506 tok/s result](glm53-prefill-rate-saved-2026-10-11.md) used different
+runtime/configuration/mHC paths and is not a matched baseline.
 
-The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
-binds the completed grid-OFF control and the incomplete grid-ON control.
-Both candidates completed their Nix build, source staging and sealed-bundle
-preparation through the existing entrypoints. OFF retained all six traces and
-119 real C4 DECODE records per required score group on every rank. It failed
-the unchanged numerical limits: maximum positive chosen-ID differences were
-.420 for scores and .0777 for full traces. C1 forced A/B is bit-exact;
-NORMAL agrees closely with B, while C4 differences from A begin during prefill.
-ON completed NORMAL and A, then its reset-B flush returned HTTP 400. B,
-assessment and completed C4 qualification are absent; ON numerical and cache
-metadata qualification remain unassessed. Both lanes independently restored
-the pinned production baseline, exact `42` with stop, seven idle counters at
-zero, stable identities/boots/drop-ins and complete recorded owned cleanup.
-Neither candidate is qualified for promotion or establishes a performance gain.
+The current-envelope shared-reference controls for
+[WMMA OFF](../lib/bench/results/glm53-nsr2-moe-wmma-quality-off-shared-actual-v1.json)
+and [WMMA ON](../lib/bench/results/glm53-nsr2-moe-wmma-quality-on-shared-actual-v1.json)
+both completed with all-rank C4 coverage and numerical FAIL. Exact saved CPU
+reassessment reproduces both results. All fixed first-token comparisons fail;
+both lanes restored exact42/stop, seven integer-zero loads, original boots/drop-ins
+and owned/EX closure. OFF's failure prevents assigning these losses to WMMA.
+The [NSR2 guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md)
+owns the current gates and the historical grid-OFF numerical failure/grid-ON
+reset-B failure. Native cold114990 distribution compatibility, actual WMMA
+invocation, ordinary sampling law and full multi-turn OMP qualification remain
+unassessed. Neither candidate is qualified for promotion.
 
-OFF's typed cache records are valid and show no observed depth/key mismatch.
-The paired outgoing tracked depths are null/zero; positive unmatched insertions
-are aligned. The observed requests never exercise the positive off-grid
-donation trigger. Outgoing tracking does not describe incoming matched state,
-so these records cannot assign the numerical difference to cache contents.
-The separately reproduced checkpoint defect and its
-[CPU-qualified correction](../lib/bench/results/glm53-nsr2-checkpoint-grid-nix-build-actual.json)
-remain valid source evidence, but are not model-qualified by this pair.
-
-The [completed NSR2 packed capture](../lib/bench/results/glm53-nsr2-kda-packed-bridge-actual-v1.json)
-retains the 797-token suffix as one span versus spans of 256 and 541. All four
-ranks collected 18 packets each, with exact selected state/history joins and
-common executed peer layouts: 716+256, 541+448 and 797+192 rows. The selected
-A/B initial state/history are byte-exact. QKV already differs at position3072,
-before convolution or recurrence; the later differences therefore do not
-isolate KDA arithmetic. All three geometries source-infer the same fused
-selector, whose original execution remains unobserved. The existing replay
-now supports identical-operand whole/split controls through the
-[current replay procedure](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md).
-Its explicit packed mode preserves the existing owned lifecycle and derives
-the output inventory from saved geometry. The
-[actual component replay](../lib/bench/results/glm53-nsr2-kda-packed-replay-actual-v1.json)
-completed session65902/exit0: 304 snapshots, 908,722,176 raw bytes and independent
-source/raw/provider, production-health, owned-process and original EX closure
-checks. The
-[completed saved numerical analysis](../lib/bench/results/glm53-nsr2-kda-packed-replay-saved-analysis-actual-v1.json)
-has16/16 bit-exact isolated whole797/carried256+541 controls and152/152 matching
-repeat snapshot pairs. Captured convolution/history reproduce exactly; all24
-core comparisons and44/48 final-state comparisons retain losses. The fixed-input
-isolated split does not reproduce the original model difference in this case.
-Upstream projection differences and incomplete core reproduction keep causal
-attribution unassigned and model numerical FAIL unchanged. Source follow-up
-found custom PM4 HIP/HSA presence in original serving versus wheel HIP in the
-completed replay, while observed FP32 state strides agree. The
-[reviewed provider-only correction](../lib/bench/results/glm53-nsr2-kda-original-serving-provider-source-actual-v1.json)
-extends the same preparer/guardian/helper and requires explicit custom library
-readbacks; its focused CPU and independent source review passed. The
-[actual original-provider control](../lib/bench/results/glm53-nsr2-kda-original-serving-provider-native-actual-v1.json)
-completed all four shards and independently closed raw/source/provider,
-production-health and owned/EX gates. The
-[completed saved provider comparison](../lib/bench/results/glm53-nsr2-kda-provider-snapshot-comparison-actual-v1.json)
-found all 304 snapshot pairs byte-exact across 128 role/case/field groups.
-Changing the bootstrap/HIP/HSA bundle together did not change these replay
-outputs or states; it does not isolate either library independently. The
-[completed full saved analysis](../lib/bench/results/glm53-nsr2-kda-original-provider-saved-analysis-actual-v1.json)
-has all numerical rank objects identical to the wheel analysis, including the
-same core/state losses. The original model FAIL remains.
-Original mapping exclusivity,
-Torch execution context and loaded gate-parameter bytes remain unobserved.
-No quality or performance qualification follows.
-The [completed source/preparation receipt](../lib/bench/results/glm53-nsr2-kda-packed-replay-source-preparation-actual-v1.json)
-binds final implementation bytes and all 53 private files without a production
-promotion.
-The capture retained numerical FAIL and independently closed restoration,
-exact42/stop, seven idle zeros, stable production identities and owned cleanup.
-The ON reset failure is consistent with
-the server's stricter idle predicate, but its missing response body prevents
-identifying the rejecting state. The existing NSR2 guide owns these evidence
-links and the current procedure. The earlier
-[admission-only outcome](../lib/bench/results/glm53-nsr2-admission-normal-forced-bridge-actual.json)
-and [saved diagnosis](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/results/admission-bridge-saved-diagnostics.json)
-remain historical provenance.
+The [KDA replay guide](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md)
+owns the captured model difference and completed whole/split controls. All16
+isolated controls and152 repeat pairs are bit-exact; captured core and final-state
+reproduction retains losses, with QKV already different upstream. Changing the
+bootstrap/HIP/HSA bundle to original serving produced
+[304 byte-exact snapshot pairs](../lib/bench/results/glm53-nsr2-kda-provider-snapshot-comparison-actual-v1.json)
+and [identical full numerical results](../lib/bench/results/glm53-nsr2-kda-original-provider-saved-analysis-actual-v1.json).
+This establishes no observed provider-bundle effect in those replays; loaded gate
+parameter bytes and Torch execution context remain unobserved. Numerical cause,
+model quality and performance remain unqualified.
 
 Consolidation uses these three guides and the existing Nix build, staging and
 bridge entrypoints. Two duplicate adaptive-session scripts have been retired
