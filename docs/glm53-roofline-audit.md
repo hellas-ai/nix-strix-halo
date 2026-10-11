@@ -59,7 +59,7 @@ historical results; their investigation lanes are on hold.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Original OMP task, then MoE-only comparison | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Complete three turns, child and11-case oracle; current task repair uses4096 output reserve and1500/1560s limits |
+| Original OMP task, then MoE-only comparison | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Complete three turns, child and11-case oracle; output fits1..4096 with1500/1560s limits |
 | KDA cache-boundary difference — on hold | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Historical provider replay and saved numerical losses retained |
 | Forced-reference controls — on hold | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Historical C4 differences retained; native original self-repeat now also differs |
 
@@ -157,6 +157,11 @@ seconds, but the fixed4096 output reservation refused the next main requests
 as context grew. No files changed; the11-case oracle retained one failure and
 one error. V6 fits output1..4096 to exact server-tokenized remaining context,
 keeps the131072 limit, and validates returned output against the applied cap.
+V6 reached4096 output tokens without a tool call, despite a valid admission
+and usage join. No source changed and the oracle still failed. V7 preserves
+the full fixture but frames its embedded old dialogue/reasoning markers as
+archived data and repeats the active task around it. Prompt confusion remains
+a hypothesis. Only response block counts/sizes are recorded, without content.
 REAL requests allow up to4096 output tokens with session1500/request1560 seconds;
 each experiment cleans up its processes and leaves services as-is.
 

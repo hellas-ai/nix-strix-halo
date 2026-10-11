@@ -40,6 +40,16 @@ fits the output cap to exact remaining context, retains the131072 limit and
 unchanged task, and joins returned usage to the applied cap. Complete task and
 matched canonical-package MoE OFF/ON results remain pending.
 
+V6's first response reached4096 output tokens without any tool call. It had
+119206 input tokens, a valid admission/usage join, no callback errors, and no
+file changes. The independent oracle retained its initial failure and error;
+owned cleanup passed. The fixture embeds an old DeepSeek system prompt and
+four unclosed reasoning markers. V7 preserves every fixture byte but frames
+that block as archived reference data, with the active repair task before and
+after it. This tests a possible prompt-confusion cause; it does not establish
+that cause. Response metadata now records text/thinking/tool block counts and
+sizes without retaining their contents.
+
 The latest original-runtime self-repeat does not reproduce the saved original
 at the unchanged .002/.0005 limits. Across all154880 output logprobs, original
 equals old WMMA-ON exactly, while original-repeat equals old WMMA-OFF exactly.
