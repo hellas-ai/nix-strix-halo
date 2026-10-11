@@ -1,0 +1,227 @@
+{
+  "checks": {
+    "common_experiment_0061_present": true,
+    "historical_bridge_numerical_failure_preserved": true,
+    "no_model_Torch_GPU_network_lease_or_child_work": true,
+    "nsr2_forced_helper_absent": true,
+    "nsr2_sampler_runner_sampling_info_have_no_forced_reference_call": true,
+    "whole_quality_references_are_EXTEND_not_DECODE": true,
+    "whole_v3_is_unbound": true
+  },
+  "cohort_capacity": {
+    "131072_C3_fit": "only64-token arithmetic margin at256 outputs, observed admission/cache headroom UNQUALIFIED",
+    "inputs": {
+      "long_c1": [
+        114998
+      ],
+      "long_c3": [
+        114998,
+        7583,
+        7583
+      ],
+      "long_c4": [
+        114998,
+        7583,
+        7583,
+        7583
+      ],
+      "short_c1": [
+        14500
+      ],
+      "short_c4": [
+        14500,
+        7586,
+        7586,
+        7586
+      ]
+    },
+    "long_c3_input_tokens": 130164,
+    "long_c3_page64_with1024_each": 133312,
+    "long_c3_page64_with256_each": 131008,
+    "long_c4_input_tokens": 137747,
+    "long_c4_page64_with256_each": 138880,
+    "recommended_joint_envelope": {
+      "context": 131072,
+      "memory": 0.83,
+      "pool": 196608
+    }
+  },
+  "fixed_numerical_policy": {
+    "calibration": "max(floor,2*same-prefix baseline control error+1e-5); above caps INCONCLUSIVE; historical .002/.0005 may not be enlarged from new bridge errors",
+    "full_vector_points": 12,
+    "full_vector_positions": [
+      1,
+      3
+    ],
+    "max_cap": 0.02,
+    "max_floor": 0.002,
+    "mean_cap": 0.005,
+    "mean_floor": 0.0005,
+    "position0": "EXTEND diagnostic; every later required output actual DECODE; no suffix-prefill substitution",
+    "positive_full_chosen_positions": 18,
+    "positive_score_positions": 310,
+    "vocabulary": 154880
+  },
+  "minimal_declared_plain_common": {
+    "adaptive_prefill": "0",
+    "cadence": "actual jointly declared/current readback, not inherited old1/4",
+    "force_reference_flag": "1 for numerical stages; normal requests have no custom forced key",
+    "graphs": "ON; default buckets1,2,4 for raw3 -> physical4; no explicit1,2,3,4",
+    "indexer_16k": "0",
+    "model": "checkpoint GLM5.3Flash; TP4/DP1; maxrunning4; overlap enabled",
+    "observer_plans": "unset or empty; layer/MoE/phase/geometry observers OFF for timing",
+    "pair_selector": "A0/B1 only; same runtime/package and all other flags within pair test",
+    "prefill_chunk": 1024,
+    "sampling": {
+      "seed": null,
+      "temperature": 1,
+      "top_k": "ALL",
+      "top_p": 0.95
+    },
+    "skip_zero_routes": "1 in common A/B; differs from untouched nsr2",
+    "transport_PM4_shadow_grouped_dense_KDA_flags": "explicit source-pinned before/after all-rank matching; current runtime/env binding pending"
+  },
+  "next_quality_order": [
+    "Baseline normal C1/C4 traces sealed -> two actual forced baseline DECODE repeats; compare all310/18 and12 vectors with unchanged limits; stop on baseline FAIL/INCONCLUSIVE",
+    "Production ordinary nsr2 trace sealed -> qualified common baseline forced DECODE at exact same IDs; retain production compatibility failure independently",
+    "Same common package pairOFF/OFF repeat then pairON on sealed common ordinary IDs under matched warm/reset/prefill geometry; do not score suffix EXTEND",
+    "Separately declared rawC3->physicalM4 padding cohort on the same initial IDs; require all-rank actual shape coverage and compare active real rows; padding cannot be inferred from native synthetic controls",
+    "Finite ordinary T1/.95 fixed-prefix laws only after valid baseline laws/anchors; firstoutput-only or forced numerical tests are not sampling-law PASS",
+    "Only after quality: ordinary sampling C1/C3/C4 equal-count warm decode and natural-EOS/tool OMP sessions, retaining all output/TTFT/gap/control drift and complete restoration"
+  ],
+  "no_new_controller_or_candidate_runtime_patch": true,
+  "readiness_gaps": [
+    "Fresh same-runtime normal->two-forced DECODE baseline control at actual C1/C4 before candidate; historical C4 failure remains",
+    "Untouched nsr2 has no forced hook; ordinary production trace -> common experimental forced refs is possible but cannot claim nsr2 forced self-control",
+    "Fresh C3 fixture/reference coverage and raw3/captured4 actual per-rank evidence; frozen310/18 corpora contain no C3",
+    "Existing 0063 geometry tracer only accepts fixed42 serial RIDs, not arbitrary C4 corpus; no claim that unchanged tracer attests C4 prefill chunks",
+    "Source-level pair eligibility does not prove model dispatch hits; grouped-up precedence and graph padding require actual runtime evidence",
+    "Whole-clock static limits and owned lifecycle are reusable source recipes only; v3 has no executable parent and uses EXTEND references",
+    "Frozen anchor confirmation failed historically; sampled-law gate requires fresh prospective unchanged eligibility and pre-candidate freeze, not replacement of old anchors",
+    "New runtime/launcher/source/env/capacity/journal/complete-owned-health bindings pending"
+  ],
+  "schema": "GLM53_MOE_MODEL_QUALITY_READINESS_SOURCE_V1",
+  "scope": {
+    "baseline_failure_may_not_be_reclassified_as_candidate_failure": true,
+    "flag0_equivalence": "UNASSESSED",
+    "model_sampling_law": "UNASSESSED",
+    "pair_BN1_runtime_binding": "PENDING_BN1_DECISION",
+    "production_nsr2_compatibility": "UNQUALIFIED",
+    "same_package_flag1_normal_no_custom_key_vs_forced_key": true
+  },
+  "sources": {
+    "OMP_natural_session": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-session-check.py",
+      "sha256": "ef8b7476d70c7e9fb42a9d363bd733a1f7a7bc743ec0100041207437182f3925"
+    },
+    "OMP_owned_parent_template": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-omp-session-graph-arm.py",
+      "sha256": "6251863311218e67601134ce51b107aa1c3f8d40d8229247b88eb774227e57f4"
+    },
+    "bounded_serial_geometry_namespace": {
+      "path": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/glm53_prefill_geometry_trace.py",
+      "sha256": "3d97933c30cda988a5a469693c4fe5462cf5896d17386329ef00b5dce703a80d"
+    },
+    "common_experiment_0wm/kernels/ops/moe/fused_moe_triton_kernels.py": {
+      "path": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f"
+    },
+    "common_experiment_0wm/srt/layers/sampler.py": {
+      "path": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/sampler.py",
+      "sha256": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e"
+    },
+    "common_experiment_0wm/srt/model_executor/model_runner.py": {
+      "path": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py",
+      "sha256": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a"
+    },
+    "common_experiment_0wm/srt/sampling/sampling_batch_info.py": {
+      "path": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_batch_info.py",
+      "sha256": "0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d"
+    },
+    "common_experiment_forced_hook": {
+      "path": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/glm53_forced_decode_reference.py",
+      "sha256": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5"
+    },
+    "common_experiment_graph_geometry_hook": {
+      "path": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/runner/glm53_graph_timing.py",
+      "sha256": "5aafc87462aa26e48bcb6d3ef18ca1557da9315ba70d9686e8fc9d5ee2ad9da1"
+    },
+    "fixed_OMP_exact_IDs": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-decode-requests-v1/data/requests.json",
+      "sha256": "bee754a4e36d232c985f7f406515e2d3ead465029da3f5a931daa93f0e0bc8b9"
+    },
+    "fixed_anchor_laws": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-quality-fixtures.py",
+      "sha256": "ffa34369d601a5aca56326858f5c4ad63816bde8da1ca21cf2b5400ac0a8df08"
+    },
+    "forced_reference_driver": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-forced-reference-arm-v2.py",
+      "sha256": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951"
+    },
+    "graph_geometry_numeric_parser": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-graph-timing-summary.py",
+      "sha256": "0dcead11e4410b886ae963eb7e0b83ac64dca34a421592558fd60a427a7b772f"
+    },
+    "historical_duplicate_control_archive": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-current-evidence/results/duplicate-control.json",
+      "sha256": "c9e5e04b1d716453987557f733b7da17125d7e9f1d247cdab973b6031a5b5fc4"
+    },
+    "historical_restored_bridge_failure": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-normal-forced-bridge-restored-failure-v1.json",
+      "sha256": "8e6750848b382611c3e6e3845ef3d5479050b696a91fa938d03e5cbee4a94774"
+    },
+    "normal_forced_bridge_driver": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-normal-forced-bridge-arm.py",
+      "sha256": "106e2024bc25cce277f156e91bc3f5a42427ba994c3dc80e4a7119f9fd8da5e2"
+    },
+    "normal_forced_bridge_health_parent": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-normal-forced-bridge-parent.py",
+      "sha256": "5f968c8ffa902cf387ea4a3f8cb119242ef1f26e15311c12268644c5f59653f4"
+    },
+    "normal_generation_and_suffix_replay": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-generated-prefix-check.py",
+      "sha256": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a"
+    },
+    "pair_runtime_source_plan": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-expert-pair-runtime-v1/plan.json",
+      "sha256": "c06fbd8a1b60d26f216649f1a1614cbea3a63f547aaf43073b49c0fc3f06e21f"
+    },
+    "production_transfer_plan": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-production-transfer-v1/acceptance-plan.json",
+      "sha256": "7764f5ea43d492cbabda809d863ec1c82bfee78a463fe853aa7a398c0b5c1c72"
+    },
+    "restored_nsr2/kernels/ops/moe/fused_moe_triton_kernels.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7"
+    },
+    "restored_nsr2/srt/layers/sampler.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/sampler.py",
+      "sha256": "7fbd8ee623b472d0b11a31854e123229fb984fd11ffdd87a7724c44a57178d92"
+    },
+    "restored_nsr2/srt/model_executor/model_runner.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py",
+      "sha256": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372"
+    },
+    "restored_nsr2/srt/sampling/sampling_batch_info.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_batch_info.py",
+      "sha256": "67813f6b76a31768c8530904a0b58c987d21532751ba734c53099b0fee920b72"
+    },
+    "restored_selected_API": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/restored-production-config-readback-root-v1.json",
+      "sha256": "439b3bc29e6f550d650c1566cc67162b3a26e2f455e89aec3376719162415692"
+    },
+    "whole_native_timing": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-phase-clock-whole-arm-v2/timing_driver.py",
+      "sha256": "466d78e08dba40627a61ce169c79fcf7d1eb64e102820bb644dabbddf483fc23"
+    },
+    "whole_quality_adapter": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-phase-clock-whole-arm-v3/quality_adapter.py",
+      "sha256": "59749700d611069ebe9f07c49689392193a44c7ad96430a4127d5f5a5cb6b418"
+    },
+    "whole_unbound_proposal": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-phase-clock-whole-arm-v3/local-plan.json",
+      "sha256": "6e21965288e8dbb91853e7dd08c9e07878d96ba669c09544638a0f496013d8ca"
+    }
+  },
+  "status": "SOURCE_REVIEW_ONLY_NOT_RUNNABLE"
+}
