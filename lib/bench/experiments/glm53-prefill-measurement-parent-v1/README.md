@@ -18,12 +18,16 @@ Compare MoE WMMA alone only after the baseline task completes. mHC, static4096,
 adaptive scheduling, speculation, KDA replays and fabric tuning are on hold.
 The canonical Nix recipe now keeps generic24 + GLM0001–0016 +0053, preserves
 MSAR and defaults MoE WMMA off. Campaign-only patches/checks and observer exports
-are removed. Its build and direct task comparison remain pending; the saved
-original-runtime task still uses NSR2/y217.
+are removed. The package and launcher build succeeded; staging and model/task
+qualification remain pending. The original-runtime task still uses NSR2/y217.
 
-The [current root tools receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-sequential-development-maintained-root-tools-v1.json)
-records 62 passing CPU controls: 31 helper, 28 parent and three unchanged guardian
-checks (SHA256 `78a0f6c1a518b3872d43362ec29af7991dfe9929013202c6951a464d5340837e`).
+The [current root evidence](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-root-tools-v1.json)
+retains the prior62 CPU inventory and adds two focused changed-path checks,
+without a full rerun. Installed RPC readback confirms compaction=false, one
+local model and cap4096 with zero model prompts; child runtime limits remain
+unattested. V3 was cancelled because dotted disk keys left the intended controls
+ineffective; owned/EX closure passed. Nested settings are fixed and V4 is running,
+with task outcome pending.
 
 The latest original-runtime self-repeat does not reproduce the saved original
 at the unchanged .002/.0005 limits. Across all154880 output logprobs, original
@@ -456,8 +460,8 @@ The first live NSR2/y217 attempt failed in preflight because a node metric query
 validated controller-only OMP SDK sources. No task client, model request or live
 oracle executed; production restored and owned/EX cleanup closed. The fixed
 node query retains runtime, source, context and rank checks while local plans
-and real requests validate all client sources. The current 62-control result
-is linked above. The second original-runtime attempt reached the client, but its
+and real requests validate all client sources. Current qualification is
+linked above. The second original-runtime attempt reached the client, but its
 first response ended with `length` after1024 output tokens and made zero tool
 or child calls. The exact `REAL_OMP_FIRST_TURN_TASK_REQUIRED` guard failed. No
 files changed; all 11 public cases ran before and after with the same one

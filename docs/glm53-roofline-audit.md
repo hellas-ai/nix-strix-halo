@@ -35,9 +35,10 @@ preserves both the fixed-limit failure and saved-only equality check.
 The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
 contains the 24 generic patches, GLM0001–0016 and the independent0053 admission
 fix. Campaign-only patches/checks and observer exports are removed; MSAR stays.
-MoE WMMA defaults off. Focused dispatch/admission controls and pure Nix evaluation
-pass; the build and task comparison remain pending. This is an NSR2-derived
-package, distinct from the saved runtimes measured below.
+MoE WMMA defaults off. The canonical package and launcher build succeeded;
+installed dispatch/admission/MSAR checks pass. Staging and model/task qualification
+remain pending. This NSR2-derived package is distinct from the saved runtimes
+measured below.
 
 Keep the declarative fabric policy: PFC priority3, DSCP26 mapped to priority3,
 and global RX/TX pause disabled. The
@@ -142,11 +143,14 @@ Trained-model quality, full-task performance and end-to-end improvement remain
 pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns the workload contract and qualification limits.
 
-The [current root tools receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-sequential-development-maintained-root-tools-v1.json)
-records 62 passing controls: 31 helper, 28 parent and three unchanged guardian
-checks. REAL uses 4096 output tokens, session1500/request1560 seconds, child180
-and outer4200; ordinary/native requests remain 900 seconds. This source workflow
-sets up each experiment, checks its owned cleanup and leaves services as-is.
+The [current root evidence](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-root-tools-v1.json)
+retains the prior62 inventory and adds two focused nested-settings checks, without
+rerunning the full suite. Installed RPC readback confirms compaction=false,
+one local model and cap4096 with zero model prompts; child runtime limits remain
+unattested. V3 was cancelled for ineffective dotted disk settings and closed
+owned/EX cleanup. V4 is running; task outcome is pending. REAL uses4096 output
+tokens, session1500/request1560, child180 and outer4200; ordinary/native remain900s.
+Each experiment checks owned cleanup and leaves services as-is.
 
 The second original-runtime OMP attempt reached its first response, then hit
 the configured1024 output-token limit without any tool or subagent call. No

@@ -44,9 +44,12 @@ includes all four completed root closures and unrounded values. Historical
 configuration differences have not been causally isolated. The first real OMP
 live attempt failed in preflight before any task client, model request or oracle
 execution. Restoration and owned/EX closure passed. The maintained fix and
-component mode passed the historical 57 CPU controls. The current sequential
-workflow passes 62 controls: 31 helper, 28 parent and three unchanged guardian
-checks, recorded in the [root tools receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-sequential-development-maintained-root-tools-v1.json).
+component mode passed the historical 57 CPU controls. The prior full62 inventory
+(31 helper, 28 parent, three unchanged guardian) remains retained. The
+[current root evidence](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-root-tools-v1.json)
+adds two focused changed-path tests, without a full rerun, and installed RPC
+readback of compaction=false, one local model and cap4096 with zero model prompts.
+Child runtime limits remain unattested.
 The original-runtime full-task rerun
 reached the task client but failed after its first response hit the 1024 output
 limit: zero tool calls, zero subagents and no changed files. All 11 public tests
@@ -57,7 +60,11 @@ static chunk selector preserves the 1024 default and can bind
 4096 in a fresh copy; that lane is on hold. The active task repair increases
 the REAL output budget to4096 using a final-wire tokenization hook, with
 1500/1560-second session/request limits; child180 and outer4200 remain fixed.
-Ordinary/native requests retain 900 seconds. These are output-budget changes,
+Ordinary/native requests retain 900 seconds. V3 was cancelled because dotted
+disk keys left the intended controls ineffective; owned/EX closure passed.
+The nested-settings fix is applied and V4 is running, with task outcome pending.
+The canonical MoE-only package and launcher build succeeded; staging and
+model/task qualification remain pending. These output-budget changes are
 distinct from prefill chunk size. Future development experiments run
 sequentially and leave the cluster as-is, with owned-process cleanup and
 within-run measurement checks. The next result is a complete original-runtime
