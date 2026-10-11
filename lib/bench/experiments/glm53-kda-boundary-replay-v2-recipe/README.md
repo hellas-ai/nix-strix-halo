@@ -123,8 +123,8 @@ prove GPU happens-before.
 
 The next focused case comes from the [NSR2 paired control](../../results/glm53-nsr2-cache-depth-matched-control-actual.json):
 cache-operation ranges show a suffix of 797 tokens at positions 3072–3869 with
-one span of 797 versus two spans of 256 and 541; complete executed forward geometry
-remains unobserved. The existing [producer and hooks](../glm53-kda-cache-boundary-v1/README.md)
+one span of 797 versus two spans of 256 and 541. The [completed NSR2 capture](../../results/glm53-nsr2-kda-packed-bridge-actual-v1.json)
+now observes all peers in these three forwards. The existing [producer and hooks](../glm53-kda-cache-boundary-v1/README.md)
 and [saved reader](../glm53-kda-cache-boundary-reader-v1/README.md) now support
 an explicit V2 packed-range plan. They retain the historical prefix1024/253-row
 V1 assets and add all-peer operands, addressed pre/post history and FP32 state,
@@ -141,16 +141,18 @@ is OFF. The [launcher build](../../results/glm53-nsr2-kda-packed-launcher-build-
 and [four-rank stage](../../results/glm53-nsr2-kda-packed-runtime-stage-actual-v1.json)
 also completed. The existing [NSR2 bridge procedure](../glm53-nsr2-forced-reference-v2/README.md)
 owns fresh binding, capture, restoration and the unchanged numerical gates;
-actual model collection remains pending. The old focused h6 parent uses a
+actual collection completed with numerical FAIL and independent restoration/health closure. The old focused h6 parent uses a
 different request fixture and must not stand in for this case.
 
-After collection, extend the existing [replay component](../glm53-kda-boundary-replay-v1/component.py)
+Extend the existing [replay component](../glm53-kda-boundary-replay-v1/component.py)
 for these packets. Bind trained parameters and actual dispatch observations;
 all twelve existing replay arithmetic-source pins match the OFF package.
 First reproduce each captured convolution/core, then compare whole/split with
 identical operands and initial state, carrying history/state across the split
 and retaining two repeats. Selector calculations from row geometry remain
 source inferences until execution is observed.
+
+Actual layouts are 716+256, 541+448 and 797+192 rows; all three have16 per-sequence64-token chunks. Source selection predicts the same fused branch for each, with original dispatch still unobserved. The selected initial FP32 state/BF16 history match A/B exactly, and the selected A1-final→A2-initial chain is exact. QKV differs from position3072 on every rank, before convolution/recurrence. This collected NSR2 comparison therefore does not share the earlier h6 differing-initial-state explanation. Reproduce convolution and core separately from each invocation's captured inputs, then use matched A-concat/B-whole target inputs to isolate whole797 versus carried256+541 arithmetic. Foreign peers use their own captured initial snapshots; only the selected target has the required carry chain. Bulk packet bytes and CPU receipts stay in the existing campaign archive.
 
 The proposed capture is limited to three selected forwards, at most 1024
 logical rows/four peers each, 128 MiB per rank, 20 MiB per packet and 32
