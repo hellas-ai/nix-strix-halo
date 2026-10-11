@@ -50,6 +50,23 @@ after it. This tests a possible prompt-confusion cause; it does not establish
 that cause. Response metadata now records text/thinking/tool block counts and
 sizes without retaining their contents.
 
+V7 completed its child in 362 seconds, but made six main reads during the
+child's lifetime and another afterward, with two read errors and no edits.
+Its last tokenization refusal followed a server HTTP 200; the old receipt
+cannot distinguish a 10-second timeout from another transport/body failure.
+The oracle still failed and owned cleanup passed. V8 sets the installed
+top-level `async.enabled` control to false so the task call blocks until its
+review returns. The installed source uses a synchronous fallback for this
+setting; the saved timing check must confirm completion before return and
+no main request budgets or read/edit starts during that task interval.
+Budget notifications retain host observation timestamps for this separate
+diagnostic. Tokenization is bounded at 30
+seconds and refusal metadata records stage, kind, HTTP status and elapsed
+time. Read metadata distinguishes documented selectors and proc/agent/history
+URIs without saving path text. Context/pool 131072 and the complete task remain
+unchanged. A run still fails qualification on any tool error; recoverable
+errors must not be confused with an independent oracle failure.
+
 The latest original-runtime self-repeat does not reproduce the saved original
 at the unchanged .002/.0005 limits. Across all154880 output logprobs, original
 equals old WMMA-ON exactly, while original-repeat equals old WMMA-OFF exactly.

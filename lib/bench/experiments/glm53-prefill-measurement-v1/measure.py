@@ -667,6 +667,7 @@ export default function (pi) {
   pi.on('before_provider_request', async (event, ctx) => {
     let reason = 'REAL_OMP_BUDGET_PAYLOAD';
     let fitted = null;
+    let stage = 'payload', tokenizeStarted = null, httpStatus = null, exactCount = null;
     const kind = ['main','sub'].includes(ctx.agent?.kind) ? ctx.agent.kind : 'unknown';
     try {
       const p = event.payload, m = ctx.model;
@@ -689,11 +690,14 @@ export default function (pi) {
       // JSON-copy the final wire object. Only the tokenize query disables streaming.
       const query = JSON.parse(JSON.stringify(p)); query.max_tokens = 4096; query.stream = false;
       reason = 'REAL_OMP_BUDGET_TOKENIZE';
+      stage = 'tokenize_fetch'; tokenizeStarted = Date.now();
       const response = await fetch('http://192.168.23.25:31041/v1/tokenize', {
         method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(query),
-        signal:AbortSignal.timeout(10000), redirect:'error'
+        signal:AbortSignal.timeout(30000), redirect:'error'
       });
+      httpStatus = response.status;
       if (!response.ok || !response.body) throw new Error(reason);
+      stage = 'tokenize_body';
       const reader = response.body.getReader(); const chunks = []; let size = 0;
       try {
         for (;;) {
@@ -705,6 +709,7 @@ export default function (pi) {
       const raw = new Uint8Array(size); let offset = 0;
       for (const chunk of chunks) { raw.set(chunk,offset); offset += chunk.byteLength; }
       reason = 'REAL_OMP_BUDGET_TOKENIZE_RESPONSE';
+      stage = 'tokenize_response';
       const value = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
       if (!value || typeof value !== 'object' || Array.isArray(value) ||
           Object.keys(value).sort().join(',') !== 'count,max_model_len,tokens' ||
@@ -712,7 +717,9 @@ export default function (pi) {
           !Array.isArray(value.tokens) || value.tokens.length !== value.count ||
           !value.tokens.every(t => Number.isSafeInteger(t) && t >= 0 && t < 154880) ||
           !Number.isSafeInteger(value.max_model_len)) throw new Error(reason);
+      exactCount = value.count;
       reason = 'REAL_OMP_BUDGET_CONTEXT';
+      stage = 'context';
       // Exact server tokenization replaces the SDK's local estimate. Keep
       // the full allowance when it fits, then fit output to the remaining
       // pages without changing the prompt or enabling compaction.
@@ -728,10 +735,13 @@ export default function (pi) {
         tokenizer_max_model_len:value.max_model_len,context_limit:131072
       }),'info');
       return { ...p, max_tokens:cap }; // No other generation field changes.
-    } catch (_) {
+    } catch (error) {
       try { ctx.ui.notify('GLM53_REAL_OMP_BUDGET ' + JSON.stringify({
         schema:'GLM53_REAL_OMP_REQUEST_BUDGET_V1',status:'REFUSED',agent_kind:kind,
-        reason,original_fitted_cap:fitted
+        reason,original_fitted_cap:fitted,failure_stage:stage,
+        failure_kind:['TimeoutError','AbortError'].includes(error?.name) ? 'timeout_or_abort' : 'exception',
+        tokenize_http_status:httpStatus,exact_input_tokens:exactCount,
+        tokenize_elapsed_ms:tokenizeStarted === null ? null : Date.now()-tokenizeStarted
       }),'error'); } finally { ctx.abort(); }
       // ExtensionRunner swallows throws; synchronous ctx.abort is required too.
       throw new Error(reason);
@@ -846,7 +856,7 @@ def omp_configuration(profile, root):
         'enabledModels':[selected],'disabledProviders':profile['disabled_providers'],
         'temperature':1.,'topP':.95,'providers':{'cacheWarming':'off'},
         'retry':{'enabled':False,'modelFallback':False,'fallbackChains':{}},
-        'compaction':{'enabled':False},'marketplace':{'autoUpdate':'off'},
+        'compaction':{'enabled':False},'async':{'enabled':False},'marketplace':{'autoUpdate':'off'},
         'telemetry':{'otlpExportEnabled':False},'startup':{'checkUpdate':False},
         'power':{'sleepPrevention':'off'},'mcp':{'enableProjectConfig':False},
         # Cold prefill alone measured ~392s; the child needs time to consume
@@ -921,7 +931,31 @@ def omp_session(client, profile, prompts):
             key=identifier(event.tool_call_id)
             need(key not in tools and len(tools)<profile['max_tool_calls'], 'REAL_OMP_TOOL_BOUND')
             need(event.tool_name in ('read','edit','task'), 'REAL_OMP_TOOL_ALLOWLIST')
-            tools[key]=dict(name=event.tool_name,started_s=time.monotonic()-started,ended_s=None,error=None)
+            args=getattr(event,'args',None)
+            path=args.get('path') if type(args) is dict and event.tool_name in ('read','edit') else None
+            path_class='UNOBSERVED'
+            if type(path) is str:
+                scheme=next((s for s in ('proc','agent','history') if path.startswith(s+'://')),None)
+                if scheme is not None:
+                    path_class=scheme.upper()+'_URI'
+                else:
+                    basename=Path(path).name
+                    path_class='OTHER_BASENAME'
+                    # Metadata only: this recognizes the five public fixture
+                    # basenames and documented text selectors, not file identity.
+                    for name in {'update-python-wheels.py',*profile.get('initial_files',{})}:
+                        if basename==name or basename.startswith(name+':'):
+                            suffix=basename[len(name):]
+                            parts=suffix[1:].split(':') if suffix else []
+                            line=r'(?:[1-9][0-9]*(?:-[1-9][0-9]*|-|\+[1-9][0-9]*)?|-[1-9][0-9]*)'
+                            valid=(not parts or (len(parts)<=2 and len(parts)==len(set(parts)) and
+                                all(p in ('raw','conflicts') or re.fullmatch(line+r'(?:,'+line+r')*',p)
+                                    for p in parts) and (len(parts)==1 or 'raw' in parts)))
+                            path_class=('TARGET_BASENAME' if name=='update-python-wheels.py' else
+                                        'OTHER_FIXTURE_BASENAME') if valid else 'UNPARSED_SELECTOR'
+                            break
+            tools[key]=dict(name=event.tool_name,path_class=path_class,
+                           started_s=time.monotonic()-started,ended_s=None,error=None)
     def tool_end(event):
         with guard:
             key=identifier(event.tool_call_id);need(key in tools,'REAL_OMP_TOOL_JOIN')
@@ -1005,10 +1039,19 @@ def omp_session(client, profile, prompts):
             fitted=row.get('original_fitted_cap')
             need(fitted is None or (type(fitted) is int and 1<=fitted<=4096), 'REAL_OMP_BUDGET_FITTED_CAP')
             if row.get('status')=='REFUSED':
-                need(set(row)==common|{'reason'} and row['reason'] in (
+                need(set(row)==common|{'reason','failure_stage','failure_kind','tokenize_http_status',
+                                      'exact_input_tokens','tokenize_elapsed_ms'} and row['reason'] in (
                     'REAL_OMP_BUDGET_PAYLOAD','REAL_OMP_BUDGET_TOKENIZE',
                     'REAL_OMP_BUDGET_TOKENIZE_RESPONSE','REAL_OMP_BUDGET_CONTEXT'),
                     'REAL_OMP_BUDGET_NOTIFICATION')
+                need(row['failure_stage'] in ('payload','tokenize_fetch','tokenize_body','tokenize_response','context')
+                     and row['failure_kind'] in ('timeout_or_abort','exception') and
+                     (row['tokenize_http_status'] is None or (type(row['tokenize_http_status']) is int
+                        and 100<=row['tokenize_http_status']<=599)) and
+                     (row['exact_input_tokens'] is None or (type(row['exact_input_tokens']) is int
+                        and row['exact_input_tokens']>0)) and
+                     (row['tokenize_elapsed_ms'] is None or (type(row['tokenize_elapsed_ms']) is int
+                        and row['tokenize_elapsed_ms']>=0)), 'REAL_OMP_BUDGET_NOTIFICATION')
             else:
                 need(set(row)==common|{'exact_input_tokens','input_ids_sha256','applied_cap',
                     'page_reserved_tokens','headroom_tokens','tokenizer_max_model_len','context_limit'}
@@ -1023,7 +1066,7 @@ def omp_session(client, profile, prompts):
                      row['page_reserved_tokens']<131072 and row['headroom_tokens']==131072-row['page_reserved_tokens'] and
                      type(row['input_ids_sha256']) is str and re.fullmatch('[0-9a-f]{64}',row['input_ids_sha256']),
                      'REAL_OMP_BUDGET_NOTIFICATION')
-            budgets.append(row)
+            budgets.append(dict(row,observed_s=time.monotonic()-started))
     callbacks=[client.on_tool_execution_start(tool_start),client.on_tool_execution_end(tool_end),
         client.on_prompt_result(prompt_result),client.on_message_update(message_update),
         client.on_message_end(message_end),client.on_unknown_notification(notification),
@@ -1170,7 +1213,8 @@ def real_omp_request(out):
               'Handle complete numeric ROCm series components, pinned-release prereleases, '
               'common wheel versions, query/fragment distribution names and gfx1151 device-wheel closure. '
               'Use the task tool once for an independent bounded read-only review before editing; '
-              'wait for it to finish. No web/network/package installs or shell commands. '
+              'the task call blocks until the review completes; use its returned review before editing. '
+              'No web/network/package installs or shell commands. '
               'This is one task attempt; do not change tests or obtain oracle feedback.')
         reference=Path(profile['context']['path']).read_text()
         initial=(task+'\n\nThe following block is archived reference data, including another '

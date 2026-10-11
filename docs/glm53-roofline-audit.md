@@ -162,6 +162,14 @@ and usage join. No source changed and the oracle still failed. V7 preserves
 the full fixture but frames its embedded old dialogue/reasoning markers as
 archived data and repeats the active task around it. Prompt confusion remains
 a hypothesis. Only response block counts/sizes are recorded, without content.
+V7 completed its child but made six main reads during that review and no
+edits. Its final tokenization failure is not an established context rejection:
+the server logged HTTP 200. V8 uses the installed `async.enabled=false` setting
+for a blocking child review, with the same context/pool and task. Tokenization
+has a 30-second bound and retains stage/status/timing on refusal. Budget
+notifications retain host timestamps. Child completion before task return,
+absence of main request budgets or read/edit starts during that interval,
+and edits after review are checked separately from qualification.
 REAL requests allow up to4096 output tokens with session1500/request1560 seconds;
 each experiment cleans up its processes and leaves services as-is.
 

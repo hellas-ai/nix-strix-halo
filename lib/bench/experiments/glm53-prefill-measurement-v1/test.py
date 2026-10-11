@@ -625,7 +625,11 @@ class RealOmpControls(unittest.TestCase):
             def prompt(self,prompt):
                 self.n+=1;i=str(self.n)
                 for name in (() if self.case=='length_no_tools' else ('read','edit','task')):
-                    key=i+name;self.listeners['start'](NS(tool_call_id=key,tool_name=name,args={'private':'NOT_RETAINED'}))
+                    args={'private':'NOT_RETAINED'}
+                    if self.case=='selector_telemetry':args['path']='update-python-wheels.py:50-200:raw'
+                    if self.case=='proc_telemetry':args['path']='proc://NOT_RETAINED/live'
+                    if self.case=='invalid_selector_telemetry':args['path']='update-python-wheels.py:NOT_RETAINED'
+                    key=i+name;self.listeners['start'](NS(tool_call_id=key,tool_name=name,args=args))
                     self.listeners['end'](NS(tool_call_id=key,tool_name=name,result={'private':'NOT_RETAINED'},is_error=self.case=='tool_error'))
                 if ((self.n==1 and self.case not in ('no_task','late_task','length_no_tools')) or
                     (self.n==2 and self.case=='late_task')):
@@ -651,14 +655,17 @@ class RealOmpControls(unittest.TestCase):
                     headroom_tokens=131072-reserved,tokenizer_max_model_len=262144,context_limit=131072)
                 if self.case=='budget_refused':
                     row=dict(schema='GLM53_REAL_OMP_REQUEST_BUDGET_V1',status='REFUSED',agent_kind='main',
-                        reason='REAL_OMP_BUDGET_TOKENIZE',original_fitted_cap=1024)
+                        reason='REAL_OMP_BUDGET_TOKENIZE',original_fitted_cap=1024,
+                        failure_stage='tokenize_fetch',failure_kind='timeout_or_abort',
+                        tokenize_http_status=None,exact_input_tokens=None,tokenize_elapsed_ms=30000)
                 if self.case!='missing_budget' and self.case not in ('cached_overflow','output_overflow'):
                     self.listeners['ui'](NS(method='notify',message='GLM53_REAL_OMP_BUDGET '+json.dumps(row)))
                 self.listeners['message'](NS(message={'role':'assistant','provider':'glm53-local','model':'glm-5.3-flash','usage':usage,'stopReason':'length' if self.case=='length_no_tools' else 'stop','content':'NOT_RETAINED'}))
                 self.listeners['result'](NS(id=i,agent_invoked=True,status='error' if self.case=='prompt_error' else 'completed',error=None))
                 return i
         profile=dict(maximum_session_seconds=1500,max_tool_calls=96,turns=3,provider='glm53-local',model='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1',max_output_tokens=4096,context_limit=131072)
-        successes=('ok','boundary_uncached','boundary_cached','fitted_output')
+        successes=('ok','boundary_uncached','boundary_cached','fitted_output',
+                   'selector_telemetry','proc_telemetry','invalid_selector_telemetry')
         limit_errors={'available_context_bool':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
                       'available_max_float':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
                       'state_context_float':'REAL_OMP_MODEL_LIMIT_READBACK',
@@ -681,6 +688,9 @@ class RealOmpControls(unittest.TestCase):
                 self.assertFalse(result['task_usage_added_again']);self.assertEqual(len(result['turns']),3)
                 self.assertGreater(result['turns'][0]['tool_counts']['task'],0)
                 self.assertTrue(result['turns'][0]['task_completed_at_first_yield'])
+                observed=[row['observed_s'] for row in result['request_budget_observations']]
+                self.assertTrue(all(type(value) is float and 0<=value<=result['wall_s'] for value in observed))
+                self.assertEqual(observed,sorted(observed))
             if case in ('late_task','no_task','length_no_tools'):
                 self.assertEqual(client.n,1);self.assertEqual(result['turns'],[])
             if case=='listener_failure':
@@ -699,6 +709,10 @@ class RealOmpControls(unittest.TestCase):
             if case=='fitted_output':
                 self.assertTrue(all(m['applied_output_cap']==63 and m['page_reserved_tokens']==131071
                     and m['headroom_tokens']==1 for m in result['main_messages']))
+            if case.endswith('_telemetry'):
+                expected={'selector_telemetry':'TARGET_BASENAME','proc_telemetry':'PROC_URI',
+                          'invalid_selector_telemetry':'UNPARSED_SELECTOR'}[case]
+                self.assertTrue(all(t['path_class']==expected for t in result['tool_calls'] if t['name']=='read'))
             self.assertEqual(result['configured_output_budget'],4096)
             self.assertEqual(result['context_guard_scope'],
                              'TOKENIZE_PRE_DISPATCH_AND_MAIN_USAGE_JOIN; FREE_POOL_AND_CHILD_COMPLETENESS_UNATTESTED')
@@ -732,6 +746,7 @@ class RealOmpControls(unittest.TestCase):
             self.assertEqual(config['providers'],{'cacheWarming':'off'})
             self.assertEqual(config['retry'],{'enabled':False,'modelFallback':False,'fallbackChains':{}})
             self.assertEqual(config['compaction'],{'enabled':False})
+            self.assertEqual(config['async'],{'enabled':False})
             self.assertEqual(config['marketplace'],{'autoUpdate':'off'})
             self.assertEqual(config['telemetry'],{'otlpExportEnabled':False})
             self.assertEqual(config['startup'],{'checkUpdate':False})
@@ -773,7 +788,7 @@ const model={provider:'glm53-local',id:'glm-5.3-flash',api:'openai-completions',
   baseUrl:'http://192.168.23.25:31041/v1',contextWindow:131072,maxTokens:4096};
 let tested=0;
 for(const name of ['ok','metadata_minus1','at_boundary','over_boundary','last_page','no_output_room','bad_count','bad_token',
-                  'bad_metadata','http400','transport_error','oversize','kwargs_null','media',
+                  'bad_metadata','http400','transport_error','timeout_error','oversize','kwargs_null','media',
                   'session','session_id','nested_reasoning','competing_cap','n2','wrong_model','invalid_fitted','not_low']){
   let callback,aborted=false,calls=0;const notifications=[];
   hook({on:(event,fn)=>{assert.equal(event,'before_provider_request');callback=fn;}});
@@ -796,6 +811,7 @@ for(const name of ['ok','metadata_minus1','at_boundary','over_boundary','last_pa
     const expected=structuredClone(p);expected.max_tokens=4096;expected.stream=false;
     assert.deepEqual(JSON.parse(options.body),expected);
     if(name==='transport_error')throw new Error('CPU_PRIVATE');
+    if(name==='timeout_error')throw new DOMException('CPU_PRIVATE','TimeoutError');
     if(name==='http400')return new Response('CPU_PRIVATE',{status:400});
     if(name==='oversize')return new Response('x'.repeat(2097153));
     const count=name==='at_boundary'?126848:name==='over_boundary'?126849:
@@ -823,6 +839,17 @@ for(const name of ['ok','metadata_minus1','at_boundary','over_boundary','last_pa
     assert.ok(notifications[0].page_reserved_tokens<131072);
     assert.match(notifications[0].input_ids_sha256,/^[0-9a-f]{64}$/);
   }else assert.equal(notifications[0].status,'REFUSED');
+  if(name==='timeout_error'){
+    assert.equal(notifications[0].failure_kind,'timeout_or_abort');
+    assert.equal(notifications[0].failure_stage,'tokenize_fetch');
+    assert.equal(notifications[0].tokenize_http_status,null);
+  }
+  if(name==='http400')assert.equal(notifications[0].tokenize_http_status,400);
+  if(name==='no_output_room'){
+    assert.equal(notifications[0].failure_stage,'context');
+    assert.equal(notifications[0].tokenize_http_status,200);
+    assert.equal(notifications[0].exact_input_tokens,130945);
+  }
   if(['kwargs_null','media','session','session_id','nested_reasoning','competing_cap','n2','wrong_model','invalid_fitted','not_low'].includes(name))
     assert.equal(calls,0);
   tested++;
@@ -835,7 +862,7 @@ console.log(JSON.stringify({status:'PASS_ACTUAL_HOOK_FAKE_TRANSPORT_ONLY',cases:
                 result=subprocess.run([node,'--input-type=module','-e',javascript,str(source)],
                     stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=False)
             self.assertEqual(result.returncode,0,result.stderr.decode())
-            self.assertEqual(json.loads(result.stdout),dict(status='PASS_ACTUAL_HOOK_FAKE_TRANSPORT_ONLY',cases=22))
+            self.assertEqual(json.loads(result.stdout),dict(status='PASS_ACTUAL_HOOK_FAKE_TRANSPORT_ONLY',cases=23))
 
     def test_static_chunk_real_omp_is_not_a_single_cold_counter_ceiling(self):
         before={};after={};repeat={}
