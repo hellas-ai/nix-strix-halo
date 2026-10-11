@@ -43,8 +43,84 @@ def main():
         fails(lambda option=option: m.changed_sources(option))
     fails(lambda: m.admission_inputs(real, False, admission_patch))
     fails(lambda: m.admission_inputs(real, True, None))
+    checkpoint_patch = HERE / '0039-nsr2-absolute-checkpoint-grid.patch'
+    checkpoint_test = HERE / 'test-checkpoint-grid.py'
+    checkpoint_fixture = HERE.parents[1] / 'glm53-checkpoint-grid-cpu.py'
+    m.checkpoint_inputs(real, True, checkpoint_patch)
+    assert m.digest(checkpoint_test.read_bytes()) == real['checkpoint_grid_fix']['cpu_test_sha256']
+    assert m.digest(checkpoint_fixture.read_bytes()) == real['checkpoint_grid_fix']['cpu_fixture_sha256']
+    assert m.changed_sources(False, True) == (*m.CHANGED, m.CHECKPOINT_SOURCE)
+    assert m.changed_sources(True, True) == (*m.CHANGED, m.ADMISSION_SOURCE, m.CHECKPOINT_SOURCE)
+    for option in (None, 0, 1, 'true'):
+        fails(lambda option=option: m.changed_sources(False, option))
+    fails(lambda: m.checkpoint_inputs(real, False, checkpoint_patch))
+    fails(lambda: m.checkpoint_inputs(real, True, None))
+    nix_bindings = []
+    for admission, checkpoint in ((False, False), (True, False), (False, True), (True, True)):
+        expr = 'import ' + str(HERE / 'default.nix') + ''' {
+            python3 = "/CPU/python"; patch = "/CPU/patch";
+            runCommand = name: attrs: script: { inherit name script;
+                inherit (attrs.passthru) admissionFix checkpointGridFix; };
+            admissionFix = ''' + str(admission).lower() + '; checkpointGridFix = ' + str(checkpoint).lower() + '; }'
+        evaluated = subprocess.run(['nix-instantiate','--eval','--strict','--json','--expr',expr],
+            capture_output=True, text=True, check=True)
+        binding = json.loads(evaluated.stdout)
+        assert binding['admissionFix'] is admission and binding['checkpointGridFix'] is checkpoint
+        assert ('--admission-fix' in binding['script']) is admission
+        assert ('--checkpoint-grid-fix' in binding['script']) is checkpoint
+        assert ('--checkpoint-fixture' in binding['script']) is checkpoint
+        assert binding['name'] == 'sglang-rocm-gfx1151-nsr2-forced-reference' + \
+            ('-admission' if admission else '') + ('-checkpoint-grid' if checkpoint else '') + '-0.5.20'
+        nix_bindings.append({k:binding[k] for k in ('name','admissionFix','checkpointGridFix')})
     with tempfile.TemporaryDirectory(prefix='nsr2-overlay-policy-CPU-') as tmp:
         root = Path(tmp); base = root / 'base'; base.mkdir(); candidate = root / 'candidate'
+        # Construct actual source overlays (not Nix builds), preserving all
+        # installed binaries. Exercise each independent checkpoint selection
+        # through its actual rewritten wrapper and installed CPU entrypoint.
+        checkpoint_overlays = []
+        baseline = Path(real['baseline_runtime'])
+        forced_patch = HERE.parent / 'glm53-nsr2-forced-reference-v1/assets/0061.patch'
+        reviewed_test = forced_patch.parent / 'reviewed-test.py'
+        for admission in (False, True):
+            selected = root / ('actual-checkpoint-admission' if admission else 'actual-checkpoint')
+            closure = m.construct(baseline, selected, forced_patch, real, admission,
+                admission_patch if admission else None, True, checkpoint_patch)
+            assert len(closure['changed_python_files']) == 4 + int(admission)
+            assert len(closure['removed_stale_hook_bytecode']) == 8 + 2 * int(admission)
+            assert closure['checkpoint_grid_fix']['enabled'] is True
+            assert m.digest((selected / m.SITE / m.ADMISSION_SOURCE).read_bytes()) == \
+                real['admission_fix']['patched_source_sha256' if admission else 'baseline_source_sha256']
+            installed_out = root / ('installed-both.json' if admission else 'installed-checkpoint.json')
+            cmd = [str(selected / 'bin/sglang-python'), str(HERE / 'test-installed.py'),
+                '--runtime', str(selected), '--baseline', str(baseline), '--profile', str(HERE / 'profile.json'),
+                '--auditor', str(HERE / 'package-source.py'), '--patch', str(forced_patch),
+                '--reviewed-test', str(reviewed_test), '--checkpoint-grid-fix',
+                '--checkpoint-grid-patch', str(checkpoint_patch), '--checkpoint-grid-test', str(checkpoint_test),
+                '--checkpoint-fixture', str(checkpoint_fixture), '--out', str(installed_out)]
+            if admission:
+                cmd += ['--admission-fix', '--admission-patch', str(admission_patch), '--admission-test', str(admission_test)]
+            from os import environ
+            execution = subprocess.run(cmd, capture_output=True, text=True,
+                env={**environ, 'PYTHONDONTWRITEBYTECODE':'1', 'NIX_PYTHONPATH':'', 'PYTHONPATH':'',
+                     'ROCP_TOOL_LIBRARIES':'', 'HIP_VISIBLE_DEVICES':'', 'ROCR_VISIBLE_DEVICES':'',
+                     'CUDA_VISIBLE_DEVICES':'', 'OMP_NUM_THREADS':'1'}, timeout=180)
+            assert execution.returncode == 0, execution.stderr
+            installed = json.loads(installed_out.read_bytes())
+            assert installed['checkpoint_grid_fix']['counts'] == {'insert':18,'boundary':6,'negative':2}
+            assert installed['checkpoint_grid_fix']['gpu_initialized'] is False
+            assert ('admission_fix' in installed) is admission
+            fails(lambda: m.correspondence(baseline, selected, real, admission, False))
+            schedule = selected / m.SITE / m.CHECKPOINT_SOURCE
+            saved = schedule.read_bytes(); schedule.write_bytes(saved + b'\n')
+            fails(lambda: m.correspondence(baseline, selected, real, admission, True))
+            schedule.write_bytes(saved)
+            stale = selected / real['checkpoint_grid_fix']['stale_bytecode'][0]
+            stale.write_bytes(b'stale')
+            fails(lambda: m.correspondence(baseline, selected, real, admission, True)); stale.unlink()
+            checkpoint_overlays.append({'admission_fix':admission, 'correspondence':closure,
+                'installed_CPU':installed, 'installed_CPU_exit':execution.returncode})
+        bad = root / 'bad-checkpoint.patch'; bad.write_bytes(checkpoint_patch.read_bytes() + b'\n')
+        fails(lambda: m.exact_checkpoint_patch(selected, bad, real, reverse=True))
         historical = subprocess.run(['git', 'show', HISTORICAL_COMMIT + ':' +
             'lib/bench/experiments/glm53-nsr2-forced-reference-v2/package-source.py'],
             cwd=HERE, capture_output=True, check=True).stdout
@@ -61,6 +137,7 @@ def main():
             assert default_result == old_policy.correspondence(
                 Path(real['baseline_runtime']), BASELINE_CANDIDATE, real)
         assert 'admission_fix' not in default_result
+        assert 'checkpoint_grid_fix' not in default_result
         scheduler_root = root / 'scheduler-only'
         scheduler = scheduler_root / m.SITE / m.ADMISSION_SOURCE
         scheduler.parent.mkdir(parents=True)
@@ -147,8 +224,8 @@ def main():
         fails(lambda: m.correspondence(base, candidate, profile)); target.unlink(); target.write_bytes(saved)
         wrong = dict(profile, baseline_runtime=str(root/'other'))
         fails(lambda: m.baseline(base, wrong))
-    value = {'schema':'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_SOURCE_CPU_V2',
-        'status':'PASS_SAVED_BASELINE_AND_SMALL_POLICY_FIXTURES_ONLY',
+    value = {'schema':'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_SOURCE_CPU_V3',
+        'status':'PASS_SAVED_BASELINE_AND_SOURCE_OVERLAY_CPU_CONTROLS',
         'baseline_tree_sha256':real['baseline_tree_sha256'],
         'groups':['actual12088 baseline file closure and12 wrapper/six bytecode scope',
             'small positive source/binary/wrapper correspondence fixture',
@@ -157,16 +234,23 @@ def main():
             'wrong production store base refusal',
             'default actual ajv2 closure equals pinned historical auditor policy',
             'actual NSR2 scheduler0053 zero-fuzz forward/reverse and old/new admission methods',
-            'opt-in four-source/two-extra-bytecode scope, mode/source/cache/input refusals'],
+            'opt-in four-source/two-extra-bytecode scope, mode/source/cache/input refusals',
+            'actual Nix expression binds four independent option combinations without builds',
+            'actual checkpoint-only and combined overlays, rewritten wrappers and installed CPU gates',
+            'static finished/unfinished/branch/short/aligned/non-GLM metadata, reverse and option/hash/cache refusals'],
         'admission_regression_outputs':outputs,
         'default_policy_historical_auditor_sha256':HISTORICAL_AUDITOR,
         'admission_sources':{'patch':m.digest(admission_patch.read_bytes()),
                              'existing_actual_source_test':m.digest(admission_test.read_bytes())},
-        'no_new_package_constructed_or_executed':True,
+        'checkpoint_grid_fix_source_overlays':checkpoint_overlays,
+        'actual_Nix_source_option_bindings':nix_bindings,
+        'source_overlays_constructed_and_CPU_wrappers_executed':2,
+        'no_Nix_build_native_or_model_execution':True,
         'installed_gate_pending_root_build':True,
         'GPU_network_lease_build_calls':0,
         'source_sha256':{n:m.digest((HERE/n).read_bytes()) for n in
-            ['package-source.py','test-installed.py','test-package-source.py','default.nix','profile.json']}}
+            ['package-source.py','test-installed.py','test-package-source.py','default.nix','profile.json',
+             'test-checkpoint-grid.py','0039-nsr2-absolute-checkpoint-grid.patch']}}
     with a.out.open('x') as stream:
         json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
     print(json.dumps({'status':value['status'],'sha256':m.digest(a.out.read_bytes())}))

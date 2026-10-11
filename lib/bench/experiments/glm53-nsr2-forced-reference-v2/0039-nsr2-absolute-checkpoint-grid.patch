@@ -1,0 +1,51 @@
+--- a/sglang/srt/managers/schedule_batch.py
++++ b/sglang/srt/managers/schedule_batch.py
+@@ -2901,6 +2901,12 @@
+         # Donated depth must land on the actual DCP-widened radix page, while
+         # kernel snapshots stay on the cache chunk grid.
+         checkpoint_grid = mamba_checkpoint_grid(self.tree_cache.page_size)
++        # GLM checkpoints must name an absolute radix boundary, even when
++        # a packed continuation starts inside that boundary.
++        absolute_checkpoint_grid = (
++            getattr(self.model_config.hf_text_config, "model_type", None)
++            == "glm5_next_text"
++        )
+ 
+         def _force_track_h(i: int) -> int:
+             # h is indexed relative to the extend start, so check that offset.
+@@ -2920,6 +2926,11 @@
+             return i + 1
+ 
+         mask = req.extend_range.length >= checkpoint_grid
++        if absolute_checkpoint_grid:
++            mask = (
++                (len(req.prefix_indices) + req.extend_range.length)
++                // checkpoint_grid * checkpoint_grid
++            ) > len(req.prefix_indices)
+         track_index = req.kv.mamba_ping_pong_track_buffer[
+             req.kv.mamba_next_track_idx
+         ].item()
+@@ -2940,6 +2951,11 @@
+                 len(req.prefix_indices)
+                 + (req.extend_range.length // checkpoint_grid) * checkpoint_grid
+             )
++            if absolute_checkpoint_grid:
++                mamba_track_seqlen_aligned = (
++                    (len(req.prefix_indices) + req.extend_range.length)
++                    // checkpoint_grid * checkpoint_grid
++                )
+ 
+             # A coarser checkpoint grid may not be a model-state boundary, so
+             # force retrieval from the intermediate h state in that case.
+@@ -2978,6 +2994,11 @@
+                     # See _force_track_h() for more details.
+                     mamba_track_seqlen = _force_track_h(req.mamba_branching_seqlen)
+                     mamba_track_seqlen_aligned = req.mamba_branching_seqlen
++            if absolute_checkpoint_grid:
++                assert mamba_track_seqlen_aligned % checkpoint_grid == 0
++                assert len(req.prefix_indices) < mamba_track_seqlen_aligned <= (
++                    len(req.prefix_indices) + req.extend_range.length
++                )
+             req.kv.mamba_last_track_seqlen = mamba_track_seqlen_aligned
+ 
+         return _MambaRadixCacheV2TrackEntry(

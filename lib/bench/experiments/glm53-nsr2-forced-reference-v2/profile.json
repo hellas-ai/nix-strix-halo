@@ -18,6 +18,21 @@
   "baseline_python_files": 3729,
   "baseline_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
   "baseline_tree_sha256": "7dcceaf60b38421129f8fe5abdf2676d33b7c4c98331c48b685a0409e5119f68",
+  "checkpoint_grid_fix": {
+    "baseline_source_sha256": "06777e7b4c8a1d0b978a42c0370cf359a552fe7a23db411262f650db19755f7d",
+    "cpu_fixture_sha256": "5768725911b9a40725d88d15382441414efd09a3aed4e8e89242b6a7def66fe4",
+    "cpu_test_sha256": "531b7963fca4a3311348f7805f517754262522d51d3f261b6ea3c872d78fed03",
+    "default_enabled": false,
+    "original0039_intent_sha256": "4c3eb02abeece9fa067abfa0403fb64b9661c9fc2a07f6354b57fb6a8dbe3dcb",
+    "patch_sha256": "a2dd6793d9af0a9e2f823270c8f904f28b53a8faf8feca6765a873fbaecaf442",
+    "patched_source_sha256": "814543f3cd7a09eda3a1207a7ba22217b6ff563811b33af7547564e10b70555f",
+    "scope": "Optional0039 intent rebased to exact NSR2 context without absent0020. Only GLM absolute checkpoint metadata changes; no kernel/state arithmetic or non-GLM changes. Synthetic static CPU metadata controls do not establish live grid, trigger or numerical equivalence.",
+    "source": "sglang/srt/managers/schedule_batch.py",
+    "stale_bytecode": [
+      "lib/python3.13/site-packages/sglang/srt/managers/__pycache__/schedule_batch.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/srt/managers/__pycache__/schedule_batch.cpython-313.pyc"
+    ]
+  },
   "historical_source_derivation_scope": "Original immutable nsr2 output, GLM0001..0015; no0061/0038. Native libraries are copied byte-identically, not rebuilt.",
   "patch_sha256": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
   "patched_sources": {
