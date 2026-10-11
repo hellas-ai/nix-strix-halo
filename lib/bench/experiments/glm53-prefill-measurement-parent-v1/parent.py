@@ -26,13 +26,14 @@ HERE = Path(__file__).resolve().parent
 BENCH = Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench')
 ASSETS = BENCH / 'experiments/glm53-prefill-measurement-v1'
 MEASURE = ASSETS / 'measure.py'
-MEASURE_SHA = '3b4456f01dd77da1b46729d5fd1357fa8f70396b3df1c16cac6891059ab75693'
+MEASURE_SHA = '2fba240c5c74fb12a36a2ee221c9ade68c76ba4c44427372c26254adfc910f59'
 SOURCE_PLAN = ASSETS / 'source-plan.json'
-SOURCE_PLAN_SHA = '1a206d29330c33c067195a9dbba276405a8203d5e1a44307986fbbf2d8aa1d74'
+SOURCE_PLAN_SHA = '30baabdabceb341880eaafb6294a795c8ae51b2bec1fa01a72351351ca68f999'
 W = G / 'codex/omp-static-graph-fixture-v2'
 IDENTITY_SOURCE = BENCH / 'glm53-moe-operand-capture-arm-v2.py'
 IDENTITY_SHA = '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799'
 LABEL = 'codex-prefill-current-nsr2-v3'
+SEMANTIC_NONCE = None  # Original LABEL behavior unless root binds a common nonce.
 BUNDLE = G / 'codex/corrected-cache-tail-frozen-v5'
 BUNDLE_SHA = '8d9dd7b8b43237288d3e2362e613ab0838120d18bae2772057e9b50fa50e6e95'
 LOCK_SOURCE = G / 'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
@@ -132,6 +133,7 @@ def source_plan():
     assert sha(MEASURE)==MEASURE_SHA and sha(SOURCE_PLAN)==SOURCE_PLAN_SHA
     assert sha(IDENTITY_SOURCE)==IDENTITY_SHA and sha(LOCK_SOURCE)==LOCK_SHA
     helper=module('prefill_measurement_source',MEASURE)
+    helper.LABEL,helper.SEMANTIC_NONCE=LABEL,SEMANTIC_NONCE
     return helper.plan()
 
 
@@ -139,6 +141,7 @@ def binding():
     assert all(globals()[k] is not None for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA')), 'PREFILL_ROOT_SCOPE_UNBOUND'
     helper=module('prefill_measurement_binding',MEASURE)
     helper.RUNTIME,helper.SERVE,helper.STAGE,helper.STAGE_SHA,helper.LABEL=RUNTIME,SERVE,STAGE,STAGE_SHA,LABEL
+    helper.SEMANTIC_NONCE=SEMANTIC_NONCE
     helper.bound()
     assert not (G/'runs'/LABEL).exists(), 'FRESH_PREFILL_LABEL'
     return helper
@@ -161,6 +164,8 @@ def bind_helper(destination):
     old='RUNTIME = SERVE = STAGE = STAGE_SHA = LABEL = None'
     assert text.count(old)==1
     text=text.replace(old,'\n'.join(k+' = '+repr(globals()[k]) for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL')))
+    assert text.count('SEMANTIC_NONCE = None')==1
+    text=text.replace('SEMANTIC_NONCE = None','SEMANTIC_NONCE = '+repr(SEMANTIC_NONCE))
     with destination.open('x') as stream:stream.write(text)
     shutil.copy2(SOURCE_PLAN,destination.with_name('source-plan.json'))
     return module('prefill_copied_bound_helper',destination)

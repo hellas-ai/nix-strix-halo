@@ -73,6 +73,73 @@ These measurements qualify neither model numerics nor a physical roofline.
 The exact metric/export/cache predicates live in the
 [measurement contract](../glm53-prefill-measurement-v1/README.md).
 
+## Minimum matched cold-prefill control (not executed)
+
+Reuse this parent/outer for four fresh sequential lanes. Keep the current
+131072/.75/chunk1024/cadence0 C1 envelope, eager prefill, full decode [1,2,4],
+ordinary T1/top-p .95, output reserve 1024, overlap and default PM4 in every lane.
+The historical 196608/.83/cadence4 result is not the matched control.
+
+| Lane | Runtime/launcher | MoE WMMA | mHC prefill / single-part | Supported comparison |
+|---|---|---:|---:|---|
+| A | NSR2 / y217 | absent | absent | Fresh current-source baseline. |
+| B | ixij / jf8 | 0 | 0 / 0 | B−A: runtime bundle; no isolated kernel attribution. |
+| C | ixij / jf8 | 1 | 0 / 0 | C−B: MoE WMMA increment at fixed runtime. |
+| D | ixij / jf8 | 1 | 1 / 1 | D−C: mHC bundle increment conditional on MoE. |
+
+The variables are `SGLANG_GLM53_MOE_WMMA`, `SGLANG_GLM53_MHC_PREFILL` and
+`SGLANG_GLM53_MHC_SINGLE_PART`. This is not a factorial or standalone single-part
+control. Leave COMBINE_NORM off (only M<=32), MoE AUTO tiles and mHC defaults
+`32,32,64,4`; do not add other historical opt-ins. Exact runtime/launcher hashes,
+source predicates and the supported-variable inventory are in the
+[existing saved-rate note](../../../../docs/glm53-prefill-rate-saved-2026-10-11.md).
+
+Fix the semantic nonce to `codex-prefill-current-nsr2-v3`, while fresh run labels,
+RIDs, salts and output namespaces remain distinct. Set the existing parent's
+`SEMANTIC_NONCE` binding to that value; `None` retains
+the original LABEL nonce. The copied helper and dry plan retain both bindings.
+An explicit nonce is 1–128 ASCII characters matching
+`[A-Za-z0-9][A-Za-z0-9_.-]{0,127}`; invalid values refuse before lock/HTTP work.
+Preserve the frozen OMP messages/tools/reasoning renderer and endpoint.
+Require every returned full ID
+array hash/count to equal the v3 reference: 114990 tokens, compact-JSON SHA256
+`a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a`.
+Text equality alone is insufficient; no invented chat template/native equivalence.
+Page-rounded prompt plus output reserve 116032 leaves 15040 tokens in the pool.
+
+Use fresh candidate processes/private counters, the same startup/graph capture
+policy and no extra model warmup request. Measure first cold C1 with a unique
+salt, no global flush and zero cache/tier hits. Retain all four stable exporter
+brackets, 113 eager EXTEND batches/rank, independent identities and normal
+restoration/Owned/EX closure. First-use JIT/weight-cache work remains in its
+observed window; compiler-cache equality is unassessed. Timer/metrics/all-scheduler/
+cache-report flags and `SPT_NOENV=1` stay identical. Report TTFT, host-window and
+all four accumulated event rates separately; no rank summation or critical-path
+claim. Single observations are descriptive, not sustained-speedup qualification.
+
+Keep the shared launcher defaults. Strip unsupported residues only in a fresh
+copy; ixij implements many flags absent from NSR2. Omit later dense/router tuning
+(so dense 2–8/router<=8), grouped/zero-route/sparse/live-row/indexer/combine opt-ins,
+GRAPH_TIMING diagnostics and spec-only residues. Adaptive/forced/cache-depth/
+geometry defaults stay off; inherited values 1 must not leak. The source-qualified
+inventory is in the saved-rate note; old frozen maps stay unchanged.
+
+Current blocker: root d81e4dca records that bridge-v2 missed **all real-C4 forced
+score groups** and its numerical diagnostics exceeded unchanged limits. The
+actual-source regression reproduces the pre0053 continuation-row admission bug.
+An admission-fix overlay and a fresh successful same-package bridge are required;
+the effective A baseline/runtime bindings await root's decision. No passing
+bridge or attribution is claimed. A bridge at 196608/.83/cadence1 also does not
+qualify the matched 131072/.75/cadence0 envelope. Preserve .002/.0005 floors,
+.02/.005 caps/calibration, positive DECODE coverage and full-vector diagnostics.
+Known packed-prefix losses remain independent; exact conversion/native controls
+and equal greedy outputs do not qualify changed reductions.
+
+Only the nonce separation is authorized for code now. Runtime allowlisting and
+ixij source-plan/stage bindings remain pending; the helper still requires NSR2/
+y217. Future derivatives retain the same control/restore functions, 4200-second
+lane bound and original y217 restoration. Root alone binds and runs fresh lanes.
+
 ## Historical entrypoints and preserved evidence
 
 | Entry or artifact | Status and use |

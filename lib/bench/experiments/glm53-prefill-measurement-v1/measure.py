@@ -30,6 +30,8 @@ LOCK = G/'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
 # STAGE is an independently reviewed existing-runtime attestation, not a request
 # to build/stage another runtime. The parent remains responsible for identities.
 RUNTIME = SERVE = STAGE = STAGE_SHA = LABEL = None
+# None preserves the original LABEL nonce; root may bind a common prompt nonce.
+SEMANTIC_NONCE = None
 HOSTS = {'strix-3': (0,'192.168.23.25'), 'strix-4': (1,'192.168.23.26'),
          'strix-2': (2,'192.168.23.192'), 'strix-1': (3,'192.168.23.136')}
 IDLE_KEYS = ('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens',
@@ -59,11 +61,21 @@ def load(name, path):
     return value
 
 
+def effective_nonce():
+    if SEMANTIC_NONCE is not None:
+        need(type(SEMANTIC_NONCE) is str and
+             re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}', SEMANTIC_NONCE) is not None,
+             'INVALID_SEMANTIC_NONCE')
+    return LABEL if SEMANTIC_NONCE is None else SEMANTIC_NONCE
+
+
 def plan():
+    nonce = effective_nonce()  # Invalid explicit input refuses before source/lock/HTTP work.
     value = json.loads((HERE/'source-plan.json').read_bytes())
     for path, pin in value['source_pins'].items():
         need(sha(path) == pin, 'SOURCE_PIN')
-    return dict(value, bindings={k: globals()[k] for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL')},
+    return dict(value, bindings={k: globals()[k] for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')},
+                effective_semantic_nonce=nonce,
                 live_work_performed=False)
 
 
@@ -181,7 +193,7 @@ def cold_request(out):
                            reasoning_effort='low',max_tokens=1024,timeout=600)
     rid, salt = LABEL+'-cold', LABEL+'-cold-cache'
     started = time.monotonic()
-    row = bench.request(base, original_messages((FIXTURE/'code115k.txt').read_text(),LABEL),
+    row = bench.request(base, original_messages((FIXTURE/'code115k.txt').read_text(),effective_nonce()),
                         'r0-main-t0',args,started,rid=rid,cache_salt=salt,n=1,
                         return_input_ids_in_sglext=True)
     need(row.get('ok') is True, 'ORIGINAL_OMP_REQUEST_FAILED')

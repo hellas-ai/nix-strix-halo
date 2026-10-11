@@ -161,7 +161,8 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):M.samples(text.replace(' 0',' NaN'),3)
 
     def test_default_unbound_and_original_messages(self):
-        self.assertEqual(M.plan()['bindings'],dict.fromkeys(('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL')))
+        self.assertEqual(M.plan()['bindings'],dict.fromkeys(('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')))
+        self.assertIsNone(M.plan()['effective_semantic_nonce'])
         with patch.object(M,'load',side_effect=AssertionError('no dynamic lock/runtime import')):
             with self.assertRaisesRegex(ValueError,'ROOT_BINDINGS_UNBOUND'):
                 M.cold_request(HERE/'not-created.json')

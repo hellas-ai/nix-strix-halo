@@ -11,6 +11,14 @@
     "reasoning_effort": "low",
     "request_ids_are_initial_prompt_only": true,
     "request_timeout_seconds": 600,
+    "semantic_nonce": {
+      "default": null,
+      "default_effective_value": "LABEL",
+      "explicit_value_domain": "ASCII [A-Za-z0-9][A-Za-z0-9_.-]{0,127}",
+      "matched_rendered_input_ids_require_actual_same_hash_and_count": true,
+      "rid_and_cache_salt_still_derived_from": "LABEL",
+      "root_parameter": "SEMANTIC_NONCE"
+    },
     "source": "actual original frozen OMP first messages plus tools/reasoning serializer; no invented template",
     "temperature": 1,
     "top_p": 0.95

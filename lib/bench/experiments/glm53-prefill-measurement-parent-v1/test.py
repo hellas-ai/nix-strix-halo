@@ -29,6 +29,9 @@ def load(name,path):
 
 
 P=load('prefill_parent_tested',HERE/'parent.py')
+# Exercise the actual companion sources in this checkout, including before root cherry-picks them.
+P.ASSETS=HERE.parent/'glm53-prefill-measurement-v1'
+P.MEASURE=P.ASSETS/'measure.py';P.SOURCE_PLAN=P.ASSETS/'source-plan.json'
 S=load('prefill_supervisor_tested',HERE/'supervisor.py')
 ORIGINAL_PARENT=G/'codex/omp-static-graph-fixture-v2/parent-arm.py'
 ORIGINAL_OUTER=G/'codex/omp-static-graph-supervisor-v2.py'
@@ -120,8 +123,10 @@ Path(sys.argv[3]).write_text(json.dumps(v))
             fd=os.open(root/'cluster.lock',os.O_RDWR)
             try:
                 fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-                packets=[]
-                for case in ('good','wrong_graph','no_done','missing_ids'):
+                packets=[];fixed_payloads=[]
+                for case in ('good','wrong_graph','no_done','missing_ids','fixed_a','fixed_b'):
+                    helper.LABEL=P.LABEL if not case.startswith('fixed_') else 'codex-prefill-nonce-'+case.replace('_','-')
+                    helper.SEMANTIC_NONCE=P.LABEL if case.startswith('fixed_') else None
                     bench=load('prefill_actual_omp_'+case,helper.FIXTURE/'glm53-session-check.py')
                     queries=[];submissions=[]
                     def get_json(url,timeout=10):
@@ -143,8 +148,8 @@ Path(sys.argv[3]).write_text(json.dumps(v))
                             'max_tokens','stream','tool_choice','n','return_input_ids_in_sglext')},
                             dict(model='glm-5.3-flash',temperature=1.,top_p=.95,reasoning_effort='low',
                                  max_tokens=1024,stream=True,tool_choice='auto',n=1,return_input_ids_in_sglext=True))
-                        self.assertEqual(payload['rid'],P.LABEL+'-cold')
-                        self.assertEqual(payload['cache_salt'],P.LABEL+'-cold-cache')
+                        self.assertEqual(payload['rid'],helper.LABEL+'-cold')
+                        self.assertEqual(payload['cache_salt'],helper.LABEL+'-cold-cache')
                         self.assertEqual(payload['stream_options'],{'include_usage':True,'continuous_usage_stats':True})
                         first=dict(choices=[{'delta':{'content':'controlled CPU stream'},'finish_reason':None}],
                             usage={'prompt_tokens':len(ids),'completion_tokens':1})
@@ -164,26 +169,91 @@ Path(sys.argv[3]).write_text(json.dumps(v))
                     with patch.object(lock,'G',root),patch.object(helper,'load',loader),patch.object(bench,'get_json',get_json),\
                          patch.object(bench.urllib.request,'urlopen',transport),patch.object(sys,'argv',[argv[2],*argv[3:-1],str(out)]),\
                          contextlib.redirect_stdout(io.StringIO()):
-                        if case=='good':helper.main()
+                        if case in ('good','fixed_a','fixed_b'):helper.main()
                         else:
                             expected={'wrong_graph':'OBSERVED_EAGER_PREFILL_FULL_DECODE',
                                 'no_done':'ORIGINAL_OMP_REQUEST_FAILED','missing_ids':'PROMPT_USAGE_IDS'}[case]
                             with self.assertRaisesRegex(ValueError,expected):helper.main()
-                    if case=='good':
+                    if case in ('good','fixed_a','fixed_b'):
                         report=json.loads(out.read_bytes())
                         self.assertEqual((report['prompt_tokens'],report['cached_tokens'],report['uncached_tokens']),(115002,0,115002))
                         self.assertEqual(report['finish_reason'],'stop')
                         self.assertEqual(report['page_rounded_prompt_and_output_reserve'],116032)
                         self.assertEqual(report['model_quality'],'UNASSESSED')
+                        if case=='good':default_payload=copy.deepcopy(submissions[0])
+                        if case.startswith('fixed_'):
+                            fixed_payloads.append(copy.deepcopy(submissions[0]))
                     else:self.assertFalse(out.exists())
                     self.assertEqual(len(submissions),0 if case=='wrong_graph' else 1)
                     packets.append(dict(case=case,http_calls=len(submissions),outcome='CPU_EXPECTED'))
+                a,b=fixed_payloads
+                self.assertNotEqual(a['rid'],b['rid']);self.assertNotEqual(a['cache_salt'],b['cache_salt'])
+                semantic=lambda v:{k:x for k,x in v.items() if k not in ('rid','cache_salt')}
+                self.assertEqual(semantic(a),semantic(b));self.assertEqual(semantic(a),semantic(default_payload))
+                # Actual pinned server rendering method; controlled tokenizer facade,
+                # not a claim that the fake stream IDs are model-tokenization evidence.
+                serving=Path(helper.NSR2)/'lib/python3.13/site-packages/sglang/srt/entrypoints/openai/serving_chat.py'
+                self.assertEqual(P.sha(serving),'047e4391dc87816a62da34392eea9379fcb1f93025e70c3b327de8b596f59b09')
+                node=copy.deepcopy(function(serving,'_render_and_encode_chat_template'))
+                ns={};exec(compile(ast.fix_missing_locations(ast.Module([
+                    ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),node],
+                    type_ignores=[])),'actual-NSR2-render-method','exec'),ns)
+                inputs=[]
+                def apply_chat_template(messages,**kwargs):
+                    inputs.append(copy.deepcopy((messages,kwargs)))
+                    return json.dumps([messages,kwargs],sort_keys=True,separators=(',',':'))
+                tokenizer=NS(apply_chat_template=apply_chat_template,encode=lambda text,**kwargs:list(hashlib.sha256(text.encode()).digest()))
+                owner=NS(tokenizer_manager=NS(tokenizer=tokenizer))
+                rendered=[ns['_render_and_encode_chat_template'](owner,v['messages'],tools=v['tools'],
+                    template_kwargs={'reasoning_effort':v['reasoning_effort']},encode_kwargs={'add_special_tokens':False},
+                    use_cache=False) for v in (default_payload,a,b)]
+                self.assertEqual(inputs[0],inputs[1]);self.assertEqual(inputs[1],inputs[2])
+                self.assertEqual(rendered[0],rendered[1]);self.assertEqual(rendered[1],rendered[2])
+                for invalid in ('','contains space','line\nbreak','/path','x'*129,True,7):
+                    helper.SEMANTIC_NONCE=invalid
+                    with (patch.object(helper,'load',side_effect=AssertionError('no lock or request module')),
+                          patch.object(helper,'sha',side_effect=AssertionError('no source/stage reads'))):
+                        with self.assertRaisesRegex(ValueError,'INVALID_SEMANTIC_NONCE'):
+                            helper.cold_request(root/'invalid.json')
+                    self.assertFalse((root/'invalid.json').exists())
                 global REQUEST_API_REPRODUCTION
                 REQUEST_API_REPRODUCTION=dict(actual_helper_main_and_cold_request=True,
                     actual_OMP_request_and_parse_stream=True,actual_original_messages=True,
                     real_temporary_EX_attestation=True,transport_stubbed=True,cases=packets,
+                    semantic_nonce_default_unchanged=True,fresh_labels_same_renderer_arguments=True,
+                    rid_and_salt_distinct=True,actual_server_render_method=True,tokenizer_facade_controlled=True,
+                    invalid_nonce_refused_before_source_lock_or_HTTP=True,
                     model_or_performance_evidence=False)
             finally:os.close(fd)
+
+    def test_nonce_parent_binding_copy_and_unchanged_cold_body(self):
+        helper=load('prefill_nonce_companion',P.MEASURE)
+        frozen=G/'runs/codex-prefill-current-nsr2-v3/src/measure.py'
+        self.assertEqual(P.sha(frozen),'e8d261bb9513ed9748847e59378bcf5c8636fd93120c4ce15248266aa90cf9aa')
+        old=function(frozen,'cold_request');new=copy.deepcopy(function(P.MEASURE,'cold_request'))
+        calls=[n for n in ast.walk(new) if isinstance(n,ast.Call) and ast.unparse(n.func)=='original_messages']
+        self.assertEqual(len(calls),1);self.assertEqual(ast.unparse(calls[0].args[1]),'effective_nonce()')
+        calls[0].args[1]=ast.Name(id='LABEL',ctx=ast.Load())
+        self.assertTrue(same(old,new))
+        stage=G/'runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json'
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            with (patch.object(P,'G',root),patch.object(P,'RUNTIME',helper.NSR2),
+                  patch.object(P,'SERVE',helper.PRODUCTION_SERVE),patch.object(P,'STAGE',str(stage)),
+                  patch.object(P,'STAGE_SHA','cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f'),
+                  patch.object(P,'LABEL','codex-prefill-new-nonce-control')):
+                for index,nonce in enumerate((None,'codex-prefill-current-nsr2-v3')):
+                    with patch.object(P,'SEMANTIC_NONCE',nonce):
+                        live=P.binding();copied=P.bind_helper(root/('measure-'+str(index)+'.py'))
+                        for actual in (live,copied):
+                            self.assertEqual(actual.SEMANTIC_NONCE,nonce)
+                            self.assertEqual(actual.effective_nonce(),P.LABEL if nonce is None else nonce)
+                            self.assertEqual(actual.plan()['bindings']['SEMANTIC_NONCE'],nonce)
+                        value=P.local_plan()['source_plan']
+                        self.assertEqual(value['effective_semantic_nonce'],live.effective_nonce())
+                with patch.object(P,'SEMANTIC_NONCE','bad nonce'):
+                    with self.assertRaisesRegex(ValueError,'INVALID_SEMANTIC_NONCE'):P.binding()
+                self.assertFalse((root/'runs').exists())
 
     def test_unbound_before_lock_or_owned_work(self):
         p=P.local_plan()
