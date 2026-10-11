@@ -1,0 +1,106 @@
+{
+  "actual_local_dry": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-local-dry-v2.json",
+    "sha256": "6cf7879d530d26f4b1c40733e3ad71fa9789104a2a08eac709e6cd299e916d91"
+  },
+  "actual_successful_stage": {
+    "all36_source_pins_checked": true,
+    "chunks": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-diagnostic-runtime-stage-root-chunks-v1.json",
+      "sha256": "5e0b0c218ef3e2371da09d11cd32db64f336572d9ad0af686410e6b34ccde156"
+    },
+    "exit": 0,
+    "owned_children_and_certificates": 16,
+    "result": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json",
+      "sha256": "cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f"
+    },
+    "same_EX_acquisition_cleanup_receipts": true,
+    "same_four_pid_birth_boot_dropin_identities": true,
+    "serving_GPU_RDMA_actions": false,
+    "strict_seven_integer_idle_zeros_before_after": true,
+    "terminal": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-diagnostic-runtime-stage-root-terminal-v1.json",
+      "sha256": "dbd9bf1b2e71be39d556b34754e3fe36a498558fb9973bb987e47f53cf526a2d"
+    },
+    "tool_session": 21039
+  },
+  "binding": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2-bindings.json",
+    "sha256": "c3833fde2334331a6ee25add327edc4ed3781fa8b59faae8ecc66d0b1ad7dd43"
+  },
+  "bundle": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2/bundle.json",
+    "sha256": "910b2b29527afd861c6c191874a18a37daaa22e9c10050ebb9a87bfa4fb73e6e"
+  },
+  "driver": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2/src/lib/bench/glm53-normal-forced-bridge-arm.py",
+    "sha256": "99d094bffbf0dbe6c53611b42429551b38cd2ef3ebeb65e96482f9afbc4fc76c"
+  },
+  "env_changes_only": [
+    "GLM_RUNTIME",
+    "GLM_SERVE_BIN"
+  ],
+  "failed_v1_preserved": {
+    "binding": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v1-bindings.json",
+      "sha256": "e4469141baada04623be96a1fda74f49c140413399b4800a2de13429360106f2"
+    },
+    "failed_dry": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-local-dry-v1-failure.json",
+      "sha256": "7ad8702fc1559804d429d81356c50ea22ea5a13cac45abd1314f8b940f2f3d3a"
+    },
+    "manifest": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v1/bundle.json",
+      "sha256": "df7cafbccc17e05f7daeab2bfa48233f3a82c6c6ac7e76237891e3042825b2fd"
+    }
+  },
+  "file_count": 63,
+  "lifecycle": "unchanged lease, all-four before/after health, exact42, strict idle and independent cleanup/restoration bodies",
+  "new_local_fleet_lease_native_GPU_model_activation_actions": 0,
+  "numerical_health_sampling_law_model_quality_performance_qualified": false,
+  "ordinary_C4_graph_coverage": "UNASSESSED_0038_ABSENT_IN_NSR2",
+  "outer": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2/src/lib/bench/bridge-outer.py",
+    "sha256": "53219c90b78a7ef18a4a76b482a922a85b3304593d6c5cda959a744d516d93a0"
+  },
+  "quality_gates": {
+    "decode_positions_per_rank": 656,
+    "fixed_abs_mean_limit": 0.0005,
+    "fixed_max_abs_limit": 0.002,
+    "forced_C4_score_groups_each_pass": 2,
+    "forced_positions_per_rank": 688,
+    "full_vector_diagnostics": 12,
+    "normal_outputs": [
+      320,
+      24
+    ],
+    "normal_sampling": "T1/top_p.95/unseeded/no custom key; original greedy groups retained",
+    "positive_comparisons": [
+      310,
+      18
+    ],
+    "reference_switch": "1 throughout NORMAL/A/B",
+    "unchanged_caps": [
+      0.02,
+      0.005
+    ]
+  },
+  "rebinding": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2/src/lib/bench/bridge-rebinding.py",
+    "sha256": "b796ed0a0b7d43973c1d48f34d25425d61ed9668b0b6ba1f0918a90040a9fc27"
+  },
+  "remaining_changes": "private bundle path/default run label/external binding path and actual runtime/launcher source provenance only",
+  "schema": "GLM53_NSR2_ACTUAL_LOCAL_PREPARATION_V2",
+  "source": {
+    "prepare.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-moe-scope/lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/prepare.py",
+      "sha256": "d55ff8a540b45a9ef159c51d1a617394f96846abe5727f52b4dc703c10ed8af6"
+    },
+    "test-entry-path-v2.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-moe-scope/lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/test-entry-path-v2.py",
+      "sha256": "708a7b0c748a7eee59e145b0ee307338096729917d815b376be3bff43dc48b5c"
+    }
+  },
+  "status": "PASS_PREPARED_BUNDLE_AND_LOCAL_OUTER_PLAN_ONLY"
+}

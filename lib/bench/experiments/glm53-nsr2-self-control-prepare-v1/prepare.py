@@ -13,7 +13,7 @@ import sys
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 G = Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign')
-BUNDLE = G / 'codex/nsr2-normal-forced-bridge-v1'
+BUNDLE = G / 'codex/nsr2-normal-forced-bridge-v2'
 BINDING = BUNDLE.with_name(BUNDLE.name + '-bindings.json')
 REFERENCE = HERE.parent / 'glm53-nsr2-forced-reference-v2'
 LAUNCH = HERE.parent / 'glm53-nsr2-diagnostic-launcher-v1'
@@ -120,10 +120,23 @@ def stage_receipt(path, digest, stage, pins):
 def entry_source(name):
     text = (REFERENCE / name).read_text()
     old = 'adapter.contract(bound=True)' if name == 'bridge-driver.py' else 'adapter.contract(bound=args.run)'
-    new = "adapter.contract(Path(__file__).resolve().parents[3] / 'nsr2-normal-forced-bridge-v1-bindings.json', "
+    new = "adapter.contract(Path(__file__).resolve().parents[4] / 'nsr2-normal-forced-bridge-v2-bindings.json', "
     new += 'bound=True)' if name == 'bridge-driver.py' else 'bound=args.run)'
     check(text.count(old) == 1, 'ENTRYPOINT_SOURCE_CHANGED')
     return text.replace(old, new)
+
+
+def rebinding_source():
+    # Only the existing outer's fixed bundle path/default output label change.
+    # Never substitute a version substring across unrelated source or hashes.
+    text = (REFERENCE / 'bridge-rebinding.py').read_text()
+    for old, new in (
+        ("G / 'codex/nsr2-normal-forced-bridge-v1'", "G / 'codex/nsr2-normal-forced-bridge-v2'"),
+        ("'codex-nsr2-normal-forced-bridge-v1' if label is None",
+         "'codex-nsr2-normal-forced-bridge-v2' if label is None")):
+        check(text.count(old) == 1, 'REBINDING_LABEL_NEEDLE_CHANGED')
+        text = text.replace(old, new)
+    return text
 
 
 def prepare(stage_path, stage_sha):
@@ -169,7 +182,7 @@ def prepare(stage_path, stage_sha):
     for name in ('bridge-rebinding.py', 'bridge-plan-unbound.json'):
         if name == 'bridge-plan-unbound.json':
             (destination / name).write_text(json.dumps(plan, sort_keys=True, indent=2) + '\n')
-        else: shutil.copyfile(REFERENCE / name, destination / name)
+        else: (destination / name).write_text(rebinding_source())
     for name in ('bridge-driver.py', 'bridge-outer.py'):
         (destination / name).write_text(entry_source(name))
     (destination / 'glm53-normal-forced-bridge-arm.py').write_text(entry_source('bridge-driver.py'))
