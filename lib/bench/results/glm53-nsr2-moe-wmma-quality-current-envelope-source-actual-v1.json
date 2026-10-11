@@ -1,0 +1,49 @@
+{
+  "API": "prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None)",
+  "CLI": "--quality-envelope current-nsr2",
+  "actual_source_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-current-envelope-source-cpu-v1.json",
+    "sha256": "b99d412bf1aa2ff80d66cd47523a570fb61cd4f62353ae57765669b62d7fc749"
+  },
+  "completed_raw_stage_unchanged": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json",
+    "sha256": "d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d"
+  },
+  "completed_stage_plan_unchanged": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-stage-plan-v2.json",
+    "sha256": "4cd069a3329e5df3dbbe59b818ef1f21210b3856bfbc85b4fdf1346acdea8b37"
+  },
+  "default_behavior": "Historical control envelope unchanged; independent WMMA choice remains defaultOFF",
+  "fresh_sealed_locations": [
+    "source_contract.quality_envelope",
+    "expected-env",
+    "experimental_changes"
+  ],
+  "immutable_pre_change_commit": "789f669d77071477a12abccf8a461987cec3f846",
+  "independent_source_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-current-envelope-independent-source-review-v1.json",
+    "sha256": "86f5a36cfa018a343aca5c507ef245f0484690b62b6d8bc170bc542a011b1145"
+  },
+  "lifecycle_request_reset_math_and_other_fourteen_preparer_functions": "UNCHANGED",
+  "marker": "GLM53_NSR2_QUALITY_ENVELOPE_V1",
+  "model_quality": "UNASSESSED",
+  "new_prepared_bundle_or_build_stage_model_actions": false,
+  "observed_scope": "typed resolved graph/pool/page/TP/PP/DP/overlap and scheduler cadence readback; no executing kernel or retained graph attestation",
+  "pending_quality_gates": [
+    "one original ordinary shared token seal",
+    "ordinaryNSR2/commonOFF compatibility",
+    "current-envelope actual model controls",
+    "cold114990 first-logit/position0 qualification",
+    "unchanged positiveDECODE/C4/full-vector and numerical gates"
+  ],
+  "performance": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "schema": "GLM53_NSR2_CURRENT_QUALITY_ENVELOPE_SOURCE_ROOT_ACTUAL_V1",
+  "source_pins": {
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/bridge-rebinding.py": "ecb6af7efc8a4d62bc07ff31c1b5ab6e6b81cd396031e9abf5d0763fb57cdc43",
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/test-bridge.py": "32678c32222e3cc1aec6ea02f18a2ea2a3c327ca0f9931ea2cdc5b3f2aa66325",
+    "lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/prepare.py": "7c13ea9775e2ac1fb0dd94ad8d080c56f167302af184c2e643e8ffe04c03083d",
+    "lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/test-source.py": "9332284067825803ab0f0fc3c0636dad88f3a80d77e89eb08eb93fa62ead9406"
+  },
+  "status": "PASS_REVIEWED_SOURCE_CPU_TYPED_ENVELOPE_SELECTION_ONLY"
+}

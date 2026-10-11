@@ -72,6 +72,10 @@ The [quality flag preparation receipt](../lib/bench/results/glm53-nsr2-moe-wmma-
 binds the reviewed `--moe-wmma 0|1` API in the existing preparer. It preserves
 the completed stage plan and default OFF; shared token seals and current-envelope
 model quality remain outstanding.
+The [reviewed current-envelope option](../lib/bench/results/glm53-nsr2-moe-wmma-quality-current-envelope-source-actual-v1.json)
+adds explicit `--quality-envelope current-nsr2` preparation and typed resolved
+configuration readbacks through the same paths. Its CPU/source checks passed;
+actual shared-seal quality controls remain pending.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
 binds the completed grid-OFF control and the incomplete grid-ON control.

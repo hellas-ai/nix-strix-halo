@@ -118,7 +118,12 @@ def wmma_flag_preparation(module):
         '413877f34f81d31c07337ee10c8ae9d7e9237a45900a75d55a6e9bc6259926ec'
     original = ModuleType('immutable_pre_flag_selection'); original.__file__ = str(HERE / 'prepare.py')
     exec(compile(original_source, original.__file__, 'exec'), original.__dict__)
-    before, after = ast.parse(original_source), ast.parse((HERE / 'prepare.py').read_text())
+    # The optional envelope has its own baseline/AST controls below. Only
+    # normalize the necessary current adapter source-pin substitution here.
+    current_source = (HERE / 'prepare.py').read_text()
+    adapter_pin = module.sha(module.REFERENCE / 'bridge-rebinding.py')
+    before, after = ast.parse(original_source), ast.parse(current_source.replace(adapter_pin,
+        'ba919a5995388d0ede671092c8719a82b71f4ecc75caa179833bcec096e22515'))
     defs = lambda tree: {n.name: ast.dump(n, include_attributes=False) for n in tree.body
                          if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
     old_defs, new_defs = defs(before), defs(after)
@@ -249,9 +254,90 @@ def environment_readback(plan, expected):
         else: raise AssertionError('WRONG_READBACK_FLAG_ACCEPTED')
 
 
+def current_envelope_preparation(module):
+    import io
+    import subprocess
+    from contextlib import redirect_stdout
+    baseline_commit='789f669d77071477a12abccf8a461987cec3f846'
+    relative=str((HERE/'prepare.py').relative_to(HERE.parents[3]))
+    source=subprocess.check_output(['git','show',baseline_commit+':'+relative],
+                                   cwd=HERE.parents[3],text=True)
+    assert hashlib.sha256(source.encode()).hexdigest()=='8ee85b95f0400dc562f70e8a23768702bde2d00d181d5fd649d9dc5181078fcb'
+    original=ModuleType('immutable_pre_current_envelope');original.__file__=str(HERE/'prepare.py')
+    exec(compile(source,original.__file__,'exec'),original.__dict__)
+    defs=lambda s:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(s).body if isinstance(n,ast.FunctionDef)}
+    old_defs,new_defs=defs(source),defs((HERE/'prepare.py').read_text())
+    assert set(old_defs)==set(new_defs)
+    changed={name for name in old_defs if old_defs[name]!=new_defs[name]}
+    assert changed=={'sources','launch_environment','prepare','main'}
+    assert old_defs['stage_receipt']==new_defs['stage_receipt']
+    path=module.G/'codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-stage-plan-v2.json'
+    raw=module.G/'runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json'
+    stage_pin='4cd069a3329e5df3dbbe59b818ef1f21210b3856bfbc85b4fdf1346acdea8b37'
+    raw_pin='d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d'
+    assert module.sha(path)==stage_pin and module.sha(raw)==raw_pin
+    with patch.object(module,'PLAN',path),patch.object(original,'PLAN',path):
+        adapter,plan,stage,pins,runtime=module.sources()
+        expected=module.read(Path(plan['historical_bundle'])/'expected-env.json')['plain']
+        assert module.launch_environment(expected,runtime,stage)==original.launch_environment(expected,runtime,stage)
+        marker=adapter.quality_envelope_selection(plan,'current-nsr2')
+        outputs=[]
+        for m in (original,module):
+            with patch.object(m,'sources',return_value=(adapter,plan,stage,pins,runtime)), \
+                 patch.object(sys,'argv',['prepare.py']),redirect_stdout(stream:=io.StringIO()):
+                m.main()
+            outputs.append(stream.getvalue())
+        assert outputs[0]==outputs[1]
+        for flag in ('0','1'):
+            actual,_=module.launch_environment(expected,runtime,stage,moe_wmma=flag,quality_envelope='current-nsr2')
+            prior,_=original.launch_environment(expected,runtime,stage,moe_wmma=flag)
+            assert {k:v for k,v in actual.items() if k not in marker['launch_environment']}== \
+                   {k:v for k,v in prior.items() if k not in marker['launch_environment']}
+            assert all(actual[k]==v for k,v in marker['launch_environment'].items())
+            assert actual['SGLANG_GLM53_MOE_WMMA']==flag
+            assert module.stage_receipt(raw,raw_pin,stage,pins)=={'path':str(raw),'sha256':raw_pin}
+            fresh=deepcopy(plan)
+            with patch.object(module,'sources',return_value=(adapter,fresh,stage,pins,runtime)), \
+                 patch.object(module.os.path,'lexists',return_value=False):
+                try:module.prepare(raw,raw_pin,moe_wmma=flag,quality_envelope='current-nsr2')
+                except AssertionError as e:assert str(e)=='CHILD_LEASE_NETWORK_OR_PREPARATION_FORBIDDEN'
+                else:raise AssertionError('BUNDLE_WRITE_BARRIER_NOT_REACHED')
+            assert fresh['quality_envelope']==marker
+            assert fresh['bindings']['stage_receipt']=={'path':str(raw),'sha256':raw_pin}
+            assert fresh['configuration']['graph_bs_decode']==[1,2,4]
+            # Actual downstream contract validates the sealed marker; this is
+            # an in-memory source-plan fixture, not a prepared bundle receipt.
+            virtual=Path('/CPU-current-envelope-plan.json');read_bytes=Path.read_bytes
+            def bytes_(p):return json.dumps(fresh).encode() if p==virtual else read_bytes(p)
+            with patch.object(Path,'read_bytes',bytes_):
+                assert adapter.contract(virtual)==fresh
+            environment_readback(plan,actual)
+        with patch.object(module,'sources',return_value=(adapter,plan,stage,pins,runtime)), \
+             patch.object(sys,'argv',['prepare.py','--quality-envelope','current-nsr2']), \
+             redirect_stdout(stream:=io.StringIO()):module.main()
+        assert json.loads(stream.getvalue())['quality_envelope']==marker
+        for bad in (True,False,1,'','other',[],{}):
+            with patch.object(module,'sources',side_effect=AssertionError('SOURCES_BEFORE_VALIDATION')):
+                refused(lambda:module.prepare(raw,raw_pin,quality_envelope=bad),'QUALITY_ENVELOPE_SELECTION')
+            refused(lambda:module.launch_environment(expected,runtime,stage,quality_envelope=bad),'QUALITY_ENVELOPE_SELECTION')
+    assert module.sha(path)==stage_pin and module.sha(raw)==raw_pin
+    return {'baseline_commit':baseline_commit,'baseline_prepare_sha256':hashlib.sha256(source.encode()).hexdigest(),
+            'actual_stage_plan':{'path':str(path),'sha256':stage_pin},
+            'actual_stage_result':{'path':str(raw),'sha256':raw_pin},
+            'default_environment_and_stdout_equal_immutable_baseline':True,
+            'both_WMMA_flags_retain_same_completed_stage_and_all_other_env':True,
+            'actual_prepare_marker_before_write_barrier_and_adapter_contract':True,
+            'actual_scheduler_env_body_exercised':True,'actual_CLI_source_plan_selection':True,
+            'invalid_constructor_refused_before_sources_or_writes':True,
+            'unchanged_functions':sorted(set(old_defs)-changed),'changed_functions':sorted(changed),
+            'completed_stage_receipt_function_AST_unchanged':True,
+            'private_bundle_preparation_and_live_actions':False,'local_git_source_reads':1}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--wmma-flag-only', action='store_true')
+    parser.add_argument('--quality-envelope-only', action='store_true')
     args = parser.parse_args()
     module = load(HERE / 'prepare.py', 'nsr2_prepare_CPU')
     import fcntl
@@ -259,7 +345,7 @@ def main():
     import urllib.request
     def forbidden(*args, **kwargs):
         raise AssertionError('CHILD_LEASE_NETWORK_OR_PREPARATION_FORBIDDEN')
-    if args.wmma_flag_only:
+    if args.wmma_flag_only or args.quality_envelope_only:
         # Source-only git retrieval is explicitly scoped; all campaign child,
         # write, network and lease operations below remain prohibited.
         original_popen = subprocess.Popen
@@ -269,9 +355,11 @@ def main():
         with patch.object(subprocess, 'Popen', source_popen), patch.object(fcntl, 'flock', forbidden), \
              patch.object(urllib.request, 'urlopen', forbidden), patch.object(module.shutil, 'copyfile', forbidden), \
              patch.object(Path, 'mkdir', forbidden):
-            result = wmma_flag_preparation(module)
-        value = {'schema':'GLM53_NSR2_MOE_WMMA_FLAG_PREPARATION_CPU_V1',
-                 'status':'PASS_SOURCE_FLAG_SELECTION_AND_UNCHANGED_STAGE_CPU_ONLY',
+            result = current_envelope_preparation(module) if args.quality_envelope_only else wmma_flag_preparation(module)
+        value = {'schema':('GLM53_NSR2_CURRENT_QUALITY_ENVELOPE_PREPARATION_CPU_V1' if args.quality_envelope_only
+                          else 'GLM53_NSR2_MOE_WMMA_FLAG_PREPARATION_CPU_V1'),
+                 'status':('PASS_CURRENT_ENVELOPE_SOURCE_SELECTION_AND_UNCHANGED_STAGE_CPU_ONLY' if args.quality_envelope_only
+                           else 'PASS_SOURCE_FLAG_SELECTION_AND_UNCHANGED_STAGE_CPU_ONLY'),
                  'source_sha256':{name:module.sha(HERE/name) for name in ('prepare.py','test-source.py')},
                  'checks':result,'private_fixture_generation_performed':False,
                  'quality_or_performance_qualification':False}

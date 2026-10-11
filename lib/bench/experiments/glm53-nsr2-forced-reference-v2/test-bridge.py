@@ -288,9 +288,84 @@ def reset_controls(adapter, plan, old):
     assert adapter.sha(old / adapter.RESET_HELPER) == adapter.RESET_BASELINE_SHA
 
 
+def quality_envelope_controls(adapter, plan, old):
+    """Actual driver/module/configuration path on CPU transport fixtures."""
+    from copy import deepcopy
+    marker = adapter.quality_envelope_selection(plan, 'current-nsr2')
+    selected = dict(plan, quality_envelope=marker)
+    assert adapter.validate_quality_envelope(selected) == marker
+    assert adapter.quality_envelope_selection(plan, None) is None
+    for bad in (True, 0, '', 'historical', {}, []):
+        fails(lambda:adapter.quality_envelope_selection(plan, bad))
+    for change in (lambda m:m.update(name='other'),
+                   lambda m:m['resolved_server'].update(tp_size=True),
+                   lambda m:m['source_views']['glm53-quality-arm.py'].update(sha256='0'*64)):
+        wrong=deepcopy(marker);change(wrong)
+        fails(lambda:adapter.validate_quality_envelope(dict(plan,quality_envelope=wrong)))
+    for factory in (adapter.bridge_source, adapter.outer_source):
+        assert ast.dump(ast.parse(factory(selected))) == ast.dump(ast.parse(factory(plan)))
+    q, _, _, _ = adapter.driver(old, selected).base(old).modules(old)
+    original=functions((old/'src/lib/bench/glm53-quality-arm.py').read_text())
+    changed=functions(adapter.quality_configuration_source((old/'src/lib/bench/glm53-quality-arm.py').read_text()))
+    assert set(original)==set(changed)
+    for name in original.keys()-{'configuration'}:
+        assert ast.dump(original[name])==ast.dump(changed[name]), name
+    remote = lambda node:next(x.value for x in ast.walk(node) if isinstance(x,ast.Constant)
+        and isinstance(x.value,str) and "bad=[key for key,value in expected.items()" in x.value)
+    assert remote(original['configuration'])==remote(changed['configuration'])
+    info=deepcopy(adapter.CURRENT_QUALITY_SERVER)
+    info.update(internal_states=[{'prefill_decode_interval':0,'memory_usage':1}],
+                launch_command='MUST_NOT_BE_PERSISTED',api_key='MUST_NOT_BE_PERSISTED')
+    checker=q.load_module(old/'src/lib/bench/glm53-generated-prefix-check.py','current_snapshot_CPU')
+    observed=checker.snapshot(info)
+    assert observed['cuda_graph_config']==info['cuda_graph_config']
+    assert 'launch_command' not in observed and 'api_key' not in observed
+    calls=[]
+    q.remote_json=lambda *args:calls.append(args) or {'environment_matches':True}
+    q.http_json=lambda url:info
+    result=q.configuration(old,{'remote_python':'CPU-only'}, {'GLM_MAX_TOTAL_TOKENS':'131072'},
+                           'CPU-no-transport','plain')
+    assert result['status']=='PASS_MATCHED_CONFIGURATION' and len(calls)==4
+    assert result['server']==observed
+    for change in (lambda d:d.update(max_total_tokens=196608),
+                   lambda d:d.update(mem_fraction_static=.83),
+                   lambda d:d.update(page_size='64'),
+                   lambda d:d.update(tp_size=True),
+                   lambda d:d.update(pp_size=2),
+                   lambda d:d.update(dp_size=4),
+                   lambda d:d.update(disable_overlap_schedule=0),
+                   lambda d:d.update(disable_cuda_graph_padding=True),
+                   lambda d:d.update(prefill_decode_interval=1),
+                   lambda d:d['internal_states'][0].update(prefill_decode_interval=1),
+                   lambda d:d['cuda_graph_config']['decode'].update(bs=[True,2,4]),
+                   lambda d:d['cuda_graph_config']['decode'].update(bs=[1,2,3,4]),
+                   lambda d:d['cuda_graph_config']['prefill'].update(backend='full'),
+                   lambda d:d.pop('cuda_graph_config'),
+                   lambda d:d.pop('dp_size'),
+                   lambda d:d.update(max_total_num_tokens=196608)):
+        bad=deepcopy(info);change(bad)
+        fails(lambda:checker.snapshot(bad))
+    # Native historical source loading/snapshot behavior is still selected
+    # when no marker exists, including its original non-graph whitelist.
+    default_q,_,_,_=adapter.driver(old,plan).base(old).modules(old)
+    original_checker=default_q.load_module(old/'src/lib/bench/glm53-generated-prefix-check.py','historical_snapshot_CPU')
+    old_info=deepcopy(info);old_info.update(max_total_tokens=196608,max_total_num_tokens=196608,
+        mem_fraction_static=.83,prefill_decode_interval=1,internal_states=[{'prefill_decode_interval':1}])
+    assert 'cuda_graph_config' not in original_checker.snapshot(old_info)
+    return {'driver_modules_and_actual_configuration_body_exercised':True,
+            'native_resolved_graph_whitelist_and_typed_negatives':True,
+            'configuration_remote_environment_body_unchanged':True,
+            'bridge_outer_lifecycle_AST_unchanged':True,
+            'all_other_quality_functions_AST_unchanged':True,
+            'historical_default_snapshot_behavior_preserved':True,
+            'raw_server_credentials_and_launch_command_not_retained':True,
+            'fixture_transport_calls_are_not_live_observations':True}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--quality-envelope-only', action='store_true')
     args = parser.parse_args()
     adapter = load(HERE / 'bridge-rebinding.py', 'nsr2_bridge_CPU_adapter')
     plan = adapter.contract()
@@ -300,6 +375,16 @@ def main():
         raise AssertionError('CHILD_LEASE_NETWORK_FORBIDDEN')
     with patch.object(subprocess, 'Popen', forbidden), \
          patch.object(urllib.request, 'urlopen', forbidden):
+        if args.quality_envelope_only:
+            checks=quality_envelope_controls(adapter,plan,Path(plan['historical_bundle']))
+            value={'schema':'GLM53_NSR2_CURRENT_QUALITY_ENVELOPE_ADAPTER_CPU_V1',
+                   'status':'PASS_TYPED_SOURCE_VIEW_AND_UNCHANGED_LIFECYCLE_CPU_ONLY',
+                   'source_sha256':{name:adapter.sha(HERE/name) for name in ('bridge-rebinding.py','test-bridge.py')},
+                   'checks':checks,'child_network_lease_model_calls':0}
+            with args.out.open('x') as stream:
+                json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+            print(json.dumps({'status':value['status'],'sha256':adapter.sha(args.out)}))
+            return
         fails(lambda: adapter.contract(bound=True))
         # Verify exact prior file provenance; do not reclassify its failed model result.
         old = Path(plan['historical_bundle'])

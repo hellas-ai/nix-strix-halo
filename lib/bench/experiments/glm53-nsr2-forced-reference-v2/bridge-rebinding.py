@@ -32,6 +32,26 @@ OBSERVER_SOURCES = {
     'fetch': ('glm53-layer-input-capture-arm.py',
               'd048b98f080327b057a1e0baf836c27aa8d7777568d5d5e472a21d6c243409d4')}
 OBSERVER_ENV = 'SGLANG_GLM53_KDA_CACHE_BOUNDARY_PLAN'
+CURRENT_QUALITY_ENV = {
+    'GLM_CONTEXT_LENGTH': '131072', 'GLM_MAX_TOTAL_TOKENS': '131072',
+    'GLM_MEMORY_FRACTION': '0.75', 'GLM_PREFILL_CHUNK': '1024',
+    'GLM_MAX_REQUESTS': '4', 'GLM_RADIX_CACHE': '1', 'GLM_CUDA_GRAPH': '1',
+    'GLM_EXTRA_ARGS': '--prefill-decode-interval 0 --cuda-graph-bs-decode 1 2 4'}
+CURRENT_QUALITY_SERVER = {
+    'chunked_prefill_size': 1024, 'context_length': 131072, 'max_running_requests': 4,
+    'max_total_tokens': 131072, 'mem_fraction_static': .75, 'prefill_decode_interval': 0,
+    'launch_prefill_decode_interval': 0, 'page_size': 64, 'tp_size': 4, 'pp_size': 1,
+    'dp_size': 1, 'nnodes': 4, 'disable_overlap_schedule': False,
+    'enable_mixed_chunk': False, 'disable_cuda_graph': False,
+    'disable_decode_cuda_graph': False, 'disable_cuda_graph_padding': False,
+    'disable_radix_cache': False, 'speculative_algorithm': None,
+    'speculative_adaptive': False,
+    'cuda_graph_config': {'prefill': {'backend': 'disabled'},
+                          'decode': {'backend': 'full', 'bs': [1, 2, 4]}}}
+QUALITY_VIEW_PINS = {
+    'glm53-quality-arm.py': '2e3e18967151a820e8088d6e9f88ea3d5a65b9d0fa187790ce02bd4c24d4c59d',
+    'glm53-generated-prefix-check.py': '33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a',
+    'glm53-indexer-boundary-smoke.py': '5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef'}
 CACHE_DEPTH_PROOF = {
     'enabled': True,
     'patch_sha256': '71f92514318697b95b2480110e3356947c1c8e1220e5f9147e0bc52f1269f08e',
@@ -88,7 +108,93 @@ def contract(path=CONTRACT, bound=False):
     validate_reset_cache_asset(plan)
     validate_observer_assets(plan)
     validate_diagnostic_assets(plan)
+    validate_quality_envelope(plan)
     return plan
+
+
+def quality_envelope_selection(plan, name):
+    check(name is None or (type(name) is str and name == 'current-nsr2'), 'QUALITY_ENVELOPE_SELECTION')
+    if name is None:
+        return None
+    sources = {name: {'path': str(Path(plan['historical_bundle']) / 'src/lib/bench' / name),
+                      'sha256': pin} for name, pin in QUALITY_VIEW_PINS.items()}
+    for row in sources.values():
+        check(sha(row['path']) == row['sha256'], 'QUALITY_ENVELOPE_SOURCE_CHANGED')
+    return {'schema': 'GLM53_NSR2_QUALITY_ENVELOPE_V1', 'name': name,
+            'launch_environment': dict(CURRENT_QUALITY_ENV),
+            'resolved_server': json.loads(json.dumps(CURRENT_QUALITY_SERVER)), 'source_views': sources}
+
+
+def validate_quality_envelope(plan):
+    marker = plan.get('quality_envelope')
+    if 'quality_envelope' not in plan:
+        return None
+    expected = quality_envelope_selection(plan, 'current-nsr2')
+    # JSON comparison retains nested integer/boolean distinctions (True != 1).
+    check(type(marker) is dict and json.dumps(marker, sort_keys=True, allow_nan=False)
+          == json.dumps(expected, sort_keys=True, allow_nan=False), 'QUALITY_ENVELOPE_CHANGED')
+    return marker
+
+
+def current_quality_snapshot(info, snapshot):
+    """Retain only typed resolved settings; never infer graphs from launch argv."""
+    check(type(info) is dict, 'QUALITY_SERVER_READBACK')
+    result = snapshot(info)
+    for name in CURRENT_QUALITY_SERVER.keys() - result.keys() - {'cuda_graph_config'}:
+        result[name] = info.get(name)
+    graph = info.get('cuda_graph_config')
+    check(type(graph) is dict and type(graph.get('prefill')) is dict
+          and type(graph.get('decode')) is dict, 'QUALITY_GRAPH_READBACK')
+    decode = graph['decode']
+    check(type(decode.get('bs')) is list and all(type(x) is int for x in decode['bs']),
+          'QUALITY_GRAPH_READBACK')
+    result['cuda_graph_config'] = {'prefill': {'backend': graph['prefill'].get('backend')},
+        'decode': {'backend': decode.get('backend'), 'bs': list(decode['bs'])}}
+    for name, wanted in CURRENT_QUALITY_SERVER.items():
+        observed = result.get(name)
+        check(type(observed) is type(wanted) and observed == wanted,
+              'QUALITY_RESOLVED_CONFIGURATION: ' + name)
+    # A scheduler alias, if exposed, must agree with the resolved pool too.
+    if info.get('max_total_num_tokens') is not None:
+        check(type(info['max_total_num_tokens']) is int and info['max_total_num_tokens'] == 131072,
+              'QUALITY_RESOLVED_CONFIGURATION: max_total_num_tokens')
+    return result
+
+
+def quality_configuration_source(source):
+    old = """    wanted = {'chunked_prefill_size': 1024, 'context_length': 131072, 'max_running_requests': 4,
+        'max_total_num_tokens': 196608, 'mem_fraction_static': .83, 'prefill_decode_interval': 1,
+        'tp_size': 4, 'nnodes': 4}
+"""
+    source = edited(source, old, '    wanted = ' + repr(CURRENT_QUALITY_SERVER) + '\n')
+    return edited(source, "check(server.get(key) == value, 'Resolved server configuration mismatch: ' + key)",
+        "check(type(server.get(key)) is type(value) and server.get(key) == value, 'Resolved server configuration mismatch: ' + key)")
+
+
+def quality_envelope_modules(plan, bundle, modules):
+    marker = validate_quality_envelope(plan)
+    q, n, owner_run, owner = modules(bundle)
+    if marker is None:
+        return q, n, owner_run, owner
+    rows = marker['source_views']
+    for name, row in rows.items():
+        check(str(bundle / 'src/lib/bench' / name) == str(Path(q.__file__).with_name(name))
+              and sha(bundle / 'src/lib/bench' / name) == row['sha256'], 'QUALITY_ENVELOPE_SOURCE_CHANGED')
+    q = view(quality_configuration_source(Path(rows['glm53-quality-arm.py']['path']).read_text()),
+             bundle / 'src/lib/bench/glm53-quality-arm.py', 'nsr2_current_quality_view')
+    original_load = q.load_module
+    def load(path, name):
+        if Path(path).name != 'glm53-generated-prefix-check.py':
+            return original_load(path, name)
+        check(Path(path) == bundle / 'src/lib/bench/glm53-generated-prefix-check.py'
+              and sha(path) == rows['glm53-generated-prefix-check.py']['sha256'], 'QUALITY_ENVELOPE_SOURCE_CHANGED')
+        quality = original_load(path, name)
+        boundary = original_load(bundle / 'src/lib/bench/glm53-indexer-boundary-smoke.py',
+                                 'nsr2_current_resolved_snapshot')
+        quality.snapshot = lambda info: current_quality_snapshot(info, boundary.server_snapshot)
+        return quality
+    q.load_module = load
+    return q, n, owner_run, owner
 
 
 def validate_reset_cache_asset(plan):
@@ -526,10 +632,17 @@ def verify_bundle(bundle, plan):
     reset_selected = validate_reset_cache_asset(plan)
     validate_diagnostic_assets(plan)
     validate_observer_assets(plan)
+    envelope = validate_quality_envelope(plan)
     binding = plan['bindings']
     check(str(bundle) == binding['bundle_path'] and sha(bundle / 'bundle.json') == binding['bundle_sha256'],
           'WRONG_FRESH_BRIDGE_BUNDLE')
     manifest = json.loads((bundle / 'bundle.json').read_bytes())
+    if envelope is not None:
+        expected = json.loads((bundle / 'expected-env.json').read_bytes())['plain']
+        check(all(expected.get(k) == v for k, v in envelope['launch_environment'].items()),
+              'QUALITY_ENVELOPE_ENV_CHANGED')
+        check(manifest['experimental_changes'].get('quality_envelope') == envelope,
+              'QUALITY_ENVELOPE_MANIFEST_CHANGED')
     check(manifest['runtime'] == binding['runtime'] and manifest['serve'] == binding['launcher'], 'PACKAGE_BINDING_CHANGED')
     for key, value in {'startup_seconds':720, 'reference_seconds':2130, 'phase_seconds':300,
                        'cache_reset_seconds':30, 'assessment_seconds':300,
@@ -582,6 +695,9 @@ def driver(bundle, plan):
     reference.RUNTIME = plan['bindings']['runtime']
     reference.SERVE = plan['bindings']['launcher']
     reference.verify = lambda actual: verify_bundle(actual, plan)
+    if validate_quality_envelope(plan) is not None:
+        original_modules = reference.modules
+        reference.modules = lambda actual: quality_envelope_modules(plan, actual, original_modules)
     validate_diagnostic_assets(plan)
     if 'cache_depth_journal' in plan:
         original_journal = reference.journal_source

@@ -145,7 +145,7 @@ def moe_wmma_binding(runtime, proof):
 def sources():
     adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
     check(sha(REFERENCE / 'bridge-rebinding.py') ==
-          'ba919a5995388d0ede671092c8719a82b71f4ecc75caa179833bcec096e22515', 'BRIDGE_ADAPTER_CHANGED')
+          'ecb6af7efc8a4d62bc07ff31c1b5ab6e6b81cd396031e9abf5d0763fb57cdc43', 'BRIDGE_ADAPTER_CHANGED')
     plan = adapter.contract()
     stage = read(PLAN); binding = stage['bindings']
     check(binding['stage_receipt'] is None, 'PROPOSAL_STAGE_MUST_REMAIN_NULL')
@@ -219,7 +219,9 @@ def moe_wmma_preparation(runtime, stage, flag):
             'stage_plan_sha256': sha(PLAN)}
 
 
-def launch_environment(expected, runtime, stage=None, *, moe_wmma=None):
+def launch_environment(expected, runtime, stage=None, *, moe_wmma=None, quality_envelope=None):
+    check(quality_envelope is None or (type(quality_envelope) is str
+          and quality_envelope == 'current-nsr2'), 'QUALITY_ENVELOPE_SELECTION')
     selection = moe_wmma_preparation(runtime, stage, moe_wmma)
     if stage is not None and stage.get('kda_observer') is not None:
         reader = load(LAUNCH / 'launcher-source.py', 'nsr2_prepare_policy_chain')
@@ -231,6 +233,9 @@ def launch_environment(expected, runtime, stage=None, *, moe_wmma=None):
     diagnostic = cache_depth_binding(runtime, proof)
     wmma = moe_wmma_binding(runtime, proof)
     result = dict(expected)
+    if quality_envelope is not None:
+        adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_envelope_source')
+        result.update(adapter.CURRENT_QUALITY_ENV)
     if diagnostic is not None:
         result['SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'] = '1'
     if wmma is not None:
@@ -322,10 +327,13 @@ def rebinding_source():
     return text
 
 
-def prepare(stage_path, stage_sha, *, moe_wmma=None):
+def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None):
+    check(quality_envelope is None or (type(quality_envelope) is str
+          and quality_envelope == 'current-nsr2'), 'QUALITY_ENVELOPE_SELECTION')
     check(moe_wmma is None or (type(moe_wmma) is str and moe_wmma in ('0', '1')),
           'MOE_WMMA_RUNTIME_FLAG')
     adapter, plan, stage, pins, runtime = sources()
+    envelope = adapter.quality_envelope_selection(plan, quality_envelope)
     selection = moe_wmma_preparation(runtime, stage, moe_wmma)
     receipt = stage_receipt(stage_path, stage_sha, stage, pins)
     check(not os.path.lexists(BUNDLE) and not os.path.lexists(BINDING), 'FRESH_NAMESPACE_REQUIRED')
@@ -343,6 +351,10 @@ def prepare(stage_path, stage_sha, *, moe_wmma=None):
     plan['status'] = 'ROOT_PREPARED_NOT_LIVE_ACTUAL_BUILD_AND_STAGE_BOUND'
     if selection is not None:
         plan['moe_wmma_preparation'] = selection
+    if envelope is not None:
+        plan['quality_envelope'] = envelope
+        plan['configuration'].update(control_geometry='Current NSR2 131072/.75/chunk1024/cadence0; live qualification pending.',
+                                     graph_bs_decode=[1, 2, 4])
     # No fixture generation: copy precisely the existing reviewed manifest files.
     BUNDLE.mkdir()
     for name in manifest['files']:
@@ -358,7 +370,7 @@ def prepare(stage_path, stage_sha, *, moe_wmma=None):
     arm.write_text(arm.read_text().replace(needle, 'G=' + str(BUNDLE / 'guards')))
     expected = read(old / 'expected-env.json')
     expected['plain'], removed_environment = launch_environment(expected['plain'], runtime, stage,
-                                                               moe_wmma=moe_wmma)
+        moe_wmma=moe_wmma, quality_envelope=quality_envelope)
     expected['plain'].update(GLM_RUNTIME=plan['bindings']['runtime'],
                              GLM_SERVE_BIN=plan['bindings']['launcher'] + '/bin/glm53-serve')
     if observer:
@@ -371,6 +383,8 @@ def prepare(stage_path, stage_sha, *, moe_wmma=None):
     manifest['experimental_changes'].update(runtime=manifest['runtime'], serve=manifest['serve'])
     if selection is not None:
         manifest['experimental_changes']['SGLANG_GLM53_MOE_WMMA'] = selection['runtime_flag']
+    if envelope is not None:
+        manifest['experimental_changes']['quality_envelope'] = envelope
     if runtime.get('cache_depth_diagnostic') is not None or (observer and
             expected['plain'].get('SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC') == '1'):
         manifest['experimental_changes']['SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'] = '1'
@@ -428,6 +442,8 @@ def main():
     parser.add_argument('--bundle-name', help='Fresh nsr2- bundle and matched output names')
     parser.add_argument('--moe-wmma', choices=('0', '1'),
                         help='Fresh preparation flag; requires the exact0016 package proof, default OFF')
+    parser.add_argument('--quality-envelope', choices=('current-nsr2',),
+                        help='Fresh current-production envelope; default retains historical controls')
     args = parser.parse_args()
     if args.bundle_name is not None:
         if re.fullmatch(r'nsr2-[a-z0-9][a-z0-9_-]{0,55}', args.bundle_name) is None:
@@ -437,9 +453,10 @@ def main():
     if args.stage_plan is not None:
         PLAN = args.stage_plan.resolve()
     if args.prepare:
-        value = prepare(args.stage_receipt, args.stage_receipt_sha256, moe_wmma=args.moe_wmma)
+        value = prepare(args.stage_receipt, args.stage_receipt_sha256, moe_wmma=args.moe_wmma,
+                        quality_envelope=args.quality_envelope)
     else:
-        _, plan, stage, pins, runtime = sources()
+        adapter, plan, stage, pins, runtime = sources()
         value = {'status': 'SOURCE_ONLY_ACTUAL_BUILDS_BOUND_STAGE_PENDING',
                  'stage_plan_sha256': sha(PLAN), 'file_pins': len(pins),
                  'stage_receipt': stage['bindings']['stage_receipt'],
@@ -449,6 +466,9 @@ def main():
         selection = moe_wmma_preparation(runtime, stage, args.moe_wmma)
         if selection is not None:
             value['moe_wmma_preparation'] = selection
+        envelope = adapter.quality_envelope_selection(plan, args.quality_envelope)
+        if envelope is not None:
+            value['quality_envelope'] = envelope
     print(json.dumps(value, sort_keys=True, indent=2))
 
 
