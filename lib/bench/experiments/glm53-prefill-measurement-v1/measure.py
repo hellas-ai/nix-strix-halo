@@ -852,7 +852,9 @@ def omp_configuration(profile, root):
     need(profile['request_budget_hook']['sha256']==hashlib.sha256(REAL_OMP_BUDGET_HOOK.encode()).hexdigest(),
          'REAL_OMP_BUDGET_HOOK_PIN')
     selected=profile['provider']+'/'+profile['model']
-    config={'modelRoles':{k:selected for k in ('default','task','smol','slow','advisor')},
+    # The CLI's main thinking level does not override a task agent's AUTO
+    # default. A role selector suffix takes precedence over that default.
+    config={'modelRoles':{k:selected+':low' for k in ('default','task','smol','slow','advisor')},
         'enabledModels':[selected],'disabledProviders':profile['disabled_providers'],
         'temperature':1.,'topP':.95,'providers':{'cacheWarming':'off'},
         'retry':{'enabled':False,'modelFallback':False,'fallbackChains':{}},
@@ -862,7 +864,7 @@ def omp_configuration(profile, root):
         # Cold prefill alone measured ~392s; the child needs time to consume
         # an inherited long context before its bounded read-only review.
         'task':{'maxConcurrency':1,'maxRecursionDepth':1,'maxRuntimeMs':600000,
-                'enableLsp':False,'prewalk':False,'agentModelOverrides':{}}}
+                'maxEffort':'low','enableLsp':False,'prewalk':False,'agentModelOverrides':{}}}
     models={'providers':{profile['provider']:{'baseUrl':profile['base_url'],
         'api':'openai-completions','auth':'none','models':[{
             'id':profile['model'],'name':'GLM5.3Flash local fixed task',

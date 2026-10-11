@@ -174,6 +174,21 @@ The earlier tool-call size field looked for a string that OMP does not emit;
 its zeros do not mean empty arguments. The maintained helper now counts
 compact JSON argument bytes without saving argument content. This metadata
 change does not affect the frozen V8 run or any task/qualification gate.
+V8 failed with no edits: its child reported `:max` and was aborted after 0.08
+seconds. All four main budget joins were valid; the final response exhausted
+its fitted 3839-token allowance. Blocking review remains unproven and the
+oracle still failed. The maintained role selectors now pin `:low` because
+the parent's CLI thinking setting does not override a child's AUTO default.
+That default does not prove the cause of V8's max readback. `task.maxEffort=low`
+also caps caller escalation; it does not impose a low floor.
+The low-effort request guard remains strict; actual child execution must
+verify the selection. Owned cleanup passed.
+The installed OMP loopback check passes with a default child and requested-high
+child, including terminal yield and completion before task return. It also
+identifies the separate low-effort task-label request. This verifies client
+selection/control flow with a fake provider, not real model/task quality.
+V9 repeats the complete original task with corrected low-role selectors and
+effort ceiling; the narrower reading prompt has not been applied.
 REAL requests allow up to4096 output tokens with session1500/request1560 seconds;
 each experiment cleans up its processes and leaves services as-is.
 

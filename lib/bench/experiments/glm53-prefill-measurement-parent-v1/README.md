@@ -67,6 +67,31 @@ URIs without saving path text. Context/pool 131072 and the complete task remain
 unchanged. A run still fails qualification on any tool error; recoverable
 errors must not be confused with an independent oracle failure.
 
+V8 failed without edits. Three target-basename reads grew input from 119337
+to 127138 tokens; the last response exhausted its fitted 3839-token allowance.
+All four main budget joins were valid, with no tokenizer refusal or callback
+error. Its child was aborted after 0.08 seconds and reported `:max`, so blocking
+review ordering remains unproven. The parent's CLI `low` setting does not pin
+a child: the bundled task agent defaults to AUTO effort. That default alone
+does not establish the cause of V8's `:max` readback. The maintained role
+selectors now include `:low`, which takes precedence over the agent default,
+and `task.maxEffort=low` caps caller escalation. A ceiling does not enforce
+a low floor when the caller requests lower effort.
+The strict request hook still refuses a different effort; this is a default
+selection fix, not proof of a successfully executed child. Owned cleanup passed.
+The narrow-read prompt diagnostic remains conditional on a completed review.
+
+The [installed-client loopback check](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/omp-low-child-loopback-smoke-v2.json)
+passes default and requested-high child cases with the corrected settings.
+Each dispatches three budgeted requests at low effort, completes one child's
+terminal `yield`, and observes completion before task return and the parent's
+next dispatch. The requested-high case exposes the effort parameter in test
+configuration to exercise its ceiling. Each also makes a separately identified
+1024-cap low-effort task-label request, which bypasses the session hook.
+The fake provider/tokenizer validates installed control flow only; it is not
+a coding oracle, real model, numerical or performance result. V9 retains the
+full fixture, three prompts, existing task gates and context/pool limits.
+
 The latest original-runtime self-repeat does not reproduce the saved original
 at the unchanged .002/.0005 limits. Across all154880 output logprobs, original
 equals old WMMA-ON exactly, while original-repeat equals old WMMA-OFF exactly.

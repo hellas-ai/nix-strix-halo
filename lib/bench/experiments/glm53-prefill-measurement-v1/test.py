@@ -742,12 +742,12 @@ class RealOmpControls(unittest.TestCase):
             self.assertEqual(model['compat']['maxTokensField'],'max_tokens')
             config=json.loads((root/'agent/config.yml').read_bytes())
             self.assertFalse(any('.' in key for key in config))
-            self.assertEqual(config['modelRoles'],{key:profile['provider']+'/'+profile['model']
+            self.assertEqual(config['modelRoles'],{key:profile['provider']+'/'+profile['model']+':low'
                 for key in ('default','task','smol','slow','advisor')})
             self.assertEqual(config['enabledModels'],[profile['provider']+'/'+profile['model']])
             self.assertEqual(config['disabledProviders'],profile['disabled_providers'])
             self.assertEqual(config['task'],{'maxConcurrency':1,'maxRecursionDepth':1,
-                'maxRuntimeMs':600000,'enableLsp':False,'prewalk':False,'agentModelOverrides':{}})
+                'maxRuntimeMs':600000,'maxEffort':'low','enableLsp':False,'prewalk':False,'agentModelOverrides':{}})
             self.assertEqual((config['temperature'],config['topP']),(1.,.95))
             self.assertEqual(config['providers'],{'cacheWarming':'off'})
             self.assertEqual(config['retry'],{'enabled':False,'modelFallback':False,'fallbackChains':{}})
