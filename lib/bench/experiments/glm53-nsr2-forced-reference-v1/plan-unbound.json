@@ -1,0 +1,106 @@
+{
+  "added_source": "srt/sampling/glm53_forced_decode_reference.py",
+  "all_other_package_sources_kernels_and_library_changes_allowed": false,
+  "baseline_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "bindings": {
+    "build_installed_CPU_receipt": null,
+    "diagnostic_launcher": null,
+    "diagnostic_runtime": null,
+    "full_package_correspondence": null,
+    "production_ordinary_and_common_OFF_compatibility": null,
+    "same_runtime_normal_and_forced_control": null,
+    "stage_receipt": null,
+    "whole_owned_arm_and_health_manifest": null
+  },
+  "changed_source": [
+    "srt/layers/sampler.py",
+    "srt/sampling/sampling_batch_info.py",
+    "srt/model_executor/model_runner.py"
+  ],
+  "expected_patched_source_sha256": {
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/model_executor/model_runner.py": "60f0b1a1f85f76d2d1fb1ef5e6ae179f4a62c08da94e75f110b7bfc41a9eda54",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+    "srt/sampling/sampling_batch_info.py": "0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d"
+  },
+  "fleet_GPU_build_lease_or_runtime_execution": false,
+  "numerical": {
+    "first_EXTEND_output_is_diagnostic": true,
+    "full_outputs": 24,
+    "full_vector_points": 12,
+    "historical_bridge_errors_cannot_widen_limits": true,
+    "maximum_cap": 0.02,
+    "maximum_floor": 0.002,
+    "mean_cap": 0.005,
+    "mean_floor": 0.0005,
+    "positions": [
+      1,
+      3
+    ],
+    "positive_full_positions": 18,
+    "positive_score_positions": 310,
+    "score_outputs": 320,
+    "suffix_prefill_reference_allowed": false,
+    "vocabulary": 154880
+  },
+  "ordinary_sampling": {
+    "forced_custom_key": null,
+    "greedy_controls_separate": true,
+    "seed": null,
+    "temperature": 1,
+    "top_k": "ALL",
+    "top_p": 0.95
+  },
+  "patch_sha256": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
+  "quality_order": [
+    "Untouched nsr2 ordinary collection sealed before any reference",
+    "nsr2 diagnostic same-runtime normal -> two actual forced DECODE passes; preserve baseline failure",
+    "Replay production sealed IDs on qualified common OFF at exactly matched prefixes and cache/prefill geometry",
+    "Only after compatibility, paired common OFF/ON DECODE control plus real C3 physicalM4 padding",
+    "Only after numerical gates, bounded ordinary sampling-law and natural-EOS/tool/OMP checks"
+  ],
+  "reference": {
+    "default": "0",
+    "flag": "SGLANG_GLM53_FORCE_DECODE_REFERENCE",
+    "flag0_equivalence": "UNASSESSED",
+    "numerical_stages_flag": "1 throughout; ordinary no-key then prescribed-key",
+    "ordinary_RNG_runs_before_forced_commit": true
+  },
+  "reviewed_CPU_test_sha256": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+  "schema": "GLM53_NSR2_FORCED_REFERENCE_SOURCE_PLAN_V1",
+  "source_pins": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7"
+    },
+    "srt/environ.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/environ.py",
+      "sha256": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8"
+    },
+    "srt/layers/sampler.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/sampler.py",
+      "sha256": "7fbd8ee623b472d0b11a31854e123229fb984fd11ffdd87a7724c44a57178d92"
+    },
+    "srt/model_executor/forward_batch_info.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/forward_batch_info.py",
+      "sha256": "6da11b9fda45d2589e409de77707562b744be60a6092e5dc05cfd2db7ab41f6d"
+    },
+    "srt/model_executor/model_runner.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py",
+      "sha256": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372"
+    },
+    "srt/model_executor/runner/decode_cuda_graph_runner.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py",
+      "sha256": "55892739b9c577ae43a60d5d31eac53f81e2b4aeca57ef5368b9c881117889d8"
+    },
+    "srt/sampling/sampling_batch_info.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_batch_info.py",
+      "sha256": "67813f6b76a31768c8530904a0b58c987d21532751ba734c53099b0fee920b72"
+    },
+    "srt/sampling/sampling_params.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_params.py",
+      "sha256": "7295f275a1a286ae5a4414bcedd1d48a3a9824a0c2a5c915e091ed06b6f74730"
+    }
+  },
+  "status": "SOURCE_ONLY_DIAGNOSTIC_REBASE_NOT_RUNNABLE"
+}

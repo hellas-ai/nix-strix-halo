@@ -1,0 +1,56 @@
+{
+  "GPU_calls": 0,
+  "GPU_init_selection_sync_forbidden": true,
+  "added_files": 1,
+  "baseline_source_pins": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py",
+      "sha256": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7"
+    },
+    "srt/layers/sampler.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/sampler.py",
+      "sha256": "7fbd8ee623b472d0b11a31854e123229fb984fd11ffdd87a7724c44a57178d92"
+    },
+    "srt/model_executor/model_runner.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py",
+      "sha256": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372"
+    },
+    "srt/sampling/sampling_batch_info.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_batch_info.py",
+      "sha256": "67813f6b76a31768c8530904a0b58c987d21532751ba734c53099b0fee920b72"
+    },
+    "srt/sampling/sampling_params.py": {
+      "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_params.py",
+      "sha256": "7295f275a1a286ae5a4414bcedd1d48a3a9824a0c2a5c915e091ed06b6f74730"
+    }
+  },
+  "changed_files": 3,
+  "fixture_manifest_sha256": "dcff3266df023376e21904e548bc2533e2080c02adc30c60174617a415ee00e4",
+  "groups": [
+    "exact zero-fuzz zero-offset application and whole-byte reverse to nsr2",
+    "actual SamplingBatchInfo construction/filter/merge/forward-copy",
+    "actual raw capture -> ordinary sampling -> fixed IDs -> gather -> TP sync ordering",
+    "actual ModelRunner CPU-prefix positions and inactive legacy call",
+    "all320/24 sealed requests with actual nsr2 SamplingParams normalization",
+    "array origin3 real-row DECODE metadata, output gather and padded-logits refusal",
+    "source drift/already-patched baseline/speculative forward refusals"
+  ],
+  "no_model_numerical_sampling_law_or_graph_padding_qualification": true,
+  "original_numeric_sampling_caps_unchanged": true,
+  "patch_sha256": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
+  "patched_source_sha256": {
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/model_executor/model_runner.py": "60f0b1a1f85f76d2d1fb1ef5e6ae179f4a62c08da94e75f110b7bfc41a9eda54",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+    "srt/sampling/sampling_batch_info.py": "0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d"
+  },
+  "reviewed_test_sha256": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+  "schema": "GLM53_NSR2_FORCED_REFERENCE_CPU_SOURCE_V1",
+  "source_sha256": {
+    "assets/0061.patch": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
+    "assets/reviewed-test.py": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+    "prepare.py": "7ed04b8fbe6d48766e8c6b4726adbe31f47eeca5645cbab621b6701566b19da7",
+    "test.py": "c9feba723e8b2d288771c7c4852b9e067d862f54e2df43783caa696fcda5a057"
+  },
+  "status": "PASS_ACTUAL_METHOD_CPU_ONLY_MODEL_UNQUALIFIED"
+}
