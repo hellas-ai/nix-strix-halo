@@ -32,7 +32,7 @@ receipts retain their historical scope.
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
 | Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); original reference failed post-collection strict idle and restored, quality pending |
-| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Capture, replay and saved analysis complete; isolated same-input whole/split controls are bit-exact; captured core/state reproduction has losses and projection operands already differ; model numerical FAIL retained |
+| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Wheel replay and saved analysis complete; original-provider control collected and independently closed, numerical analysis pending; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
@@ -142,8 +142,11 @@ found custom PM4 HIP/HSA presence in original serving versus wheel HIP in the
 completed replay, while observed FP32 state strides agree. The
 [reviewed provider-only correction](../lib/bench/results/glm53-nsr2-kda-original-serving-provider-source-actual-v1.json)
 extends the same preparer/guardian/helper and requires explicit custom library
-readbacks; its focused CPU and independent source review passed. Actual native
-replay under those libraries remains pending. Original mapping exclusivity,
+readbacks; its focused CPU and independent source review passed. The
+[actual original-provider control](../lib/bench/results/glm53-nsr2-kda-original-serving-provider-native-actual-v1.json)
+completed all four shards and independently closed raw/source/provider,
+production-health and owned/EX gates. Saved numerical analysis remains pending.
+Original mapping exclusivity,
 Torch execution context and loaded gate-parameter bytes remain unobserved.
 No quality or performance qualification follows.
 The [completed source/preparation receipt](../lib/bench/results/glm53-nsr2-kda-packed-replay-source-preparation-actual-v1.json)

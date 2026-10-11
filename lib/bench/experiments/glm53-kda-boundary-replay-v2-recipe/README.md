@@ -35,8 +35,12 @@ preparer. Five authenticated proof assets select the pinned bootstrap and
 custom HIP/HSA explicitly. The existing guardian prepares their fixed launch
 environment; the helper requires exclusive library mappings before explicit
 CUDA initialization and after completion. Ten focused CPU controls and
-independent source review passed. Actual custom-provider replay remains pending;
-the completed wheel replay retains its original scope. Grad/inference,
+independent source review passed. The [actual custom-provider replay](../../results/glm53-nsr2-kda-original-serving-provider-native-actual-v1.json)
+completed in session78452/exit0 with 304 snapshots and 908,722,176 raw bytes.
+Independent closure verified exclusive provider readbacks before/after,
+unchanged production identities, exact42/stop, seven idle zeros and owned/EX
+cleanup. Its saved numerical analysis is pending; the completed wheel replay
+retains its original scope. Grad/inference,
 autocast/TF32 context and loaded gate-parameter bytes remain unobserved.
 
 ## Current NSR2 packed replay
