@@ -105,3 +105,13 @@ the parent, retaining it through health/restoration/owned cleanup. The helper
 gets only constant bindings in its fresh per-run copy; all function/class ASTs
 remain identical. Missing exporters, incomplete counters or uncertain scope
 fail the measurement without suppressing independent restoration.
+
+Fresh bound copies now exist at `G/codex/prefill-current-nsr2-source-v1`.
+Their pinned-Python local plan completed successfully; no live arm was run.
+The stage result `cfc49703…` verified the ordinary y217 launcher on all four
+nodes. Its copied closure directly references NSR2 and y217, and y217 directly
+references NSR2. The diagnostic ajv2 runtime is not selected. This establishes
+closure availability, with loaded-module and numerical qualification still
+unassessed. The exact binding, AST correspondence, dry-plan hashes and runnable
+argv are saved in
+`results/glm53-current-nsr2-prefill-source-binding-v1.json`.

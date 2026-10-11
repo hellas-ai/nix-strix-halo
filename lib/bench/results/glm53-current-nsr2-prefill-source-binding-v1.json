@@ -1,0 +1,82 @@
+{
+  "bindings": {
+    "RUNTIME": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+    "SERVE": "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve",
+    "STAGE": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json",
+    "STAGE_SHA": "cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f"
+  },
+  "bound_source_pins": {
+    "parent.py": "ebfb7c241a1226687b6dada9178858e554b574066446105cd730a501e9437591",
+    "supervisor.py": "ffcb02e2a366d424f95520cf5dbea7157a186c15fba366faf980ca8619e5e84a"
+  },
+  "candidate_config": {
+    "context": 131072,
+    "decode_graph_bs": [
+      1,
+      2,
+      4
+    ],
+    "memory_fraction": 0.75,
+    "pool": 131072,
+    "prefill_chunk": 1024,
+    "prefill_decode_interval": 0,
+    "runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+    "serve": "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve"
+  },
+  "default_dry_command": [
+    "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "-B",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v1/supervisor.py"
+  ],
+  "dry_plan_sha256": "c3d1d00699e9a3f3018307d67804e75c8feb900d2ca5a3ef8ced9d35c82aff83",
+  "full_source_AST_unchanged_except_binding_constants": true,
+  "lease_GPU_HTTP_SSH_service_or_native_actions": false,
+  "metric_scope": {
+    "host_prefill": "First admission to final prefill CPU result; includes chunk gaps and preparation",
+    "model_rate": "No sum of TP ranks; per-rank rates and input/max(rank event sums) diagnostic only",
+    "per_rank_EXTEND_events": "Sum of model/logits stream event spans; includes dependent TP waits, excludes load_batch/attention setup",
+    "physical_roofline": false,
+    "ttft": "Client elapsed to first output token; includes host/queue/prefill/first-token work"
+  },
+  "root_run_command": [
+    "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "-B",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v1/supervisor.py",
+    "--run"
+  ],
+  "schema": "GLM53_PREFILL_CURRENT_NSR2_LOCAL_BINDING_V1",
+  "separate_root_stage_archive_pins": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-diagnostic-runtime-stage-actual-v1.json": "4ead80f637eaef816fb6abec23fdfd8a7a32fc49b505100713b6a04bf117cb43",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-diagnostic-runtime-stage-root-v1/independent-closure.json": "627f1dddee2bd7ea964ed0f56ab27c8ef81d47cf3b5f53175430c2e20cbf8b4b"
+  },
+  "shared_binding_receipt_sha256": "e9b28c4f6ef3779993d71ddd0a1cb433e44e8c6460333d34e18895e94756f8ed",
+  "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v1",
+  "source_pins": {
+    "parent.py": "985572fe302878971d823f2c08e1c474e6ce170786ca25ad4e9d7c4002205cf1",
+    "supervisor.py": "d3b43774b869ef436540b64c98301ca034c2f885b001b2472647a78026408084"
+  },
+  "stage_scope": {
+    "baseline_referenced_by_copied_closure": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+    "numerical_or_performance_qualification": false,
+    "observed_loaded_modules": false,
+    "ordinary_launcher_direct_runtime_reference": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+    "ordinary_launcher_verified_on_all_nodes": "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve",
+    "verified_file_pins_per_host": 36,
+    "verified_hosts": 4
+  },
+  "stage_source_plan_sha256": "34f08dc432b35f3df354fb57f92cf26f605808d4294819ef9255be3854d70d0d",
+  "stage_terminal": {
+    "actual_tool_session": 21039,
+    "exit_code": 0,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-diagnostic-runtime-stage-root-terminal-v1.json",
+    "sha256": "dbd9bf1b2e71be39d556b34754e3fe36a498558fb9973bb987e47f53cf526a2d"
+  },
+  "status": "BOUND_SOURCE_AND_LOCAL_DRY_PLAN_PASS_NO_LIVE_WORK",
+  "unresolved_live_gates": [
+    "Fresh actual EX/idle and original boots/dropins",
+    "Stable candidate scheduler/unit identity and private local Prometheus directory",
+    "All four native exporters and drained exported counters",
+    "Cold zero-cache request plus all-rank uncached-token counts",
+    "Exact42/stop restoration, seven integer-zero loads and owned cleanup"
+  ]
+}
