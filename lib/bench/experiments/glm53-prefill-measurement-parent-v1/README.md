@@ -552,6 +552,16 @@ unattested; its SDK model identity/selector is checked separately from the
 main client's provider/API/base URL readback. Session usage already includes
 task results and must not be added twice.
 
+The single-child workflow explicitly disables `task.batch`, advertising the
+flat task schema and disabling batch speculative launch. Qualification requires
+exactly one main task call in turn one and a successful returned child result
+joined to that call and its completed lifecycle. A source-backed `isError=false`
+task rejection with an empty result list cannot count as a review. The first
+edit must follow child completion and occur in turn one; later turns cannot
+delegate again, and turn three cannot edit. IDs are saved only as hashes.
+Contradictory parent-call associations fail. These procedure checks supplement
+the existing tool, model, request-budget and oracle gates.
+
 The installed client can advertise a long synchronous review's full-output
 handle after deleting its artifacts in sessionless mode. The request therefore
 uses a fresh explicit session directory inside the isolated temporary tree,

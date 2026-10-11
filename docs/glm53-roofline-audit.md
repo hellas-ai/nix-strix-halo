@@ -223,6 +223,27 @@ and zero owned descendants before removing any remaining session subtrees;
 ancillary writes outside that subtree remain unattested. All 35 measurement
 and 28 parent CPU controls pass. The original task and canonical comparison
 remain pending; further prompt adjustments have stopped.
+V11 failed after 1348.56 seconds with no edits and the same oracle failure/error.
+Its low-effort child hit the exact 600-second runtime limit. Six main admissions
+joined usage without listener, protocol or refusal errors. The transient session
+snapshot observed three successful child `bash` results; the requested `yield`
+was not executed because its arguments were truncated at the output limit.
+Its 446-byte error fingerprint exactly matches the installed synthetic result.
+This does not establish a yield grammar defect or read-only shell behavior.
+Session-tree removal, zero remaining JSONL files and owned process cleanup pass.
+The first of two main task calls was rejected for missing batch context while
+still reporting `isError=false`. The maintained single-child configuration now
+sets `task.batch=false`, which also disables batch speculative launch. The
+qualification check requires one task call in the first turn, its returned
+successful child result joined to lifecycle IDs and the spawning call, editing
+after that child completes, a first-turn edit, no later task calls and no edit
+in the read-only third turn. Empty result lists cannot satisfy this check.
+All 35 measurement and 28 parent CPU controls pass with the additional negative
+procedure cases. An installed-client loopback exercises the actual maintained
+three-turn session function and passes its result/lifecycle identity join and
+cleanup in both default and requested-high child cases. It supplies scripted
+model output and does not qualify the real task. V12 will use this flat task
+interface with unchanged prompts, oracle, effort and token/time limits.
 The canonical closures were restored from strix-2 after disappearing from the
 controller and three nodes. All 29 file pins match on all four hosts again;
 active closures now have GC roots. New candidate sources bind the October 12

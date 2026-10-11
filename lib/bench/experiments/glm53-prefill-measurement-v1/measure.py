@@ -873,7 +873,7 @@ def omp_configuration(profile, root):
         'power':{'sleepPrevention':'off'},'mcp':{'enableProjectConfig':False},
         # Cold prefill alone measured ~392s; the child needs time to consume
         # an inherited long context before its bounded read-only review.
-        'task':{'maxConcurrency':1,'maxRecursionDepth':1,'maxRuntimeMs':600000,
+        'task':{'batch':False,'maxConcurrency':1,'maxRecursionDepth':1,'maxRuntimeMs':600000,
                 'maxEffort':'low','enableLsp':False,'prewalk':False,'agentModelOverrides':{}}}
     models={'providers':{profile['provider']:{'baseUrl':profile['base_url'],
         'api':'openai-completions','auth':'none','models':[{
@@ -924,6 +924,34 @@ def omp_oracle_pass(value):
             all(type(value.get(k)) is int and value[k]==0 for k in ('failures','errors','skipped')))
 
 
+def omp_task_procedure(turns, tools, children):
+    """Require the requested single completed review and edit ordering."""
+    tasks=[t for t in tools if t['name']=='task']
+    task=tasks[0] if len(tasks)==1 else None
+    child=children[0] if len(children)==1 and children[0]['status']=='completed' else None
+    review=task.get('returned_review',{}) if task else {}
+    associated=bool(task and child and task.get('tool_call_id_sha256') is not None
+        and child.get('parent_tool_call_id_sha256')==task['tool_call_id_sha256']
+        and child.get('child_id_sha256') is not None
+        and review.get('child_id_sha256')==child['child_id_sha256'])
+    returned=associated and review.get('result_count')==1 and review.get('exit_code')==0 \
+        and review.get('aborted') is False and review.get('error_present') is False
+    edits=[t['started_s'] for t in tools if t['name']=='edit']
+    ended=child.get('ended_s') if child else None
+    ordered=(min(edits)>ended if edits and type(ended) in (int,float)
+             and math.isfinite(ended) else None)
+    first=(turns[0]['tool_counts']['task']==1 and turns[0]['tool_counts']['edit']>0) if turns else None
+    later=(all(t['tool_counts']['task']==0 for t in turns[1:]) if len(turns)==3 else None)
+    readonly=(turns[2]['tool_counts']['edit']==0) if len(turns)==3 else None
+    passed=(returned and ordered is True and first is True and later is True and readonly is True)
+    return dict(passed=passed,main_task_call_count=len(tasks),
+        task_return_associated_with_completed_child=associated,
+        sole_task_returned_completed_review=returned,first_edit_after_child_completion=ordered,
+        first_turn_has_one_task_and_edit=first,no_later_task_calls=later,
+        third_turn_read_only=readonly,
+        scope='Procedure check only; surrounding tool/model/budget gates remain required. SDK identity join and host timing; child inventory and provider wire are separate.')
+
+
 def omp_session(client, profile, prompts):
     """Actual RPC API path; raw events/history never become saved records."""
     import threading
@@ -969,13 +997,26 @@ def omp_session(client, profile, prompts):
                             path_class=('TARGET_BASENAME' if name=='update-python-wheels.py' else
                                         'OTHER_FIXTURE_BASENAME') if valid else 'UNPARSED_SELECTOR'
                             break
-            tools[key]=dict(name=event.tool_name,path_class=path_class,argument_shape=argument_shape,
+            tools[key]=dict(name=event.tool_name,tool_call_id_sha256=key,
+                           path_class=path_class,argument_shape=argument_shape,
                            started_s=time.monotonic()-started,ended_s=None,error=None)
     def tool_end(event):
         with guard:
             key=identifier(event.tool_call_id);need(key in tools,'REAL_OMP_TOOL_JOIN')
             need(type(event.is_error) is bool,'REAL_OMP_TOOL_ERROR_DOMAIN')
             tools[key].update(ended_s=time.monotonic()-started,error=event.is_error)
+            if tools[key]['name']=='task':
+                value=getattr(event,'result',None)
+                details=value.get('details') if type(value) is dict else None
+                returned=details.get('results') if type(details) is dict else None
+                result=returned[0] if type(returned) is list and len(returned)==1 and type(returned[0]) is dict else {}
+                raw_id=result.get('id')
+                child_id=identifier(raw_id) if type(raw_id) is str and 0<len(raw_id)<=512 else None
+                tools[key]['returned_review']=dict(result_count=len(returned) if type(returned) is list else None,
+                    child_id_sha256=child_id,
+                    exit_code=result.get('exitCode') if type(result.get('exitCode')) is int else None,
+                    aborted=result.get('aborted') if type(result.get('aborted')) is bool else None,
+                    error_present=result.get('error') is not None)
             if event.is_error:
                 value=getattr(event,'result',None)
                 blocks=value.get('content') if type(value) is dict else None
@@ -1059,14 +1100,20 @@ def omp_session(client, profile, prompts):
         with guard:
             if kind=='subagent_lifecycle':
                 value=payload['payload'];key=identifier(value['id']);status=value['status']
+                raw_parent=value.get('parentToolCallId')
+                parent_id=identifier(raw_parent) if type(raw_parent) is str and 0<len(raw_parent)<=512 else None
                 need(status in ('started','completed','failed','aborted'),'REAL_OMP_TASK_STATUS')
                 if status=='started':
                     need(key not in children and len(children)<4,'REAL_OMP_TASK_BOUND')
                     children[key]=dict(started=True,status='started',resolved_model_observed=False,
+                                       child_id_sha256=key,parent_tool_call_id_sha256=parent_id,
                                        started_s=time.monotonic()-started,ended_s=None)
                 else:
                     need(key in children,'REAL_OMP_TASK_JOIN')
+                    need(parent_id is None or children[key]['parent_tool_call_id_sha256'] in (None,parent_id),
+                         'REAL_OMP_TASK_PARENT_CONFLICT')
                     children[key].update(status=status,ended_s=time.monotonic()-started)
+                    if parent_id is not None:children[key]['parent_tool_call_id_sha256']=parent_id
             elif kind=='subagent_progress':
                 value=payload['payload']['progress'];key=identifier(value['id'])
                 if key in children and value.get('resolvedModel') is not None:
@@ -1177,6 +1224,8 @@ def omp_session(client, profile, prompts):
              sum(row['agent_kind']=='main' for row in budgets)==len(messages), 'REAL_OMP_BUDGET_COMPLETION')
         need(messages and all(m['stop_reason'] not in ('error','aborted') for m in messages),
              'REAL_OMP_ASSISTANT_ERROR')
+        need(omp_task_procedure(turns,list(tools.values()),list(children.values()))['passed'],
+             'REAL_OMP_TASK_PROCEDURE')
         stats=client.get_session_stats()
         usage={k:getattr(stats.tokens,k) for k in ('input','output','cache_read','cache_write','total')}
         need(all(type(v) is int and v>=0 for v in usage.values()),'REAL_OMP_SESSION_USAGE')
@@ -1186,6 +1235,7 @@ def omp_session(client, profile, prompts):
     finally:
         for remove in callbacks:remove()
     return dict(completed=error is None,turns=turns,tool_calls=list(tools.values()),
+        procedure=omp_task_procedure(turns,list(tools.values()),list(children.values())),
         subagents=list(children.values()),main_messages=messages,usage=usage,
         usage_includes_task_results=True,task_usage_added_again=False,error=error,
         listener_errors=[dict(error_metadata(event.error),event=event.source_type,

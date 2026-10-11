@@ -651,7 +651,14 @@ class RealOmpControls(unittest.TestCase):
             def get_session_stats(self):return NS(tokens=NS(input=40,output=5,cache_read=10,cache_write=0,total=55))
             def prompt(self,prompt):
                 self.n+=1;i=str(self.n)
-                for name in (() if self.case=='length_no_tools' else ('read','edit','task')):
+                names=(() if self.case=='length_no_tools' else
+                       ('read','task','edit') if self.n==1 else
+                       ('read','edit') if self.n==2 else ('read',))
+                if self.n==1 and self.case=='edit_before_child':names=('read','edit','task')
+                if self.n==1 and self.case=='no_first_turn_edit':names=('read','task')
+                if self.n==2 and self.case=='second_task':names+=('task',)
+                if self.n==3 and self.case=='third_turn_edit':names+=('edit',)
+                for name in names:
                     args={'private':'NOT_RETAINED'}
                     if name=='edit':args={'input':'NOT_RETAINED'}
                     if name=='read' and self.case=='selector_telemetry':args['path']='update-python-wheels.py:50-200:raw'
@@ -659,15 +666,22 @@ class RealOmpControls(unittest.TestCase):
                     if name=='read' and self.case=='invalid_selector_telemetry':args['path']='update-python-wheels.py:NOT_RETAINED'
                     key=i+name;self.listeners['start'](NS(tool_call_id=key,tool_name=name,args=args))
                     result={'private':'NOT_RETAINED'}
+                    if name=='task':
+                        child_result=dict(id='foreign' if self.case=='task_foreign_child' else 'child',
+                            exitCode=1 if self.case=='task_result_failed' else 0,aborted=False,
+                            output='NOT_RETAINED')
+                        result['details']={'results':[] if self.case=='task_empty_result' else [child_result]}
+                        if ((self.n==1 and self.case not in ('no_task','late_task')) or
+                            (self.n==2 and self.case=='late_task')):
+                            parent={} if self.case=='task_unassociated_child' else {'parentToolCallId':key}
+                            self.listeners['unknown'](NS(payload={'type':'subagent_lifecycle','payload':{'id':'child','status':'started','description':'NOT_RETAINED',**parent}},parse_error=None))
+                            self.listeners['unknown'](NS(payload={'type':'subagent_progress','payload':{'progress':{'id':'child','resolvedModel':'glm53-local/glm-5.3-flash:low','resolvedModelIdentity':'glm53-local/glm-5.3-flash','resolvedThinkingLevel':'low','resolvedModelIsFallback':False,'recentOutput':['NOT_RETAINED']}}},parse_error=None))
+                            if self.case=='task_conflicting_parent':parent={'parentToolCallId':'NOT_RETAINED'}
+                            self.listeners['unknown'](NS(payload={'type':'subagent_lifecycle','payload':{'id':'child','status':'completed',**parent}},parse_error=None))
                     if name=='edit' and self.case in edit_errors:
                         result={'content':[{'type':'text','text':edit_errors[self.case][0]}]}
                     self.listeners['end'](NS(tool_call_id=key,tool_name=name,result=result,
                         is_error=self.case=='tool_error' or (name=='edit' and self.case in edit_errors)))
-                if ((self.n==1 and self.case not in ('no_task','late_task','length_no_tools')) or
-                    (self.n==2 and self.case=='late_task')):
-                    self.listeners['unknown'](NS(payload={'type':'subagent_lifecycle','payload':{'id':'child','status':'started','description':'NOT_RETAINED'}},parse_error=None))
-                    self.listeners['unknown'](NS(payload={'type':'subagent_progress','payload':{'progress':{'id':'child','resolvedModel':'glm53-local/glm-5.3-flash:low','resolvedModelIdentity':'glm53-local/glm-5.3-flash','resolvedThinkingLevel':'low','resolvedModelIsFallback':False,'recentOutput':['NOT_RETAINED']}}},parse_error=None))
-                    self.listeners['unknown'](NS(payload={'type':'subagent_lifecycle','payload':{'id':'child','status':'completed'}},parse_error=None))
                 self.listeners['update'](NS(assistant_message_event={'type':'text_delta','delta':'NOT_RETAINED'}))
                 usage={'input':20,'output':1,'cacheRead':0,'cacheWrite':0,'totalTokens':21}
                 if self.case=='boundary_uncached':usage.update(input=126848,totalTokens=126849)
@@ -700,7 +714,8 @@ class RealOmpControls(unittest.TestCase):
         profile=dict(maximum_session_seconds=1500,max_tool_calls=96,turns=3,provider='glm53-local',model='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1',max_output_tokens=4096,context_limit=131072)
         successes=('ok','boundary_uncached','boundary_cached','fitted_output',
                    'selector_telemetry','proc_telemetry','invalid_selector_telemetry')
-        limit_errors={'available_context_bool':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
+        limit_errors={'task_conflicting_parent':'REAL_OMP_TASK_PARENT_CONFLICT',
+                      'available_context_bool':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
                       'available_max_float':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
                       'state_context_float':'REAL_OMP_MODEL_LIMIT_READBACK',
                       'state_max_1024':'REAL_OMP_MODEL_LIMIT_READBACK',
@@ -713,7 +728,10 @@ class RealOmpControls(unittest.TestCase):
                       'missing_budget':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
                       'wrong_budget_count':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
                       'budget_refused':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN'}
-        for case in (*successes,'unsettled','no_task','late_task','tool_error','prompt_error','listener_failure',*limit_errors,*edit_errors):
+        procedure_errors=('task_empty_result','task_foreign_child','task_unassociated_child',
+                          'task_result_failed','edit_before_child','no_first_turn_edit',
+                          'second_task','third_turn_edit')
+        for case in (*successes,'unsettled','no_task','late_task','tool_error','prompt_error','listener_failure',*limit_errors,*edit_errors,*procedure_errors):
             client=FakeClient(case);result=M.omp_session(client,profile,['CPU_PRIVATE']*3)
             self.assertEqual(result['completed'],case in successes);self.assertEqual(client.listeners,{})
             self.assertNotIn('NOT_RETAINED',json.dumps(result));self.assertNotIn('CPU_PRIVATE',json.dumps(result))
@@ -722,6 +740,7 @@ class RealOmpControls(unittest.TestCase):
                 self.assertFalse(result['task_usage_added_again']);self.assertEqual(len(result['turns']),3)
                 self.assertGreater(result['turns'][0]['tool_counts']['task'],0)
                 self.assertTrue(result['turns'][0]['task_completed_at_first_yield'])
+                self.assertTrue(result['procedure']['passed'])
                 observed=[row['observed_s'] for row in result['request_budget_observations']]
                 self.assertTrue(all(type(value) is float and 0<=value<=result['wall_s'] for value in observed))
                 self.assertEqual(observed,sorted(observed))
@@ -737,6 +756,9 @@ class RealOmpControls(unittest.TestCase):
                 self.assertEqual(result['error']['code'],'REAL_OMP_PROTOCOL_ERRORS')
                 self.assertEqual(result['listener_errors'][0]['code'],'REAL_OMP_REQUEST_USAGE_INPUT_JOIN')
                 self.assertEqual(result['listener_errors'][0]['event'],'message_end')
+            if case in procedure_errors:
+                self.assertEqual(result['error']['code'],'REAL_OMP_TASK_PROCEDURE')
+                self.assertFalse(result['procedure']['passed'])
             if case in limit_errors:
                 self.assertEqual(result['error']['message_sha256'],hashlib.sha256(limit_errors[case].encode()).hexdigest())
                 if case.startswith(('available_','state_')):self.assertEqual(client.n,0)
@@ -786,7 +808,7 @@ class RealOmpControls(unittest.TestCase):
                 for key in ('default','task','smol','slow','advisor')})
             self.assertEqual(config['enabledModels'],[profile['provider']+'/'+profile['model']])
             self.assertEqual(config['disabledProviders'],profile['disabled_providers'])
-            self.assertEqual(config['task'],{'maxConcurrency':1,'maxRecursionDepth':1,
+            self.assertEqual(config['task'],{'batch':False,'maxConcurrency':1,'maxRecursionDepth':1,
                 'maxRuntimeMs':600000,'maxEffort':'low','enableLsp':False,'prewalk':False,'agentModelOverrides':{}})
             self.assertEqual((config['temperature'],config['topP']),(1.,.95))
             self.assertEqual(config['providers'],{'cacheWarming':'off'})
