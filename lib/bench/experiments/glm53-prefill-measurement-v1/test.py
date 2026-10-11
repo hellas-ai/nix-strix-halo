@@ -556,6 +556,26 @@ class RealOmpControls(unittest.TestCase):
                 raise ValueError('CPU_START_FAILURE')
         self.assertEqual(dict(os.environ),before)
 
+    def test_session_artifacts_removed_after_normal_and_failed_client_scope(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);(root/'tmp').mkdir()
+            for fail in (False,True):
+                try:
+                    with M.omp_session_artifacts(root) as owned:
+                        self.assertEqual(owned.parent,root/'tmp')
+                        self.assertEqual(owned.stat().st_mode & 0o777,0o700)
+                        (owned/'child').mkdir()
+                        (owned/'child/review.md').write_text('CPU_PRIVATE')
+                        (owned/'session.jsonl').write_text('CPU_PRIVATE')
+                        if fail:raise ValueError('CPU_START_FAILURE')
+                except ValueError as error:
+                    self.assertTrue(fail);self.assertEqual(str(error),'CPU_START_FAILURE')
+                self.assertFalse(owned.exists())
+                self.assertEqual(list((root/'tmp').iterdir()),[])
+            invalid=root/'invalid';invalid.mkdir();(invalid/'tmp').symlink_to(root/'tmp')
+            with self.assertRaisesRegex(ValueError,'REAL_OMP_SESSION_ARTIFACT_PARENT'):
+                with M.omp_session_artifacts(invalid):self.fail('symlink accepted')
+
     def test_source_shaped_task_identity_selector_and_fallback_scope(self):
         # SDK executor.ts3864 initial selection and2046 servingModel publication;
         # model-resolver.ts201 /model-selector.ts81 exact formatter contracts.

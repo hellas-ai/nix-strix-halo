@@ -552,6 +552,20 @@ unattested; its SDK model identity/selector is checked separately from the
 main client's provider/API/base URL readback. Session usage already includes
 task results and must not be added twice.
 
+The installed client can advertise a long synchronous review's full-output
+handle after deleting its artifacts in sessionless mode. The request therefore
+uses a fresh explicit session directory inside the isolated temporary tree,
+retaining review artifacts until client shutdown. Python cleanup then removes
+that session directory and records its verified absence. There is no session
+continuation. The root post-terminal fallback is
+`G/codex/nsr2-cache-depth-bridge-root/omp-session-postterminal-cleanup-v1.py LABEL`;
+it requires the saved outer cleanup to pass, the exact run/lease join and an
+absent outer process birth before deleting only immediate `omp-session-*`
+directories. Ancillary writes outside the session subtree are not attested.
+The installed-client synthetic control reproduces the dead handle in
+sessionless mode and full review retrieval with temporary persistence; this
+does not qualify the real model's coding task.
+
 Client configuration and environment are isolated, with one local model and
 fallback disabled. REAL allows up to4096 output tokens per provider request
 using the source-pinned final-wire tokenization hook. The exact cap is

@@ -201,6 +201,28 @@ An installed-client loopback check confirms read/task/edit/read succeeds with
 the actual returned snapshot tag after synchronous child cleanup. Both default
 and requested-high child cases repair a synthetic one-line file without tool
 errors. This verifies the edit integration, not the model's real repair.
+V10 completed one low-effort child with blocking order, but made no edit.
+Only two prompts completed; repeated artifact reads consumed context before
+the third prompt was refused at 131993 exact input tokens. Nineteen admitted
+main requests joined their response usage; the subsequent listener join error
+is consistent with a terminal error event after refusal, not proven token
+divergence. Files and the eleven-case oracle remained unchanged; owned cleanup
+passed. The five missing-artifact errors have the exact installed diagnostic
+fingerprint.
+Astra traced an installed-client lifetime bug: synchronous sessionless child
+execution deletes its artifacts before returning, while long result summaries
+can still advertise a full-output `agent://` handle. The local synthetic long
+review control reproduces this failure. The same handle returns the complete
+review with an isolated persisted session. Its V3 control uses the maintained
+temporary-session helper, verifies removal after shutdown, and finds zero
+remaining JSONL files. This is client integration evidence, not model quality.
+V11 keeps V10's task prompts, effort, tools and oracle unchanged and persists
+the root/child session only in a fresh temporary directory until client stop.
+A root post-terminal cleanup fallback checks the exact run, absent outer birth
+and zero owned descendants before removing any remaining session subtrees;
+ancillary writes outside that subtree remain unattested. All 35 measurement
+and 28 parent CPU controls pass. The original task and canonical comparison
+remain pending; further prompt adjustments have stopped.
 The canonical closures were restored from strix-2 after disappearing from the
 controller and three nodes. All 29 file pins match on all four hosts again;
 active closures now have GC roots. New candidate sources bind the October 12

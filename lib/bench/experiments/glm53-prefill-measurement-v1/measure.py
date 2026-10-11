@@ -19,6 +19,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 import time
 from types import FunctionType, SimpleNamespace
 import urllib.request
@@ -845,6 +846,15 @@ def omp_closed_environment(env):
         os.environ.clear();os.environ.update(original)
 
 
+@contextmanager
+def omp_session_artifacts(root):
+    """Keep advertised child outputs alive, then discard session records."""
+    parent=root/'tmp'
+    need(parent.is_dir() and not parent.is_symlink(), 'REAL_OMP_SESSION_ARTIFACT_PARENT')
+    with tempfile.TemporaryDirectory(prefix='omp-session-',dir=parent) as owned:
+        yield Path(owned)
+
+
 def omp_configuration(profile, root):
     need(type(profile['context_limit']) is int and profile['context_limit']==131072
          and type(profile['max_output_tokens']) is int and profile['max_output_tokens']==4096,
@@ -1273,12 +1283,16 @@ def real_omp_request(out):
             'Use local read/edit if needed, no second task or test feedback, then summarize the changes.',
             'Perform a final local read-only review of preserved package selection and gfx1151 device-wheel closure. '
             'Finish with a brief summary; do not request more work or change other files.']
-        with omp_closed_environment(env):
+        with omp_session_artifacts(root) as session_dir, omp_closed_environment(env):
             client=rpc.RpcClient(executable=profile['executable'],provider=profile['provider'],
                 model=profile['model'],cwd=workspace,env={},thinking='low',tools=spec.tools,
                 # RPC has no terminal UI. --no-ui also disables extension
                 # notifications, including the request-budget attestations.
-                no_session=True,no_skills=True,no_rules=True,no_title=True,no_ui=False,
+                # --no-session deletes synchronous child artifacts before
+                # their advertised full-output handle can be read. Persist
+                # only inside this fresh temporary session directory.
+                session_dir=session_dir,no_session=False,
+                no_skills=True,no_rules=True,no_title=True,no_ui=False,
                 extra_args=('--no-extensions','--trusted-extension',str(root/'agent/request-budget.mjs'),
                             '--no-lsp','--no-prewalk'),
                 startup_timeout=30.,request_timeout=30.,max_event_history=64,max_stderr_chunks=8)
@@ -1286,6 +1300,10 @@ def real_omp_request(out):
                 client.start();session=omp_session(client,profile,prompts)
             finally:
                 client.stop()  # Existing request-owned subtree cleanup remains authoritative.
+        need(not os.path.lexists(session_dir),'REAL_OMP_SESSION_ARTIFACT_CLEANUP')
+        config['session_artifacts']=dict(session_storage='EPHEMERAL_PERSISTED',
+            fresh_explicit_session_dir=True,session_tree_removed=True,
+            scope='Root/child session and output tree removed after client shutdown; ancillary writes outside this tree are not attested.')
     finally:
         sys.path[:]=previous
     need(all(p.is_file() and not p.is_symlink() for p in workspace.iterdir()),'REAL_OMP_WORKSPACE_FILE_SCOPE')
