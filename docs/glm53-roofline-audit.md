@@ -32,7 +32,7 @@ receipts retain their historical scope.
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
 | Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | V3 completed: 293.47 tok/s through first output, 294.49 tok/s over the host prefill window; production restored |
-| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Packed capture and four-shard component replay complete; projection operands already differ; saved replay numerical analysis pending, capture numerical FAIL retained |
+| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Capture, replay and saved analysis complete; isolated same-input whole/split controls are bit-exact; captured core/state reproduction has losses and projection operands already differ; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
@@ -102,8 +102,15 @@ the output inventory from saved geometry. The
 [actual component replay](../lib/bench/results/glm53-nsr2-kda-packed-replay-actual-v1.json)
 completed session65902/exit0: 304 snapshots, 908,722,176 raw bytes and independent
 source/raw/provider, production-health, owned-process and original EX closure
-checks. Independent saved numerical analysis remains pending; collection does
-not establish arithmetic equivalence, model quality or performance.
+checks. The
+[completed saved numerical analysis](../lib/bench/results/glm53-nsr2-kda-packed-replay-saved-analysis-actual-v1.json)
+has16/16 bit-exact isolated whole797/carried256+541 controls and152/152 matching
+repeat snapshot pairs. Captured convolution/history reproduce exactly; all24
+core comparisons and44/48 final-state comparisons retain losses. The fixed-input
+isolated split does not reproduce the original model difference in this case.
+Upstream projection differences, original physical layout and incomplete core
+reproduction keep causal attribution unassigned and model numerical FAIL unchanged.
+No quality or performance qualification follows.
 The [completed source/preparation receipt](../lib/bench/results/glm53-nsr2-kda-packed-replay-source-preparation-actual-v1.json)
 binds final implementation bytes and all 53 private files without a production
 promotion.

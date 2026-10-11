@@ -1,0 +1,118 @@
+{
+  "actual_run_results": "PENDING_SEPARATE_TERMINAL_AND_RESTORATION_RECEIPTS",
+  "actual_source_and_dry_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-prefill-source-bindings-tool-v1.json",
+    "sha256": "23d207fc419b22ff6e5c164cde36f96572ca788541be4c78b75f924145c7347d"
+  },
+  "binding_only_AST_invariants": true,
+  "common_stage_archive": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-moe-wmma-runtime-stage-actual-v1.json",
+    "sha256": "ae441ee1875c5bb0553c1c0f014950e6a40721c9355f67f75833c508609cb98a"
+  },
+  "expected_actual_input_ID_count": 114990,
+  "expected_actual_input_compact_ID_SHA256": "a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a",
+  "lanes": [
+    {
+      "adaptive": "0",
+      "flag": "0",
+      "label": "codex-prefill-moe-wmma-off-1-v1",
+      "lane": "off-1",
+      "outer": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-moe-wmma-source-off-1-v1/supervisor.py",
+        "sha256": "401d18ba95dcfd2e52121d3f88c0af664b220c1e5f716ba7a750bad2a183161e"
+      },
+      "outer_bound_seconds": 4200,
+      "parent": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-moe-wmma-source-off-1-v1/parent.py",
+        "sha256": "9210d16d6ea1f502321efa6763afcef99a25c2b670d96a8f3c38eb748ed83cac"
+      },
+      "semantic_nonce": "codex-prefill-current-nsr2-v3",
+      "stage": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json",
+        "sha256": "d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d"
+      }
+    },
+    {
+      "adaptive": "0",
+      "flag": "1",
+      "label": "codex-prefill-moe-wmma-on-1-v1",
+      "lane": "on-1",
+      "outer": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-moe-wmma-source-on-1-v1/supervisor.py",
+        "sha256": "bace79cd516c4c85b9d2100ef796ae384faaa35429477ea2bff0a206b35272e1"
+      },
+      "outer_bound_seconds": 4200,
+      "parent": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-moe-wmma-source-on-1-v1/parent.py",
+        "sha256": "ada5455558d7c59b7918d73323473eabe687e19cb8cb297212d3788e5413e973"
+      },
+      "semantic_nonce": "codex-prefill-current-nsr2-v3",
+      "stage": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json",
+        "sha256": "d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d"
+      }
+    },
+    {
+      "adaptive": "0",
+      "flag": "1",
+      "label": "codex-prefill-moe-wmma-on-2-v1",
+      "lane": "on-2",
+      "outer": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-moe-wmma-source-on-2-v1/supervisor.py",
+        "sha256": "393b8833b2e75eaabd70487b65ff1b877d0d9c63e8130dc18cfb8e561f09d23f"
+      },
+      "outer_bound_seconds": 4200,
+      "parent": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-moe-wmma-source-on-2-v1/parent.py",
+        "sha256": "e1d5ff39b0319f582d5b04f718f8a6c0e3ed1fc55453855cd6036e0e7bb81677"
+      },
+      "semantic_nonce": "codex-prefill-current-nsr2-v3",
+      "stage": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json",
+        "sha256": "d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d"
+      }
+    },
+    {
+      "adaptive": "0",
+      "flag": "0",
+      "label": "codex-prefill-moe-wmma-off-2-v1",
+      "lane": "off-2",
+      "outer": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-moe-wmma-source-off-2-v1/supervisor.py",
+        "sha256": "cd0fef8de9dfe977ada374686381beb3e1e2904f45124cc2fcc93dec2e3e0bb5"
+      },
+      "outer_bound_seconds": 4200,
+      "parent": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-moe-wmma-source-off-2-v1/parent.py",
+        "sha256": "b3ac9ef0d42353ba58afd3bbb1bd8703dc02224cf6c135167d9c0b8878df0b63"
+      },
+      "semantic_nonce": "codex-prefill-current-nsr2-v3",
+      "stage": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json",
+        "sha256": "d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d"
+      }
+    }
+  ],
+  "local_dry": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-prefill-four-lane-local-dry-v1.json",
+    "sha256": "bf2c4d909a520eea9b5c9a067d5af306bb612920e3820f6dfbc5011af6a7fb71"
+  },
+  "measurement_contract": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json",
+    "sha256": "d10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2"
+  },
+  "measurement_helper": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-v1/measure.py",
+    "sha256": "4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef"
+  },
+  "model_quality": "UNASSESSED",
+  "performance": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "root_source_commit": "698f47890d184d0999e5e2f87acb5ec4124f113e",
+  "schema": "GLM53_NSR2_MOE_WMMA_PREFILL_SOURCE_BINDING_ROOT_ACTUAL_V1",
+  "source_bindings": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-prefill-four-lane-source-bindings-v1.json",
+    "sha256": "1d734bf9cee998049053ef5206fde7cdf6693ec5e32231d1a57fb557c6312c05"
+  },
+  "status": "PASS_FOUR_FRESH_BOUND_SINGLE_LANE_LOCAL_PLANS_ONLY"
+}

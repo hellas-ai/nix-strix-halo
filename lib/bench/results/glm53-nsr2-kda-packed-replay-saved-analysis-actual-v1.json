@@ -1,0 +1,76 @@
+{
+  "actual_launch_chunk": "325108",
+  "actual_terminal_chunk": "706a4c",
+  "actual_tool_archive": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-replay-saved-analysis-tool-v1.json",
+    "sha256": "4e32871dd48c7cc3d371c8f309e019c0e86d059a73d414fb8f7b0ed24d178dcb"
+  },
+  "actual_tool_exit": 0,
+  "actual_tool_session": 42322,
+  "analyzer": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-kda-boundary-replay-analysis-v1/analyze.py",
+    "sha256": "202f92ac5ce68dda4ab614cf669e3e280cb9e5a7cb55908dbf42a53c97a1b19e"
+  },
+  "causal_attribution": "UNASSIGNED",
+  "component_replay": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-packed-replay-actual-v1.json",
+    "sha256": "af11bb585fca92ed75026e62fe73a2203ac9c52052949dab84d2768afde2c9da"
+  },
+  "conclusions": [
+    "Each captured invocation replay uses its own captured initial state/history. Convolution and final convolution history reproduce all captured bytes; core and most final FP32 states do not exactly reproduce the original model.",
+    "For both A-concatenated and B-whole operand cohorts separately, isolated797 versus carried256+541 gives bit-exact convolution, core output, final history and FP32 state on all four ranks in both repetitions. These fixed inputs and isolated geometry do not exhibit a partition-only discrepancy.",
+    "Original A/B target initial state/history at3072 match bit-exactly, yet QKV differs from the first semantic position3072 on every rank; beta and forget differ too. Original downstream A/B comparisons therefore retain projection-operand differences and cannot isolate recurrence grouping by themselves.",
+    "The captured selected A1-final to A2-initial byte/address chain is exact; replay repeats are hash-exact. This does not prove all-peer phase continuity, original physical state-pool layout, full mathematical recurrence equivalence or model numerical quality."
+  ],
+  "independent_saved_summary": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-replay-saved-numerical-summary-review-v1.json",
+    "sha256": "cf842f42ca1278edf9b4e111b420ae4809680b5c6d39a984aada3614e5546429"
+  },
+  "limits": [
+    "Full-peer replays reset from each invocation's own captured initial state/history.",
+    "Only the selected target has the required captured A1-final to A2-initial chain.",
+    "Whole797 versus carried256+541 is a separately declared identical-input isolated-target control.",
+    "Actual replay argument/parameter/provider qualification belongs to the pinned owned validator; original model dispatch remains separately scoped.",
+    "Every numeric/bit/nonfinite loss is retained; collection completion is not model quality, timing or causality PASS.",
+    "Original loaded parameter and BLAS identity remain UNOBSERVED; exact source/checkpoint bindings are not equivalent to actual loaded model attestation.",
+    "The original physical pool layout is not replicated by the private contiguous replay pools. Full-peer core nonreproduction remains an explicit limit to causal attribution.",
+    "This packed report does not provide an independent FP64 recurrence truth reference. Its finite RMS/L2 measurements are CPU serial FP64 sums of differences between observed tensors.",
+    "First_bits_difference.flat_index is a flattened tensor element index, not a generated token position. QKV first semantic position uses captured range start plus the reported row coordinate."
+  ],
+  "model_quality": "UNASSESSED",
+  "numerical_pass": false,
+  "original_capture": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-packed-bridge-actual-v1.json",
+    "sha256": "b140e143ba711f49571c9c4fedcbdca7326c584b385cbd7bc896cc499723ffe9"
+  },
+  "original_capture_numerical_status": "FAIL",
+  "performance": "NOT_COLLECTED",
+  "physical_roofline": "UNASSESSED",
+  "raw_bytes": 908722176,
+  "raw_snapshots": 304,
+  "root_launch": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-replay-saved-analysis-launch-v1.json",
+    "sha256": "5db4c749ce697df89a6a08c93a0d74348d4ce357396d44b28f7029caae55a704"
+  },
+  "saved_analysis": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-replay-saved-analysis-actual-v1.json",
+    "sha256": "20520bb5ed5b06c50d5f37a6cf333508c3558bce5d3600aa81101bf6928f894a"
+  },
+  "saved_analysis_bytes": 63978410,
+  "schema": "GLM53_NSR2_KDA_PACKED_REPLAY_SAVED_ANALYSIS_ROOT_ACTUAL_V1",
+  "status": "COMPLETE_PACKED_SAVED_NUMERICAL_DIAGNOSTIC_WITHOUT_NUMERICAL_PASS",
+  "summary_counts": {
+    "captured_conv_comparisons_exact": 24,
+    "captured_conv_comparisons_total": 24,
+    "captured_core_comparisons_nonexact": 24,
+    "captured_core_comparisons_total": 24,
+    "captured_peer_final_history_comparisons_exact": 48,
+    "captured_peer_final_history_comparisons_total": 48,
+    "captured_peer_final_state_comparisons_nonexact": 44,
+    "captured_peer_final_state_comparisons_total": 48,
+    "identical_target_controls_total": 16,
+    "identical_target_whole_vs_split_all_four_fields_exact": 16,
+    "repeat_snapshot_pairs_hash_exact": 152,
+    "repeat_snapshot_pairs_total": 152
+  }
+}

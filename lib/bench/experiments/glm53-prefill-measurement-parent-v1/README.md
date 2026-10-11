@@ -73,7 +73,7 @@ These measurements qualify neither model numerics nor a physical roofline.
 The exact metric/export/cache predicates live in the
 [measurement contract](../glm53-prefill-measurement-v1/README.md).
 
-## Minimum matched cold-prefill control (not executed)
+## Minimum matched cold-prefill control
 
 Reuse this parent/outer for two fresh sequential OFF/ON lanes. Keep the current
 131072/.75/chunk1024/cadence0 C1 envelope, eager prefill, full decode [1,2,4],
@@ -147,8 +147,10 @@ and equal greedy outputs do not qualify changed reductions.
 The existing helper/parent now accept an explicit `MOE_WMMA='0'|'1'` binding
 only with exact package/launcher proof and a completed common-runtime stage.
 Scheduler readback must match the flag and six identical AUTO tuning defaults;
-unset bindings retain the original NSR2/y217 path. Fresh lane bindings and runs
-remain pending. Use fixed OFF/ON/ON/OFF order in four separate existing
+unset bindings retain the original NSR2/y217 path. The
+[four fresh source bindings](../../results/glm53-nsr2-moe-wmma-prefill-source-binding-actual-v1.json)
+passed their single-lane local dry plans and binding-only AST checks.
+Actual timing and restoration results remain separate pending receipts. Use fixed OFF/ON/ON/OFF order in four separate existing
 single-lane outers; keep `adaptive=0` and retain both OFF drift and every loss.
 Derivatives retain the same control/restore functions, 4200-second
 lane bound and original y217 restoration. Root alone binds and runs fresh lanes.

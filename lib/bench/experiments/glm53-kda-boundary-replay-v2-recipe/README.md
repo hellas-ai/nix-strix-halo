@@ -15,8 +15,15 @@ records session65902/exit0 and independent source, raw-output, production-health
 owned-process and original EX closure checks. All four shards completed: 76
 snapshots and 227,180,544 bytes per shard, 304 snapshots and 908,722,176 bytes
 total. The same production PID/birth/boot/dropins, exact42/stop and seven idle
-zeros were preserved. This is completed diagnostic collection; saved numerical
-analysis remains pending. Original physical padding/cache bookkeeping and model
+zeros were preserved. The
+[completed saved numerical analysis](../../results/glm53-nsr2-kda-packed-replay-saved-analysis-actual-v1.json)
+records session42322/exit0. All16 isolated whole797/carried256+541 controls are
+bit-exact for convolution, core output, final history and FP32 state; all152
+repeat snapshot pairs have equal hashes. Full-peer convolution/history reproduce
+the captures, while all24 core comparisons and44/48 final-state comparisons
+retain differences. Original A/B projection operands already differ at3072.
+These results narrow this observed fixed-input case without assigning the model
+difference to recurrence or qualifying numerical equivalence. Original physical padding/cache bookkeeping and model
 dispatch remain outside its scope. No quality or performance promotion follows.
 
 ## Historical h6 replay
