@@ -69,37 +69,17 @@ OMP qualification remain pending. The earlier
 four-lane historical-runtime proposal is superseded.
 The [source integration receipt](../lib/bench/results/glm53-nsr2-moe-wmma-source-integration-actual-v1.json)
 binds the frozen source, CPU checks, independent reviews and completed stages.
-The [quality flag preparation receipt](../lib/bench/results/glm53-nsr2-moe-wmma-quality-flag-source-actual-v1.json)
-binds the reviewed `--moe-wmma 0|1` API in the existing preparer. It preserves
-the completed stage plan and default OFF; shared token seals and current-envelope
-model quality remain outstanding.
-The [reviewed current-envelope option](../lib/bench/results/glm53-nsr2-moe-wmma-quality-current-envelope-source-actual-v1.json)
-adds explicit `--quality-envelope current-nsr2` preparation and typed resolved
-configuration readbacks through the same paths. Its CPU/source checks passed;
-actual shared-seal quality controls remain pending.
-The [reviewed original ordinary collector](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-source-actual-v1.json)
-reuses the same prefill parent/outer to retain one original NSR2/y217 scores/full
-token seal. Focused CPU checks and independent review passed, including a corrected
-plan-forwarding defect. The [first actual reference attempt](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v1.json)
-failed the post-collection strict-idle gate after scores collection and fixture
-validation returned. Exact traceback digests identify the gate; the failing load
-counter or type was not retained. No scores/full trace or shared seal was saved.
-Independent closure passed restoration, exact42/stop, seven idle counters,
-15 inner and one outer owner-cleanup pairs, and retained EX through cleanup.
-The [reviewed failure-retention correction](../lib/bench/results/glm53-nsr2-original-ordinary-failure-observability-source-actual-v1.json)
-passed focused CPU checks and independent review through the same collector;
-shared-reference import and numerical controls remain pending.
-The [second reference attempt](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v2.json)
-retained validated scores as unqualified partial evidence. Its published
-post-collection load snapshot showed one running request and 4224 active tokens;
-all seven counter types were integers. Restoration, 16 owned pairs, 66 recorded
-process births and retained EX independently closed. A successful reference
-seal remains absent; the snapshot does not assign the cause or exclude external
-requests. The [reviewed bounded idle wait](../lib/bench/results/glm53-nsr2-original-ordinary-bounded-idle-source-actual-v1.json)
-requires the same seven exact integer-zero counters within 15 seconds and retains
-safe sample evidence. CPU/source checks passed; actual seal qualification is
-still outstanding. The current prefill guide owns this procedure.
-The default cold path and restored production stay intact.
+The [current prefill procedure](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md#original-ordinary-reference-collection)
+owns original NSR2/y217 reference collection, both failed attempts and their
+successful restoration/cleanup evidence. The latest failure retained validated
+scores as unqualified partial evidence, with one running request and 4224 active
+tokens in the published snapshot; it does not assign the cause. The
+[reviewed bounded idle wait](../lib/bench/results/glm53-nsr2-original-ordinary-bounded-idle-source-actual-v1.json)
+requires all seven exact integer-zero counters within 15 seconds and retains safe
+samples. Source/CPU checks passed; a successful reference seal is outstanding.
+The [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md)
+owns the reviewed WMMA/current-envelope preparation options. Shared-seal import,
+model quality and full OMP qualification remain pending.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
 binds the completed grid-OFF control and the incomplete grid-ON control.
