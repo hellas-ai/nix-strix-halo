@@ -1,3 +1,48 @@
+# GLM-5.3 stack status and roofline audit
+
+## Current stack — 2026-10-11
+
+The restored production baseline is the pinned NSR2 SGLang 0.5.20 runtime
+with the y217 launcher and official FP8 checkpoint. The
+[saved production readback](../lib/bench/results/glm53-restored-production-config-readback-actual-v1.json)
+records TP4/DP1, 131072 context and token pool, memory fraction .75, page64,
+1024-token prefill chunks, four request capacity, FCFS, overlap enabled,
+prefill/decode interval0, eager prefill, and full decode graphs at batches1/2/4.
+It reports speculation disabled (`speculative_algorithm=null`), adaptive
+speculation disabled, and EPLB disabled. This metadata does not qualify model
+numerics or identify every executing kernel.
+
+Keep the declarative fabric policy: PFC priority3, DSCP26 mapped to priority3,
+and global RX/TX pause disabled. The
+[matched TC control](glm53-msar-tc-abba-saved-control-v1.md)
+found no consistent small-message latency improvement from TC106. That result
+does not justify removing PFC. A source traffic-class setting also needs a
+compatible running library before it can establish packet marking.
+
+There are three current investigation entrypoints. Each guide owns its
+current command, status and acceptance gates; older frozen sources and saved
+receipts retain their historical scope.
+
+| Work | Current entrypoint | Outstanding result |
+|---|---|---|
+| Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Bound v3 measurement running; v1/v2 failed before the cold HTTP request and restored production |
+| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | V2 prepared and locally checked; four-rank native replay pending |
+| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Diagnostic closure staged and bridge v2 prepared; ordinary-versus-forced numerical control pending |
+
+The [last saved static cold OMP run](glm53-prefill-rate-saved-2026-10-11.md)
+measured about506 input tokens/s (115002 tokens /227.424 seconds to first
+productive output). It used an older configuration and includes request
+overhead and TP waits. Current NSR2 prefill remains unmeasured until the running
+arm closes and its counters are assessed.
+
+Adaptive prefill failed its numerical gate. BN1 lost performance; BN2 gains
+were shape-dependent and did not establish an OMP improvement. These results
+do not qualify a production promotion. New defaults require matching numerical
+controls and a repeatable end-to-end OMP gain on all four ranks. Component
+timings and useful-byte estimates alone do not establish the hardware roofline.
+
+## Useful-byte and transport audit
+
 The plain C1 model consumes **6,053,131,128 useful weight bytes per TP4 rank per token** on the campaign paths. The previous header script gives 6,103,960,312 bytes. Its mistakes partly cancel: KDA f_b/g_b/b, A_log/dt_bias and convolution are sharded, convolution parameters are FP32, the 90 mHC matrices are FP32, and the indexer's weights_proj, k_norm and compression APE are FP32. The official checkpoint headers come from revision `eb9eb208eb0d988989d07a6a12d0fdeb5f52574a`; the JSON records every tensor family, TP shard axis and runtime shape against the installed 7x9 runtime source. This assumes the warmed BF16 router copy; its FP32 fallback adds 99,090,432 bytes per token.
 
 Read and write of the **34 KDA states add 71,303,168 bytes**: each layer/rank has 16 × 128 × 128 FP32 values, read once and written once. The 3 × 6144 BF16 convolution window adds **2,506,752 bytes**, for **73,809,920 bytes total**. A prefix-cache track boundary copies another entire state, adding that amount on the boundary token. It is conditional, with average cost divided by the actual track grid; it must not be charged on every decode token.

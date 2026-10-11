@@ -20,7 +20,7 @@ TheRock-published Python wheels.
 | `llama-cpp{,-rocm,-vulkan,-cuda}` | nixpkgs llama.cpp with RPC enabled, embedded UI disabled + variant flags |
 | `llama-cpp-master{,-rocm,-vulkan,-cuda}` | same matrix off llama.cpp HEAD |
 | `vllm-rocm` | source-built vLLM 0.23 against TheRock |
-| `sglang-rocm` | SGLang 0.5.20 against TheRock; [GLM-5.3-Flash bring-up plan](docs/glm53-flash-strix.md) |
+| `sglang-rocm` | SGLang 0.5.20 against TheRock; [current GLM-5.3 stack and performance status](docs/glm53-roofline-audit.md) |
 | `sglang-v41-rocm`, `ds41-node` | native DeepSeek V4.1-Flash candidate and packaged TP4 launcher; [usage and qualification limits](pkgs/sglang/v41/README.md) |
 | `mlx-rocm` | MLX with the ROCm backend |
 | `ds4-rocm` | DwarfStar 4 HIP build |
