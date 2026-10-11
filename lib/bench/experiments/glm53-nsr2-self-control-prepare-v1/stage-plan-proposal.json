@@ -1,0 +1,142 @@
+{
+  "MSAR_dependency_source_scope": "old xfcs library path appears in byte-identical MSAR ELF; live mapped-library resolution remains unassessed",
+  "PM4_source_contract": {
+    "NIX_PYTHONPATH": "launch empty; source-pinned sitecustomize removes variable before scheduler readback",
+    "actual_live_module_and_mapped_library_identity": "UNASSESSED; future all-four-rank source/readback gate",
+    "bootstrap_runs_interpreter_sitecustomize_first": true,
+    "cache_numerics_id": "new diagnostic output, then original bootstrap appends -pm4",
+    "preload_order": [
+      "HSA",
+      "amd_comgr",
+      "HIP"
+    ],
+    "wheel_site": "exact original78y0"
+  },
+  "activation_health_quality_sampling_law_performance_roofline_assessed": false,
+  "all_frozen_history_changed": false,
+  "bindings": {
+    "launcher": "/nix/store/694wk9lxhidwdndrz1h071r2phwla3pn-glm53-serve-nsr2-forced-reference",
+    "launcher_build_receipt": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-diagnostic-launcher-nix-build-actual-v1.json",
+      "sha256": "829445be4b0c56051199a6c8e0252132add8d7960f6c96d5828decbb497ea350"
+    },
+    "runtime": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20",
+    "runtime_build_receipt": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-forced-reference-nix-build-actual-v1.json",
+      "sha256": "7f48be0c2f591a4b4ddb2b7175185a300cec6d5be82d272c845614153ca1136f"
+    },
+    "stage_receipt": null
+  },
+  "launcher_script_allowed_delta": "exact ordinary minimal-PATH launcher bytes with only old NSR2 runtime path replaced",
+  "matched_controls": {
+    "backends": "dtype/KV BF16; DSA/triton prefill+decode; linear attention/triton; MoE/triton; FP8 GEMM/triton; shared-expert fusion/custom allreduce disabled",
+    "batch_cache": "identical graph buckets, resolved pool, Mamba128, prefix sharing/reset/warm policy, chunk/prefill-decode cadence, overlap enabled, no speculative mode, TP4 rank/peer mapping",
+    "communication": "original NSR2 MSAR library/dependency; NCCL/Gloo cx5fabric0; RoCE NCCL TC106 and one source-resolved HCA; no new b61p MSAR substitution",
+    "diagnostic_switch": "1 throughout ordinary no-key NORMAL and forced A/B; flag0 equivalence remains unassessed",
+    "explicit_historical_control_override": "196608/.83/chunk1024/cadence1 is a future matched control, not the production131072/.75/cadence setting; requires new live qualification",
+    "inheritance": "exact extra arguments and env allowlist must be sealed before model arm; no uncontrolled NIX_PYTHONPATH/PYTHONPATH/native preload/profiler injection",
+    "launcher_defaults": {
+      "GLM_CONTEXT_LENGTH": "131072",
+      "GLM_CUDA_GRAPH": "1",
+      "GLM_MAX_REQUESTS": "4",
+      "GLM_MAX_TOTAL_TOKENS": "131072",
+      "GLM_MEMORY_FRACTION": "0.75",
+      "GLM_PM4": "1",
+      "GLM_PREFILL_CHUNK": "1024",
+      "GLM_RADIX_CACHE": "1"
+    },
+    "node_flags": {
+      "SGLANG_DSA_PREFILL_DENSE_ATTN_KV_LEN_THRESHOLD": "0",
+      "SGLANG_DSA_PREFIX_SHARING_CHUNK": "1",
+      "SGLANG_OPT_USE_JIT_KERNEL_GROUPED_TOPK": "1",
+      "SGLANG_OPT_USE_TILELANG_MHC_POST": "0",
+      "SGLANG_OPT_USE_TILELANG_MHC_PRE": "0",
+      "SGLANG_ROCM_USE_MULTI_STREAM": "0",
+      "SGLANG_USE_AITER": "0"
+    },
+    "numerical_opt_ins": {
+      "SGLANG_DSV41_MSAR": "1",
+      "SGLANG_DSV41_MSAR_PROXY_CPU": "auto",
+      "SGLANG_GLM53_BF16_SHADOW_MIN_M": "16",
+      "SGLANG_GLM53_FUSED_QKVBFG": "1",
+      "SGLANG_GLM53_KDA_NOSYNC": "1",
+      "SGLANG_GLM53_MOE_GEMV_MAX_ROWS": "16",
+      "SGLANG_GLM53_ROUTER_GEMV": "1",
+      "SGLANG_GLM53_WMMA_GEMV": "1",
+      "SGLANG_ROCM_TRITON_RMSNORM": "1"
+    },
+    "runtime_flags": "WAR/sanitize/original-logprob absent pinned false or explicit false; exact matched readbacks required",
+    "sampling": "ordinary T1/top_p.95/all-top-k/unseeded/no custom key; original greedy controls retained"
+  },
+  "production_baseline": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "reviewed_sources": {
+    "bootstrap": {
+      "path": "/nix/store/f7in8lnqwa9rp4xm33gryfplljkgghws-pm4-bootstrap/sitecustomize.py",
+      "sha256": "bf2ce87d162cde3b928ec8a95440442af74c3bdc456e8d5930db01b07d244d28"
+    },
+    "builder": {
+      "path": "pkgs/sglang/glm53/serve.nix",
+      "sha256": "ee79c52433e0ba5113e289228cd008f37e7354c1afb9247eaf19579a70bc871a"
+    },
+    "historical_PATH_empty_launcher": {
+      "path": "/nix/store/l32sbq645v6qxsmqwbm751ypzhmlf1jb-glm53-serve/bin/glm53-serve",
+      "sha256": "528acc561584a09bcf6261a18a281dab795a7fb7c88d8d9e82309f8ce1cbd96f"
+    },
+    "launcher_python": {
+      "path": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+      "sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1"
+    },
+    "node": {
+      "path": "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh",
+      "sha256": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+    },
+    "node_source": {
+      "path": "lib/bench/glm53-node.sh",
+      "sha256": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94"
+    },
+    "ordinary_launcher": {
+      "path": "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve/bin/glm53-serve",
+      "sha256": "f444b04aae87fd95e7442ef0d223a390a904bbbaa4b7dcd16c66a213b59f97ec"
+    },
+    "original_MSAR_mscclpp_dependency": {
+      "path": "/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0/lib/libmscclpp.so.0",
+      "sha256": "3e1bba1908ea467c756bec7a2f07d96e2ac7a61a550d7f648fb55c12f19505a8"
+    },
+    "pm4_clr": {
+      "path": "/nix/store/gf68zwwwdsp8yd7fcrg3rdz4yg42j6p3-clr-sdk10-pm4-split-7.15.26333-pm4-7dda3ac-kpack/lib/libamdhip64.so.7",
+      "sha256": "fdaa1f1eb9ef33128f587fe5cba98668f355653a493a691ab228d58eb9ab1df9"
+    },
+    "pm4_rocr": {
+      "path": "/nix/store/1x06axw02vcg04pv3i26ycm2sj120jld-rocr-sdk10-pm4-scratchless-tmpring-dispatchptr-hypothesis-1/lib/libhsa-runtime64.so.1",
+      "sha256": "cc1fbfe9110e1ccff42daf9e1ecdff70383464926057f8b4e90dce11e4d1f3a3"
+    },
+    "rocm_sdk_loader": {
+      "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/rocm_sdk/__init__.py",
+      "sha256": "ed87e36cc153b7811133fb934ff1f018114c394f32a56aa040663ef66c147c3d"
+    },
+    "runtime_python": {
+      "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+      "sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+    },
+    "runtime_sitecustomize": {
+      "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/lib/python3.13/site-packages/sitecustomize.py",
+      "sha256": "5778dbc0e4f80ab0f4767d316fc5c2dea842ee349cba02187ce5f88ab56ec078"
+    }
+  },
+  "schema": "GLM53_NSR2_DIAGNOSTIC_LAUNCHER_STAGE_PLAN_V1",
+  "stage": {
+    "copy_seconds_per_host": 120,
+    "hosts": [
+      "strix-1",
+      "strix-2",
+      "strix-3",
+      "strix-4"
+    ],
+    "label": "codex-nsr2-diagnostic-runtime-stage-v1",
+    "operations": "Nix closure copy and bounded read-only file hashes; no activation or model calls",
+    "owned_body": "unchanged layer-input-runtime-stage-v2",
+    "whole_outer_seconds": 1000
+  },
+  "status": "ROOT_COMPLETED_RUNTIME_AND_LAUNCHER_BOUND_STAGE_UNBOUND",
+  "wheels": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0"
+}

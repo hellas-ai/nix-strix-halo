@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Local preparation only. Root supplies an actual completed stage receipt."""
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+G = Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign')
+BUNDLE = G / 'codex/nsr2-normal-forced-bridge-v1'
+BINDING = BUNDLE.with_name(BUNDLE.name + '-bindings.json')
+REFERENCE = HERE.parent / 'glm53-nsr2-forced-reference-v2'
+LAUNCH = HERE.parent / 'glm53-nsr2-diagnostic-launcher-v1'
+PLAN = HERE / 'stage-plan-proposal.json'
+HOSTS = {'strix-1', 'strix-2', 'strix-3', 'strix-4'}
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module
+
+
+def check(value, code):
+    if not value:
+        raise ValueError(code)
+
+
+def save(path, value):
+    with Path(path).open('x') as stream:
+        json.dump(value, stream, sort_keys=True, indent=2, allow_nan=False); stream.write('\n')
+
+
+def pinned(row):
+    check(type(row) is dict and set(row) == {'path', 'sha256'}
+          and re.fullmatch('[0-9a-f]{64}', row['sha256'])
+          and sha(row['path']) == row['sha256'], 'RECEIPT_PIN_CHANGED')
+    return read(row['path'])
+
+
+def sources():
+    adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
+    check(sha(REFERENCE / 'bridge-rebinding.py') ==
+          'e2893dc36d713be4d3edb344b682c82d82b8cb731d59c73fa5d7652c957f4ac6', 'BRIDGE_ADAPTER_CHANGED')
+    plan = adapter.contract()
+    stage = read(PLAN); binding = stage['bindings']
+    check(binding['stage_receipt'] is None, 'PROPOSAL_STAGE_MUST_REMAIN_NULL')
+    runtime = pinned(binding['runtime_build_receipt'])
+    launcher = pinned(binding['launcher_build_receipt'])
+    check(runtime['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1'
+          and runtime['status'] == 'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE'
+          and type(runtime['actual_tool_exit']) is int and runtime['actual_tool_exit'] == 0
+          and runtime['runtime'] == binding['runtime']
+          and runtime['production_baseline'] == plan['production_baseline'], 'RUNTIME_BUILD_NOT_ACTUAL_PASS')
+    check(launcher['schema'] == 'GLM53_NSR2_DIAGNOSTIC_LAUNCHER_ROOT_BUILD_ACTUAL_V1'
+          and launcher['status'] == 'PASS_CPU_NIX_LAUNCHER_BUILD_AND_SOURCE_GATE'
+          and type(launcher['actual_tool_exit']) is int and launcher['actual_tool_exit'] == 0
+          and launcher['runtime'] == binding['runtime'] and launcher['launcher'] == binding['launcher']
+          and launcher['runtime_build_receipt'] == binding['runtime_build_receipt'], 'LAUNCHER_BUILD_NOT_ACTUAL_PASS')
+    reader = load(LAUNCH / 'launcher-source.py', 'nsr2_prepare_launcher_source')
+    check(sha(LAUNCH / 'launcher-source.py') ==
+          '5ce76121670aa2d2a9b190c1ba0bcd38f279ca2ec259e4b6a11ac9f6115284f0', 'LAUNCHER_GATE_CHANGED')
+    evidence = reader.qualify(Path(binding['runtime']), Path(binding['launcher']), stage)
+    stored = pinned(launcher['launcher_source'])
+    check(stored['file_pins'] == evidence['file_pins'] and stored['status'] == evidence['status'],
+          'BUILT_LAUNCHER_SOURCE_CHANGED')
+    check(pinned(runtime['construction_correspondence'])['status'] ==
+          'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE', 'PACKAGE_CLOSURE_CHANGED')
+    pins = dict(evidence['file_pins'])
+    pins[launcher['launcher_source']['path']] = launcher['launcher_source']['sha256']
+    check(len(pins) == 36, 'WRONG_STAGE_PIN_COUNT')
+    return adapter, plan, stage, pins, runtime
+
+
+def stage_receipt(path, digest, stage, pins):
+    check(path is not None and digest is not None, 'ACTUAL_STAGE_REQUIRED_BEFORE_PREPARATION')
+    result = pinned({'path': str(path), 'sha256': digest})
+    check(result['schema'] == 'GLM53_NSR2_DIAGNOSTIC_RUNTIME_STAGE_RESULT_V1'
+          and result['status'] == 'PINNED_NSR2_DIAGNOSTIC_RUNTIME_STAGED'
+          and result['failures'] == [] and result['same_four_production_identities'] is True
+          and result['changes_to_serving'] is False and result['GPU_or_RDMA_initialization'] is False
+          and result['copy_store_path'] == stage['bindings']['launcher']
+          and result['binding_plan_sha256'] == sha(PLAN), 'ACTUAL_STAGE_NOT_QUALIFIED')
+    check(set(result['verified_hosts']) == HOSTS, 'INCOMPLETE_STAGE_HOSTS')
+    for row in result['verified_hosts'].values():
+        check(row == {'schema': 'GLM53_NSR2_DIAGNOSTIC_RUNTIME_STAGE_VERIFY_V1',
+                      'files': {name: True for name in pins}, 'GPU_or_RDMA_initialization': False,
+                      'serving_mutations': False}, 'STAGE_HASH_READBACK_CHANGED')
+    saved = read(path.parent / 'source-plan.json')
+    check(saved['source_sha256'] == sha(HERE / 'stage.py') and saved['binding_plan_sha256'] == sha(PLAN)
+          and saved['file_pins'] == pins and saved['runtime'] == stage['bindings']['runtime']
+          and saved['copy_store_path'] == stage['bindings']['launcher'], 'STAGE_SOURCE_BINDING_CHANGED')
+    closure = result['owned_closure']
+    check(closure['cleanup']['status'] == 'PASS' and closure['cleanup']['remaining_owned_descendants'] == [],
+          'STAGE_OWNED_NOT_ZERO')
+    initial = read(path.parent / 'lease-acquired.json')
+    for lease in (initial, closure['lease']):
+        check(lease['same_open_description_EX'] is True
+              and lease['separate_shared_and_exclusive_opens_blocked'] is True
+              and all(type(lease[k]) is int and lease[k] > 0 for k in ('device', 'inode', 'inherited_fd')),
+              'STAGE_ACTUAL_EX_PROOF_MISSING')
+    check(initial == closure['lease'], 'STAGE_LEASE_CHANGED')
+    return {'path': str(path), 'sha256': digest}
+
+
+def entry_source(name):
+    text = (REFERENCE / name).read_text()
+    old = 'adapter.contract(bound=True)' if name == 'bridge-driver.py' else 'adapter.contract(bound=args.run)'
+    new = "adapter.contract(Path(__file__).resolve().parents[3] / 'nsr2-normal-forced-bridge-v1-bindings.json', "
+    new += 'bound=True)' if name == 'bridge-driver.py' else 'bound=args.run)'
+    check(text.count(old) == 1, 'ENTRYPOINT_SOURCE_CHANGED')
+    return text.replace(old, new)
+
+
+def prepare(stage_path, stage_sha):
+    adapter, plan, stage, pins, runtime = sources()
+    receipt = stage_receipt(stage_path, stage_sha, stage, pins)
+    check(not os.path.lexists(BUNDLE) and not os.path.lexists(BINDING), 'FRESH_NAMESPACE_REQUIRED')
+    old = Path(plan['historical_bundle']); manifest = read(old / 'bundle.json')
+    plan['bindings'].update(runtime=stage['bindings']['runtime'], launcher=stage['bindings']['launcher'],
+        build_receipt=stage['bindings']['runtime_build_receipt'], stage_receipt=receipt,
+        package_correspondence=runtime['construction_correspondence'], bundle_path=str(BUNDLE))
+    plan['status'] = 'ROOT_PREPARED_NOT_LIVE_ACTUAL_BUILD_AND_STAGE_BOUND'
+    # No fixture generation: copy precisely the existing reviewed manifest files.
+    BUNDLE.mkdir()
+    for name in manifest['files']:
+        target = BUNDLE / name; target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(old / name, target)
+    arm = BUNDLE / 'guards/glm_arm.sh'
+    needle = 'G=' + str(old / 'guards')
+    check(arm.read_text().count(needle) == 1, 'PRIVATE_GUARD_NEEDLE_CHANGED')
+    arm.write_text(arm.read_text().replace(needle, 'G=' + str(BUNDLE / 'guards')))
+    expected = read(old / 'expected-env.json')
+    expected['plain'].update(GLM_RUNTIME=plan['bindings']['runtime'],
+                             GLM_SERVE_BIN=plan['bindings']['launcher'] + '/bin/glm53-serve')
+    def replace_json(name, value):
+        (BUNDLE / name).write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + '\n')
+    replace_json('expected-env.json', expected)
+    manifest.update(runtime=plan['bindings']['runtime'], serve=plan['bindings']['launcher'],
+                    source_contract=plan, bridge_protocol=adapter.prospective_protocol(plan))
+    manifest['experimental_changes'].update(runtime=manifest['runtime'], serve=manifest['serve'])
+    numeric = load(old / 'src/lib/bench/glm53-numeric-control-arm.py', 'nsr2_prepare_unchanged_provenance')
+    provenance = numeric.launcher_provenance(manifest)
+    replace_json('launcher-provenance.json', provenance)
+    site = Path(manifest['runtime']) / 'lib/python3.13/site-packages/sglang'
+    for name in ('reference-source.json', 'cache-reset-source.json'):
+        replace_json(name, {relative: {'path': str(site / relative), 'sha256': sha(site / relative)}
+                           for relative in read(old / name)})
+    shutil.copyfile(provenance['launcher']['path'], BUNDLE / 'nix-source/launcher')
+    dependency = read(old / 'bridge-dependency.json')
+    dependency.update(calibrated_limits=plan['numerical_limits'],
+                      scope='Prospective fixed limits; old control is provenance, not nsr2 calibration.')
+    replace_json('bridge-dependency.json', dependency)
+    destination = BUNDLE / 'src/lib/bench'
+    for name in ('bridge-rebinding.py', 'bridge-plan-unbound.json'):
+        if name == 'bridge-plan-unbound.json':
+            (destination / name).write_text(json.dumps(plan, sort_keys=True, indent=2) + '\n')
+        else: shutil.copyfile(REFERENCE / name, destination / name)
+    for name in ('bridge-driver.py', 'bridge-outer.py'):
+        (destination / name).write_text(entry_source(name))
+    (destination / 'glm53-normal-forced-bridge-arm.py').write_text(entry_source('bridge-driver.py'))
+    manifest['files'] = {str(p.relative_to(BUNDLE)): sha(p) for p in sorted(BUNDLE.rglob('*')) if p.is_file()}
+    save(BUNDLE / 'bundle.json', manifest)
+    # The binding is external: sealing a manifest's own digest inside its file
+    # inventory would be a hash cycle. No existing bridge body is changed.
+    plan['bindings']['bundle_sha256'] = sha(BUNDLE / 'bundle.json')
+    save(BINDING, plan)
+    adapter.contract(BINDING, bound=True); adapter.verify_bundle(BUNDLE, plan)
+    for item in BUNDLE.rglob('*'):
+        item.chmod(0o555 if item.is_dir() else 0o444)
+    BUNDLE.chmod(0o555); BINDING.chmod(0o444)
+    return {'status': 'ROOT_PREPARED_NOT_LIVE', 'bundle': str(BUNDLE),
+            'bundle_sha256': sha(BUNDLE / 'bundle.json'), 'binding': str(BINDING),
+            'binding_sha256': sha(BINDING), 'file_count': len(manifest['files']),
+            'lease_child_network_model_actions': 0}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prepare', action='store_true')
+    parser.add_argument('--stage-receipt', type=Path)
+    parser.add_argument('--stage-receipt-sha256')
+    args = parser.parse_args()
+    if args.prepare:
+        value = prepare(args.stage_receipt, args.stage_receipt_sha256)
+    else:
+        _, plan, stage, pins, _ = sources()
+        value = {'status': 'SOURCE_ONLY_ACTUAL_BUILDS_BOUND_STAGE_PENDING',
+                 'stage_plan_sha256': sha(PLAN), 'file_pins': len(pins),
+                 'stage_receipt': stage['bindings']['stage_receipt'],
+                 'bundle_target': str(BUNDLE), 'binding_target': str(BINDING),
+                 'runtime': stage['bindings']['runtime'], 'launcher': stage['bindings']['launcher'],
+                 'numerical_limits': plan['numerical_limits'], 'lease_child_network_model_actions': 0}
+    print(json.dumps(value, sort_keys=True, indent=2))
+
+
+if __name__ == '__main__':
+    main()
