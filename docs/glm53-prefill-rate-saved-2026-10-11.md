@@ -1,22 +1,31 @@
 The historical **505.67 tok/s** result remains the performance reference. The
-latest closed candidate measured **488.30 tok/s**, 3.4% below it. These are cold
-input-token/TTFT rates; full multi-turn OMP performance remains pending.
+completed four-arm mHC sequence gives **491.99 pooled ON tok/s**, 2.7% below
+it. These are cold input-token/TTFT rates; full multi-turn OMP performance
+remains pending.
 
 | Stack / observation | Cold input tok/s | Status |
 |---|---:|---|
 | Historical ixij/jf8 | 505.67 | Different runtime and configuration |
-| Current candidate, MoE WMMA1 / mHC1 | 488.30 | First matched pair closed; repeats pending |
-| Same package, MoE WMMA1 / mHC0 | 428.01 | First matched pair closed |
+| Current candidate, MoE WMMA1 / mHC1 | 491.99 | Pooled two-run result; all four arms closed |
+| Same package, MoE WMMA1 / mHC0 | 432.40 | Pooled two-run result; all four arms closed |
 | Earlier common package, MoE WMMA1 | 437.44 | Pooled two-run result |
 | Original NSR2/y217 production | 293.47 | Closed baseline |
 
-The first mHC pair used identical 114990 uncached input IDs and fixed current
-settings. OFF/ON TTFT was 268.664/235.490 seconds: a 14.1% throughput gain in this
-pair. Both arms passed four-rank counter scope, restoration and owned/EX cleanup.
-Numerical compatibility and actual mHC invocation remain unqualified. The
+The OFF1/ON1/ON2/OFF2 sequence used identical 114990 uncached input IDs and fixed
+current settings. Individual rates were 428.01/488.30/495.73/436.88
+tok/s. Summed input tokens divided by summed TTFT within each flag group gives
+**432.40 OFF / 491.99 ON tok/s**, a descriptive **13.8%** gain. All
+four arms passed four-rank counter scope, restoration and owned/EX cleanup.
+Second-run rates were 2.07% higher for OFF and 1.52% higher for ON; this
+variation has not been separated from instrumentation or JIT effects.
+Numerical compatibility, actual mHC invocation, full OMP, physical roofline and
+promotion remain unqualified. The
 [existing evidence JSON](../lib/bench/results/glm53-prefill-rate-saved-2026-10-11.json)
-now includes both completed root closures; repeated results belong here as they
-close. Historical configuration differences have not been causally isolated.
+includes all four completed root closures and unrounded values. Historical
+configuration differences have not been causally isolated. Real OMP's 38 source
+CPU controls passed, but the first live attempt failed in preflight before
+client/model/oracle execution. Restoration and owned/EX closure passed; a
+maintained fix is underway and full-task performance remains pending.
 
 The original NSR2/y217 production baseline measured **293.47 uncached input tokens/s by
 TTFT**: 114,990 input tokens, zero cached tokens and 391.825842 seconds to first
@@ -108,9 +117,10 @@ Both use the same frozen node script and default retained-PM4 provider. This
 source comparison does not attest a future process or its loaded modules.
 
 The [current prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
-instead specifies a common NSR2-derived patch0016 runtime for two OFF/ON lanes.
-The historical anchors below explain old source differences; they do not bind
-that candidate or replace its source, numerical and performance qualification.
+records the common NSR2-derived patch0016+0017 package and completed four-arm
+mHC timing sequence. The historical anchors below explain old source
+differences; numerical compatibility and actual invocation require separate
+qualification.
 
 Future fresh derivatives should use a small explicit environment rather than
 copy the old all-opt-ins map. Removing an unsupported variable from NSR2 is

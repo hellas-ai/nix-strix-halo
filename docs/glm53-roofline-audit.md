@@ -31,7 +31,7 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Matched MoE/mHC prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | MoE pooled ON 437.44; first mHC pair 428.01→488.30 tok/s (+14.1%), repeats pending; numerical controls retain their separate failures |
+| Matched MoE/mHC prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | mHC pooled OFF 432.40→ON 491.99 tok/s (+13.8%); all four arms closed; numerical controls retain their separate failures |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay and full saved analysis closed; 304 snapshots and all numerical rank results equal wheel; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Current-envelope WMMA OFF and ON complete with real C4 coverage and numerical FAIL; both independently restored and closed; cause unassigned |
 
@@ -55,9 +55,9 @@ owns build/stage provenance, the original ordinary seal and earlier attempts.
 The [older 506 tok/s result](glm53-prefill-rate-saved-2026-10-11.md) used different
 runtime/configuration/mHC paths and is not a matched baseline. Its exact rate is
 505.671195 tok/s: that earlier 437.438 candidate remained 13.5% below the historical
-performance reference. The 49.0% figure describes recovery from common OFF,
-not recovery of the previous performance level. The first isolated mHC pair
-below narrows this gap; historical configuration effects remain unisolated.
+performance reference. The 49.0% figure describes the matched difference from
+common OFF. The completed mHC sequence below narrows the historical rate gap;
+configuration effects remain unisolated.
 
 The optional mHC prefill control now has
 [completed package](../lib/bench/results/glm53-nsr2-mhc-prefill-nix-build-actual-v1.json)
@@ -66,13 +66,15 @@ It adds only0017, leaves the flag OFF by default and omits0019. The existing
 build/stage/prepare/parent path compares mHC0/1 with MoE WMMA1 and the current
 configuration fixed. The [source and actual stage receipt](../lib/bench/results/glm53-nsr2-mhc-prefill-source-and-stage-actual-v1.json)
 closes CPU controls, 41 file pins on each of four hosts, unchanged production
-identities and 16 owned child cleanups. Native invocation, numerical
-compatibility and repeatable performance remain pending. The first closed
-matched pair measured **428.007 OFF / 488.301 ON tok/s**: 14.1% higher throughput
-with mHC enabled and 3.4% below the historical 505.671 result. Both arms restored
-and closed owned/EX cleanup; repeats are pending. The
+identities and 16 owned child cleanups. The completed OFF1/ON1/ON2/OFF2 sequence
+measured 428.01/488.30/495.73/436.88 tok/s. Pooled input/TTFT gives
+**432.40 OFF / 491.99 ON tok/s**, a descriptive **13.8%** gain and
+2.7% below the historical 505.67 result. All four arms restored and closed
+owned/EX cleanup. OFF and ON second-run variation was 2.07% and 1.52%;
+instrumentation and JIT contributions remain unseparated. Actual mHC invocation,
+numerical compatibility, full OMP, roofline and promotion remain unqualified. The
 [saved-rate note](glm53-prefill-rate-saved-2026-10-11.md) consolidates the current
-rates and both completed root closure references.
+rates and all four completed root closure references.
 
 The current-envelope shared-reference controls for
 [WMMA OFF](../lib/bench/results/glm53-nsr2-moe-wmma-quality-off-shared-actual-v1.json)
@@ -94,11 +96,13 @@ or qualify positive decode, actual WMMA invocation, ordinary sampling law,
 full multi-turn OMP or timing. Neither candidate is qualified for promotion.
 
 The existing prefill parent now also supports a real three-turn OMP coding task
-with one completed subagent and an independent public before/after oracle.
+requiring one completed subagent and an independent public before/after oracle.
 [Source and CPU checks](../lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
-pass all 38 controls; the baseline oracle executed 11 cases and detected the
-known starting bug. Client/model execution and end-to-end improvement remain
-pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
+pass all 38 controls; the CPU baseline oracle executed 11 cases and detected the
+known starting bug. The first live NSR2/y217 attempt failed in preflight before
+client/model/oracle execution, then restored production and closed owned/EX
+cleanup. A maintained fix is underway; full-task performance and end-to-end
+improvement remain pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns the workload contract and qualification limits.
 
 The [KDA replay guide](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md)

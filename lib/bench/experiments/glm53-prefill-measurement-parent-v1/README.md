@@ -11,10 +11,10 @@ and [existing evidence JSON](../../results/glm53-prefill-rate-saved-2026-10-11.j
 for all unrounded values and scope.
 
 The historical ixij/jf8 stack already measured **505.671195 tok/s** with later
-MoE/mHC paths and 196608/.83/cadence4. The latest closed mHC ON observation is
-**488.301369 tok/s**, 3.4% below that reference. Its matched OFF observation is
-428.006632 tok/s, a 14.1% throughput gain in this first pair; repeats remain
-pending. The earlier common-package MoE ON result below was 437.437946 tok/s.
+MoE/mHC paths and 196608/.83/cadence4. The completed four-arm mHC sequence gives
+**491.99 pooled ON / 432.40 pooled OFF tok/s**, a descriptive 13.8%
+gain and 2.7% below that reference. All four arms restored and closed
+owned/EX cleanup. The earlier common-package MoE ON result below was 437.437946 tok/s.
 Historical runtime/configuration differences remain unisolated, and these
 timing results do not qualify numerical compatibility or full OMP performance.
 
@@ -326,12 +326,15 @@ IDs and common semantic nonce must remain fixed. Source/CPU controls qualify
 selection and saved stage proof only. The [actual four-host stage](../../results/glm53-nsr2-mhc-prefill-source-and-stage-actual-v1.json)
 verified all 41 file pins per host, unchanged production identities, idle
 counters and 16 owned child cleanups. Fresh source-bound parent/outer copies
-were used for the first matched pair. Both arms closed four-rank counters,
-restoration and owned/EX cleanup: OFF 428.006632, ON 488.301369 input tok/s by
-TTFT. The [saved-rate note](../../../../docs/glm53-prefill-rate-saved-2026-10-11.md)
-owns this current summary and its root closure pins. Repeats, actual mHC
-invocation and numerical compatibility remain pending; the historical 505.67
-rate remains a performance reference.
+were used for OFF1/ON1/ON2/OFF2. All four arms closed four-rank counters,
+restoration and owned/EX cleanup, with respective input/TTFT rates
+428.01/488.30/495.73/436.88 tok/s. Pooled input divided by pooled
+TTFT gives 432.40 OFF / 491.99 ON tok/s (+13.8%). OFF and ON second-run
+variation was 2.07% and 1.52%; instrumentation and JIT effects have not
+been separated. The [saved-rate note](../../../../docs/glm53-prefill-rate-saved-2026-10-11.md)
+owns the summary, unrounded values and all four root closure pins. Actual mHC
+invocation, numerical compatibility, full OMP, physical roofline and promotion
+remain unqualified; the historical 505.67 rate remains an unmatched reference.
 
 ## Real OMP coding workload
 
@@ -358,7 +361,10 @@ fallback disabled. The existing request bound is 900 seconds; the internal
 session bound is 840 seconds. Completion means the current coding oracle passed;
 it does not qualify the original sampling distribution or hardware roofline.
 The single-cold-prefill assessor is not applied to these multi-turn counters.
-Actual OMP execution and a repeatable end-to-end gain remain pending.
+The first live NSR2/y217 attempt failed in preflight because the OMP SDK source
+closure was absent on strix-3; no client, model or live oracle executed.
+Production restored and owned/EX cleanup closed. A maintained fix is underway;
+full-task performance and a repeatable end-to-end gain remain pending.
 
 ## Historical entrypoints and preserved evidence
 

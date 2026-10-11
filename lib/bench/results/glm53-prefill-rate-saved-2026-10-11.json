@@ -1,33 +1,4 @@
 {
-  "latest_closed_mhc_pair": {
-    "status": "FIRST_MATCHED_PAIR_COMPLETE_REPEATS_PENDING",
-    "measurement_scope": "114990 identical uncached input IDs divided by cold TTFT; not full multi-turn OMP",
-    "moe_wmma": "1",
-    "off": {
-      "input_tok_per_ttft_s": 428.006632176158,
-      "ttft_s": 268.66406115097925,
-      "root_closure": {
-        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-timing-off-1-root-closure-v1.json",
-        "sha256": "e79a134ee71d5d4bbe217e3246bf3b745900f184b47c53a8080084cd26801bbe"
-      }
-    },
-    "on": {
-      "input_tok_per_ttft_s": 488.3013691542676,
-      "ttft_s": 235.48981687100604,
-      "root_closure": {
-        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-timing-on-1-root-closure-v1.json",
-        "sha256": "6e644d50618178a6735847ffdce5be12b373681f74859475f5893f6a45ca96f4"
-      }
-    },
-    "source_binding_inventory": {
-      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-mhc-prefill-matched-source-v1/binding-inventory.json",
-      "sha256": "71987756c959178ed0b02e01bb922c674263ab1361a2669beb5af30f570a0814"
-    },
-    "restoration_and_owned_EX_closure": "PASS_BOTH_ARMS",
-    "numerical_compatibility": "UNASSESSED",
-    "actual_mhc_invocation": "UNOBSERVED",
-    "performance_promotion_or_roofline_qualification": false
-  },
   "current_vs_historical_static": {
     "causal_attribution": "UNESTABLISHED",
     "confirmed_differences": {
@@ -78,6 +49,95 @@
     ],
     "historical_full115K_OMP_prefill": "NOT_RETAINED",
     "historical_scope": "Different older14.5K/configuration instrumented EXTEND traces; not requalified here and not substituted as current GPU-only prefill. Standalone component timings are not whole-model prefill."
+  },
+  "latest_closed_mhc_sequence": {
+    "OFF_second_vs_first_rate_percent": 2.0739950249132555,
+    "ON_second_vs_first_rate_percent": 1.5208905714621856,
+    "actual_mhc_invocation": "UNOBSERVED",
+    "below_historical505_671_rate_percent": 2.706221949434229,
+    "drift_JIT_and_timer_perturbation": "Not independently attributed by this four-run descriptive sequence.",
+    "full_OMP_or_roofline_qualification": false,
+    "historical_comparison_matched": false,
+    "lanes": [
+      {
+        "arm": "off-1",
+        "input_tok_per_ttft_s": 428.006632176158,
+        "mhc_prefill": "0",
+        "root_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-timing-off-1-root-closure-v1.json",
+          "sha256": "e79a134ee71d5d4bbe217e3246bf3b745900f184b47c53a8080084cd26801bbe"
+        },
+        "ttft_s": 268.66406115097925
+      },
+      {
+        "arm": "on-1",
+        "input_tok_per_ttft_s": 488.3013691542676,
+        "mhc_prefill": "1",
+        "root_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-timing-on-1-root-closure-v1.json",
+          "sha256": "6e644d50618178a6735847ffdce5be12b373681f74859475f5893f6a45ca96f4"
+        },
+        "ttft_s": 235.48981687100604
+      },
+      {
+        "arm": "on-2",
+        "input_tok_per_ttft_s": 495.7278986380556,
+        "mhc_prefill": "1",
+        "root_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-timing-on-2-root-closure-v1.json",
+          "sha256": "a9e6857fb0c87a4ec2190c0461ecbfd599e75d3743b17e03c64102f28c568cc5"
+        },
+        "ttft_s": 231.96192975202575
+      },
+      {
+        "arm": "off-2",
+        "input_tok_per_ttft_s": 436.88346843379026,
+        "mhc_prefill": "0",
+        "root_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-timing-off-2-root-closure-v1.json",
+          "sha256": "33f8e32d32796117a98fb8867d3386f8b41f719f5eaf3c6b55969d7495c146ae"
+        },
+        "ttft_s": 263.2051984302234
+      }
+    ],
+    "measurement_scope": "Identical114990 uncached input IDs divided by cold TTFT; not full multi-turn OMP",
+    "moe_wmma": "1",
+    "numerical_compatibility": "UNASSESSED",
+    "order": [
+      "off-1",
+      "on-1",
+      "on-2",
+      "off-2"
+    ],
+    "performance_promotion": false,
+    "pooled_OFF_input_tok_per_ttft_s": 432.3994964121216,
+    "pooled_ON_input_tok_per_ttft_s": 491.9866096584795,
+    "pooled_rate_definition": "Sum of input tokens divided by sum of TTFT within each flag group.",
+    "pooled_throughput_gain_percent": 13.78056952905542,
+    "restoration_and_owned_EX_closure": "PASS_ALL_FOUR_ARMS",
+    "root_actual_archive_tools": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-matched-four-arm-root-tools-v1.json",
+      "sha256": "3fe3c231877d51e13110c6487646d6b6fbf514c28968d02954c22dcec81a4e41"
+    },
+    "same_four_boots_across_sequence": true,
+    "source_binding_inventory": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-mhc-prefill-matched-source-v1/binding-inventory.json",
+      "sha256": "71987756c959178ed0b02e01bb922c674263ab1361a2669beb5af30f570a0814"
+    },
+    "status": "COMPLETE_FOUR_DESCRIPTIVE_COLD_TIMINGS_AND_RESTORATION"
+  },
+  "latest_real_omp_attempt": {
+    "failure": "Remote metrics preflight validated controller-only OMP SDK source pins; first required source absent on strix-3.",
+    "maintained_source_repair": "IN_PROGRESS",
+    "owned_and_inherited_EX_closed": true,
+    "production_restored": true,
+    "root_closure": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-original-preflight-failure-closure-v1.json",
+      "sha256": "508212f5a104789a13a31f95b084f47ad8db48ba9a3e183c0790a631b0c184fa"
+    },
+    "status": "FAILED_BEFORE_MODEL_REQUEST_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
+    "task_oracle_or_model_request_executed": false,
+    "whole_OMP_or_roofline_qualification": false
   },
   "live_calls": false,
   "numeric_scope": {
