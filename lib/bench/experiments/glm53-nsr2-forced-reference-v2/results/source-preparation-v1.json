@@ -1,0 +1,44 @@
+{
+  "actual_tool_completions": [
+    {
+      "chunk": "a02f9c",
+      "exit_code": 0,
+      "scope": "five package source/policy CPU groups"
+    },
+    {
+      "chunk": "a09f83",
+      "exit_code": 0,
+      "scope": "four bridge actual-source/fake-handle groups; default local plan; Nix syntax and exact baseline storePath dependency-context evaluation"
+    }
+  ],
+  "baseline_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "baseline_store_path_has_dependency_context": true,
+  "baseline_tree_sha256": "7dcceaf60b38421129f8fe5abdf2676d33b7c4c98331c48b685a0409e5119f68",
+  "bridge_build_stage_runtime_launcher_bundle_bindings": "NULL_REFUSED_BEFORE_LEASE_OR_CHILD",
+  "compatibility_model_numerics_flag0_sampling_law_NEXTN_performance_physical_roofline": "UNASSESSED",
+  "default_local_plan_sha256": "c9b5d9cfc64c6bbb3c24b4c5e7c6ab28709298286de82049e12f025cc749482a",
+  "fleet_GPU_network_lease_model_actions": 0,
+  "installed_wrapper_actual_CPU_gate": "PENDING_ROOT_OWNED_NIX_BUILD",
+  "new_package_constructed_built_or_executed": false,
+  "nix_syntax_parse_sha256": "d10a91f5cfd7b06c599b50bbef6c9581f78b2486beb4b17f3cefe278ff88344e",
+  "ordinary_C4_clock_coverage": "UNASSESSED_0038_ABSENT_IN_NSR2",
+  "retained_cpu_receipts_sha256": {
+    "bridge-source-cpu-v1.json": "72e92cbbf2e5907a36468037b396040fa4f40630a470101f6beaad6fb70ee164",
+    "package-source-cpu-v1.json": "56890035cac576cf8d2aeb3c8af62e5594a8520a2c7f060f777f6dc4f651ea38"
+  },
+  "schema": "GLM53_NSR2_DIAGNOSTIC_SOURCE_PREPARATION_V1",
+  "source_sha256": {
+    "README.md": "7ea5bfe5e7e490a9a20ab74cf7c6f8e54045a3ebda880540b4bdb827eb4d0206",
+    "bridge-driver.py": "51758c6322a9ea6472187ed4225b0b2d20ce4994d0e439a3b51df5b09906b755",
+    "bridge-outer.py": "f1d2b87ea2bf96eb922b0e12adfd116083030a80c28ba33e074b4c8b8f22b6fe",
+    "bridge-plan-unbound.json": "c9b5d9cfc64c6bbb3c24b4c5e7c6ab28709298286de82049e12f025cc749482a",
+    "bridge-rebinding.py": "e2893dc36d713be4d3edb344b682c82d82b8cb731d59c73fa5d7652c957f4ac6",
+    "default.nix": "ae4a0f7a07407d86c27c0a3cbaea55fb0c0054c31c0c2db38ec8fcf8fc66dc73",
+    "package-source.py": "88cc102753f027c9b09bf7067474f8105af0cdd0b4b0c30edf26f00fc56af90d",
+    "profile.json": "98345293ab11a9b9ba7f6b3ec2e928b578ed3eb92f5b3405c8c0d7400f27d8cb",
+    "test-bridge.py": "6ca95e36e5b054bd1d829e93576027086e545f27ad86ff3d3930b12e83263406",
+    "test-installed.py": "5fea3f520ad04c536e56c3993bd1875023593bdc14972a610287dbfe14f418c1",
+    "test-package-source.py": "e0c3760e4817b18175943a86a153d469a5554453c46b2c4af3cfcb1b71969aea"
+  },
+  "status": "PASS_SOURCE_PREPARATION_ONLY_INSTALLED_GATE_PENDING"
+}

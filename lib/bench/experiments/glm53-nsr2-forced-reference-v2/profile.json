@@ -1,0 +1,82 @@
+{
+  "baseline_bytecode_files": 7444,
+  "baseline_deriver": "/nix/store/sq8pi55hhw2w4l36d73x106rs52jpkwv-sglang-rocm-gfx1151-0.5.20.drv",
+  "baseline_files": 12088,
+  "baseline_python_files": 3729,
+  "baseline_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "baseline_tree_sha256": "7dcceaf60b38421129f8fe5abdf2676d33b7c4c98331c48b685a0409e5119f68",
+  "historical_source_derivation_scope": "Original immutable nsr2 output, GLM0001..0015; no0061/0038. Native libraries are copied byte-identically, not rebuilt.",
+  "patch_sha256": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
+  "patched_sources": {
+    "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",
+    "srt/model_executor/model_runner.py": "60f0b1a1f85f76d2d1fb1ef5e6ae179f4a62c08da94e75f110b7bfc41a9eda54",
+    "srt/sampling/glm53_forced_decode_reference.py": "d7c98eef773093a5f97175b0523d24cd7687dfa28c5c903c92cd9fa084b4d8d5",
+    "srt/sampling/sampling_batch_info.py": "0818cb0896222bd062f1f227eebc83ec1fcb0c00f188469e4a7a620309130d3d"
+  },
+  "python": {
+    "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+    "sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+  },
+  "reviewed_test_sha256": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+  "schema": "GLM53_NSR2_FORCED_REFERENCE_PACKAGE_PROFILE_V1",
+  "stale_hook_bytecode": [
+    "lib/python3.13/site-packages/sglang/srt/layers/__pycache__/sampler.cpython-313.opt-1.pyc",
+    "lib/python3.13/site-packages/sglang/srt/layers/__pycache__/sampler.cpython-313.pyc",
+    "lib/python3.13/site-packages/sglang/srt/model_executor/__pycache__/model_runner.cpython-313.opt-1.pyc",
+    "lib/python3.13/site-packages/sglang/srt/model_executor/__pycache__/model_runner.cpython-313.pyc",
+    "lib/python3.13/site-packages/sglang/srt/sampling/__pycache__/sampling_batch_info.cpython-313.opt-1.pyc",
+    "lib/python3.13/site-packages/sglang/srt/sampling/__pycache__/sampling_batch_info.cpython-313.pyc"
+  ],
+  "unchanged_bytecode_scope": "Unmodified bytecode retains its historical co_filename; six changed-module caches removed, new helper has no precompiled cache.",
+  "wrapper_semantics": "Only substitute the exact old output path in all12 shells/generated Python entrypoints; all dependency roots, imports, arguments and interpreter bytes unchanged.",
+  "wrappers": {
+    "bin/..killall_sglang-wrapped-wrapped": {
+      "old_root_occurrences": 4,
+      "sha256": "11ce8b3df479f573fac2017f82cabc00c71be2fac762850d8fe51eea0c41c0d0"
+    },
+    "bin/..sglang-python-wrapped-wrapped": {
+      "old_root_occurrences": 4,
+      "sha256": "b95c69c5f5a66a88f7a6a05202296600c23cb04e1ef1757db9c9eefa31ef502e"
+    },
+    "bin/..sglang-wrapped-wrapped": {
+      "old_root_occurrences": 4,
+      "sha256": "6235a9a44e369cda668e326293afc8e9ddcd65afbea8e6fd69cf99d50b17aadb"
+    },
+    "bin/.killall_sglang-wrapped": {
+      "old_root_occurrences": 3,
+      "sha256": "a7e450adb51c572ec6c34f9d822cc800a07be7f6568ca0138b2180f301340ae9"
+    },
+    "bin/.killall_sglang-wrapped_": {
+      "old_root_occurrences": 3,
+      "sha256": "67673a52bdd743e1778a356c9ca79e286adf5a790177c903047733690bf567ff"
+    },
+    "bin/.sglang-python-wrapped": {
+      "old_root_occurrences": 3,
+      "sha256": "c1e8c50cb47c52f3bbc1527f5c01e08e9cc3ab211090494c0e2e2ff93bd6c5b9"
+    },
+    "bin/.sglang-python-wrapped_": {
+      "old_root_occurrences": 3,
+      "sha256": "348b5c12e762fe581436e2ae169cea6fb3e1116208a6d9b893fdf4c4f17830af"
+    },
+    "bin/.sglang-wrapped": {
+      "old_root_occurrences": 3,
+      "sha256": "891bafd3dcd773d70269bfa1b2fde95de2bc3021c08dcfa4add8ec10530f90d9"
+    },
+    "bin/.sglang-wrapped_": {
+      "old_root_occurrences": 3,
+      "sha256": "b455b2247203ea05cc6542bad3af3930bc650555378d0e16436280cd073b67fd"
+    },
+    "bin/killall_sglang": {
+      "old_root_occurrences": 2,
+      "sha256": "be01899d4753e7361dc495da3e65bd387a914ecdd874a04e15c9b5e48f175da2"
+    },
+    "bin/sglang": {
+      "old_root_occurrences": 2,
+      "sha256": "7b4c5a87d997530bacc88a3200b301669c3008a461085b762b5061f6956e1e9d"
+    },
+    "bin/sglang-python": {
+      "old_root_occurrences": 2,
+      "sha256": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52"
+    }
+  }
+}
