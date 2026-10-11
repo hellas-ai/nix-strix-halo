@@ -1,15 +1,12 @@
 # Current KDA replay entrypoint
 
-Use the already prepared corrected **v2** supervisor for the next root-owned
-native replay. This is the single current execution entrypoint. The v1 run
-failed a frontend assertion; its partial data and restoration receipt remain
-historical evidence. Do not rerun v1 or create another version to restate this
-procedure.
-
-```sh
-/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B \
-  /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-boundary-replay-supervisor-root-v2.py --run
-```
+The corrected **v2** replay completed in root session 16026 with exit 0; root
+independently archived it in session 24821 with exit 0. This is the single current
+KDA replay guide. The completed supervisor remains
+`G/codex/kda-boundary-replay-supervisor-root-v2.py`, where
+`G=/mnt/Home/src/nixos-config/artifacts/glm53-campaign`. The v1 run failed a
+frontend assertion; its partial data and restoration receipt remain historical
+evidence. This result calls for saved analysis, not another native replay.
 
 Root owns review, serial scheduling and execution. The supervisor uses its
 existing exclusive lease and unchanged production restoration machinery; this
@@ -23,6 +20,8 @@ bindings, without executing the supervisor:
 | Actual local preparation receipt | `44dbf3db3f1fb0e83d042e1cae687099d8f5bb39c4c559a40e390f6ff2cbfa38` |
 | Prepared parent | `c9e40646ccbfa7bdda9b2924cd634edb4c660114933ae5d478fd89e55340a122` |
 | Prepared plan | `f360cd8fd723b7d8245fe9dc406a00fe9ec3d151066944da63633b92e237489b` |
+| Completed root receipt | `6233304a0cbe457fd1d1fc5f05f47845580c6beff2290a8371d8825ca8334497` |
+| Independent closure | `77e60c428238cf039f7dcfa1d4317e57cece8d3e295c9f7ce7e18733b7150e75` |
 
 The source component remains in
 [replay-v1](../glm53-kda-boundary-replay-v1/README.md); that folder name is a
@@ -33,7 +32,7 @@ unchanged lifecycle and input validation. Its declared execution runtime is
 with capture plans disabled. It is an isolated diagnostic runtime, not NSR2
 production or an adaptive-prefill promotion.
 
-Remaining acceptance gates are:
+The completed collection satisfies:
 
 1. Actual zero terminal exit and complete four-shard collection: 92 snapshots
    per shard, 368 total and 551,288,832 raw bytes. Require all raw hashes,
@@ -49,6 +48,68 @@ Remaining acceptance gates are:
    Recompute whole/update convolution, Extend/Generic/FP64 differences, repeats
    and both state/operand swaps from the archived snapshots. Prefix64/128/192
    state metrics are producer reports because those raw states were not saved.
+
+The independent closure binds 276 saved files, 36 normal plus one outer owned
+ledger, fifty local and two remote original births absent, four unchanged
+production identities, exact `42`/`stop`, seven idle zeros and the closed exclusive
+lease. These are completed saved observations, not a fresh fleet inspection.
+
+The [compact numerical receipt](../../results/glm53-kda-boundary-replay-saved-numerical-summary-actual-v2.json)
+binds the independently recomputed result, all four raw/report hashes and both
+reporting failures. Analyzer session63747 exited0, chunk `d092ad`; the complete
+87,848,486-byte analysis is outside Git at
+`G/codex/kda-boundary-replay-saved-numerical-analysis-actual-v2.json`, SHA
+`e676d35ec1c3f57c890173f08cf651781e46e2002e396836bf97d49a655f0874`.
+The rank-identity wrapper and pretty-output-size failures are preserved; the
+corrections changed lookup/serialization only, retaining the 128MiB bound.
+
+All observed whole/update convolution outputs and final histories match each
+other and the capture exactly. All convolution and recurrence repeats match
+bitwise, with Extend/Generic order reversed on repetition1. The 104 capture
+lifecycle byte/address joins also match. These controls show no convolution,
+copy-join or repeat discrepancy in the observed comparisons; they do not prove
+global cache ordering or explain the initial-state producer.
+
+Most isolated cold/packed suffix differences follow the captured initial state:
+
+| TP shard | Cold vs packed Extend output differences | Change operands with cold state fixed | Change operands with packed state fixed |
+| --- | ---: | ---: | ---: |
+| 0 | 34,808 | 0 | 0 |
+| 1 | 26,116 | 3 | 3 |
+| 2 | 29,951 | 31 | 34 |
+| 3 | 11,629 | 1 | 1 |
+
+Both held-state operand changes leave Extend final states bit exact. Changing
+only initial state produces 34,808/26,114/29,928/11,628 output differences and
+49,253/53,709/47,867/28,522 final-state differences. The small operand effects
+remain in the receipt. Cold/aligned results match each other; branch/packed
+results match each other. This localizes the isolated suffix contrast primarily
+to already different initial states, without identifying why those states differ.
+
+Extend and Generic also differ with identical state and operands, starting at
+absolute input-token position1024. For the cold cohort across four shards, the
+independently recomputed errors against the archived CPU FP64 direct-delta
+reference are:
+
+| Field/lane | Max absolute error range | RMS error range | Relative L2 error range |
+| --- | ---: | ---: | ---: |
+| Output / Extend | 2.51e-5–1.97e-4 | 5.84e-7–1.70e-6 | .00342–.00380 |
+| Output / Generic | 7.60e-6–6.00e-5 | 2.79e-7–8.43e-7 | .00163–.00179 |
+| Final state / Extend | 9.87e-5–4.72e-4 | 1.78e-6–3.01e-6 | .00188–.00270 |
+| Final state / Generic | 7.55e-8–2.23e-7 | 3.26e-10–1.59e-9 | 4.95e-7–1.29e-6 |
+
+The reference uses captured post-convolution operands, exact trained parameter
+slices and widened FP32 initial state; output errors include BF16 store rounding.
+The analyzer hashes those archived FP64 arrays and recomputes error sums, rather
+than independently regenerating the reference trajectory. All six cohorts and
+ten contrasts retain their separate output/state metrics in the receipt.
+
+Rank1 cold/aligned Extend retains a separate 25-element mismatch against the
+original captured core: max `2.384185791015625e-7`, RMS `1.0209580472089182e-9`,
+relative L2 `4.984608580061534e-6`. Its first difference is absolute input-token
+position1197, suffix row173/channel143, flattened tensor index354447. It repeats
+identically; it is not replay instability. Other matched Extend cores are exact.
+All checked finite/nonfinite-class and signed-zero observations are retained.
 
 Complete collection is not numerical equivalence. Original suffix-final states
 and other packed-peer operands are absent. Original model-loaded parameter
