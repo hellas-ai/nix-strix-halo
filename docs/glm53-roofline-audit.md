@@ -26,7 +26,7 @@ receipts retain their historical scope.
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
 | Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | V3 completed: 293.47 tok/s through first output, 294.49 tok/s over the host prefill window; production restored |
-| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Saved analysis complete: observed convolution and repeats exact; initial-state differences dominate isolated suffix differences, with a separate Extend arithmetic discrepancy |
+| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Saved replay analysis complete; NSR2 all-peer observer Nix build and CPU checks passed, actual capture pending |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)

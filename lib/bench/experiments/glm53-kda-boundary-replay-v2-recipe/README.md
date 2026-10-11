@@ -124,25 +124,39 @@ prove GPU happens-before.
 The next focused case comes from the [NSR2 paired control](../../results/glm53-nsr2-cache-depth-matched-control-actual.json):
 cache-operation ranges show a suffix of 797 tokens at positions 3072–3869 with
 one span of 797 versus two spans of 256 and 541; complete executed forward geometry
-remains unobserved. The current collector/reader hardcodes prefix1024 and
-253 rows and lacks other packed peers and post-core state, so it cannot yet
-replay that case. Extend the existing [producer](../glm53-kda-cache-boundary-v1/producer.py),
-[hooks](../glm53-kda-cache-boundary-v1/generate.py),
-[reader](../glm53-kda-cache-boundary-reader-v1/read.py) and
-[component](../glm53-kda-boundary-replay-v1/component.py) with invocation/range
-identity, all packed-peer operands, addressed pre/post convolution history and
-FP32 KDA state, exact token/position/slot mappings and executed dispatch geometry.
-Bind exact NSR2 model source; all twelve replay arithmetic-source pins match
-the actual OFF package. First reproduce each captured convolution/core, then
-compare whole/split execution with identical operands and initial state,
-carrying state/history across the split and retaining two repeats.
+remains unobserved. The existing [producer and hooks](../glm53-kda-cache-boundary-v1/README.md)
+and [saved reader](../glm53-kda-cache-boundary-reader-v1/README.md) now support
+an explicit V2 packed-range plan. They retain the historical prefix1024/253-row
+V1 assets and add all-peer operands, addressed pre/post history and FP32 state,
+GPU token/position/query/slot mappings, and invocation/range identity. Every
+peer and permitted slice is bound independently to the closed OFF requests.
+Unknown future geometry refuses collection.
+
+The [source/build receipt](../../results/glm53-nsr2-kda-packed-source-build-actual-v1.json)
+records the completed Nix observer build and independent installed-source gate
+against the exact NSR2 OFF runtime. All1,018 kernel files and five ELFs remain
+byte-identical; only five guarded Python hook files, one helper and wrapper self
+paths change, with stale bytecode for patched modules removed. Default capture
+is OFF. This is source/CPU evidence: launcher qualification, staging, fresh
+bridge binding and actual model capture remain pending. The old focused h6
+parent uses a different request fixture and must not stand in for this case.
+
+After collection, extend the existing [replay component](../glm53-kda-boundary-replay-v1/component.py)
+for these packets. Bind trained parameters and actual dispatch observations;
+all twelve existing replay arithmetic-source pins match the OFF package.
+First reproduce each captured convolution/core, then compare whole/split with
+identical operands and initial state, carrying history/state across the split
+and retaining two repeats. Selector calculations from row geometry remain
+source inferences until execution is observed.
 
 The proposed capture is limited to three selected forwards, at most 1024
 logical rows/four peers each, 128 MiB per rank, 20 MiB per packet and 32
 transfers, with overflow or different target ranges refused. Reuse the existing
-collector parent's request900s, fetch90s/host, reader180s and whole-parent4800s
-bounds; the separate replay bounds remain below. This extension is planned;
-row counts and matching arithmetic source alone do not assign the logits failure.
+collector's fetch90s/host and reader180s bounds within the existing NSR2 bridge's
+owned lifecycle and phase deadlines; the separate replay bounds remain below.
+The existing bridge's numerical, C4, EX/Owned and restoration gates stay in
+force. Row counts and matching arithmetic source alone do not assign the logits
+failure or qualify a performance change.
 
 The envelope is unchanged: native600s, guardian630s, SSH660s, checked fetch180s
 and outer parent2100s. One native budget covers imports and all four shards;

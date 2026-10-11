@@ -20,6 +20,10 @@ SIZES={'torch.bfloat16':2,'torch.float32':4,'torch.int32':4,'torch.int64':8,'tor
 MAX_BYTES=64*1024**2
 MAX_PACKET=8*1024**2
 MAX_RECORDS=44
+PACKED_PLAN='GLM53_KDA_CACHE_BOUNDARY_PLAN_V2'
+PACKED_SCHEMA='GLM53_KDA_PACKED_RANGE_SAVED_ANALYSIS_V1'
+PACKED_LIMITS=(128*1024**2,20*1024**2,32)
+PACKED_STAGES=('projection','initial_indices','initial','conv_output','core','final')
 POSITIVE_BYTES=56892864
 RANKS={'strix-3':0,'strix-4':1,'strix-2':2,'strix-1':3}
 TARGETS=('partial-fresh-a','partial-aligned-cached','partial-cached-branch','partial-packed1024-cached')
@@ -120,16 +124,16 @@ def validate_address(meta):
          and meta['addressed_span_bytes']==span and meta['storage_offset_bytes']+span<=meta['storage_nbytes'],'TENSOR_ADDRESS_EXTENT')
 
 
-def decode_fields(record,packet,finite_cache):
+def decode_fields(record,packet,finite_cache,*,max_packet=MAX_PACKET,max_fields=7):
     result={};offset=0
     names={'name','dtype','shape','stride','offset','bytes','sha256','finite','data_ptr','storage_base',
            'storage_offset_bytes','storage_nbytes','addressed_span_bytes'}
-    need(isinstance(record['fields'],list) and 0<len(record['fields'])<=7,'FIELD_COUNT_BOUND')
+    need(isinstance(record['fields'],list) and 0<len(record['fields'])<=max_fields,'FIELD_COUNT_BOUND')
     for meta in record['fields']:
         need(set(meta)==names and isinstance(meta['name'],str) and meta['name'] not in result and meta['dtype'] in SIZES,'FIELD_SCHEMA')
         need(isinstance(meta['shape'],list) and isinstance(meta['stride'],list) and 0<len(meta['shape'])==len(meta['stride'])<=4
              and all(integer(n,1,1<<20) for n in meta['shape']) and all(integer(s,0,1<<40) for s in meta['stride']),'FIELD_SHAPE_STRIDE')
-        need(integer(meta['offset']) and meta['offset']==offset and integer(meta['bytes'],1,MAX_PACKET+1)
+        need(integer(meta['offset']) and meta['offset']==offset and integer(meta['bytes'],1,max_packet+1)
              and math.prod(meta['shape'])*SIZES[meta['dtype']]==meta['bytes'],'FIELD_PACKING_EXTENT')
         validate_address(meta)
         piece=packet[offset:offset+meta['bytes']];need(len(piece)==meta['bytes'] and hex64(meta['sha256']) and sha(piece)==meta['sha256'],'FIELD_HASH')
@@ -196,13 +200,13 @@ def state_history(fields,prefix=''):
     typed(fields[prefix+'history'],'torch.bfloat16',(1,3,6144))
 
 
-def read_rank(directory,plan,index,identity):
-    """Return all raw fields only after complete typed inventory and semantic joins."""
-    by_case=validate_plan(plan);validate_identity(identity);positive,expected=required()
+def read_archive(directory,plan,index,identity,*,max_bytes=MAX_BYTES,max_records=MAX_RECORDS):
+    """Shared raw/fetch/source closure, independent of numerical packet schema."""
+    validate_identity(identity)
     need(type(index) is int and index in range(4),'RANK_TYPE')
     directory=plain(directory);need(directory.is_dir() and {p.name for p in directory.iterdir()}=={'samples.bin','samples.jsonl','fetch.json'},'EXACT_FETCHED_RANK_FILE_INVENTORY')
     rawpath,logpath=plain(directory/'samples.bin'),plain(directory/'samples.jsonl')
-    need(rawpath.is_file() and logpath.is_file() and 0<rawpath.stat().st_size<=MAX_BYTES and 0<logpath.stat().st_size<=2*1024**2,'RANK_ARCHIVE_BOUNDS')
+    need(rawpath.is_file() and logpath.is_file() and 0<rawpath.stat().st_size<=max_bytes and 0<logpath.stat().st_size<=2*1024**2,'RANK_ARCHIVE_BOUNDS')
     fetchpath=plain(directory/'fetch.json');need(fetchpath.is_file() and 0<fetchpath.stat().st_size<=65536,'FETCH_RECEIPT_BOUND')
     fetch=json.loads(fetchpath.read_bytes())
     need(set(fetch)=={'rank','source_stable_during_copy','files','scope'} and type(fetch['rank']) is int and fetch['rank']==index
@@ -216,7 +220,7 @@ def read_rank(directory,plan,index,identity):
         need(isinstance(original,list) and len(original)==4 and all(integer(v) for v in original)
              and original[1]>0 and original[2]==row['bytes'] and original[3]>0,'SOURCE_FILE_SNAPSHOT_IDENTITY')
     lograw=logpath.read_bytes();need(lograw.endswith(b'\n'),'FINAL_NEWLINE_NO_TRUNCATION')
-    lines=lograw.splitlines();need(len(lines)==MAX_RECORDS and all(0<len(line)<=256*1024 for line in lines),'EXACT_RECORD_COUNT')
+    lines=lograw.splitlines();need(len(lines)==max_records and all(0<len(line)<=256*1024 for line in lines),'EXACT_RECORD_COUNT')
     records=[json.loads(line) for line in lines];source,complete=records[0],records[-1]
     need(set(source)=={'kind','rank','plan_sha256','source_sha256','producer_identity','scope'}
          and source['kind']=='source' and type(source['rank']) is int and source['rank']==index
@@ -224,6 +228,15 @@ def read_rank(directory,plan,index,identity):
          and source['source_sha256']==plan['applied_source_sha256']|plan['context_source_sha256']
          and source['scope']=='Immediate consuming-stream D2H; timing and model quality unassessed.','INDEPENDENT_PRODUCER_SOURCE_BINDING')
     validate_identity(source['producer_identity'])
+    return rawpath,fetchpath,fetch,lograw,records
+
+
+def read_rank(directory,plan,index,identity):
+    """Return all raw fields only after complete typed inventory and semantic joins."""
+    if plan.get('schema')==PACKED_PLAN:return read_packed_rank(directory,plan,index,identity)
+    by_case=validate_plan(plan);validate_identity(identity);positive,expected=required()
+    rawpath,fetchpath,fetch,lograw,records=read_archive(directory,plan,index,identity)
+    source,complete=records[0],records[-1]
     need(set(complete)=={'kind','rank','required_packets','payload_bytes','blocking_transfers','nonfinite_fields'}
          and complete['kind']=='capture_complete' and type(complete['rank']) is int and complete['rank']==index
          and type(complete['required_packets']) is int and complete['required_packets']==len(positive),'COMPLETE_RECORD_SCHEMA')
@@ -345,6 +358,188 @@ def validate_stage_joins(packets,plan,index):
         need(donor['record']['extra']['slot']==restored['record']['extra']['source_slot'],'DONOR_TO_RESTORED_SOURCE_SLOT')
 
 
+def validate_packed_plan(plan):
+    need(plan['schema']==PACKED_PLAN and plan['mode']=='packed_range','PACKED_PLAN_SCHEMA')
+    need(tuple(plan[n] for n in ('max_payload_bytes','max_packet_bytes','max_blocking_D2H'))==PACKED_LIMITS
+         and all(type(plan[n]) is int for n in ('max_payload_bytes','max_packet_bytes','max_blocking_D2H'))
+         and type(plan['max_forward_tokens']) is int and plan['max_forward_tokens']==1024
+         and type(plan['max_peers']) is int and plan['max_peers']==4,'PACKED_PLAN_BUDGETS')
+    cases=plan['cases']
+    need(isinstance(cases,list) and len(cases)==2 and {c['phase'] for c in cases}=={'A','B'}
+         and len({c['label'] for c in cases})==len({c['rid_sha256'] for c in cases})==2,'PACKED_CASE_INVENTORY')
+    for c in cases:
+        need(set(c)=={'label','phase','rid_sha256','origin_input_ids_sha256','origin_tokens','cache_salt_sha256','ranges'}
+             and isinstance(c['label'],str) and bool(c['label']) and type(c['origin_tokens']) is int
+             and c['origin_tokens']==3869,'PACKED_CASE_SCHEMA')
+        need(all(hex64(c[n]) for n in ('rid_sha256','origin_input_ids_sha256'))
+             and (c['cache_salt_sha256'] is None or hex64(c['cache_salt_sha256'])),'PACKED_CASE_HASH_TYPES')
+        expected=[[3072,3328],[3328,3869]] if c['phase']=='A' else [[3072,3869]]
+        need(c['ranges']==expected and all(type(v) is int for r in c['ranges'] for v in r),'PACKED_SEMANTIC_RANGES')
+    need(len({c['origin_input_ids_sha256'] for c in cases})==1
+         and plan['suffix_semantic_range']==[3072,3869] and hex64(plan['suffix_input_ids_sha256']),'PACKED_SHARED_SEMANTIC_SUFFIX')
+    pins=plan['range_input_ids_sha256']
+    need(isinstance(pins,dict) and set(pins)=={'3072:3328','3328:3869','3072:3869'}
+         and all(hex64(pin) for pin in pins.values()) and pins['3072:3869']==plan['suffix_input_ids_sha256'],'PACKED_RANGE_ID_PINS')
+    bindings=plan['peer_bindings']
+    need(isinstance(bindings,dict) and len(bindings)==8 and all(hex64(rid) for rid in bindings),'PACKED_INDEPENDENT_PEER_BINDINGS')
+    for peer in bindings.values():
+        need(set(peer)=={'phase','origin_input_ids_sha256','origin_tokens','cache_salt_sha256','range_input_ids_sha256'}
+             and peer['phase'] in ('A','B') and hex64(peer['origin_input_ids_sha256']) and integer(peer['origin_tokens'],1)
+             and (peer['cache_salt_sha256'] is None or hex64(peer['cache_salt_sha256'])),'PACKED_BOUND_PEER_SCHEMA')
+        ranges=peer['range_input_ids_sha256']
+        need(isinstance(ranges,dict) and 0<len(ranges)<=3,'PACKED_BOUND_PEER_RANGE_COUNT')
+        for key,pin in ranges.items():
+            need(isinstance(key,str) and re.fullmatch(r'[0-9]+:[0-9]+',key) is not None and hex64(pin),'PACKED_BOUND_PEER_RANGE_HASH')
+            start,end=map(int,key.split(':'))
+            need(key==str(start)+':'+str(end) and 0<=start<end<=peer['origin_tokens'],'PACKED_BOUND_PEER_RANGE_EXTENT')
+    need(Counter(p['phase'] for p in bindings.values())=={'A':4,'B':4},'PACKED_FOUR_PEERS_PER_PHASE')
+    for case in cases:
+        binding=bindings[case['rid_sha256']]
+        need(all(binding[n]==case[n] for n in ('phase','origin_input_ids_sha256','origin_tokens','cache_salt_sha256'))
+             and all(binding['range_input_ids_sha256'].get(':'.join(map(str,r)))==pins[':'.join(map(str,r))] for r in case['ranges']),'PACKED_CASE_TO_INDEPENDENT_PEER_BINDING')
+    need(hex64(plan['model_config_sha256']),'SEMANTIC_HASH_TYPES')
+    for collection in ('applied_source_sha256','context_source_sha256'):
+        need(isinstance(plan[collection],dict) and bool(plan[collection])
+             and all(isinstance(n,str) and n and hex64(p) for n,p in plan[collection].items()),'SOURCE_PIN_TYPES')
+    return {c['label']:c for c in cases}
+
+
+def packed_context(context,case,range_,by_case,index,plan):
+    need(set(context)=={'plan','rank','invocation','peers','logical_tokens','physical_tokens','mode','selection'}
+         and context['plan'] is None and type(context['rank']) is int and context['rank']==index
+         and integer(context['invocation'],1) and context['mode']=='EXTEND','PACKED_FORWARD_CONTEXT_SCHEMA')
+    need(context['selection']=={'case':case,'range':list(range_)},'PACKED_SELECTED_RANGE_CONTEXT')
+    peers=context['peers'];need(isinstance(peers,list) and 0<len(peers)<=4,'ALL_PEERS_REQUIRED')
+    start=0
+    for i,p in enumerate(peers):
+        need(set(p)==PEER_KEYS|{'range','chunk_input_ids_sha256'},'PACKED_PEER_SCHEMA')
+        peer_binding({n:p[n] for n in PEER_KEYS},by_case)
+        need(p['peer']==i and p['row_start']==start and p['range']==[p['prefix'],p['prefix']+p['extend']]
+             and all(type(v) is int for v in p['range']) and hex64(p['chunk_input_ids_sha256']),'PACKED_ACTUAL_ROW_RANGE_JOIN')
+        bound=plan['peer_bindings'].get(p['rid_sha256'])
+        need(bound is not None and bound['phase']==by_case[case]['phase']
+             and all(p[n]==bound[n] for n in ('origin_input_ids_sha256','origin_tokens','cache_salt_sha256'))
+             and bound['range_input_ids_sha256'].get(':'.join(map(str,p['range'])))==p['chunk_input_ids_sha256'],'PACKED_INDEPENDENT_PEER_RANGE_BINDING')
+        start+=p['extend']
+    need(len({p['rid_sha256'] for p in peers})==len(peers),'PACKED_UNIQUE_PEER_RIDS')
+    need(integer(context['logical_tokens'],1,1025) and integer(context['physical_tokens'],start,4097)
+         and context['logical_tokens']==start,'PACKED_EXECUTED_TOKEN_GEOMETRY')
+    matched=[p for p in peers if p['case']==case]
+    need(len(matched)==1 and matched[0]['range']==list(range_),'ONE_SELECTED_PEER_RANGE_PER_PACKET')
+    return matched[0]
+
+
+def read_packed_rank(directory,plan,index,identity):
+    by_case=validate_packed_plan(plan)
+    expected={(c['label'],tuple(r),stage) for c in by_case.values() for r in c['ranges'] for stage in PACKED_STAGES}
+    rawpath,fetchpath,fetch,lograw,records=read_archive(directory,plan,index,identity,max_bytes=PACKED_LIMITS[0],max_records=20)
+    source,complete=records[0],records[-1]
+    need(set(complete)=={'kind','rank','required_packets','payload_bytes','blocking_transfers','nonfinite_fields','selected_ranges'}
+         and complete['kind']=='capture_complete' and type(complete['rank']) is int and complete['rank']==index
+         and type(complete['required_packets']) is int and complete['required_packets']==18
+         and type(complete['selected_ranges']) is int and complete['selected_ranges']==3,'PACKED_COMPLETE_RECORD_SCHEMA')
+    packets={};offset=positive_bytes=nonfinite=0;last_clock=-1;finite_cache={};invocations={};ranges={}
+    with rawpath.open('rb') as stream:
+        for transfer,record in enumerate(records[1:-1],1):
+            need(set(record)=={'kind','rank','case','range','invocation','stage','context','extra','offset','bytes','sha256',
+                              'fields','transfer','capture_monotonic_ns','stream_handle'},'PACKED_PACKET_SCHEMA')
+            need(isinstance(record['range'],list) and len(record['range'])==2
+                 and all(integer(n) for n in record['range']),'PACKED_RANGE_TYPE')
+            key=(record['case'],tuple(record['range']),record['stage'])
+            need(key in expected and key not in packets and record['kind']=='packet'
+                 and type(record['rank']) is int and record['rank']==index,'EXACT_PACKED_PACKET_KEYS')
+            peer=packed_context(record['context'],key[0],key[1],by_case,index,plan)
+            invocation=record['context']['invocation']
+            need(type(record['invocation']) is int and record['invocation']==invocation,'PACKED_INVOCATION_KEY_JOIN')
+            value=(record['context'],record['stream_handle'])
+            need(invocation not in invocations or invocations[invocation]==value,'COMPLETE_INVOCATION_CONTEXT_AND_STREAM_JOIN')
+            invocations[invocation]=value
+            selected=key[:2];need(selected not in ranges or ranges[selected]==invocation,'ONE_INVOCATION_PER_SELECTED_RANGE');ranges[selected]=invocation
+            need(integer(record['offset']) and record['offset']==offset and integer(record['bytes'],1,PACKED_LIMITS[1]+1)
+                 and type(record['transfer']) is int and record['transfer']==transfer,'CONTIGUOUS_PACKET_TRANSFER_ORDER')
+            need(integer(record['capture_monotonic_ns']) and record['capture_monotonic_ns']>=last_clock
+                 and integer(record['stream_handle']),'CAPTURE_CLOCK_AND_STREAM_TYPES');last_clock=record['capture_monotonic_ns']
+            raw=stream.read(record['bytes']);need(len(raw)==record['bytes'] and hex64(record['sha256']) and sha(raw)==record['sha256'],'PACKET_BYTES_HASH')
+            offset+=len(raw);need(offset<=PACKED_LIMITS[0],'RUNNING_PAYLOAD_BOUND')
+            positive_bytes+=len(raw) if key[2]!='initial_indices' else 0
+            fields=decode_fields(record,raw,finite_cache,max_packet=PACKED_LIMITS[1],max_fields=8)
+            nonfinite+=sum(not f['meta']['finite'] for f in fields.values())
+            packets[key]={'record':record,'fields':fields,'peer':peer}
+        need(stream.read(1)==b'' and offset==rawpath.stat().st_size,'NO_TRAILING_RAW_BYTES')
+    need(set(packets)==expected and len(invocations)==len(ranges)==3
+         and all(type(complete[n]) is int for n in ('payload_bytes','blocking_transfers','nonfinite_fields'))
+         and complete['payload_bytes']==offset and complete['blocking_transfers']==18
+         and complete['nonfinite_fields']==nonfinite,'PACKED_COMPLETE_BUDGET_RECONCILIATION')
+    validate_packed_stages(packets,plan)
+    return {'rank':index,'packets':packets,'identity':identity,'source_record':source,'invocations':invocations,
+            'summary':{'raw_sha256':file_sha(rawpath),'records_sha256':sha(lograw),'fetch_sha256':file_sha(fetchpath),'fetch':fetch,
+                       'payload_bytes':offset,'positive_payload_bytes':positive_bytes,'index_payload_bytes':offset-positive_bytes,
+                       'packet_count':18,'positive_packet_count':15,'record_count':20,'nonfinite_fields':nonfinite}}
+
+
+def validate_packed_stages(packets,plan):
+    for case in plan['cases']:
+        selected_ids=[]
+        for range_ in case['ranges']:
+            entries=[packets[case['label'],tuple(range_),stage] for stage in PACKED_STAGES]
+            need(all(a['record']['transfer']<b['record']['transfer'] for a,b in zip(entries,entries[1:])), 'STAGE_TRANSFER_CHRONOLOGY')
+            projection,ii,initial,conv,core,final=entries
+            context=projection['record']['context'];peers=context['peers'];count=len(peers);logical=context['logical_tokens']
+            need(all(e['record']['context']==context for e in entries),'ACTUAL_FORWARD_CONTEXT_JOIN')
+            need(projection['record']['extra'] is conv['record']['extra'] is core['record']['extra'] is None,'OPERAND_EXTRA_NONE')
+            need(set(projection['fields'])=={'qkv','beta','forget','input_ids','positions'},'PACKED_PROJECTION_FIELD_INVENTORY')
+            for name,width in (('qkv',6144),('beta',16),('forget',2048)):
+                typed(projection['fields'][name],'torch.bfloat16',(logical,width))
+            typed(projection['fields']['input_ids'],'torch.int64',(logical,));typed(projection['fields']['positions'],'torch.int64',(logical,))
+            ids=index_field(projection['fields']['input_ids'],logical,limit=1024)
+            positions=index_field(projection['fields']['positions'],logical,limit=1024)
+            for peer in peers:
+                begin=peer['row_start'];end=begin+peer['extend'];chunk=ids[begin:end]
+                need(digest(chunk)==peer['chunk_input_ids_sha256']
+                     and positions[begin:end]==list(range(*peer['range'])),'ALL_PACKED_PEER_TOKEN_POSITION_HASHES')
+                if peer['case']==case['label']:
+                    need(digest(chunk)==plan['range_input_ids_sha256'][':'.join(map(str,range_))],'PINNED_SELECTED_RANGE_INPUT_IDS')
+                    selected_ids.extend(chunk)
+            names=set(ii['fields']);index_names=set(INDEX_NAMES)|{'has_initial_state'}
+            need({'query_start_loc','mamba_cache_indices','has_initial_state'}<=names<=index_names,'COMPLETE_PACKED_INITIAL_INDEX_INVENTORY')
+            need(set(ii['record']['extra'])=={'absent_or_empty'},'STAGE_EXTRA_SCHEMA')
+            absent=ii['record']['extra']['absent_or_empty']
+            need(isinstance(absent,dict) and set(absent)==index_names-names
+                 and all(v in ('absent','empty') for v in absent.values()),'EXPLICIT_ABSENT_EMPTY_INDEX_FIELDS')
+            for field in ii['fields'].values():
+                need(field['meta']['dtype'] in ('torch.int32','torch.int64','torch.bool')
+                     and math.prod(field['meta']['shape'])<=64,'BOUNDED_BACKEND_METADATA')
+            slots=index_field(ii['fields']['mamba_cache_indices'],count)
+            need(len(set(slots))==count,'UNIQUE_PACKED_GPU_STATE_SLOTS')
+            starts=index_field(ii['fields']['query_start_loc'],count+1)
+            has_initial=index_field(ii['fields']['has_initial_state'],count,boolean=True)
+            expected=[0]
+            for peer in peers:expected.append(expected[-1]+peer['extend'])
+            need(starts==expected,'ALL_ACTUAL_QUERY_ROW_STARTS')
+            need(has_initial==[peer['prefix']>0 for peer in peers],'ACTUAL_INITIAL_STATE_MASK_AND_PREFIX')
+            for entry in (initial,final):
+                extra=entry['record']['extra']
+                need(isinstance(extra,dict) and set(extra)=={'slots','ranges'} and extra['slots']==slots
+                     and all(type(v) is int for v in extra['slots'])
+                     and extra['ranges']==[p['range'] for p in peers],'ALL_ADDRESSED_STATE_SLOT_RANGE_JOIN')
+                need(set(entry['fields'])=={n+'_'+str(i) for i in range(count) for n in ('state','history')},'ALL_PEER_STATE_HISTORY_INVENTORY')
+                for i in range(count):
+                    typed(entry['fields']['state_'+str(i)],'torch.float32',(1,16,128,128))
+                    typed(entry['fields']['history_'+str(i)],'torch.bfloat16',(1,3,6144))
+            need(set(conv['fields'])=={'conv_output'} and set(core['fields'])=={'core'},'OUTPUT_FIELD_INVENTORY')
+            typed(conv['fields']['conv_output'],'torch.bfloat16',(logical,6144))
+            typed(core['fields']['core'],'torch.bfloat16',(1,logical,16,128))
+        need(digest(selected_ids)==plan['suffix_input_ids_sha256'],'PINNED_SELECTED_SUFFIX_INPUT_IDS')
+    phase={c['phase']:c for c in plan['cases']}
+    ordered=[(phase['A']['label'],tuple(r)) for r in phase['A']['ranges']]
+    ordered.append((phase['B']['label'],tuple(phase['B']['ranges'][0])))
+    for first,second in zip(ordered,ordered[1:]):
+        need(packets[*first,'final']['record']['transfer']<packets[*second,'projection']['record']['transfer'],
+             'PACKED_PHASE_FORWARD_CHRONOLOGY')
+    need([packets[*key,'projection']['record']['invocation'] for key in ordered]==[1,2,3],
+         'SELECTED_INVOCATION_ORDINALS')
+
+
 def raw_words(raw,dtype):
     fmt={'torch.bfloat16':'<H','torch.float32':'<I','torch.int32':'<i','torch.int64':'<q','torch.bool':'<B'}[dtype]
     return (v[0] for v in struct.iter_unpack(fmt,raw))
@@ -431,7 +626,85 @@ def correspondence(label,first,second,*,same_address):
             'difference':difference_}
 
 
+def selected_rows(entry,name):
+    """Contiguous packed storage bytes selected by actual semantic peer rows."""
+    field=entry['fields'][name];peer=entry['peer'];meta=field['meta'];axis=1 if name=='core' else 0
+    shape=list(meta['shape']);width=math.prod(shape[axis+1:])*SIZES[meta['dtype']]
+    start=peer['row_start']*width;size=peer['extend']*width;shape[axis]=peer['extend']
+    return {'raw':field['raw'][start:start+size],'meta':{'dtype':meta['dtype'],'shape':shape}}
+
+
+def analyze_packed_rank(data,plan):
+    packets=data['packets'];phase={c['phase']:c for c in plan['cases']};a,b=phase['A'],phase['B']
+    first=packets[a['label'],tuple(a['ranges'][0]),'final']
+    second=packets[a['label'],tuple(a['ranges'][1]),'initial']
+    first_peer,second_peer=first['peer'],second['peer']
+    first_slot=first['record']['extra']['slots'][first_peer['peer']]
+    second_slot=second['record']['extra']['slots'][second_peer['peer']]
+    identity_names=('rid_sha256','origin_input_ids_sha256','origin_tokens','cache_salt_sha256','req_slot')
+    identity_equal=all(first_peer[n]==second_peer[n] for n in identity_names)
+    slot_equal=first_slot==second_slot
+    chains=[]
+    for name in ('state','history'):
+        join=correspondence('split_A:final_first_to_initial_second:'+name,
+            first['fields'][name+'_'+str(first_peer['peer'])],second['fields'][name+'_'+str(second_peer['peer'])],same_address=True)
+        join.update(reference_range=first_peer['range'],candidate_range=second_peer['range'],
+                    reference_invocation=first['record']['invocation'],candidate_invocation=second['record']['invocation'],
+                    reference_peer=first_peer,candidate_peer=second_peer,
+                    reference_gpu_slot=first_slot,candidate_gpu_slot=second_slot,
+                    request_identity_and_slot_equal=identity_equal,gpu_slot_equal=slot_equal)
+        join['required_join_exact'] &= identity_equal and slot_equal
+        chains.append(join)
+    addresses=[]
+    for case in plan['cases']:
+        for range_ in case['ranges']:
+            initial=packets[case['label'],tuple(range_),'initial'];final=packets[case['label'],tuple(range_),'final']
+            for peer in initial['record']['context']['peers']:
+                for name in ('state','history'):
+                    key=name+'_'+str(peer['peer']);left=initial['fields'][key];right=final['fields'][key]
+                    addresses.append({'case':case['label'],'range':range_,'invocation':initial['record']['invocation'],
+                        'peer':peer,'gpu_slot':initial['record']['extra']['slots'][peer['peer']],
+                        'field':name,'address_equal':address_equal(left,right),
+                        'reference_address':left['meta'],'candidate_address':right['meta'],
+                        'update_difference':difference(left,right)})
+    comparisons=[]
+    for stage,names in (('projection',('qkv','beta','forget','input_ids','positions')),('conv_output',('conv_output',)),('core',('core',))):
+        left=[packets[a['label'],tuple(r),stage] for r in a['ranges']];right=packets[b['label'],tuple(b['ranges'][0]),stage]
+        fields={}
+        for name in names:
+            pieces=[selected_rows(entry,name) for entry in left];shape=list(pieces[0]['meta']['shape'])
+            axis=1 if name=='core' else 0;shape[axis]=sum(piece['meta']['shape'][axis] for piece in pieces)
+            assembled={'raw':b''.join(piece['raw'] for piece in pieces),'meta':{'dtype':pieces[0]['meta']['dtype'],'shape':shape}}
+            fields[name]=difference(assembled,selected_rows(right,name))
+        comparisons.append({'reference_phase':'A','candidate_phase':'B','semantic_range':[3072,3869],
+                            'stage':stage,'reference_invocations':[entry['record']['invocation'] for entry in left],
+                            'candidate_invocation':right['record']['invocation'],'fields':fields})
+    endpoints=[]
+    for stage,arange in (('initial',a['ranges'][0]),('final',a['ranges'][-1])):
+        left=packets[a['label'],tuple(arange),stage];right=packets[b['label'],tuple(b['ranges'][0]),stage]
+        endpoints.append({'stage':stage,'semantic_position':3072 if stage=='initial' else 3869,
+            'reference_peer':left['peer'],'candidate_peer':right['peer'],
+            'fields':{name:correspondence('A_B:'+stage+':'+name,
+                left['fields'][name+'_'+str(left['peer']['peer'])],right['fields'][name+'_'+str(right['peer']['peer'])],
+                same_address=False) for name in ('state','history')}})
+    exact=all(j['required_join_exact'] for j in chains) and all(row['address_equal'] for row in addresses)
+    return {'rank':data['rank'],'producer_identity':data['identity'],'source_record':data['source_record'],'summary':data['summary'],
+            'required_state_chain_joins_exact':exact,'state_chain_join_count':len(chains),'state_chain_joins':chains,
+            'all_peer_initial_final_address_checks_and_updates':addresses,
+            'selected_split_versus_whole_semantic_comparisons':comparisons,'selected_state_history_endpoint_comparisons':endpoints,
+            'observed_invocations':[{'invocation':i,'context':v[0],'stream_handle':v[1]} for i,v in sorted(data['invocations'].items())],
+            'packet_chronology':[{'case':k[0],'range':list(k[1]),'stage':k[2],'invocation':v['record']['invocation'],
+                                 'transfer':v['record']['transfer'],'capture_monotonic_ns':v['record']['capture_monotonic_ns'],
+                                 'stream_handle':v['record']['stream_handle'],'extra':v['record']['extra'],
+                                 'fields':{n:f['meta'] for n,f in v['fields'].items()}} for k,v in packets.items()],
+            'actual_gpu_indices':[{'case':k[0],'range':list(k[1]),'invocation':v['record']['invocation'],
+                                  'values':{n:integers(f) for n,f in v['fields'].items()}}
+                                 for k,v in packets.items() if k[2]=='initial_indices'],
+            'scope':'Packed-range collection and captured state/history chain only; cross-path losses are retained, not numerical quality or performance qualification.'}
+
+
 def analyze_rank(data,plan):
+    if plan.get('schema')==PACKED_PLAN:return analyze_packed_rank(data,plan)
     packets=data['packets'];joins=[];comparisons=[];donor_pairs=[]
     for name in DONORS:
         for field in ('state','history'):
@@ -470,7 +743,9 @@ def analyze_rank(data,plan):
 
 
 def assess(root,plan_path,plan_sha,identities_path,identities_sha):
-    root=plain(root);plan=checked_json(plan_path,plan_sha,65536);validate_plan(plan)
+    root=plain(root);plan=checked_json(plan_path,plan_sha,65536)
+    packed=plan.get('schema')==PACKED_PLAN
+    (validate_packed_plan if packed else validate_plan)(plan)
     expected=checked_json(identities_path,identities_sha,65536)
     need(set(expected)=={'schema','ranks'} and expected['schema']=='GLM53_KDA_BOUNDARY_EXPECTED_PRODUCERS_V1'
          and set(expected['ranks'])=={'0','1','2','3'},'INDEPENDENT_EXPECTED_PRODUCER_SCHEMA')
@@ -480,10 +755,31 @@ def assess(root,plan_path,plan_sha,identities_path,identities_sha):
     else:
         need(children=={'rank-'+str(i) for i in range(4)},'FOUR_COMPLETE_RANK_DIRECTORIES')
         directories={i:'rank-'+str(i) for i in range(4)};layout='EXACT_RANK_MAPPED_FETCH'
-    reports=[]
+    reports=[];common_geometry=None
     for index in range(4):
         data=read_rank(root/directories[index],plan,index,expected['ranks'][str(index)])
+        if packed:
+            peer_fields=(PEER_KEYS|{'range','chunk_input_ids_sha256'})-{'req_slot','raw_checkpoint_depth','branching_depth'}
+            geometry={key[:2]:{
+                'logical_tokens':entry['record']['context']['logical_tokens'],
+                'physical_tokens':entry['record']['context']['physical_tokens'],
+                'mode':entry['record']['context']['mode'],
+                'peers':[{name:peer[name] for name in peer_fields} for peer in entry['record']['context']['peers']]}
+                for key,entry in data['packets'].items() if key[2]=='projection'}
+            need(common_geometry is None or geometry==common_geometry,'COMMON_TP_CPU_PACKING_GEOMETRY')
+            common_geometry=geometry
         reports.append(analyze_rank(data,plan))
+    if packed:
+        exact=all(r['required_state_chain_joins_exact'] for r in reports)
+        return {'schema':PACKED_SCHEMA,
+                'status':'COMPLETE_PACKED_RANGE_COLLECTION_AND_EXACT_STATE_CHAIN' if exact else 'INVALID_PACKED_STATE_CHAIN_WITH_DIFFERENCES_RETAINED',
+                'source_sha256':file_sha(__file__),'plan_file_sha256':plan_sha,'plan_canonical_sha256':digest(plan),
+                'independently_supplied_identity_file_sha256':identities_sha,'ranks':reports,'fetched_directory_layout':layout,
+                'collection_complete':True,'required_state_chain_joins_exact':exact,'common_tp_cpu_packing_geometry':True,
+                'model_quality':'UNASSESSED','causal_attribution':'UNASSIGNED','timing':'UNASSESSED',
+                'happens_before':'Recorded immediate consuming-stream hooks; independent GPU event proof UNATTESTED',
+                'parent_ownership_lease_health_terminal':'Requires separate root-owned completion evidence; this reader does not validate it',
+                'native_or_network_or_lease_actions':False}
     exact=all(r['lifecycle_joins_exact'] for r in reports)
     return {'schema':SCHEMA,'status':'COMPLETE_TYPED_COLLECTION_AND_EXACT_REQUIRED_JOINS' if exact else 'INVALID_REQUIRED_LIFECYCLE_JOIN_WITH_DIFFERENCES_RETAINED',
             'source_sha256':file_sha(__file__),'plan_file_sha256':plan_sha,'plan_canonical_sha256':digest(plan),
@@ -512,8 +808,9 @@ def main():
     need(all(vars(args).values()),'ALL_SAVED_INPUT_BINDINGS_REQUIRED')
     result=assess(args.capture,args.plan,args.plan_sha256,args.identities,args.identities_sha256)
     write_fresh(args.out,result,(plain(args.capture),HERE,plain(args.plan),plain(args.identities)))
-    print(json.dumps({'status':result['status'],'collection_complete':True,'required_lifecycle_joins_exact':result['required_lifecycle_joins_exact']}))
-    return int(not result['required_lifecycle_joins_exact'])
+    key='required_state_chain_joins_exact' if result['schema']==PACKED_SCHEMA else 'required_lifecycle_joins_exact'
+    print(json.dumps({'status':result['status'],'collection_complete':True,key:result[key]}))
+    return int(not result[key])
 
 
 if __name__=='__main__':raise SystemExit(main())

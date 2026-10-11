@@ -1,9 +1,11 @@
-"""CPU/source-only generator for a separate h6 layer0 diagnostic patch."""
+"""CPU/source-only generator; legacy h6 or explicit packed-range baseline."""
 import ast
+import argparse
 import difflib
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -38,8 +40,9 @@ class Strip(ast.NodeTransformer):
         return self.generic_visit(node)
 
 
-def sources():
-    original={n:(PACKAGE/n).read_text() for n in PATHS};patched={}
+def sources(package=PACKAGE):
+    package=Path(package)
+    original={n:(package/n).read_text() for n in PATHS};patched={}
     for name,text in original.items():
         tree=ast.parse(text); nodes=tree.body
         before=[n for n in nodes if isinstance(n,ast.ImportFrom) and n.module=='__future__']
@@ -47,13 +50,17 @@ def sources():
         lines=text.splitlines(True); lines.insert(line,'from sglang.srt.managers import glm53_kda_cache_boundary as _glm53_boundary\n')
         text=''.join(lines)
         if name.endswith('forward_batch_info.py'):
-            text=once(text,'    glm53_layer_input_capture: Optional[object] = None\n',
-                      '    glm53_layer_input_capture: Optional[object] = None\n    glm53_kda_cache_boundary: Optional[dict] = None\n')
+            anchor=('    glm53_layer_input_capture: Optional[object] = None\n' if
+                    '    glm53_layer_input_capture: Optional[object] = None\n' in text else
+                    '    mamba_clear_indices: Optional[torch.Tensor] = None\n')
+            text=once(text,anchor,anchor+'    glm53_kda_cache_boundary: Optional[dict] = None\n')
             text=once(text,'        return ret\n\n    def _maybe_init_non_generation_fields',
                       '        if _glm53_boundary.ENABLED:\n            ret.glm53_kda_cache_boundary = _glm53_boundary.prepare(batch, ret, model_runner)\n\n        return ret\n\n    def _maybe_init_non_generation_fields')
         elif name.endswith('glm5_next.py'):
-            text=once(text,"        if _glm53_capture.ENABLED:\n            _glm53_capture.record(self.layer_idx, 'kda_projection_rows'",
-                      "        if _glm53_boundary.ENABLED:\n            _glm53_boundary.projection(self.layer_idx, forward_batch, mixed_qkv, beta, forget_gate, g_proj_states)\n\n        if _glm53_capture.ENABLED:\n            _glm53_capture.record(self.layer_idx, 'kda_projection_rows'")
+            anchor=("        if _glm53_capture.ENABLED:\n            _glm53_capture.record(self.layer_idx, 'kda_projection_rows'" if
+                    "        if _glm53_capture.ENABLED:\n            _glm53_capture.record(self.layer_idx, 'kda_projection_rows'" in text else
+                    '        if not forward_batch.forward_mode.is_decode():\n            forget_gate = forget_gate.unsqueeze(0)')
+            text=once(text,anchor,"        if _glm53_boundary.ENABLED:\n            _glm53_boundary.projection(self.layer_idx, forward_batch, mixed_qkv, beta, forget_gate, g_proj_states)\n\n"+anchor)
         elif name.endswith('kda_backend.py'):
             tree=ast.parse(text);fn=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='forward_extend')
             lines=text.splitlines(True);piece=''.join(lines[fn.lineno-1:fn.end_lineno])
@@ -62,7 +69,7 @@ def sources():
             piece=once(piece,'        q, k, v = qkv.split([layer.q_dim, layer.k_dim, layer.v_dim], dim=-1)',
                        "        if _glm53_boundary.ENABLED:\n            _glm53_boundary.outputs(layer.layer_id, forward_batch, 'conv_output', qkv)\n\n        q, k, v = qkv.split([layer.q_dim, layer.k_dim, layer.v_dim], dim=-1)")
             piece=once(piece,'        if logical_num_tokens < physical_num_tokens:\n            pad',
-                       "        if _glm53_boundary.ENABLED:\n            _glm53_boundary.tracked(layer.layer_id, forward_batch, self.req_to_token_pool)\n            _glm53_boundary.outputs(layer.layer_id, forward_batch, 'core', core_attn_out)\n\n        if logical_num_tokens < physical_num_tokens:\n            pad")
+                       "        if _glm53_boundary.ENABLED:\n            _glm53_boundary.tracked(layer.layer_id, forward_batch, self.req_to_token_pool)\n            _glm53_boundary.outputs(layer.layer_id, forward_batch, 'core', core_attn_out)\n            _glm53_boundary.final(layer.layer_id, forward_batch, self.forward_metadata, self.req_to_token_pool)\n\n        if logical_num_tokens < physical_num_tokens:\n            pad")
             text=''.join(lines[:fn.lineno-1])+piece+'\n'+''.join(lines[fn.end_lineno:])
         elif name.endswith('model_runner.py'):
             text=once(text,'        forward_batch.mamba_clear_indices = None\n',
@@ -77,16 +84,42 @@ def sources():
     return original,patched
 
 
-def generate():
+def generate(package=PACKAGE, packed_plan=None):
+    package=Path(package)
     assert sha(OLD_PLAN.read_bytes())==OLD_PLAN_SHA
-    old=json.loads(OLD_PLAN.read_bytes());original,patched=sources()
+    old=json.loads(OLD_PLAN.read_bytes());original,patched=sources(package)
     context_names=set(old['context_source_sha256'])|set(old['topology_guard_sources_sha256'])|set(old['request_metadata_source_sha256'])
     context_names|={'srt/model_executor/runner/eager_runner.py','srt/model_executor/cuda_graph_buffer_registry.py',
                     'srt/mem_cache/memory_pool.py','srt/layers/attention/mamba/mamba2_metadata.py',
                     'srt/layers/attention/mamba/causal_conv1d.py',
                     'kernels/ops/attention/fla/kda.py','kernels/ops/attention/fla/chunk_delta_h.py'}
     context_names-=set(original)
-    context={n:sha((PACKAGE/n).read_bytes()) for n in sorted(context_names)}
+    context={n:sha((package/n).read_bytes()) for n in sorted(context_names)}
+    diff=''.join(''.join(difflib.unified_diff(original.get(n,'').splitlines(True),t.splitlines(True),
+                 fromfile='a/sglang/'+n if n in original else '/dev/null',tofile='b/sglang/'+n)) for n,t in patched.items())
+    source_contract=dict(source_package=str(package),
+              original_source_sha256={n:sha(t.encode()) for n,t in original.items()},
+              original_source_ast_sha256={n:sha(ast.dump(ast.parse(t),include_attributes=False).encode()) for n,t in original.items()},
+              applied_source_sha256={n:sha(t.encode()) for n,t in patched.items()},context_source_sha256=context,
+              patch_sha256=sha(diff.encode()))
+    if packed_plan is not None:
+        # The caller supplies sealed request/config identities. Never derive a
+        # new request fixture from the unrelated legacy h6 request helper.
+        plan=json.loads(json.dumps(packed_plan))
+        spec=importlib.util.spec_from_file_location('packed_plan_validator',HERE/'producer.py')
+        validator=importlib.util.module_from_spec(spec);spec.loader.exec_module(validator)
+        validator.validate_packed_plan(plan)
+        plan.update(source_contract)
+        projection=3*1024*(6144*2+16*2+2048*2+2*8)
+        state_history=16*128*128*4+3*6144*2
+        payload=projection+3*4*2*state_history+3*1024*(6144+2048)*2
+        assert payload==126861312 and payload+65536<128*1024**2
+        plan['budgets']=dict(fixed_positive_payload_upper_bytes=payload,index_metadata_upper_bytes=65536,
+            total_payload_upper_bytes=payload+65536,required_positive_packets=15,
+            expected_total_blocking_packets=18,max_forward_tokens=1024,max_peers=4,
+            note='Immediate D2H bytes only; allocator peak/stream perturbation unmeasured. Missing ranges have no completion record and must fail the reader.')
+        plan['scope']='Layer0 packed-range operand/state collection only. Selector inference, timing, causality, model quality and whole-prefix equivalence unassessed.'
+        return plan,diff
     cases=[]
     for case in old['cases']:
         case={k:v for k,v in case.items() if k not in ('positions','sample_input_ids')}
@@ -104,10 +137,8 @@ def generate():
     state_history=16*128*128*4+3*6144*2
     payload=projection+(4+4+4+6)*state_history+4*253*(6144+2048)*2
     assert payload==56892864 and payload+65536<64*1024**2
-    diff=''.join(''.join(difflib.unified_diff(original.get(n,'').splitlines(True),t.splitlines(True),
-                 fromfile='a/sglang/'+n if n in original else '/dev/null',tofile='b/sglang/'+n)) for n,t in patched.items())
     plan=dict(schema='GLM53_KDA_CACHE_BOUNDARY_PLAN_V1',capture_root=None,runtime=None,launcher=None,build=None,stage=None,
-              source_package=str(PACKAGE),source_doc=dict(path=str(DOC),sha256=sha(DOC.read_bytes())),
+              source_package=str(package),source_doc=dict(path=str(DOC),sha256=sha(DOC.read_bytes())),
               old_plan=dict(path=str(OLD_PLAN),sha256=OLD_PLAN_SHA),cases=cases,
               semantic_prefix1024_sha256=old['semantic_prefix1024_sha256'],
               suffix_semantic_range=[1024,1277],sealed_output_ids_sha256=old['sealed_output_ids_sha256'],
@@ -127,11 +158,28 @@ def generate():
                                  old_all_layer_capture_must_be_off=True,old_moe_capture_must_be_off=True,
                                  capture_memory_peak_unmeasured=True),
               scope='Layer0 exact operand/state collection only. No causal, model-quality, timing or full-prefix-replay pass.')
+    plan.update(source_contract)
     return plan,diff
 
 
 if __name__=='__main__':
-    value,diff=generate()
-    (HERE/'plan.json').write_text(json.dumps(value,sort_keys=True,indent=2)+'\n')
-    (HERE/'capture.patch').write_text(diff)
-    print(json.dumps(dict(plan_sha256=sha((HERE/'plan.json').read_bytes()),patch_sha256=sha(diff.encode()),budget=value['budgets']),sort_keys=True))
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--package',type=Path);ap.add_argument('--packed-plan',type=Path)
+    ap.add_argument('--out-plan',type=Path);ap.add_argument('--out-patch',type=Path)
+    args=ap.parse_args()
+    emit=args.out_plan is not None or args.out_patch is not None
+    if emit:
+        assert all(v is not None for v in (args.package,args.packed_plan,args.out_plan,args.out_patch)), 'EXPLICIT_PACKED_EMISSION_REQUIRED'
+        assert args.out_plan != args.out_patch
+        for output in (args.out_plan,args.out_patch):
+            assert output.is_absolute() and output.parent.is_dir() and not os.path.lexists(output), 'FRESH_OUTPUT_REQUIRED'
+            assert not any(p.is_symlink() for p in output.parents), 'SYMLINK_OUTPUT_PARENT'
+    value,diff=generate(package=args.package or PACKAGE,
+                        packed_plan=json.loads(args.packed_plan.read_bytes()) if args.packed_plan else None)
+    encoded=json.dumps(value,sort_keys=True,indent=2)+'\n'
+    if emit:
+        with args.out_plan.open('x') as out:out.write(encoded)
+        with args.out_patch.open('x') as out:out.write(diff)
+    print(json.dumps(dict(mode='FRESH_PACKED_ASSETS_EMITTED' if emit else 'READ_ONLY_METADATA',
+          schema=value['schema'],source_package=value['source_package'],plan_sha256=sha(encoded.encode()),
+          patch_sha256=sha(diff.encode()),budget=value['budgets']),sort_keys=True))

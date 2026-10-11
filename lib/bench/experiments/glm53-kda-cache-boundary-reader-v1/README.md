@@ -1,115 +1,65 @@
-# Focused KDA boundary saved reader
+# Saved KDA capture reader
 
-This is a source-only, stdlib reader for the separately reviewed layer-0 producer
-`fa85ab929a257a790610135b147637aba4c7bb38`. It imports no Torch/Triton, loads no
-native library and performs no network, GPU, lease or service operation. The
-default invocation reports `LOCAL_SOURCE_ONLY_UNBOUND`. No actual capture or
-model numerical result is asserted by the CPU receipt.
+Use the [current KDA investigation guide](../glm53-kda-boundary-replay-v2-recipe/README.md)
+for results and collection status. This existing stdlib reader supports both
+historical V1 boundary packets and V2 packed-range packets. It imports no native
+package and performs no network, GPU or service operations. Default invocation
+reports an unbound local source plan.
 
-The producer bytes are pinned to
-`8a8ee1e95c85b89e948a30508b4918e1e4e87382c9b273364ba9a643eccfb91a`;
-the original plan is
-`23355aad7e094c0ba1f770900c1005362ed20392d7c9e82987737fbd205d43e5`.
-A bound plan changes its own file and canonical hashes; the parent supplies that
-actual installed plan rather than asserting the historical plan hash.
-
-```
+```sh
 python3 -B read.py --plan /immutable/bound-plan.json --plan-sha256 PLAN_SHA \
   --capture /completed/local/captures \
   --identities /independent/scheduler-identities.json --identities-sha256 ID_SHA \
   --out /fresh/saved-analysis.json
 ```
 
-There are no transitive reader assets. The independent identity file has exact
-schema `GLM53_KDA_BOUNDARY_EXPECTED_PRODUCERS_V1` and keys `schema`, `ranks`, with
-string rank keys `0`..`3`, each containing exactly positive integer `pid`,
-positive integer Linux process `birth`, and canonical UUID `boot`. Those values
-must come from the parent's independent scheduler queries; the producer header
-cannot supply its own expected identity. Parent before/after equality and
-terminal ownership/EX/restoration evidence remain separate requirements.
+The explicit plan supplies installed producer/source pins and semantic input
+bindings. The identity file must have schema
+`GLM53_KDA_BOUNDARY_EXPECTED_PRODUCERS_V1`, exactly four ranks, and independently
+observed PID/birth/boot for each scheduler. Producer headers cannot supply their
+own expected identities. Parent identity equality, ownership, lease and
+restoration checks remain separate requirements.
 
-The fetched capture root contains exactly four `strix-*` directories (ranks
-3/2/0/1 for hosts 1/2/3/4 respectively), or exactly `rank-0`..`rank-3`. Each
-directory contains `samples.bin`, `samples.jsonl` and the unchanged capture-v4
-fetcher's `fetch.json`. The reader checks the third file's stable-copy, size,
-SHA and source-inode metadata rather than rejecting or discarding it. Producer
-directories themselves contain only the first two files.
+The fetched root contains exactly four host directories or `rank-0` through
+`rank-3`. Each contains `samples.bin`, `samples.jsonl`, and the existing checked
+fetcher's `fetch.json`. The reader verifies stable-copy sizes/hashes, complete
+packet chronology, field extents, addressed storage, finite flags and GPU
+indices. Malformed, missing, duplicate or truncated data refuses analysis.
 
-Each rank must contain exactly source + 42 packets + completion: 27 positive
-packets and 15 actual-index packets, 56,892,864 positive payload bytes, at most
-65,536 index bytes, at most 64 MiB total, and at most 8 MiB per packet. Every
-field extent, original selected-view address/span, hash and finite flag is
-reconciled. Nonfinite observations are retained; they are not discarded or
-converted to a numerical success criterion. Original address metadata is an
-observation supplied by the producer, not an independent pointer attestation.
+| Format | Required observations | Analysis |
+| --- | --- | --- |
+| V1 | 42 packets/rank, seven semantic cases, 56,892,864 positive bytes; track/donor/CoW/initial joins | `GLM53_KDA_CACHE_BOUNDARY_SAVED_ANALYSIS_V1`: 26 required state/history correspondences per rank |
+| V2 | 18 packets/rank, three selected ranges and all packed peers; pre/post state/history, GPU IDs/positions/query starts/slots | `GLM53_KDA_PACKED_RANGE_SAVED_ANALYSIS_V1`: split-state chain, every peer's addressed updates, split/whole operand/output and endpoint differences |
 
-The reader requires all seven semantic cases and all observed forward peers,
-including unmarked peers. It joins complete invocation metadata, semantic
-suffix IDs/positions 1024..1276, actual query row boundaries, pool indices,
-track mask/slot/depth, immutable tracked peer metadata and donor keep slot,
-CoW source/destination and addressed request slots, with transfer chronology.
-It records decoded bounded index values as well as their raw hashes.
+V2 independently checks each peer's RID, origin, phase, salt and permitted
+input-slice digest. The second split's initial state/history are compared with
+the first split's final state/history, including request identity, actual slot,
+address and raw bytes. It retains whole/split losses, nonfinite values and
+signed-zero differences. Numeric differences do not become a model-quality
+PASS. Structural completeness and required chain equality have separate flags
+and their own format-specific status.
 
-Per rank, 26 mandatory state/history correspondences check track→donor,
-donor→CoW source, CoW source→destination and restored→suffix initial. The first,
-second and fourth require matching original selected-view addresses *and* raw
-bytes; CoW copying requires raw-byte equality at the independently joined
-source/destination slots. Equal slot numbers alone qualify nothing. The report
-also preserves all six target pairs at projection/initial/conv/core (24
-comparisons, 60 fields), and all six donor pairs at depth 1024. It reports raw
-bit differences, NaN position/payload/sign, signed zero, finite-pair value
-errors and representable-step distances. It neither proves GPU happens-before
-nor attests cache insertion acceptance or unseen state.
+The packed reader also requires A1→A2→B packet chronology, selected invocation
+ordinals1/2/3, and matching CPU peer order/ranges/row geometry on all four ranks.
+Rank-local pool slots, checkpoint depths, GPU addresses and streams stay separate
+observations; their equality across ranks is not a collection requirement.
 
-Output schema is `GLM53_KDA_CACHE_BOUNDARY_SAVED_ANALYSIS_V1`. Structurally complete
-data with all required byte/address joins produces
-`COMPLETE_TYPED_COLLECTION_AND_EXACT_REQUIRED_JOINS`,
-`collection_complete=true`, `required_lifecycle_joins_exact=true`, exit 0.
-Structurally complete data with a failed required correspondence produces
-`INVALID_REQUIRED_LIFECYCLE_JOIN_WITH_DIFFERENCES_RETAINED`, the same collection
-flag, join flag false, and exit 1. Missing, malformed, mismatched or truncated
-structure refuses analysis. The parent may gate collection on that exact
-schema/status/flags, with its own terminal/identity/health evidence. Neither
-status means model quality, causal attribution or timing passed.
+CPU checks run the actual producer writer with a frozen byte-tensor stand-in
+and feed its packets to the actual reader. They cover complete closure and
+corrupted identity, input, index, address, byte, completion and state-chain
+cases. Synthetic addresses are CPU test evidence.
 
-CPU checks execute the actual pinned producer `Writer` against a frozen CPU-byte
-tensor protocol, then run the actual reader. The numeric addresses and identity
-are synthetic/local CPU evidence; no GPU tensor or live producer is involved.
-Checks cover complete packet closure, independently mismatched birth,
-missing/duplicate completion, invocation and unmarked-peer changes, dishonest
-finite flags, a hash-consistent wrong donor index, same-slot/wrong-address,
-raw NaN state corruption, special values and fresh protected output paths.
-
-```
-python3 -B test-reader.py --producer /path/to/pinned/producer.py
+```sh
+python3 -B test-reader.py --producer /path/to/pinned/v1/producer.py \
+  --packed-producer /path/to/current/producer.py --packed-producer-sha256 SHA
 ```
 
-## Later recurrence replay, explicitly unbound
+The V1 fixture keeps its historical producer pin. The packed fixture requires
+an explicit current producer hash; it does not relax the historical check.
 
-Use the existing reviewed safe-gate component functions after this capture is
-complete and its root packet is authenticated. The smallest first lane uses
-one captured suffix's 253 post-conv QKV rows and captured initial FP32 state
-with actual forget/beta bytes; each Extend, Generic and independent FP64
-reference starts from independent Q/K/V, gate, beta and state clones. In
-particular, V storage may be mutated by the Extend implementation. A separate
-conv lane starts from captured pre-conv QKV and initial BF16 history.
-
-The actual h6 layer-0 backend has local mixed QKV 6144 = Q2048 + K2048 + V2048,
-16 local heads × 128, FP32 state `[1,16,128,128]` with state `[V,K]`, BF16
-history `[1,3,6144]`, and BF16 pre-norm core `[1,253,16,128]`. Its source pin
-for the pre-observer `srt/layers/attention/linear/kda_backend.py` is
-`314aea6fa5b845db41aa91e953fc848c4d7427b3fe749083fba9a3f0a44241e6`;
-the collector plan pins its observer-applied source to
-`79d41bcfc72a64746b330cd76988be7a6d3cfffeb6b0b8731b3bc4164c529dae`.
-The backend dispatches actual `A_log`, `dt_bias`, lower bound and raw-beta mode;
-these trained bytes, convolution weights/bias and their true TP mapping require
-separate checkpoint/source bindings. They are not in this capture and must not
-be invented. Hold kernel bodies and source selectors fixed, preserve full
-per-position output/state errors and repeats without tolerance-based PASS.
-
-The capture contains initial state, checkpoint state/history and suffix core;
-it does not contain the actual model's final suffix recurrent state. A replay
-final-state comparison can therefore compare replay lanes/reference, but cannot
-assert equality with an uncaptured model final state. After saved review, any
-crossed operand/state diagnostic needs predeclared cases and a bounded native
-parent; this reader creates neither a runnable replay nor a quality gate.
+Replay stays in the existing component. Bind trained convolution/gate bytes,
+TP mapping and arithmetic sources separately; clone Q/K/V, state and history
+before each lane because kernels can mutate them. V1 lacks original suffix-final
+state and other packed-peer operands. V2 collects those missing fields for its
+three selected forwards, once an actual capture has completed. Neither reader
+format alone explains a logits difference or qualifies serving performance.
