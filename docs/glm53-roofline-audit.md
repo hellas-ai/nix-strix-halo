@@ -75,8 +75,14 @@ The next matched metadata control has CPU-complete
 [grid OFF](../lib/bench/results/glm53-nsr2-cache-depth-grid-off-nix-build-actual.json)
 and [grid ON](../lib/bench/results/glm53-nsr2-cache-depth-grid-on-nix-build-actual.json)
 packages, both with admission correction and cache-depth collection support.
-These build receipts establish source/installed CPU closure only; model
-qualification remains pending. The existing NSR2 guide owns the procedure.
+Both candidates also completed source staging on all four hosts:
+[OFF](../lib/bench/results/glm53-nsr2-cache-depth-grid-off-runtime-stage-actual.json)
+and [ON](../lib/bench/results/glm53-nsr2-cache-depth-grid-on-runtime-stage-actual.json)
+verified 40/41 pins, unchanged production identities and complete owned cleanup.
+Their sealed 64-file bundles passed preparation and local dry checks:
+[OFF](../lib/bench/results/glm53-nsr2-cache-depth-grid-off-bridge-preparation-actual.json),
+[ON](../lib/bench/results/glm53-nsr2-cache-depth-grid-on-bridge-preparation-actual.json).
+Model qualification remains pending. The existing NSR2 guide owns the procedure.
 
 Consolidation uses these three guides and the existing Nix build, staging and
 bridge entrypoints. Two duplicate adaptive-session scripts have been retired

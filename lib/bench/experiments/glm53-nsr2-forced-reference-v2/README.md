@@ -77,6 +77,10 @@ The planned matched control keeps admission and diagnostic ON in both lanes and 
 | Grid OFF | true | false | true | 39 / 40 |
 | Grid ON | true | true | true | 40 / 41 |
 
+The [OFF](../../results/glm53-nsr2-cache-depth-grid-off-launcher-nix-build-actual.json) and [ON](../../results/glm53-nsr2-cache-depth-grid-on-launcher-nix-build-actual.json) launchers completed their CPU builds and independent source checks. Both [OFF](../../results/glm53-nsr2-cache-depth-grid-off-runtime-stage-actual.json) and [ON](../../results/glm53-nsr2-cache-depth-grid-on-runtime-stage-actual.json) stages verified the full pin set on every host, retained production identities and closed all sixteen owned cleanup pairs. The [OFF](../../results/glm53-nsr2-cache-depth-grid-off-bridge-preparation-actual.json) and [ON](../../results/glm53-nsr2-cache-depth-grid-on-bridge-preparation-actual.json) 64-file bundles passed preparation and local dry checks. Those stage/bundle namespaces are consumed; model run namespaces remain unused.
+
+Typed cache records and forced-record identity sidecars use the same journal query, with trusted PID, boot, timestamps, query start and order. Missing or malformed metadata makes the saved diagnostic invalid. This collection preserves the original numerical records and limits; metadata observations cannot establish state contents or a numerical cause.
+
 ```sh
 nix build --impure --no-link --json --option builders '' --expr '
   let f = builtins.getFlake "/mnt/Home/src/nix-strix-halo-glm53-roofline";
