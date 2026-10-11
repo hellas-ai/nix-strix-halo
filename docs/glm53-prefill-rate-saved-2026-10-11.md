@@ -18,6 +18,12 @@ tok/s. Summed input tokens divided by summed TTFT within each flag group gives
 four arms passed four-rank counter scope, restoration and owned/EX cleanup.
 Second-run rates were 2.07% higher for OFF and 1.52% higher for ON; this
 variation has not been separated from instrumentation or JIT effects.
+Saved rank counters locate the gain in EXTEND: each rank's mean prefill
+model-event span fell about 32.24 seconds (12.2%). Every arm processed 114990
+uncached tokens in 113 eager chunks and 13 graph decode forwards. Decode
+remained about 44.3–44.6 ms per forward; these short runs establish no decode
+gain. Model-event spans include peer waits and host gaps, so they do not measure
+physical DRAM traffic or establish a roofline.
 Numerical compatibility, actual mHC invocation, full OMP, physical roofline and
 promotion remain unqualified. The
 [existing evidence JSON](../lib/bench/results/glm53-prefill-rate-saved-2026-10-11.json)
@@ -25,7 +31,9 @@ includes all four completed root closures and unrounded values. Historical
 configuration differences have not been causally isolated. The first real OMP
 live attempt failed in preflight before any task client, model request or oracle
 execution. Restoration and owned/EX closure passed. The maintained fix and
-component mode now pass 53 CPU controls; a full-task rerun remains pending.
+component mode now pass 57 CPU controls; the original-runtime full-task rerun is
+running. A typed static chunk selector preserves the 1024 default and can bind
+4096 in a fresh copy; 4096 quality and performance remain unqualified.
 The first component GPU script exited successfully, but a padded timing field
 failed our parser. Production and owned/EX cleanup passed. The parser and its
 fixture are corrected, with all 26 helper controls rerun successfully; the

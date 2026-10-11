@@ -67,7 +67,7 @@ class Controls(unittest.TestCase):
              patch.object(M,'STAGE',str(M.G/'runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json')), \
              patch.object(M,'STAGE_SHA','cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f'), \
              patch.object(M,'load',load):
-            for case in ('ok','eos','cached','boolean_cache','count','missing_vector','duplicate_id','nan','unnormalized',
+            for case in ('ok','eos','chunk4096','cached','boolean_cache','count','missing_vector','duplicate_id','nan','unnormalized',
                          'selected_misaligned','top_misaligned','abort','wrong_config','boolean_graph_bucket'):
                 output=Path(temporary)/(case+'.json');posts=[]
                 def transport(request,timeout):
@@ -75,6 +75,7 @@ class Controls(unittest.TestCase):
                     if url.endswith('/server_info'):
                         self.assertEqual(timeout,10);value=copy.deepcopy(info)
                         if case=='wrong_config':value['prefill_decode_interval']=4
+                        if case=='chunk4096':value['chunked_prefill_size']=4096
                         if case=='boolean_graph_bucket':value['cuda_graph_config']['decode']['bs'][0]=True
                     elif url.endswith('/v1/loads?include=core,spec'):
                         self.assertEqual(timeout,5);value={'loads':[dict.fromkeys(M.IDLE_KEYS,0)]}
@@ -109,8 +110,9 @@ class Controls(unittest.TestCase):
                         value={'output_ids':[7],'meta_info':meta}
                     observed.append(url)
                     return io.BytesIO(json.dumps(value).encode())
-                with patch.object(M.urllib.request,'urlopen',transport):
-                    if case in ('ok','eos'):
+                with patch.object(M.urllib.request,'urlopen',transport), \
+                     patch.object(M,'PREFILL_CHUNK',4096 if case=='chunk4096' else None):
+                    if case in ('ok','eos','chunk4096'):
                         with patch.object(M,'LABEL','codex-prefill-native-fresh-'+case):result=M.native_first_output(output)
                         matched_reports.append(result);matched_bodies.append(posts[0])
                         self.assertEqual(json.loads(output.read_bytes()),result)
@@ -119,16 +121,19 @@ class Controls(unittest.TestCase):
                         self.assertEqual(len(result['output_vocab_logprobs'][0]),154880)
                         self.assertIs(result['timing_qualification'],False)
                         self.assertEqual(result['model_quality'],'UNASSESSED')
+                        self.assertEqual(result['server_scope']['chunked_prefill_size'],4096 if case=='chunk4096' else 1024)
                         self.assertFalse(any(k in result for k in ('ttft_s','request_wall_s','input_tok_per_ttft_s')))
                     else:
                         with self.assertRaises((AssertionError,ValueError)):M.native_first_output(output)
                         self.assertFalse(output.exists())
                 self.assertEqual(len(posts),0 if case in ('wrong_config','boolean_graph_bucket') else 1)
-        self.assertEqual(len(locks),14)
-        self.assertEqual(sum(url.endswith('/generate') for url in observed),12)
+        self.assertEqual(len(locks),15)
+        self.assertEqual(sum(url.endswith('/generate') for url in observed),13)
         self.assertEqual(matched_bodies[0],matched_bodies[1])
+        self.assertEqual(matched_bodies[0],matched_bodies[2])
         for field in ('rid_sha256','cache_salt_sha256','request_body_sha256'):
             self.assertEqual(matched_reports[0][field],matched_reports[1][field])
+            self.assertEqual(matched_reports[0][field],matched_reports[2][field])
 
     def test_native_first_output_preaction_refusals(self):
         inputs=M.G/'codex/nsr2-cache-depth-bridge-root/nsr2-cold114990-input-ids-v1.json'
@@ -185,6 +190,20 @@ class Controls(unittest.TestCase):
                 a=copy.deepcopy(after);r=copy.deepcopy(repeat)
                 for packet in (a['strix-3'],r['strix-3']):packet['values'][field]=wrong
                 with self.assertRaises(ValueError):M.first_output_completion(before,a,r,request)
+            with patch.object(M,'PREFILL_CHUNK',4096):
+                selected=dict(request,server_scope={'chunked_prefill_size':4096})
+                a=copy.deepcopy(after);r=copy.deepcopy(repeat)
+                for host in M.HOSTS:
+                    for packet in (a[host],r[host]):packet['values']['sglang:cuda_graph_passes_total|prefill_none']=29
+                completed=M.first_output_completion(before,a,r,selected)
+                self.assertEqual([row['eager_prefill_batches'] for row in completed['ranks']],[29]*4)
+                self.assertIs(completed['timing_qualification'],False)
+                with self.assertRaisesRegex(ValueError,'ONE_ISOLATED_COLD_NATIVE_PREFILL'):
+                    M.first_output_completion(before,after,repeat,selected)
+                for wrong in (None,True,'4096',1024):
+                    invalid=dict(selected,server_scope={'chunked_prefill_size':wrong})
+                    with self.assertRaisesRegex(ValueError,'SAVED_PREFILL_CHUNK_MISMATCH'):
+                        M.first_output_completion(before,a,r,invalid)
             bad=copy.deepcopy(request);bad['output_logprobs'][0]-=1.
             with self.assertRaisesRegex(ValueError,'NATIVE_SAVED_SELECTED_ALIGNMENT'):
                 M.first_output_completion(before,after,repeat,bad)
@@ -451,6 +470,56 @@ class Controls(unittest.TestCase):
         self.assertNotIn('MHC_PREFILL',M.plan()['bindings'])
         self.assertNotIn('optional_mhc_prefill',M.plan())
 
+    def test_static_prefill_chunk_default_plan_and_preaction_refusals(self):
+        self.assertIsNone(M.PREFILL_CHUNK)
+        self.assertEqual(M.effective_prefill_chunk(),1024)
+        default=M.plan()
+        self.assertNotIn('PREFILL_CHUNK',default['bindings'])
+        for chunk in (1024,4096):
+            with patch.object(M,'PREFILL_CHUNK',chunk):
+                value=M.plan()
+                self.assertEqual(value['bindings']['PREFILL_CHUNK'],chunk)
+                self.assertEqual(value['eligibility']['chunk'],chunk)
+                self.assertIn('ceil(N/'+str(chunk)+')',value['observed_scope_predicate']['executed_eager_batches'])
+                self.assertEqual(value['source_pins'],default['source_pins'])
+        with patch.object(M,'sha',side_effect=AssertionError('NO_SOURCE_OR_LOCK_WORK')), \
+             patch.object(M,'load',side_effect=AssertionError('NO_IMPORT_OR_HTTP')):
+            for chunk in (True,False,0,1024.,4096.,'1024','4096',2048):
+                with patch.object(M,'PREFILL_CHUNK',chunk):
+                    for invoke in (lambda:M.plan(),lambda:M.cold_request(HERE/'not-created.json'),
+                                   lambda:M.native_first_output(HERE/'not-created.json')):
+                        with self.assertRaisesRegex(ValueError,'INVALID_PREFILL_CHUNK'):invoke()
+            with patch.object(M,'PREFILL_CHUNK',4096),patch.object(M,'COMPONENT_CHECKS',True):
+                with self.assertRaisesRegex(ValueError,'COMPONENT_CHECKS_FIXED_CHUNK'):M.plan()
+
+    def test_static_prefill_chunk_cold_saved_counter_and_scope(self):
+        before={};after={};repeat={}
+        for host,(rank,_) in M.HOSTS.items():
+            values={f'sglang:prefill_effective_tokens_total|{tag}':0 for tag in ('input','device_hit','host_hit','storage_hit')}
+            before[host]=dict(schema='GLM53_PREFILL_NODE_METRICS_V1',host=host,rank=rank,
+                node_local_exporter=True,captured_epoch_s=1.,values=values)
+            after[host]=copy.deepcopy(before[host]);after[host]['captured_epoch_s']=2.
+            after[host]['values'].update({'sglang:prefill_effective_tokens_total|input':114990,
+                'sglang:forward_execution_seconds_total|extend':2.,
+                'sglang:per_stage_req_latency_seconds_sum|prefill_forward':3.,
+                'sglang:per_stage_req_latency_seconds_count|prefill_forward':1.})
+            repeat[host]=copy.deepcopy(after[host]);repeat[host]['captured_epoch_s']=3.
+        for chunk,count in ((1024,113),(4096,29)):
+            with patch.object(M,'PREFILL_CHUNK',chunk):
+                for host in M.HOSTS:
+                    for packet in (after[host],repeat[host]):packet['values']['sglang:cuda_graph_passes_total|prefill_none']=count
+                request=dict(schema='GLM53_PREFILL_COLD_REQUEST_V1',cached_tokens=0,uncached_tokens=114990,
+                    prompt_tokens=114990,ttft_s=4.,server_scope={'chunked_prefill_size':chunk})
+                result=M.assess(before,after,repeat,request)
+                self.assertEqual([row['eager_prefill_batches'] for row in result['ranks']],[count]*4)
+                for wrong in (None,True,str(chunk),8192):
+                    invalid=dict(request,server_scope={'chunked_prefill_size':wrong})
+                    with self.assertRaisesRegex(ValueError,'SAVED_PREFILL_CHUNK_MISMATCH'):
+                        M.assess(before,after,repeat,invalid)
+                bad=copy.deepcopy(after);r=copy.deepcopy(repeat)
+                for packet in (bad['strix-3'],r['strix-3']):packet['values']['sglang:cuda_graph_passes_total|prefill_none']=count-1
+                with self.assertRaisesRegex(ValueError,'ALL_EAGER_COLD_CHUNKS_REQUIRED'):M.assess(before,bad,r,request)
+
     def test_default_unbound_and_original_messages(self):
         self.assertEqual(M.plan()['bindings'],dict.fromkeys(('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')))
         self.assertIsNone(M.plan()['effective_semantic_nonce'])
@@ -565,6 +634,36 @@ class RealOmpControls(unittest.TestCase):
             if case in ('late_task','no_task'):
                 self.assertEqual(client.n,1);self.assertEqual(result['turns'],[])
 
+
+    def test_static_chunk_real_omp_is_not_a_single_cold_counter_ceiling(self):
+        before={};after={};repeat={}
+        for host,(rank,_) in M.HOSTS.items():
+            base=dict(schema='GLM53_PREFILL_NODE_METRICS_V1',host=host,rank=rank,node_local_exporter=True)
+            before[host]=dict(base,captured_epoch_s=1.,values={'sglang:cuda_graph_passes_total|prefill_none':1.})
+            after[host]=dict(base,captured_epoch_s=2.,values={'sglang:cuda_graph_passes_total|prefill_none':517.})
+            repeat[host]=dict(base,captured_epoch_s=3.,values={'sglang:cuda_graph_passes_total|prefill_none':517.})
+        request=dict(schema='GLM53_REAL_OMP_TASK_RESULT_V1',status='COMPLETE_REAL_OMP_TASK',
+            task_oracle_pass=True,session={},server_scope={'envelope':{'chunked_prefill_size':4096}})
+        with patch.object(M,'REAL_OMP',True),patch.object(M,'PREFILL_CHUNK',4096):
+            result=M.real_omp_completion(before,after,repeat,request)
+            self.assertFalse(result['single_cold_prefill_assessor_applied'])
+            self.assertFalse(result['performance_qualification'])
+            bad=copy.deepcopy(request);bad['server_scope']['envelope']['chunked_prefill_size']=True
+            with self.assertRaisesRegex(ValueError,'SAVED_PREFILL_CHUNK_MISMATCH'):M.real_omp_completion(before,after,repeat,bad)
+        # Execute the real envelope function with only fake HTTP transport.
+        info=dict(tp_size=4,pp_size=1,dp_size=1,enable_metrics=True,enable_metrics_for_all_schedulers=True,
+            enable_cache_report=True,context_length=131072,mem_fraction_static=.75,chunked_prefill_size=4096,
+            max_running_requests=4,prefill_decode_interval=0,enable_mixed_chunk=False,
+            disable_overlap_schedule=False,disable_radix_cache=False,page_size=64,speculative_algorithm=None,
+            max_total_tokens=131072,cuda_graph_config={'prefill':{'backend':'disabled'},'decode':{'backend':'full','bs':[1,2,4]}})
+        def get_json(url,timeout):
+            return info if url.endswith('/server_info') else {'loads':[dict.fromkeys(M.IDLE_KEYS,0)]}
+        with patch.object(M,'PREFILL_CHUNK',4096),patch.object(M,'load',return_value=NS(get_json=get_json)):
+            result=M.real_omp_server_scope({'base_url':'http://CPU-only/v1'})
+            self.assertEqual(result['envelope']['chunked_prefill_size'],4096)
+            info['chunked_prefill_size']=1024
+            with self.assertRaisesRegex(ValueError,'OBSERVED_SERVER_ENVELOPE'):
+                M.real_omp_server_scope({'base_url':'http://CPU-only/v1'})
 
     def test_completion_matches_values_not_snapshot_timestamps(self):
         before={};after={};repeat={}

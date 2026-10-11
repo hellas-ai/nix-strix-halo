@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 BENCH = Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench')
 ASSETS = BENCH / 'experiments/glm53-prefill-measurement-v1'
 MEASURE = ASSETS / 'measure.py'
-MEASURE_SHA = '10c80ab618ceb9e477bab89644468fe164e0041190af52d21f7002ed5c775864'
+MEASURE_SHA = 'cf624bcbb83d510b9529b9da5366f90806acd7844bc97c727aa91ca433baef0b'
 SOURCE_PLAN = ASSETS / 'source-plan.json'
 SOURCE_PLAN_SHA = '31a3f4057427d45214cb976a939cb1b27a11f0081b57016aade109ea7260ed56'
 COMPONENT_GUARDIAN = BENCH / 'experiments/glm53-kda-boundary-replay-owned-v1/remote-guardian.py'
@@ -36,6 +36,7 @@ IDENTITY_SOURCE = BENCH / 'glm53-moe-operand-capture-arm-v2.py'
 IDENTITY_SHA = '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799'
 LABEL = 'codex-prefill-current-nsr2-v3'
 SEMANTIC_NONCE = None  # Original LABEL behavior unless root binds a common nonce.
+PREFILL_CHUNK = None  # Explicit typed1024/4096; None preserves historical effective1024.
 MOE_WMMA = None  # Explicit0/1 only after same-package overlay/stage binding.
 MHC_PREFILL = None  # Explicit0/1 only with MOE_WMMA1 and exact0017 package/stage.
 NATIVE_FIRST_OUTPUT = False  # Explicit one-token native distribution diagnostic.
@@ -105,6 +106,8 @@ def ordinary_source_plan():
 
 
 def ordinary_plan():
+    assert PREFILL_CHUNK is None or (type(PREFILL_CHUNK) is int and PREFILL_CHUNK in (1024,4096)), 'INVALID_PREFILL_CHUNK'
+    assert COLLECTION_PLAN is None or PREFILL_CHUNK in (None,1024), 'ORDINARY_COLLECTION_FIXED_CHUNK'
     assert (COLLECTION_PLAN is None) == (COLLECTION_PLAN_SHA is None), 'ORDINARY_PLAN_ALL_OR_NONE'
     if COLLECTION_PLAN is None:
         return None
@@ -327,9 +330,10 @@ def ordinary_completion(out):
 
 def candidate_env(adaptive):
     assert adaptive == '0'
+    assert PREFILL_CHUNK is None or (type(PREFILL_CHUNK) is int and PREFILL_CHUNK in (1024,4096)), 'INVALID_PREFILL_CHUNK'
     result = dict(GLM_RUNTIME=RUNTIME, GLM_SERVE_BIN=SERVE+'/bin/glm53-serve',
                 GLM_CONTEXT_LENGTH='131072', GLM_MAX_TOTAL_TOKENS='131072',
-                GLM_MEMORY_FRACTION='0.75', GLM_PREFILL_CHUNK='1024',
+                GLM_MEMORY_FRACTION='0.75', GLM_PREFILL_CHUNK=str(1024 if PREFILL_CHUNK is None else PREFILL_CHUNK),
                 GLM_MAX_REQUESTS='4', GLM_RADIX_CACHE='1', GLM_CUDA_GRAPH='1',
                 SGLANG_ENABLE_METRICS_DEVICE_TIMER='1', SPT_NOENV='1',
                 GLM_EXTRA_ARGS='--prefill-decode-interval 0 --cuda-graph-bs-decode 1 2 4 '
@@ -392,11 +396,15 @@ def selected_environment(raw, expected):
         'SGLANG_GLM53_MOE_WMMA_GROUP_M':'8','SGLANG_GLM53_MOE_WMMA_STAGES':'1'}
     wmma_keys = metric_keys|set(tuning)|{'SGLANG_GLM53_MOE_WMMA'}
     mhc_keys = {'SGLANG_GLM53_MHC_PREFILL','SGLANG_GLM53_MHC_TILES'}
-    assert set(expected) in (metric_keys, wmma_keys, wmma_keys|mhc_keys)
-    if set(expected)!=metric_keys:
+    keys=set(expected)
+    if 'GLM_PREFILL_CHUNK' in keys:
+        assert type(expected['GLM_PREFILL_CHUNK']) is str and expected['GLM_PREFILL_CHUNK'] in ('1024','4096'), 'INVALID_PREFILL_CHUNK_READBACK'
+        keys.remove('GLM_PREFILL_CHUNK')
+    assert keys in (metric_keys, wmma_keys, wmma_keys|mhc_keys)
+    if keys!=metric_keys:
         assert expected['SGLANG_GLM53_MOE_WMMA'] in ('0','1')
         assert all(expected[k]==v for k,v in tuning.items())
-    if set(expected)==wmma_keys|mhc_keys:
+    if keys==wmma_keys|mhc_keys:
         assert expected['SGLANG_GLM53_MOE_WMMA'] == '1'
         assert type(expected['SGLANG_GLM53_MHC_PREFILL']) is str and expected['SGLANG_GLM53_MHC_PREFILL'] in ('0','1')
         assert expected['SGLANG_GLM53_MHC_TILES'] == '32,32,64,4'
@@ -428,6 +436,7 @@ def source_plan():
     helper=module('prefill_measurement_source',MEASURE)
     helper.LABEL,helper.SEMANTIC_NONCE,helper.MOE_WMMA=LABEL,SEMANTIC_NONCE,MOE_WMMA
     helper.MHC_PREFILL=MHC_PREFILL
+    helper.PREFILL_CHUNK=PREFILL_CHUNK
     helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
     helper.REAL_OMP=REAL_OMP
     if COMPONENT_CHECKS:
@@ -442,6 +451,7 @@ def binding():
     helper.RUNTIME,helper.SERVE,helper.STAGE,helper.STAGE_SHA,helper.LABEL=RUNTIME,SERVE,STAGE,STAGE_SHA,LABEL
     helper.SEMANTIC_NONCE,helper.MOE_WMMA=SEMANTIC_NONCE,MOE_WMMA
     helper.MHC_PREFILL=MHC_PREFILL
+    helper.PREFILL_CHUNK=PREFILL_CHUNK
     helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
     helper.REAL_OMP=REAL_OMP
     if COMPONENT_CHECKS:
@@ -519,6 +529,8 @@ def bind_helper(destination):
     text=text.replace('SEMANTIC_NONCE = None','SEMANTIC_NONCE = '+repr(SEMANTIC_NONCE))
     assert text.count('MOE_WMMA = None')==1
     text=text.replace('MOE_WMMA = None','MOE_WMMA = '+repr(MOE_WMMA))
+    assert text.count('PREFILL_CHUNK = None')==1
+    text=text.replace('PREFILL_CHUNK = None','PREFILL_CHUNK = '+repr(PREFILL_CHUNK))
     assert text.count('MHC_PREFILL = None')==1
     text=text.replace('MHC_PREFILL = None','MHC_PREFILL = '+repr(MHC_PREFILL))
     assert text.count('REAL_OMP = False')==1
@@ -545,6 +557,8 @@ def identity_code(destination, rank):
         '    with Path(f"/proc/{a[\'MainPID\']}/environ").open(\'rb\') as f: main_environment=f.read(262145)\n'
         '    assert len(main_environment)<=262144 and not any(v.startswith(b"PROMETHEUS_MULTIPROC_DIR=") for v in main_environment.split(b"\\0")), "NO_INHERITED_SHARED_PROMETHEUS_DIRECTORY"\n'+anchor)
     expected={'GLM_RUNTIME':RUNTIME,'SGLANG_ENABLE_METRICS_DEVICE_TIMER':'1','SPT_NOENV':'1'}
+    if PREFILL_CHUNK is not None:
+        expected['GLM_PREFILL_CHUNK']=candidate_env('0')['GLM_PREFILL_CHUNK']
     if MOE_WMMA is not None:
         expected.update({k:v for k,v in candidate_env('0').items() if k.startswith('SGLANG_GLM53_MOE_WMMA')})
     if MHC_PREFILL is not None:

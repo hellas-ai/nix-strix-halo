@@ -336,6 +336,21 @@ owns the summary, unrounded values and all four root closure pins. Actual mHC
 invocation, numerical compatibility, full OMP, physical roofline and promotion
 remain unqualified; the historical 505.67 rate remains an unmatched reference.
 
+Saved four-rank phase counters locate the mHC gain in EXTEND: each rank's mean
+model-event span falls about 32.24 seconds. All arms have 114990 uncached input
+tokens, 113 eager chunks and 13 graph decode forwards. Decode is about
+44.3–44.6 ms per forward, with no gain established. The saved-rate JSON pins the
+phase comparison and root verification. Model-event spans include peer waits
+and host gaps; physical DRAM and actual kernel invocation remain unobserved.
+
+Root may bind `PREFILL_CHUNK=4096` in a fresh source copy. `None` preserves the
+historical effective1024 and default report keys; explicit selection accepts
+only integers1024/4096. The parent seals scheduler environment hashes and the
+helper checks typed server and saved-result readback. Cold/native counts become
+113/29 for 114990 inputs. Ordinary collection remains fixed1024 and real OMP
+cumulative requests use no single-cold ceiling. The selector passed CPU
+controls; 4096 numerical quality and performance remain unqualified.
+
 ## Synthetic mHC component checks
 
 Explicit `COMPONENT_CHECKS=True` uses the same parent and outer with the staged
@@ -351,7 +366,7 @@ The existing removal, exact42/stop, seven integer-zero idle counters and
 four-host restoration remain final checks on success or failure. This mode is
 OFF by default and exclusive with native, real OMP and ordinary-seal requests.
 The [source receipt](../../results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
-consolidates all 53 CPU controls and the successful local component dry run.
+consolidates all 57 CPU controls and the successful local component dry run.
 The first GPU script exited0/PASS, but the parser rejected its fixed-width
 `x 1.0` timing field and stopped the sequence before the other three commands.
 Production restoration, owned cleanup and original EX closure passed. The
@@ -373,7 +388,7 @@ fresh source-bound copy. The default remains the ordinary cold request. This
 mode reuses installed OMP18.4.6 and its Python SDK inside the same owned request
 subtree; it does not add another serving controller. The
 [source and CPU receipt](../../results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
-records all 53 controls passing and the actual independent baseline oracle run that
+records all 57 controls passing and the actual independent baseline oracle run that
 detects the known starting bug across 11 executed cases, with no skips.
 
 The workload contains three fixed prompts over the long code context. The first
@@ -395,8 +410,9 @@ The first live NSR2/y217 attempt failed in preflight because a node metric query
 validated controller-only OMP SDK sources. No task client, model request or live
 oracle executed; production restored and owned/EX cleanup closed. The fixed
 node query retains runtime, source, context and rank checks while local plans
-and real requests validate all client sources. All 53 maintained prefill CPU
-controls pass; a full-task rerun and repeatable end-to-end gain remain pending.
+and real requests validate all client sources. All 57 maintained prefill CPU
+controls pass; the original-runtime full-task rerun is running and repeatable
+end-to-end gain remains pending.
 
 ## Historical entrypoints and preserved evidence
 

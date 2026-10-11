@@ -110,6 +110,52 @@
       "off-2"
     ],
     "performance_promotion": false,
+    "phase_comparison": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-matched-phase-comparison-v1.json",
+      "sha256": "1eb2a7d365bcef97beee30dcd9637781f44e10698c171017a97d45375b33f5c9"
+    },
+    "phase_root_validation": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-static-prefill-chunk-maintained-root-tools-v1.json",
+      "sha256": "311efd2747a210c4ba57680ddf9f336e25fc4f0a97283921a7526bb5400ec98d"
+    },
+    "phase_summary": {
+      "gain_percent": 13.78056952905542,
+      "mean_ttft_reduction_s": 32.20875647908542,
+      "ranks": [
+        {
+          "decode_event_ms_per_forward_on_minus_off": 0.26214144780085036,
+          "extend_event_duration_reduction_percent": 12.203047500501075,
+          "extend_event_rate_gain_percent": 13.899169792448918,
+          "host": "strix-3",
+          "mean_extend_event_reduction_s": 32.24352075195321,
+          "rank": 0
+        },
+        {
+          "decode_event_ms_per_forward_on_minus_off": 0.26791866009052256,
+          "extend_event_duration_reduction_percent": 12.203274357617156,
+          "extend_event_rate_gain_percent": 13.899464095419711,
+          "host": "strix-4",
+          "mean_extend_event_reduction_s": 32.243028350829945,
+          "rank": 1
+        },
+        {
+          "decode_event_ms_per_forward_on_minus_off": 0.2654181260329054,
+          "extend_event_duration_reduction_percent": 12.196043108931676,
+          "extend_event_rate_gain_percent": 13.890083705524091,
+          "host": "strix-2",
+          "mean_extend_event_reduction_s": 32.23383120727539,
+          "rank": 2
+        },
+        {
+          "decode_event_ms_per_forward_on_minus_off": 0.26753924443173105,
+          "extend_event_duration_reduction_percent": 12.205771448290792,
+          "extend_event_rate_gain_percent": 13.902703685244887,
+          "host": "strix-1",
+          "mean_extend_event_reduction_s": 32.23816952514642,
+          "rank": 3
+        }
+      ]
+    },
     "pooled_OFF_input_tok_per_ttft_s": 432.3994964121216,
     "pooled_ON_input_tok_per_ttft_s": 491.9866096584795,
     "pooled_rate_definition": "Sum of input tokens divided by sum of TTFT within each flag group.",
@@ -139,14 +185,14 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "4f7ff2501d8168dbb5bc1ff07f787a23014b099a48fd17022f2bb21b833baca7"
+      "sha256": "36544bc0265f4d1663f0402b25ce202deb4150c26d52718932f54291ec94acd4"
     },
     "status": "COMPLETE_SYNTHETIC_MHC_NUMERICS_RESTORATION_AND_OWNED_EX_CLOSED",
     "synthetic_numerics_qualified": true
   },
   "latest_real_omp_attempt": {
     "failure": "Remote metrics preflight validated controller-only OMP SDK source pins; first required source absent on strix-3.",
-    "maintained_source_repair": "PASS_ALL53_CPU_CONTROLS; LIVE_RERUN_PENDING",
+    "maintained_source_repair": "PASS_ALL57_CPU_CONTROLS; ORIGINAL_V2_LIVE_RUNNING",
     "owned_and_inherited_EX_closed": true,
     "production_restored": true,
     "root_closure": {
@@ -155,7 +201,7 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "4f7ff2501d8168dbb5bc1ff07f787a23014b099a48fd17022f2bb21b833baca7"
+      "sha256": "36544bc0265f4d1663f0402b25ce202deb4150c26d52718932f54291ec94acd4"
     },
     "status": "FAILED_BEFORE_MODEL_REQUEST_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
     "task_oracle_or_model_request_executed": false,
@@ -484,5 +530,25 @@
     "/mnt/Home/src/nix-strix-halo-glm53-roofline/docs/glm53-omp-static-graph-saved-analysis-v1.md": "ee37ecbaf1ef2fa045357ba078fb919e6fc0b3a154deb4e6be9698f2c5cdf4a3",
     "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-adaptive-numeric-prefill-attribution-2026-10-10.json": "5620c1b41829280aea692819ff12264f23c48f6e13bcb6b314096a51efb4abed",
     "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-adaptive-session-off-on-2026-10-10.json": "08dd05f1d2fe8a585f37c8a5015b2696ca146242bb36250a4174d076944372ae"
+  },
+  "static_prefill_chunk_source_qualified": {
+    "cold_batches_114990": [
+      113,
+      29
+    ],
+    "default": null,
+    "default_effective": 1024,
+    "explicit_typed_integers": [
+      1024,
+      4096
+    ],
+    "ordinary_seal_fixed_chunk": 1024,
+    "performance_4096": "UNASSESSED",
+    "quality_4096": "UNASSESSED",
+    "real_OMP_cumulative_counts_not_cold_ceiling": true,
+    "root_actual_tools": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-static-prefill-chunk-maintained-root-tools-v1.json",
+      "sha256": "311efd2747a210c4ba57680ddf9f336e25fc4f0a97283921a7526bb5400ec98d"
+    }
   }
 }

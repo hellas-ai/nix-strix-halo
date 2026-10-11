@@ -36,6 +36,8 @@ LOCK = G/'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
 RUNTIME = SERVE = STAGE = STAGE_SHA = LABEL = None
 # None preserves the original LABEL nonce; root may bind a common prompt nonce.
 SEMANTIC_NONCE = None
+# None retains the historical1024 plan/report; explicit typed1024/4096 is static.
+PREFILL_CHUNK = None
 # Explicit0/1 selects the same reviewed0016 overlay; None keeps plain NSR2.
 MOE_WMMA = None
 # Explicit0/1 requires the same reviewed0016+0017 package with MOE_WMMA1.
@@ -94,10 +96,18 @@ def effective_nonce():
     return LABEL if SEMANTIC_NONCE is None else SEMANTIC_NONCE
 
 
+def effective_prefill_chunk():
+    need(PREFILL_CHUNK is None or (type(PREFILL_CHUNK) is int and PREFILL_CHUNK in (1024,4096)),
+         'INVALID_PREFILL_CHUNK')
+    return 1024 if PREFILL_CHUNK is None else PREFILL_CHUNK
+
+
 def plan(*, source_scope='local_client'):
     need(type(source_scope) is str and source_scope in ('local_client','node_metrics'),
          'SOURCE_QUALIFICATION_SCOPE')
     nonce = effective_nonce()  # Invalid explicit input refuses before source/lock/HTTP work.
+    effective_prefill_chunk()
+    need(not COMPONENT_CHECKS or effective_prefill_chunk()==1024, 'COMPONENT_CHECKS_FIXED_CHUNK')
     need(MOE_WMMA is None or (type(MOE_WMMA) is str and MOE_WMMA in ('0','1')), 'INVALID_MOE_WMMA_FLAG')
     need(MHC_PREFILL is None or (type(MHC_PREFILL) is str and MHC_PREFILL in ('0','1')), 'INVALID_MHC_PREFILL_FLAG')
     need(MHC_PREFILL is None or MOE_WMMA == '1', 'MHC_PREFILL_REQUIRES_MOE_WMMA1')
@@ -121,6 +131,13 @@ def plan(*, source_scope='local_client'):
         value['eligibility'] = dict(value['eligibility'], no_model_flags_changed=False)
         value['optional_moe_wmma'] = dict(value['optional_moe_wmma'],
             scope='Same optional0016+0017 NSR2 package with fixed MOE_WMMA1; mHC OFF/ON source selection only, model numerics and invocation unqualified.')
+    if PREFILL_CHUNK is not None:
+        bindings['PREFILL_CHUNK'] = PREFILL_CHUNK
+        value['eligibility'] = dict(value['eligibility'], chunk=effective_prefill_chunk())
+        if PREFILL_CHUNK != 1024:
+            value['eligibility']['no_model_flags_changed'] = False
+        value['observed_scope_predicate'] = dict(value['observed_scope_predicate'],
+            executed_eager_batches='delta cuda_graph_passes_total mode=prefill_none == ceil(N/'+str(effective_prefill_chunk())+'), prefill_cuda_graph delta0')
     diagnostic = first_output_plan()
     if diagnostic is not None:
         value = dict(value, native_first_output=diagnostic)
@@ -295,7 +312,7 @@ def cold_request(out):
     required = dict(tp_size=4,pp_size=1,dp_size=1,enable_metrics=True,
                     enable_metrics_for_all_schedulers=True,enable_cache_report=True,
                     context_length=131072,mem_fraction_static=.75,
-                    chunked_prefill_size=1024,max_running_requests=4,
+                    chunked_prefill_size=effective_prefill_chunk(),max_running_requests=4,
                     prefill_decode_interval=0,enable_mixed_chunk=False,
                     disable_overlap_schedule=False,disable_radix_cache=False,
                     page_size=64,
@@ -359,6 +376,7 @@ def cold_request(out):
 
 
 def first_output_plan(*, require_bound=False):
+    effective_prefill_chunk()
     need(type(NATIVE_FIRST_OUTPUT) is bool, 'NATIVE_FIRST_OUTPUT_BOOLEAN')
     need((FIRST_OUTPUT_INPUTS is None) == (FIRST_OUTPUT_INPUTS_SHA is None), 'FIRST_OUTPUT_INPUTS_ALL_OR_NONE')
     if not NATIVE_FIRST_OUTPUT:
@@ -376,6 +394,8 @@ def first_output_plan(*, require_bound=False):
             frequency_penalty=0., presence_penalty=0., repetition_penalty=1., ignore_eos=False),
         input_binding_pending=FIRST_OUTPUT_INPUTS is None,
         scope='native cold-prefix first distribution only; no timing or positive-DECODE/C4 qualification')
+    if PREFILL_CHUNK is not None:
+        value['prefill_chunk'] = effective_prefill_chunk()
     if FIRST_OUTPUT_INPUTS is None:
         need(not require_bound, 'FIRST_OUTPUT_INPUTS_UNBOUND')
         return value
@@ -412,7 +432,7 @@ def native_first_output(out):
     required = dict(tp_size=4,pp_size=1,dp_size=1,enable_metrics=True,
                     enable_metrics_for_all_schedulers=True,enable_cache_report=True,
                     context_length=131072,mem_fraction_static=.75,
-                    chunked_prefill_size=1024,max_running_requests=4,
+                    chunked_prefill_size=effective_prefill_chunk(),max_running_requests=4,
                     prefill_decode_interval=0,enable_mixed_chunk=False,
                     disable_overlap_schedule=False,disable_radix_cache=False,
                     page_size=64,speculative_algorithm=None)
@@ -488,6 +508,10 @@ def first_output_completion(before, after, repeat, request):
          request['rid_sha256']==hashlib.sha256((spec['request_identity_base']+'-native-first-output').encode()).hexdigest() and
          request['cache_salt_sha256']==hashlib.sha256((spec['request_identity_base']+'-native-first-output-cache').encode()).hexdigest(),
          'NATIVE_FIRST_OUTPUT_REPORT')
+    if PREFILL_CHUNK is not None:
+        scope = request.get('server_scope')
+        need(type(scope) is dict and type(scope.get('chunked_prefill_size')) is int and
+             scope['chunked_prefill_size']==effective_prefill_chunk(), 'SAVED_PREFILL_CHUNK_MISMATCH')
     checker = load('prefill_saved_native_vector_checker', FIRST_OUTPUT_CHECKER)
     need(type(request['output_ids']) is list and len(request['output_ids'])==1 and
          type(request['output_ids'][0]) is int and 0<=request['output_ids'][0]<VOCAB_SIZE and
@@ -518,12 +542,12 @@ def first_output_completion(before, after, repeat, request):
         need(delta('sglang:per_stage_req_latency_seconds_count|prefill_forward',True)==1 and
              delta('sglang:prefill_effective_tokens_total|input')==FIRST_OUTPUT_COUNT and
              all(delta('sglang:prefill_effective_tokens_total|'+tag)==0 for tag in ('device_hit','host_hit','storage_hit')) and
-             delta('sglang:cuda_graph_passes_total|prefill_none',True)==math.ceil(FIRST_OUTPUT_COUNT/1024),
+             delta('sglang:cuda_graph_passes_total|prefill_none',True)==math.ceil(FIRST_OUTPUT_COUNT/effective_prefill_chunk()),
              'ONE_ISOLATED_COLD_NATIVE_PREFILL')
         for key in ('sglang:num_retracted_requests_total|','sglang:cuda_graph_passes_total|prefill_cuda_graph'):
             need(key not in b or key in a, 'OPTIONAL_COUNTER_DISAPPEARED')
             if key in a:need(delta(key,True)==0, 'NATIVE_PREFILL_SCOPE_CHANGED')
-        rows.append(dict(host=host,rank=rank,uncached_tokens=FIRST_OUTPUT_COUNT,eager_prefill_batches=113))
+        rows.append(dict(host=host,rank=rank,uncached_tokens=FIRST_OUTPUT_COUNT,eager_prefill_batches=math.ceil(FIRST_OUTPUT_COUNT/effective_prefill_chunk())))
     return dict(schema='GLM53_PREFILL_NATIVE_FIRST_OUTPUT_COMPLETION_V1',
         status='FOUR_RANK_COLD_FIRST_DISTRIBUTION_COLLECTION_COMPLETE',ranks=rows,
         diagnostic_kind='native-cold-prefix-first-distribution',
@@ -532,6 +556,11 @@ def first_output_completion(before, after, repeat, request):
 
 
 def assess(before, after, after_repeat, request):
+    effective_prefill_chunk()
+    if PREFILL_CHUNK is not None:
+        scope = request.get('server_scope')
+        need(type(scope) is dict and type(scope.get('chunked_prefill_size')) is int and
+             scope['chunked_prefill_size']==effective_prefill_chunk(), 'SAVED_PREFILL_CHUNK_MISMATCH')
     need(request['schema']=='GLM53_PREFILL_COLD_REQUEST_V1' and request['cached_tokens']==0,
          'EXACT_COLD_REQUEST_REQUIRED')
     need(set(before)==set(HOSTS)==set(after)==set(after_repeat), 'ALL_FOUR_NATIVE_EXPORTERS_REQUIRED')
@@ -571,7 +600,7 @@ def assess(before, after, after_repeat, request):
             need(delta('sglang:num_retracted_requests_total',optional_before=True)==0,
                  'RETRACTION_INVALIDATES_SCOPE')
         batches=delta('sglang:cuda_graph_passes_total','prefill_none',True)
-        need(batches==math.ceil(n/1024), 'ALL_EAGER_COLD_CHUNKS_REQUIRED')
+        need(batches==math.ceil(n/effective_prefill_chunk()), 'ALL_EAGER_COLD_CHUNKS_REQUIRED')
         graph_key='sglang:cuda_graph_passes_total|prefill_cuda_graph'
         if graph_key in a:
             need(delta('sglang:cuda_graph_passes_total','prefill_cuda_graph',True)==0,
@@ -870,7 +899,7 @@ def real_omp_server_scope(profile):
     base=profile['base_url'];info=bench.get_json(base.removesuffix('/v1')+'/server_info',timeout=10)
     required=dict(tp_size=4,pp_size=1,dp_size=1,enable_metrics=True,
         enable_metrics_for_all_schedulers=True,enable_cache_report=True,context_length=131072,
-        mem_fraction_static=.75,chunked_prefill_size=1024,max_running_requests=4,
+        mem_fraction_static=.75,chunked_prefill_size=effective_prefill_chunk(),max_running_requests=4,
         prefill_decode_interval=0,enable_mixed_chunk=False,disable_overlap_schedule=False,
         disable_radix_cache=False,page_size=64,speculative_algorithm=None)
     need(all(k in info and type(info[k]) is type(v) and info[k]==v for k,v in required.items()),
@@ -969,6 +998,12 @@ def real_omp_completion(before,after,repeat,request):
     need(REAL_OMP and request['schema']=='GLM53_REAL_OMP_TASK_RESULT_V1'
          and request['status']=='COMPLETE_REAL_OMP_TASK' and request['task_oracle_pass'] is True,
          'REAL_OMP_COMPLETION')
+    effective_prefill_chunk()
+    if PREFILL_CHUNK is not None:
+        scope = request.get('server_scope')
+        envelope = scope.get('envelope') if type(scope) is dict else None
+        need(type(envelope) is dict and type(envelope.get('chunked_prefill_size')) is int and
+             envelope['chunked_prefill_size']==effective_prefill_chunk(), 'SAVED_PREFILL_CHUNK_MISMATCH')
     # Existing source/identity/idle brackets remain parent gates. Exporter snapshots
     # are retained separately, not misinterpreted by the single-cold-prefill assessor.
     need(set(before)==set(after)==set(repeat)==set(HOSTS),'ALL_FOUR_NATIVE_EXPORTERS_REQUIRED')

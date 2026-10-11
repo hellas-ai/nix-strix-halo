@@ -1,11 +1,11 @@
 {
-  "CPU_case_revalidation": "Helper26 rerun after parser repair; parent24 and guardian3 retained with unchanged bodies and parent helper-pin-only proof.",
+  "CPU_case_revalidation": "All helper29 and parent25 rerun after static selector change; unchanged guardian3 retained.",
   "CPU_cases": {
     "guardian": 3,
-    "helper": 26,
+    "helper": 29,
     "initial_legacy_controls_preserved": 26,
-    "parent": 24,
-    "total": 53
+    "parent": 25,
+    "total": 57
   },
   "SDK_client_or_model_executed": false,
   "baseline_oracle": {
@@ -111,6 +111,10 @@
     "Both failures are retained; final runtime source unchanged during test-only corrections.",
     "Component v1 first GPU command exited0 and printed PASS; parser rejected padded x ratio, stopped remaining three commands; restored production and owned/EX closure passed. Corrected parser fixture and reran helper26."
   ],
+  "previous_CPU53_root_actual_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-prefill-maintained-source-integration-root-tools-v1.json",
+    "sha256": "1db89879072e65b5913be71f084b50fac068d03e4a72f383e81d141c84440f0b"
+  },
   "previous_qualification": {
     "CPU_cases": {
       "helper": 18,
@@ -131,8 +135,8 @@
   },
   "request_budget_seconds": 900,
   "root_actual_tools": {
-    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-prefill-maintained-source-integration-root-tools-v1.json",
-    "sha256": "1db89879072e65b5913be71f084b50fac068d03e4a72f383e81d141c84440f0b"
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-static-prefill-chunk-maintained-root-tools-v1.json",
+    "sha256": "311efd2747a210c4ba57680ddf9f336e25fc4f0a97283921a7526bb5400ec98d"
   },
   "runtime_source_independent_review": {
     "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-maintained-source-independent-review-v3.json",
@@ -143,14 +147,34 @@
   "source_sha256": {
     "lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/remote-guardian.py": "3c9776a1553cbebac7d4fbed15ecfc17401e3967afd918f4664b9990fb9730f9",
     "lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/test-adapter.py": "f7db83dca61419c123367aef980436824964e5b5f8850a13c6568b1901ac00dd",
-    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "b0a5d43b4ba8387ea167dbeba5dfb816d896a210df191d2fb25354bbf81f0d96",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "43bb41bf542a33fad621e908742482d610f47a9b02d2e7a7d0a53862ed91906e",
     "lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py": "706c49e240696fc7cbd8f691da1b51121813fd04d5fab67d9e9d4e36be48de7a",
-    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "3880b2c0ff18c2e8e3988ba4b90a8130dc016f213b53e04d2614abaefd1685f5",
-    "lib/bench/experiments/glm53-prefill-measurement-v1/measure.py": "10c80ab618ceb9e477bab89644468fe164e0041190af52d21f7002ed5c775864",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "495e13ba31978008a2089116897a5adfddfd6b6385b2712f51a98923875c9764",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/measure.py": "cf624bcbb83d510b9529b9da5366f90806acd7844bc97c727aa91ca433baef0b",
     "lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json": "31a3f4057427d45214cb976a939cb1b27a11f0081b57016aade109ea7260ed56",
-    "lib/bench/experiments/glm53-prefill-measurement-v1/test.py": "39d41253ac484d6dff3d78cf5e92512c197671c8b5f93b6d36c6bbe703be5d68"
+    "lib/bench/experiments/glm53-prefill-measurement-v1/test.py": "fcd426c05f89ec9dac13d156245c1027780b46270a16014e2e04187299395334"
   },
-  "status": "PASS_ALL53_MAINTAINED_PREFILL_SOURCE_CPU_CONTROLS_AND_COMPONENT_LOCAL_DRY",
+  "static_prefill_chunk": {
+    "cold_batches_114990": [
+      113,
+      29
+    ],
+    "default": null,
+    "default_effective": 1024,
+    "explicit_typed_integers": [
+      1024,
+      4096
+    ],
+    "ordinary_seal_fixed_chunk": 1024,
+    "performance_4096": "UNASSESSED",
+    "quality_4096": "UNASSESSED",
+    "real_OMP_cumulative_counts_not_cold_ceiling": true,
+    "root_actual_tools": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-static-prefill-chunk-maintained-root-tools-v1.json",
+      "sha256": "311efd2747a210c4ba57680ddf9f336e25fc4f0a97283921a7526bb5400ec98d"
+    }
+  },
+  "status": "PASS_ALL57_CPU_CONTROLS_SYNTHETIC_MHC_GPU_COMPLETE_STATIC4096_UNQUALIFIED",
   "subagent_read_only_scope": "Requested, child tool inventory and behavior remain unattested.",
   "supervisor_source_changed": true,
   "task_scope": "Three fixed completed and settled prompts; one completed task subagent before second prompt; independent before-fail/after-pass11-case oracle and one allowed changed file.",

@@ -37,10 +37,34 @@ ORIGINAL_PARENT=G/'codex/omp-static-graph-fixture-v2/parent-arm.py'
 ORIGINAL_OUTER=G/'codex/omp-static-graph-supervisor-v2.py'
 
 
+# Only exact static-chunk deltas specialize to the pinned prior default AST.
+# Unknown edits are refused; execute/Owned/finally/supervisor are never projected.
+CHUNK_BASE_COMMIT = 'f330ae2fc57aa606434d6239302204e97b0d1164'
+CHUNK_BASE_FILES = {'lib/bench/experiments/glm53-prefill-measurement-v1/measure.py': '10c80ab618ceb9e477bab89644468fe164e0041190af52d21f7002ed5c775864', 'lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py': 'b0a5d43b4ba8387ea167dbeba5dfb816d896a210df191d2fb25354bbf81f0d96'}
+CHUNK_DEFAULT_AST = {('helper', 'plan'): ('95f24c5f08fff56d58b98bdae0dc1b52160d9653bb33434a8581ee27c997177c', '2d66ff110a87f08546ea5a60c6146213812dcae379674d13d00137bb759be8b9'), ('helper', 'cold_request'): ('28fe93d4d092852aa1c6f021d0b5b4f0eb96aabd676261a97f77b14dcd95fbef', '48592c5b7c1fd35699f4b3494aafe43fc7c11f6be0a67b651845aed34e93793e'), ('helper', 'first_output_plan'): ('8243740484c58381941dd51c78ea6bdda6d8cb1fd177f64f69a7cf222a98f87e', '4b8f2ac9d2bd97de629f74ca17f0aec22ddf2d965c4a37cbe60792d853dc937b'), ('helper', 'native_first_output'): ('25c67a0245549e67be50a40439fc8e8b42837888d06373d41706ee588e4304c9', '86fa24b10940dd354ff7445d918bc53f3096d322c813351d02a6096550b7407f'), ('helper', 'first_output_completion'): ('dbcf216a3697343ebda150280fe22dca892415fe126efc5760b0070852335b24', '81747f32d592f007e90ae073dbed619b78360ac25512aa760f1cf48a69198e0b'), ('helper', 'assess'): ('5b6243b2ed3b963ab9b5b64a9774c4a58f2dc0d9e226396a9f0e77dda5718c84', '271142ae280b528614653de33764560830b770b89ee9d811399e0d03866e348d'), ('helper', 'real_omp_server_scope'): ('16ed2749cfb571425c7742414ee7212bea61a46fabe3726c6c737a1f2c423067', '5c7395946472063efb1baf0cfe4d042da63bc57439214491198ef5887060038a'), ('helper', 'real_omp_completion'): ('9871e0676ea555eac00570d79863dc23900e81ba05d7c629b74ab70e0b87f1c5', '916bdbc58100413f7cb22a14662a333a98a440ce59916996ce96dc731b933a46'), ('parent', 'ordinary_plan'): ('a6a6717de13f43a60b133a10b6731c9a4624908cf672221a2cef27726a18dab2', '904e90418d77277331549d7a8b030b020b3c3da1ff89a48d02823aa76ece4b49'), ('parent', 'candidate_env'): ('353339c54d5163c4527c32e1e4e26a69a427e0c1df03015c0f4acd86f29d7d54', '6ca412bf0664a86099acbab931737248888dcb3a52e3f0342faea79f51a78556'), ('parent', 'selected_environment'): ('f3a35419c8dcb8160733c62c813f66691938425dccc53a27d1418ea652e1b91f', 'f8e20da4080bd4e953e832aeb70804fe4348ed621fa31501f25ddf7baaa54d63'), ('parent', 'source_plan'): ('c8d587e48f79cff3986bc31b63273bccbd17f903ef229eaa036c27e73b772d2a', '66072ececbb53c940704828de6c0b81244216e2550387050b73150a2b648bc3a'), ('parent', 'binding'): ('b05f196bced1f33bda3ef234065109e299a477146977292870ec44571565e51c', 'afcea2a65964dc9b4e216fbb66ba05514e69cc7548ec6163e8520af9faeba08b'), ('parent', 'bind_helper'): ('769047d45340fed95339f8f2be3629eba0b7afb59cb691d61d5f3ee37ebe9dd1', '3042616b815bf42ca4954b9447afd120fdc032e8fadeab67a23b6228aa10de85'), ('parent', 'identity_code'): ('5ac6e3d59ddd21e67cccca2c9ba7e0f45cb06e974bd9579c399c85035fd805cb', 'bd867885bc9b8c49e4f12999f506b0b6636ec4545c77b6257f6e9132d69113e1')}
+
+
+def project_prefill_chunk(node):
+    if not isinstance(node,ast.FunctionDef):return copy.deepcopy(node)
+    matches=[(key,pins) for key,pins in CHUNK_DEFAULT_AST.items() if key[1]==node.name]
+    if not matches:return copy.deepcopy(node)
+    assert len(matches)==1
+    (tag,_),(old,new)=matches[0]
+    pin=hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest()
+    if pin==old:return copy.deepcopy(node)
+    assert pin==new,'UNREVIEWED_PREFILL_CHUNK_AST_DELTA'
+    relative=next(p for p in CHUNK_BASE_FILES if p.endswith('/'+('measure.py' if tag=='helper' else 'parent.py')))
+    raw=subprocess.check_output(['git','show',CHUNK_BASE_COMMIT+':'+relative],cwd=HERE)
+    assert hashlib.sha256(raw).hexdigest()==CHUNK_BASE_FILES[relative],'PREFILL_CHUNK_BASE_SOURCE_PIN'
+    original=next(n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name==node.name)
+    assert hashlib.sha256(ast.dump(original,include_attributes=False).encode()).hexdigest()==old
+    return original
+
+
 def function(path,name):
     matches=[n for n in ast.walk(ast.parse(path.read_bytes())) if isinstance(n,ast.FunctionDef) and n.name==name]
     assert len(matches)==1
-    return matches[0]
+    return project_prefill_chunk(matches[0]) if path.resolve() in ((HERE/'parent.py').resolve(),P.MEASURE.resolve()) else matches[0]
 
 
 def same(a,b):
@@ -197,7 +221,7 @@ def project_real_omp(node):
                 assert not value.orelse and not value.finalbody
                 return self.statements(value.body)
             return self.generic_visit(value)
-    return Select().visit(project_components(node))
+    return Select().visit(project_components(project_prefill_chunk(node)))
 
 
 PRE_OMP_SOURCES = {
@@ -559,6 +583,57 @@ Path(sys.argv[3]).write_text(json.dumps(v))
                     invalid_nonce_refused_before_source_lock_or_HTTP=True,
                     model_or_performance_evidence=False)
             finally:os.close(fd)
+
+    def test_static_chunk_copy_scheduler_readback_and_default_environment(self):
+        with tempfile.TemporaryDirectory(prefix='tmp') as temporary:
+            root=Path(temporary)
+            with patch.object(P,'RUNTIME','/CPU-source-only'),patch.object(P,'SERVE','/CPU-serve-only'):
+                default=P.candidate_env('0')
+                self.assertEqual(default['GLM_PREFILL_CHUNK'],'1024')
+                for chunk in (None,1024,4096):
+                    with patch.object(P,'PREFILL_CHUNK',chunk):
+                        environment=P.candidate_env('0')
+                        self.assertEqual(environment,dict(default,GLM_PREFILL_CHUNK=str(1024 if chunk is None else chunk)))
+                        copied=P.bind_helper(root/('helper-'+str(chunk)+'.py'))
+                        self.assertEqual(copied.PREFILL_CHUNK,chunk)
+                        self.assertEqual(copied.effective_prefill_chunk(),1024 if chunk is None else chunk)
+                        value=P.source_plan()
+                        self.assertEqual('PREFILL_CHUNK' in value['bindings'],chunk is not None)
+                        invocation=ast.parse(P.identity_code(root/'not-executed.json',0)).body[-1].value
+                        expected=ast.literal_eval(invocation.args[-1])
+                        self.assertEqual('GLM_PREFILL_CHUNK' in expected,chunk is not None)
+                        raw=b'\0'.join(k.encode()+b'='+v.encode() for k,v in expected.items())+b'\0PROMETHEUS_MULTIPROC_DIR='+temporary.encode()+b'\0'
+                        stat=root.stat();fixed=NS(st_mode=stat.st_mode,st_uid=1000,st_dev=stat.st_dev,st_ino=stat.st_ino)
+                        with patch.object(Path,'stat',return_value=fixed):
+                            receipt=P.selected_environment(raw,expected)
+                            if chunk is not None:
+                                self.assertEqual(receipt['GLM_PREFILL_CHUNK']['value_sha256'],hashlib.sha256(str(chunk).encode()).hexdigest())
+                                bad=raw.replace(b'GLM_PREFILL_CHUNK='+str(chunk).encode()+b'\0',b'GLM_PREFILL_CHUNK=2048\0')
+                                with self.assertRaisesRegex(AssertionError,'FIXED_METRIC_ENVIRONMENT'):P.selected_environment(bad,expected)
+                        # Actual copied request CLI uses its sealed header, no new CLI state.
+                        argv=P.measurement_argv(root,root)
+                        selected=[];stdout=io.StringIO()
+                        with patch.object(copied,'cold_request',side_effect=lambda out:selected.append(copied.effective_prefill_chunk()) or {}), \
+                             patch.object(sys,'argv',argv[2:]),contextlib.redirect_stdout(stdout):
+                            copied.main()
+                        self.assertEqual(selected,[1024 if chunk is None else chunk])
+                for chunk in (True,False,1024.,4096.,'1024','4096',2048):
+                    with patch.object(P,'PREFILL_CHUNK',chunk):
+                        with self.assertRaisesRegex(AssertionError,'INVALID_PREFILL_CHUNK'):P.candidate_env('0')
+                with patch.object(P,'PREFILL_CHUNK',4096),patch.object(P,'COLLECTION_PLAN','/not-opened.json'), \
+                     patch.object(P,'COLLECTION_PLAN_SHA','0'*64),patch.object(P,'sha',side_effect=AssertionError('NO_FILE_READ')):
+                    with self.assertRaisesRegex(AssertionError,'ORDINARY_COLLECTION_FIXED_CHUNK'):P.ordinary_plan()
+                self.assertEqual(P.ordinary_source_plan()['envelope']['chunk'],1024)
+        # A default normalization cannot mask a new cleanup/lifetime edit.
+        raw=ast.parse((HERE/'parent.py').read_bytes())
+        candidate=next(n for n in raw.body if isinstance(n,ast.FunctionDef) and n.name=='candidate_env')
+        wrong=copy.deepcopy(candidate);wrong.body.append(ast.parse('raise RuntimeError("UNREVIEWED")').body[0])
+        with self.assertRaisesRegex(AssertionError,'UNREVIEWED_PREFILL_CHUNK_AST_DELTA'):project_prefill_chunk(wrong)
+        execute=next(n for n in raw.body if isinstance(n,ast.FunctionDef) and n.name=='execute')
+        altered=copy.deepcopy(execute)
+        final=next(n for n in altered.body if isinstance(n,ast.Try)).finalbody
+        final.append(ast.parse('raise RuntimeError("CLEANUP_CHANGED")').body[0])
+        self.assertFalse(same(project_prefill_chunk(execute),project_prefill_chunk(altered)))
 
     def test_nonce_parent_binding_copy_and_unchanged_cold_body(self):
         helper=load('prefill_nonce_companion',P.MEASURE)

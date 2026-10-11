@@ -98,7 +98,7 @@ full multi-turn OMP or timing. Neither candidate is qualified for promotion.
 The existing prefill parent now also supports a real three-turn OMP coding task
 requiring one completed subagent and an independent public before/after oracle.
 [Source and CPU checks](../lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
-pass all 53 maintained prefill controls; the CPU baseline oracle executed 11
+pass all 57 maintained prefill controls; the CPU baseline oracle executed 11
 cases and detected the known starting bug. The first live NSR2/y217 attempt failed in preflight before
 task client/model/oracle execution, then restored production and closed owned/EX
 cleanup. Node metrics now retain runtime checks while controller plans validate
@@ -110,6 +110,14 @@ validated rows, followed by production restoration and owned/EX closure.
 Trained-model quality, full-task performance and end-to-end improvement remain
 pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns the workload contract and qualification limits.
+
+The saved mHC phase comparison locates the gain in whole-model EXTEND spans:
+about 32.24 seconds less per rank, with 113 eager chunks and 13 graph decode
+forwards in every arm. Decode remained about 44.3–44.6 ms per forward. These
+spans include peer waits and host gaps; neither physical DRAM bandwidth nor
+actual kernel invocation is established. The maintained parent can now bind a
+typed static 4096 chunk while retaining the 1024 default. Its CPU controls pass;
+4096 numerical quality and performance remain unqualified.
 
 The [KDA replay guide](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md)
 owns the captured model difference and completed whole/split controls. All16
