@@ -1,0 +1,67 @@
+{
+  "actual_CPU_tests": {
+    "actual_chunk": "25504a",
+    "actual_exit": 0,
+    "command": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13 -B lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/test-recipe.py",
+    "groups": 2,
+    "reported_seconds": 0.019
+  },
+  "actual_default_cli": {
+    "actual_chunk": "847277",
+    "actual_exit": 0,
+    "source_only": true
+  },
+  "actual_manifest_sha256": null,
+  "actual_parent_sha256": null,
+  "actual_plan_sha256": null,
+  "actual_preparation_session": null,
+  "all_other_function_AST_preserved": true,
+  "bounds_unchanged": {
+    "SSH": 660,
+    "fetch": 180,
+    "guardian": 630,
+    "native": 600,
+    "outer_parent": 2100
+  },
+  "corrected_component_sha256": "f3ff5a07dcf650a9d2a7766cbebc564bce784b9c7808bc2ac41ff44a8b949835",
+  "frozen_failed_v1_unchanged": true,
+  "model_quality": "UNASSESSED",
+  "no_fixture_copy_or_prepare": true,
+  "no_native_import_or_execution": true,
+  "no_network_fleet_or_lease_actions": true,
+  "numerical_pass": false,
+  "old_12080_session_site_identified": true,
+  "only_source_supervisor_deltas": [
+    "FIXTURE",
+    "MANIFEST_SHA",
+    "PARENT_SHA",
+    "PLAN_SHA",
+    "LABEL",
+    "ROOT_PREPARATION",
+    "ROOT_PREPARATION_SHA",
+    "actual fresh preparation-session literal"
+  ],
+  "prepare_dynamic_component_hashes_confirmed": true,
+  "reused_supervisor": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-boundary-replay-supervisor-root-v1.py",
+    "sha256": "24efdeceb8adbd8883917a39946de78e33df6f7cb1671c55ae80b298fc37d2a6"
+  },
+  "schema": "GLM53_KDA_BOUNDARY_REPLAY_V2_RECIPE_SOURCE_CPU_V1",
+  "source_component_plan_sha256": "bb232c96eb497203ebb92bee8b772d702011408b26ea320becc8c055a29bd5fe",
+  "source_files": {
+    "lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md": "78ee2635152bfdcbdae37fb3dadb9106166f74996c3e8f80b5067f185bb4b39e",
+    "lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/recipe.py": "ecd2161107b3f9d511f5137d649ac0d9d63d28ca527443584f9c0833c00671c3",
+    "lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/test-recipe.py": "5434f3e2398a71ba1e5cf930611277432a4d6f49637d680643fb75ac3584381d"
+  },
+  "status": "SOURCE_CPU_RECIPE_PASS_ACTUAL_PREPARATION_UNBOUND",
+  "supervisor_314_interpreter_preserved": true,
+  "targeted_API_evidence": {
+    "actual_chunk": "fe05e8",
+    "actual_exit": 0,
+    "groups": 2,
+    "path": "lib/bench/results/glm53-kda-boundary-replay-conv-api-fix-source-cpu-v1.json",
+    "sha256": "def607fbf7acf4d96beeb7446bcceb859e70a441ca29e55ea57eca680b8f047a"
+  },
+  "unchanged_binding_source_proposal_sha256": "f55269c3353f761f527615143eb1c38485be955b9b12b82abfdde3e3dc7e792a",
+  "unchanged_prepare_sha256": "706b8e39c57b2c2f599855f37d0946cbdcd97824161799ba30a96eb831cbebe3"
+}
