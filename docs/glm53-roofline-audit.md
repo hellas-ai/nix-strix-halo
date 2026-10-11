@@ -152,8 +152,12 @@ aborted child and no edits. V5 repairs the suppressed RPC budget notifications,
 increases the child limit to600 seconds and retains callback error codes.
 The installed-client smoke run completed a child and matched all six main
 budget notifications to responses without listener/protocol errors. All62
-measurement/parent CPU checks pass; the complete V5 task is running.
-REAL requests reserve4096 output tokens with session1500/request1560 seconds;
+measurement/parent CPU checks passed for V5. Its child completed after424
+seconds, but the fixed4096 output reservation refused the next main requests
+as context grew. No files changed; the11-case oracle retained one failure and
+one error. V6 fits output1..4096 to exact server-tokenized remaining context,
+keeps the131072 limit, and validates returned output against the applied cap.
+REAL requests allow up to4096 output tokens with session1500/request1560 seconds;
 each experiment cleans up its processes and leaves services as-is.
 
 The second original-runtime OMP attempt reached its first response, then hit

@@ -636,15 +636,18 @@ class RealOmpControls(unittest.TestCase):
                 usage={'input':20,'output':1,'cacheRead':0,'cacheWrite':0,'totalTokens':21}
                 if self.case=='boundary_uncached':usage.update(input=126848,totalTokens=126849)
                 if self.case=='boundary_cached':usage.update(cacheRead=126772,cacheWrite=56,totalTokens=126849)
-                if self.case=='cached_overflow':usage.update(cacheRead=126773,cacheWrite=56,totalTokens=126850)
+                if self.case=='cached_overflow':usage.update(cacheRead=130932,cacheWrite=56,totalTokens=131009)
+                if self.case in ('fitted_output','fitted_output_overflow'):usage.update(input=130944,totalTokens=130945)
+                if self.case=='fitted_output_overflow':usage.update(output=64,totalTokens=131008)
                 if self.case=='output_overflow':usage.update(output=4097,totalTokens=4117)
                 if self.case=='length_no_tools':usage.update(input=119206,output=1024,totalTokens=120230)
                 full=usage['input']+usage['cacheRead']+usage['cacheWrite']
                 if self.case=='wrong_budget_count':full+=1
-                reserved=((full+63)//64)*64+4096+64
+                cap=min(4096,131072-((full+63)//64)*64-64-1)
+                reserved=((full+63)//64)*64+cap+64
                 row=dict(schema='GLM53_REAL_OMP_REQUEST_BUDGET_V1',status='VALIDATED_PRE_DISPATCH',
                     agent_kind='main',exact_input_tokens=full,input_ids_sha256='a'*64,
-                    original_fitted_cap=1024,applied_cap=4096,page_reserved_tokens=reserved,
+                    original_fitted_cap=1024,applied_cap=cap,page_reserved_tokens=reserved,
                     headroom_tokens=131072-reserved,tokenizer_max_model_len=262144,context_limit=131072)
                 if self.case=='budget_refused':
                     row=dict(schema='GLM53_REAL_OMP_REQUEST_BUDGET_V1',status='REFUSED',agent_kind='main',
@@ -655,7 +658,7 @@ class RealOmpControls(unittest.TestCase):
                 self.listeners['result'](NS(id=i,agent_invoked=True,status='error' if self.case=='prompt_error' else 'completed',error=None))
                 return i
         profile=dict(maximum_session_seconds=1500,max_tool_calls=96,turns=3,provider='glm53-local',model='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1',max_output_tokens=4096,context_limit=131072)
-        successes=('ok','boundary_uncached','boundary_cached')
+        successes=('ok','boundary_uncached','boundary_cached','fitted_output')
         limit_errors={'available_context_bool':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
                       'available_max_float':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
                       'state_context_float':'REAL_OMP_MODEL_LIMIT_READBACK',
@@ -664,6 +667,7 @@ class RealOmpControls(unittest.TestCase):
                       'state_compaction_false_alias':'REAL_OMP_COMPACTION_READBACK',
                       'cached_overflow':'REAL_OMP_OBSERVED_CONTEXT_BOUND',
                       'output_overflow':'REAL_OMP_OBSERVED_OUTPUT_BOUND',
+                      'fitted_output_overflow':'REAL_OMP_OBSERVED_OUTPUT_BOUND',
                       'length_no_tools':'REAL_OMP_FIRST_TURN_TASK_REQUIRED',
                       'missing_budget':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
                       'wrong_budget_count':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
@@ -692,6 +696,9 @@ class RealOmpControls(unittest.TestCase):
             if case=='length_no_tools':
                 self.assertEqual(result['main_messages'][0]['page_reserved_tokens'],123392)
                 self.assertEqual(result['main_messages'][0]['headroom_tokens'],7680)
+            if case=='fitted_output':
+                self.assertTrue(all(m['applied_output_cap']==63 and m['page_reserved_tokens']==131071
+                    and m['headroom_tokens']==1 for m in result['main_messages']))
             self.assertEqual(result['configured_output_budget'],4096)
             self.assertEqual(result['context_guard_scope'],
                              'TOKENIZE_PRE_DISPATCH_AND_MAIN_USAGE_JOIN; FREE_POOL_AND_CHILD_COMPLETENESS_UNATTESTED')
@@ -765,7 +772,7 @@ const payload={model:'glm-5.3-flash',messages:[{role:'user',content:'CPU_PRIVATE
 const model={provider:'glm53-local',id:'glm-5.3-flash',api:'openai-completions',
   baseUrl:'http://192.168.23.25:31041/v1',contextWindow:131072,maxTokens:4096};
 let tested=0;
-for(const name of ['ok','metadata_minus1','at_boundary','over_boundary','bad_count','bad_token',
+for(const name of ['ok','metadata_minus1','at_boundary','over_boundary','last_page','no_output_room','bad_count','bad_token',
                   'bad_metadata','http400','transport_error','oversize','kwargs_null','media',
                   'session','session_id','nested_reasoning','competing_cap','n2','wrong_model','invalid_fitted','not_low']){
   let callback,aborted=false,calls=0;const notifications=[];
@@ -791,7 +798,8 @@ for(const name of ['ok','metadata_minus1','at_boundary','over_boundary','bad_cou
     if(name==='transport_error')throw new Error('CPU_PRIVATE');
     if(name==='http400')return new Response('CPU_PRIVATE',{status:400});
     if(name==='oversize')return new Response('x'.repeat(2097153));
-    const count=name==='at_boundary'?126848:name==='over_boundary'?126849:119206;
+    const count=name==='at_boundary'?126848:name==='over_boundary'?126849:
+      name==='last_page'?130944:name==='no_output_room'?130945:119206;
     const value={tokens:Array(count).fill(3),count,max_model_len:name==='metadata_minus1'?-1:262144};
     if(name==='bad_count')value.count++;
     if(name==='bad_token')value.tokens[0]=154880;
@@ -801,16 +809,17 @@ for(const name of ['ok','metadata_minus1','at_boundary','over_boundary','bad_cou
   const ctx={model:m,agent:{kind:'main'},abort:()=>{aborted=true;},
     ui:{notify:message=>{assert.ok(message.startsWith('GLM53_REAL_OMP_BUDGET '));
       assert.ok(!message.includes('CPU_PRIVATE'));notifications.push(JSON.parse(message.slice(22)));}}};
-  const success=['ok','metadata_minus1','at_boundary'].includes(name);
+  const success=['ok','metadata_minus1','at_boundary','over_boundary','last_page'].includes(name);
   let replacement;
   try{replacement=await callback({payload:p},ctx);assert.ok(success);}
   catch(error){assert.ok(!success);assert.ok(aborted);assert.ok(!String(error).includes('CPU_PRIVATE'));}
   assert.equal(JSON.stringify(p),original);
   if(success){
-    assert.ok(!aborted);const expected=structuredClone(p);expected.max_tokens=4096;
+    const cap=name==='over_boundary'?4095:name==='last_page'?63:4096;
+    assert.ok(!aborted);const expected=structuredClone(p);expected.max_tokens=cap;
     assert.deepEqual(replacement,expected);assert.equal(replacement.stream,true);
     assert.equal(notifications[0].status,'VALIDATED_PRE_DISPATCH');
-    assert.equal(notifications[0].applied_cap,4096);assert.equal(notifications[0].original_fitted_cap,1024);
+    assert.equal(notifications[0].applied_cap,cap);assert.equal(notifications[0].original_fitted_cap,1024);
     assert.ok(notifications[0].page_reserved_tokens<131072);
     assert.match(notifications[0].input_ids_sha256,/^[0-9a-f]{64}$/);
   }else assert.equal(notifications[0].status,'REFUSED');
@@ -826,7 +835,7 @@ console.log(JSON.stringify({status:'PASS_ACTUAL_HOOK_FAKE_TRANSPORT_ONLY',cases:
                 result=subprocess.run([node,'--input-type=module','-e',javascript,str(source)],
                     stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=False)
             self.assertEqual(result.returncode,0,result.stderr.decode())
-            self.assertEqual(json.loads(result.stdout),dict(status='PASS_ACTUAL_HOOK_FAKE_TRANSPORT_ONLY',cases=20))
+            self.assertEqual(json.loads(result.stdout),dict(status='PASS_ACTUAL_HOOK_FAKE_TRANSPORT_ONLY',cases=22))
 
     def test_static_chunk_real_omp_is_not_a_single_cold_counter_ceiling(self):
         before={};after={};repeat={}

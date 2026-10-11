@@ -224,7 +224,7 @@
       "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/code115k.txt",
       "sha256": "ce26cd0ab0d95b7f56f86b272a3bb80f5262f39c925c827e4271e9f7e309b5e4"
     },
-    "context_headroom_scope": "Exact pre-dispatch tokenize count plus4096+64 headway/page64; main returned input+cacheRead+cacheWrite must join; free-pool and child completeness unattested",
+    "context_headroom_scope": "Exact pre-dispatch tokenize count plus fitted1..4096 output+64 headway/page64, strictly below131072; main returned input+cacheRead+cacheWrite and output cap must join; free-pool and child completeness unattested",
     "context_limit": 131072,
     "disabled_providers": [
       "abliteration",
@@ -379,12 +379,12 @@
     "python": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
     "repository": "/mnt/Home/src/nix-strix-halo-glm53-roofline",
     "request_budget_hook": {
-      "budget": "ceil(exact_input_count/64)*64+4096+64 <131072",
+      "budget": "cap=min(4096,131072-ceil(exact_input_count/64)*64-64-1); cap>=1; ceil(exact_input_count/64)*64+cap+64 <131072",
       "context_limit_authority": "strict profile and observed server_info131072; tokenizer max_model_len metadata only",
       "endpoint": "http://192.168.23.25:31041/v1/tokenize",
       "response_max_bytes": 2097152,
-      "scope": "supported trusted SDK before_provider_request; final text-only payload copied with query streamfalse; only generation max_tokens4096 replaced; synchronous abort on refusal",
-      "sha256": "b82f4c9b02762e28ebd0eb923975ee03b8d044aa8c031d5ce8a0925337e8b124",
+      "scope": "supported trusted SDK before_provider_request; final text-only payload copied with query streamfalse; only generation max_tokens replaced with exact fitted cap1..4096; synchronous abort on refusal",
+      "sha256": "41f00c34bff28fde949a34066d96a06870b548df3f32e811f189719bc76e0c6e",
       "timeout_seconds": 10
     },
     "sdk_root": "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/python/omp-rpc/src",

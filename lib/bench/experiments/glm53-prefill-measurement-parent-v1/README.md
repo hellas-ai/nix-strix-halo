@@ -9,8 +9,9 @@ cleanup still determine whether a measurement is valid.
 
 The immediate deliverable is one complete original-runtime three-turn OMP
 coding task with its child and passing independent 11-case oracle. The REAL
-mode now reserves 4096 output tokens per provider request using the supported
-SDK hook and final-wire SGLang tokenization, with a 1500-second session and
+mode allows up to 4096 output tokens per provider request using the supported
+SDK hook and final-wire SGLang tokenization. The hook fits the cap to the
+remaining pages with64 tokens of headway, with a 1500-second session and
 1560-second request allowance. Child600 and outer4200 remain hard limits;
 ordinary/native requests retain 900 seconds and the prefill chunk remains1024.
 The larger output allowance is distinct from a 4096-token prefill chunk.
@@ -32,8 +33,12 @@ message collector, masking callback errors. V5 enables RPC notifications,
 allows the child 600 seconds, and preserves callback error codes and child
 timestamps. The installed-client smoke run recorded six validated main
 requests, one completed child and zero listener/protocol errors. All 62
-measurement/parent CPU checks pass. V5 is running; complete task and matched
-canonical-package MoE OFF/ON results remain pending.
+measurement/parent CPU checks passed for V5. Its child completed in424 seconds,
+but the main request was refused when the fixed4096 allowance no longer fit.
+No files changed and the oracle retained its initial failure and error. V6
+fits the output cap to exact remaining context, retains the131072 limit and
+unchanged task, and joins returned usage to the applied cap. Complete task and
+matched canonical-package MoE OFF/ON results remain pending.
 
 The latest original-runtime self-repeat does not reproduce the saved original
 at the unchanged .002/.0005 limits. Across all154880 output logprobs, original
@@ -456,8 +461,11 @@ main client's provider/API/base URL readback. Session usage already includes
 task results and must not be added twice.
 
 Client configuration and environment are isolated, with one local model and
-fallback disabled. REAL reserves4096 output tokens per provider request using
-the source-pinned final-wire tokenization hook; it does not select chunk4096.
+fallback disabled. REAL allows up to4096 output tokens per provider request
+using the source-pinned final-wire tokenization hook. The exact cap is
+`min(4096,131072-ceil(input/64)*64-64-1)` and requests with no output room are
+refused. The post-response check joins input and output to that admission
+receipt. This does not select chunk4096.
 The request bound is1560 seconds, session1500, child600 and outer4200.
 Ordinary/native requests remain 900 seconds. Completion means the current coding oracle passed;
 it does not qualify the original sampling distribution or hardware roofline.

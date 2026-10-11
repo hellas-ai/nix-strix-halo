@@ -713,16 +713,21 @@ export default function (pi) {
           !value.tokens.every(t => Number.isSafeInteger(t) && t >= 0 && t < 154880) ||
           !Number.isSafeInteger(value.max_model_len)) throw new Error(reason);
       reason = 'REAL_OMP_BUDGET_CONTEXT';
-      const reserve = Math.ceil(value.count/64)*64 + 4096 + 64;
-      if (!(reserve < 131072)) throw new Error(reason);
+      // Exact server tokenization replaces the SDK's local estimate. Keep
+      // the full allowance when it fits, then fit output to the remaining
+      // pages without changing the prompt or enabling compaction.
+      const inputPages = Math.ceil(value.count/64)*64;
+      const cap = Math.min(4096, 131072 - inputPages - 64 - 1);
+      if (cap < 1) throw new Error(reason);
+      const reserve = inputPages + cap + 64;
       const inputHash = createHash('sha256').update(JSON.stringify(value.tokens)).digest('hex');
       ctx.ui.notify('GLM53_REAL_OMP_BUDGET ' + JSON.stringify({
         schema:'GLM53_REAL_OMP_REQUEST_BUDGET_V1',status:'VALIDATED_PRE_DISPATCH',agent_kind:kind,
         exact_input_tokens:value.count,input_ids_sha256:inputHash,original_fitted_cap:fitted,
-        applied_cap:4096,page_reserved_tokens:reserve,headroom_tokens:131072-reserve,
+        applied_cap:cap,page_reserved_tokens:reserve,headroom_tokens:131072-reserve,
         tokenizer_max_model_len:value.max_model_len,context_limit:131072
       }),'info');
-      return { ...p, max_tokens:4096 }; // No other generation field changes.
+      return { ...p, max_tokens:cap }; // No other generation field changes.
     } catch (_) {
       try { ctx.ui.notify('GLM53_REAL_OMP_BUDGET ' + JSON.stringify({
         schema:'GLM53_REAL_OMP_REQUEST_BUDGET_V1',status:'REFUSED',agent_kind:kind,
@@ -942,17 +947,21 @@ def omp_session(client, profile, prompts):
             # OpenAI Usage.input excludes cacheRead/cacheWrite. This is a
             # post-response observation, not a next-prompt admission proof.
             full_input=fields['input']+fields['cacheRead']+fields['cacheWrite']
-            page_reserved=((full_input+63)//64)*64+profile['max_output_tokens']+64
-            need(page_reserved<profile['context_limit'], 'REAL_OMP_OBSERVED_CONTEXT_BOUND')
+            input_pages=((full_input+63)//64)*64
+            need(input_pages+1+64<profile['context_limit'], 'REAL_OMP_OBSERVED_CONTEXT_BOUND')
             need(fields['output']<=profile['max_output_tokens'], 'REAL_OMP_OBSERVED_OUTPUT_BOUND')
             main=[row for row in budgets if row['status']=='VALIDATED_PRE_DISPATCH' and row['agent_kind']=='main']
             need(len(main)>len(messages) and main[len(messages)]['exact_input_tokens']==full_input,
                  'REAL_OMP_REQUEST_USAGE_INPUT_JOIN')
+            budget=main[len(messages)]
+            need(fields['output']<=budget['applied_cap'], 'REAL_OMP_OBSERVED_OUTPUT_BOUND')
+            page_reserved=input_pages+budget['applied_cap']+64
             need(value.get('stopReason') in ('stop','length','toolUse','error','aborted'),'REAL_OMP_STOP_REASON')
             need(all(v is None or (type(v) in (int,float) and math.isfinite(v) and v>=0)
                  for v in (value.get('duration'),value.get('ttft'))),'REAL_OMP_MESSAGE_TIME_DOMAIN')
             messages.append(dict(usage=fields,stop_reason=value.get('stopReason'),
                 observed_full_input_tokens=full_input,page_reserved_tokens=page_reserved,
+                applied_output_cap=budget['applied_cap'],
                 headroom_tokens=profile['context_limit']-page_reserved,
                 duration_ms=value.get('duration'),ttft_ms=value.get('ttft')))
     def notification(event):
@@ -999,8 +1008,10 @@ def omp_session(client, profile, prompts):
                     'REAL_OMP_BUDGET_NOTIFICATION')
                 need(all(type(row[k]) is int for k in ('exact_input_tokens','applied_cap','page_reserved_tokens',
                      'headroom_tokens','tokenizer_max_model_len','context_limit')) and
-                     row['exact_input_tokens']>0 and row['applied_cap']==4096 and row['context_limit']==131072 and
-                     row['page_reserved_tokens']==((row['exact_input_tokens']+63)//64)*64+4096+64 and
+                     row['exact_input_tokens']>0 and
+                     row['applied_cap']==min(4096,131072-((row['exact_input_tokens']+63)//64)*64-64-1) and
+                     1<=row['applied_cap']<=4096 and row['context_limit']==131072 and
+                     row['page_reserved_tokens']==((row['exact_input_tokens']+63)//64)*64+row['applied_cap']+64 and
                      row['page_reserved_tokens']<131072 and row['headroom_tokens']==131072-row['page_reserved_tokens'] and
                      type(row['input_ids_sha256']) is str and re.fullmatch('[0-9a-f]{64}',row['input_ids_sha256']),
                      'REAL_OMP_BUDGET_NOTIFICATION')
