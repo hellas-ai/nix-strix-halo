@@ -54,22 +54,26 @@ baseline, four boots and drop-ins were restored; an independent health check
 confirmed exact `42` with a stop finish and all seven idle counters at zero.
 All original owned cleanup certificates passed and 25 recorded local leaders
 were absent after exit. The candidate is not qualified for promotion. The
-independent saved diagnosis will distinguish first-output EXTEND differences
-from positive-position DECODE differences.
+independent [saved diagnosis](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/results/admission-bridge-saved-diagnostics.json)
+reproduces the assessment exactly. C1 forced A/B is bit-exact; every large C4
+A/B difference already begins at position0 EXTEND. Peer order and raw prefill
+batch widths differ despite identical reported cache-hit counts. Full-vector
+A/B raw TV reaches .244226. These observations narrow the onset to prefill;
+they do not identify a state or arithmetic cause.
 
 The next source correction addresses a separately reproduced NSR2 checkpoint
 metadata defect: an off-grid prefix can donate state at depth1600 under a
 depth1024 cache key. Its rebase passes the actual-method CPU controls and
 independent review; its occurrence in the saved model run is unproven. It is
-being packaged as an explicit option in the existing builder. Kernel
+now packaged as an explicit option in the existing builder. Kernel
 arithmetic, production selection and numerical thresholds remain unchanged.
 
 Consolidation uses these three guides and the existing Nix build, staging and
 bridge entrypoints. Two duplicate adaptive-session scripts have been retired
 after their active test was redirected to the exact preserved source; frozen
-receipts and imported historical sources remain available. The fresh candidate
-launcher removes 22 flags with no consumers in its pinned source, with their
-former values recorded in the bundle. Fabric QoS remains enabled.
+receipts and imported historical sources remain available. Preparation removes
+22 launch flags with no consumers in the candidate's pinned source, recording
+their former values in the bundle. Fabric QoS remains enabled.
 
 Adaptive prefill failed its numerical gate. BN1 lost performance; BN2 gains
 were shape-dependent and did not establish an OMP improvement. These results

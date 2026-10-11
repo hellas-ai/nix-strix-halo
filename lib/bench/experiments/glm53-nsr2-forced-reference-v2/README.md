@@ -50,7 +50,7 @@ The numerical sequence is ordinary NORMAL generation without custom keys, sealin
 
 Root session 19914 terminated exit 1, chunk `f95bef`, with original status `FAIL_NORMAL_FORCED_BRIDGE` and `restored: true`. All six traces completed. Each rank has exactly 688 forced/656 DECODE positions, and every A/B C4 score group has 119 real batch-4 DECODE records. The admission fix therefore passes this measured coverage gate.
 
-The native assessment retains these failures; independent saved recomputation is pending:
+The [independent saved diagnosis](results/admission-bridge-saved-diagnostics.json) rehashed all 222 closure files, 81 sealed run files and 63 bundle pins, then reproduced the existing assessment and coverage exactly. These numerical failures remain:
 
 | Corpus and comparison | Maximum absolute logprob delta | Mean NLL delta |
 | --- | ---: | ---: |
@@ -60,6 +60,8 @@ The native assessment retains these failures; independent saved recomputation is
 | Full NORMAL–A | .097331524 | +.007325832 |
 | Full NORMAL–B | 1.046336234 | −.088525921 |
 | Full A–B | 1.046554923 | −.095851753 |
+
+C1 forced A/B is bit-exact in both corpora. Every large C4 A/B difference already begins at position0 EXTEND. Full-vector A/B raw TV reaches .244225738 and top-p TV .252953932 across the twelve diagnostic points. Recorded first-EXTEND peer order and raw batch widths differ between A/B; reported cached-token counts are identical at 3072 or 4096 for every case. The journal does not record every chunk, token-row geometry or state contents. One NORMAL→A→B sequence cannot isolate an order effect or distinguish shape-dependent arithmetic from state corruption. The per-case losses and these limits remain in the saved receipt.
 
 The [root closure](../../results/glm53-nsr2-admission-normal-forced-bridge-actual.json) seals 222 files, verifies sixteen inner and eight outer owner/cleanup counterparts, and finds all 25 recorded original local leaders absent. Original restoration and the separate final health check pass: same boots, benign drop-ins and restored service identities, exact `42` followed by stop, and seven integer-zero idle counters. The original EX was observed in the kernel while live and absent after exit; the legacy outer does not persist a complete descendant-birth ledger. `outer_qualified: true` means the completed control and restoration are valid. Numerical qualification remains false.
 
@@ -81,6 +83,8 @@ nix build --impure --no-link --option builders '' --expr '
 ```
 
 Existing [launcher.nix](../glm53-nsr2-diagnostic-launcher-v1/launcher.nix) accepts `sourcePlan`; its [stage wrapper](../glm53-nsr2-diagnostic-launcher-v1/stage.py) accepts `--plan/--label`, and the existing [bridge preparer](../glm53-nsr2-self-control-prepare-v1/prepare.py) accepts `--stage-plan/--bundle-name`. These entrypoints produced the current bindings without another controller. Their lifecycle bodies remain unchanged. The admission fix retains NSR2's original tracking metadata; it does not include the later absolute-grid correction used by the isolated h6 KDA replay. This completed bridge establishes admission coverage and failed agreement under its measured geometry; it cannot isolate initial-state production or Extend arithmetic.
+
+The same builder now accepts `checkpointGridFix ? false`, independently of `admissionFix`. Its [NSR2-context rebase](0039-nsr2-absolute-checkpoint-grid.patch) carries the existing 0039 correction without requiring absent 0020 adaptive-prefill code. Only GLM checkpoint selection changes: a packed continuation must name an absolute cache boundary. The source controls reproduce a depth1600 state under a depth1024 key on the old method and correct that mismatch; short boundary crossings are tracked, and non-GLM behavior is preserved. Checkpoint-only and combined temporary source overlays passed their actual rewritten-wrapper CPU gates, with 18 insertion, six boundary and two refusal controls each and GPU initialization forbidden. The [saved CPU receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-checkpoint-builder-cpu-v1.json) records source construction and Nix option evaluation, not a Nix package build or model result. This correction was absent from the completed admission control. Its trigger in that model run remains unobserved.
 
 This sealed control explicitly uses `196608/.83/chunk1024/cadence1`, graph buckets 1/2/3/4 and overlap enabled. Its [supported-environment CPU check](../glm53-nsr2-self-control-prepare-v1/results/supported-env-cpu.json) parsed all 3729 pinned Python sources and exercised dynamic environment-field and scheduler backend-key selection. The fresh derivative removes the fixed unsupported flags and records their former values in its manifest. It remains a matched diagnostic configuration requiring model qualification before any production-default update.
 
