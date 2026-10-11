@@ -612,7 +612,9 @@ class RealOmpControls(unittest.TestCase):
                 if self.case=='state_max_1024' and scope=='state':value.max_tokens=1024
                 return value
             def get_available_models(self):return [self.model('available')]
-            def get_state(self):return NS(model=self.model('state'),is_settled=self.case!='unsettled',is_streaming=False,is_compacting=False,has_pending_async_work=False,queued_message_count=0)
+            def get_state(self):return NS(model=self.model('state'),is_settled=self.case!='unsettled',is_streaming=False,is_compacting=False,has_pending_async_work=False,queued_message_count=0,
+                auto_compaction_enabled=True if self.case=='state_compaction_enabled' else
+                    (0 if self.case=='state_compaction_false_alias' else False))
             def wait_for_idle(self,timeout):assert timeout>0
             def wait_for_settled(self,timeout):assert timeout>0
             def get_session_stats(self):return NS(tokens=NS(input=40,output=5,cache_read=10,cache_write=0,total=55))
@@ -654,6 +656,8 @@ class RealOmpControls(unittest.TestCase):
                       'available_max_float':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
                       'state_context_float':'REAL_OMP_MODEL_LIMIT_READBACK',
                       'state_max_1024':'REAL_OMP_MODEL_LIMIT_READBACK',
+                      'state_compaction_enabled':'REAL_OMP_COMPACTION_READBACK',
+                      'state_compaction_false_alias':'REAL_OMP_COMPACTION_READBACK',
                       'cached_overflow':'REAL_OMP_OBSERVED_CONTEXT_BOUND',
                       'output_overflow':'REAL_OMP_OBSERVED_OUTPUT_BOUND',
                       'length_no_tools':'REAL_OMP_FIRST_TURN_TASK_REQUIRED',
@@ -698,13 +702,26 @@ class RealOmpControls(unittest.TestCase):
             env,receipt=M.omp_configuration(profile,root)
             models=json.loads((root/'agent/models.yml').read_bytes())
             model=models['providers'][profile['provider']]['models'][0]
+            self.assertEqual(list(models['providers']),[profile['provider']])
             self.assertEqual((model['contextWindow'],model['maxTokens']),(131072,4096))
             self.assertEqual(model['compat']['maxTokensField'],'max_tokens')
             config=json.loads((root/'agent/config.yml').read_bytes())
-            self.assertEqual((config['task.maxConcurrency'],config['task.maxRecursionDepth'],
-                              config['task.maxRuntimeMs']),(1,1,180000))
+            self.assertFalse(any('.' in key for key in config))
+            self.assertEqual(config['modelRoles'],{key:profile['provider']+'/'+profile['model']
+                for key in ('default','task','smol','slow','advisor')})
+            self.assertEqual(config['enabledModels'],[profile['provider']+'/'+profile['model']])
+            self.assertEqual(config['disabledProviders'],profile['disabled_providers'])
+            self.assertEqual(config['task'],{'maxConcurrency':1,'maxRecursionDepth':1,
+                'maxRuntimeMs':180000,'enableLsp':False,'prewalk':False,'agentModelOverrides':{}})
             self.assertEqual((config['temperature'],config['topP']),(1.,.95))
-            self.assertFalse(config['retry.enabled']);self.assertFalse(config['compaction.enabled'])
+            self.assertEqual(config['providers'],{'cacheWarming':'off'})
+            self.assertEqual(config['retry'],{'enabled':False,'modelFallback':False,'fallbackChains':{}})
+            self.assertEqual(config['compaction'],{'enabled':False})
+            self.assertEqual(config['marketplace'],{'autoUpdate':'off'})
+            self.assertEqual(config['telemetry'],{'otlpExportEnabled':False})
+            self.assertEqual(config['startup'],{'checkUpdate':False})
+            self.assertEqual(config['power'],{'sleepPrevention':'off'})
+            self.assertEqual(config['mcp'],{'enableProjectConfig':False})
             self.assertTrue(receipt['closed_environment'])
             self.assertEqual((root/'agent/request-budget.mjs').read_text(),M.REAL_OMP_BUDGET_HOOK)
             self.assertEqual(receipt['budget_hook_sha256'],profile['request_budget_hook']['sha256'])

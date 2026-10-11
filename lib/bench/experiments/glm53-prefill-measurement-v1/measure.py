@@ -796,12 +796,13 @@ def omp_configuration(profile, root):
     selected=profile['provider']+'/'+profile['model']
     config={'modelRoles':{k:selected for k in ('default','task','smol','slow','advisor')},
         'enabledModels':[selected],'disabledProviders':profile['disabled_providers'],
-        'temperature':1.,'topP':.95,'providers.cacheWarming':'off','retry.enabled':False,
-        'retry.modelFallback':False,'retry.fallbackChains':{},'compaction.enabled':False,
-        'marketplace.autoUpdate':'off','telemetry.otlpExportEnabled':False,
-        'startup.checkUpdate':False,'power.sleepPrevention':'off','mcp.enableProjectConfig':False,
-        'task.maxConcurrency':1,'task.maxRecursionDepth':1,'task.maxRuntimeMs':180000,
-        'task.enableLsp':False,'task.prewalk':False,'task.agentModelOverrides':{}}
+        'temperature':1.,'topP':.95,'providers':{'cacheWarming':'off'},
+        'retry':{'enabled':False,'modelFallback':False,'fallbackChains':{}},
+        'compaction':{'enabled':False},'marketplace':{'autoUpdate':'off'},
+        'telemetry':{'otlpExportEnabled':False},'startup':{'checkUpdate':False},
+        'power':{'sleepPrevention':'off'},'mcp':{'enableProjectConfig':False},
+        'task':{'maxConcurrency':1,'maxRecursionDepth':1,'maxRuntimeMs':180000,
+                'enableLsp':False,'prewalk':False,'agentModelOverrides':{}}}
     models={'providers':{profile['provider']:{'baseUrl':profile['base_url'],
         'api':'openai-completions','auth':'none','models':[{
             'id':profile['model'],'name':'GLM5.3Flash local fixed task',
@@ -978,6 +979,7 @@ def omp_session(client, profile, prompts):
             need(type(model.context_window) is int and model.context_window==profile['context_limit']
                  and type(model.max_tokens) is int and model.max_tokens==profile['max_output_tokens'],
                  'REAL_OMP_MODEL_LIMIT_READBACK')
+            need(state.auto_compaction_enabled is False,'REAL_OMP_COMPACTION_READBACK')
             current.update(start=time.monotonic(),first_text=None)
             request_id=client.prompt(prompt);client.wait_for_idle(timeout=remaining())
             client.wait_for_settled(timeout=remaining())
