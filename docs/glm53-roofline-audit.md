@@ -69,8 +69,8 @@ The separately reproduced checkpoint defect and its
 [CPU-qualified correction](../lib/bench/results/glm53-nsr2-checkpoint-grid-nix-build-actual.json)
 remain valid source evidence, but are not model-qualified by this pair.
 
-Saved cache-operation ranges show whole-versus-split prefill, including a
-797-token suffix processed as 797 versus 256+541. Admission and scheduler
+Saved cache-operation ranges show a suffix of 797 tokens with one span of 797
+versus two spans of 256 and 541. Admission and scheduler
 source explain how such splits can arise; the logs do not retain every
 executed peer, token M, convolution operand or KDA state. The next causal
 comparison should reuse the existing focused collector and replay on those

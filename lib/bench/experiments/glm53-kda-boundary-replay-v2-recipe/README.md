@@ -6,7 +6,8 @@ KDA replay guide. The completed supervisor remains
 `G/codex/kda-boundary-replay-supervisor-root-v2.py`, where
 `G=/mnt/Home/src/nixos-config/artifacts/glm53-campaign`. The v1 run failed a
 frontend assertion; its partial data and restoration receipt remain historical
-evidence. The next investigation uses saved data to distinguish initial-state production and Extend arithmetic.
+evidence. The next investigation distinguishes model-produced operands,
+incoming state and split arithmetic using the existing collector and replay.
 
 Root owns review, serial scheduling and execution. The supervisor uses its
 existing exclusive lease and unchanged production restoration machinery; this
@@ -119,6 +120,29 @@ Any eventual model change needs its own matched cold/aligned/branch/packed
 numerical and sampling-law controls plus a measured OMP benefit; the completed
 capture's 104 exact lifecycle byte/address joins do not replace those gates or
 prove GPU happens-before.
+
+The next focused case comes from the [NSR2 paired control](../../results/glm53-nsr2-cache-depth-matched-control-actual.json):
+cache-operation ranges show a suffix of 797 tokens at positions 3072–3869 with
+one span of 797 versus two spans of 256 and 541; complete executed forward geometry
+remains unobserved. The current collector/reader hardcodes prefix1024 and
+253 rows and lacks other packed peers and post-core state, so it cannot yet
+replay that case. Extend the existing [producer](../glm53-kda-cache-boundary-v1/producer.py),
+[hooks](../glm53-kda-cache-boundary-v1/generate.py),
+[reader](../glm53-kda-cache-boundary-reader-v1/read.py) and
+[component](../glm53-kda-boundary-replay-v1/component.py) with invocation/range
+identity, all packed-peer operands, addressed pre/post convolution history and
+FP32 KDA state, exact token/position/slot mappings and executed dispatch geometry.
+Bind exact NSR2 model source; all twelve replay arithmetic-source pins match
+the actual OFF package. First reproduce each captured convolution/core, then
+compare whole/split execution with identical operands and initial state,
+carrying state/history across the split and retaining two repeats.
+
+The proposed capture is limited to three selected forwards, at most 1024
+logical rows/four peers each, 128 MiB per rank, 20 MiB per packet and 32
+transfers, with overflow or different target ranges refused. Reuse the existing
+collector parent's request900s, fetch90s/host, reader180s and whole-parent4800s
+bounds; the separate replay bounds remain below. This extension is planned;
+row counts and matching arithmetic source alone do not assign the logits failure.
 
 The envelope is unchanged: native600s, guardian630s, SSH660s, checked fetch180s
 and outer parent2100s. One native budget covers imports and all four shards;
