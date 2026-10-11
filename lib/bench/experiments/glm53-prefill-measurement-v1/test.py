@@ -1066,9 +1066,115 @@ class ComponentControls(unittest.TestCase):
         self.assertEqual(json.loads(output.getvalue()),{'CPU_query_stub':True})
 
 
+class DirectPackageControls(unittest.TestCase):
+    """Actual canonical source bytes; stage records here are CPU fixtures only."""
+    def descriptor(self):
+        direct=json.loads((HERE/'source-plan.json').read_bytes())['optional_direct_package']
+        pins=direct['source_pins']
+        return direct,dict(schema='GLM53_PREFILL_DIRECT_RUNTIME_STAGE_V1',status='STAGED_SOURCE_PINS',
+            runtime=direct['runtime'],serve=direct['serve'],file_pins=pins,failures=[],
+            verified_hosts={h:{'files':dict.fromkeys(pins,True)} for h in M.HOSTS})
+
+    def test_actual_direct_sources_and_stage_refusals(self):
+        direct,stage=self.descriptor()
+        self.assertFalse((Path(direct['runtime'])/'share/nsr2-forced-reference/correspondence.json').exists())
+        self.assertEqual(len(direct['source_pins']),29)
+        self.assertIn(direct['runtime']+'/bin/sglang',Path(direct['serve']+'/bin/glm53-serve').read_text())
+        for path,pin in direct['source_pins'].items():self.assertEqual(M.sha(path),pin)
+        with tempfile.TemporaryDirectory() as temporary,patch.object(M,'RUNTIME',direct['runtime']), \
+             patch.object(M,'SERVE',direct['serve']),patch.object(M,'LABEL','codex-prefill-canonical-cpu'), \
+             patch.object(M,'MOE_WMMA','0'),patch.object(M,'load',side_effect=AssertionError('NO_LOCK_OR_NATIVE')), \
+             patch.object(M.urllib.request,'urlopen',side_effect=AssertionError('NO_HTTP')):
+            path=Path(temporary)/'stage.json'
+            def save():path.write_text(json.dumps(stage))
+            save()
+            with patch.object(M,'STAGE',str(path)),patch.object(M,'STAGE_SHA',M.sha(path)):
+                for flag in ('0','1'):
+                    with patch.object(M,'MOE_WMMA',flag):
+                        M.bound();result=M.wmma_scope(Path(direct['runtime']),Path(direct['serve']),path)
+                        self.assertEqual(result['flag'],flag)
+                        self.assertIs(result['native_dispatch_numerics_or_performance_qualified'],False)
+                        self.assertEqual(result['source_pins'],direct['source_pins'])
+                with patch.object(M,'STAGE_SHA','0'*64):
+                    with self.assertRaisesRegex(ValueError,'ROOT_RUNTIME_ATTESTATION_PIN'):M.bound()
+            original=copy.deepcopy(stage)
+            mutations=[(lambda:stage.update(runtime=M.NSR2),'DIRECT_PACKAGE_STAGE'),
+                (lambda:stage.update(serve=M.PRODUCTION_SERVE),'DIRECT_PACKAGE_STAGE'),
+                (lambda:stage.update(status='PLANNED_ONLY'),'DIRECT_PACKAGE_STAGE'),
+                (lambda:stage.update(failures=['copy']),'DIRECT_PACKAGE_STAGE'),
+                (lambda:stage['file_pins'].update({next(iter(stage['file_pins'])):'0'*64}),'DIRECT_PACKAGE_STAGE'),
+                (lambda:stage['verified_hosts'].pop('strix-4'),'DIRECT_PACKAGE_STAGE_HOSTS'),
+                (lambda:stage['verified_hosts'].update(other=stage['verified_hosts']['strix-3']),'DIRECT_PACKAGE_STAGE_HOSTS'),
+                (lambda:stage['verified_hosts']['strix-3']['files'].pop(next(iter(stage['file_pins']))),'DIRECT_PACKAGE_STAGE_HOSTS')]
+            for wrong in (False,1,None):
+                mutations.append((lambda wrong=wrong:stage['verified_hosts']['strix-3']['files'].update(
+                    {next(iter(stage['file_pins'])):wrong}),'DIRECT_PACKAGE_STAGE_HOSTS'))
+            for mutate,code in mutations:
+                stage=copy.deepcopy(original);mutate();save()
+                with self.assertRaisesRegex(ValueError,code):
+                    M.wmma_scope(Path(direct['runtime']),Path(direct['serve']),path)
+            with patch.object(M,'SERVE',M.PRODUCTION_SERVE):
+                with self.assertRaisesRegex(ValueError,'DIRECT_PACKAGE_BINDING'):M.plan()
+            with patch.object(M,'MHC_PREFILL','0'),patch.object(M,'MOE_WMMA','1'):
+                with self.assertRaisesRegex(ValueError,'DIRECT_PACKAGE_BINDING'):M.plan()
+            for wrong in (None,False,0,1,'2'):
+                with patch.object(M,'MOE_WMMA',wrong):
+                    with self.assertRaisesRegex(ValueError,'INVALID_MOE_WMMA_FLAG|DIRECT_PACKAGE_BINDING'):M.plan()
+
+    def test_chosen_source_and_tokenizer_paths_not_old_runtime(self):
+        direct,_=self.descriptor();baseline=M.plan()
+        self.assertNotIn('direct_package',baseline)
+        raw=json.loads((HERE/'source-plan.json').read_bytes())
+        self.assertEqual(baseline['source_pins'],raw['source_pins'])
+        real_sha=M.sha
+        def chosen_sha(path):
+            self.assertFalse(str(path).startswith(M.NSR2+'/'),'OLD_RUNTIME_SOURCE_OPENED')
+            self.assertNotEqual(str(path),M.PRODUCTION_SERVE+'/bin/glm53-serve')
+            return real_sha(path)
+        with patch.object(M,'RUNTIME',direct['runtime']),patch.object(M,'SERVE',direct['serve']), \
+             patch.object(M,'MOE_WMMA','0'),patch.object(M,'REAL_OMP',True),patch.object(M,'sha',chosen_sha):
+            value=M.plan()
+            self.assertEqual(value['direct_package'],direct)
+            self.assertTrue(all(not p.startswith(M.NSR2+'/') for p in value['source_pins']))
+            self.assertEqual(M.real_omp_plan()['tokenize_source_pins'],direct['tokenize_source_pins'])
+            self.assertEqual(value['optional_real_omp']['tokenize_source_pins'],direct['tokenize_source_pins'])
+            self.assertEqual(value['optional_real_omp']['source_pins'],raw['optional_real_omp']['source_pins'])
+            self.assertEqual(value['optional_real_omp']['oracle'],raw['optional_real_omp']['oracle'])
+            for flag in ('0','1'):
+                with patch.object(M,'MOE_WMMA',flag):
+                    changed=M.plan();self.assertEqual(changed['source_pins'],value['source_pins'])
+            missing=next(iter(direct['tokenize_source_pins']))
+            with patch.object(M,'sha',side_effect=lambda p:'0'*64 if str(p)==missing else chosen_sha(p)):
+                with self.assertRaisesRegex(ValueError,'REAL_OMP_TOKENIZE_SOURCE_PIN'):M.real_omp_plan()
+            missing=next(p for p in direct['source_pins'] if p.endswith('/scheduler.py'))
+            with patch.object(M,'sha',side_effect=lambda p:'0'*64 if str(p)==missing else chosen_sha(p)):
+                with self.assertRaisesRegex(ValueError,'SOURCE_PIN'):M.plan()
+        with patch.object(M,'RUNTIME',direct['runtime']),patch.object(M,'NATIVE_FIRST_OUTPUT',True):
+            self.assertEqual(M.first_output_plan()['native_api_sources'],direct['native_api_pins'])
+
+    def test_parent_actual_binding_local_view_and_copied_helper(self):
+        parent=M.load('canonical_parent_CPU',HERE.parent/'glm53-prefill-measurement-parent-v1/parent.py')
+        direct,stage=self.descriptor()
+        with tempfile.TemporaryDirectory() as temporary,patch.object(parent,'RUNTIME',direct['runtime']), \
+             patch.object(parent,'SERVE',direct['serve']),patch.object(parent,'REAL_OMP',True), \
+             patch.object(parent,'MOE_WMMA','0'),patch.object(parent,'LABEL','codex-prefill-canonical-parent-cpu'):
+            root=Path(temporary);path=root/'stage.json';path.write_text(json.dumps(stage))
+            with patch.object(parent,'STAGE',str(path)),patch.object(parent,'STAGE_SHA',M.sha(path)):
+                for flag in ('0','1'):
+                    with patch.object(parent,'MOE_WMMA',flag):
+                        local=parent.local_plan();bound=parent.binding()
+                        self.assertEqual(local['source_plan']['direct_package'],direct)
+                        self.assertEqual(local['primary_bounds_seconds']['request'],1560)
+                        self.assertEqual(bound.plan()['source_pins'],local['source_plan']['source_pins'])
+                        out=root/flag;out.mkdir();parent.bind_helper(out/'measure.py')
+                        copied=M.load('canonical_copy_'+flag,out/'measure.py');copied.bound(source_scope='node_metrics')
+                        self.assertEqual(copied.plan()['direct_package'],direct)
+
+
 def selected_cpu_tests(selectors=None):
     """No silent selector omission; default executes every maintained class."""
-    available={'Controls':Controls,'RealOmpControls':RealOmpControls,'ComponentControls':ComponentControls}
+    available={'Controls':Controls,'RealOmpControls':RealOmpControls,'ComponentControls':ComponentControls,
+               'DirectPackageControls':DirectPackageControls}
     selected=list(selectors) if selectors else list(available)
     if len(selected)!=len(set(selected)) or any(n not in available for n in selected):
         raise ValueError('EXPLICIT_CPU_TEST_CLASS_REQUIRED')

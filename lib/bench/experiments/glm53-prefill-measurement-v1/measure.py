@@ -38,7 +38,7 @@ RUNTIME = SERVE = STAGE = STAGE_SHA = LABEL = None
 SEMANTIC_NONCE = None
 # None retains the historical1024 plan/report; explicit typed1024/4096 is static.
 PREFILL_CHUNK = None
-# Explicit0/1 selects the same reviewed0016 overlay; None keeps plain NSR2.
+# Explicit0/1 selects a source-bound package; None keeps plain NSR2.
 MOE_WMMA = None
 # Explicit0/1 requires the same reviewed0016+0017 package with MOE_WMMA1.
 MHC_PREFILL = None
@@ -112,6 +112,19 @@ def plan(*, source_scope='local_client'):
     need(MHC_PREFILL is None or (type(MHC_PREFILL) is str and MHC_PREFILL in ('0','1')), 'INVALID_MHC_PREFILL_FLAG')
     need(MHC_PREFILL is None or MOE_WMMA == '1', 'MHC_PREFILL_REQUIRES_MOE_WMMA1')
     value = json.loads((HERE/'source-plan.json').read_bytes())
+    direct = value.pop('optional_direct_package', None)
+    if direct is not None and RUNTIME == direct['runtime']:
+        need(SERVE == direct['serve'] and MHC_PREFILL is None and not COMPONENT_CHECKS
+             and type(MOE_WMMA) is str and MOE_WMMA in ('0','1'), 'DIRECT_PACKAGE_BINDING')
+        value['direct_package'] = direct
+        value['source_pins'] = {p:pin for p,pin in value['source_pins'].items()
+                                if not p.startswith(NSR2+'/') and p != PRODUCTION_SERVE+'/bin/glm53-serve'}
+        value['source_pins'].update(direct['source_pins'])
+        value['production_runtime'], value['production_launcher'] = RUNTIME, SERVE
+        value['optional_moe_wmma'] = dict(scope=direct['scope'], default_flag='0',
+            source_pins={p:pin for p,pin in direct['source_pins'].items()
+                         if '/kernels/ops/moe/' in p or p.endswith('/triton_utils/fused_moe.py')})
+        value['optional_real_omp']['tokenize_source_pins'] = direct['tokenize_source_pins']
     if MHC_PREFILL is None:
         value.pop('optional_mhc_prefill', None)
     need(type(REAL_OMP) is bool and not (REAL_OMP and NATIVE_FIRST_OUTPUT), 'REAL_OMP_EXCLUSIVE_MODE')
@@ -147,10 +160,13 @@ def plan(*, source_scope='local_client'):
 
 
 def bound(*, source_scope='local_client'):
-    plan(source_scope=source_scope)
+    value = plan(source_scope=source_scope)
     need(all(globals()[k] is not None for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL')), 'ROOT_BINDINGS_UNBOUND')
     need(re.fullmatch(r'codex-prefill-[a-z0-9-]+', LABEL), 'NSR2_FRESH_SCOPE')
-    if MOE_WMMA is None:
+    if 'direct_package' in value:
+        need(type(RUNTIME) is str and type(SERVE) is str and
+             Path(RUNTIME).parent == Path(SERVE).parent == Path('/nix/store'), 'DIRECT_PACKAGE_STORE_PATHS')
+    elif MOE_WMMA is None:
         need(RUNTIME == NSR2 and SERVE == PRODUCTION_SERVE, 'NSR2_FRESH_SCOPE')
     else:
         need(RUNTIME != NSR2 and Path(RUNTIME).parent == Path(SERVE).parent == Path('/nix/store'),
@@ -162,7 +178,26 @@ def bound(*, source_scope='local_client'):
 
 def wmma_scope(runtime, serve, stage_path, *, source_scope='local_client'):
     """Same-package source/build/stage proof, never a loaded/model qualification."""
-    expected = plan(source_scope=source_scope)['optional_moe_wmma']['source_proof']
+    value = plan(source_scope=source_scope)
+    if 'direct_package' in value:
+        direct = value['direct_package']
+        need(str(runtime) == direct['runtime'] and str(serve) == direct['serve'], 'DIRECT_PACKAGE_BINDING')
+        required = direct['source_pins']
+        need(all(sha(path) == pin for path,pin in required.items()), 'DIRECT_PACKAGE_SOURCE_PIN')
+        stage = json.loads(stage_path.read_bytes())
+        need(stage.get('schema') == 'GLM53_PREFILL_DIRECT_RUNTIME_STAGE_V1'
+             and stage.get('status') == 'STAGED_SOURCE_PINS' and stage.get('failures') == []
+             and stage.get('runtime') == str(runtime) and stage.get('serve') == str(serve)
+             and stage.get('file_pins') == required, 'DIRECT_PACKAGE_STAGE')
+        hosts = stage.get('verified_hosts')
+        need(type(hosts) is dict and set(hosts) == set(HOSTS) and all(
+            type(row) is dict and type(row.get('files')) is dict and set(row['files']) == set(required)
+            and all(v is True for v in row['files'].values()) for row in hosts.values()),
+            'DIRECT_PACKAGE_STAGE_HOSTS')
+        return dict(runtime=str(runtime), serve=str(serve), source_pins=required, flag=MOE_WMMA,
+            stage_sha256=sha(stage_path), scope=direct['scope'],
+            native_dispatch_numerics_or_performance_qualified=False)
+    expected = value['optional_moe_wmma']['source_proof']
     package = runtime/'share/nsr2-forced-reference'
     proof_path, cpu_path = package/'correspondence.json', package/'installed-cpu.json'
     proof, cpu = (json.loads(p.read_bytes()) for p in (proof_path,cpu_path))
@@ -382,11 +417,15 @@ def first_output_plan(*, require_bound=False):
     if not NATIVE_FIRST_OUTPUT:
         need(FIRST_OUTPUT_INPUTS is None, 'FIRST_OUTPUT_INPUTS_REQUIRE_DIAGNOSTIC')
         return None
+    api_pins = FIRST_OUTPUT_API_PINS
+    direct = json.loads((HERE/'source-plan.json').read_bytes()).get('optional_direct_package')
+    if direct is not None and RUNTIME == direct['runtime']:
+        api_pins = direct['native_api_pins']
     value = dict(schema='GLM53_PREFILL_NATIVE_FIRST_OUTPUT_PLAN_V1',
         input_ids=dict(path=FIRST_OUTPUT_INPUTS, sha256=FIRST_OUTPUT_INPUTS_SHA,
                       tokens=FIRST_OUTPUT_COUNT, compact_json_sha256=FIRST_OUTPUT_ID_SHA),
         checker=dict(path=str(FIRST_OUTPUT_CHECKER), sha256=FIRST_OUTPUT_CHECKER_SHA),
-        native_api_sources=FIRST_OUTPUT_API_PINS,
+        native_api_sources=api_pins,
         endpoint='/generate', max_new_tokens=1, vocab_size=VOCAB_SIZE,
         request_identity_base=effective_nonce(),
         page_rounded_prompt_and_original_output_reserve=116032,
@@ -414,7 +453,7 @@ def first_output_plan(*, require_bound=False):
     need(hashlib.sha256(json.dumps(ids,separators=(',',':')).encode()).hexdigest()==FIRST_OUTPUT_ID_SHA,
          'FIRST_OUTPUT_EXACT_OMP_IDS')
     need(sha(FIRST_OUTPUT_CHECKER)==FIRST_OUTPUT_CHECKER_SHA, 'FIRST_OUTPUT_CHECKER_PIN')
-    need(all(sha(path)==pin for path,pin in FIRST_OUTPUT_API_PINS.items()), 'FIRST_OUTPUT_NATIVE_API_PINS')
+    need(all(sha(path)==pin for path,pin in api_pins.items()), 'FIRST_OUTPUT_NATIVE_API_PINS')
     return value
 
 
@@ -704,7 +743,11 @@ def real_omp_plan(profile=None, *, source_scope='local_client'):
     if not REAL_OMP:
         return None
     if profile is None:
-        profile=json.loads((HERE/'source-plan.json').read_bytes())['optional_real_omp']
+        source=json.loads((HERE/'source-plan.json').read_bytes())
+        profile=source['optional_real_omp']
+        direct=source.get('optional_direct_package')
+        if direct is not None and RUNTIME == direct['runtime']:
+            profile=dict(profile,tokenize_source_pins=direct['tokenize_source_pins'])
     need(not NATIVE_FIRST_OUTPUT and profile['turns']==3 and profile['feedback_turns']==0
          and profile['parent_request_seconds']==1560 and profile['maximum_session_seconds']==1500,
          'REAL_OMP_FIXED_SCOPE')

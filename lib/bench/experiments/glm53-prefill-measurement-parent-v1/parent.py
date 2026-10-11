@@ -26,9 +26,9 @@ HERE = Path(__file__).resolve().parent
 BENCH = Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench')
 ASSETS = BENCH / 'experiments/glm53-prefill-measurement-v1'
 MEASURE = ASSETS / 'measure.py'
-MEASURE_SHA = '0624c9f8c02378dd4a77bfd9381f95df42af358a437751bc5c19f59d03373358'
+MEASURE_SHA = '8b8560195786b48851626f1e7d2073bca2728779f99a3ef4e433ae288f312d35'
 SOURCE_PLAN = ASSETS / 'source-plan.json'
-SOURCE_PLAN_SHA = 'b87112d34fb4498283b02ecbbb31c602ba123e9e231085679ec76f30f8d3e3c6'
+SOURCE_PLAN_SHA = 'c87e00e3dc091e6ca41ead6669387424665710ca189f5c7f7e2cb4eba30a21b0'
 COMPONENT_GUARDIAN = BENCH / 'experiments/glm53-kda-boundary-replay-owned-v1/remote-guardian.py'
 COMPONENT_GUARDIAN_SHA = '3c9776a1553cbebac7d4fbed15ecfc17401e3967afd918f4664b9990fb9730f9'
 W = G / 'codex/omp-static-graph-fixture-v2'
@@ -434,6 +434,7 @@ def source_plan():
     assert sha(MEASURE)==MEASURE_SHA and sha(SOURCE_PLAN)==SOURCE_PLAN_SHA
     assert sha(IDENTITY_SOURCE)==IDENTITY_SHA and sha(LOCK_SOURCE)==LOCK_SHA
     helper=module('prefill_measurement_source',MEASURE)
+    helper.RUNTIME,helper.SERVE=RUNTIME,SERVE
     helper.LABEL,helper.SEMANTIC_NONCE,helper.MOE_WMMA=LABEL,SEMANTIC_NONCE,MOE_WMMA
     helper.MHC_PREFILL=MHC_PREFILL
     helper.PREFILL_CHUNK=PREFILL_CHUNK

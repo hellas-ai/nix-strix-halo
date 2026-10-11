@@ -91,6 +91,55 @@
     "missing_or_foreign_rank_metrics": "REFUSE",
     "tokens": "SSE original input IDs length equals final prompt_tokens; unique new cache salt, n=1, cache reporting enabled; cache count zero corroborated by all-four effective-input deltas=N and tier deltas=0"
   },
+  "optional_direct_package": {
+    "native_api_pins": {
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/io_struct.py": "cc4e6a88ddfeaa78fc4518990013859168d5bc141905cd66252f9d020aa86cd5",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_params.py": "7295f275a1a286ae5a4414bcedd1d48a3a9824a0c2a5c915e091ed06b6f74730"
+    },
+    "node_script": "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh",
+    "runtime": "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20",
+    "scope": "Canonical package source and four-host staging readbacks only; OFF/ON share runtime/launcher/stage. Loaded libraries, WMMA invocation, model numerics and performance remain unqualified.",
+    "serve": "/nix/store/fvcx3k4k8p4ymddgk5p59v0n1awjk8v4-glm53-serve",
+    "source_pins": {
+      "/nix/store/fvcx3k4k8p4ymddgk5p59v0n1awjk8v4-glm53-serve/bin/glm53-serve": "800be2a9328bab1138eef365e61463a00d3415d01365f9fdaa37a05fb0d68838",
+      "/nix/store/sv4cy8imw63axx9s0kw7rkghyfmd3fqp-glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "c91daf26af40984f70a64c13e0815b80e75ef3a26f0d2345270fd3ff50664852",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/glm53_moe_wmma.py": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/observability.py": "8a3bc4f773354a00178911214ab2f9380abc63362dbb3f17c1cc2d5ed2eabee5",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/serving.py": "5aadb1eafd1e7fee1b53bd171055c9384ce19dc3b8b5f3abeeff5151b81fffa2",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/engine.py": "7d79f61f6171902d60dcece76ce6ee16e11c4dae6e9e98e620941be92effc6b0",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/http_server.py": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/protocol.py": "9125d49034cc3c5650bed2bb046b1bfaee2591478d689a7b35724dff92335971",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/serving_chat.py": "047e4391dc87816a62da34392eea9379fcb1f93025e70c3b327de8b596f59b09",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/serving_tokenize.py": "7ef745d2d1ba1bee722a3ddc3ec0feb700a6e0aef40645ad67b7d04876e921f2",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/usage_processor.py": "883c4c3ba95eb52fa57d5bf732d128063bac0b032f484776331220f61b7498a5",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/environ.py": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/io_struct.py": "cc4e6a88ddfeaa78fc4518990013859168d5bc141905cd66252f9d020aa86cd5",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/schedule_batch.py": "06777e7b4c8a1d0b978a42c0370cf359a552fe7a23db411262f650db19755f7d",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/schedule_policy.py": "1192410f1c5898d8ba2c422670971d3359ff586c02e9b6968a15c857599ba749",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py": "8d2ca6640aa407a5b6de7a1d8d9ae64a9e1da84eaa04ef32644238d6e8db1e44",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler_components/batch_result_processor.py": "e4fb82ba6bc501f2e8f29a0fc76ce240d1d128210122619c899917433c2b6ddb",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler_components/metrics_reporter.py": "17c040d8375a61c0dd68e757e2242fcdbc9b89fe90c659d43f4f9aa1cfa6840d",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/tokenizer_manager.py": "952fdfcf54b13af6851993d4b7599d4b1efeb6aa630a7554584a1a047eda94f2",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/utils.py": "4d4de1f3ad96e44150deb62467d9fc9aaedd3d0b20ce940319fac25a4e50a0ec",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py": "df38e26ace5deae708f2353b56962afab7f92fac35d1bd4f274b7d6d62356372",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/model_executor/runner/eager_runner.py": "9868a79ab6c7f637a88659caa6beba50006dba557ce916e65b940b13daf37683",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/observability/metrics_collector.py": "0d85bbc763f44cec6ac7dbab3a70a5b75cd225b7d1a619994b1100fe4a16f4ff",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/observability/req_time_stats.py": "a5cf20279cff6ad26abb4edf73ab8cd299e47545c733e9e22922e31e881985ef",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/sampling/sampling_params.py": "7295f275a1a286ae5a4414bcedd1d48a3a9824a0c2a5c915e091ed06b6f74730",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/utils/common.py": "52eedc9338c5d2565434d265858b5d47bcc67156d38353a5b218e91df7620e45",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/utils/device_timer.py": "e9fea4957d945e67a1e6eef31edb9ea6a178558aff721b55bdbf32a01549b2d8"
+    },
+    "stage_schema": "GLM53_PREFILL_DIRECT_RUNTIME_STAGE_V1",
+    "tokenize_source_pins": {
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/http_server.py": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/protocol.py": "9125d49034cc3c5650bed2bb046b1bfaee2591478d689a7b35724dff92335971",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/serving_chat.py": "047e4391dc87816a62da34392eea9379fcb1f93025e70c3b327de8b596f59b09",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/serving_tokenize.py": "7ef745d2d1ba1bee722a3ddc3ec0feb700a6e0aef40645ad67b7d04876e921f2",
+      "/nix/store/vhgmxv3n9ikqfd8ib4s8lmshpa779idr-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/tokenizer_manager.py": "952fdfcf54b13af6851993d4b7599d4b1efeb6aa630a7554584a1a047eda94f2"
+    }
+  },
   "optional_mhc_prefill": {
     "default": null,
     "explicit_values": [
