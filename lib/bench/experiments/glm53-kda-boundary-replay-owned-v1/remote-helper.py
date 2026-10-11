@@ -52,6 +52,9 @@ def run(plan,out):
                  capture_root_receipt_sha256=refs['packet']['sha256'],runtime=plan['runtime'],provider_environment=provider,
                  capture_source_runtime=capture_plan['runtime'],shared_fixture_seconds=600,
                  source_scope='Four TP source shards executed sequentially on one GPU, each isolated one-sequence suffix; original packed peer grid unreplicated')
+    packed=plan['schema']==owned.PACKED_SCHEMA
+    if packed:
+        summary.update(schema=owned.PACKED_REPORT_SCHEMA,source_scope='Four TP shards sequentially on one GPU; captured logical all-peer primitives and matched isolated target whole/split controls. Original physical padding/cache bookkeeping unreplicated.')
     atom(out,summary)
     faulthandler.dump_traceback_later(60,repeat=True)
     writer=None;rank_report=None;rank_dir=None
@@ -89,17 +92,27 @@ def run(plan,out):
             # Recheck exact saved inputs immediately before consumption.
             with progress.stage('saved-reader-rank',rank=rank):
                 data=reader.read_rank(directory,capture_plan,rank,ids[str(rank)])
-                owned.need(reader.analyze_rank(data,capture_plan)['lifecycle_joins_exact'],'REQUIRED_JOIN_DRIFT')
+                if packed:
+                    component.packed_replay_inputs(data,capture_plan,reader=reader)
+                else:
+                    owned.need(reader.analyze_rank(data,capture_plan)['lifecycle_joins_exact'],'REQUIRED_JOIN_DRIFT')
             writer=component.SnapshotWriter(rank_dir/'replay.bin');rank_report={}
             def persist(value):
                 value['snapshots']=writer.receipt();atom(rank_dir/'report.json',value)
             try:
-                component.native_cases(torch,kernel,kda,causal_conv1d_fn,causal_conv1d_update,reader,data,capture_plan,
-                                       parameters[rank],progress,rank_report,persist,writer,memory,deadline)
+                if packed:
+                    component.native_packed_cases(torch,kernel,kda,causal_conv1d_fn,causal_conv1d_update,reader,data,capture_plan,
+                        parameters[rank],progress,rank_report,persist,writer,memory,deadline,replay_plan=plan['packed_replay']['per_rank'][rank])
+                else:
+                    component.native_cases(torch,kernel,kda,causal_conv1d_fn,causal_conv1d_update,reader,data,capture_plan,
+                                           parameters[rank],progress,rank_report,persist,writer,memory,deadline)
             finally:
                 if writer is not None:
                     rank_report['snapshots']=writer.receipt();atom(rank_dir/'report.json',rank_report);writer.close();writer=None
-            row=owned.validate_rank(rank_dir,rank_report,component,rank)
+            if packed:
+                row=owned.validate_rank(rank_dir,rank_report,component,rank,packed_spec=plan['packed_replay']['per_rank'][rank],rank_data=data,capture_plan=capture_plan,reader=reader)
+            else:
+                row=owned.validate_rank(rank_dir,rank_report,component,rank)
             summary['ranks'].append(dict(**row,report_sha256=owned.sha(rank_dir/'report.json')))
             summary['completed_ranks'].append(rank);atom(out,summary)
             del data,rank_report

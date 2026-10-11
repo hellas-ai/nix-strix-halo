@@ -74,5 +74,5 @@ writeShellApplication {
     exec bash ${../../../lib/bench/glm53-node.sh} "$rank" \
       --max-mamba-cache-size 128 --cuda-graph-max-bs-decode 4 "$@"
   '';
-  meta.description = "GLM-5.3-Flash TP4 rank on Strix Halo with the qualified campaign configuration";
+  meta.description = "GLM-5.3-Flash TP4 rank on Strix Halo; campaign qualification applies to its pinned closure";
 }

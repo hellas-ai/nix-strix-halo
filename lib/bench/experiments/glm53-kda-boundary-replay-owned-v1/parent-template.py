@@ -276,14 +276,17 @@ def fetch_evidence(out,remote):
         if value<=0:raise TimeoutError('Bounded saved snapshot fetch exceeded180s')
         return min(maximum,value)
     source=remote+'/fixture/fetch.py'
-    run([*SSH,'strix-3',shlex.join([PYTHON,'-B',source,'--root',remote])],out/'fetch-snapshot.log',remaining(30))
+    packed=json.loads((BUNDLE/'plan.json').read_bytes())['schema']=='GLM53_KDA_PACKED_BOUNDARY_REPLAY_OWNED_PLAN_V2'
+    raw_max=fetch.PACKED_RAW_MAX if packed else fetch.RAW_MAX
+    extra=['--raw-max-bytes',str(raw_max)] if packed else []
+    run([*SSH,'strix-3',shlex.join([PYTHON,'-B',source,'--root',remote,*extra])],out/'fetch-snapshot.log',remaining(30))
     target=out/'remote-evidence';target.mkdir()
     run([*SCP,'strix-3:'+remote+'/saved-fetch/fetch-manifest.json',str(target/'fetch-manifest.json')],out/'fetch-manifest.log',remaining(12))
-    manifest=json.loads((target/'fetch-manifest.json').read_bytes());fetch.validate(manifest)
+    manifest=json.loads((target/'fetch-manifest.json').read_bytes());fetch.validate(manifest,raw_max=raw_max)
     for i,(name,row) in enumerate(sorted(manifest['files'].items())):
         destination=target/name;destination.parent.mkdir(exist_ok=True)
         run([*SCP,'strix-3:'+remote+'/saved-fetch/'+name,str(destination)],out/f'fetch-file-{i:02d}.log',remaining(60))
-    fetch.checked_local(target,manifest)
+    fetch.checked_local(target,manifest,raw_max=raw_max)
 
 
 def main():

@@ -11,6 +11,7 @@ import time
 CONTROL=('failure.json','subreaper.json','gpu.json','progress.json','progress.jsonl',
          'guardian-error.json','remote-result.json','fixture-owner.json','guardian-owner.json')
 RAW_MAX=137822208
+PACKED_RAW_MAX=256*1024**2
 REPORT_MAX=32*1024**2
 TOTAL_MAX=4*RAW_MAX+5*REPORT_MAX+8*1024**2
 
@@ -43,23 +44,30 @@ def relative(name):
     need(name in allowed,'FETCH_PATH_NOT_WHITELISTED');return name
 
 
-def validate(manifest):
+def raw_bounds(raw_max):
+    need(type(raw_max) is int and raw_max in (RAW_MAX,PACKED_RAW_MAX),'FETCH_EXPLICIT_RAW_BOUND')
+    return raw_max,4*raw_max+5*REPORT_MAX+8*1024**2
+
+
+def validate(manifest,*,raw_max=RAW_MAX):
+    raw_max,total_max=raw_bounds(raw_max)
     need(set(manifest)=={'schema','files','total_bytes','source_stable_during_snapshot','partial_allowed','unknown_files_not_transferred'}
          and manifest['schema']=='GLM53_KDA_REPLAY_FETCH_V1' and manifest['source_stable_during_snapshot'] is True
          and manifest['partial_allowed'] is True and manifest['unknown_files_not_transferred'] is True,'FETCH_SCHEMA')
     total=0
     for name,row in manifest['files'].items():
         relative(name);need(set(row)=={'bytes','sha256','source_identity','redacted_unknown_lines'}
-                            and type(row['bytes']) is int and 0<=row['bytes']<= (RAW_MAX if name.endswith('replay.bin') else REPORT_MAX), 'FETCH_FILE_BOUND')
+                            and type(row['bytes']) is int and 0<=row['bytes']<= (raw_max if name.endswith('replay.bin') else REPORT_MAX), 'FETCH_FILE_BOUND')
         need(isinstance(row['sha256'],str) and len(row['sha256'])==64 and all(c in '0123456789abcdef' for c in row['sha256']), 'FETCH_HASH')
         need(isinstance(row['source_identity'],list) and len(row['source_identity'])==4
              and all(type(v) is int and v>=0 for v in row['source_identity']) and row['source_identity'][1]>0,'FETCH_SOURCE_IDENTITY')
         need(row['redacted_unknown_lines'] is (name in ('fixture.log','guardian-error.json')),'EXACT_REDACTION_SCOPE')
         total+=row['bytes']
-    need(type(manifest['total_bytes']) is int and manifest['total_bytes']==total and total<=TOTAL_MAX,'FETCH_TOTAL_BOUND');return manifest
+    need(type(manifest['total_bytes']) is int and manifest['total_bytes']==total and total<=total_max,'FETCH_TOTAL_BOUND');return manifest
 
 
-def snapshot(root):
+def snapshot(root,*,raw_max=RAW_MAX):
+    raw_max,total_max=raw_bounds(raw_max)
     root=plain(root);target=root/'saved-fetch';need(not target.exists(),'FRESH_REMOTE_SNAPSHOT');target.mkdir(mode=0o700)
     files={};total=0
     names=[n for n in CONTROL if (root/n).exists()]
@@ -67,7 +75,7 @@ def snapshot(root):
     names.extend(f'rank-{r}/{n}' for r in range(4) for n in ('replay.bin','report.json') if (root/f'rank-{r}'/n).exists())
     for name in names:
         source=plain(root/name);need(source.is_relative_to(root) and source.is_file(),'EXACT_TASK_FILE')
-        original=identity(source);limit=RAW_MAX if name.endswith('replay.bin') else REPORT_MAX
+        original=identity(source);limit=raw_max if name.endswith('replay.bin') else REPORT_MAX
         need(original[2]<=limit,'SOURCE_FILE_BOUND');destination=target/name;destination.parent.mkdir(exist_ok=True)
         redacted=name in ('fixture.log','guardian-error.json')
         if redacted:
@@ -88,14 +96,14 @@ def snapshot(root):
                 out.flush();os.fsync(out.fileno())
         need(identity(source)==original,'SOURCE_CHANGED_DURING_SNAPSHOT')
         row=dict(bytes=destination.stat().st_size,sha256=digest(destination),source_identity=original,redacted_unknown_lines=redacted)
-        files[name]=row;total+=row['bytes'];need(total<=TOTAL_MAX,'TOTAL_SNAPSHOT_BOUND')
+        files[name]=row;total+=row['bytes'];need(total<=total_max,'TOTAL_SNAPSHOT_BOUND')
     manifest=dict(schema='GLM53_KDA_REPLAY_FETCH_V1',files=files,total_bytes=total,source_stable_during_snapshot=True,
                   partial_allowed=True,unknown_files_not_transferred=True)
-    validate(manifest);fresh_json(target/'fetch-manifest.json',manifest)
+    validate(manifest,raw_max=raw_max);fresh_json(target/'fetch-manifest.json',manifest)
 
 
-def checked_local(root,manifest):
-    root=plain(root);validate(manifest)
+def checked_local(root,manifest,*,raw_max=RAW_MAX):
+    root=plain(root);validate(manifest,raw_max=raw_max)
     actual={str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()}
     need(actual==set(manifest['files'])|{'fetch-manifest.json'},'EXACT_LOCAL_FETCH_INVENTORY')
     for name,row in manifest['files'].items():
@@ -105,7 +113,9 @@ def checked_local(root,manifest):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True);a=p.parse_args();snapshot(a.root)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True)
+    p.add_argument('--raw-max-bytes',type=int,choices=(RAW_MAX,PACKED_RAW_MAX),default=RAW_MAX)
+    a=p.parse_args();snapshot(a.root,raw_max=a.raw_max_bytes)
 
 
 if __name__=='__main__':main()

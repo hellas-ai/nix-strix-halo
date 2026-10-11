@@ -77,7 +77,14 @@ A/B initial state/history are byte-exact. QKV already differs at position3072,
 before convolution or recurrence; the later differences therefore do not
 isolate KDA arithmetic. All three geometries source-infer the same fused
 selector, whose original execution remains unobserved. The existing replay
-will compare identical operands through the [NSR2 procedure](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md).
+now supports identical-operand whole/split controls through the
+[current replay procedure](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md).
+Its explicit packed mode preserves the existing owned lifecycle and derives
+the output inventory from saved geometry. The new native path remains
+unqualified until its actual run and independent saved analysis close.
+The [completed source/preparation receipt](../lib/bench/results/glm53-nsr2-kda-packed-replay-source-preparation-actual-v1.json)
+binds final implementation bytes and all 53 private files without a production
+promotion.
 The capture retained numerical FAIL and independently closed restoration,
 exact42/stop, seven idle zeros, stable production identities and owned cleanup.
 The ON reset failure is consistent with

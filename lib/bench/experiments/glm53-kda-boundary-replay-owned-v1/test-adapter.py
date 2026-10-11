@@ -214,4 +214,172 @@ class Adapter(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'INPUT_BINDING'):O.validate_output(root,C,plan,provider={'unit_test':True},reader_report=expected)
 
 
+
+
+
+class PackedAdapter(unittest.TestCase):
+    def test_actual_packed_closed_packet_and_corruptions(self):
+        packet_path=HERE.parents[1]/'results/glm53-nsr2-kda-packed-bridge-actual-v1.json'
+        packet=json.loads(packet_path.read_bytes())
+        refs={'packet':dict(path='closed/packet.json',original_path=str(packet_path),sha256=O.sha(packet_path))}
+        values={'packet':packet}
+        for name,key in [('closure','closure'),('terminal','actual_terminal'),('chunks','actual_chunks'),('bound_manifest','bound_manifest'),
+                         ('capture_plan','capture_plan'),('identities','identities'),('reader_report','reader_report')]:
+            ref=packet[key];self.assertEqual(O.sha(ref['path']),ref['sha256'])
+            refs[name]=dict(path='closed/'+name+'.json',original_path=ref['path'],sha256=ref['sha256'])
+            values[name]=json.loads(Path(ref['path']).read_bytes())
+        self.assertTrue(O.validate_closed(values,refs,packed=True))
+        self.assertEqual(values['packet']['actual_tool_exit'],1)
+        for mutate in [lambda v:v['packet'].__setitem__('actual_tool_exit',0),
+                       lambda v:v['packet'].__setitem__('numerical_pass',True),
+                       lambda v:v['terminal'].__setitem__('caller_timed_out',True),
+                       lambda v:v['chunks']['actual_exit_observation'].__setitem__('output','{}'),
+                       lambda v:v['closure']['checks'].__setitem__('original_inherited_EX_source_and_supervisor_retention',False),
+                       lambda v:v['reader_report'].__setitem__('common_tp_cpu_packing_geometry',False),
+                       lambda v:v['reader_report']['ranks'][2].__setitem__('state_chain_join_count',1)]:
+            value=copy.deepcopy(values);mutate(value)
+            with self.assertRaises(ValueError):O.validate_closed(value,refs,packed=True)
+        with self.assertRaises(ValueError):O.validate_closed(values,refs)
+
+    def test_packed_unbound_refuses_before_native_or_output(self):
+        plan=json.loads((HERE/'plan-unbound.json').read_bytes());plan['schema']=O.PACKED_SCHEMA
+        with patch.object(O,'load',side_effect=AssertionError('NATIVE_BEFORE_BINDING')):
+            with self.assertRaisesRegex(ValueError,'UNBOUND'):O.verify(HERE,plan)
+        with tempfile.TemporaryDirectory() as d,patch.object(H,'support',return_value=O):
+            out=Path(d)/'gpu.json'
+            with self.assertRaisesRegex(ValueError,'UNBOUND'):H.run(plan,out)
+            self.assertFalse(out.exists())
+        self.assertNotIn('torch',sys.modules);self.assertNotIn('triton',sys.modules)
+
+    def test_actual_packed_native_metadata_body_raw_and_argument_closure(self):
+        module=load('kda_owned_native_cpu_fixture',HERE.parent/'glm53-kda-boundary-replay-v1/test-component.py')
+        module.PackedNative.setUpClass()
+        try:
+            case=module.PackedNative();legacy,spec=case.prepared();spec['status']=O.PACKED_BOUND_STATUS
+            report,writer,_,_,_,error=case.run_metadata_body();self.assertIsNone(error)
+            with tempfile.TemporaryDirectory() as d:
+                directory=Path(d)
+                with (directory/'replay.bin').open('wb') as f:
+                    for record in report['snapshots']['inventory']:
+                        raw=bytes(record['bytes']);f.write(raw);record['sha256']=hashlib.sha256(raw).hexdigest()
+                report['snapshots'].update(file='replay.bin',sha256=O.sha(directory/'replay.bin'))
+                with patch.object(module.C,'source_plan',return_value=legacy):
+                    result=O.validate_rank(directory,report,module.C,0,packed_spec=spec,rank_data=case.data,capture_plan=case.plan)
+                    self.assertEqual(result['snapshots'],spec['snapshot_count']);self.assertEqual(result['bytes'],spec['snapshot_bytes'])
+                    # Load the actual private component/reader locations, not a
+                    # module with source-tree HERE accidentally retained.
+                    private=directory/'private';(private/'component').mkdir(parents=True)
+                    (private/'component/component.py').write_bytes(Path(module.C.__file__).read_bytes())
+                    (private/'component/plan.json').write_text(json.dumps(legacy))
+                    (private/'reader.py').write_bytes(Path(case.reader.__file__).read_bytes())
+                    copied=load('kda_owned_actual_private_component',private/'component/component.py')
+                    selected=O.validate_rank(directory,report,copied,0,packed_spec=spec,rank_data=case.data,capture_plan=case.plan)
+                    self.assertEqual(selected,result)
+                    copied_reader=load('kda_owned_actual_private_reader',private/'reader.py')
+                    explicit=O.validate_rank(directory,report,copied,0,packed_spec=spec,rank_data=case.data,capture_plan=case.plan,reader=copied_reader)
+                    self.assertEqual(explicit,result)
+                    (private/'reader.py').write_text('# CORRUPTED PRIVATE READER\n')
+                    with self.assertRaisesRegex(ValueError,'READER_SOURCE_PIN'):
+                        O.validate_rank(directory,report,copied,0,packed_spec=spec,rank_data=case.data,capture_plan=case.plan)
+
+                    for mutate in [lambda v:v['snapshots']['inventory'][0].__setitem__('offset',1),
+                                   lambda v:v['arguments'][0]['history_pool']['source_seed_sha256'].__setitem__('history_0','f'*64),
+                                   lambda v:v['arguments'][0]['state_pool']['source_seed_views']['state_0'].__setitem__('data_ptr',1),
+                                   lambda v:v['arguments'][0]['QKV'].__setitem__('QKV_pointers',[1,1,3]),
+                                   lambda v:v['arguments'][7]['QKV'][1]['initial_state_sha256'].__setitem__(0,'f'*64),
+                                   lambda v:v['arguments'][0]['convolution'].__setitem__('query_dtype','torch.int64'),
+                                   lambda v:v['fusion_dispatch'][0].__setitem__('chunk_indices_dtype','torch.int64'),
+                                   lambda v:v['fusion_dispatch'][0].__setitem__('fuse_diagonal',not v['fusion_dispatch'][0]['fuse_diagonal']),
+                                   lambda v:v['arguments'][0].__setitem__('canaries','CHANGED'),
+                                   lambda v:v['memory'][0].__setitem__('memory_reserved',1<<30)]:
+                        changed=copy.deepcopy(report);mutate(changed)
+                        with self.assertRaises(ValueError):O.validate_rank(directory,changed,module.C,0,packed_spec=spec,rank_data=case.data,capture_plan=case.plan)
+                    with (directory/'replay.bin').open('r+b') as f:f.write(b'\x01')
+                    with self.assertRaisesRegex(ValueError,'RAW_HASH'):O.validate_rank(directory,report,module.C,0,packed_spec=spec,rank_data=case.data,capture_plan=case.plan)
+        finally:module.PackedNative.tearDownClass()
+
+    def test_packed_specs_and_four_rank_output_actual_validator(self):
+        module=load('kda_owned_full_output_cpu_fixture',HERE.parent/'glm53-kda-boundary-replay-v1/test-component.py')
+        module.PackedNative.setUpClass()
+        try:
+            case=module.PackedNative();legacy,_=case.prepared()
+            report,writer,_,_,_,error=case.run_metadata_body();self.assertIsNone(error)
+            datas=[]
+            for rank in range(4):
+                data=copy.deepcopy(case.data);data['rank']=rank;data['identity']['pid']+=rank
+                data['source_record']['rank']=rank;data['source_record']['producer_identity']=data['identity']
+                for packet in data['packets'].values():
+                    packet['record']['rank']=rank;packet['record']['context']['rank']=rank
+                datas.append(data)
+            reads=[]
+            def read(directory,plan,rank,identity):
+                self.assertEqual(identity,datas[rank]['identity']);reads.append(rank);return datas[rank]
+            reader=case.reader
+            values=dict(capture_plan=case.plan,identities=dict(ranks={str(r):d['identity'] for r,d in enumerate(datas)}))
+            with tempfile.TemporaryDirectory() as d,patch.object(module.C,'source_plan',return_value=legacy),patch.object(reader,'read_rank',side_effect=read):
+                root=Path(d);fixture=root/'fixture';fixture.mkdir();(fixture/'component').mkdir()
+                specs,output=O.packed_bound_specs(module.C,reader,values,fixture)
+                self.assertEqual(reads,list(range(4)));self.assertEqual(output['raw_bytes_total'],sum(s['snapshot_bytes'] for s in specs))
+                # Explicit fixture-only reader substitution; component data guards still run.
+                refs={}
+                for key in ('capture_plan','identities'):
+                    path=fixture/(key+'.json');path.write_text(json.dumps(values[key]))
+                    refs[key]=dict(path=path.name,original_path=str(path),sha256=O.sha(path))
+                refs['packet']=dict(sha256='a'*64)
+                plan=dict(schema=O.PACKED_SCHEMA,runtime=legacy['bindings']['execution_runtime'],
+                    bindings=dict(completed_capture=refs),HIP_library=dict(path=str(HERE/'owned.py'),sha256=O.sha(HERE/'owned.py')),
+                    packed_replay=dict(capture_schema='GLM53_KDA_CACHE_BOUNDARY_PLAN_V2',per_rank=specs),output=output)
+                rows=[];expected=dict(ranks=[]);zero={k:0 for k in ('memory_allocated','memory_reserved','max_memory_allocated','max_memory_reserved')}
+                for rank in range(4):
+                    directory=root/('rank-'+str(rank));directory.mkdir()
+                    if rank==0:
+                        with (directory/'replay.bin').open('wb') as f:
+                            for record in report['snapshots']['inventory']:f.write(bytes(record['bytes']))
+                    else:os.link(root/'rank-0/replay.bin',directory/'replay.bin')
+                    value=copy.deepcopy(report);value['rank']=rank;value['capture_identity']=datas[rank]['identity']
+                    for record in value['snapshots']['inventory']:
+                        record['rank']=rank;record['sha256']=hashlib.sha256(bytes(record['bytes'])).hexdigest()
+                    value['snapshots'].update(file='replay.bin',sha256=O.sha(directory/'replay.bin'))
+                    (directory/'report.json').write_text(json.dumps(value))
+                    row=O.validate_rank(directory,value,module.C,rank,packed_spec=specs[rank],rank_data=datas[rank],capture_plan=case.plan)
+                    rows.append(dict(**row,report_sha256=O.sha(directory/'report.json')))
+                    expected['ranks'].append(dict(producer_identity=value['capture_identity'],summary=value['capture_summary']))
+                hip=dict(path=str(Path(plan['HIP_library']['path']).resolve()),sha256=plan['HIP_library']['sha256'])
+                summary=dict(schema=O.PACKED_REPORT_SCHEMA,status='COMPLETE_FOUR_SHARD_DIAGNOSTIC_WITHOUT_NUMERICAL_PASS',completed_ranks=list(range(4)),
+                    ranks=rows,numerical_pass=False,provider_environment={'CPU_FIXTURE':True},runtime=plan['runtime'],shared_fixture_seconds=600,
+                    capture_root_receipt_sha256='a'*64,loaded_HIP_before=[hip],loaded_HIP_after=[hip],memory_startup=zero,memory_final=zero)
+                (root/'gpu.json').write_text(json.dumps(summary));reads.clear()
+                with patch.object(module.C,'__file__',str(fixture/'component/component.py')),patch.object(O,'load',return_value=reader):
+                    result=O.validate_output(root,module.C,plan,provider={'CPU_FIXTURE':True},reader_report=expected)
+                    self.assertEqual(len(result),4);self.assertEqual(reads,list(range(4)))
+                    for mutate in [lambda v:v.__setitem__('completed_ranks',[0,1,2]),lambda v:v.__setitem__('loaded_HIP_after',[]),
+                                   lambda v:v['ranks'][1].__setitem__('bytes',0),lambda v:v['memory_final'].__setitem__('memory_reserved',1<<30)]:
+                        value=copy.deepcopy(summary);mutate(value);(root/'gpu.json').write_text(json.dumps(value))
+                        with self.assertRaises(ValueError):O.validate_output(root,module.C,plan,provider={'CPU_FIXTURE':True},reader_report=expected)
+        finally:module.PackedNative.tearDownClass()
+
+    def test_v1_bodies_and_remote_lifetime_preserved(self):
+        frozen=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-boundary-replay-root-fixture-v2')
+        def functions(path):return {n.name:n for n in ast.parse(path.read_text()).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+        old,new=functions(frozen/'owned.py'),functions(HERE/'owned.py')
+        for name in old:
+            node=copy.deepcopy(new[name])
+            if name in ('validate_closed','verify','validate_rank','validate_output'):
+                node.body=node.body[1:];node.args=old[name].args
+            self.assertEqual(ast.dump(node),ast.dump(old[name]),name)
+        class Default(ast.NodeTransformer):
+            def visit_If(self,node):
+                if isinstance(node.test,ast.Name) and node.test.id=='packed':
+                    return [self.visit(n) for n in node.orelse]
+                return self.generic_visit(node)
+            def visit_Assign(self,node):
+                if any(isinstance(n,ast.Name) and n.id=='packed' for n in node.targets):return None
+                return self.generic_visit(node)
+        before=functions(frozen/'remote-helper.py');after=functions(HERE/'remote-helper.py')
+        for name in before:
+            node=Default().visit(copy.deepcopy(after[name]))
+            self.assertEqual(ast.dump(node),ast.dump(before[name]),name)
+        self.assertEqual(O.BOUNDS,dict(fixture_seconds=600,guardian_seconds=630,parent_seconds=660,max_allocated_bytes_exclusive=1<<30,max_reserved_bytes_exclusive=1<<30))
+
+
 if __name__=='__main__':unittest.main()

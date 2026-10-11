@@ -1,8 +1,17 @@
 # Current KDA replay entrypoint
 
-The corrected **v2** replay completed in root session 16026 with exit 0; root
-independently archived it in session 24821 with exit 0. This is the single current
-KDA replay guide. The completed supervisor remains
+This is the single current KDA replay guide. The current NSR2 case uses the
+existing preparation, owned replay, recipe and saved analyzer with an explicit
+packed V2 binding. Raw captures and native outputs stay in the campaign
+archive. Production changes require a separate numerical and OMP qualification.
+
+The [NSR2 source/preparation receipt](../../results/glm53-nsr2-kda-packed-replay-source-preparation-actual-v1.json)
+records actual preparation session38628/exit0, the complete 53-path inventory,
+final source and CPU controls, and the generated supervisor's local plan.
+Native execution and numerical analysis are separate qualifications.
+
+The earlier focused h6 **v2** replay completed in root session 16026 with exit 0;
+root independently archived it in session 24821 with exit 0. Its completed supervisor remains
 `G/codex/kda-boundary-replay-supervisor-root-v2.py`, where
 `G=/mnt/Home/src/nixos-config/artifacts/glm53-campaign`. The v1 run failed a
 frontend assertion; its partial data and restoration receipt remain historical
@@ -144,8 +153,8 @@ owns fresh binding, capture, restoration and the unchanged numerical gates;
 actual collection completed with numerical FAIL and independent restoration/health closure. The old focused h6 parent uses a
 different request fixture and must not stand in for this case.
 
-Extend the existing [replay component](../glm53-kda-boundary-replay-v1/component.py)
-for these packets. Bind trained parameters and actual dispatch observations;
+The existing [replay component](../glm53-kda-boundary-replay-v1/component.py)
+now implements the optional packed diagnostic. Bind trained parameters and actual dispatch observations;
 all twelve existing replay arithmetic-source pins match the OFF package.
 First reproduce each captured convolution/core, then compare whole/split with
 identical operands and initial state, carrying history/state across the split
@@ -154,7 +163,7 @@ source inferences until execution is observed.
 
 Actual layouts are 716+256, 541+448 and 797+192 rows; all three have16 per-sequence64-token chunks. Source selection predicts the same fused branch for each, with original dispatch still unobserved. The selected initial FP32 state/BF16 history match A/B exactly, and the selected A1-final→A2-initial chain is exact. QKV differs from position3072 on every rank, before convolution/recurrence. This collected NSR2 comparison therefore does not share the earlier h6 differing-initial-state explanation. Reproduce convolution and core separately from each invocation's captured inputs, then use matched A-concat/B-whole target inputs to isolate whole797 versus carried256+541 arithmetic. Foreign peers use their own captured initial snapshots; only the selected target has the required carry chain. Bulk packet bytes and CPU receipts stay in the existing campaign archive.
 
-The proposed capture is limited to three selected forwards, at most 1024
+The completed capture is limited to three selected forwards, at most 1024
 logical rows/four peers each, 128 MiB per rank, 20 MiB per packet and 32
 transfers, with overflow or different target ranges refused. Reuse the existing
 collector's fetch90s/host and reader180s bounds within the existing NSR2 bridge's
@@ -167,6 +176,23 @@ The envelope is unchanged: native600s, guardian630s, SSH660s, checked fetch180s
 and outer parent2100s. One native budget covers imports and all four shards;
 there is no result-dependent extension.
 
+Packed preparation uses `prepare.py --binding PATH --out FRESH_BUNDLE` with
+schema `GLM53_KDA_PACKED_BOUNDARY_REPLAY_ROOT_BINDING_V2`. It independently
+checks the closed capture and assembles the same 53-path private inventory.
+Per-rank snapshots derive from authenticated peer geometry; the observed case
+declares 76 snapshots and 227,180,544 bytes per rank. The packed fetch envelope
+is explicitly 256 MiB per rank through the parent, outer validator and analyzer.
+The original fetch envelope remains the default for historical V1 inputs.
+
+After an actual successful preparation, `recipe.py --packed --preparation PATH
+--preparation-sha256 SHA --fixture FRESH_BUNDLE --label FRESH_LABEL --out
+FRESH_SUPERVISOR` rebinds the existing owner. Its AST gate permits only asset
+pins, the actual preparation session, count metadata, runtime description and
+the packed saved-fetch bound. Lease, production health and process cleanup
+bodies remain unchanged. The saved analyzer requires a closed actual replay
+receipt and `--packed-owned-sha256 SHA`; native completion alone cannot assign
+causality or qualify model quality/performance.
+
 The source correction adds matching `intermediate_state_indices` to the
 validated convolution update call; no intermediate window/tree flags are
 introduced. Corrected component SHA is
@@ -175,7 +201,7 @@ The twelve arithmetic files, reduction order, clones and native counts are
 unchanged. The targeted installed-frontend evidence is
 [conv API fix receipt](../../results/glm53-kda-boundary-replay-conv-api-fix-source-cpu-v1.json).
 
-Preparation and source emission are already complete. `recipe.py` remains a
+Historical h6 preparation and source emission are complete. `recipe.py` remains a
 CPU-only maintenance tool: its default prints the plan, and an explicit emit
 requires the actual preparation receipt. It derives the exact inventory from
 the pinned original manifest. Both manifests contain 53 paths (capture12,

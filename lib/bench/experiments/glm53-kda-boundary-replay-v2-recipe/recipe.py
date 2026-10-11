@@ -95,6 +95,85 @@ def rebind(source,constants,session):
     return source
 
 
+def packed_rebind(source,constants,session):
+    """Reuse the same owner; only packed asset pins and count metadata vary."""
+    extras={'HELPER_SHA','GUARDIAN_SHA'}
+    need(set(constants)==KEYS|extras and all(pin(constants[k]) for k in extras),'PACKED_SUPERVISOR_PINS')
+    result=rebind(source,{k:constants[k] for k in KEYS},session)
+    tree=ast.parse(result);lines=result.splitlines(keepends=True);starts=[];offset=0
+    for line in lines:starts.append(offset);offset+=len(line)
+    edits=[];found=set()
+    for node in tree.body:
+        if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name) and node.targets[0].id in extras:
+            found.add(node.targets[0].id)
+            value=node.value
+            edits.append((starts[value.lineno-1]+value.col_offset,starts[value.end_lineno-1]+value.end_col_offset,repr(constants[node.targets[0].id])))
+    need(found==extras,'PACKED_EXACT_HELPER_GUARDIAN_SITES')
+    for begin,end,text in sorted(edits,reverse=True):result=result[:begin]+text+result[end:]
+    counts="'ranks': rows, 'snapshots': 368, 'bytes': 551288832,"
+    need(result.count(counts)==1,'PACKED_EXACT_SAVED_COUNT_SITE')
+    result=result.replace(counts,"'ranks': rows, 'snapshots': sum(r['snapshots'] for r in rows), 'bytes': sum(r['bytes'] for r in rows),")
+    fetch_call="fetch.checked_local(root, h.read(root / 'fetch-manifest.json'))"
+    need(result.count(fetch_call)==1,'PACKED_EXACT_SAVED_FETCH_BOUND_SITE')
+    result=result.replace(fetch_call,"fetch.checked_local(root, h.read(root / 'fetch-manifest.json'), raw_max=fetch.PACKED_RAW_MAX)")
+    description="'runtime_copy': 'Exact9ff closure already staged; native executing provider will be independently checked',"
+    need(result.count(description)==1,'PACKED_EXACT_RUNTIME_DESCRIPTION_SITE')
+    result=result.replace(description,"'runtime_copy': 'Bound runtime closure staged separately; executing provider checked by the owned helper',")
+    # Every function apart from count metadata and the explicit saved-fetch
+    # envelope stays equivalent at AST level;
+    # equivalent at AST level; lease, health and owned cleanup are unchanged.
+    baseline=ast.parse(rebind(source,{k:constants[k] for k in KEYS},session));updated=ast.parse(result)
+    base_functions={n.name:n for n in baseline.body if isinstance(n,ast.FunctionDef)}
+    for node in updated.body:
+        if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name) and node.targets[0].id in extras:
+            original=next(n for n in baseline.body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and n.targets[0].id==node.targets[0].id)
+            node.value=copy.deepcopy(original.value)
+        elif isinstance(node,ast.FunctionDef) and node.name in ('plan','validate_report'):
+            for current in ast.walk(node):
+                if isinstance(current,ast.Call) and ast.unparse(current.func)=='fetch.checked_local':
+                    need(node.name=='validate_report' and len(current.keywords)==1
+                         and current.keywords[0].arg=='raw_max'
+                         and ast.unparse(current.keywords[0].value)=='fetch.PACKED_RAW_MAX','PACKED_ONLY_SAVED_FETCH_BOUND')
+                    current.keywords=[]
+                if isinstance(current,ast.Dict):
+                    for i,key in enumerate(current.keys):
+                        if isinstance(key,ast.Constant) and key.value in ('runtime_copy','snapshots','bytes'):
+                            old=next(v for d in ast.walk(base_functions[node.name]) if isinstance(d,ast.Dict)
+                                     for k,v in zip(d.keys,d.values) if isinstance(k,ast.Constant) and k.value==key.value)
+                            current.values[i]=copy.deepcopy(old)
+    need(ast.dump(baseline,include_attributes=False)==ast.dump(updated,include_attributes=False),'PACKED_ONLY_PIN_COUNT_AND_FETCH_BOUND_CHANGES')
+    compile(result,'packed_existing_supervisor','exec')
+    return result
+
+
+def emit_packed(preparation,preparation_pin,fixture,label,out):
+    need(pin(preparation_pin) and sha(OLD)==OLD_SHA,'PACKED_PINNED_EXISTING_SUPERVISOR')
+    preparation,fixture,out=map(plain,(preparation,fixture,out))
+    need(sha(preparation)==preparation_pin and not out.exists() and out.parent.is_dir()
+         and not out.is_relative_to(fixture) and out!=SUPERVISOR
+         and isinstance(label,str) and re.fullmatch('codex-[a-z0-9][a-z0-9_-]{0,63}',label),'PACKED_FRESH_BOUND_PATHS')
+    prepared=json.loads(preparation.read_bytes());terminal=prepared['terminal'];launch=prepared['launch']
+    need(type(terminal['exit_code']) is int and terminal['exit_code']==0 and type(launch['session_id']) is int
+         and launch['session_id']>0,'PACKED_ACTUAL_PREPARATION_TERMINAL')
+    proof=json.loads(terminal['output'])
+    need(proof['status']=='PREPARED_LOCAL_ONLY_NATIVE_UNQUALIFIED' and proof['native_or_network_or_lease_actions'] is False
+         and proof['bundle']==str(fixture),'PACKED_ACTUAL_PREPARATION_OUTPUT')
+    manifest=json.loads((fixture/'manifest.json').read_bytes());validate_inventory(manifest)
+    actual={str(p.relative_to(fixture)) for p in fixture.rglob('*') if p.is_file()}-{'manifest.json'}
+    need(actual==set(manifest['files']) and all(pin(h) and sha(fixture/p)==h for p,h in manifest['files'].items()),'PACKED_COMPLETE_PRIVATE_FILE_PINS')
+    for name,key in (('manifest.json','manifest_sha256'),('parent-arm.py','parent_sha256'),('plan.json','plan_sha256'),('remote-helper.py','helper_sha256')):
+        need(pin(proof[key]) and sha(fixture/name)==proof[key],'PACKED_ACTUAL_ASSET_BINDING')
+    owned_plan=json.loads((fixture/'plan.json').read_bytes())
+    need(owned_plan['schema']=='GLM53_KDA_PACKED_BOUNDARY_REPLAY_OWNED_PLAN_V2','PACKED_EXPLICIT_OWNED_PLAN')
+    constants=dict(FIXTURE=str(fixture),MANIFEST_SHA=proof['manifest_sha256'],PARENT_SHA=proof['parent_sha256'],
+        PLAN_SHA=proof['plan_sha256'],LABEL=label,ROOT_PREPARATION=str(preparation),ROOT_PREPARATION_SHA=preparation_pin,
+        HELPER_SHA=proof['helper_sha256'],GUARDIAN_SHA=sha(fixture/'remote-guardian.py'))
+    text=packed_rebind(OLD.read_text(),constants,launch['session_id'])
+    with out.open('x') as stream:stream.write(text);stream.flush();os.fsync(stream.fileno())
+    return dict(status='GENERATED_SOURCE_ONLY_PACKED_SUPERVISOR_NOT_EXECUTED',supervisor=dict(path=str(out),sha256=sha(out)),
+        actual_preparation_session=launch['session_id'],constants=constants,native_or_network_or_lease_actions=False)
+
+
 def source_recipe():
     prepare=ROOT_W/'lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/prepare.py'
     binding=prepare.with_name('binding-source-proposal.json')
@@ -140,7 +219,13 @@ def emit(preparation_pin,out):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--preparation-sha256');p.add_argument('--out',type=Path);args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--preparation-sha256');p.add_argument('--out',type=Path)
+    p.add_argument('--packed',action='store_true');p.add_argument('--preparation',type=Path);p.add_argument('--fixture',type=Path);p.add_argument('--label')
+    args=p.parse_args()
+    if args.packed:
+        need(all((args.preparation,args.preparation_sha256,args.fixture,args.label,args.out)),'PACKED_ALL_EXPLICIT_PREPARATION_BINDINGS')
+        print(json.dumps(emit_packed(args.preparation,args.preparation_sha256,args.fixture,args.label,args.out),indent=2,sort_keys=True));return 0
+    need(not any((args.preparation,args.fixture,args.label)),'PACKED_SELECTION_REQUIRED')
     if not args.preparation_sha256 and args.out is None:print(json.dumps(source_recipe(),indent=2,sort_keys=True));return 0
     need(args.preparation_sha256 is not None and args.out is not None,'ACTUAL_PREPARATION_PIN_AND_FRESH_SOURCE_REQUIRED')
     print(json.dumps(emit(args.preparation_sha256,args.out),indent=2,sort_keys=True));return 0

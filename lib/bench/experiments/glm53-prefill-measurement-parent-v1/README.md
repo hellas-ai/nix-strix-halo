@@ -124,19 +124,21 @@ GRAPH_TIMING diagnostics and spec-only residues. Adaptive/forced/cache-depth/
 geometry defaults stay off; inherited values 1 must not leak. The source-qualified
 inventory is in the saved-rate note; old frozen maps stay unchanged.
 
-Current blocker: root d81e4dca records that bridge-v2 missed **all real-C4 forced
-score groups** and its numerical diagnostics exceeded unchanged limits. The
-actual-source regression reproduces the pre0053 continuation-row admission bug.
-An admission-fix overlay and a fresh successful same-package bridge are required;
-the effective A baseline/runtime bindings await root's decision. No passing
-bridge or attribution is claimed. A bridge at 196608/.83/cadence1 also does not
+Current blocker: numerical agreement still exceeds the unchanged limits.
+The admission correction was built and the later OFF controls completed real
+C4 forced-score coverage on all four ranks; missing coverage is a historical
+failure, not the current blocker. The
+[latest paired control](../../results/glm53-nsr2-cache-depth-matched-control-actual.json)
+and [packed capture](../../results/glm53-nsr2-kda-packed-bridge-actual-v1.json)
+retain their numerical failures and independent production restoration.
+No passing bridge or attribution is claimed. A bridge at 196608/.83/cadence1 also does not
 qualify the matched 131072/.75/cadence0 envelope. Preserve .002/.0005 floors,
 .02/.005 caps/calibration, positive DECODE coverage and full-vector diagnostics.
 Known packed-prefix losses remain independent; exact conversion/native controls
 and equal greedy outputs do not qualify changed reductions.
 
-Only the nonce separation is authorized for code now. Runtime allowlisting and
-ixij source-plan/stage bindings remain pending; the helper still requires NSR2/
+Runtime allowlisting and ixij source-plan/stage bindings remain pending;
+the helper still requires NSR2/
 y217. Future derivatives retain the same control/restore functions, 4200-second
 lane bound and original y217 restoration. Root alone binds and runs fresh lanes.
 

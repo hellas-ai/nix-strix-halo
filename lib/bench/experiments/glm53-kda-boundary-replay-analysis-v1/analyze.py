@@ -17,6 +17,8 @@ HERE = Path(__file__).resolve().parent
 OWNED = HERE.parent / 'glm53-kda-boundary-replay-owned-v1' / 'owned.py'
 OWNED_SHA = '579d98b25e519e1933a07a5b31db6f315f0122d16ae61d97dd5fb754b966fb26'
 SCHEMA = 'GLM53_KDA_BOUNDARY_REPLAY_SAVED_ANALYSIS_V1'
+PACKED_SCHEMA = 'GLM53_KDA_PACKED_REPLAY_SAVED_ANALYSIS_V1'
+PACKED_CAPTURE_SCHEMA = 'GLM53_KDA_CACHE_BOUNDARY_PLAN_V2'
 SIZES = {'torch.bfloat16': 2, 'torch.float32': 4, 'torch.float64': 8}
 OUTPUT_LIMIT = 128 * 1024**2
 _bf16 = None
@@ -301,6 +303,136 @@ def reshape(value, shape):
     return blob(value['raw'], value['dtype'], shape)
 
 
+def packed_compare(reference, candidate, peers, *, axis):
+    """Use the same numerical math, with actual semantic peer/row labels."""
+    need(reference['shape'] == candidate['shape'] and axis in (0, 1), 'PACKED_COMPARISON_SHAPE')
+    shape = reference['shape']
+    need(axis < len(shape) and math.prod(shape[:axis]) == 1, 'PACKED_TEMPORAL_AXIS')
+    tokens = shape[axis]
+    cursor = 0
+    labels = []
+    for peer in peers:
+        start, end = peer['range']
+        need(type(start) is int and type(end) is int and 0 <= start < end
+             and peer['row_start'] == cursor and peer['extend'] == end-start,
+             'PACKED_CONTIGUOUS_PEER_ROWS')
+        labels.extend(dict(peer=peer['peer'], rid_sha256=peer['rid_sha256'], position=p) for p in range(start, end))
+        cursor += end-start
+    need(cursor == tokens, 'PACKED_COMPLETE_PEER_ROW_LABELS')
+    result = compare(reference, candidate)
+    width = math.prod(shape[axis+1:])
+    row_shape = list(shape)
+    row_shape[axis] = 1
+    rows = []
+    retained = ('bits_differing', 'numeric_differing', 'finite_pairs', 'nan_position_differences',
+                'nan_payload_or_sign_differing', 'nonfinite_bits_differing', 'nonfinite_class_differences',
+                'signed_zero_differences', 'finite_max_abs_delta', 'finite_rms_delta',
+                'finite_relative_l2_delta', 'finite_steps_max', 'first_bits_difference', 'first_numeric_difference')
+    for row, label in enumerate(labels):
+        values = []
+        for value in (reference, candidate):
+            size = width*SIZES[value['dtype']]
+            values.append(blob(value['raw'][row*size:(row+1)*size], value['dtype'], row_shape))
+        metrics = compare(*values)
+        rows.append(dict(**label, packed_row=row, **{k:metrics[k] for k in retained}))
+    return dict(full=result, positions=rows)
+
+
+def packed_rank_analysis(raw, report, data, component, capture_plan, *, reader=None):
+    """Optional packed frontend; the caller must first qualify capture/closure."""
+    need(capture_plan.get('schema') == PACKED_CAPTURE_SCHEMA, 'PACKED_CAPTURE_PLAN_REQUIRED')
+    inputs = component.packed_replay_inputs(data, capture_plan, reader=reader)
+    specs = component.packed_snapshot_spec(capture_plan, data, reader=reader)
+    need(report['schema'] == component.PACKED_REPLAY_SCHEMA
+         and report['status'] == component.PACKED_COMPLETE_STATUS
+         and type(report['rank']) is int and report['rank'] == data['rank']
+         and report['capture_identity'] == data['identity'] and report['capture_summary'] == data['summary'],
+         'PACKED_COMPLETE_BOUND_RANK_REPORT')
+    receipt = report['snapshots']
+    need(receipt['file'] == 'replay.bin' and type(receipt['bytes']) is int and receipt['bytes'] == len(raw)
+         and receipt['maximum_bytes'] == component.RAW_LIMIT and 0 < len(raw) <= component.RAW_LIMIT
+         and receipt['sha256'] == sha(raw) and len(receipt['inventory']) == len(specs),
+         'PACKED_COMPLETE_RAW_SNAPSHOT_INVENTORY')
+    values = {}; offset = 0
+    for record, expected in zip(receipt['inventory'], specs, strict=True):
+        need(set(record) == set(expected)|{'rank','offset','sha256'}
+             and {k:record[k] for k in expected} == expected
+             and type(record['rank']) is int and record['rank'] == data['rank']
+             and type(record['offset']) is int and record['offset'] == offset
+             and type(expected['bytes']) is int and expected['bytes'] > 0,
+             'PACKED_DYNAMIC_SNAPSHOT_SPEC_AND_ORDER')
+        need(expected['key'] not in values, 'PACKED_UNIQUE_SNAPSHOT_KEYS')
+        values[expected['key']] = snapshot(raw, record)
+        offset += expected['bytes']
+    need(offset == len(raw), 'PACKED_NO_UNREFERENCED_RAW_BYTES')
+
+    def get(**selector):
+        found = [s for s in specs if all(s[k] == v for k,v in selector.items())]
+        need(len(found) == 1, 'PACKED_UNIQUE_SEMANTIC_SNAPSHOT_REFERENCE')
+        return values[found[0]['key']]
+
+    packets = data['packets']; captured_rows = []; prior = {}
+    for (case, range_), entry in inputs.items():
+        context = entry['context']; peers = context['peers']; initial = packets[case,range_,'initial']
+        final = packets[case,range_,'final']; originals = {
+            'conv':captured(packets[case,range_,'conv_output']['fields']['conv_output']),
+            'core':captured(packets[case,range_,'core']['fields']['core'])}
+        for repetition in range(2):
+            selector = dict(scope='captured_invocation', case=case, range=list(range_),
+                            invocation=context['invocation'], repetition=repetition)
+            current = {lane:get(**selector,lane=lane,field='output') for lane in ('conv','core')}
+            row = dict(case=case,range=list(range_),invocation=context['invocation'],repetition=repetition,
+                context=context,own_initial={name:dict(sha256=sha(f['raw']),metadata=f['meta']) for name,f in initial['fields'].items()},
+                conv_vs_captured=packed_compare(originals['conv'],current['conv'],peers,axis=0),
+                core_vs_captured=packed_compare(originals['core'],current['core'],peers,axis=1),all_peer_final=[])
+            for peer in peers:
+                index = peer['peer']; state = get(**selector,lane='core',field='state_'+str(index))
+                history = get(**selector,lane='conv',field='history_'+str(index))
+                current['state_'+str(index)] = state; current['history_'+str(index)] = history
+                row['all_peer_final'].append(dict(peer=peer,
+                    state_vs_captured=compare(captured(final['fields']['state_'+str(index)]),state),
+                    history_vs_captured=compare(captured(final['fields']['history_'+str(index)]),history)))
+            if repetition:
+                row['repeats'] = {name:(packed_compare(prior[case,range_][name],value,peers,axis=0 if name=='conv' else 1)
+                    if name in ('conv','core') else compare(prior[case,range_][name],value)) for name,value in current.items()}
+            captured_rows.append(row); prior[case,range_] = current
+
+    phase = {c['phase']:c for c in capture_plan['cases']}; controlled = []; previous = {}
+    for label in ('A-concat-own-initial','B-whole-own-initial'):
+        case = phase[label[0]]; selected = [packets[case['label'],tuple(r),'projection']['peer'] for r in case['ranges']]
+        peer = dict(selected[0],row_start=0,extend=797,range=[3072,3869])
+        for repetition in range(2):
+            selector = dict(scope='identical_target',cohort=label,repetition=repetition)
+            current = {lane:{field:get(**selector,lane=lane,field=field) for field in
+                        ('conv_output','core_output','final_state','final_history')} for lane in ('whole','split')}
+            carry = {field:get(**selector,lane='split',field='carry_'+field) for field in ('state','history')}
+            current['split'].update({'carry_'+field:value for field,value in carry.items()})
+            compare_field = lambda left,right,field: (packed_compare(left,right,[peer],axis=0 if field=='conv_output' else 1)
+                if field in ('conv_output','core_output') else compare(left,right))
+            initial = packets[case['label'],tuple(case['ranges'][0]),'initial']['fields']
+            selected_index = selected[0]['peer']
+            row = dict(cohort=label,repetition=repetition,semantic_range=[3072,3869],split_ranges=[[3072,3328],[3328,3869]],
+                declared_initial_source={field:dict(sha256=sha(initial[field+'_'+str(selected_index)]['raw']),
+                    metadata=initial[field+'_'+str(selected_index)]['meta']) for field in ('state','history')},
+                whole_vs_split={field:compare_field(current['whole'][field],current['split'][field],field) for field in current['whole']},
+                carried_target={field:dict(dtype=value['dtype'],shape=value['shape'],bytes=len(value['raw']),sha256=value['sha256'])
+                    for field,value in carry.items()},
+                carried_target_scope='Raw split-boundary snapshots; continuity requires pinned native argument/seed receipts, not a self-equality assertion.')
+            if case['phase']=='A':
+                boundary = packets[case['label'],tuple(case['ranges'][0]),'final']['fields']
+                row['isolated_carry_vs_captured_packed_A1_final']={field:compare(
+                    captured(boundary[field+'_'+str(selected_index)]),get(**selector,lane='split',field='carry_'+field))
+                    for field in ('state','history')}
+            if repetition:
+                row['repeats']={lane:{field:compare_field(previous[label][lane][field],value,field)
+                    for field,value in fields.items()} for lane,fields in current.items()}
+            controlled.append(row); previous[label]=current
+    return dict(rank=data['rank'],capture_identity=data['identity'],capture_summary=data['summary'],snapshots=receipt,
+        captured_invocations=captured_rows,identical_target_controls=controlled,
+        scope='Every captured packed invocation uses its own initial state/history; identical target controls are separate declared isolated797 whole/split lanes.',
+        numerical_pass=False,model_quality='UNASSESSED',causal_attribution='UNASSIGNED',timing='NOT_COLLECTED')
+
+
 def rank_analysis(raw, report, data, component):
     get = lambda ref: snapshot(raw, ref)
     packets = data['packets']
@@ -367,27 +499,60 @@ def rank_analysis(raw, report, data, component):
         numerical_pass=False,model_quality='UNASSESSED',causal_attribution='UNASSIGNED',timing='NOT_COLLECTED')
 
 
-def assess(fixture, manifest_sha, run, completion_ref):
+def assess(fixture, manifest_sha, run, completion_ref, *, packed_owned_sha256=None):
     fixture,run=plain(fixture),plain(run)
     need(isinstance(manifest_sha,str) and re.fullmatch('[0-9a-f]{64}',manifest_sha)
          and completion_ref is not None, 'UNBOUND_SAVED_ANALYSIS')
+    need(packed_owned_sha256 is None or isinstance(packed_owned_sha256,str)
+         and re.fullmatch('[0-9a-f]{64}',packed_owned_sha256),'PACKED_EXPLICIT_OWNED_SOURCE_PIN')
     need(file_sha(fixture/'manifest.json')==manifest_sha,'PRIVATE_MANIFEST_PIN')
     completed=complete(completion_ref,fixture,run,manifest_sha)
     manifest=json.loads((fixture/'manifest.json').read_bytes())
-    need(manifest['files']['owned.py']==OWNED_SHA,'EXACT_REVIEWED_OWNED_VALIDATOR')
-    owned=load(fixture/'owned.py','kda_saved_owned_analysis',OWNED_SHA)
+    packed = packed_owned_sha256 is not None
+    owned_pin = packed_owned_sha256 if packed else OWNED_SHA
+    need(isinstance(owned_pin,str) and re.fullmatch('[0-9a-f]{64}',owned_pin)
+         and manifest['files']['owned.py']==owned_pin,'EXACT_REVIEWED_OWNED_VALIDATOR')
+    owned=load(fixture/'owned.py','kda_saved_owned_analysis',owned_pin)
     plan=json.loads((fixture/'plan.json').read_bytes())
     component,reader,values,parameters,provider=owned.verify(fixture,plan)
     data_root=run/'remote-evidence'
     fetch_pin=manifest['files']['fetch.py'];fetch=load(fixture/'fetch.py','kda_saved_fetch_validator',fetch_pin)
-    fetch.checked_local(data_root,json.loads((data_root/'fetch-manifest.json').read_bytes()))
+    fetch_kwargs={'raw_max':fetch.PACKED_RAW_MAX} if packed else {}
+    fetch.checked_local(data_root,json.loads((data_root/'fetch-manifest.json').read_bytes()),**fetch_kwargs)
     raw_validation=owned.validate_output(data_root,component,plan,provider=provider,reader_report=values['reader_report'])
     ids=values['identities'];capture_plan=values['capture_plan'];reports=[]
+    if packed:
+        need(capture_plan.get('schema')==PACKED_CAPTURE_SCHEMA
+             and values['reader_report']['schema']=='GLM53_KDA_PACKED_RANGE_SAVED_ANALYSIS_V1'
+             and values['reader_report']['status']=='COMPLETE_PACKED_RANGE_COLLECTION_AND_EXACT_STATE_CHAIN'
+             and values['reader_report']['collection_complete'] is True
+             and values['reader_report']['required_state_chain_joins_exact'] is True
+             and values['reader_report']['common_tp_cpu_packing_geometry'] is True,
+             'PACKED_COMPLETE_CAPTURE_AND_STATE_CHAIN_REQUIRED')
     for rank in range(4):
         directory=data_root/f'rank-{rank}';report=json.loads((directory/'report.json').read_bytes())
         data=reader.read_rank(fixture/'capture'/owned.HOSTS[rank],capture_plan,rank,ids['ranks'][str(rank)])
-        need(reader.analyze_rank(data,capture_plan)['lifecycle_joins_exact'],'ORIGINAL_CAPTURE_JOIN_DRIFT')
-        reports.append(rank_analysis((directory/'replay.bin').read_bytes(),report,data,component))
+        joined=reader.analyze_rank(data,capture_plan)
+        need(joined['required_state_chain_joins_exact' if packed else 'lifecycle_joins_exact'] is True,'ORIGINAL_CAPTURE_JOIN_DRIFT')
+        if packed:
+            reports.append(packed_rank_analysis((directory/'replay.bin').read_bytes(),report,data,component,capture_plan,reader=reader))
+        else:
+            reports.append(rank_analysis((directory/'replay.bin').read_bytes(),report,data,component))
+    if packed:
+        return dict(schema=PACKED_SCHEMA,status='COMPLETE_PACKED_SAVED_NUMERICAL_DIAGNOSTIC_WITHOUT_NUMERICAL_PASS',
+            completed=completed,fixture=str(fixture),manifest_sha256=manifest_sha,run=str(run),owned_source_sha256=owned_pin,
+            runtime=plan['runtime'],expected_provider=provider,original_capture_refs=plan['bindings']['completed_capture'],
+            parameter_source=component.source_plan()['parameter_source'],arithmetic_source_sha256=component.source_plan()['arithmetic_source_sha256'],
+            input_validation='Independent producer identities and original strict packed reader rechecked before analysis; captured state-chain closure is separate from recurrence equivalence.',
+            captured_range_analysis=values['reader_report'],raw_validation=raw_validation,ranks=reports,
+            raw_snapshots=sum(len(r['snapshots']['inventory']) for r in reports),raw_bytes=sum(r['snapshots']['bytes'] for r in reports),
+            numerical_pass=False,model_quality='UNASSESSED',causal_attribution='UNASSIGNED',timing='NOT_COLLECTED',
+            model_loaded_parameter_identity='UNOBSERVED',model_BLAS_identity='UNOBSERVED',
+            limits=['Full-peer replays reset from each invocation\'s own captured initial state/history.',
+                    'Only the selected target has the required captured A1-final to A2-initial chain.',
+                    'Whole797 versus carried256+541 is a separately declared identical-input isolated-target control.',
+                    'Actual replay argument/parameter/provider qualification belongs to the pinned owned validator; original model dispatch remains separately scoped.',
+                    'Every numeric/bit/nonfinite loss is retained; collection completion is not model quality, timing or causality PASS.'])
     return dict(schema=SCHEMA,status='COMPLETE_SAVED_NUMERICAL_DIAGNOSTIC_WITHOUT_NUMERICAL_PASS',
         completed=completed,fixture=str(fixture),manifest_sha256=manifest_sha,run=str(run),
         runtime=plan['runtime'],expected_provider=provider,original_capture_refs=plan['bindings']['completed_capture'],
@@ -415,13 +580,15 @@ def main():
     parser.add_argument('--fixture',type=Path);parser.add_argument('--manifest-sha256')
     parser.add_argument('--run',type=Path);parser.add_argument('--root-receipt',type=Path)
     parser.add_argument('--root-receipt-sha256');parser.add_argument('--out',type=Path)
+    parser.add_argument('--packed-owned-sha256',help='Explicit pinned packed-capable owned validator; default remains historical V1')
     args=parser.parse_args()
-    if not any((args.fixture,args.run,args.root_receipt,args.out,args.manifest_sha256,args.root_receipt_sha256)):
+    if not any((args.fixture,args.run,args.root_receipt,args.out,args.manifest_sha256,args.root_receipt_sha256,args.packed_owned_sha256)):
         print(json.dumps(dict(schema=SCHEMA,status='LOCAL_SOURCE_ONLY_UNBOUND',root_receipt=None,
             native_network_lease_actions=False,numerical_pass=False)));return 0
     need(all((args.fixture,args.manifest_sha256,args.run,args.root_receipt,args.root_receipt_sha256,args.out)), 'UNBOUND_SAVED_ANALYSIS')
     out=fresh_output(args.out,[args.fixture,args.run,HERE,HERE.parent/'glm53-kda-cache-boundary-reader-v1'])
-    value=assess(args.fixture,args.manifest_sha256,args.run,dict(path=str(plain(args.root_receipt)),sha256=args.root_receipt_sha256))
+    kwargs={} if args.packed_owned_sha256 is None else dict(packed_owned_sha256=args.packed_owned_sha256)
+    value=assess(args.fixture,args.manifest_sha256,args.run,dict(path=str(plain(args.root_receipt)),sha256=args.root_receipt_sha256),**kwargs)
     raw=(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
     need(len(raw)<=OUTPUT_LIMIT,'ANALYSIS_OUTPUT_BOUND')
     with out.open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())

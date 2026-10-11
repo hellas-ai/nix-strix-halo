@@ -16,6 +16,7 @@ COMPONENT=HERE.parent/'glm53-kda-boundary-replay-v1'
 READER=HERE.parent/'glm53-kda-cache-boundary-reader-v1/read.py'
 TEMPLATE=HERE/'parent-template.py'
 ROOT_SCHEMA='GLM53_KDA_BOUNDARY_REPLAY_ROOT_BINDING_V1'
+PACKED_ROOT_SCHEMA='GLM53_KDA_PACKED_BOUNDARY_REPLAY_ROOT_BINDING_V2'
 FIELDS={'schema','runtime','native_provider','HIP_library','completed_capture','capture_root','trained_parameters'}
 
 
@@ -37,8 +38,9 @@ def checked(ref):
 
 
 def ready(binding):
-    O.need(set(binding)==FIELDS and binding['schema']==ROOT_SCHEMA
+    O.need(set(binding)==FIELDS and binding['schema'] in (ROOT_SCHEMA,PACKED_ROOT_SCHEMA)
            and all(binding[k] is not None for k in FIELDS-{'schema'}),'UNBOUND_ROOT_PREPARATION_REFUSED')
+    packed=binding['schema']==PACKED_ROOT_SCHEMA
     O.need(isinstance(binding['runtime'],str) and binding['runtime'].startswith('/nix/store/'),'RUNTIME_BINDING')
     refs=binding['completed_capture']
     expected={'packet','closure','terminal','chunks','bound_manifest','capture_plan','identities','reader_report'}
@@ -47,9 +49,12 @@ def ready(binding):
     for name,ref in refs.items():
         p=checked(ref);O.need(p.stat().st_size<=O.JSON_LIMIT,'CLOSED_JSON_BOUND');values[name]=json.loads(p.read_bytes())
         mapped[name]=dict(path='closed/'+name+'.json',sha256=ref['sha256'],original_path=str(p))
-    O.validate_closed(values,mapped)
-    packet=values['packet'];O.need(O.plain(binding['capture_root'])==O.plain(Path(packet['run'])/'captures'),'ORIGINAL_ROOT_CAPTURE_LOCATION')
-    O.need(refs['identities']['path']==str(Path(packet['run'])/'producer-identities.json'),'ORIGINAL_INDEPENDENT_IDENTITIES')
+    if packed:O.validate_closed(values,mapped,packed=True)
+    else:O.validate_closed(values,mapped)
+    packet=values['packet']
+    identity_path=Path(packet['identities']['path']) if packed else Path(packet['run'])/'producer-identities.json'
+    O.need(O.plain(binding['capture_root'])==O.plain(identity_path.parent/'captures'),'ORIGINAL_ROOT_CAPTURE_LOCATION')
+    O.need(refs['identities']['path']==str(identity_path),'ORIGINAL_INDEPENDENT_IDENTITIES')
     provider=json.loads(checked(binding['native_provider']).read_bytes())
     O.need(provider['schema']=='GLM53_MOE_NATIVE_ENVIRONMENT_V1' and provider['architecture']=='gfx1151','PROVIDER_SCHEMA')
     checked(binding['HIP_library'])
@@ -105,6 +110,11 @@ def prepare(binding,out):
       runtime_entry=dict(path=binding['runtime']+'/bin/sglang-python',sha256=O.sha(binding['runtime']+'/bin/sglang-python')),
       remote_helper_sha256=O.sha(out/'remote-helper.py'),HIP_library=binding['HIP_library'])
     plan['bindings']=dict(completed_capture=mapped,runtime=binding['runtime'],native_provider=provider_ref,trained_parameters=trained,root_completion_reference=mapped['packet'])
+    if binding['schema']==PACKED_ROOT_SCHEMA:
+        private_component=module('kda_replay_prepare_packed_component',out/'component/component.py')
+        private_reader=module('kda_replay_prepare_packed_reader',out/'reader.py')
+        specs,output=O.packed_bound_specs(private_component,private_reader,values,out)
+        plan.update(schema=O.PACKED_SCHEMA,packed_replay=dict(capture_schema='GLM53_KDA_CACHE_BOUNDARY_PLAN_V2',per_rank=specs),output=output)
     plan['files']={str(p.relative_to(out)):O.sha(p) for p in sorted(out.rglob('*')) if p.is_file()}
     jwrite(out/'plan.json',plan)
     parent=(HERE/'parent-template.py').read_text().replace('BUNDLE=None','BUNDLE=Path('+repr(str(out))+')').replace('HELPER_SHA=None','HELPER_SHA='+repr(plan['remote_helper_sha256'])).replace('PLAN_SHA=None','PLAN_SHA='+repr(O.sha(out/'plan.json')))
