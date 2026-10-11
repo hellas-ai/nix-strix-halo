@@ -32,7 +32,7 @@ SOURCE_PLAN_SHA = '1a206d29330c33c067195a9dbba276405a8203d5e1a44307986fbbf2d8aa1
 W = G / 'codex/omp-static-graph-fixture-v2'
 IDENTITY_SOURCE = BENCH / 'glm53-moe-operand-capture-arm-v2.py'
 IDENTITY_SHA = '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799'
-LABEL = 'codex-prefill-current-nsr2-v1'
+LABEL = 'codex-prefill-current-nsr2-v2'
 BUNDLE = G / 'codex/corrected-cache-tail-frozen-v5'
 BUNDLE_SHA = '8d9dd7b8b43237288d3e2362e613ab0838120d18bae2772057e9b50fa50e6e95'
 LOCK_SOURCE = G / 'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
@@ -66,7 +66,7 @@ def candidate_env(adaptive):
                 GLM_CONTEXT_LENGTH='131072', GLM_MAX_TOTAL_TOKENS='131072',
                 GLM_MEMORY_FRACTION='0.75', GLM_PREFILL_CHUNK='1024',
                 GLM_MAX_REQUESTS='4', GLM_RADIX_CACHE='1', GLM_CUDA_GRAPH='1',
-                SGLANG_ENABLE_METRICS_DEVICE_TIMER='1',
+                SGLANG_ENABLE_METRICS_DEVICE_TIMER='1', SPT_NOENV='1',
                 GLM_EXTRA_ARGS='--prefill-decode-interval 0 --cuda-graph-bs-decode 1 2 4 '
                                '--enable-metrics --enable-metrics-for-all-schedulers --enable-cache-report')
 
@@ -83,11 +83,11 @@ def measurement_argv(src, out):
 
 
 def selected_environment(raw, expected):
-    """Only two fixed values and the private local Prometheus directory."""
+    """Fixed runtime/timer/title-protection values and local Prometheus directory."""
     import hashlib, os, stat
     from pathlib import Path
     assert type(raw) is bytes and len(raw)<=262144
-    assert set(expected)=={'GLM_RUNTIME','SGLANG_ENABLE_METRICS_DEVICE_TIMER'}
+    assert set(expected)=={'GLM_RUNTIME','SGLANG_ENABLE_METRICS_DEVICE_TIMER','SPT_NOENV'}
     seen={}
     for item in raw.split(b'\0'):
         key,sep,value=item.partition(b'=')
@@ -157,7 +157,7 @@ def identity_code(destination, rank):
         '    with Path(f"/proc/{a[\'MainPID\']}/environ").open(\'rb\') as f: main_environment=f.read(262145)\n'
         '    assert len(main_environment)<=262144 and not any(v.startswith(b"PROMETHEUS_MULTIPROC_DIR=") for v in main_environment.split(b"\\0")), "NO_INHERITED_SHARED_PROMETHEUS_DIRECTORY"\n'+anchor)
     return inspect.getsource(selected_environment)+'\n'+text+'\nidentity_query('+repr(str(destination))+','+str(rank)+','+repr(
-        {'GLM_RUNTIME':RUNTIME,'SGLANG_ENABLE_METRICS_DEVICE_TIMER':'1'})+')\n'
+        {'GLM_RUNTIME':RUNTIME,'SGLANG_ENABLE_METRICS_DEVICE_TIMER':'1','SPT_NOENV':'1'})+')\n'
 
 
 

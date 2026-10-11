@@ -13,8 +13,10 @@ alter arithmetic flags, qualify model numerics or measure a physical roofline.
 
 The candidate uses current NSR2/y217 defaults, pool/context131072, .75 memory,
 page64, chunk1024, cadence0, four request capacity and decode graphs[1,2,4].
-Only `SGLANG_ENABLE_METRICS_DEVICE_TIMER=1` plus the metrics/all-schedulers/cache
-report CLI flags are added. That explicit environment name enters the unchanged
+`SGLANG_ENABLE_METRICS_DEVICE_TIMER=1` plus the metrics/all-schedulers/cache
+report CLI flags are added. `SPT_NOENV=1` preserves the scheduler's external
+environment for the existing identity guard; it changes process-title memory
+handling rather than model arithmetic. Both explicit names enter the unchanged
 `glm_arm.sh` construction of `GLM_KEEP_ENV`. Historical ixij kernel/diagnostic
 opt-ins and PM4 bootstrap overrides are omitted; y217 selects its own defaults.
 
@@ -54,10 +56,13 @@ python3 -B lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py
 python3 -B lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py
 ```
 
-Three groups pass: null refusal before ownership, actual original restoration
+Four groups pass: null refusal before ownership, actual original restoration
 and outer-cleanup AST equality, and the assembled execute setup prefix with
-real copied helper/source assets. Only inherited lock/binding are mocked in
-that temporary CPU setup. It does not produce native or passing health data.
+real copied helper/source assets, plus the actual installed `setproctitle`
+extension with the exact installed scheduler title statement. Only inherited
+lock/binding are mocked in the temporary CPU setup. It does not produce GPU
+or passing health data. The original three-group `cpu.json` is retained;
+`cpu-v2.json` covers the corrected source.
 
 After review, root prepares two fresh source copies by replacing only binding
 constants. This local-only preparation is not performed by the agent. Supply
@@ -69,7 +74,7 @@ build/stage is implied:
 from pathlib import Path
 import hashlib
 src=Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-parent-v1')
-dst=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v1')
+dst=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v2')
 scope=Path('ROOT_ACTUAL_SUCCESSFUL_RUNTIME_SCOPE_FILE')
 scope_sha='ROOT_ACTUAL_SCOPE_SHA256'
 assert hashlib.sha256(scope.read_bytes()).hexdigest()==scope_sha
@@ -96,8 +101,8 @@ if occupied, change the same `LABEL` constant in both fresh copies before
 computing the parent pin):
 
 ```sh
-/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v1/supervisor.py
-/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v1/supervisor.py --run
+/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v2/supervisor.py
+/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v2/supervisor.py --run
 ```
 
 The reviewed existing outer acquires EX and passes that same open descriptor to
@@ -106,8 +111,11 @@ gets only constant bindings in its fresh per-run copy; all function/class ASTs
 remain identical. Missing exporters, incomplete counters or uncertain scope
 fail the measurement without suppressing independent restoration.
 
-Fresh bound copies now exist at `G/codex/prefill-current-nsr2-source-v1`.
-Their pinned-Python local plan completed successfully; no live arm was run.
+Historical bound copies remain at `G/codex/prefill-current-nsr2-source-v1`.
+Their pinned-Python local plan completed successfully. The later root run
+failed before collecting the cold request: the first scheduler environment
+guard rejected `FIXED_METRIC_ENVIRONMENT`. Those copies and all run artifacts
+remain unchanged. The v2 label is `codex-prefill-current-nsr2-v2`.
 The stage result `cfc49703…` verified the ordinary y217 launcher on all four
 nodes. Its copied closure directly references NSR2 and y217, and y217 directly
 references NSR2. The diagnostic ajv2 runtime is not selected. This establishes
@@ -115,3 +123,21 @@ closure availability, with loaded-module and numerical qualification still
 unassessed. The exact binding, AST correspondence, dry-plan hashes and runnable
 argv are saved in
 `results/glm53-current-nsr2-prefill-source-binding-v1.json`.
+
+The launch chain carries runtime and timer variables unchanged, but NSR2 calls
+`setproctitle.setproctitle` before creating the scheduler. Pinned setproctitle
+1.3.7 documents that its default overwrites `/proc/PID/environ` while Python's
+`os.environ` remains valid. The actual CPU control reproduces exactly that
+guard error without `SPT_NOENV`; with the flag, the same runtime/timer values
+remain externally visible and the unchanged checks pass. This proves the
+guard's source defect; the particular failed live process's external bytes
+have not been read by this agent. No metrics-disable or arithmetic failure is
+inferred from this observation.
+
+Fresh corrected copies at `G/codex/prefill-current-nsr2-source-v2` pass the local
+dry plan. Their only environment addition is `SPT_NOENV=1`, also required by
+the allowlisted scheduler readback. All other parent functions and every outer
+function retain their ASTs, with request/configuration/restoration/bounds
+unchanged. The exact delta and pins are saved in
+`results/glm53-current-nsr2-prefill-source-binding-v2.json`. Source-v1 copies and
+all failed-attempt artifacts remain unchanged; no v2 live action was performed.

@@ -1,0 +1,77 @@
+{
+  "SPT_allowlisted_actual_scheduler_readback_required": true,
+  "all_other_parent_functions_and_all_outer_functions_AST_unchanged": true,
+  "arithmetic_config_request_bounds_ownership_removal_restoration_unchanged": true,
+  "bindings": {
+    "RUNTIME": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+    "SERVE": "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve",
+    "STAGE": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json",
+    "STAGE_SHA": "cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f"
+  },
+  "bound_source_pins": {
+    "parent.py": "44f18b67a19d1b0d5333482f739f57ae70ecc68c36fe4ec31bde9dea61e3646f",
+    "supervisor.py": "e2cc57f3053e5f45aadda661b569aada08165bc298fa82ca6d02d6ae0007494d"
+  },
+  "changed_parent_functions": [
+    "candidate_env",
+    "identity_code",
+    "selected_environment"
+  ],
+  "cpu_reproduction": [
+    {
+      "before_fixed": true,
+      "guard": "FIXED_METRIC_ENVIRONMENT",
+      "proc_fixed": false,
+      "python_fixed": true,
+      "title": "sglang::scheduler_TP0",
+      "torch_or_triton_loaded": false
+    },
+    {
+      "before_fixed": true,
+      "guard": "PASS",
+      "proc_fixed": true,
+      "python_fixed": true,
+      "title": "sglang::scheduler_TP0",
+      "torch_or_triton_loaded": false
+    }
+  ],
+  "default_dry_command": [
+    "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "-B",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v2/supervisor.py"
+  ],
+  "dry_plan_sha256": "73b6f5fed1a7abe427fc29f0fa18ec6817b8e4709c7b0713f50bee45e91e0cdf",
+  "environment_delta": {
+    "SPT_NOENV": "1"
+  },
+  "failed_live_environment_bytes_observed": false,
+  "historical_source_v1_pins": {
+    "parent.py": "ebfb7c241a1226687b6dada9178858e554b574066446105cd730a501e9437591",
+    "supervisor.py": "ffcb02e2a366d424f95520cf5dbea7157a186c15fba366faf980ca8619e5e84a"
+  },
+  "label": "codex-prefill-current-nsr2-v2",
+  "live_actions_performed": false,
+  "metrics_disabled_or_arithmetic_failure_claim": false,
+  "root_run_command": [
+    "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "-B",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v2/supervisor.py",
+    "--run"
+  ],
+  "schema": "GLM53_PREFILL_CURRENT_NSR2_LOCAL_BINDING_V2",
+  "shared_binding_receipt_sha256": "a95ac884d864093e8931759b657ee2f60adf4997ff3e4213de532900f018109f",
+  "source": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v2",
+  "source_cause": "Scheduler setproctitle can clobber external /proc environment while Python environment stays valid; prior arm omitted protection",
+  "source_pins": {
+    "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-prefill-measurement-parent-v1/cpu-v2.json": "87c801c324d2100ab787455b48765c7a31a770da3c60b6ce777931ef98379b53",
+    "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "4beaecde562f2c82cdf3b77f6514228ff6d55d0a4c27f7cb2b806624984e3126",
+    "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py": "2295f48b866a27df3e03c7d290d945989003eacb569ee0b56d4442ff22890c97",
+    "/mnt/Home/src/nix-strix-halo-glm53-prefill/lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "9f1a1dc13027ea68be282380e7f0b2170e534df895ab888cbe30c9a8616a89f8",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a",
+    "/nix/store/vmx4r7fhxxffw7iixr85s13rvvh1zabs-python3.13-setproctitle-1.3.7/lib/python3.13/site-packages/setproctitle-1.3.7.dist-info/METADATA": "f3aae6f59f0e0c2ae3378189d4399d7a4a25de58c774cdb423fbfa02a534d0aa",
+    "/nix/store/vmx4r7fhxxffw7iixr85s13rvvh1zabs-python3.13-setproctitle-1.3.7/lib/python3.13/site-packages/setproctitle/_setproctitle.cpython-313-x86_64-linux-gnu.so": "0e8dfbb8e0f274c4e8e53aa35ba8ff2bdd2157b8f150e6c57d2aae3ab73685dd",
+    "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+  },
+  "stage_scope": "Same completed closure availability attestation; no ajv2 substitution or loaded-module/numerical qualification",
+  "status": "BOUND_SPT_CORRECTED_SOURCE_AND_LOCAL_DRY_PLAN_PASS_NO_LIVE_WORK"
+}

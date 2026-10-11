@@ -1,0 +1,32 @@
+{
+  "CPU_setproctitle_extension_loaded": true,
+  "actual_CPU_setproctitle_reproduction": [
+    {
+      "before_fixed": true,
+      "guard": "FIXED_METRIC_ENVIRONMENT",
+      "proc_fixed": false,
+      "python_fixed": true,
+      "title": "sglang::scheduler_TP0",
+      "torch_or_triton_loaded": false
+    },
+    {
+      "before_fixed": true,
+      "guard": "PASS",
+      "proc_fixed": true,
+      "python_fixed": true,
+      "title": "sglang::scheduler_TP0",
+      "torch_or_triton_loaded": false
+    }
+  ],
+  "actual_setup_prefix_exercised": true,
+  "groups": 4,
+  "lease_http_GPU_native_model_or_service_actions": false,
+  "original_outer_sha256": "5086976ff77f2c30d4f04b32b026ff1a443b50087b113f4c5c2ccff2c2d9579f",
+  "original_parent_sha256": "0f8e5ebaf6c7a2ca33287a909f744fc764fc5bd8487e6fea6b172218a6e2398c",
+  "source_pins": {
+    "parent.py": "4beaecde562f2c82cdf3b77f6514228ff6d55d0a4c27f7cb2b806624984e3126",
+    "supervisor.py": "2295f48b866a27df3e03c7d290d945989003eacb569ee0b56d4442ff22890c97",
+    "test.py": "9f1a1dc13027ea68be282380e7f0b2170e534df895ab888cbe30c9a8616a89f8"
+  },
+  "status": "PASS_SOURCE_CPU_ONLY"
+}
