@@ -1,4 +1,5 @@
-{ callPackage, python3, diagnosticRuntime ? null, sourcePlan ? ./plan-unbound.json }:
+{ callPackage, python3, diagnosticRuntime ? null, sourcePlan ? ./plan-unbound.json
+, observerPlan ? null, observerCPU ? null }:
 
 # Root supplies the completed exact NSR2 overlay. No current SGLang package
 # default or newly selected ROCm/PM4 dependency enters this experiment.
@@ -9,6 +10,10 @@ assert builtins.hashFile "sha256" ../../../../lib/bench/glm53-node.sh
   == "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94";
 let
   fixed = builtins.storePath;
+  plan = builtins.fromJSON (builtins.readFile sourcePlan);
+  observerEnabled = plan ? kda_observer;
+  observerBase = if observerEnabled then fixed plan.kda_observer.immediate_base else null;
+  observerInputs = if observerEnabled then [ observerBase observerPlan observerCPU ] else [];
   # Every absolute store root opened by launcher-source.py, including proof-only
   # historical inputs. JSON path strings alone do not carry a Nix dependency.
   proofInputs = map fixed [
@@ -22,7 +27,7 @@ let
     "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7"
     "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0"
     "/nix/store/xfcs6p2a4aqfimb8i2nxb358ak0zmic8-mscclpp-gfx1151-0.9.0"
-  ];
+  ] ++ (if observerEnabled then [ observerBase ] else []);
   serving = callPackage ../../../../pkgs/sglang/glm53/serve.nix {
     sglang-glm53-rocm = diagnosticRuntime;
     therock-python-wheels = fixed "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0";
@@ -36,9 +41,16 @@ let
     gnugrep = fixed "/nix/store/xmvbzzxm5snla5a2cyfhm7hjy9bifx7n-gnugrep-3.12";
     hostname = fixed "/nix/store/3nlhbp13v0hz8277463qrb5g08mbzhmm-hostname-hostname-debian-3.25";
   };
-in serving.overrideAttrs (old: {
+in
+assert if observerEnabled then observerPlan != null && observerCPU != null
+  && plan.kda_observer.enabled == true
+  && builtins.hashFile "sha256" observerPlan == plan.kda_observer.plan.sha256
+  && builtins.hashFile "sha256" observerCPU == plan.kda_observer.installed_cpu.sha256
+else observerPlan == null && observerCPU == null;
+serving.overrideAttrs (old: {
   name = "glm53-serve-nsr2-forced-reference";
   inherit proofInputs;
+  inherit observerInputs;
   passthru = (old.passthru or {}) // {
     experimentalDiagnosticOnly = true;
     exactRuntime = diagnosticRuntime;
@@ -48,10 +60,15 @@ in serving.overrideAttrs (old: {
     for proof in ${builtins.concatStringsSep " " proofInputs}; do
       test -e "$proof"
     done
+  '' + (if observerEnabled then ''
+    mkdir -p "$out/share/nsr2-forced-reference"
+    cp ${observerPlan} "$out/share/nsr2-forced-reference/kda-observer-plan.json"
+    cp ${observerCPU} "$out/share/nsr2-forced-reference/kda-observer-installed-cpu.json"
+  '' else "") + ''
     PYTHONDONTWRITEBYTECODE=1 ${python3}/bin/python3 ${./launcher-source.py} \
       --runtime ${diagnosticRuntime} --launcher "$out" --plan ${sourcePlan} \
       --builder ${../../../../pkgs/sglang/glm53/serve.nix} \
-      --node-source ${../../../../lib/bench/glm53-node.sh} \
+      --node-source ${../../../../lib/bench/glm53-node.sh} ${if observerEnabled then "--observer-plan \"$out/share/nsr2-forced-reference/kda-observer-plan.json\" --observer-cpu \"$out/share/nsr2-forced-reference/kda-observer-installed-cpu.json\"" else ""} \
       --out "$TMPDIR/launcher-source.json"
     mkdir -p "$out/share/nsr2-forced-reference"
     cp "$TMPDIR/launcher-source.json" "$out/share/nsr2-forced-reference/launcher-source.json"

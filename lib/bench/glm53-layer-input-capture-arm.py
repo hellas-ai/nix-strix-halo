@@ -60,15 +60,16 @@ def capture_plan(out):
     return value
 
 
-def copy_capture(source,destination,rank):
+def copy_capture(source,destination,rank,*,binary_limit=64*1024**2):
     """Bounded read-only source snapshot; called on the owning rank via old run_owned."""
     import hashlib,json,os
     from pathlib import Path
+    assert type(binary_limit) is int and binary_limit in (64*1024**2,128*1024**2)
     source,destination=Path(source),Path(destination)
     assert not any(p.is_symlink() for p in (source,*source.parents,destination,*destination.parents))
     assert {p.name for p in source.iterdir()}=={'samples.bin','samples.jsonl'}
     destination.mkdir(mode=0o700)
-    limits={'samples.bin':64*1024**2,'samples.jsonl':16*1024**2}
+    limits={'samples.bin':binary_limit,'samples.jsonl':16*1024**2}
     files={}
     for name,limit in limits.items():
         path=source/name;assert path.is_file() and not path.is_symlink()

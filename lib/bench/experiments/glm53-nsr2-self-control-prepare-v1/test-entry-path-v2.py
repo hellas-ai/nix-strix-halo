@@ -3,6 +3,7 @@
 import argparse
 import ast
 import contextlib
+from copy import deepcopy
 import importlib.util
 import io
 import json
@@ -15,6 +16,130 @@ from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
+
+
+def observer_controls(prepare, historical):
+    """Actual built CPU/source chain; future launcher readbacks are fake."""
+    path=HERE.parents[1]/'results/glm53-nsr2-kda-packed-source-build-actual-v1.json'
+    assert prepare.sha(path)=='c3eabf89ddfdadbda4ec118fe916e362b638041948ae890b9244d275cc8df4a0'
+    built=prepare.read(path);stage=prepare.read(prepare.PLAN)
+    marker={'enabled':True,'immediate_base':built['immediate_observer_base'],
+            'plan':built['artifacts']['nsr2-kda-packed-plan-v1.json'],
+            'installed_cpu':built['artifacts']['nsr2-kda-packed-installed-cpu-v1.json']}
+    stage['kda_observer']=marker
+    stage['bindings'].update(runtime=built['runtime'],launcher='/nix/store/CPU-future-observer-launcher',
+        runtime_build_receipt={'path':str(path),'sha256':prepare.sha(path)},
+        launcher_build_receipt={'path':'CPU-observer-launcher-build','sha256':'a'*64})
+    reader=prepare.load(prepare.LAUNCH/'launcher-source.py','CPU_actual_observer_chain')
+    proof,policy,chain=prepare.observer_build(built,stage,reader)
+    assert proof['candidate_runtime']==policy['runtime']==built['immediate_observer_base']!=built['runtime']
+    assert chain['observer_correspondence']['all_other_package_entries_byte_identical'] is True
+    assert chain['observer_source_plan']==marker['plan'] and chain['observer_installed_CPU']==marker['installed_cpu']
+    assert proof['admission_fix']['enabled'] is True and proof['cache_depth_diagnostic']['enabled'] is True
+    # A hooked candidate mamba file is an observer hash, never the old donor
+    # hook's inherited hash relabeled as the candidate's current source.
+    source=prepare.pinned(marker['plan']);site=Path(built['runtime'])/'lib/python3.13/site-packages/sglang'
+    mamba='srt/mem_cache/unified_cache/components/mamba.py'
+    assert chain['runtime_file_pins'][str(site/mamba)]==source['applied_source_sha256'][mamba]
+    assert source['applied_source_sha256'][mamba]!=source['original_source_sha256'][mamba]
+    expected,removed=prepare.launch_environment(historical,policy)
+    with patch.object(reader,'runtime_evidence',lambda *_:chain):
+        loader=prepare.load
+        def selected_reader(path,name):
+            return reader if path==prepare.LAUNCH/'launcher-source.py' else loader(path,name)
+        with patch.object(prepare,'load',selected_reader):
+            assert prepare.launch_environment(historical,built,stage)==(expected,removed)
+    assert len(removed)==21 and expected['SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC']=='1'
+    assert 'SGLANG_GLM53_KDA_CACHE_BOUNDARY_PLAN' not in expected # added only after the root asset helper binds its path
+    def refused(fn,code):
+        try:fn()
+        except ValueError as error:assert str(error)==code
+        else:raise AssertionError('UNPROVEN_OBSERVER_ACCEPTED')
+    with patch.object(reader,'runtime_evidence',lambda *_:chain):
+        for change in (lambda x:x.update(status='FAILED'),lambda x:x['actual_build'].update(exit=True),
+                       lambda x:x.update(runtime='wrong'),lambda x:x.update(immediate_observer_base='wrong'),
+                       lambda x:x['artifacts']['nsr2-kda-packed-plan-v1.json'].update(sha256='0'*64),
+                       lambda x:x['artifacts']['nsr2-kda-packed-installed-cpu-v1.json'].update(sha256='0'*64)):
+            invalid=deepcopy(built);change(invalid)
+            refused(lambda:prepare.observer_build(invalid,stage,reader),'KDA_OBSERVER_BUILD_NOT_ACTUAL_PASS')
+        invalid=deepcopy(built);invalid['upstream_package_correspondence']['candidate_runtime']=built['runtime']
+        refused(lambda:prepare.observer_build(invalid,stage,reader),'KDA_OBSERVER_UPSTREAM_NOT_BOUND')
+    # Execute sources() itself, including an explicit union rather than a
+    # guessed number. The only fake object is a not-yet-built launcher.
+    external={name:row for name,row in stage['reviewed_sources'].items() if name not in ('builder','node_source')}
+    script={'path':stage['bindings']['launcher']+'/bin/glm53-serve','sha256':'b'*64}
+    copied={name:{'path':stage['bindings']['launcher']+'/share/nsr2-forced-reference/'+filename,'sha256':marker[key]['sha256']}
+            for name,filename,key in (('observer_source_plan','kda-observer-plan.json','plan'),
+                                      ('observer_installed_CPU','kda-observer-installed-cpu.json','installed_cpu'))}
+    evidence={'schema':reader.SCHEMA,'status':'CPU_ONLY_FUTURE_LAUNCHER_FIXTURE','original_sources':external,
+              'launcher_script':script,**copied,'file_pins':dict(chain['runtime_file_pins'])}
+    evidence['file_pins'].update({row['path']:row['sha256'] for row in (*external.values(),script,*copied.values())})
+    stored={'path':stage['bindings']['launcher']+'/share/nsr2-forced-reference/launcher-source.json','sha256':'c'*64}
+    compiled={'schema':'GLM53_NSR2_DIAGNOSTIC_LAUNCHER_ROOT_BUILD_ACTUAL_V1',
+              'status':'PASS_CPU_NIX_LAUNCHER_BUILD_AND_SOURCE_GATE','actual_tool_exit':0,
+              'runtime':built['runtime'],'launcher':stage['bindings']['launcher'],
+              'runtime_build_receipt':stage['bindings']['runtime_build_receipt'],'launcher_source':stored}
+    adapter=N(contract=lambda:{'production_baseline':stage['production_baseline']})
+    fake_reader=N(SCHEMA=reader.SCHEMA,qualify=lambda *_:evidence,runtime_evidence=lambda *_:chain)
+    actual_load,actual_read,actual_pin=prepare.load,prepare.read,prepare.pinned
+    def selected_load(path,name):
+        if path==prepare.REFERENCE/'bridge-rebinding.py':return adapter
+        if path==prepare.LAUNCH/'launcher-source.py':return fake_reader
+        return actual_load(path,name)
+    def selected_read(path):return stage if path==prepare.PLAN else actual_read(path)
+    def selected_pin(row):
+        if row['path']=='CPU-observer-launcher-build':return compiled
+        if row==stored:return evidence
+        return actual_pin(row)
+    with patch.object(prepare,'load',selected_load),patch.object(prepare,'read',selected_read), \
+         patch.object(prepare,'pinned',selected_pin):
+        pins=prepare.sources()[3]
+        exact={**evidence['file_pins'],stored['path']:stored['sha256']}
+        assert pins==exact
+        key=str(site/mamba);good=evidence['file_pins'][key]
+        evidence['file_pins'][key]=source['original_source_sha256'][mamba]
+        refused(prepare.sources,'WRONG_OBSERVER_STAGE_PIN_UNION');evidence['file_pins'][key]=good
+        evidence['file_pins']['CPU-extra-unproven-file']='e'*64
+        refused(prepare.sources,'WRONG_OBSERVER_STAGE_PIN_UNION');evidence['file_pins'].pop('CPU-extra-unproven-file')
+        saved=stage.pop('kda_observer')
+        refused(prepare.sources,'RUNTIME_BUILD_NOT_ACTUAL_PASS');stage['kda_observer']=saved
+    # Actual stage plan parser and unchanged controller; only the prospective
+    # output root and unbuilt launcher readbacks are isolated CPU fixtures.
+    stage_reader=prepare.load(prepare.LAUNCH/'stage.py','CPU_observer_stage')
+    controller=stage_reader.controller()
+    fake_reader.sources=lambda value:reader.sources(value)
+    actual_read=controller.read
+    def stage_read(path):
+        if str(path)==stored['path']:return evidence
+        if str(path)=='CPU-observer-launcher-build':return compiled
+        if Path(path)==HERE.parents[1]/'results/glm53-nsr2-kda-packed-source-build-actual-v1.json':return built
+        return actual_read(path)
+    original_sha=stage_reader.sha
+    def stage_sha(path):
+        if str(path)==stored['path']:return stored['sha256']
+        if str(path)=='CPU-observer-launcher-build':return 'a'*64
+        return original_sha(path)
+    with tempfile.TemporaryDirectory(prefix='nsr2-observer-stage-CPU-') as temporary:
+        contract_path=Path(temporary)/'plan.json';contract_path.write_text(json.dumps(stage))
+        with patch.object(stage_reader,'CONTRACT',contract_path),patch.object(controller,'G',Path(temporary)), \
+             patch.object(controller,'read',stage_read),patch.object(stage_reader,'sha',stage_sha), \
+             patch.object(stage_reader,'load',lambda *_:fake_reader):
+            parsed=stage_reader.plan(controller)
+            assert parsed['file_pins']==pins and parsed['lease_or_child_opened'] is False
+            good=built['schema'];built['schema']='wrong'
+            try:stage_reader.plan(controller)
+            except AssertionError:pass
+            else:raise AssertionError('WRONG_OBSERVER_BUILD_SCHEMA_ACCEPTED')
+            built['schema']=good
+            evidence['file_pins']['CPU-extra-stage-pin']='f'*64
+            try:stage_reader.plan(controller)
+            except AssertionError as error:assert str(error)=='WRONG_OBSERVER_STAGE_PIN_UNION'
+            else:raise AssertionError('UNPROVEN_STAGE_UNION_ACCEPTED')
+            evidence['file_pins'].pop('CPU-extra-stage-pin')
+    return {'actual_build_receipt':{'path':str(path),'sha256':prepare.sha(path)},
+            'marker':marker,'proof_runtime':chain['proof_runtime'],'candidate_runtime':built['runtime'],
+            'exact_runtime_pin_count':len(chain['runtime_file_pins']),'exact_future_stage_union_count':len(pins),
+            'future_launcher_readbacks_are_CPU_fixtures':True,'native_or_loaded_runtime_qualified':False}
 
 
 def temporary_assembly(prepare, args):
@@ -401,6 +526,7 @@ def main():
             'source_sha256':{name:prepare.sha(baseline/name) for name in
                 ('srt/environ.py','srt/utils/common.py','srt/managers/scheduler.py',
                  'srt/debug_utils/dumper.py','kernels/kernel_api_logging.py')}}
+        observer = observer_controls(prepare,historical)
     result = {'schema': 'GLM53_NSR2_FRESH_BRIDGE_PATH_CPU_V2',
               'status': 'PASS_ACTUAL_ENTRY_PATH_MATCHED_NAMESPACE_AND_SUPPORTED_ENV',
               'groups': ['actual driver and default outer bodies resolve sibling binding with fake handles',
@@ -410,9 +536,11 @@ def main():
                          'default environment unchanged; exact22 removal and supported-value preservation only with proven admission',
                          'actual sources body binds optional checkpoint pins and36/37/38 counts; missing/mismatch refusals',
                          'actual sources binds optional0060 exact proof and+3 pins; only proven diagnostic retains flag1',
+                         'actual observer root/installed source chain, upstream policy scope and exact stage union; fake future-launcher refusals',
                          'actual descriptor key resolution, constant-key helper callers and dynamic debug prefix'],
               'optional_variant_stage_pin_counts':counts,
               'environment_source_resolution':resolution,
+              'kda_observer_CPU_chain':observer,
               'source_sha256': {name: prepare.sha(HERE/name) for name in ('prepare.py','test-entry-path-v2.py')},
               'no_bundle_generation_or_child_lease_network_model_calls': True}
     with args.out.open('x') as stream:

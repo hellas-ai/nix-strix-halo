@@ -3,6 +3,7 @@
 import argparse
 import ast
 import contextlib
+import hashlib
 import io
 import importlib.util
 import json
@@ -40,6 +41,102 @@ def finally_body(node):
               for n in ast.walk(node) if isinstance(n, ast.Try) and n.finalbody]
     assert result
     return result
+
+
+def observer_controls(adapter, plan):
+    # Removing the one collector insertion restores the reviewed finally body
+    # exactly. Its exceptions are contained before the original cleanup loop.
+    marked = dict(plan, kda_observer={})
+    plain_live = functions(adapter.bridge_source(plan))['live']
+    marked_live = functions(adapter.bridge_source(marked))['live']
+    plain_try = next(n for n in plain_live.body if isinstance(n, ast.Try))
+    marked_try = next(n for n in marked_live.body if isinstance(n, ast.Try))
+    cleanup = next(n for n in ast.walk(marked_try.finalbody[1])
+                   if isinstance(n, ast.If) and isinstance(n.test, ast.Name) and n.test.id == 'changed')
+    added = cleanup.body.pop(0)
+    assert isinstance(added, ast.Try) and len(added.handlers) == 1
+    assert isinstance(added.handlers[0].type, ast.Name) and added.handlers[0].type.id == 'Exception'
+    assert any(isinstance(n, ast.Name) and n.id == 'observer_collect' for n in ast.walk(added))
+    assert ast.dump(ast.Module(body=plain_try.finalbody, type_ignores=[])) == ast.dump(
+        ast.Module(body=marked_try.finalbody, type_ignores=[]))
+    assert adapter.bridge_source(plan).count('observer_collect') == 0
+    parent = load(HERE.parent / 'glm53-kda-cache-boundary-parent-v1/parent.py', 'observer_CPU_identity_parent')
+    expected = {'GLM_RUNTIME': '/nix/store/CPU-only', adapter.OBSERVER_ENV: '/CPU-only/plan.json',
+                'SGLANG_GLM53_LAYER_INPUT_CAPTURE_PLAN': None, 'SGLANG_GLM53_MOE_DECODE_OPERAND_PLAN': None}
+    nodes = {}
+    for host, rank in parent.RANKS.items():
+        config = {key:dict(present=value is not None, matches_expected=True,
+                          value_bytes=None if value is None else len(value.encode()),
+                          value_sha256=None if value is None else hashlib.sha256(value.encode()).hexdigest())
+                  for key,value in expected.items()}
+        nodes[host] = dict(schema='GLM53_MOE_CANDIDATE_IDENTITY_V2', rank=rank,
+            boot='00000000-0000-0000-0000-000000000001', main_pid=10+rank, main_birth=100+rank,
+            scheduler=dict(pid=20+rank,birth=200+rank), cgroup='/system.slice/glm53-serve.service',
+            dropins=[], scheduler_configuration=config)
+    with tempfile.TemporaryDirectory(prefix='nsr2-observer-setup-CPU-') as tmp:
+        out=Path(tmp); dest=out/'plain-arm'; dest.mkdir()
+        capture_path=out/'plan.json'; capture_path.write_text(json.dumps({'capture_root':str(out/'raw-capture')}))
+        selected={'capture_plan':{'path':str(capture_path),'sha256':adapter.sha(capture_path)}}
+        for name in ('identity_parent','identity_query','fetch'):
+            relative,pin=adapter.OBSERVER_SOURCES[name]
+            selected[name]={'path':str(HERE.parents[1]/relative),'sha256':pin}
+        calls=[]
+        def owned_identity(argv,label,seconds):
+            calls.append((label,seconds));assert seconds==15
+            host=label.split('-',3)[3]
+            value=json.loads(json.dumps(nodes[host]))
+            value['scheduler_configuration']={key:dict(present=v is not None,matches_expected=True,
+                value_bytes=None if v is None else len(v.encode()),
+                value_sha256=None if v is None else hashlib.sha256(v.encode()).hexdigest())
+                for key,v in state['expected'].items()}
+            (dest/(label+'.json')).write_text(json.dumps(value))
+        fake_plan={'bindings':{'runtime':expected['GLM_RUNTIME']}}
+        with patch.object(adapter,'validate_observer_assets',lambda p:selected):
+            state=adapter.observer_setup(fake_plan,out,dest,{'remote_python':'CPU-only'},N(SSH=['ssh']),owned_identity)
+            configuration={'nodes':{host:dict(value['scheduler']) for host,value in nodes.items()}}
+            adapter.observer_before(state,configuration)
+            assert not state['before']['errors'] and len(calls)==4
+            fails(lambda:adapter.observer_setup(fake_plan,out,dest,{'remote_python':'CPU-only'},N(SSH=['ssh']),owned_identity))
+            configuration['nodes']['strix-4']['birth']+=1
+            wrong=state['snapshot']('after',configuration)
+            assert wrong['errors']==[{'phase':'identity-after-strix-4','error_type':'ValueError'}]
+            assert len(calls)==8
+    for mode in ('complete', 'identity-failure', 'fetch-failure', 'state-chain-failure'):
+        with tempfile.TemporaryDirectory(prefix='nsr2-observer-CPU-') as tmp:
+            out=Path(tmp); dest=out/'plain-arm'; dest.mkdir(); (out/'captures').mkdir()
+            before={'nodes':nodes,'errors':[]}
+            after=json.loads(json.dumps(before))
+            if mode=='identity-failure': after['nodes']['strix-3']['scheduler']['birth']+=1
+            marker={'capture_plan':{'path':str(out/'plan.json'),'sha256':'a'*64},'reader':{'path':'CPU-saved-reader'}}
+            state=dict(marker=marker,root=out/'raw-capture',parent=parent,expected=expected,
+                snapshot=lambda *args:after,copy_source='def copy_capture(*args, **kwargs): pass\n',
+                q=N(SSH=['ssh']),remote_python='/CPU-python',before=before)
+            calls=[]
+            def run(argv,label,seconds):
+                calls.append((label,seconds))
+                if label.startswith('kda-fetch-'):
+                    assert seconds==90 and 'binary_limit=134217728' in argv[-1]
+                    target=out/'captures'/label.removeprefix('kda-fetch-'); target.mkdir()
+                    (target/'samples.bin').write_bytes(b'preserved-partial')
+                    if mode=='fetch-failure' and label=='kda-fetch-strix-4':raise RuntimeError('bounded CPU fetch')
+                else:
+                    assert label=='kda-saved-reader' and seconds==180
+                    value=dict(schema='GLM53_KDA_PACKED_RANGE_SAVED_ANALYSIS_V1',
+                        status='COMPLETE_PACKED_RANGE_COLLECTION_AND_EXACT_STATE_CHAIN',
+                        collection_complete=True,required_state_chain_joins_exact=True,numeric_losses=['retained CPU fixture'])
+                    if mode=='state-chain-failure':
+                        value.update(status='INVALID_PACKED_STATE_CHAIN_WITH_DIFFERENCES_RETAINED',required_state_chain_joins_exact=False)
+                    (out/'capture-localization.json').write_text(json.dumps(value))
+                    if mode=='state-chain-failure':raise RuntimeError('saved reader retained negative result')
+            receipt=adapter.observer_collect(state,out,dest,run,None)
+            assert [name for name,_ in calls if name.startswith('kda-fetch-')]==['kda-fetch-'+host for host in parent.RANKS]
+            assert all((out/'captures'/host/'samples.bin').read_bytes()==b'preserved-partial' for host in parent.RANKS)
+            assert receipt['status']==('PASS' if mode=='complete' else 'FAIL')
+            assert receipt['numeric_quality_or_performance_qualification'] is False and receipt['partials_retained'] is True
+            if mode in ('complete','state-chain-failure'):
+                assert receipt['analysis']['sha256']==adapter.sha(out/'capture-localization.json')
+                assert json.loads((out/'capture-localization.json').read_bytes())['numeric_losses']==['retained CPU fixture']
+            else: assert not (out/'capture-localization.json').exists()
 
 
 def journal_controls(adapter, plan, old):
@@ -211,6 +308,7 @@ def main():
             assert adapter.sha(old / name) == pin
         reset_controls(adapter, plan, old)
         journal_controls(adapter, plan, old)
+        observer_controls(adapter, plan)
         for name, factory, changed in [('bridge', adapter.bridge_source, {'live', 'assess'}),
                                       ('outer', adapter.outer_source, {'control_receipt', 'output_paths', 'main'})]:
             original = functions(Path(plan['reviewed_sources'][name]['path']).read_text())
@@ -283,7 +381,9 @@ def main():
             'pre-lease null binding, widened limit, nonfinite and reference-default refusals',
             'same journal query and exact original numerical records with typed metadata sidecars',
             'conditional exact parser/package binding and malformed identity/schema/hash refusals',
-            'fresh reset helper selection, actual deferred POST, unchanged other bodies and sealed/source/policy refusals'],
+            'fresh reset helper selection, actual deferred POST, unchanged other bodies and sealed/source/policy refusals',
+            'actual observer setup closes over the owned runner, preserves all four queries and refuses scheduler mismatch/reused namespace',
+            'observer finally insertion retains restoration AST; all-rank fetch attempts and partial/numerical losses survive identity/fetch/reader failures'],
         source_sha256={name:adapter.sha(HERE/name) for name in
             ('bridge-rebinding.py','bridge-driver.py','bridge-outer.py','bridge-plan-unbound.json','test-bridge.py')},
         no_actual_model_numerical_sampling_law_C4_graph_or_health_qualification=True,

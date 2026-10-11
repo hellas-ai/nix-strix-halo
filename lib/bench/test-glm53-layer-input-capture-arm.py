@@ -122,5 +122,42 @@ class Check(unittest.TestCase):
         self.assertEqual(result['1276']['partial-cached-branch']['first_difference']['stage'],'kda_core_rows')
         self.assertTrue(result['1023']['partial-seed']['all_sampled_fields_bitexact'])
 
+    def test_copy_capture_explicit_128MiB_and_default_64MiB_bound(self):
+        adapter=load('capture_copy_explicit_bound',HERE/'glm53-layer-input-capture-arm.py')
+        with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()):
+            root=Path(tmp);source=root/'rank-0';source.mkdir()
+            raw=source/'samples.bin'
+            with raw.open('wb') as stream:
+                stream.write(b'first packet\n');stream.truncate(64*1024**2+1)
+                stream.seek(-16,2);stream.write(b'last packet bytes')
+            (source/'samples.jsonl').write_text('{}\n')
+            # The unmodified default rejects this real file before copying any
+            # bytes; the same file is accepted only with the explicit V2 cap.
+            with self.assertRaises(AssertionError):adapter.copy_capture(source,root/'default',0)
+            self.assertEqual(list((root/'default').iterdir()),[])
+            adapter.copy_capture(source,root/'packed',0,binary_limit=128*1024**2)
+            fetched=json.loads((root/'packed/fetch.json').read_bytes())
+            self.assertTrue(fetched['source_stable_during_copy'])
+            self.assertEqual(fetched['files']['samples.bin']['bytes'],raw.stat().st_size)
+            self.assertEqual(fetched['files']['samples.bin']['sha256'],adapter.sha(raw))
+            self.assertEqual(adapter.sha(root/'packed/samples.bin'),adapter.sha(raw))
+            with raw.open('r+b') as stream:stream.truncate(128*1024**2+1)
+            with self.assertRaises(AssertionError):
+                adapter.copy_capture(source,root/'oversized',0,binary_limit=128*1024**2)
+            self.assertEqual(list((root/'oversized').iterdir()),[])
+            with self.assertRaises(FileExistsError):
+                adapter.copy_capture(source,root/'packed',0,binary_limit=128*1024**2)
+
+    def test_copy_capture_invalid_binary_limits_refuse_before_filesystem_work(self):
+        adapter=load('capture_copy_invalid_bound',HERE/'glm53-layer-input-capture-arm.py')
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for index,cap in enumerate((None,True,False,0,-1,1,64*1024**2+1,128*1024**2+1,
+                                        float(128*1024**2),str(128*1024**2))):
+                destination=root/str(index)
+                with self.subTest(cap=cap),self.assertRaises(AssertionError):
+                    adapter.copy_capture(root/'nonexistent-source',destination,0,binary_limit=cap)
+                self.assertFalse(destination.exists())
+
 
 if __name__=='__main__':unittest.main()

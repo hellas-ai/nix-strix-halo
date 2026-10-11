@@ -30,6 +30,41 @@ def refused(fn, expected):
         raise AssertionError('NEGATIVE_ACCEPTED')
 
 
+def observer_stage_receipt(module):
+    """Real closed stage readbacks; mutations are isolated CPU fixtures."""
+    plan = module.G / 'codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-stage-plan-v1.json'
+    path = module.G / 'runs/codex-nsr2-kda-packed-runtime-stage-v1/result.json'
+    plan_pin = 'c43dcc6687a535c91b34cdcc21f3048886195132f13d7d188b267b76c177bff5'
+    result_pin = '3c88128b9c57d40fe8c3cd689404fd1b63f0f975e3fe72e34a54d7f3c3b6c844'
+    source_pin = '4a61ecd92ad1ad4c65454b2d0e957804bc12f50332657b83ab5c7a068c920e49'
+    assert module.sha(plan) == plan_pin and module.sha(path) == result_pin
+    source_path = path.parent / 'source-plan.json'
+    assert module.sha(source_path) == source_pin
+    stage, source = module.read(plan), module.read(source_path)
+    assert stage['kda_observer']['enabled'] is True
+    assert source['source_sha256'] == '09e4cfdecea4706bf458d98110e9b80a6ee950caf6106a16ac824e1fed5fbee3'
+    pins = source['file_pins']; assert len(pins) == 87
+    expected = {'path': str(path), 'sha256': result_pin}
+    original_read = module.read
+    with patch.object(module, 'PLAN', plan):
+        assert module.stage_receipt(path, result_pin, stage, pins) == expected
+        def fixture_read(value):
+            return source if Path(value) == source_path else original_read(value)
+        with patch.object(module, 'read', fixture_read):
+            source['source_sha256'] = module.sha(HERE / 'stage.py')
+            assert module.stage_receipt(path, result_pin, stage, pins) == expected
+            source['source_sha256'] = '0' * 64
+            refused(lambda: module.stage_receipt(path, result_pin, stage, pins), 'STAGE_SOURCE_BINDING_CHANGED')
+            source['source_sha256'] = '09e4cfdecea4706bf458d98110e9b80a6ee950caf6106a16ac824e1fed5fbee3'
+            unmarked = deepcopy(stage); unmarked.pop('kda_observer')
+            refused(lambda: module.stage_receipt(path, result_pin, unmarked, pins), 'STAGE_SOURCE_BINDING_CHANGED')
+    return {'stage_plan': {'path': str(plan), 'sha256': plan_pin},
+            'stage_result': expected, 'source_plan': {'path': str(source_path), 'sha256': source_pin},
+            'direct_observer_and_existing_wrapper_sources_accepted': True,
+            'wrong_source_and_unmarked_direct_source_refused': True,
+            'live_actions_performed': 0}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
@@ -43,6 +78,7 @@ def main():
          patch.object(urllib.request, 'urlopen', forbidden), patch.object(shutil := module.shutil, 'copyfile', forbidden), \
          patch.object(Path, 'mkdir', forbidden):
         adapter, plan, stage, pins, runtime = module.sources()
+        assert 'kda_observer' not in stage
         refused(lambda: module.prepare(None, None), 'ACTUAL_STAGE_REQUIRED_BEFORE_PREPARATION')
         assert len(pins) == 36 and stage['bindings']['stage_receipt'] is None
         # The actual stage controller still uses the exact prior owned body;
@@ -56,6 +92,7 @@ def main():
         assert result['file_pins'] == pins and result['source_sha256'] == module.sha(HERE / 'stage.py')
         assert result['whole_root_outer_bound_seconds'] == 1000
         assert result['lease_or_child_opened'] is False
+        assert set(result['file_pins']) == set(pins) # original marker-free union stays exact
         base = ast.parse(controller.reused_run_original).body[0]
         changed = ast.parse(controller.reused_run_source).body[0]
         def cleanup(node):
@@ -107,18 +144,22 @@ def main():
         # Before stage completion the reviewed outer entry still cannot acquire
         # a lease; no actual fresh fixture preparation occurred in these checks.
         refused(lambda: adapter.contract(bound=True), 'UNBOUND_BEFORE_LEASE_OR_CHILD')
+        observer = observer_stage_receipt(module)
     value = dict(schema='GLM53_NSR2_SELF_CONTROL_PREPARATION_CPU_V1',
         status='PASS_COMPLETED_BUILD_PINS_AND_ACTUAL_SOURCE_REFUSALS',
         groups=['actual two completed build receipts and36 immutable stage pins',
                 'actual inherited stage plan and exact cleanup/finally AST',
                 'actual bridge entrypoint contract-path-only AST delta',
                 'actual typed stage receipt parser with failure/host/hash/owner/EX negatives',
+                'actual completed observer stage direct source and wrapper accepted; wrong/unmarked source refused',
                 'null-stage and bundle/binding collision refusals before any writes or lease'],
         source_sha256={name:module.sha(HERE/name) for name in
             ('prepare.py','stage.py','stage-plan-proposal.json','test-source.py')},
         runtime_build_receipt_sha256=stage['bindings']['runtime_build_receipt']['sha256'],
         launcher_build_receipt_sha256=stage['bindings']['launcher_build_receipt']['sha256'],
         private_fixture_generation_performed=False, no_live_numerical_health_or_lease_qualification=True,
+        default_kda_observer_enabled=False,
+        observer_stage_receipt=observer,
         child_network_lease_build_model_calls=0)
     with args.out.open('x') as stream:
         json.dump(value, stream, sort_keys=True, indent=2); stream.write('\n')

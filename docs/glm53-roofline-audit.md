@@ -26,7 +26,7 @@ receipts retain their historical scope.
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
 | Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | V3 completed: 293.47 tok/s through first output, 294.49 tok/s over the host prefill window; production restored |
-| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Saved replay analysis complete; NSR2 all-peer observer Nix build and CPU checks passed, actual capture pending |
+| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | NSR2 observer runtime/launcher built, four-rank stage passed; existing bridge integrates capture, actual model collection pending |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
@@ -73,8 +73,10 @@ Saved cache-operation ranges show a suffix of 797 tokens with one span of 797
 versus two spans of 256 and 541. Admission and scheduler
 source explain how such splits can arise; the logs do not retain every
 executed peer, token M, convolution operand or KDA state. The next causal
-comparison should reuse the existing focused collector and replay on those
-actual operands and incoming states. The ON reset failure is consistent with
+comparison reuses the existing collector/replay on those actual operands and
+incoming states, through the [NSR2 bridge procedure](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md).
+Its observer runtime and launcher built and staged on all four ranks; actual
+collection remains pending. The ON reset failure is consistent with
 the server's stricter idle predicate, but its missing response body prevents
 identifying the rejecting state. The existing NSR2 guide owns these evidence
 links and the current procedure. The earlier

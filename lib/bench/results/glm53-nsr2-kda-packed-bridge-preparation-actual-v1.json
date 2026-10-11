@@ -1,0 +1,90 @@
+{
+  "actual_launch_chunk": "a31c2c",
+  "actual_model_capture": "NOT_RUN",
+  "actual_stage": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-packed-runtime-stage-actual-v1.json",
+    "sha256": "4f5453ff9db6d882de6cd26b0b5d3a1828e44695b990832bffd4d0e6c55e87bf"
+  },
+  "actual_terminal_chunk": "5d973e",
+  "actual_tool_exit": 0,
+  "actual_tool_session": 50540,
+  "bindings": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-kda-packed-bridge-v1-bindings.json",
+    "sha256": "5f9a0bd6366a22bf21073fc545d60dafb8e3401f08159fdd298a5dfca4b156dc"
+  },
+  "bound_case_count": 2,
+  "bound_peer_count": 8,
+  "bound_selected_ranges": {
+    "A": [
+      [
+        3072,
+        3328
+      ],
+      [
+        3328,
+        3869
+      ]
+    ],
+    "B": [
+      [
+        3072,
+        3869
+      ]
+    ]
+  },
+  "bundle": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-kda-packed-bridge-v1",
+  "bundle_sha256": "898e7d37d3c7bbec9516a16a2d0ef024d0375a75c7faf510836c3118ee1bd4a2",
+  "capture_plan": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-kda-packed-bridge-v1/kda-observer-capture-plan.json",
+    "sha256": "ecc78ac38d9fff6f0500cd40ce57511db97bbf8d071b3c323e82afd4d3a12d87"
+  },
+  "cpu_receipts": {
+    "nsr2-kda-packed-bridge-source-cpu-v4.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-bridge-source-cpu-v4.json",
+      "sha256": "ae2ff58c6f033a93c77c11f0d62951eb2561855b1d9164948dc0830a27a5d0e6"
+    },
+    "nsr2-kda-packed-direct-stage-source-cpu-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-direct-stage-source-cpu-v1.json",
+      "sha256": "be32eb96c31fad09267a54dd3787fd823a09ccb81c96a891119694b24c3719f7"
+    },
+    "nsr2-kda-packed-launcher-source-cpu-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-launcher-source-cpu-v1.json",
+      "sha256": "d257138c424e4976f29862890025dfb7f240e633e6bbcc36d5a7a95ed27770ae"
+    },
+    "nsr2-kda-packed-preparation-cpu-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-preparation-cpu-v1.json",
+      "sha256": "a01d247d860dffb759e68cff49de2bdec50bcfad0ef0f25d447a5db1125e5585"
+    },
+    "nsr2-kda-packed-preparation-default-cpu-v1.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-preparation-default-cpu-v1.json",
+      "sha256": "1e7cfc70435912f7ec312979f99ff2282447d96e7941401419c8d73b6b9800c9"
+    }
+  },
+  "file_count": 72,
+  "hardware_roofline": "UNASSESSED",
+  "launcher": "/nix/store/vrjz89sdqdsgymwkwk572h5hv0hnzrbl-glm53-serve-nsr2-forced-reference",
+  "launcher_build": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-packed-launcher-build-actual-v1.json",
+    "sha256": "b3cb5bf304121bcb20db4834d116d85b943336ec22fb04a96c9cdd24f3ad4161"
+  },
+  "lease_child_network_model_actions": 0,
+  "model_quality": "UNASSESSED",
+  "numerical_limits_unchanged": true,
+  "original_fixture_and_ordinary_inputs_unchanged": true,
+  "performance": "UNASSESSED",
+  "runtime": "/nix/store/0hi60l7y8vfbzffg6a0z0a6rd69kq8mm-sglang-rocm-gfx1151-nsr2-kda-cache-boundary-0.5.20",
+  "runtime_build": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-packed-source-build-actual-v1.json",
+    "sha256": "c3eabf89ddfdadbda4ec118fe916e362b638041948ae890b9244d275cc8df4a0"
+  },
+  "schema": "GLM53_NSR2_KDA_PACKED_BRIDGE_PREPARATION_ROOT_ACTUAL_V1",
+  "source_adapter": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/bridge-rebinding.py",
+    "sha256": "ba919a5995388d0ede671092c8719a82b71f4ecc75caa179833bcec096e22515"
+  },
+  "source_preparer": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/prepare.py",
+    "sha256": "b01881204f3860b0b92a59ffb1cf484232621f8c0257e8da24c41f13fb70dd81"
+  },
+  "status": "ACTUAL_FRESH_SOURCE_BOUND_OBSERVER_BRIDGE_PREPARED_NOT_LIVE"
+}

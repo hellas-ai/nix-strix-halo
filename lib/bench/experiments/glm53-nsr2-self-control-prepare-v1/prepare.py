@@ -62,6 +62,34 @@ def pinned(row):
     return read(row['path'])
 
 
+def observer_build(runtime, stage, reader):
+    """Bind the immediate observer build; retain upstream policy provenance."""
+    marker = stage.get('kda_observer')
+    check(type(marker) is dict and marker.get('enabled') is True, 'KDA_OBSERVER_NOT_BOUND')
+    chain = reader.runtime_evidence(Path(stage['bindings']['runtime']), stage)
+    check(runtime['schema'] == 'GLM53_NSR2_KDA_PACKED_SOURCE_BUILD_ACTUAL_V1'
+          and runtime['status'] == 'PASS_NIX_BUILD_INSTALLED_SOURCE_AND_BOUND_PACKED_CPU_CONTROLS_ONLY'
+          and type(runtime['actual_build']['exit']) is int and runtime['actual_build']['exit'] == 0
+          and runtime['runtime'] == stage['bindings']['runtime']
+          and runtime['immediate_observer_base'] == marker['immediate_base']
+          and runtime['artifacts']['nsr2-kda-packed-plan-v1.json'] == marker['plan']
+          and runtime['artifacts']['nsr2-kda-packed-installed-cpu-v1.json'] == marker['installed_cpu'],
+          'KDA_OBSERVER_BUILD_NOT_ACTUAL_PASS')
+    upstream = runtime['upstream_package_correspondence']
+    proof = chain['proof']
+    check(pinned({'path': upstream['path'], 'sha256': upstream['sha256']}) == proof
+          and upstream['candidate_runtime'] == chain['proof_runtime'] == marker['immediate_base']
+          and upstream['baseline_runtime'] == stage['production_baseline'] == proof['baseline_runtime']
+          and upstream['status'] == proof['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE',
+          'KDA_OBSERVER_UPSTREAM_NOT_BOUND')
+    # This scope describes the proven upstream package, not a loaded object or
+    # a fictitious direct NSR2 proof for the subsequently hooked observer.
+    policy = {'runtime': chain['proof_runtime'], 'construction_correspondence':
+              {'path': upstream['path'], 'sha256': upstream['sha256']}}
+    policy.update({name: proof[name] for name in ('admission_fix','checkpoint_grid_fix','cache_depth_diagnostic') if name in proof})
+    return proof, policy, chain
+
+
 def checkpoint_binding(runtime, proof):
     checkpoint = proof.get('checkpoint_grid_fix')
     check(runtime.get('checkpoint_grid_fix') == checkpoint, 'CHECKPOINT_GRID_VARIANT_NOT_BOUND')
@@ -102,17 +130,18 @@ def cache_depth_binding(runtime, proof):
 def sources():
     adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
     check(sha(REFERENCE / 'bridge-rebinding.py') ==
-          '42aafe98f70607eebf849dfee27d4022ec7763de9434f69104f1bf420eb716d7', 'BRIDGE_ADAPTER_CHANGED')
+          'ba919a5995388d0ede671092c8719a82b71f4ecc75caa179833bcec096e22515', 'BRIDGE_ADAPTER_CHANGED')
     plan = adapter.contract()
     stage = read(PLAN); binding = stage['bindings']
     check(binding['stage_receipt'] is None, 'PROPOSAL_STAGE_MUST_REMAIN_NULL')
     runtime = pinned(binding['runtime_build_receipt'])
     launcher = pinned(binding['launcher_build_receipt'])
-    check(runtime['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1'
+    observer = stage.get('kda_observer') is not None
+    check(observer or (runtime['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1'
           and runtime['status'] == 'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE'
           and type(runtime['actual_tool_exit']) is int and runtime['actual_tool_exit'] == 0
           and runtime['runtime'] == binding['runtime']
-          and runtime['production_baseline'] == plan['production_baseline'], 'RUNTIME_BUILD_NOT_ACTUAL_PASS')
+          and runtime['production_baseline'] == plan['production_baseline']), 'RUNTIME_BUILD_NOT_ACTUAL_PASS')
     check(launcher['schema'] == 'GLM53_NSR2_DIAGNOSTIC_LAUNCHER_ROOT_BUILD_ACTUAL_V1'
           and launcher['status'] == 'PASS_CPU_NIX_LAUNCHER_BUILD_AND_SOURCE_GATE'
           and type(launcher['actual_tool_exit']) is int and launcher['actual_tool_exit'] == 0
@@ -120,27 +149,43 @@ def sources():
           and launcher['runtime_build_receipt'] == binding['runtime_build_receipt'], 'LAUNCHER_BUILD_NOT_ACTUAL_PASS')
     reader = load(LAUNCH / 'launcher-source.py', 'nsr2_prepare_launcher_source')
     check(sha(LAUNCH / 'launcher-source.py') ==
-          '5ce76121670aa2d2a9b190c1ba0bcd38f279ca2ec259e4b6a11ac9f6115284f0', 'LAUNCHER_GATE_CHANGED')
+          '5cb415c9adedc7d60ca6796ab92485d39fc5f78c8620195cdcafe075fd895e89', 'LAUNCHER_GATE_CHANGED')
     evidence = reader.qualify(Path(binding['runtime']), Path(binding['launcher']), stage)
     stored = pinned(launcher['launcher_source'])
     check(stored['file_pins'] == evidence['file_pins'] and stored['status'] == evidence['status'],
           'BUILT_LAUNCHER_SOURCE_CHANGED')
-    proof = pinned(runtime['construction_correspondence'])
+    if observer:
+        check(stage['production_baseline'] == plan['production_baseline'], 'KDA_OBSERVER_UPSTREAM_NOT_BOUND')
+        proof, policy, chain = observer_build(runtime, stage, reader)
+    else:
+        proof = pinned(runtime['construction_correspondence']); policy = runtime
     check(proof['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE', 'PACKAGE_CLOSURE_CHANGED')
     admission = proof.get('admission_fix')
-    check(runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
+    check(policy.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
     if admission is not None:
         check(type(admission) is dict and admission.get('enabled') is True, 'ADMISSION_VARIANT_NOT_BOUND')
-    checkpoint = checkpoint_binding(runtime, proof)
-    diagnostic = cache_depth_binding(runtime, proof)
+    checkpoint = checkpoint_binding(policy, proof)
+    diagnostic = cache_depth_binding(policy, proof)
     pins = dict(evidence['file_pins'])
     pins[launcher['launcher_source']['path']] = launcher['launcher_source']['sha256']
-    check(len(pins) == 36 + int(admission is not None) + int(checkpoint is not None)
-          + 3 * int(diagnostic is not None), 'WRONG_STAGE_PIN_COUNT')
+    if observer:
+        exact = dict(chain['runtime_file_pins'])
+        exact.update({row['path']: row['sha256'] for name,row in evidence['original_sources'].items()
+                      if name not in ('builder','node_source')})
+        for row in (evidence['launcher_script'], evidence['observer_source_plan'],
+                    evidence['observer_installed_CPU'], launcher['launcher_source']):
+            exact[row['path']] = row['sha256']
+        check(pins == exact, 'WRONG_OBSERVER_STAGE_PIN_UNION')
+    else:
+        check(len(pins) == 36 + int(admission is not None) + int(checkpoint is not None)
+              + 3 * int(diagnostic is not None), 'WRONG_STAGE_PIN_COUNT')
     return adapter, plan, stage, pins, runtime
 
 
-def launch_environment(expected, runtime):
+def launch_environment(expected, runtime, stage=None):
+    if stage is not None and stage.get('kda_observer') is not None:
+        reader = load(LAUNCH / 'launcher-source.py', 'nsr2_prepare_policy_chain')
+        _, runtime, _ = observer_build(runtime, stage, reader)
     proof = pinned(runtime['construction_correspondence'])
     admission = proof.get('admission_fix')
     check(runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
@@ -183,7 +228,12 @@ def stage_receipt(path, digest, stage, pins):
                       'files': {name: True for name in pins}, 'GPU_or_RDMA_initialization': False,
                       'serving_mutations': False}, 'STAGE_HASH_READBACK_CHANGED')
     saved = read(path.parent / 'source-plan.json')
-    check(saved['source_sha256'] == sha(HERE / 'stage.py') and saved['binding_plan_sha256'] == sha(PLAN)
+    stage_sources = {sha(HERE / 'stage.py')}
+    if stage.get('kda_observer') is not None:
+        direct_source = '09e4cfdecea4706bf458d98110e9b80a6ee950caf6106a16ac824e1fed5fbee3'
+        check(sha(LAUNCH / 'stage.py') == direct_source, 'STAGE_SOURCE_BINDING_CHANGED')
+        stage_sources.add(direct_source)
+    check(saved['source_sha256'] in stage_sources and saved['binding_plan_sha256'] == sha(PLAN)
           and saved['file_pins'] == pins and saved['runtime'] == stage['bindings']['runtime']
           and saved['copy_store_path'] == stage['bindings']['launcher'], 'STAGE_SOURCE_BINDING_CHANGED')
     closure = result['owned_closure']
@@ -226,15 +276,24 @@ def prepare(stage_path, stage_sha):
     receipt = stage_receipt(stage_path, stage_sha, stage, pins)
     check(not os.path.lexists(BUNDLE) and not os.path.lexists(BINDING), 'FRESH_NAMESPACE_REQUIRED')
     old = Path(plan['historical_bundle']); manifest = read(old / 'bundle.json')
+    observer = stage.get('kda_observer') is not None
+    if observer:
+        plan['kda_observer'] = stage['kda_observer']
+        correspondence = runtime['upstream_package_correspondence']
+        correspondence = {'path': correspondence['path'], 'sha256': correspondence['sha256']}
+    else:
+        correspondence = runtime['construction_correspondence']
     plan['bindings'].update(runtime=stage['bindings']['runtime'], launcher=stage['bindings']['launcher'],
         build_receipt=stage['bindings']['runtime_build_receipt'], stage_receipt=receipt,
-        package_correspondence=runtime['construction_correspondence'], bundle_path=str(BUNDLE))
+        package_correspondence=correspondence, bundle_path=str(BUNDLE))
     plan['status'] = 'ROOT_PREPARED_NOT_LIVE_ACTUAL_BUILD_AND_STAGE_BOUND'
     # No fixture generation: copy precisely the existing reviewed manifest files.
     BUNDLE.mkdir()
     for name in manifest['files']:
         target = BUNDLE / name; target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(old / name, target)
+    if observer:
+        adapter.prepare_observer_assets(BUNDLE, plan, stage)
     adapter.prepare_reset_cache_asset(BUNDLE, plan)
     adapter.prepare_diagnostic_assets(BUNDLE, plan)
     arm = BUNDLE / 'guards/glm_arm.sh'
@@ -242,22 +301,27 @@ def prepare(stage_path, stage_sha):
     check(arm.read_text().count(needle) == 1, 'PRIVATE_GUARD_NEEDLE_CHANGED')
     arm.write_text(arm.read_text().replace(needle, 'G=' + str(BUNDLE / 'guards')))
     expected = read(old / 'expected-env.json')
-    expected['plain'], removed_environment = launch_environment(expected['plain'], runtime)
+    expected['plain'], removed_environment = launch_environment(expected['plain'], runtime, stage)
     expected['plain'].update(GLM_RUNTIME=plan['bindings']['runtime'],
                              GLM_SERVE_BIN=plan['bindings']['launcher'] + '/bin/glm53-serve')
+    if observer:
+        expected['plain']['SGLANG_GLM53_KDA_CACHE_BOUNDARY_PLAN'] = plan['kda_observer']['capture_plan']['path']
     def replace_json(name, value):
         (BUNDLE / name).write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + '\n')
     replace_json('expected-env.json', expected)
     manifest.update(runtime=plan['bindings']['runtime'], serve=plan['bindings']['launcher'],
                     source_contract=plan, bridge_protocol=adapter.prospective_protocol(plan))
     manifest['experimental_changes'].update(runtime=manifest['runtime'], serve=manifest['serve'])
-    if runtime.get('cache_depth_diagnostic') is not None:
+    if runtime.get('cache_depth_diagnostic') is not None or (observer and
+            expected['plain'].get('SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC') == '1'):
         manifest['experimental_changes']['SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'] = '1'
+    if observer:
+        manifest['experimental_changes']['SGLANG_GLM53_KDA_CACHE_BOUNDARY_PLAN'] = expected['plain']['SGLANG_GLM53_KDA_CACHE_BOUNDARY_PLAN']
     if removed_environment:
         manifest['launch_policy_cleanup'] = {
             'scope': 'Remove only fixed unsupported NSR2 flags in a fresh proven admission variant.',
             'removed_values': removed_environment,
-            'package_correspondence': runtime['construction_correspondence'],
+            'package_correspondence': correspondence,
             'running_environment_assessed_by_preparation': False}
     numeric = load(old / 'src/lib/bench/glm53-numeric-control-arm.py', 'nsr2_prepare_unchanged_provenance')
     provenance = numeric.launcher_provenance(manifest)

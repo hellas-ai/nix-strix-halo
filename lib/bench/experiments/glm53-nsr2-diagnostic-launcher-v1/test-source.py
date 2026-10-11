@@ -5,8 +5,11 @@ import copy
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
+import stat
 import sys
+import tempfile
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
@@ -107,12 +110,108 @@ def main():
                          ('serving_mutations', 0), ('GPU_or_RDMA_initialization', 0)):
         bad = copy.deepcopy(row); bad[key] = changed; fails(lambda: stage.verified(bad, value))
     groups.append('fresh remote verification schema exact keys and bool domain')
+
+    # Real completed observer bytes and full inventories; no observer import,
+    # build, launcher construction or execution occurs in this check.
+    observed = Path('/nix/store/0hi60l7y8vfbzffg6a0z0a6rd69kq8mm-sglang-rocm-gfx1151-nsr2-kda-cache-boundary-0.5.20')
+    immediate = Path('/nix/store/d41w9z0hjcrkklvg8vh7bip0q2shkswf-sglang-rocm-gfx1151-nsr2-forced-reference-admission-cache-depth-0.5.20')
+    shared = Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root')
+    source_ref = dict(path=str(shared / 'nsr2-kda-packed-plan-v1.json'),
+        sha256='50ef3e506d3f4c1657bb6e55ebc12f770020039e06cb265fb142874981b74a1d')
+    cpu_ref = dict(path=str(shared / 'nsr2-kda-packed-installed-cpu-v1.json'),
+        sha256='12b96987f18dfbfde6d0dccbba167e40d2d1bccde065dc2af23cd4a15f12eed3')
+    observer = copy.deepcopy(plan)
+    observer['kda_observer'] = dict(enabled=True, immediate_base=str(immediate), plan=source_ref, installed_cpu=cpu_ref)
+    actual_inventory = reader.inventory
+    cached = {}
+    def inventory(root):
+        if root not in cached:cached[root] = actual_inventory(root)
+        return cached[root]
+    with patch.object(reader, 'inventory', inventory):
+        chain = reader.runtime_evidence(observed, observer)
+    assert chain['proof_runtime'] == chain['inherited_CPU_qualified_runtime'] == str(immediate)
+    assert chain['proof']['candidate_runtime'] == chain['cpu']['runtime'] == str(immediate)
+    assert chain['observer_correspondence']['candidate_runtime'] == str(observed)
+    assert chain['observer_correspondence']['baseline_files'] == 12080
+    assert chain['observer_correspondence']['candidate_files'] == 12075
+    assert chain['observer_correspondence']['unchanged_entries'] == 12057
+    assert chain['observer_loaded_runtime_or_model_qualified'] is False
+    hooked = 'srt/mem_cache/unified_cache/components/mamba.py'
+    assert chain['runtime_file_pins'][str(observed / reader.SITE / hooked)] != chain['proof']['cache_depth_diagnostic']['patched_sources_sha256']['sglang/' + hooked]
+    assert not set(row['path'] for row in chain['evidence_refs'].values()) & set(chain['runtime_file_pins'])
+    assert chain['proof']['admission_fix']['enabled'] is True and chain['proof']['cache_depth_diagnostic']['enabled'] is True
+    groups.append('actual observer immediate/upstream full byte inventory, restored hook ASTs, kernels/ELFs and unchanged d41 CPU identities')
+
+    for mutate, code in (
+        (lambda p:p['kda_observer'].__setitem__('enabled', 1), 'OBSERVER_MARKER_SCHEMA'),
+        (lambda p:p['kda_observer'].__setitem__('extra', True), 'OBSERVER_MARKER_SCHEMA'),
+        (lambda p:p['kda_observer']['plan'].__setitem__('sha256', '0' * 64), 'OBSERVER_PLAN_BYTES'),
+        (lambda p:p['kda_observer']['installed_cpu'].__setitem__('sha256', '0' * 64), 'OBSERVER_CPU_BYTES'),
+        (lambda p:p['kda_observer'].__setitem__('immediate_base', str(runtime)), 'OBSERVER_EXACT_BASE_PLAN'),
+    ):
+        bad = copy.deepcopy(observer); mutate(bad)
+        fails(lambda:reader.runtime_evidence(observed, bad), code)
+    fails(lambda:reader.runtime_evidence(observed, plan), 'WRONG_RUNTIME_CORRESPONDENCE')
+    fails(lambda:reader.runtime_evidence(runtime, plan, Path(source_ref['path'])), 'UNMARKED_OBSERVER_INPUTS')
+    groups.append('missing/extra/nonboolean observer markers, wrong base and unmarked asset/observer-runtime refusals')
+
+    # Corrupt recomputed inventories independently of the recorded CPU proof.
+    # The complete positive inventories above were read from actual store bytes.
+    library = next(iter(chain['observer_correspondence']['library_bytes_identical']))
+    for name, change, code in (
+        (library, lambda rows,n:rows[n].__setitem__('sha256', '0' * 64), 'OBSERVER_UNEXPECTED_PACKAGE_BYTE_CHANGE'),
+        ('extra-unattested', lambda rows,n:rows.__setitem__(n, dict(sha256='0' * 64, executable=False)), 'OBSERVER_EXACT_ADDED_REMOVED_INVENTORY'),
+        (chain['observer_correspondence']['removed_stale_bytecode'][0], lambda rows,n:rows.__setitem__(n, cached[immediate][n]), 'OBSERVER_EXACT_ADDED_REMOVED_INVENTORY'),
+    ):
+        corrupt = copy.deepcopy(cached[observed]);change(corrupt, name)
+        with patch.object(reader, 'inventory', lambda root:corrupt if root==observed else cached[root]):
+            fails(lambda:reader.runtime_evidence(observed, observer), code)
+    wrapper = observed / chain['observer_correspondence']['self_path_only_wrapper_rebases'][0]
+    with patch.object(reader, 'inventory', lambda root:cached[root]), patch.object(Path, 'read_bytes', lambda path:(
+            original_read(immediate / wrapper.relative_to(observed)) if path==wrapper else original_read(path))):
+        fails(lambda:reader.runtime_evidence(observed, observer), 'OBSERVER_WRAPPER_NOT_SELF_PATH_ONLY')
+    groups.append('independent ELF/extra/stale-bytecode/wrapper corruption refuses observer closure')
+
+    with tempfile.TemporaryDirectory() as temporary:
+        changed = json.loads(original_read(Path(cpu_ref['path'])))
+        changed['package_correspondence']['candidate_runtime'] = str(immediate)
+        path = Path(temporary) / 'wrong-cpu.json';path.write_text(json.dumps(changed))
+        bad = copy.deepcopy(observer)
+        bad['kda_observer']['installed_cpu'] = dict(path=str(path), sha256=reader.sha(path))
+        with patch.object(reader, 'inventory', lambda root:cached[root]):
+            fails(lambda:reader.runtime_evidence(observed, bad), 'OBSERVER_INSTALLED_CPU_NOT_EXACT_RECOMPUTED_CLOSURE')
+    groups.append('self-consistent altered CPU asset cannot relabel inherited runtime or replace recomputed observer closure')
+
+    # Nix copies are qualified under their immutable launcher paths. This is a
+    # virtual script/asset fixture, not a launcher build or store write.
+    stored_plan = fake_launcher / 'share/nsr2-forced-reference/kda-observer-plan.json'
+    stored_cpu = fake_launcher / 'share/nsr2-forced-reference/kda-observer-installed-cpu.json'
+    virtual = {script:reader.script_expected(observer, observed),
+        stored_plan:original_read(Path(source_ref['path'])), stored_cpu:original_read(Path(cpu_ref['path']))}
+    original_stat = Path.stat
+    def virtual_stat(path, *a, **kw):
+        return os.stat_result((stat.S_IFREG|0o444,0,0,1,0,0,len(virtual[path]),0,0,0)) if path in virtual else original_stat(path,*a,**kw)
+    with patch.object(reader, 'inventory', lambda root:cached[root]), patch.object(Path, 'stat', virtual_stat), patch.object(
+            Path, 'read_bytes', lambda path:virtual[path] if path in virtual else original_read(path)):
+        observer_evidence = reader.qualify(observed, fake_launcher, observer)
+        assert observer_evidence['observer_source_plan']['path'] == str(stored_plan)
+        assert observer_evidence['observer_installed_CPU']['path'] == str(stored_cpu)
+        assert observer_evidence['file_pins'][str(stored_plan)] == source_ref['sha256']
+        assert observer_evidence['file_pins'][str(stored_cpu)] == cpu_ref['sha256']
+        assert not set((source_ref['path'],cpu_ref['path'])) & set(observer_evidence['file_pins'])
+        assert observer_evidence['kda_observer']['upstream_CPU']['runtime'] == str(immediate)
+        virtual[stored_cpu] += b' '
+        fails(lambda:reader.qualify(observed, fake_launcher, observer), 'OBSERVER_CPU_BYTES')
+    groups.append('actual qualifier default immutable launcher asset copies and changed-copy rejection; virtual bytes only')
     receipt = dict(schema='GLM53_NSR2_DIAGNOSTIC_LAUNCHER_STAGE_SOURCE_CPU_V1',
         status='PASS_SOURCE_AND_VIRTUAL_SCRIPT_FIXTURE_ONLY', groups=groups,
         source_sha256={path.name: reader.sha(path) for path in sorted(HERE.iterdir()) if path.is_file()},
         actual_runtime_build_receipt_sha256=build['sha256'],
         virtual_qualifier_file_pin_count=evidence['file_pin_count'],
         original_PM4_bootstrap_sha256=actual_sources['bootstrap']['sha256'],
+        observer_virtual_qualifier_file_pin_count=observer_evidence['file_pin_count'],
+        observer_runtime=str(observed), observer_immediate_base=str(immediate),
+        observer_plan_sha256=source_ref['sha256'], observer_installed_CPU_sha256=cpu_ref['sha256'],
         launcher_constructed_built_executed_or_staged=False,
         fleet_GPU_network_lease_actions=0, numerical_or_loaded_module_qualification=False)
     with args.out.open('x') as stream:

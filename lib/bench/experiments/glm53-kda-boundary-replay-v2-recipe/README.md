@@ -137,9 +137,12 @@ records the completed Nix observer build and independent installed-source gate
 against the exact NSR2 OFF runtime. All1,018 kernel files and five ELFs remain
 byte-identical; only five guarded Python hook files, one helper and wrapper self
 paths change, with stale bytecode for patched modules removed. Default capture
-is OFF. This is source/CPU evidence: launcher qualification, staging, fresh
-bridge binding and actual model capture remain pending. The old focused h6
-parent uses a different request fixture and must not stand in for this case.
+is OFF. The [launcher build](../../results/glm53-nsr2-kda-packed-launcher-build-actual-v1.json)
+and [four-rank stage](../../results/glm53-nsr2-kda-packed-runtime-stage-actual-v1.json)
+also completed. The existing [NSR2 bridge procedure](../glm53-nsr2-forced-reference-v2/README.md)
+owns fresh binding, capture, restoration and the unchanged numerical gates;
+actual model collection remains pending. The old focused h6 parent uses a
+different request fixture and must not stand in for this case.
 
 After collection, extend the existing [replay component](../glm53-kda-boundary-replay-v1/component.py)
 for these packets. Bind trained parameters and actual dispatch observations;

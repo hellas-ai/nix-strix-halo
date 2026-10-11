@@ -3,8 +3,11 @@
 import ast
 import hashlib
 import importlib.util
+import inspect
 import json
+import os
 from pathlib import Path
+import shlex
 import sys
 from types import ModuleType
 
@@ -17,6 +20,18 @@ RESET_HELPER_SHA = '96bbf7582d32b617b452262264ad34a9c377bfe3e9a3137aca7e59ce0923
 RESET_POLICY = {'server_idle_wait_seconds': 10.0, 'minimum_client_seconds': 15,
                 'error_body_read_limit': 257, 'retries': 0}
 CACHE_DEPTH_PARSER_SHA = '801bdd9f150f896d6ae7e10e0d8c81a3fea1f3b2ca15a2605d2688aff8feb2b2'
+OBSERVER_GATE_SHA = '5cb415c9adedc7d60ca6796ab92485d39fc5f78c8620195cdcafe075fd895e89'
+OBSERVER_SOURCES = {
+    'gate': ('experiments/glm53-nsr2-diagnostic-launcher-v1/launcher-source.py', OBSERVER_GATE_SHA),
+    'reader': ('experiments/glm53-kda-cache-boundary-reader-v1/read.py',
+               '52a6d7ad824e7f57c1c58cf2ab6591e2f079c24530cd56932e21ee7710b0e38b'),
+    'identity_parent': ('experiments/glm53-kda-cache-boundary-parent-v1/parent.py',
+                        'd2c14ceecaf527dd1c964fd84af71580433ab033dd5e1ff6f151f311326d3cc5'),
+    'identity_query': ('glm53-moe-operand-capture-arm-v2.py',
+                       '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799'),
+    'fetch': ('glm53-layer-input-capture-arm.py',
+              'd048b98f080327b057a1e0baf836c27aa8d7777568d5d5e472a21d6c243409d4')}
+OBSERVER_ENV = 'SGLANG_GLM53_KDA_CACHE_BOUNDARY_PLAN'
 CACHE_DEPTH_PROOF = {
     'enabled': True,
     'patch_sha256': '71f92514318697b95b2480110e3356947c1c8e1220e5f9147e0bc52f1269f08e',
@@ -66,11 +81,12 @@ def contract(path=CONTRACT, bound=False):
             check(sha(row['path']) == row['sha256'], 'BOUND_PACKAGE_RECEIPT_CHANGED')
         package = json.loads(Path(binding['package_correspondence']['path']).read_bytes())
         check(package['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
-              and package['candidate_runtime'] == binding['runtime']
+              and package['candidate_runtime'] == package_runtime(plan)
               and package['baseline_runtime'] == plan['production_baseline'], 'WRONG_NSR2_PACKAGE_CLOSURE')
         check(sha(Path(binding['bundle_path']) / 'bundle.json') == binding['bundle_sha256'],
               'FRESH_BRIDGE_BUNDLE_CHANGED')
     validate_reset_cache_asset(plan)
+    validate_observer_assets(plan)
     validate_diagnostic_assets(plan)
     return plan
 
@@ -105,6 +121,100 @@ def prepare_reset_cache_asset(bundle, plan):
     plan['cache_reset_policy'] = dict(RESET_POLICY)
 
 
+def package_runtime(plan):
+    marker = plan.get('kda_observer')
+    return marker['runtime_marker']['immediate_base'] if marker else plan['bindings']['runtime']
+
+
+def load_pinned(row, name):
+    check(set(row) == {'path', 'sha256'} and sha(row['path']) == row['sha256'], 'OBSERVER_ASSET_CHANGED')
+    return view(Path(row['path']).read_text(), Path(row['path']), name)
+
+
+def observer_execution_plan(plan, source):
+    binding = plan['bindings']
+    root = Path(plan['historical_bundle']).parents[1] / 'runs' / ('codex-' + Path(binding['bundle_path']).name) / 'raw-capture'
+    return dict(source, capture_root=str(root), runtime=binding['runtime'], launcher=binding['launcher'],
+                build=binding['build_receipt'], stage=binding['stage_receipt'])
+
+
+def prepare_observer_assets(bundle, plan, stage):
+    """Bind the built observer to the existing bridge, only in a fresh bundle."""
+    check(str(bundle) == plan['bindings']['bundle_path'] and not (bundle / 'bundle.json').exists(),
+          'OBSERVER_REQUIRES_UNSEALED_BUNDLE')
+    marker = stage['kda_observer']
+    check(plan['kda_observer'] == marker, 'OBSERVER_STAGE_MARKER_CHANGED')
+    gate_path, gate_sha = OBSERVER_SOURCES['gate']
+    gate = load_pinned({'path': str(HERE.parents[1] / gate_path), 'sha256': gate_sha}, 'observer_package_gate')
+    gate.runtime_evidence(Path(plan['bindings']['runtime']), stage)
+    build_ref = plan['bindings']['build_receipt']
+    check(sha(build_ref['path']) == build_ref['sha256'], 'OBSERVER_BUILD_CHANGED')
+    build = json.loads(Path(build_ref['path']).read_bytes())
+    check(build['schema'] == 'GLM53_NSR2_KDA_PACKED_SOURCE_BUILD_ACTUAL_V1'
+          and build['status'] == 'PASS_NIX_BUILD_INSTALLED_SOURCE_AND_BOUND_PACKED_CPU_CONTROLS_ONLY'
+          and type(build['actual_build']['exit']) is int and build['actual_build']['exit'] == 0
+          and build['runtime'] == plan['bindings']['runtime']
+          and build['immediate_observer_base'] == marker['immediate_base']
+          and build['artifacts']['nsr2-kda-packed-plan-v1.json'] == marker['plan']
+          and build['artifacts']['nsr2-kda-packed-installed-cpu-v1.json'] == marker['installed_cpu'],
+          'OBSERVER_BUILD_NOT_ACTUAL')
+    def copy(row, relative):
+        source = Path(row['path']); target = bundle / relative
+        check(not source.is_symlink() and sha(source) == row['sha256'], 'OBSERVER_ASSET_CHANGED')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open('xb') as stream: stream.write(source.read_bytes())
+        return {'path': str(target), 'sha256': row['sha256']}
+    selected = {}
+    for name, (relative, pin) in OBSERVER_SOURCES.items():
+        selected[name] = copy({'path': str(HERE.parents[1] / relative), 'sha256': pin}, 'src/lib/bench/' + relative)
+    source_ref = copy(marker['plan'], 'kda-observer-source-plan.json')
+    cpu_ref = copy(marker['installed_cpu'], 'kda-observer-installed-cpu.json')
+    runtime_marker = dict(marker, plan=source_ref, installed_cpu=cpu_ref)
+    source = json.loads(Path(source_ref['path']).read_bytes())
+    bound = observer_execution_plan(plan, source)
+    target = bundle / 'kda-observer-capture-plan.json'
+    with target.open('x') as stream: json.dump(bound, stream, sort_keys=True, indent=2, allow_nan=False); stream.write('\n')
+    selected.update(runtime_marker=runtime_marker, source_plan=source_ref, installed_cpu=cpu_ref,
+                    capture_plan={'path': str(target), 'sha256': sha(target)})
+    plan['kda_observer'] = selected
+    for name in OBSERVER_SOURCES:
+        plan['reviewed_sources']['kda_observer_' + name] = selected[name]
+    validate_observer_assets(plan)
+
+
+def validate_observer_assets(plan):
+    marker = plan.get('kda_observer')
+    if marker is None:
+        check(not any(k.startswith('kda_observer_') for k in plan['reviewed_sources']), 'UNMARKED_OBSERVER_SOURCE')
+        return None
+    check(set(marker) == set(OBSERVER_SOURCES) | {'runtime_marker', 'source_plan', 'installed_cpu', 'capture_plan'},
+          'OBSERVER_BRIDGE_MARKER_SCHEMA')
+    bundle = Path(plan['bindings']['bundle_path'])
+    for name, (relative, pin) in OBSERVER_SOURCES.items():
+        expected = {'path': str(bundle / 'src/lib/bench' / relative), 'sha256': pin}
+        check(marker[name] == expected and plan['reviewed_sources']['kda_observer_' + name] == expected
+              and sha(expected['path']) == pin, 'OBSERVER_SOURCE_PIN_CHANGED')
+    for name, filename in (('source_plan', 'kda-observer-source-plan.json'),
+                           ('installed_cpu', 'kda-observer-installed-cpu.json'),
+                           ('capture_plan', 'kda-observer-capture-plan.json')):
+        row = marker[name]
+        check(set(row) == {'path', 'sha256'} and row['path'] == str(bundle / filename)
+              and sha(row['path']) == row['sha256'], 'OBSERVER_BOUND_PLAN_CHANGED')
+    check(marker['runtime_marker']['plan'] == marker['source_plan']
+          and marker['runtime_marker']['installed_cpu'] == marker['installed_cpu'], 'OBSERVER_RUNTIME_ASSET_BINDING_CHANGED')
+    source = json.loads(Path(marker['source_plan']['path']).read_bytes())
+    capture = json.loads(Path(marker['capture_plan']['path']).read_bytes())
+    check(capture == observer_execution_plan(plan, source), 'OBSERVER_EXECUTION_BINDING_CHANGED')
+    gate = load_pinned(marker['gate'], 'observer_bound_package_gate')
+    stage = {'schema': 'GLM53_NSR2_DIAGNOSTIC_LAUNCHER_STAGE_PLAN_V1',
+             'production_baseline': plan['production_baseline'], 'kda_observer': marker['runtime_marker']}
+    evidence = gate.runtime_evidence(Path(plan['bindings']['runtime']), stage)
+    check(evidence['proof_runtime'] == package_runtime(plan)
+          and evidence['correspondence_sha256'] == plan['bindings']['package_correspondence']['sha256'],
+          'OBSERVER_UPSTREAM_PROOF_CHANGED')
+    return marker
+
+
 def diagnostic_package(plan):
     pin = plan['bindings'].get('package_correspondence')
     if pin is None:
@@ -115,7 +225,7 @@ def diagnostic_package(plan):
     if proof is None:
         return None
     check(package['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
-          and package['candidate_runtime'] == plan['bindings']['runtime']
+          and package['candidate_runtime'] == package_runtime(plan)
           and package['baseline_runtime'] == plan['production_baseline'], 'WRONG_DIAGNOSTIC_PACKAGE')
     check(proof == CACHE_DEPTH_PROOF and proof['enabled'] is True, 'WRONG_CACHE_DEPTH_SOURCE_PROOF')
     return proof
@@ -224,6 +334,102 @@ def edited(text, old, new):
     return text.replace(old, new)
 
 
+def observer_setup(plan, out, dest, manifest, q, run):
+    """Reuse pinned identity/fetch functions through the bridge's owned runner."""
+    marker = validate_observer_assets(plan)
+    check(marker is not None, 'OBSERVER_NOT_SELECTED')
+    capture = json.loads(Path(marker['capture_plan']['path']).read_bytes())
+    root = Path(capture['capture_root'])
+    check(root == out / 'raw-capture' and not os.path.lexists(root), 'FRESH_OBSERVER_CAPTURE_NAMESPACE_REQUIRED')
+    root.mkdir(mode=0o700); (out / 'captures').mkdir(mode=0o700)
+    parent = load_pinned(marker['identity_parent'], 'nsr2_observer_identity_validator')
+    identity = load_pinned(marker['identity_query'], 'nsr2_observer_identity_query')
+    fetch = load_pinned(marker['fetch'], 'nsr2_observer_bounded_fetch')
+    expected = {'GLM_RUNTIME': plan['bindings']['runtime'], OBSERVER_ENV: marker['capture_plan']['path'],
+                'SGLANG_GLM53_LAYER_INPUT_CAPTURE_PLAN': None, 'SGLANG_GLM53_MOE_DECODE_OPERAND_PLAN': None}
+    query = inspect.getsource(parent.selected_environment) + '\n' + inspect.getsource(identity.identity_query)
+    copy = inspect.getsource(fetch.copy_capture)
+    def snapshot(side, configuration):
+        rows, errors = {}, []
+        for host, rank in parent.RANKS.items():
+            target = dest / ('kda-candidate-' + side + '-' + host + '.json')
+            code = query + '\nidentity_query(' + repr(str(target)) + ',' + repr(rank) + ',' + repr(expected) + ')\n'
+            try:
+                run([*q.SSH, host, shlex.join(['sudo', '-n', manifest['remote_python'], '-B', '-c', code])],
+                    'kda-candidate-' + side + '-' + host, 15)
+                value = json.loads(target.read_bytes()); rows[host] = value
+                if configuration is not None:
+                    selected = configuration['nodes'][host]
+                    check(value['scheduler'] == {k: selected[k] for k in ('pid', 'birth')},
+                          'OBSERVER_BRIDGE_SCHEDULER_IDENTITY_MISMATCH')
+            except Exception as error:
+                errors.append({'phase': 'identity-' + side + '-' + host, 'error_type': type(error).__name__})
+        try: parent.identities(rows, expected)
+        except Exception as error: errors.append({'phase': 'identity-' + side + '-closure', 'error_type': type(error).__name__})
+        result = {'nodes': rows, 'errors': errors}
+        with (dest / ('kda-candidate-' + side + '.json')).open('x') as stream:
+            json.dump(result, stream, sort_keys=True, allow_nan=False); stream.write('\n')
+        return result
+    return dict(marker=marker, root=root, parent=parent, expected=expected, snapshot=snapshot,
+                copy_source=copy, q=q, remote_python=manifest['remote_python'], before=None)
+
+
+def observer_before(state, initial):
+    state['before'] = state['snapshot']('before', initial)
+    check(not state['before']['errors'], 'OBSERVER_INITIAL_IDENTITIES_NOT_PROVEN')
+
+
+def observer_collect(state, out, dest, run, initial):
+    """Attempt every fetch before restore; retain partials and numeric losses."""
+    errors, analysis_ref = [], None
+    try:
+        after = state['snapshot']('after', initial)
+        errors.extend(after['errors'])
+        check(state['before'] is not None and not state['before']['errors']
+              and not after['errors'] and after == state['before'], 'OBSERVER_CANDIDATE_IDENTITY_CHANGED')
+        proof = state['parent'].identities(after['nodes'], state['expected'])
+        with (out / 'producer-identities.json').open('x') as stream:
+            json.dump(proof, stream, sort_keys=True, allow_nan=False); stream.write('\n')
+    except Exception as error:
+        errors.append({'phase': 'identity-closure', 'error_type': type(error).__name__})
+    for host, rank in state['parent'].RANKS.items():
+        code = state['copy_source'] + '\ncopy_capture(' + repr(str(state['root'] / ('rank-' + str(rank)))) + ','
+        code += repr(str(out / 'captures' / host)) + ',' + repr(rank) + ',binary_limit=134217728)\n'
+        try:
+            run([*state['q'].SSH, host, shlex.join(['sudo', '-n', state['remote_python'], '-B', '-c', code])],
+                'kda-fetch-' + host, 90)
+        except Exception as error:
+            errors.append({'phase': 'fetch-' + host, 'error_type': type(error).__name__})
+    target = out / 'capture-localization.json'
+    if not errors:
+        try:
+            plan_ref = state['marker']['capture_plan']; identity_path = out / 'producer-identities.json'
+            run([sys.executable, state['marker']['reader']['path'], '--plan', plan_ref['path'],
+                 '--plan-sha256', plan_ref['sha256'], '--capture', str(out / 'captures'),
+                 '--identities', str(identity_path), '--identities-sha256', sha(identity_path), '--out', str(target)],
+                'kda-saved-reader', 180)
+        except Exception as error:
+            errors.append({'phase': 'saved-reader', 'error_type': type(error).__name__})
+        if target.is_file():
+            analysis_ref = {'path': str(target), 'sha256': sha(target)}
+            try:
+                result = json.loads(target.read_bytes())
+                check(result['schema'] == 'GLM53_KDA_PACKED_RANGE_SAVED_ANALYSIS_V1'
+                      and result['status'] == 'COMPLETE_PACKED_RANGE_COLLECTION_AND_EXACT_STATE_CHAIN'
+                      and result['collection_complete'] is True and result['required_state_chain_joins_exact'] is True,
+                      'OBSERVER_COLLECTION_OR_STATE_CHAIN_FAILED')
+            except Exception as error:
+                errors.append({'phase': 'saved-collection-gate', 'error_type': type(error).__name__})
+        else:
+            errors.append({'phase': 'saved-reader-output', 'error_type': 'MissingAnalysis'})
+    receipt = {'status': 'FAIL' if errors else 'PASS', 'errors': errors, 'analysis': analysis_ref,
+               'numeric_quality_or_performance_qualification': False,
+               'partials_retained': True, 'collection_before_restoration': True}
+    with (out / 'capture-collection.json').open('x') as stream:
+        json.dump(receipt, stream, sort_keys=True, indent=2, allow_nan=False); stream.write('\n')
+    return receipt
+
+
 def bridge_source(plan):
     text = Path(plan['reviewed_sources']['bridge']['path']).read_text()
     # C4 normal clock records do not exist in this exact production baseline.
@@ -256,6 +462,20 @@ def bridge_source(plan):
     text = edited(text,
         "'Normal C4 proof is sampled phase-aggregate timing, without request/position attribution.',",
         "'Normal graph C4 coverage is unassessed: nsr2 has no0038 timing hook.',")
+    if 'kda_observer' in plan:
+        text = edited(text, "    before, initial, collected, start_epoch = None, None, False, int(time.time())\n",
+                      "    before, initial, collected, start_epoch = None, None, False, int(time.time())\n    observer_state = None\n")
+        text = edited(text, "        verify(bundle)\n        launch = [",
+                      "        verify(bundle)\n        observer_state = observer_setup(out, dest, manifest, q, run)\n        launch = [")
+        text = edited(text, "        validate_current_reference_flags(initial)\n",
+                      "        validate_current_reference_flags(initial)\n        observer_before(observer_state, initial)\n")
+        text = edited(text, "            if changed:\n                if not collected:\n", """            if changed:
+                try: observer_collect(observer_state, out, dest, run, initial)
+                except Exception as error:
+                    write(out / 'capture-collection.json', {'status': 'FAIL', 'errors': [{'phase': 'collector', 'error_type': type(error).__name__}],
+                        'partials_retained': True, 'numeric_quality_or_performance_qualification': False})
+                if not collected:
+""")
     return text
 
 
@@ -275,6 +495,12 @@ def outer_source(plan):
     text = edited(text,
         "    limits = json.loads((G / 'codex/normal-forced-bridge-arm-v1/bridge-dependency.json').read_bytes())['calibrated_limits']",
         "    limits = source_contract['numerical_limits']")
+    if 'kda_observer' in plan:
+        text = edited(text, "    assert cleanup_zero(out / 'plain-arm'), 'Exact inner owner/cleanup bijection failed'\n",
+                      "    assert cleanup_zero(out / 'plain-arm'), 'Exact inner owner/cleanup bijection failed'\n"
+                      "    capture = json.loads((out / 'capture-collection.json').read_bytes())\n"
+                      "    assert capture['status'] == 'PASS' and capture['numeric_quality_or_performance_qualification'] is False\n"
+                      "    assert sha(Path(capture['analysis']['path'])) == capture['analysis']['sha256']\n")
     return text
 
 
@@ -299,6 +525,7 @@ def validate_current_reference_flags(initial):
 def verify_bundle(bundle, plan):
     reset_selected = validate_reset_cache_asset(plan)
     validate_diagnostic_assets(plan)
+    validate_observer_assets(plan)
     binding = plan['bindings']
     check(str(bundle) == binding['bundle_path'] and sha(bundle / 'bundle.json') == binding['bundle_sha256'],
           'WRONG_FRESH_BRIDGE_BUNDLE')
@@ -366,6 +593,10 @@ def driver(bundle, plan):
     bridge.verify = lambda actual: verify_bundle(actual, plan)
     bridge.validate_current_reference_flags = validate_current_reference_flags
     bridge.protocol = lambda: prospective_protocol(plan)
+    if 'kda_observer' in plan:
+        bridge.observer_setup = lambda out, dest, manifest, q, run: observer_setup(plan, out, dest, manifest, q, run)
+        bridge.observer_before = observer_before
+        bridge.observer_collect = observer_collect
     return bridge
 
 
@@ -376,6 +607,11 @@ def prospective_protocol(plan):
     protocol.update(runtime_changed=True,
         normal_c4_coverage='UNASSESSED: exact nsr2 has no0038 timing hook; forced coverage remains mandatory.',
         threshold_policy='Fixed .002/.0005 limits with unchanged .02/.005 caps; historical control is provenance only.')
+    if 'kda_observer' in plan:
+        protocol['kda_observer'] = {'identity_seconds_per_rank_each': 15, 'identity_snapshots': 2,
+            'fetch_seconds_per_rank': 90, 'reader_seconds': 180, 'binary_cap_bytes': 134217728,
+            'additional_primary_seconds': 660, 'additional_owned_cleanup_upper_seconds': 247,
+            'root_caller_seconds': 7200, 'numeric_and_performance_qualification': False}
     return protocol
 
 

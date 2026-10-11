@@ -51,10 +51,26 @@ def plan(module, require_frozen=False):
     runtime_build = binding['runtime_build_receipt']
     assert sha(runtime_build['path']) == runtime_build['sha256']
     built = module.read(runtime_build['path'])
-    assert built['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1'
-    assert built['status'] == 'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE'
-    assert type(built['actual_tool_exit']) is int and built['actual_tool_exit'] == 0
-    assert built['runtime'] == binding['runtime'] and built['production_baseline'] == value['production_baseline']
+    observer = value.get('kda_observer') is not None
+    if observer:
+        marker = value['kda_observer']
+        chain = reader.runtime_evidence(Path(binding['runtime']), value)
+        assert built['schema'] == 'GLM53_NSR2_KDA_PACKED_SOURCE_BUILD_ACTUAL_V1'
+        assert built['status'] == 'PASS_NIX_BUILD_INSTALLED_SOURCE_AND_BOUND_PACKED_CPU_CONTROLS_ONLY'
+        assert type(built['actual_build']['exit']) is int and built['actual_build']['exit'] == 0
+        assert built['runtime'] == binding['runtime'] and built['immediate_observer_base'] == marker['immediate_base']
+        assert built['artifacts']['nsr2-kda-packed-plan-v1.json'] == marker['plan']
+        assert built['artifacts']['nsr2-kda-packed-installed-cpu-v1.json'] == marker['installed_cpu']
+        upstream = built['upstream_package_correspondence']
+        assert sha(upstream['path']) == upstream['sha256'] and module.read(upstream['path']) == chain['proof']
+        assert upstream['candidate_runtime'] == chain['proof_runtime'] == marker['immediate_base']
+        assert upstream['baseline_runtime'] == value['production_baseline']
+        assert upstream['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+    else:
+        assert built['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1'
+        assert built['status'] == 'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE'
+        assert type(built['actual_tool_exit']) is int and built['actual_tool_exit'] == 0
+        assert built['runtime'] == binding['runtime'] and built['production_baseline'] == value['production_baseline']
     launcher_build = binding['launcher_build_receipt']
     assert sha(launcher_build['path']) == launcher_build['sha256']
     compiled = module.read(launcher_build['path'])
@@ -62,6 +78,8 @@ def plan(module, require_frozen=False):
     assert compiled['status'] == 'PASS_CPU_NIX_LAUNCHER_BUILD_AND_SOURCE_GATE'
     assert type(compiled['actual_tool_exit']) is int and compiled['actual_tool_exit'] == 0
     assert compiled['runtime'] == binding['runtime'] and compiled['launcher'] == binding['launcher']
+    if observer:
+        assert compiled['runtime_build_receipt'] == runtime_build, 'OBSERVER_LAUNCHER_RUNTIME_BUILD_MISMATCH'
     runtime, launcher = Path(binding['runtime']), Path(binding['launcher'])
     evidence = reader.qualify(runtime, launcher, value)
     stored = launcher / 'share/nsr2-forced-reference/launcher-source.json'
@@ -70,6 +88,14 @@ def plan(module, require_frozen=False):
     assert archived['file_pins'] == evidence['file_pins']
     assert compiled['launcher_source'] == {'path': str(stored), 'sha256': sha(stored)}
     pins = dict(evidence['file_pins']); pins[str(stored)] = sha(stored)
+    if observer:
+        exact = dict(chain['runtime_file_pins'])
+        exact.update({row['path']:row['sha256'] for name,row in evidence['original_sources'].items()
+                      if name not in ('builder','node_source')})
+        for row in (evidence['launcher_script'],evidence['observer_source_plan'],evidence['observer_installed_CPU']):
+            exact[row['path']] = row['sha256']
+        exact[str(stored)] = sha(stored)
+        assert pins == exact, 'WRONG_OBSERVER_STAGE_PIN_UNION'
     namespace = module.G / 'runs' / LABEL
     assert not namespace.exists() and not namespace.is_symlink()
     return dict(schema=SCHEMA + '_PLAN_V1', status='LOCAL_PLAN_ONLY', label=LABEL,
