@@ -47,6 +47,19 @@ def same(a,b):
     return ast.dump(a,include_attributes=False)==ast.dump(b,include_attributes=False)
 
 
+def cold_only(node):
+    class Select(ast.NodeTransformer):
+        def visit_If(self, value):
+            if 'COLLECTION_PLAN' in ast.dump(value.test):
+                return [self.visit(n) for n in value.orelse]
+            return self.generic_visit(value)
+        def visit_IfExp(self, value):
+            if 'COLLECTION_PLAN' in ast.dump(value.test):
+                return self.visit(value.orelse)
+            return self.generic_visit(value)
+    return Select().visit(copy.deepcopy(node))
+
+
 class Controls(unittest.TestCase):
     def test_actual_owned_child_same_description_forwarding(self):
         base=load('prefill_actual_original_owned',P.BUNDLE/'src/parent-arm.py')
@@ -303,7 +316,7 @@ Path(sys.argv[3]).write_text(json.dumps(v))
         namespace={'RUNTIME':runtime,'SERVE':serve}
         exec(compile(ast.Module([old_env],type_ignores=[]),'immutable-pre-WMMA-environment','exec'),namespace)
         self.assertEqual(namespace['candidate_env']('0'),base_environment)
-        self.assertTrue(same(prior,function(HERE/'parent.py','execute')))
+        self.assertTrue(same(prior,cold_only(function(HERE/'parent.py','execute'))))
         self.assertTrue(same(function(HERE/'parent.py','request_owned'),next(n for n in ast.parse(previous).body
             if isinstance(n,ast.FunctionDef) and n.name=='request_owned')))
 
@@ -412,6 +425,182 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                              ast.Module(next(n for n in new_outer.body if isinstance(n,ast.Try) and n.finalbody).finalbody,type_ignores=[])))
         self.assertNotIn('graph-window', (HERE/'parent.py').read_text())
         self.assertNotIn('harvest(', (HERE/'parent.py').read_text())
+
+    def test_ordinary_plan_refusals_and_default_cold_invariants(self):
+        frozen='bfb19a7e9c6b42b030663c578f286718f6e275a3'
+        previous=subprocess.check_output(['git','show',frozen+':'+
+            'lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py'],cwd=HERE)
+        self.assertEqual(hashlib.sha256(previous).hexdigest(),'fb7b9557999168afcf2fdaef8f2057af2f439fe1a8f2bcea6c6f6030b5ddacff')
+        old=NS();namespace={'__file__':str(HERE/'parent.py'),'__name__':'immutable_prefill_source'}
+        exec(compile(previous,'immutable-prefill-source','exec'),namespace)
+        original=next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name=='execute')
+        self.assertTrue(same(original,cold_only(function(HERE/'parent.py','execute'))))
+        for name in ('candidate_env','request_owned','selected_environment','identity_code','bind_helper','source_plan'):
+            self.assertTrue(same(next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name==name),
+                                 function(HERE/'parent.py',name)),name)
+        a=namespace['local_plan']();b=P.local_plan()
+        a.pop('source_sha256');b.pop('source_sha256');self.assertEqual(a,b)
+        self.assertEqual(P.sha(P.MEASURE),'4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef')
+        self.assertEqual(P.sha(P.SOURCE_PLAN),'d10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2')
+        template=P.ordinary_source_plan()
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'plan.json';path.write_text(json.dumps(template))
+            pin=P.sha(path)
+            with patch.object(P,'COLLECTION_PLAN',path),patch.object(P,'COLLECTION_PLAN_SHA',pin):
+                self.assertEqual(P.ordinary_plan(),template)
+                self.assertTrue(P.local_plan()['binding_pending'])
+                with patch.object(P,'RUNTIME','/nix/store/wrong-runtime'):
+                    with self.assertRaisesRegex(AssertionError,'ORIGINAL_ORDINARY_NSR2_REQUIRED'):P.ordinary_plan()
+                with patch.object(P,'MOE_WMMA','0'):
+                    with self.assertRaisesRegex(AssertionError,'ORIGINAL_ORDINARY_NSR2_REQUIRED'):P.ordinary_plan()
+                with patch.object(P,'COLLECTION_PLAN_SHA','0'*64):
+                    with self.assertRaisesRegex(AssertionError,'ORDINARY_PLAN_PIN'):P.ordinary_plan()
+                with patch.object(P,'module',side_effect=AssertionError('NO_ACTION_BEFORE_ROOT_BINDINGS')):
+                    with self.assertRaisesRegex(AssertionError,'PREFILL_ROOT_SCOPE_UNBOUND'):P.binding()
+                for change in (lambda v:v['envelope'].update(pool=196608),
+                               lambda v:v['envelope'].update(tp=True),
+                               lambda v:v['fixtures']['scores'].update(sha256='0'*64),
+                               lambda v:v.update(warm_prefixes=False)):
+                    bad=copy.deepcopy(template);change(bad);path.write_text(json.dumps(bad))
+                    with patch.object(P,'COLLECTION_PLAN_SHA',P.sha(path)):
+                        with self.assertRaisesRegex(AssertionError,'ORDINARY_SOURCE_PLAN_CHANGED'):P.ordinary_plan()
+            with patch.object(P,'COLLECTION_PLAN',path),patch.object(P,'COLLECTION_PLAN_SHA',None):
+                with self.assertRaisesRegex(AssertionError,'ORDINARY_PLAN_ALL_OR_NONE'):P.ordinary_plan()
+
+    def test_ordinary_execute_child_cli_preserves_cli_only_plan(self):
+        template=P.ordinary_source_plan()
+        loops=[node for node in ast.walk(function(HERE/'parent.py','execute')) if isinstance(node,ast.For)
+               and isinstance(node.target,ast.Name) and node.target.id=='kind'
+               and ast.literal_eval(node.iter)==('scores','full')]
+        self.assertEqual(len(loops),1)
+        captured=[]
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);out=root/'runs'/'codex-prefill-ordinary-cli-cpu-only';out.mkdir(parents=True)
+            plan=root/'plan.json';plan.write_text(json.dumps(template));pin=P.sha(plan)
+            copied=out/'parent-arm.py';copied.write_bytes((HERE/'parent.py').read_bytes())
+            self.assertEqual(P.sha(copied),P.sha(HERE/'parent.py'))
+            stage=G/'runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json'
+            def invoke(base,argv,log,timeout,ownership,lock_receipt):
+                self.assertEqual(timeout,300)
+                self.assertEqual(argv[:3],[P.PYTHON,'-B',str(copied)])
+                child=load('ordinary_cli_copied_'+str(len(captured)),copied)
+                self.assertIsNone(child.COLLECTION_PLAN);self.assertIsNone(child.COLLECTION_PLAN_SHA)
+                actual_module=child.module;seen=[]
+                def module(name,path):
+                    if name=='original_ordinary_inherited_lock':
+                        self.assertEqual(child.ordinary_plan(),template)
+                        self.assertEqual(child.COLLECTION_PLAN,str(plan));self.assertEqual(child.COLLECTION_PLAN_SHA,pin)
+                        seen.append('source-plan-accepted-before-EX')
+                        return NS(lock_attested=lambda:(_ for _ in ()).throw(RuntimeError('CPU_EX_BOUNDARY')))
+                    return actual_module(name,path)
+                with patch.object(child,'RUNTIME',template['runtime']),patch.object(child,'SERVE',template['serve']), \
+                     patch.object(child,'STAGE',str(stage)), \
+                     patch.object(child,'STAGE_SHA','cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f'), \
+                     patch.object(child,'LABEL',out.name),patch.object(child,'module',module), \
+                     patch.object(child,'ordinary_modules',side_effect=AssertionError('NO_HTTP_OR_COLLECTION')):
+                    # The old argv ends at --out: the copied source's unset plan refuses before EX/HTTP.
+                    old=argv[:argv.index('--ordinary-seal-plan')]
+                    with patch.object(sys,'argv',old[2:]):
+                        with self.assertRaisesRegex(AssertionError,'ORIGINAL_ORDINARY_NSR2_REQUIRED'):child.main()
+                    self.assertEqual(seen,[])
+                    with patch.object(sys,'argv',argv[2:]):
+                        with self.assertRaisesRegex(RuntimeError,'CPU_EX_BOUNDARY'):child.main()
+                self.assertEqual(seen,['source-plan-accepted-before-EX'])
+                self.assertFalse((out/('ordinary-'+argv[argv.index('--collect-ordinary')+1]+'.json')).exists())
+                captured.append(argv[argv.index('--collect-ordinary')+1])
+            namespace=dict(P.__dict__,out=out,COLLECTION_PLAN=str(plan),COLLECTION_PLAN_SHA=pin,
+                           base=NS(),ownership=NS(),lock_receipt={},request_owned=invoke)
+            with patch.object(subprocess,'Popen',side_effect=AssertionError('NO_CHILD')):
+                exec(compile(ast.Module([copy.deepcopy(loops[0])],type_ignores=[]),
+                             'actual-execute-collection-loop','exec'),namespace)
+            self.assertEqual(captured,['scores','full'])
+        global ORDINARY_CLI_FORWARDING
+        ORDINARY_CLI_FORWARDING=dict(actual_execute_loop=True,byte_identical_copied_source=True,
+            copied_source_plan_constants_initially_None=True,old_missing_pair_refused_before_EX=True,
+            CLI_plan_accepted_for_both_phases_before_EX=True,EX_HTTP_and_children_not_executed=True)
+
+    def test_ordinary_child_actual_collect_and_seal_with_fake_transport(self):
+        import math
+        template=P.ordinary_source_plan();source_modules=P.ordinary_modules;actual_module=P.module
+        observed=[];receipt=dict(inherited_fd=4,device=41,inode=1,
+            same_open_description_exclusive=True,separate_shared_open_blocked=True)
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);label='codex-prefill-ordinary-cpu-only';out=root/'runs'/label;out.mkdir(parents=True)
+            plan=root/'plan.json';plan.write_text(json.dumps(template));(out/'caller-lock.json').write_text(json.dumps(receipt))
+            stage=G/'runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json'
+            def load(name,path):
+                if name=='original_ordinary_inherited_lock':
+                    def attested():observed.append('EX-attested');return dict(receipt)
+                    return NS(lock_attested=attested)
+                return actual_module(name,path)
+            vocab=154880;lp=-math.log(vocab);vector=[[lp,i] for i in range(vocab)]
+            expected_groups=[];seen_http=[]
+            def sources(value):
+                checker,bridge,adapter=source_modules(value)
+                info=copy.deepcopy(adapter.CURRENT_QUALITY_SERVER)
+                info['internal_states']=[{'prefill_decode_interval':0}]
+                def http(url,body=None,timeout=120):
+                    self.assertIn('EX-attested',observed);seen_http.append(url)
+                    if url.endswith('/server_info'):return info
+                    if '/loads?' in url or '/loads' in url:
+                        return {'loads':[dict.fromkeys(('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens',
+                            'num_used_tokens','num_total_tokens','num_active_tokens','num_prealloc_ready_tokens'),0)]}
+                    self.assertEqual(url,'http://192.168.23.25:31041/generate')
+                    self.assertNotIn('custom_params',body['sampling_params']);self.assertNotIn('rid',body);self.assertNotIn('cache_salt',body)
+                    count=body['sampling_params']['max_new_tokens'];ids=[0]*count
+                    meta=dict(prompt_tokens=len(body['input_ids']),completion_tokens=count,cached_tokens=0,finish_reason='length',
+                        output_token_logprobs=[[lp,0]]*count,output_top_logprobs=[[[lp,0],[lp,1],[lp,2]]]*count)
+                    if 'token_ids_logprob' in body:
+                        self.assertEqual(body['token_ids_logprob'],list(range(vocab)))
+                        meta['output_token_ids_logprobs']=[vector]*count
+                    return dict(output_ids=ids,meta_info=meta)
+                checker.http_json=http
+                real_collect=checker.collect
+                def collect(args):
+                    expected_groups.append([len(g) for g in json.loads(args.fixtures.read_bytes())['groups']])
+                    self.assertTrue(args.warm_prefixes);self.assertFalse(args.expect_spec)
+                    return real_collect(args)
+                checker.collect=collect
+                return checker,bridge,adapter
+            with patch.object(P,'G',root),patch.object(P,'LABEL',label),patch.object(P,'RUNTIME',template['runtime']), \
+                 patch.object(P,'SERVE',template['serve']),patch.object(P,'STAGE',str(stage)), \
+                 patch.object(P,'STAGE_SHA','cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f'), \
+                 patch.object(P,'COLLECTION_PLAN',plan),patch.object(P,'COLLECTION_PLAN_SHA',P.sha(plan)), \
+                 patch.object(P,'ordinary_source_plan',return_value=template),patch.object(P,'module',load), \
+                 patch.object(P,'ordinary_modules',sources),patch.object(subprocess,'Popen',side_effect=AssertionError('NO_CHILD')):
+                for kind in ('scores','full'):
+                    with patch.object(sys,'argv',['parent.py','--collect-ordinary',kind,'--campaign-lock-held',
+                        '--out',str(out/('ordinary-'+kind+'.json'))]),contextlib.redirect_stdout(io.StringIO()):
+                        self.assertEqual(P.main(),0)
+                self.assertEqual(expected_groups,[[1,1,4,4],[1,1,4]])
+                seal=P.ordinary_seal(out)
+                self.assertEqual(seal['status'],'COMPLETE_ORIGINAL_NSR2_ORDINARY_TOKEN_SEAL')
+                self.assertFalse(seal['numerical_quality_or_performance_qualified'])
+                (out/'ordinary-token-seal.json').write_text(json.dumps(seal))
+                fields=P.ordinary_completion(out)
+                self.assertNotIn('metrics_sha256',fields);self.assertNotIn('request_sha256',fields)
+                self.assertTrue(fields['original_unforced_token_seal_only'])
+                self.assertEqual(fields['ordinary_scores_sha256'],P.sha(out/'ordinary-scores.json'))
+                self.assertFalse((out/'cold.json').exists());self.assertFalse((out/'prefill-metrics.json').exists())
+                score_path=out/'ordinary-scores.json';raw=score_path.read_bytes();value=json.loads(raw)
+                value['groups'][2].reverse();score_path.write_text(json.dumps(value))
+                with self.assertRaisesRegex(RuntimeError,'Reordered or duplicate normal label'):P.ordinary_seal(out)
+                score_path.write_bytes(raw)
+                value=json.loads(raw);value['groups'][0][0]['output_logprobs'][0]=float('nan');score_path.write_text(json.dumps(value))
+                with self.assertRaises(RuntimeError):P.ordinary_seal(out)
+                score_path.write_bytes(raw)
+                original_load=load
+                def reject_lock(name,path):
+                    if name=='original_ordinary_inherited_lock':return NS(lock_attested=lambda:(_ for _ in ()).throw(RuntimeError('EX_REQUIRED')))
+                    return original_load(name,path)
+                count=len(seen_http)
+                with patch.object(P,'module',reject_lock):
+                    with self.assertRaisesRegex(RuntimeError,'EX_REQUIRED'):P.collect_ordinary('scores',out/'ordinary-scores.json')
+                self.assertEqual(len(seen_http),count)
+        global ORDINARY_REPRODUCTION
+        ORDINARY_REPRODUCTION=dict(actual_child_CLI_and_checker_collect=True,outputs={'scores':320,'full':24},
+            fake_network_only=True,all_full_vectors_parsed=True,EX_rejection_before_HTTP=True,
+            wrong_geometry_nonfinite_refused=True,ordinary_seal_is_not_quality_or_metrics_PASS=True)
 
     def test_actual_setup_prefix_and_bound_helper(self):
         node=copy.deepcopy(function(HERE/'parent.py','execute'))

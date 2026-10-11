@@ -80,6 +80,11 @@ The [reviewed current-envelope option](../lib/bench/results/glm53-nsr2-moe-wmma-
 adds explicit `--quality-envelope current-nsr2` preparation and typed resolved
 configuration readbacks through the same paths. Its CPU/source checks passed;
 actual shared-seal quality controls remain pending.
+The [reviewed original ordinary collector](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-source-actual-v1.json)
+reuses the same prefill parent/outer to retain one original NSR2/y217 scores/full
+token seal. Focused CPU checks and independent review passed, including a corrected
+plan-forwarding defect. Actual collection, shared-reference import and numerical
+controls remain pending; the default cold path and restored production stay intact.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
 binds the completed grid-OFF control and the incomplete grid-ON control.

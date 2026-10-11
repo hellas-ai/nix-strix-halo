@@ -35,6 +35,7 @@ IDENTITY_SHA = '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799
 LABEL = 'codex-prefill-current-nsr2-v3'
 SEMANTIC_NONCE = None  # Original LABEL behavior unless root binds a common nonce.
 MOE_WMMA = None  # Explicit0/1 only after same-package overlay/stage binding.
+COLLECTION_PLAN = COLLECTION_PLAN_SHA = None  # Optional original ordinary token seal only.
 BUNDLE = G / 'codex/corrected-cache-tail-frozen-v5'
 BUNDLE_SHA = '8d9dd7b8b43237288d3e2362e613ab0838120d18bae2772057e9b50fa50e6e95'
 LOCK_SOURCE = G / 'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
@@ -60,6 +61,147 @@ def module(name, path):
     obj = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(obj)
     return obj
+
+
+def ordinary_source_plan():
+    original = G / 'codex/normal-forced-bridge-arm-v1'
+    return {'schema': 'GLM53_ORIGINAL_NSR2_ORDINARY_SEAL_COLLECTION_PLAN_V1',
+        'runtime': '/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20',
+        'serve': '/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve',
+        'source_refs': {
+            'checker': {'path': str(original/'src/lib/bench/glm53-generated-prefix-check.py'),
+                'sha256': '33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a'},
+            'snapshot': {'path': str(original/'src/lib/bench/glm53-indexer-boundary-smoke.py'),
+                'sha256': '5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef'},
+            'bridge': {'path': str(original/'src/lib/bench/glm53-normal-forced-bridge-arm.py'),
+                'sha256': '106e2024bc25cce277f156e91bc3f5a42427ba994c3dc80e4a7119f9fd8da5e2'},
+            'envelope_view': {'path': str(BENCH/'experiments/glm53-nsr2-forced-reference-v2/bridge-rebinding.py'),
+                'sha256': 'ecb6af7efc8a4d62bc07ff31c1b5ab6e6b81cd396031e9abf5d0763fb57cdc43'},
+            'lock': {'path': str(LOCK_SOURCE), 'sha256': LOCK_SHA}},
+        'fixtures': {
+            'scores': {'path': str(original/'normal/scores-ids.json'),
+                'sha256': '58702b4312a390a0980d13928cfd4d588f40da0ac4ab2d721cd64132a29083dd'},
+            'full': {'path': str(original/'normal/full-ids.json'),
+                'sha256': '60e1c753d0321ca175ef840e741c464b21dcf409fb8a735d4d8574c99f3ec6ce'}},
+        'outputs': {'scores': 320, 'full': 24}, 'vocabulary': 154880,
+        'phase_seconds': 300, 'HTTP_seconds': 150, 'phase_order': ['scores', 'full'],
+        'warm_prefixes': True, 'expect_spec': False,
+        'cache_policy': 'Fresh candidate process; original per-phase unique-prefix warmups, no salt or flush changes.',
+        'envelope': {'pool': 131072, 'memory_fraction': .75, 'chunk': 1024, 'cadence': 0,
+            'max_requests': 4, 'page_size': 64, 'tp': 4, 'pp': 1, 'dp': 1,
+            'overlap': True, 'prefill_backend': 'disabled', 'decode_backend': 'full',
+            'decode_bs': [1, 2, 4]},
+        'original_unforced_requests': True, 'numerical_quality_or_performance_qualified': False}
+
+
+def ordinary_plan():
+    assert (COLLECTION_PLAN is None) == (COLLECTION_PLAN_SHA is None), 'ORDINARY_PLAN_ALL_OR_NONE'
+    if COLLECTION_PLAN is None:
+        return None
+    assert (type(COLLECTION_PLAN) is str or isinstance(COLLECTION_PLAN, Path)) and type(COLLECTION_PLAN_SHA) is str \
+        and re.fullmatch('[0-9a-f]{64}', COLLECTION_PLAN_SHA), 'ORDINARY_PLAN_PIN'
+    assert sha(Path(COLLECTION_PLAN)) == COLLECTION_PLAN_SHA, 'ORDINARY_PLAN_PIN'
+    value = json.loads(Path(COLLECTION_PLAN).read_bytes())
+    assert json.dumps(value, sort_keys=True, allow_nan=False) == json.dumps(ordinary_source_plan(), sort_keys=True), 'ORDINARY_SOURCE_PLAN_CHANGED'
+    for row in [*value['source_refs'].values(), *value['fixtures'].values()]:
+        assert sha(Path(row['path'])) == row['sha256'], 'ORDINARY_SOURCE_OR_FIXTURE_CHANGED'
+    assert MOE_WMMA is None and (RUNTIME is None or RUNTIME == value['runtime']) \
+        and (SERVE is None or SERVE == value['serve']), 'ORIGINAL_ORDINARY_NSR2_REQUIRED'
+    return value
+
+
+def ordinary_modules(plan):
+    rows = plan['source_refs']
+    checker = module('original_ordinary_checker', Path(rows['checker']['path']))
+    boundary = module('original_ordinary_snapshot', Path(rows['snapshot']['path']))
+    adapter = module('original_ordinary_envelope_view', Path(rows['envelope_view']['path']))
+    checker.snapshot = lambda info: adapter.current_quality_snapshot(info, boundary.server_snapshot)
+    return checker, module('original_ordinary_bridge_validation', Path(rows['bridge']['path'])), adapter
+
+
+def collect_ordinary(kind, out):
+    assert kind in ('scores', 'full') and isinstance(out, Path), 'ORDINARY_REQUEST_ARGUMENTS'
+    plan = ordinary_plan()
+    assert plan is not None and RUNTIME == plan['runtime'] and SERVE == plan['serve'], 'ORIGINAL_ORDINARY_NSR2_REQUIRED'
+    source_plan()
+    helper = module('original_ordinary_existing_binding', MEASURE)
+    helper.RUNTIME, helper.SERVE, helper.STAGE, helper.STAGE_SHA, helper.LABEL = RUNTIME, SERVE, STAGE, STAGE_SHA, LABEL
+    helper.bound()
+    lock = module('original_ordinary_inherited_lock', Path(plan['source_refs']['lock']['path']))
+    lease = lock.lock_attested()  # Same inherited EX description, before HTTP.
+    assert out == G/'runs'/LABEL/('ordinary-'+kind+'.json') and not out.exists() \
+        and not any(p.is_symlink() for p in (out, *out.parents)), 'FRESH_ORDINARY_OUTPUT'
+    checker, bridge, adapter = ordinary_modules(plan)
+    url = 'http://192.168.23.25:31041'
+    def configuration():
+        observed = checker.snapshot(checker.http_json(url+'/server_info', timeout=10))
+        return {key: observed[key] for key in adapter.CURRENT_QUALITY_SERVER}
+    def idle():
+        data = checker.http_json(url+'/v1/loads?include=core,spec', timeout=5)
+        assert type(data.get('loads')) is list and data['loads'] and all(
+            type(row.get(key)) is int and row[key] == 0 for row in data['loads'] for key in helper.IDLE_KEYS), 'ORDINARY_STRICT_IDLE'
+        return data
+    before = configuration(); idle_before = idle()
+    from types import SimpleNamespace
+    args = SimpleNamespace(fixtures=Path(plan['fixtures'][kind]['path']), url=url,
+        timeout=plan['HTTP_seconds'], expect_spec=False, warm_prefixes=True,
+        vocab_size=plan['vocabulary'] if kind == 'full' else 0)
+    trace = checker.collect(args)
+    original = Path(plan['fixtures'][kind]['path']).parents[1]
+    bridge.validate_normal(original, kind, trace, checker)
+    idle_after = idle(); after = configuration()
+    assert after == before, 'ORDINARY_CONFIGURATION_CHANGED'
+    trace['ordinary_collection'] = {'schema': 'GLM53_ORIGINAL_NSR2_ORDINARY_COLLECTION_V1',
+        'kind': kind, 'runtime': RUNTIME, 'serve': SERVE, 'plan_sha256': COLLECTION_PLAN_SHA,
+        'caller_lock': lease, 'configuration_before': before, 'configuration_after': after,
+        'strict_idle_before': idle_before, 'strict_idle_after': idle_after,
+        'original_unforced_requests': True, 'quality_or_performance_qualified': False}
+    with out.open('x') as stream:
+        json.dump(trace, stream, sort_keys=True, allow_nan=False); stream.write('\n')
+    return {'status': 'COMPLETE_ORIGINAL_NSR2_ORDINARY_COLLECTION', 'kind': kind,
+            'trace_sha256': sha(out), 'outputs': plan['outputs'][kind]}
+
+
+def ordinary_seal(out):
+    plan = ordinary_plan(); assert plan is not None
+    checker, bridge, adapter = ordinary_modules(plan)
+    phases = {}
+    for kind in plan['phase_order']:
+        path = out/('ordinary-'+kind+'.json'); trace = json.loads(path.read_bytes())
+        bridge.validate_normal(Path(plan['fixtures'][kind]['path']).parents[1], kind, trace, checker)
+        observed = trace['ordinary_collection']
+        assert observed['schema'] == 'GLM53_ORIGINAL_NSR2_ORDINARY_COLLECTION_V1' and observed['kind'] == kind
+        assert observed['runtime'] == plan['runtime'] and observed['serve'] == plan['serve'] \
+            and observed['plan_sha256'] == COLLECTION_PLAN_SHA and observed['original_unforced_requests'] is True
+        assert observed['quality_or_performance_qualified'] is False
+        assert all(json.dumps(observed[key], sort_keys=True, allow_nan=False) ==
+                   json.dumps(adapter.CURRENT_QUALITY_SERVER, sort_keys=True)
+                   for key in ('configuration_before', 'configuration_after'))
+        for sample in ('strict_idle_before', 'strict_idle_after'):
+            assert type(observed[sample].get('loads')) is list and observed[sample]['loads'] and all(
+                type(row.get(key)) is int and row[key] == 0 for row in observed[sample]['loads'] for key in
+                ('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens','num_used_tokens',
+                 'num_total_tokens','num_active_tokens','num_prealloc_ready_tokens'))
+        lease = observed['caller_lock']; caller = json.loads((out/'caller-lock.json').read_bytes())
+        assert lease == caller and lease['same_open_description_exclusive'] is True \
+            and lease['separate_shared_open_blocked'] is True
+        phases[kind] = {'path': str(path), 'sha256': sha(path), 'fixture': plan['fixtures'][kind],
+                        'outputs': plan['outputs'][kind], 'all_output_positions_retained': True}
+    return {'schema': 'GLM53_ORIGINAL_NSR2_SHARED_TOKEN_SEAL_V1',
+        'status': 'COMPLETE_ORIGINAL_NSR2_ORDINARY_TOKEN_SEAL', 'plan_sha256': COLLECTION_PLAN_SHA,
+        'runtime': plan['runtime'], 'serve': plan['serve'], 'phase_order': plan['phase_order'],
+        'phases': phases, 'numerical_quality_or_performance_qualified': False,
+        'restoration_and_root_terminal_qualification': 'Required separately; collection only.'}
+
+
+def ordinary_completion(out):
+    seal = ordinary_seal(out)
+    assert json.loads((out/'ordinary-token-seal.json').read_bytes()) == seal, 'ORDINARY_SEAL_CHANGED'
+    return {'ordinary_plan_sha256': COLLECTION_PLAN_SHA,
+        'ordinary_seal_sha256': sha(out/'ordinary-token-seal.json'),
+        'ordinary_scores_sha256': seal['phases']['scores']['sha256'],
+        'ordinary_full_sha256': seal['phases']['full']['sha256'],
+        'original_unforced_token_seal_only': True}
 
 
 def candidate_env(adaptive):
@@ -158,11 +300,22 @@ def binding():
     helper.RUNTIME,helper.SERVE,helper.STAGE,helper.STAGE_SHA,helper.LABEL=RUNTIME,SERVE,STAGE,STAGE_SHA,LABEL
     helper.SEMANTIC_NONCE,helper.MOE_WMMA=SEMANTIC_NONCE,MOE_WMMA
     helper.bound()
+    ordinary_plan()
     assert not (G/'runs'/LABEL).exists(), 'FRESH_PREFILL_LABEL'
     return helper
 
 
 def local_plan():
+    ordinary = ordinary_plan()
+    if ordinary is not None:
+        source_plan()
+        return dict(status='LOCAL_PLAN_ONLY', source_sha256=sha(Path(__file__)),
+            root_bindings=dict(runtime=RUNTIME, serve=SERVE, scope_attestation=STAGE, scope_sha256=STAGE_SHA),
+            binding_pending=any(v is None for v in (RUNTIME, SERVE, STAGE, STAGE_SHA)), label=LABEL,
+            ordinary_plan=ordinary, ordinary_plan_sha256=COLLECTION_PLAN_SHA,
+            whole_outer_seconds=4200, primary_bounds_seconds=dict(startup=720, collection_each=300,
+                removal=360, restoration=600), candidate_identity_sets=2, metric_snapshot_sets=0,
+            original_ordinary_token_seal_only=True, lease_child_http_gpu_or_service_work=False)
     value=source_plan()
     return dict(status='LOCAL_PLAN_ONLY',source_sha256=sha(Path(__file__)),
         root_bindings=dict(runtime=RUNTIME,serve=SERVE,scope_attestation=STAGE,scope_sha256=STAGE_SHA),
@@ -225,6 +378,8 @@ def execute(args):
     assert sha(W / 'code115k.txt') == PROMPT_SHA
     shutil.copy2(W / 'code115k.txt', src / 'code115k.txt')
     shutil.copy2(Path(__file__), out / 'parent-arm.py')
+    if COLLECTION_PLAN is not None:
+        shutil.copy2(Path(COLLECTION_PLAN), src/'ordinary-collection-plan.json')
     support = module('adaptive_session_support', src / 'checkpoint-support.py')
     support.idle = lock.idle  # Reuse the reviewed seven-counter authoritative idle gate.
     ownership = module('adaptive_session_owned', src / 'owned-process.py')
@@ -282,6 +437,9 @@ def execute(args):
     checks = dict(session_completed=False, metric_scope_complete=False, same_four_boots_and_dropins=False,
                   restored_exact42_stop=False, restored_strict_idle=False, owned_cleanup_zero=False)
 
+    if COLLECTION_PLAN is not None:
+        checks.pop('metric_scope_complete'); checks['ordinary_seal_complete'] = False
+
     def interrupted(signum, frame):
         raise RuntimeError('Parent interrupted')
 
@@ -297,17 +455,31 @@ def execute(args):
         candidate_before=candidate_snapshot('candidate-before')
         assert all((candidate_before[h]['main_pid'],candidate_before[h]['main_birth'])!=(before[h]['pid'],before[h]['birth'])
                    for h in HOSTS), 'FRESH_CANDIDATE_GENERATION'
-        metric_before=metrics('metrics-before')
-        request_owned(base, measurement_argv(src, out), out/'request.jsonl', 900, ownership, lock_receipt)
-        checks['session_completed'] = True
-        support.wait_idle(out / 'idle-after-session.json')
-        metric_after=metrics('metrics-after')
-        metric_repeat=metrics('metrics-after-repeat')
-        candidate_after=candidate_snapshot('candidate-after')
-        assert candidate_after==candidate_before, 'CANDIDATE_IDENTITY_OR_DIRECTORY_CHANGED'
-        report=helper.assess(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
-        base.atom(out/'prefill-metrics.json',report)
-        checks['metric_scope_complete'] = True
+        if COLLECTION_PLAN is not None:
+            for kind in ('scores', 'full'):
+                argv = [PYTHON, '-B', str(out/'parent-arm.py'), '--collect-ordinary', kind,
+                        '--campaign-lock-held', '--out', str(out/('ordinary-'+kind+'.json')),
+                        '--ordinary-seal-plan', str(COLLECTION_PLAN),
+                        '--ordinary-seal-plan-sha256', COLLECTION_PLAN_SHA]
+                request_owned(base, argv, out/('ordinary-'+kind+'.jsonl'), 300, ownership, lock_receipt)
+            checks['session_completed'] = True
+            support.wait_idle(out/'idle-after-session.json')
+            candidate_after=candidate_snapshot('candidate-after')
+            assert candidate_after==candidate_before, 'CANDIDATE_IDENTITY_OR_DIRECTORY_CHANGED'
+            base.atom(out/'ordinary-token-seal.json', ordinary_seal(out))
+            checks['ordinary_seal_complete'] = True
+        else:
+            metric_before=metrics('metrics-before')
+            request_owned(base, measurement_argv(src, out), out/'request.jsonl', 900, ownership, lock_receipt)
+            checks['session_completed'] = True
+            support.wait_idle(out / 'idle-after-session.json')
+            metric_after=metrics('metrics-after')
+            metric_repeat=metrics('metrics-after-repeat')
+            candidate_after=candidate_snapshot('candidate-after')
+            assert candidate_after==candidate_before, 'CANDIDATE_IDENTITY_OR_DIRECTORY_CHANGED'
+            report=helper.assess(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
+            base.atom(out/'prefill-metrics.json',report)
+            checks['metric_scope_complete'] = True
     except BaseException as exc:
         failures.append(dict(phase='candidate', error_type=type(exc).__name__))
     finally:
@@ -349,19 +521,35 @@ def execute(args):
         checks['owned_cleanup_zero'] = bool(owners) and owners == cleanups and all(r['status'] == 'PASS' and r['remaining_owned_descendants'] == [] for r in receipts)
         result = int(bool(failures) or not all(checks.values()))
         base.atom(out / 'parent-result.json', dict(exit=result, adaptive=args.adaptive, failures=failures, checks=checks,
-                  measurement_scope='cold initial OMP prompt; host and per-rank event diagnostic only',
+                  measurement_scope=('original ordinary NSR2 token-seal collection only' if COLLECTION_PLAN is not None else
+                                     'cold initial OMP prompt; host and per-rank event diagnostic only'),
                   numerical_equivalence='UNASSESSED', model_quality='UNASSESSED', retained_PM4_backend='UNATTESTED', fleet_exclusive=False,
                   production_PIDs_may_change_due_to_arm_restart=True, caller_lock_required_until_return=True))
     return result
 
 
 def main():
+    global COLLECTION_PLAN, COLLECTION_PLAN_SHA
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--campaign-lock-held', action='store_true')
     parser.add_argument('--adaptive', choices=('0',), default='0')
     parser.add_argument('--label', default=LABEL)
+    parser.add_argument('--ordinary-seal-plan', type=Path)
+    parser.add_argument('--ordinary-seal-plan-sha256')
+    parser.add_argument('--ordinary-seal-plan-template', action='store_true')
+    parser.add_argument('--collect-ordinary', choices=('scores', 'full'))
+    parser.add_argument('--out', type=Path)
     args=parser.parse_args()
+    assert (args.ordinary_seal_plan is None) == (args.ordinary_seal_plan_sha256 is None), 'ORDINARY_PLAN_ALL_OR_NONE'
+    if args.ordinary_seal_plan is not None:
+        COLLECTION_PLAN, COLLECTION_PLAN_SHA = str(args.ordinary_seal_plan), args.ordinary_seal_plan_sha256
+    if args.ordinary_seal_plan_template:
+        assert not args.run and args.collect_ordinary is None
+        print(json.dumps(ordinary_source_plan(), indent=2, sort_keys=True)); return 0
+    if args.collect_ordinary is not None:
+        assert not args.run and args.campaign_lock_held
+        print(json.dumps(collect_ordinary(args.collect_ordinary, args.out), sort_keys=True)); return 0
     if not args.run:
         print(json.dumps(local_plan(),indent=2,sort_keys=True));return 0
     assert args.campaign_lock_held

@@ -1,0 +1,51 @@
+{
+  "CLI_plan_pair_forwarded_to_copied_children": true,
+  "actual_collection": "PENDING",
+  "actual_source_CPU": [
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-original-ordinary-seal-source-cpu-v1.json",
+      "sha256": "1f18047f46c66d986d475132be981a772bb87ae04d0d11d9752b06e381c590bf"
+    },
+    {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-original-ordinary-seal-source-cpu-v2.json",
+      "sha256": "d6a27e30cc58305dade80dd0c649ccae382f7a97b7d6c1a9ddba09b3761ce285"
+    }
+  ],
+  "child_request_bounds_seconds": [
+    300,
+    300
+  ],
+  "cold114990_first_logit": "UNQUALIFIED",
+  "completion_scope": "Original ordinary scores/full token seal; no cold timing or metric-scope fabrication.",
+  "default_cold_restoration_owned_and_measurement_assets": "UNCHANGED",
+  "immutable_pre_change_commit": "8732869a66e2f3c9fac0729ccde181b167df8929",
+  "independent_source_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-original-ordinary-seal-independent-source-review-v1.json",
+    "sha256": "ba1192fef279f918289890bb5d70e11fd4758d33502dc34828231cf53d960fbe"
+  },
+  "inherited_same_EX_required_before_HTTP": true,
+  "model_quality": "UNASSESSED",
+  "optional_plan_API": [
+    "--ordinary-seal-plan",
+    "--ordinary-seal-plan-sha256"
+  ],
+  "ordinary_outputs": {
+    "full": 24,
+    "scores": 320
+  },
+  "performance": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "quality_reference_import": "NOT_IMPLEMENTED",
+  "retention": "Keep original ecb6 worktree configuration view unchanged through actual collection and independent closure; archive exact source copy with original path/hash provenance for future imports.",
+  "same_original_fixtures_sampling_warmups_and_request_groups": true,
+  "schema": "GLM53_ORIGINAL_NSR2_ORDINARY_SEAL_COLLECTION_SOURCE_ROOT_ACTUAL_V1",
+  "source_bound_original_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "source_bound_original_serve": "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve",
+  "source_pins": {
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "f5c1bc0fb936cad0899cd50a6b45e925982659679960bace44c7ede40d772a0b",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py": "d7a5107516b566cf19cd45f23f384ede8bae77941ae13c1d7afb03bdc5675ee7",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "5cbf894d9c2a00d2e42bccaa8217b81b6524f298d694c7cb64afbfa2a5c0e8b0"
+  },
+  "status": "PASS_CORRECTED_OPTIONAL_SOURCE_CPU_REVIEW_COLLECTION_PENDING",
+  "whole_outer_bound_seconds": 4200
+}

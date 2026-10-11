@@ -147,10 +147,17 @@ def run(h):
                    'OUTER_SEVEN_COUNTER_HEALTH')
             choice=h.read(lane/'production-chat.json')['choices'][0]
             h.need(choice['message'].get('content')=='42' and choice['finish_reason']=='stop','OUTER_EXACT42_STOP')
+            if parent().COLLECTION_PLAN is not None:
+                h.need(set(result['checks']) == {'session_completed','ordinary_seal_complete',
+                    'same_four_boots_and_dropins','restored_exact42_stop','restored_strict_idle','owned_cleanup_zero'},
+                    'ORDINARY_COLLECTION_COMPLETION_REQUIRED')
+                measurement = parent().ordinary_completion(lane)
+            else:
+                measurement = dict(request_sha256=h.sha(lane/'cold.json'),
+                                   metrics_sha256=h.sha(lane/'prefill-metrics.json'))
             completed.append(dict(adaptive=adaptive, label=label, exit=code, child_pid=pid,
                              parent_result_sha256=h.sha(lane / 'parent-result.json'),
-                             request_sha256=h.sha(lane / 'cold.json'),
-                             metrics_sha256=h.sha(lane / 'prefill-metrics.json'),
+                             **measurement,
                              owner_sha256=h.sha(owned / (name + '-owner.json')),
                              cleanup_sha256=h.sha(owned / (name + '-cleanup.json'))))
             S.durable(OUT / (name + '-completion.json'), completed[-1])
@@ -179,14 +186,16 @@ def run(h):
             os.close(fd)
             for sig, handler in saved.items():
                 signal.signal(sig, handler)
-    result = dict(status='COMPLETE_CURRENT_NSR2_PREFILL' if not failures and len(completed) == 1 else 'FAILED_CURRENT_NSR2_PREFILL',
+    complete_status = 'COMPLETE_ORIGINAL_NSR2_ORDINARY_SEAL' if parent().COLLECTION_PLAN is not None else 'COMPLETE_CURRENT_NSR2_PREFILL'
+    failed_status = 'FAILED_ORIGINAL_NSR2_ORDINARY_SEAL' if parent().COLLECTION_PLAN is not None else 'FAILED_CURRENT_NSR2_PREFILL'
+    result = dict(status=complete_status if not failures and len(completed) == 1 else failed_status,
                   failures=failures, completed_lanes=completed, cleanup=cleanup,
                   fd_closed_after_cleanup_attempts=True, explicit_unlock_performed=False,
                   numerical_equivalence='UNASSESSED', fleet_exclusive=False)
     if created:
         S.durable(OUT / 'result.json', result)
     print(json.dumps(result, sort_keys=True), flush=True)
-    return int(result['status'] != 'COMPLETE_CURRENT_NSR2_PREFILL')
+    return int(result['status'] != complete_status)
 
 
 def main():

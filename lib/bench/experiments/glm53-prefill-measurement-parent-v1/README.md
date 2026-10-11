@@ -173,6 +173,31 @@ single-lane outers; keep `adaptive=0` and retain both OFF drift and every loss.
 Derivatives retain the same control/restore functions, 4200-second
 lane bound and original y217 restoration. Root alone binds and runs fresh lanes.
 
+## Original ordinary reference collection
+
+The [reviewed optional collector](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-source-actual-v1.json)
+uses this existing parent and outer for one original NSR2/y217 scores/full
+token seal in the current envelope. It preserves the original checker, fixtures,
+sampling, warmups and groups: 320 score outputs and24 full outputs. Two bounded
+300-second owned children replace the cold measurement block; both attest the
+same inherited EX before HTTP. Actual collection and numerical assessment are
+separate qualifications. Default cold measurement remains unchanged.
+
+Root prints the plan with `parent.py --ordinary-seal-plan-template`, freezes
+its bytes, and binds a fresh source copy's runtime, launcher, scope attestation,
+label and `COLLECTION_PLAN/COLLECTION_PLAN_SHA`. The existing outer's local plan
+must pass before `--run`. The paired `--ordinary-seal-plan` and
+`--ordinary-seal-plan-sha256` options are forwarded to both copied children.
+Keep the pinned current-envelope view unchanged through collection and closure;
+archive its exact bytes with original path/hash provenance for later imports.
+Completion records `ordinary-scores.json`, `ordinary-full.json` and
+`ordinary-token-seal.json`, with original restoration and cleanup gates.
+It reports collection only; cold timing/metric files are not produced.
+
+Shared-reference import into OFF/ON quality arms, common-OFF ordinary neutrality,
+position0 and114990-token cold-prefix qualification remain separate work. The
+short reference fixtures do not qualify full OMP chat/EOS/tool behavior.
+
 ## Historical entrypoints and preserved evidence
 
 | Entry or artifact | Status and use |
