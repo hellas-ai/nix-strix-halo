@@ -58,6 +58,54 @@ occupancy costs are unmeasured, and a different compiler reduction must pass
 all192 captured-C bitwise gates. This is a source/data-justified experiment,
 not a recommendation to promote it before the current graph evidence.
 
+That fixed BN2 pairing candidate subsequently completed actual root session
+69463, exit0. The independent root receipt is
+`lib/bench/results/glm53-moe-expert-pair-captured-replay-actual-v1.json`
+(SHA256 `abac15ee644a8cec7bf39cdbf92689311b385957f9b2f4df49d562893aef96d7`).
+All four ranks passed the192 captured eager and graph baseline packets before
+the candidate lanes, then their captured eager/graph candidate comparisons and
+four additional cloned-route controls each. Those controls cover inactive,
+signed-zero, odd/even and interleaved occurrences; they do not capture actual
+production padding. The parent and independent archive validate all132 normal
+cleanup pairs, eight remote closures,19 unchanged production identity snapshots,
+exact42/stop, seven idle zeros and the same EX lease closed after cleanup.
+Root independently checked149 recorded original local births absent.
+
+The authenticated full384-case ABBA analysis has SHA256
+`91590bb4121b45662be086e5f6e6a9f5b0c59a170476f8d057a00bc2803e509a`;
+root and the saved-analysis agent reproduced identical bytes. Its root compact
+32-pool report is `lib/bench/results/glm53-moe-expert-pair-saved-compact-actual-v1.json`.
+Every8 ABBA quartets,4 AA pairs and4 empty controls per case remain included.
+The warm C4 diagnostic whole-span/16 pooled means are:
+
+| Rank/host |14K A→B, µs/logical call|14K mean decrease|Long A→B, µs/logical call|Long mean decrease|
+|---|---:|---:|---:|---:|
+|0 / strix-3|627.95→558.87|11.00%|655.83→647.08|1.33%|
+|1 / strix-4|676.14→605.77|10.41%|703.99→698.50|0.78%|
+|2 / strix-2|688.31→621.51|9.70%|700.99→699.12|0.27%|
+|3 / strix-1|769.43→710.58|7.65%|769.97→778.50|−1.11%|
+
+B includes metadata plus projection on every C4 logical call:32 kernels in
+the16-call graph versus16 for A. The allocator workspace is preallocated in
+this component. One256MiB pressure write precedes the complete graph; it does
+not make each call cold. C1 executes the unchanged baseline and shows mixed
+noise rather than a gain. Long-C4 AA maximum absolute span/16 drift is
+6.19/30.81/39.03/32.26µs by rank, often greater than the small long effects.
+All96 short-C4 quartets per rank favor B; long rank3 has73 slower and23 faster
+quartets, and its pressure condition also loses1.16%. Rank executions were
+serial component measurements, so their pooled means cannot reconstruct one
+joint TP invocation or its collective wait.
+
+Ordinary compiled handles expose101 registers for baseline,159 for paired,
+and31 for metadata, all with0 reported spills,4 warps and128B shared memory.
+The bounded emitted ISA/HSACO files are hashed and retained. Actual occupancy,
+DRAM traffic and the cause of each timing difference remain unmeasured.
+The candidate stays default OFF in a separate declarative experimental package.
+These results establish a short-C4 component benefit, not an OMP improvement
+or a general promotion; long-context critical-rank loss remains part of the
+decision. Common-baseline compatibility, actual padded-row numerics and full
+model quality still require independent qualification.
+
 Reproduce locally with no Torch/Triton import or native work:
 
 ```

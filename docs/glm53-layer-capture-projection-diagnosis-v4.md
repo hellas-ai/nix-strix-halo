@@ -117,6 +117,43 @@ PID/birth/boot/drop-in identities remained unchanged; exact untrimmed42/stop,
 seven integer-zero idle counters and the retained same-open EX closure passed.
 This is a numerical component collection, not a timing or model-quality pass.
 
+A separate reduction control completed actual root session69078, exit0, with
+the same ixij runtime, Torch/HIP provider and owned lifecycle. Its independently
+validated receipt is `lib/bench/results/glm53-bf16-projection-reduction-actual-v1.json`
+(SHA256 `131f9d3d629a8cc439e3dc72eb6c1d37443f7551084b9cc56489cffd622e8607`).
+There are24 calls in two balanced default-BF16/strict-BF16/FP32-cast orders for
+each shard. The captured input row is again repeated1024 times. All72 snapshots
+are retained in1,316,352 raw bytes, SHA256
+`8ca916090062cc1662d536cae7b1ea2daa44c064842bf08d54483b9e74159741`.
+Each call archives all1024 positions of every original changed channel and
+nine predeclared unchanged Q/K/V controls, plus complete rows447 and1023.
+
+The initial backend flags were reduced-precision-reduction TRUE, split-K TRUE,
+TF32 FALSE. Strict BF16 explicitly applied `(False,False)` and restored both
+flags. Its full-output producer hashes and archived values match default BF16
+on every shard/repetition; rows447/1023 still differ by3/9/5/4 elements. The
+exposed strict settings therefore do not remove this observed discrepancy.
+The effect of those settings on the selected HIP implementation is unobserved.
+
+FP32 F.linear with TF32 disabled followed by a BF16 cast gives identical
+archived rows447/1023 on all eight calls, and every selected channel is constant
+through all1024 positions. It matches exact-dyadic BF16 rounding for18/21
+original changed channels, with three exceptions on rank1; the nine unchanged
+controls per shard match the exact reference in every lane. Default and strict
+changed-channel sequences vary with row position, with minimum divisor-of1024
+period1024; this does not establish a repeating hardware-tile pattern. Settings
+restoration and repeated same-lane raw snapshots pass independently. Full-matrix
+hashes are producer evidence because only selected columns and two full rows
+are archived. FP32 is neither a universal exact-rounding oracle nor a qualified
+model fix. No BLAS solution or full-prefix error cause is assigned.
+
+Allocated/reserved Torch peaks are302,940,160/320,864,256 bytes, both below the
+preserved1GiB limits. All19 normal and two outer cleanup pairs, independent
+absence of22 local and three remote recorded births, unchanged four production
+identities,42/stop, seven idle zeros and same-open EX closure pass. The numerical
+control did not change production configuration. The cached-core/history
+boundary remains a separate prospective measurement below.
+
 To discriminate the cached-core mechanisms, a separate focused layer0 capture
 would need all253 suffix QKV/gate/beta rows, conv history and FP32 selected
 initial state *before mutation*, plus tracked-depth1024 state before donation

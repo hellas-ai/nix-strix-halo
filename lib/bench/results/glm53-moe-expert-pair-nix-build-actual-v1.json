@@ -1,0 +1,102 @@
+{
+  "GPU_or_activation": false,
+  "OMP_or_roofline_improvement": "UNASSESSED",
+  "actual_installed_dispatch_cpu": {
+    "GPU_or_native_imports": false,
+    "groups": [
+      "patch_AST_only_import_and_kernel_call_guard",
+      "prototype_kernel_and_API_byte_identity",
+      "strict_default_off_flag",
+      "actual_M4_allocation_launch_order_grid_scalars_same_stream",
+      "actual_baseline_fallback_C1_otherM_down_TOPK_mul_skip_observer",
+      "strided_scales_storage_scope_and_fresh_nonalias_workspace"
+    ],
+    "native_numerical_or_model_qualification": false,
+    "patched_source_hashes_checked": true,
+    "plan_sha256": "c06fbd8a1b60d26f216649f1a1614cbea3a63f547aaf43073b49c0fc3f06e21f",
+    "schema": "GLM53_MOE_EXPERT_PAIR_RUNTIME_CPU_V1",
+    "source_sha256": {
+      "kernels/ops/moe/fused_moe_triton_kernels.py": "a138b892ddd4453483d0e13b81587c3413e53224c727f8270eb9beb6acf1082b",
+      "kernels/ops/moe/glm53_moe_expert_pair_dispatch.py": "11b46a1dbfc2d7e1eb64599d0fcf20cdbd7e809319296179296827a8dbcd04b0",
+      "kernels/ops/moe/glm53_moe_expert_pair_kernels.py": "620705b6bb6711e47b148671560593cac49a63c36b641d69f4ab536c9826af02",
+      "kernels/ops/moe/glm53_moe_expert_pair_launch.py": "8b24da6f4d42601bcc0cef3be5cf8df5a3a326537ba14c1b094d86fa7dc8ea91"
+    },
+    "status": "PASS_SOURCE_FLAG_ACTUAL_DISPATCH_AND_API_ONLY",
+    "test_source_sha256": "208c7ccdf4e48828f31c459705f5dd6693bcae9e64bbaa70bc6d6ca6f20731c5"
+  },
+  "actual_launch_commit": "d6fa0612",
+  "actual_tool_chunks": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-runtime-build-actual-tool-chunks-root-v1.json",
+    "sha256": "adbdfd84b4199cbc6fe798df8c686b323f7009235e23726fe7ae3896a05dd937"
+  },
+  "actual_tool_exit": 0,
+  "actual_tool_session": 96437,
+  "actual_tool_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-runtime-build-actual-tool-terminal-root-v1.json",
+    "sha256": "59e35d332b2a3f1eb489be5546f2768746da30bb9306ab54014355e318bdbbe8"
+  },
+  "archive_previous_failure": {
+    "actual_exit": 1,
+    "actual_tool_chunk": "62b0be",
+    "reason": "Multiple derivation outputs incorrectly joined as one path; corrected using unique actual runtime wrapper"
+  },
+  "build_log": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-runtime-actual-build-log-root-v1.txt",
+    "sha256": "9f3e9ee538fb253d657e0f092b2dd266af5f789cfd0199f41980f8f44b99734f"
+  },
+  "build_log_query": {
+    "argv": [
+      "nix-store",
+      "--read-log",
+      "/nix/store/gdjvyrfpdy1fkv7q8310078ndn4a35lv-sglang-rocm-gfx1151-moe-operands-expert-pair-0.5.20.drv"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  "default_enabled": false,
+  "experimental_sources": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-expert-pair-runtime-v1/pair.patch": "1702d4823f6b9b33194336a0e9c7fd8f7531ecde5d339656d1efd43a1a5e0d74",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-expert-pair-runtime-v1/plan.json": "c06fbd8a1b60d26f216649f1a1614cbea3a63f547aaf43073b49c0fc3f06e21f",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/pkgs/sglang/glm53/expert-pair-build.nix": "878b6e2c88d2a5a42b4adcc40f49c8d1b534cd8a132915801fe51af9bb2c44bb",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/pkgs/sglang/glm53/expert-pair.nix": "92b0d3e59f91621ce8da589758fb1df001b8afe19762fc5892d32317b86bd815"
+  },
+  "installed_source_hashes": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "a138b892ddd4453483d0e13b81587c3413e53224c727f8270eb9beb6acf1082b",
+    "kernels/ops/moe/glm53_moe_expert_pair_dispatch.py": "11b46a1dbfc2d7e1eb64599d0fcf20cdbd7e809319296179296827a8dbcd04b0",
+    "kernels/ops/moe/glm53_moe_expert_pair_kernels.py": "620705b6bb6711e47b148671560593cac49a63c36b641d69f4ab536c9826af02",
+    "kernels/ops/moe/glm53_moe_expert_pair_launch.py": "8b24da6f4d42601bcc0cef3be5cf8df5a3a326537ba14c1b094d86fa7dc8ea91"
+  },
+  "model_quality": "UNASSESSED",
+  "runtime": "/nix/store/17qbwws63fs63nh1xxg7q7zr85nl8pcv-sglang-rocm-gfx1151-moe-operands-expert-pair-0.5.20",
+  "runtime_derivation": {
+    "path": "/nix/store/gdjvyrfpdy1fkv7q8310078ndn4a35lv-sglang-rocm-gfx1151-moe-operands-expert-pair-0.5.20.drv",
+    "sha256": "7bfdc62d8f5d2415329010965a4aa15d969e2f946e69ee43be2e046d82ffd901"
+  },
+  "runtime_output_query": {
+    "argv": [
+      "nix-store",
+      "--query",
+      "--outputs",
+      "/nix/store/gdjvyrfpdy1fkv7q8310078ndn4a35lv-sglang-rocm-gfx1151-moe-operands-expert-pair-0.5.20.drv"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "/nix/store/17qbwws63fs63nh1xxg7q7zr85nl8pcv-sglang-rocm-gfx1151-moe-operands-expert-pair-0.5.20\n/nix/store/k7md7ra8q1729jh8gr2k58p7lf98lg6g-sglang-rocm-gfx1151-moe-operands-expert-pair-0.5.20-dist\n"
+  },
+  "runtime_wrapper": {
+    "path": "/nix/store/17qbwws63fs63nh1xxg7q7zr85nl8pcv-sglang-rocm-gfx1151-moe-operands-expert-pair-0.5.20/bin/sglang-python",
+    "sha256": "6f824a656dbf4e9c6f95e8cd5e9fa48a549ddb611c3271fd642976d8827ee81e"
+  },
+  "schema": "GLM53_MOE_EXPERT_PAIR_NIX_BUILD_ROOT_ACTUAL_V1",
+  "scope": "Explicit separate Nix runtime/launcher only; both OFF/ON shareonebase. Candidate full-model graph/allocator/padding and common-baseline compatibility notqualified. Optional SSH builder failure retained in actual chunks; finalbuildexit0.",
+  "serve": "/nix/store/a0p9b9r17n83qxgwz5i8s7afi3a6fr4a-glm53-serve",
+  "serve_derivation": {
+    "path": "/nix/store/q0q5x4091ziszjfyad9cl1icx9xpl3ys-glm53-serve.drv",
+    "sha256": "2a7aaba721b638d5f35f9c8f30e5ad9ea954efd5e6053a3e5fbd9c67896b983c"
+  },
+  "serve_wrapper": {
+    "path": "/nix/store/a0p9b9r17n83qxgwz5i8s7afi3a6fr4a-glm53-serve/bin/glm53-serve",
+    "sha256": "520adbc03554909592b59b1d3a6e61eb2d31146d9700e508d6c1066739d79017"
+  },
+  "status": "BUILT_DEFAULT_OFF_EXPERIMENT_GPU_MODEL_UNQUALIFIED"
+}

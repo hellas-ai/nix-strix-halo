@@ -1,0 +1,101 @@
+{
+  "actual_compact_tool": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-saved-compact-successful-tool-root-v1.json",
+    "sha256": "749bd2bab4c5267fac0bddcd5a73bc9c322273b82b18a9f7e90725748fce001e"
+  },
+  "actual_full_analysis_tool": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-saved-analysis-successful-tool-root-v1.json",
+    "sha256": "265a6ccab11810c267b19715636dbe4d6f77cc3b9c0857b9544747f8d1515ee5"
+  },
+  "actual_independent_archive_tool": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-independent-archive-tool-root-v1.json",
+    "sha256": "7d6b82ac505b3ca2b9bef2c0698094c5ff916aff67c893eebbeebbb3a2bf90e5"
+  },
+  "actual_native_tool_exit": 0,
+  "actual_native_tool_session": 69463,
+  "actual_root_agent_comparison_tool": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-saved-compact-compare-tool-root-v1.json",
+    "sha256": "bf53c5e4e2102fdba313887d15928af3a39a54534ccb90d9ec8502300fb3f9fd"
+  },
+  "analysis_source": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-expert-pair-analysis-v1/analyze.py",
+    "sha256": "eea269a146cf903f0ef211503e1791b4bede1b6417cc1b0de0f80ac952eeaa0f"
+  },
+  "bound_analysis": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-saved-analysis-bound-root-v1.json",
+    "sha256": "a1ec8feba87ac860447d46746769c4d2a8b34991c967b7084a145c89456497d9"
+  },
+  "compact": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-expert-pair-saved-compact-actual-v1.json",
+    "sha256": "4e381cc88397f02be47e0056c136e70285d1de5a29f8292cd0cb194b2105314c"
+  },
+  "compact_only_path_difference": "Root and agent analysis output paths differ; full analysis digest identical",
+  "counts": {
+    "AA_pairs": 1536,
+    "ABBA_samples": 12288,
+    "cases": 384,
+    "eager_all_rank_baselines": 192,
+    "empty_samples": 1536,
+    "graph_all_rank_baselines": 192,
+    "local_candidate_eager_comparisons": 192,
+    "local_candidate_graph_comparisons": 192,
+    "quartets": 3072,
+    "synthetic_baseline_reference_controls": 16
+  },
+  "decision": {
+    "C1": "Unchanged baseline; mixed control noise, no gain",
+    "general_promotion": false,
+    "long_C4_mean_decreases_percent": [
+      1.33361713,
+      0.7799855,
+      0.26581915,
+      -1.10849081
+    ],
+    "long_context_critical_rank": "rank3 strix-1 loses warm1.11% and pressure1.16%; retained",
+    "model_quality_OMP_occupancy_DRAM_roofline": "UNASSESSED",
+    "short_C4_component_mean_decreases_percent": [
+      11.00091285,
+      10.40781396,
+      9.70418245,
+      7.64806414
+    ]
+  },
+  "failed_prior_CPU_analysis_invocations": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-saved-analysis-failed-invocations-root-v1.json",
+    "sha256": "52ef1448d8a09cf9fcd5f997b4e846d4f97df2405762b10d16f326db55c1db8c"
+  },
+  "focused_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-saved-analyzer-root-cpu-v2.json",
+    "sha256": "2b46f847cd7db4884d87d49c6c36edde2e53f80565adb8e31bb682f4f414e3e2"
+  },
+  "focused_CPU_actual_tool": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-saved-analyzer-cpu-tool-root-v2.json",
+    "sha256": "67f62e47895a7b6d441a90c93f6c91ca708d7bbd83e6b826900cd9743a9616d5"
+  },
+  "full_analysis": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-expert-pair-saved-analysis-actual-v1.json",
+    "sha256": "91590bb4121b45662be086e5f6e6a9f5b0c59a170476f8d057a00bc2803e509a"
+  },
+  "input_id": "c4785cb7271fe94fed8d6cdc875d7b1ec86e14cd4983e281d6aa2418c25fa295",
+  "root_agent_all32_pools_controls_compiler_health_identical": true,
+  "root_agent_full_analysis_identical": true,
+  "root_closure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-independent-closure-root-v1.json",
+    "sha256": "f4a0ad2d95b8e3a9f1cd0bbf0486fc69acc87417cc74baa9a92f0635b43ef493"
+  },
+  "root_native_receipt": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-expert-pair-captured-replay-actual-v1.json",
+    "sha256": "abac15ee644a8cec7bf39cdbf92689311b385957f9b2f4df49d562893aef96d7"
+  },
+  "root_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-root-terminal-packet-v1.json",
+    "sha256": "2d01bd10ae347e25c02fa54b368ce288fbf7a53de822c54eb9cecea29d7168ef"
+  },
+  "schema": "GLM53_MOE_EXPERT_PAIR_SAVED_COMPLETION_ROOT_V1",
+  "scope": "C4 B is32 kernels representing16 metadata+projection logical calls; C1 B and A are16 baseline kernels. Whole event span/16 is a logical-call diagnostic, not kernel busy time. No occupancy/DRAM/model/OMP gain inference.",
+  "status": "ROOT_INDEPENDENT_FULL_AND_COMPACT_REPRODUCED",
+  "summary_source": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-expert-pair-analysis-v1/summarize.py",
+    "sha256": "55a0403577825af4e8389e8929b92c27e113305df1f6d87f37c89698058b4fea"
+  }
+}

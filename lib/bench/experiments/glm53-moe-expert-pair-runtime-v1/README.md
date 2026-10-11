@@ -4,6 +4,18 @@ or model-performance result is part of this source deliverable. Native pairing
 may fail qualification or lose time. Production packages and fleet configuration
 are unchanged.
 
+Root subsequently built this exact separate runtime and launcher in actual
+session96437, exit0. The receipt is
+`lib/bench/results/glm53-moe-expert-pair-nix-build-actual-v1.json`
+(SHA256 `b4441e9b0a6675f525361633442f831cde59bbc13f973c2400a95632204960e8`).
+The installed six-group dispatch check passes and all four installed module
+hashes match the declared patch. Runtime output is
+`/nix/store/17qbwws63fs63nh1xxg7q7zr85nl8pcv-sglang-rocm-gfx1151-moe-operands-expert-pair-0.5.20`;
+launcher is `/nix/store/a0p9b9r17n83qxgwz5i8s7afi3a6fr4a-glm53-serve`.
+These are built artifacts only; default OFF, full-model quality, padded-row
+coverage and common-baseline compatibility remain unqualified. No activation
+or new fleet observation follows from the build.
+
 The patch is generated against pinned0wm installed source. `pair-kernel.py` and
 `launch.py` from prototype71958dcf remain byte-identical in the added installed
 modules (SHA620705b6… and8b24da6f…). The flag
