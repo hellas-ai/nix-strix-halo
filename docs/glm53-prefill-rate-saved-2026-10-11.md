@@ -29,7 +29,9 @@ component mode now pass 53 CPU controls; a full-task rerun remains pending.
 The first component GPU script exited successfully, but a padded timing field
 failed our parser. Production and owned/EX cleanup passed. The parser and its
 fixture are corrected, with all 26 helper controls rerun successfully; the
-remaining three component scripts still need a complete rerun.
+complete rerun passed all four scripts with 64 validated rows, including
+reference, graph-replay and fallback cases. Production restoration and owned/EX
+closure passed again; trained-model quality and full OMP remain unqualified.
 
 The original NSR2/y217 production baseline measured **293.47 uncached input tokens/s by
 TTFT**: 114,990 input tokens, zero cached tokens and 391.825842 seconds to first

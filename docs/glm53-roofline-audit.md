@@ -105,8 +105,10 @@ cleanup. Node metrics now retain runtime checks while controller plans validate
 the OMP client sources. Synthetic component checks reuse the existing guardian.
 Their first script exited0/PASS, but our timing parser rejected padding and
 stopped the sequence. Restoration and cleanup passed; the parser fix passed
-all 26 helper controls. Complete GPU results, full-task performance and end-to-end
-improvement remain pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
+all 26 helper controls. The complete rerun passed all four scripts and 64
+validated rows, followed by production restoration and owned/EX closure.
+Trained-model quality, full-task performance and end-to-end improvement remain
+pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns the workload contract and qualification limits.
 
 The [KDA replay guide](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md)

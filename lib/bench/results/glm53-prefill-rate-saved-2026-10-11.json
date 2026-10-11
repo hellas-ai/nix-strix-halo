@@ -128,16 +128,21 @@
   },
   "latest_component_check": {
     "closure": {
-      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-parser-failure-closure-v1.json",
-      "sha256": "54bf416d3f7c846b35bc144881cc6f94cd6caa25810a105a924747e21a33eb19"
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-complete-root-closure-v2.json",
+      "sha256": "7df08044222c5eb95e170345961668c6f7682d0b9eaf79ae3b79dd5fde460ee6"
     },
-    "numerics_qualified": false,
+    "model_numerics_qualified": false,
     "performance_qualified": false,
+    "root_actual_tools": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-complete-root-tools-v2.json",
+      "sha256": "a24f11ec4f9bc0d2024d2b133a199cc995f27db1fa8ae2d30c58272087d20d93"
+    },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "e453fb1805578688fa84a391f95d69fc21a94b8e1071ca2fe987659dbe1866d6"
+      "sha256": "4f7ff2501d8168dbb5bc1ff07f787a23014b099a48fd17022f2bb21b833baca7"
     },
-    "status": "FIRST_COMMAND_SCRIPT_PASS_OUTPUT_PARSE_FAILURE; FIX_CPU26_PASS; RERUN_PENDING"
+    "status": "COMPLETE_SYNTHETIC_MHC_NUMERICS_RESTORATION_AND_OWNED_EX_CLOSED",
+    "synthetic_numerics_qualified": true
   },
   "latest_real_omp_attempt": {
     "failure": "Remote metrics preflight validated controller-only OMP SDK source pins; first required source absent on strix-3.",
@@ -150,7 +155,7 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "e453fb1805578688fa84a391f95d69fc21a94b8e1071ca2fe987659dbe1866d6"
+      "sha256": "4f7ff2501d8168dbb5bc1ff07f787a23014b099a48fd17022f2bb21b833baca7"
     },
     "status": "FAILED_BEFORE_MODEL_REQUEST_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
     "task_oracle_or_model_request_executed": false,

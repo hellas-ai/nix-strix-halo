@@ -356,10 +356,15 @@ The first GPU script exited0/PASS, but the parser rejected its fixed-width
 `x 1.0` timing field and stopped the sequence before the other three commands.
 Production restoration, owned cleanup and original EX closure passed. The
 parser now accepts the pinned script's padding; its corrected fixed-width CPU
-fixture and all 26 helper controls pass. A complete GPU rerun remains pending.
-A successful run qualifies the tested synthetic
-geometry; trained model numerics, actual model dispatch and performance need
-separate evidence.
+fixture and all 26 helper controls pass. The complete rerun passed all four
+commands: 8 prefill, 22 reference-OFF, 22 reference-ON and 12 post/fallback rows,
+including graph replay and the late fallback markers. The guardian and all
+owned cleanup certificates passed with zero descendants; production was
+restored with unchanged boots, empty drop-ins, exact42/stop and seven integer
+zero load counters. Original local births and the outer EX were absent after
+exit. The receipt retains the first parser failure and complete root closure.
+This qualifies the tested synthetic geometry; trained model numerics, actual
+model dispatch and performance need separate evidence.
 
 ## Real OMP coding workload
 

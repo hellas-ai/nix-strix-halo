@@ -16,15 +16,67 @@
   "child_provider_scope": "SDK provider-qualified identity and selector readback; optional fallback absence is unobserved; child API and wire execution remain unattested.",
   "client": "Installed OMP18.4.6, existing Python SDK modules; no copied SDK or alternate runner.",
   "coding_quality": "UNASSESSED",
-  "component_GPU_result": "FIRST_COMMAND_SCRIPT_PASS_OUTPUT_PARSE_FAILURE; FIX_CPU26_PASS; RERUN_PENDING",
+  "component_GPU_complete": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-complete-root-closure-v2.json",
+    "sha256": "7df08044222c5eb95e170345961668c6f7682d0b9eaf79ae3b79dd5fde460ee6"
+  },
+  "component_GPU_result": "COMPLETE_SYNTHETIC_MHC_NUMERICS_RESTORATION_AND_OWNED_EX_CLOSED",
+  "component_GPU_root_actual_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-complete-root-tools-v2.json",
+    "sha256": "a24f11ec4f9bc0d2024d2b133a199cc995f27db1fa8ae2d30c58272087d20d93"
+  },
+  "component_commands": [
+    {
+      "PASS_markers": [
+        "PASS"
+      ],
+      "exit": 0,
+      "name": "prefill",
+      "validated_rows": 8,
+      "wall_seconds": 9.964081237005303
+    },
+    {
+      "PASS_markers": [
+        "PASS mHC CPU double reference",
+        "PASS nonstandard mHC fallback",
+        "PASS split mHC projection CPU double reference and graph replay"
+      ],
+      "exit": 0,
+      "name": "reference-off",
+      "validated_rows": 22,
+      "wall_seconds": 8.57162568399508
+    },
+    {
+      "PASS_markers": [
+        "PASS mHC CPU double reference",
+        "PASS nonstandard mHC fallback",
+        "PASS split mHC projection CPU double reference and graph replay"
+      ],
+      "exit": 0,
+      "name": "reference-on",
+      "validated_rows": 22,
+      "wall_seconds": 8.052874138011248
+    },
+    {
+      "PASS_markers": [
+        "PASS mHC post independent CPU double reference",
+        "PASS general mHC post fallback"
+      ],
+      "exit": 0,
+      "name": "post",
+      "validated_rows": 12,
+      "wall_seconds": 7.900594138001907
+    }
+  ],
   "component_first_failure": {
     "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-parser-failure-closure-v1.json",
     "sha256": "54bf416d3f7c846b35bc144881cc6f94cd6caa25810a105a924747e21a33eb19"
   },
   "component_local_dry": {
-    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/prefill-mhc-component-source-dry-v1.json",
-    "sha256": "abdd558342931cdd8ab41e88450ae5bf0ce99bdcf3648d9da1169d06571c2aff"
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/prefill-mhc-component-source-dry-v2.json",
+    "sha256": "5d687020987fd0de033d9082b7718967c574b182614351139cf4435c7e9d32d0"
   },
+  "component_qualification_scope": "All four pinned synthetic commands complete, 64 validated rows, remote cleanup PASS, restoration and original local birth/EX closure PASS; trained weights, actual model dispatch, model quality and performance remain unqualified.",
   "component_scope": "Four fixed serial synthetic mHC scripts on stopped strix-3, one existing guardian; numeric completion requires cleanup PASS.",
   "default_COMPONENT_CHECKS": false,
   "default_REAL_OMP": false,
