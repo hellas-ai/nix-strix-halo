@@ -154,6 +154,22 @@ identities,42/stop, seven idle zeros and same-open EX closure pass. The numerica
 control did not change production configuration. The cached-core/history
 boundary remains a separate prospective measurement below.
 
+The completed saved reduction analysis is
+`lib/bench/results/glm53-bf16-projection-reduction-saved-analysis-v1.json`,
+SHA256 `7e2ac0f113f4bdc4ce5a8b07c3a402b299d4b59b8b46b204d764b37403509bec`.
+Root independently executed its CLI and reproduced identical bytes. It
+authenticates the original cold/seed/packed capture as well as all24 calls and
+72 snapshots. Every default/strict row1023 matches original cold full QKV;
+every row447 matches original seed and packed, on every rank/repetition.
+The selected vectors have7/8/6/4 finite row classes in default/strict, with
+transitions at multiples128, versus one class per shard for FP32-cast. These
+observed class boundaries do not identify a BLAS tile or stationary period.
+FP32-cast still changes6/11/11/9 full-QKV elements versus default row1023 and
+7/8/8/7 versus row447, including channels outside the original21 differences.
+Rank1 exact-rounding exceptions3691/5415/5962 are1/5/3 BF16 value steps away.
+It therefore cannot be promoted as a bit-preserving replacement. All12
+same-lane repeats are exact in the archived values; producer hashes agree.
+
 To discriminate the cached-core mechanisms, a separate focused layer0 capture
 would need all253 suffix QKV/gate/beta rows, conv history and FP32 selected
 initial state *before mutation*, plus tracked-depth1024 state before donation
