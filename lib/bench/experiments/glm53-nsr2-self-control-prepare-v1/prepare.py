@@ -102,7 +102,7 @@ def cache_depth_binding(runtime, proof):
 def sources():
     adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
     check(sha(REFERENCE / 'bridge-rebinding.py') ==
-          '26529cd5aec8b0546a2457782008d937f1742f58fd8501fe4ee7177645117110', 'BRIDGE_ADAPTER_CHANGED')
+          '2b076d0695ff99b0a0135edd8c794898b32a55a3ea5a5325d4cc826f4265c456', 'BRIDGE_ADAPTER_CHANGED')
     plan = adapter.contract()
     stage = read(PLAN); binding = stage['bindings']
     check(binding['stage_receipt'] is None, 'PROPOSAL_STAGE_MUST_REMAIN_NULL')
