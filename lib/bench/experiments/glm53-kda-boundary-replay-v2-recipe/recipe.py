@@ -56,9 +56,18 @@ def expected_inventory():
     return set(original['files'])
 
 
-def validate_inventory(manifest):
+def validate_inventory(manifest,*,original_serving_provider=None):
+    expected=expected_inventory()
+    if original_serving_provider is not None:
+        names={'original-serving-configuration-before.json','original-serving-configuration-after.json',
+               'original-serving-mapper.py','original-serving-launcher-provenance.json','original-serving-expected-environment.json'}
+        need(original_serving_provider.get('enabled') is True
+             and {ref['path'] for ref in original_serving_provider['evidence'].values()}==names,'PACKED_SERVING_PROVIDER_INVENTORY')
+        for ref in original_serving_provider['evidence'].values():
+            need(pin(ref['sha256']) and manifest['files'].get(ref['path'])==ref['sha256'],'PACKED_SERVING_PROVIDER_ASSET_PIN')
+        expected|=names
     need(manifest['schema']=='GLM53_KDA_BOUNDARY_REPLAY_PRIVATE_MANIFEST_V1'
-         and isinstance(manifest['files'],dict) and set(manifest['files'])==expected_inventory(),
+         and isinstance(manifest['files'],dict) and set(manifest['files'])==expected,
          'V2_COMPLETE_PRIVATE_INVENTORY')
     return len(manifest['files'])
 
@@ -158,12 +167,12 @@ def emit_packed(preparation,preparation_pin,fixture,label,out):
     proof=json.loads(terminal['output'])
     need(proof['status']=='PREPARED_LOCAL_ONLY_NATIVE_UNQUALIFIED' and proof['native_or_network_or_lease_actions'] is False
          and proof['bundle']==str(fixture),'PACKED_ACTUAL_PREPARATION_OUTPUT')
-    manifest=json.loads((fixture/'manifest.json').read_bytes());validate_inventory(manifest)
+    owned_plan=json.loads((fixture/'plan.json').read_bytes())
+    manifest=json.loads((fixture/'manifest.json').read_bytes());validate_inventory(manifest,original_serving_provider=owned_plan.get('original_serving_provider'))
     actual={str(p.relative_to(fixture)) for p in fixture.rglob('*') if p.is_file()}-{'manifest.json'}
     need(actual==set(manifest['files']) and all(pin(h) and sha(fixture/p)==h for p,h in manifest['files'].items()),'PACKED_COMPLETE_PRIVATE_FILE_PINS')
     for name,key in (('manifest.json','manifest_sha256'),('parent-arm.py','parent_sha256'),('plan.json','plan_sha256'),('remote-helper.py','helper_sha256')):
         need(pin(proof[key]) and sha(fixture/name)==proof[key],'PACKED_ACTUAL_ASSET_BINDING')
-    owned_plan=json.loads((fixture/'plan.json').read_bytes())
     need(owned_plan['schema']=='GLM53_KDA_PACKED_BOUNDARY_REPLAY_OWNED_PLAN_V2','PACKED_EXPLICIT_OWNED_PLAN')
     constants=dict(FIXTURE=str(fixture),MANIFEST_SHA=proof['manifest_sha256'],PARENT_SHA=proof['parent_sha256'],
         PLAN_SHA=proof['plan_sha256'],LABEL=label,ROOT_PREPARATION=str(preparation),ROOT_PREPARATION_SHA=preparation_pin,

@@ -120,6 +120,17 @@ def cleanup(leader,known):
     raise RuntimeError('Owned descendants remained after group kill: '+repr(list(owned.values())))
 
 
+def serving_environment(fixture,plan):
+    if 'original_serving_provider' not in plan:return None
+    sys.dont_write_bytecode=True
+    import importlib.util
+    path=fixture/'owned.py'
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==plan['files']['owned.py'],'Serving provider validator changed'
+    spec=importlib.util.spec_from_file_location('guardian_serving_provider',path)
+    owned=importlib.util.module_from_spec(spec);spec.loader.exec_module(owned)
+    return owned.serving_exec_environment(fixture,plan,os.environ)
+
+
 def guard(args):
     out=args.out
     start=time.monotonic();leader=None;known={};exitcode=1;execution_status='ERROR'
@@ -135,6 +146,7 @@ def guard(args):
             assert hashlib.sha256((out/'fixture'/name).read_bytes()).hexdigest()==expected,name
         plan=json.loads((out/'fixture/plan.json').read_text());assert plan['runtime']==RUNTIME
         assert plan['remote_helper_sha256']==args.helper_sha
+        original_serving_environment=serving_environment(out/'fixture',plan)
         argv=[RUNTIME+'/bin/sglang-python',str(out/'fixture/remote-helper.py'),'run','--campaign-lock-held',
               '--plan',str(out/'fixture/plan.json'),'--out',str(out/'gpu.json')]
         read_fd,write_fd=os.pipe()
@@ -148,7 +160,8 @@ def guard(args):
                     with open(os.devnull,'rb') as inp:os.dup2(inp.fileno(),0)
                     go=os.read(read_fd,1);os.close(read_fd)
                     if go!=b'G':os._exit(125)
-                    os.execv(argv[0],argv)
+                    if original_serving_environment is None:os.execv(argv[0],argv)
+                    else:os.execve(argv[0],argv,original_serving_environment)
             except BaseException:os._exit(126)
         os.close(read_fd)
         row=process(leader)
@@ -163,6 +176,12 @@ def guard(args):
             known[leader]=row['birth']
             atom(out/'fixture-owner.json',dict(**row,argv=argv,guardian=process(os.getpid()),deadline_seconds=FIXTURE_SECONDS,
                                               guardian_total_bound_seconds=GUARDIAN_BOUND_SECONDS,gate='GPU exec blocked until this receipt was fsynced'))
+            if original_serving_environment is not None:
+                witness=json.loads((out/'fixture-owner.json').read_bytes())
+                witness['original_serving_provider']=dict(
+                    prepared_environment={k:original_serving_environment[k] for k in plan['original_serving_provider']['launch_environment']},
+                    scope='Fixed allowlist prepared for the gated child exec; actual bootstrap and loaded libraries checked by helper before CUDA init.')
+                atom(out/'fixture-owner.json',witness)
             with urllib.request.urlopen('http://192.168.23.25:31041/v1/loads?include=core,spec',timeout=5) as response:
                 loads=json.load(response)['loads']
             keys=('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens','num_active_tokens')

@@ -38,9 +38,11 @@ def checked(ref):
 
 
 def ready(binding):
-    O.need(set(binding)==FIELDS and binding['schema'] in (ROOT_SCHEMA,PACKED_ROOT_SCHEMA)
+    extra={'original_serving_provider'} if 'original_serving_provider' in binding else set()
+    O.need(set(binding)==FIELDS|extra and binding['schema'] in (ROOT_SCHEMA,PACKED_ROOT_SCHEMA)
            and all(binding[k] is not None for k in FIELDS-{'schema'}),'UNBOUND_ROOT_PREPARATION_REFUSED')
     packed=binding['schema']==PACKED_ROOT_SCHEMA
+    O.need(not extra or packed,'ORIGINAL_SERVING_PACKED_ONLY')
     O.need(isinstance(binding['runtime'],str) and binding['runtime'].startswith('/nix/store/'),'RUNTIME_BINDING')
     refs=binding['completed_capture']
     expected={'packet','closure','terminal','chunks','bound_manifest','capture_plan','identities','reader_report'}
@@ -58,6 +60,9 @@ def ready(binding):
     provider=json.loads(checked(binding['native_provider']).read_bytes())
     O.need(provider['schema']=='GLM53_MOE_NATIVE_ENVIRONMENT_V1' and provider['architecture']=='gfx1151','PROVIDER_SCHEMA')
     checked(binding['HIP_library'])
+    if extra:
+        original=O.prove_original_serving_provider(binding['original_serving_provider'],values)
+        O.need(binding['HIP_library']==original['HIP_library'],'ORIGINAL_SERVING_EXPLICIT_HIP_BINDING')
     # Rehash ALL closed evidence locally before copying a subset. The remote
     # helper verifies each private copied byte and independently reruns reader.
     for path,pin in values['closure']['evidence_file_sha256'].items():O.need(O.sha(path)==pin,'ORIGINAL_CLOSED_EVIDENCE_CHANGED')
@@ -72,6 +77,16 @@ def ready(binding):
     replay=component.source_plan();component.verify_sources(replay,Path(binding['runtime'])/'lib/python3.13/site-packages/sglang')
     parameters=[component.parameter_bytes(replay,r) for r in range(4)]
     return values,mapped,provider,component,replay,parameters
+
+
+def original_serving_assets(binding,values,out):
+    original=O.prove_original_serving_provider(binding['original_serving_provider'],values)
+    copied={}
+    for name,filename in O.SERVING_PROVIDER_FILES.items():
+        record=binding['original_serving_provider'][name]
+        shutil.copyfile(checked(record),out/filename)
+        copied[name]=dict(path=filename,sha256=O.sha(out/filename),original_path=record['path'])
+    original['evidence']=copied;return original
 
 
 def prepare(binding,out):
@@ -110,6 +125,8 @@ def prepare(binding,out):
       runtime_entry=dict(path=binding['runtime']+'/bin/sglang-python',sha256=O.sha(binding['runtime']+'/bin/sglang-python')),
       remote_helper_sha256=O.sha(out/'remote-helper.py'),HIP_library=binding['HIP_library'])
     plan['bindings']=dict(completed_capture=mapped,runtime=binding['runtime'],native_provider=provider_ref,trained_parameters=trained,root_completion_reference=mapped['packet'])
+    if 'original_serving_provider' in binding:
+        plan['original_serving_provider']=original_serving_assets(binding,values,out)
     if binding['schema']==PACKED_ROOT_SCHEMA:
         private_component=module('kda_replay_prepare_packed_component',out/'component/component.py')
         private_reader=module('kda_replay_prepare_packed_reader',out/'reader.py')

@@ -2,6 +2,7 @@
 """Focused stdlib controls; no native import, subprocess, SSH or lease."""
 import ast
 import copy
+import contextlib
 import hashlib
 import importlib.util
 import json
@@ -11,6 +12,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import types
 from unittest.mock import patch
 
 sys.dont_write_bytecode=True
@@ -25,6 +27,26 @@ def load(name,path):
 O=load('owned_test_adapter',HERE/'owned.py');F=load('fetch_test_adapter',HERE/'fetch.py')
 P=load('prepare_test_adapter',HERE/'prepare.py');H=load('remote_helper_test_adapter',HERE/'remote-helper.py')
 C=load('component_test_adapter',HERE.parent/'glm53-kda-boundary-replay-v1/component.py')
+
+
+class WithoutServingProvider(ast.NodeTransformer):
+    """Specialize only the explicit optional marker to its absent/default path."""
+    def visit_If(self,node):
+        condition=ast.unparse(node.test)
+        if condition in ("'original_serving_provider' in plan","original_serving_environment is not None"):return []
+        if condition=='original_serving_environment is None':return [self.visit(n) for n in node.body]
+        return self.generic_visit(node)
+
+    def visit_Assign(self,node):
+        if any(isinstance(n,ast.Name) and n.id=='original_serving_environment' for n in node.targets):return None
+        return self.generic_visit(node)
+
+    def visit_Expr(self,node):
+        if isinstance(node.value,ast.Call):
+            call=node.value
+            if isinstance(call.func,ast.Name) and call.func.id=='serving_provider':return None
+            if isinstance(call.func,ast.Name) and call.func.id=='need' and len(call.args)==2 and isinstance(call.args[1],ast.Constant) and call.args[1].value=='ORIGINAL_SERVING_PACKED_ONLY':return None
+        return self.generic_visit(node)
 
 
 def closed_fixture():
@@ -122,7 +144,9 @@ class Adapter(unittest.TestCase):
         old,new=nodes(BASE/'parent-arm.py'),nodes(HERE/'parent-template.py')
         self.assertEqual(set(old)-{'main'},set(new)-{'main','fetch_evidence','load_adapter'})
         for name in old.keys()-{'main'}:self.assertEqual(old[name],new[name],name)
-        self.assertEqual(nodes(BASE/'remote-guardian.py'),nodes(HERE/'remote-guardian.py'))
+        before=nodes(BASE/'remote-guardian.py')
+        after={n.name:ast.dump(WithoutServingProvider().visit(n),include_attributes=False) for n in ast.parse((HERE/'remote-guardian.py').read_text()).body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name!='serving_environment'}
+        self.assertEqual(before,after)
         self.assertEqual(nodes(BASE/'trained-base.py')['Progress'],nodes(HERE/'progress.py')['Progress'])
         tree=ast.parse((HERE/'remote-helper.py').read_text());run=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='run')
         verify=next(n.lineno for n in ast.walk(run) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='verify')
@@ -363,7 +387,7 @@ class PackedAdapter(unittest.TestCase):
         def functions(path):return {n.name:n for n in ast.parse(path.read_text()).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
         old,new=functions(frozen/'owned.py'),functions(HERE/'owned.py')
         for name in old:
-            node=copy.deepcopy(new[name])
+            node=WithoutServingProvider().visit(copy.deepcopy(new[name]))
             if name in ('validate_closed','verify','validate_rank','validate_output'):
                 node.body=node.body[1:];node.args=old[name].args
             self.assertEqual(ast.dump(node),ast.dump(old[name]),name)
@@ -377,9 +401,140 @@ class PackedAdapter(unittest.TestCase):
                 return self.generic_visit(node)
         before=functions(frozen/'remote-helper.py');after=functions(HERE/'remote-helper.py')
         for name in before:
-            node=Default().visit(copy.deepcopy(after[name]))
+            node=Default().visit(WithoutServingProvider().visit(copy.deepcopy(after[name])))
             self.assertEqual(ast.dump(node),ast.dump(before[name]),name)
         self.assertEqual(O.BOUNDS,dict(fixture_seconds=600,guardian_seconds=630,parent_seconds=660,max_allocated_bytes_exclusive=1<<30,max_reserved_bytes_exclusive=1<<30))
+
+
+class OriginalServingProvider(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.fixture=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-kda-packed-replay-root-fixture-v1')
+        cls.values={n:json.loads((cls.fixture/'closed'/(n+'.json')).read_bytes()) for n in ('packet','closure','terminal','chunks','bound_manifest','capture_plan','identities','reader_report')}
+        cls.old_plan=json.loads((cls.fixture/'plan.json').read_bytes())
+        base=Path(cls.values['packet']['bound_manifest']['path']).parent
+        configuration=next(Path(p) for p in cls.values['packet']['evidence_file_sha256'] if p.endswith('/plain-arm/configuration.json'))
+        paths=dict(configuration_before=configuration,configuration_after=configuration.with_name('configuration-after.json'),
+            mapper=base/'src/lib/bench/glm53-numeric-control-arm.py',launcher_provenance=base/'launcher-provenance.json',expected_environment=base/'expected-env.json')
+        cls.evidence={n:dict(path=str(p),sha256=O.sha(p)) for n,p in paths.items()}
+        cls.guardian=load('original_serving_guardian_test',HERE/'remote-guardian.py')
+
+    def private_metadata(self,root):
+        marker=P.original_serving_assets({'original_serving_provider':self.evidence},self.values,root)
+        plan=copy.deepcopy(self.old_plan);plan.update(original_serving_provider=marker,HIP_library=marker['HIP_library'])
+        (root/'closed').mkdir()
+        for name in self.values:
+            (root/'closed'/(name+'.json')).write_bytes((self.fixture/'closed'/(name+'.json')).read_bytes())
+        (root/'owned.py').write_bytes((HERE/'owned.py').read_bytes());plan['files']['owned.py']=O.sha(root/'owned.py')
+        return plan
+
+    def test_actual_closed_provider_chain_and_asset_assembly(self):
+        marker=O.prove_original_serving_provider(self.evidence,self.values)
+        self.assertNotEqual(marker['HIP_library'],self.old_plan['HIP_library'])
+        self.assertIn('presence, not an exclusive',marker['observation_scope'])
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);plan=self.private_metadata(root)
+            self.assertEqual(O.serving_provider(root,plan,self.values),plan['original_serving_provider'])
+            self.assertEqual({p.name for p in root.glob('original-serving-*')},set(O.SERVING_PROVIDER_FILES.values()))
+            changed=copy.deepcopy(plan);changed['HIP_library']=self.old_plan['HIP_library']
+            with self.assertRaisesRegex(ValueError,'EXPLICIT_HIP'):O.serving_provider(root,changed,self.values)
+            changed['schema']=O.SCHEMA
+            with self.assertRaisesRegex(ValueError,'PACKED_ONLY'):O.serving_provider(root,changed,self.values)
+
+    def test_closed_reference_and_observed_mapping_refusals(self):
+        for mutate in [lambda e,v:e['mapper'].__setitem__('sha256','0'*64),
+                       lambda e,v:v['packet']['evidence_file_sha256'].pop(e['configuration_after']['path']),
+                       lambda e,v:v['bound_manifest']['files'].__setitem__('launcher-provenance.json','0'*64)]:
+            evidence=copy.deepcopy(self.evidence);values=copy.deepcopy(self.values);mutate(evidence,values)
+            with self.assertRaises(ValueError):O.prove_original_serving_provider(evidence,values)
+        # Real copied source/config fixtures, with hashes rebound only inside a
+        # synthetic closed-packet fixture to exercise the semantic refusals.
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);plan=self.private_metadata(root)
+            for mutation in [lambda v:v['nodes']['strix-3']['source_and_mapping'].__setitem__('runtime_mapping_matches',False),
+                             lambda v:v['nodes']['strix-4'].__setitem__('pid',True)]:
+                values=copy.deepcopy(self.values);marker=copy.deepcopy(plan['original_serving_provider'])
+                for name in ('configuration_before','configuration_after'):
+                    r=marker['evidence'][name];v=json.loads((Path(r['original_path'])).read_bytes());mutation(v)
+                    p=root/r['path'];p.write_text(json.dumps(v));r['sha256']=O.sha(p);values['packet']['evidence_file_sha256'][r['original_path']]=r['sha256']
+                with self.assertRaisesRegex(ValueError,'OBSERVED_MAPPING'):O.prove_original_serving_provider(marker['evidence'],values,root=root)
+
+    def test_guardian_environment_actual_contract_no_ambient_inheritance(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);plan=self.private_metadata(root);env=plan['original_serving_provider']['launch_environment']
+            with patch.dict(os.environ,{'LANG':'C'},clear=True):actual=self.guardian.serving_environment(root,plan)
+            self.assertEqual(actual,dict(LANG='C',**env));self.assertFalse((root/'__pycache__').exists())
+            for ambient in ({'PYTHONPATH':'/wrong'},{'DS41_PM4_CLR':'/wrong'},{'DEBUG_HIP_GRAPH_PM4':'0'},{'NIX_PYTHONPATH':'/shadow'}):
+                with self.assertRaisesRegex(ValueError,'AMBIENT_BOOTSTRAP'):O.serving_exec_environment(root,plan,ambient)
+            self.assertIsNone(self.guardian.serving_environment(root,{}))
+            self.assertIsNone(O.serving_exec_environment(root,{},dict(PYTHONPATH='/unchanged')))
+
+    def test_actual_helper_body_wrong_provider_refuses_before_cuda_init(self):
+        marker=O.prove_original_serving_provider(self.evidence,self.values)
+        provider=json.loads((self.fixture/'provider.json').read_bytes());provider['python']=dict(path=str(Path(sys.executable).resolve()),sha256=O.sha(Path(sys.executable).resolve()))
+        torch=types.ModuleType('torch');torch.__file__=provider['modules']['torch']['path'];torch.set_num_threads=lambda n:None
+        triton=types.ModuleType('triton');triton.__file__=provider['modules']['triton']['path']
+        bootstrap=types.ModuleType('sitecustomize');bootstrap.__file__=marker['bootstrap']['path']
+        class ReachedInit(Exception):pass
+        called=[]
+        def init():called.append('cuda.init');raise ReachedInit()
+        torch.cuda=types.SimpleNamespace(init=init)
+        progress=types.SimpleNamespace(Progress=lambda p:types.SimpleNamespace(stage=lambda *a,**kw:contextlib.nullcontext()))
+        values=dict(capture_plan={'runtime':str(P.COMPONENT)},identities={'ranks':{}},packet={},reader_report={})
+        fake_owned=types.SimpleNamespace(verify=lambda *a:(C,None,values,{},provider),need=O.need,sha=O.sha,
+            load=lambda *a:progress,PACKED_SCHEMA=O.PACKED_SCHEMA,PACKED_REPORT_SCHEMA=O.PACKED_REPORT_SCHEMA,
+            SERVING_MAPPING_SCOPE=O.SERVING_MAPPING_SCOPE,serving_report_expected=O.serving_report_expected)
+        good=dict(HIP=[marker['HIP_library']],HSA=[marker['HSA_library']])
+        for mappings,expected in [(dict(HIP=[self.old_plan['HIP_library']],HSA=good['HSA']),ValueError),
+                                  (dict(HIP=good['HIP'],HSA=[]),ValueError),
+                                  (dict(HIP=good['HIP'],HSA=good['HSA']*2),ValueError),(good,ReachedInit)]:
+            with self.subTest(mappings=mappings),tempfile.TemporaryDirectory() as d:
+                called.clear();plan=dict(schema=O.PACKED_SCHEMA,runtime='CPU_FIXTURE',HIP_library=marker['HIP_library'],original_serving_provider=marker,
+                    bindings={'completed_capture':{'packet':{'sha256':'a'*64}}})
+                with patch.object(H,'support',return_value=fake_owned),patch.object(H,'mapped_providers',return_value=mappings),\
+                     patch.object(sys,'executable',provider['python']['path']),\
+                     patch.dict(sys.modules,{'torch':torch,'triton':triton,'sitecustomize':bootstrap}),patch.dict(os.environ,marker['launch_environment'],clear=True),\
+                     patch.object(H.faulthandler,'dump_traceback_later'),patch.object(H.faulthandler,'cancel_dump_traceback_later'):
+                    with self.assertRaises(expected):H.run(plan,Path(d)/'gpu.json')
+                self.assertEqual(called,['cuda.init'] if expected is ReachedInit else [])
+                self.assertEqual(json.loads((Path(d)/'gpu.json').read_bytes())['status'],'FAILED_REPLAY_WITH_PARTIAL_EVIDENCE')
+
+    def test_actual_final_report_gate_requires_both_complete_mapping_readbacks(self):
+        function=next(n for n in ast.parse((HERE/'owned.py').read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='validate_packed_output')
+        gate=next(n for n in function.body if isinstance(n,ast.If) and ast.unparse(n.test)=="'original_serving_provider' in plan")
+        code=compile(ast.Module(body=[copy.deepcopy(gate)],type_ignores=[]),'actual_final_provider_gate','exec')
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);plan=self.private_metadata(root);expected=O.serving_report_expected(plan['original_serving_provider'])
+            good=dict(original_serving_provider_before=expected,original_serving_provider_after=expected)
+            scope=dict(serving_provider=O.serving_provider,serving_report_expected=O.serving_report_expected,need=O.need,fixture=root,plan=plan,report=good)
+            exec(code,scope)
+            for mutate in [lambda r:r.pop('original_serving_provider_before'),lambda r:r.pop('original_serving_provider_after'),
+                           lambda r:r['original_serving_provider_after']['mapped_libraries'].__setitem__('HSA',[])]:
+                bad=copy.deepcopy(good);mutate(bad)
+                with self.assertRaisesRegex(ValueError,'BEFORE_AFTER'):exec(code,dict(scope,report=bad))
+
+    def test_maps_parser_and_bootstrap_pin_refusals(self):
+        lines='\n'.join('1000-2000 r-xp 00000000 00:00 1 '+p for p in [self.old_plan['HIP_library']['path'],self.old_plan['HIP_library']['path']])
+        with patch.object(H.Path,'read_text',return_value=lines):
+            parsed=H.mapped_providers(O)
+        self.assertEqual(parsed,dict(HIP=[self.old_plan['HIP_library']],HSA=[]))
+        marker=O.prove_original_serving_provider(self.evidence,self.values)
+        with patch.dict(sys.modules,{'sitecustomize':types.SimpleNamespace(__file__=str(HERE/'remote-helper.py'))}):
+            with self.assertRaisesRegex(ValueError,'LOADED_SERVING_BOOTSTRAP'):H.check_serving_provider(O,marker)
+
+    def test_wheel_default_AST_and_existing_lifetime(self):
+        def functions(p):return {n.name:n for n in ast.parse(p.read_text()).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+        for name in ('owned.py','remote-helper.py','remote-guardian.py'):
+            old=functions(self.fixture/name);new=functions(HERE/name)
+            for key in old:
+                node=WithoutServingProvider().visit(copy.deepcopy(new[key]))
+                self.assertEqual(ast.dump(node,include_attributes=False),ast.dump(old[key],include_attributes=False),(name,key))
+        for name in ('parent-template.py','fetch.py','progress.py'):
+            original='parent-arm.py' if name=='parent-template.py' else name
+            self.assertEqual(functions(HERE/name).keys(),functions(self.fixture/original).keys())
+            for key,node in functions(HERE/name).items():
+                self.assertEqual(ast.dump(node,include_attributes=False),ast.dump(functions(self.fixture/original)[key],include_attributes=False),(name,key))
+        self.assertEqual(O.BOUNDS,self.old_plan['bounds'])
 
 
 if __name__=='__main__':unittest.main()

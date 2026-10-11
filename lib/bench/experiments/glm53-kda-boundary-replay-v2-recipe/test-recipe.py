@@ -24,6 +24,19 @@ R=importlib.util.module_from_spec(spec);spec.loader.exec_module(R)
 
 
 class Recipe(unittest.TestCase):
+    def test_explicit_serving_provider_inventory_is_optional_and_exact(self):
+        original=json.loads(R.OLD_MANIFEST.read_bytes());self.assertEqual(R.validate_inventory(original),len(original['files']))
+        names={'original-serving-configuration-before.json','original-serving-configuration-after.json',
+               'original-serving-mapper.py','original-serving-launcher-provenance.json','original-serving-expected-environment.json'}
+        marker=dict(enabled=True,evidence={str(i):dict(path=name,sha256='a'*64)for i,name in enumerate(sorted(names))})
+        candidate=copy.deepcopy(original);candidate['files'].update({name:'a'*64 for name in names})
+        self.assertEqual(R.validate_inventory(candidate,original_serving_provider=marker),len(original['files'])+5)
+        with self.assertRaises(ValueError):R.validate_inventory(candidate)
+        for mutate in [lambda m:m.__setitem__('enabled',False),lambda m:m['evidence']['0'].__setitem__('sha256','b'*64),
+                       lambda m:m['evidence']['0'].__setitem__('path','unexpected.json')]:
+            changed=copy.deepcopy(marker);mutate(changed)
+            with self.assertRaises(ValueError):R.validate_inventory(candidate,original_serving_provider=changed)
+
     def test_actual_original_and_prepared_v2_inventory_no_magic_count(self):
         original=json.loads(R.OLD_MANIFEST.read_bytes())
         current=json.loads((R.FIXTURE/'manifest.json').read_bytes())

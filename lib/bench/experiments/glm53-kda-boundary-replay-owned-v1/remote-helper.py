@@ -36,6 +36,30 @@ def libraries(owned):
     return [dict(path=p,sha256=owned.sha(p)) for p in sorted(result)]
 
 
+def mapped_providers(owned):
+    result={'HIP':set(),'HSA':set()}
+    for line in Path('/proc/self/maps').read_text().splitlines():
+        fields=line.split(maxsplit=5)
+        if len(fields)!=6 or not fields[5].startswith('/'):continue
+        p=Path(fields[5])
+        for name,prefix in [('HIP','libamdhip64.so'),('HSA','libhsa-runtime64.so')]:
+            if p.name.startswith(prefix):result[name].add(str(p.resolve()))
+    return {name:[dict(path=p,sha256=owned.sha(p)) for p in sorted(paths)] for name,paths in result.items()}
+
+
+def check_serving_provider(owned,marker):
+    bootstrap=sys.modules.get('sitecustomize')
+    owned.need(bootstrap is not None and getattr(bootstrap,'__file__',None) is not None
+               and str(Path(bootstrap.__file__).resolve())==marker['bootstrap']['path']
+               and owned.sha(bootstrap.__file__)==marker['bootstrap']['sha256'],'ACTUAL_LOADED_SERVING_BOOTSTRAP')
+    owned.need(all(os.environ.get(k)==v for k,v in marker['launch_environment'].items())
+               and not os.environ.get('NIX_PYTHONPATH'),'ACTUAL_SERVING_BOOTSTRAP_ENVIRONMENT')
+    result=dict(bootstrap=marker['bootstrap'],launch_environment={k:os.environ[k] for k in marker['launch_environment']},
+        mapped_libraries=mapped_providers(owned),observation_scope=owned.SERVING_MAPPING_SCOPE)
+    owned.need(result==owned.serving_report_expected(marker),'ACTUAL_EXCLUSIVE_SERVING_HIP_HSA_PROVIDER')
+    return result
+
+
 def run(plan,out):
     deadline=float(time.monotonic()+600)
     owned=support()
@@ -65,6 +89,12 @@ def run(plan,out):
                        and owned.sha(sys.executable)==provider['python']['sha256'],'EXECUTING_PROVIDER_PYTHON')
             owned.need(str(Path(torch.__file__).resolve())==str(Path(provider['modules']['torch']['path']).resolve())
                        and owned.sha(torch.__file__)==provider['modules']['torch']['sha256'],'EXECUTING_TORCH_PROVIDER')
+        if 'original_serving_provider' in plan:
+            import triton
+            owned.need(Path(triton.__file__).resolve()==Path(provider['modules']['triton']['path']).resolve()
+                       and owned.sha(triton.__file__)==provider['modules']['triton']['sha256'],'EXECUTING_TRITON_PROVIDER')
+            summary['original_serving_provider_before']=check_serving_provider(owned,plan['original_serving_provider'])
+            atom(out,summary)
         torch.set_num_threads(1)
         with progress.stage('GPU-initialization'):
             torch.cuda.init();torch.cuda.reset_peak_memory_stats(0)
@@ -118,6 +148,8 @@ def run(plan,out):
             del data,rank_report
             rank_report=None;rank_dir=None
         summary.update(status='COMPLETE_FOUR_SHARD_DIAGNOSTIC_WITHOUT_NUMERICAL_PASS',memory_final=memory(),loaded_HIP_after=libraries(owned))
+        if 'original_serving_provider' in plan:
+            summary['original_serving_provider_after']=check_serving_provider(owned,plan['original_serving_provider'])
         owned.need(summary['loaded_HIP_after']==[hip] and time.monotonic()<deadline,'PROVIDER_AND_SHARED_FINAL_DEADLINE')
         atom(out,summary);owned.validate_output(Path(out).parent,component,plan,provider=provider,reader_report=values['reader_report'])
         progress.emit('COMPLETE','kda-boundary-replay');return 0

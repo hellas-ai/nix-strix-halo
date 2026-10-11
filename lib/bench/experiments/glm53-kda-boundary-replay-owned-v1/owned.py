@@ -21,6 +21,11 @@ RAW_TOTAL=4*RAW_BYTES
 JSON_LIMIT=32*1024**2
 HOSTS=('strix-3','strix-4','strix-2','strix-1')
 BINDINGS={'completed_capture','runtime','native_provider','trained_parameters','root_completion_reference'}
+SERVING_PROVIDER_FILES=dict(configuration_before='original-serving-configuration-before.json',
+    configuration_after='original-serving-configuration-after.json',mapper='original-serving-mapper.py',
+    launcher_provenance='original-serving-launcher-provenance.json',expected_environment='original-serving-expected-environment.json')
+SERVING_MAPPER_SHA='c425ae73f7d7ace735ed71707db4ac923d85009dc00c2cb476774ef7cad11382'
+SERVING_MAPPING_SCOPE='Original source-pinned observation proves PM4 HIP/HSA presence, not an exclusive full mapping. Replay independently requires exclusive HIP/HSA mappings.'
 
 
 def need(value,code):
@@ -107,8 +112,90 @@ def capture_environment_off():
     return True
 
 
+def prove_original_serving_provider(evidence,values,*,root=None):
+    """Authenticate original mapped-provider presence through the closed packet."""
+    need(isinstance(evidence,dict) and set(evidence)==set(SERVING_PROVIDER_FILES),'ORIGINAL_SERVING_EVIDENCE_KEYS')
+    originals={};paths={}
+    for name,record in evidence.items():
+        fields={'path','sha256'} if root is None else {'path','sha256','original_path'}
+        need(isinstance(record,dict) and set(record)==fields and pin(record['sha256']),'ORIGINAL_SERVING_EVIDENCE_REF')
+        original=record['path'] if root is None else record['original_path']
+        need(isinstance(original,str) and Path(original).is_absolute()
+             and values['packet']['evidence_file_sha256'].get(original)==record['sha256'],'ORIGINAL_SERVING_CLOSED_EVIDENCE')
+        p=plain(record['path']) if root is None else local(root,record['path'])
+        need(p.is_file() and p.stat().st_size<=JSON_LIMIT and sha(p)==record['sha256'],'ORIGINAL_SERVING_EVIDENCE_PIN')
+        originals[name]=Path(original);paths[name]=p
+    base=Path(values['packet']['bound_manifest']['path']).parent
+    for name,relative in [('mapper','src/lib/bench/glm53-numeric-control-arm.py'),('launcher_provenance','launcher-provenance.json'),('expected_environment','expected-env.json')]:
+        need(originals[name]==base/relative and values['bound_manifest']['files'][relative]==evidence[name]['sha256'],'ORIGINAL_SERVING_MANIFEST_SOURCE')
+    need(evidence['mapper']['sha256']==SERVING_MAPPER_SHA,'ORIGINAL_SERVING_REVIEWED_MAPPER')
+    need(originals['configuration_before'].name=='configuration.json'
+         and originals['configuration_after']==originals['configuration_before'].with_name('configuration-after.json'),'ORIGINAL_SERVING_CONFIGURATION_PATHS')
+    configurations=[json.loads(paths[n].read_bytes()) for n in ('configuration_before','configuration_after')]
+    need(configurations[0]==configurations[1],'ORIGINAL_SERVING_CONFIGURATION_STABLE')
+    for configuration in configurations:
+        need(set(configuration['nodes'])==set(HOSTS),'ORIGINAL_SERVING_FOUR_HOSTS')
+        for row in configuration['nodes'].values():
+            mapping=row['source_and_mapping']
+            need(type(row['pid']) is int and row['pid']>0 and mapping['pm4']=='1'
+                 and all(mapping[k] is True for k in ('private_execstart','frozen_guards_match','runtime_mapping_matches')),
+                 'ORIGINAL_SERVING_OBSERVED_MAPPING_PRESENCE')
+    expected=json.loads(paths['expected_environment'].read_bytes())
+    need(expected['plain']['GLM_PM4']=='1','ORIGINAL_SERVING_PM4_ENABLED')
+    provenance=json.loads(paths['launcher_provenance'].read_bytes());libraries={}
+    for name,key in [('pm4_clr','HIP_library'),('pm4_rocr','HSA_library'),('bootstrap_source','bootstrap')]:
+        record=provenance[name]
+        need(set(record)=={'path','resolved_path','sha256'} and pin(record['sha256'])
+             and record['path'].startswith('/nix/store/') and record['resolved_path'].startswith('/nix/store/'),
+             'ORIGINAL_SERVING_PROVIDER_STORE_REF')
+        p=plain(record['resolved_path'])
+        need(Path(record['path']).resolve()==p and sha(p)==record['sha256'],'ORIGINAL_SERVING_PROVIDER_FILE_PIN')
+        libraries[key]=dict(path=str(p),sha256=record['sha256'])
+    bootstrap=Path(libraries['bootstrap']['path'])
+    need(bootstrap.name=='sitecustomize.py' and str(bootstrap.parent)==provenance['bootstrap_directory'],'ORIGINAL_SERVING_BOOTSTRAP_DIRECTORY')
+    launcher=provenance['launcher'];need(sha(launcher['resolved_path'])==launcher['sha256'],'ORIGINAL_SERVING_LAUNCHER_PIN')
+    source=Path(launcher['resolved_path']).read_text()
+    site=re.findall(r'^\s*export DS41_PM4_SITE=(/nix/store/\S+)$',source,re.MULTILINE)
+    need(len(site)==1 and Path(site[0]).is_dir()
+         and 'export DEBUG_HIP_GRAPH_PM4=1 DEBUG_HIP_GRAPH_PM4_UNQUALIFIED=0 DEBUG_HIP_GRAPH_PM4_SPLIT=1' in source,
+         'ORIGINAL_SERVING_LAUNCHER_ENVIRONMENT')
+    environment=dict(PYTHONPATH=str(bootstrap.parent),DS41_PM4_CLR=provenance['pm4_clr']['path'],
+        DS41_PM4_ROCR=provenance['pm4_rocr']['path'],DS41_PM4_SITE=site[0],
+        DEBUG_HIP_GRAPH_PM4='1',DEBUG_HIP_GRAPH_PM4_UNQUALIFIED='0',DEBUG_HIP_GRAPH_PM4_SPLIT='1')
+    return dict(enabled=True,evidence=evidence,**libraries,launch_environment=environment,observation_scope=SERVING_MAPPING_SCOPE)
+
+
+def serving_provider(root,plan,values=None):
+    if 'original_serving_provider' not in plan:return None
+    need(plan['schema']==PACKED_SCHEMA,'ORIGINAL_SERVING_PACKED_ONLY')
+    marker=plan['original_serving_provider']
+    need(isinstance(marker,dict) and set(marker)=={'enabled','evidence','bootstrap','HIP_library','HSA_library','launch_environment','observation_scope'}
+         and marker['enabled'] is True,'ORIGINAL_SERVING_PROVIDER_MARKER')
+    if values is None:
+        values={name:json_ref(root,ref) for name,ref in plan['bindings']['completed_capture'].items()}
+        validate_closed(values,plan['bindings']['completed_capture'],packed=True)
+    need(marker==prove_original_serving_provider(marker['evidence'],values,root=root),'ORIGINAL_SERVING_PROVIDER_CONTRACT')
+    need(plan['HIP_library']==marker['HIP_library'],'ORIGINAL_SERVING_EXPLICIT_HIP_BINDING')
+    return marker
+
+
+def serving_exec_environment(root,plan,ambient):
+    marker=serving_provider(root,plan)
+    if marker is None:return None
+    environment=marker['launch_environment']
+    need(all(name not in ambient or ambient[name]==value for name,value in environment.items())
+         and not ambient.get('NIX_PYTHONPATH'),'ORIGINAL_SERVING_AMBIENT_BOOTSTRAP_CONFLICT')
+    result=dict(ambient);result.update(environment);return result
+
+
+def serving_report_expected(marker):
+    return dict(bootstrap=marker['bootstrap'],launch_environment=marker['launch_environment'],
+        mapped_libraries=dict(HIP=[marker['HIP_library']],HSA=[marker['HSA_library']]),observation_scope=SERVING_MAPPING_SCOPE)
+
+
 def verify(root,plan,*,inputs=True):
     if plan.get('schema')==PACKED_SCHEMA:return verify_packed(root,plan,inputs=inputs)
+    need('original_serving_provider' not in plan,'ORIGINAL_SERVING_PACKED_ONLY')
     capture_environment_off()
     root=plain(root)
     need(plan['schema']==SCHEMA and plan['bounds']==BOUNDS,'OWNED_FIXED_BOUNDS')
@@ -297,6 +384,7 @@ def verify_packed(root,plan,*,inputs=True):
     refs=bindings['completed_capture'];expected={'packet','closure','terminal','chunks','bound_manifest','capture_plan','identities','reader_report'}
     need(set(refs)==expected,'COMPLETED_CAPTURE_REFS')
     values={name:json_ref(root,ref) for name,ref in refs.items()};validate_closed(values,refs,packed=True)
+    serving_provider(root,plan,values)
     need(bindings['root_completion_reference']==refs['packet'],'ROOT_PACKET_BINDING_MATCH')
     trained=bindings['trained_parameters'];need(set(trained)=={'records','source_binding'} and len(trained['records'])==20,'ALL_TRAINED_SHARDS_REQUIRED')
     need(trained['source_binding']==replay['parameter_source'],'EXACT_CHECKPOINT_MAPPING_BINDING')
@@ -578,6 +666,11 @@ def validate_packed_output(root,component,plan,*,provider,reader_report):
     for phase in ('memory_startup','memory_final'):
         need(all(type(report[phase][k]) is int and 0<=report[phase][k]<1<<30 for k in ('memory_allocated','memory_reserved','max_memory_allocated','max_memory_reserved')),'ACTUAL_REPLAY_MEMORY')
     fixture=plain(Path(component.__file__).parent.parent)
+    if 'original_serving_provider' in plan:
+        marker=serving_provider(fixture,plan)
+        expected_provider=serving_report_expected(marker)
+        need(report.get('original_serving_provider_before')==report.get('original_serving_provider_after')==expected_provider,
+             'ACTUAL_SERVING_PROVIDER_BEFORE_AFTER')
     refs=plan['bindings']['completed_capture'];capture_plan=json_ref(fixture,refs['capture_plan']);identities=json_ref(fixture,refs['identities'])
     reader=load(fixture/'reader.py','kda_owned_output_reader')
     rows=[]

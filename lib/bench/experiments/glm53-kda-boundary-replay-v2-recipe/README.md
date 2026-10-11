@@ -26,6 +26,19 @@ These results narrow this observed fixed-input case without assigning the model
 difference to recurrence or qualifying numerical equivalence. Original physical padding/cache bookkeeping and model
 dispatch remain outside its scope. No quality or performance promotion follows.
 
+The source follow-up found a reproduction mismatch: the original four-rank
+mapper observed custom PM4 HIP/HSA presence, while this completed replay used
+the wheel HIP provider. Original and replay FP32 state strides agree; a stride
+cause has not been observed. The [reviewed provider-only correction](../../results/glm53-nsr2-kda-original-serving-provider-source-actual-v1.json)
+adds an optional `original_serving_provider` binding to the existing packed
+preparer. Five authenticated proof assets select the pinned bootstrap and
+custom HIP/HSA explicitly. The existing guardian prepares their fixed launch
+environment; the helper requires exclusive library mappings before explicit
+CUDA initialization and after completion. Ten focused CPU controls and
+independent source review passed. Actual custom-provider replay remains pending;
+the completed wheel replay retains its original scope. Grad/inference,
+autocast/TF32 context and loaded gate-parameter bytes remain unobserved.
+
 ## Historical h6 replay
 
 The earlier focused h6 **v2** replay completed in root session 16026 with exit 0;
@@ -199,6 +212,8 @@ there is no result-dependent extension.
 Packed preparation uses `prepare.py --binding PATH --out FRESH_BUNDLE` with
 schema `GLM53_KDA_PACKED_BOUNDARY_REPLAY_ROOT_BINDING_V2`. It independently
 checks the closed capture and assembles the same 53-path private inventory.
+The explicit original-provider option adds five proof assets, making58 paths;
+omission preserves the original inventory and wheel behavior.
 Per-rank snapshots derive from authenticated peer geometry; the observed case
 declares 76 snapshots and 227,180,544 bytes per rank. The packed fetch envelope
 is explicitly 256 MiB per rank through the parent, outer validator and analyzer.

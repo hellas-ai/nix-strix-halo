@@ -126,8 +126,15 @@ has16/16 bit-exact isolated whole797/carried256+541 controls and152/152 matching
 repeat snapshot pairs. Captured convolution/history reproduce exactly; all24
 core comparisons and44/48 final-state comparisons retain losses. The fixed-input
 isolated split does not reproduce the original model difference in this case.
-Upstream projection differences, original physical layout and incomplete core
-reproduction keep causal attribution unassigned and model numerical FAIL unchanged.
+Upstream projection differences and incomplete core reproduction keep causal
+attribution unassigned and model numerical FAIL unchanged. Source follow-up
+found custom PM4 HIP/HSA presence in original serving versus wheel HIP in the
+completed replay, while observed FP32 state strides agree. The
+[reviewed provider-only correction](../lib/bench/results/glm53-nsr2-kda-original-serving-provider-source-actual-v1.json)
+extends the same preparer/guardian/helper and requires explicit custom library
+readbacks; its focused CPU and independent source review passed. Actual native
+replay under those libraries remains pending. Original mapping exclusivity,
+Torch execution context and loaded gate-parameter bytes remain unobserved.
 No quality or performance qualification follows.
 The [completed source/preparation receipt](../lib/bench/results/glm53-nsr2-kda-packed-replay-source-preparation-actual-v1.json)
 binds final implementation bytes and all 53 private files without a production
