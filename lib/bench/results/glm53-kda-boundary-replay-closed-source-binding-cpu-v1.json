@@ -1,0 +1,92 @@
+{
+  "HIP_expected": {
+    "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/_rocm_sdk_core/lib/libamdhip64.so.7",
+    "sha256": "1a8bcd00d05cce36bebcf4acf30289f36f6562ec532e9c618c42e9bd2d90ed05"
+  },
+  "actual_loaded_provider": "UNOBSERVED_UNTIL_ROOT_NATIVE_RUN",
+  "arithmetic_source_sha256": {
+    "kernels/ops/attention/fla/chunk_delta_h.py": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+    "kernels/ops/attention/fla/chunk_intra.py": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+    "kernels/ops/attention/fla/chunk_o.py": "e567b8ea9e78e818ad6b86a8a2d5a002269abd1062150e478af1f1bdc5f60a8b",
+    "kernels/ops/attention/fla/cumsum.py": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45",
+    "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505",
+    "kernels/ops/attention/fla/index.py": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e",
+    "kernels/ops/attention/fla/kda.py": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+    "kernels/ops/attention/fla/l2norm.py": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6",
+    "kernels/ops/attention/fla/op.py": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0",
+    "kernels/ops/attention/fla/utils.py": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8",
+    "kernels/ops/mamba/causal_conv1d_triton.py": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+    "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+  },
+  "capture_plan": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-plan.json",
+    "sha256": "3edeb937371752d10cdc922255c0ca7639edb89cda9693b6d26c65cafde373b1"
+  },
+  "checkpoint_selected_bytes": [
+    57408,
+    57408,
+    57408,
+    57408
+  ],
+  "complete_reader_matches_original": true,
+  "execution_runtime": "/nix/store/9ffm10babqis2nc1kiazn7yql7126jvr-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20",
+  "independent_closure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/independent-closure.json",
+    "sha256": "ba4e65687ee9c17954da21351a3b91243c92f0f661f2a1d0b0aa46061befd943"
+  },
+  "no_Torch_Triton_import": true,
+  "no_lease_or_network_or_native": true,
+  "no_library_load": true,
+  "no_private_bundle_prepared": true,
+  "provider_expected": {
+    "architecture": "gfx1151",
+    "modules": {
+      "torch": {
+        "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/__init__.py",
+        "sha256": "cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1"
+      },
+      "triton": {
+        "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/__init__.py",
+        "sha256": "74a6cf22b4c837d5d9bbdb5a42e11c6a6af847a4095810f5a58df7f2b3b1e06a"
+      }
+    },
+    "python": {
+      "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+      "sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+    },
+    "schema": "GLM53_MOE_NATIVE_ENVIRONMENT_V1"
+  },
+  "python_shebang_exact": true,
+  "reference_scope": "Stdlib PathFinder on declared Nix site list; no pth execution and no executing-process resolution attestation",
+  "required_lifecycle_joins": 104,
+  "root_receipt": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-kda-cache-boundary-capture-actual-v1.json",
+    "sha256": "ff77528b76c3c35fa0f08c5aa1edb4b08ed1b78fa7faae043e5340a87f82a939"
+  },
+  "schema": "GLM53_KDA_REPLAY_CLOSED_SOURCE_BINDING_CPU_V1",
+  "site_pathfinder_source_resolution": {
+    "sglang": "/nix/store/9ffm10babqis2nc1kiazn7yql7126jvr-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20/lib/python3.13/site-packages/sglang/__init__.py",
+    "torch": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/__init__.py",
+    "triton": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/triton/__init__.py"
+  },
+  "source_binding_sha256": "f55269c3353f761f527615143eb1c38485be955b9b12b82abfdde3e3dc7e792a",
+  "status": "PASS_CLOSED_INPUT_SOURCE_READINESS_ONLY",
+  "wrappers": [
+    {
+      "path": "/nix/store/9ffm10babqis2nc1kiazn7yql7126jvr-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20/bin/sglang-python",
+      "sha256": "a77e5c94cdd64ec7c8b3fd25c39be1c11224178f4576a9d0a9b7f08c27ff5b1f"
+    },
+    {
+      "path": "/nix/store/9ffm10babqis2nc1kiazn7yql7126jvr-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20/bin/.sglang-python-wrapped_",
+      "sha256": "9a17a538707d46cabb56f7302d887315f0c81166f677d05ee92e3a6b10548571"
+    },
+    {
+      "path": "/nix/store/9ffm10babqis2nc1kiazn7yql7126jvr-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20/bin/.sglang-python-wrapped",
+      "sha256": "87e40710cbfa012b5458ae8f9ee1eb0eb03bee6311dad74ed98da238e378aed3"
+    },
+    {
+      "path": "/nix/store/9ffm10babqis2nc1kiazn7yql7126jvr-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20/bin/..sglang-python-wrapped-wrapped",
+      "sha256": "937bc9988d6ef74d88fd348bb80f99987f2f633968a08caab7603d8a5433ea6e"
+    }
+  ]
+}

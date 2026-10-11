@@ -1,0 +1,33 @@
+{
+  "GPU_duration_600s_feasibility": "UNMEASURED; same absolute deadline across four shards; partial evidence retained on failure",
+  "HIP_library": null,
+  "bindings": {
+    "completed_capture": null,
+    "native_provider": null,
+    "root_completion_reference": null,
+    "runtime": null,
+    "trained_parameters": null
+  },
+  "bounds": {
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "max_allocated_bytes_exclusive": 1073741824,
+    "max_reserved_bytes_exclusive": 1073741824,
+    "parent_seconds": 660
+  },
+  "causal_attribution": "UNASSIGNED",
+  "files": {},
+  "model_quality": "UNASSESSED",
+  "output": {
+    "ranks": 4,
+    "raw_bytes_per_rank": 137822208,
+    "raw_bytes_total": 551288832,
+    "report_max_bytes_per_rank": 33554432,
+    "snapshots_per_rank": 92
+  },
+  "remote_helper_sha256": null,
+  "runtime": null,
+  "schema": "GLM53_KDA_BOUNDARY_REPLAY_OWNED_PLAN_V1",
+  "status": "SOURCE_ONLY_UNBOUND",
+  "timing": "NOT_COLLECTED"
+}

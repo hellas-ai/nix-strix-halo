@@ -1,0 +1,84 @@
+{
+  "CPU_tests": {
+    "actual_exit": 0,
+    "command": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13 -B lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/test-adapter.py",
+    "elapsed_seconds": 2.126,
+    "groups": 6,
+    "terminal_chunk": "f2dfbc",
+    "tool_session": 33050
+  },
+  "Progress_class_AST_exact": true,
+  "actual_closed_source_readiness": {
+    "actual_exit": 0,
+    "path": "lib/bench/results/glm53-kda-boundary-replay-closed-source-binding-cpu-v1.json",
+    "scope": "ready/validate_closed/source/checkpoint/declared PathFinder checks, not output validator or executing provider attestation",
+    "sha256": "eece20b9c06c28815dd47061def13447bb2523184ed4ad14e4d70ff9b6e2edd7",
+    "terminal_chunk": "3de937",
+    "tool_session": 83667
+  },
+  "actual_loaded_provider": "UNOBSERVED",
+  "all_guardian_functions_exact": true,
+  "base_source_files": {
+    "parent-arm.py": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/kda-recompute-fixture-v1/parent-arm.py",
+      "sha256": "cab3c4333954b6e476d7520006ecf81545bebd1ebc8a54ff310e065c97cdbe02"
+    },
+    "remote-guardian.py": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/kda-recompute-fixture-v1/remote-guardian.py",
+      "sha256": "9f9a00fc7abf33b195e5bde4cc91ae9e8ae5aa66889478ab7a2d1aefbee76d58"
+    },
+    "trained-base.py": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/kda-recompute-fixture-v1/trained-base.py",
+      "sha256": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89"
+    }
+  },
+  "bounds": {
+    "evidence_fetch_seconds": 180,
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "parent_SSH_seconds": 660
+  },
+  "causal_attribution": "UNASSIGNED",
+  "inherited_parent_functions_exact": [
+    "BoundedLog",
+    "BoundedWriter",
+    "atom",
+    "chat42",
+    "idle",
+    "local_ownership",
+    "lock_attested",
+    "run",
+    "run_owned",
+    "sha",
+    "snapshot",
+    "wait_idle"
+  ],
+  "model_quality": "UNASSESSED",
+  "native_source_parameters_per_rank_bytes": 57408,
+  "no_GPU_or_native_load": true,
+  "no_bundle_prepared": true,
+  "no_lease_or_network_or_service_actions": true,
+  "parent_changes": "Unbound declarations/pre-native closed-input gate, bounded saved-file fetch, complete raw validation and diagnostic wording only",
+  "raw_all_four_bytes": 551288832,
+  "raw_all_four_snapshot_count": 368,
+  "raw_per_rank_bytes": 137822208,
+  "schema": "GLM53_KDA_BOUNDARY_REPLAY_OWNED_SOURCE_CPU_V1",
+  "shared_600s_native_feasibility": "UNMEASURED; fail without deadline extension, preserving completed/partial data",
+  "source_files": {
+    "README.md": "57a4a77cf16cdfecd0207e61e4793ca6aa02d5f23c4a976037091fde6fb47897",
+    "binding-closed-capture.json": "dedb1875aa0037da0fa4ab0626e2bd8473b79c30c81761cd9d8676eefffcb95d",
+    "binding-source-proposal.json": "f55269c3353f761f527615143eb1c38485be955b9b12b82abfdde3e3dc7e792a",
+    "binding-unbound.json": "9538ad103f8abbac2dfafa599429e347a0e69ca8e869e327362656315391d855",
+    "fetch.py": "427f025fc4405c3196664a5f4e3990581bdbfa11fc78ab24812906c9a5e08300",
+    "owned.py": "579d98b25e519e1933a07a5b31db6f315f0122d16ae61d97dd5fb754b966fb26",
+    "parent-template.py": "201a23f465fdf655bdb037caf0c147750b2b65dc56d4c395d19e155e8cd30f60",
+    "plan-unbound.json": "79bfc0d996fe00da66fe6ba8462cf221a3add85ac5c111346c41cb7ff96b49b8",
+    "prepare.py": "706b8e39c57b2c2f599855f37d0946cbdcd97824161799ba30a96eb831cbebe3",
+    "progress.py": "3f6c750c633cbf08e9ca7934f606f5201c3cc6ad779fbdb50b60954a510152ff",
+    "remote-guardian.py": "112ad68a07fb2b89f7d20087aaffe4be64d4261c1ae0d358078f700e69c11e37",
+    "remote-helper.py": "cc726fd7351627760bc1c058040d9077cfcf78ef00c561e7586e79a5ba991412",
+    "test-adapter.py": "4edab37a4db05ed4a08067aabb6aad70b2dd6aedcbd4ee9c1487f4d74751b737"
+  },
+  "status": "SOURCE_CPU_ONLY_NATIVE_UNBOUND",
+  "timing": "NOT_COLLECTED"
+}
