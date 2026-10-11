@@ -228,3 +228,17 @@ changed through the expected restart. There are207 pinned evidence files.
 The numerical assessment remains `FAIL_BOUNDED_CHOSEN_ID_CHECK`; D2H capture
 perturbs execution, so no timing, quality, candidate promotion or hardware
 roofline conclusion follows from successful collection.
+
+The first controlled replay attempt, actual root session72414, exited1 before
+any recurrence comparison. Its first rank0 whole253 convolution completed:
+all1,554,432 BF16 output elements match the captured output exactly, and
+all18,432 final history elements match the final three raw input rows.
+The following token-by-token update failed the installed frontend validation
+because the harness omitted `intermediate_state_indices`. The corrected call
+supplies the existing selected-slot index; two focused installed-API CPU groups
+pass with intermediate-window, speculative and tree modes still disabled.
+The [failed actual receipt](../lib/bench/results/glm53-kda-boundary-replay-actual-v1.json)
+preserves the two raw snapshots and original terminal, with independently
+verified unchanged production identities, exact42/stop, seven idle zeros,
+owned cleanup and retained EX closure. Other ranks, updates and recurrence
+remain uncollected in this attempt; the full saved analyzer refuses it.
