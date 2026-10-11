@@ -1,0 +1,1197 @@
+{
+  "claims": {
+    "bridge_qualified": false,
+    "candidate_model_quality": false,
+    "live_admission_branch_attested": false,
+    "performance": false,
+    "physical_roofline": false,
+    "sampled_law_pass": false
+  },
+  "cleanup_bijection": {
+    "inner": 15,
+    "outer": 8
+  },
+  "completed_actual_root_terminal": {
+    "exit_code": 1,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-root-terminal-v2.json",
+    "session": 86743,
+    "sha256": "eb0ac816fb1951a7a79ea6d493d987987c908ce140839eafcb1f21d48908d7d7"
+  },
+  "existing_assessment_diagnostic_only": {
+    "candidate_quality_tested": false,
+    "input_sha256": {
+      "plain/A/full.json": "bdd4767a98fc9218aa053cf6e5aa8c23d6d7c5ce86d32ce20eefbb669f021828",
+      "plain/A/scores.json": "0f4724fed7625a6f41f435fbf3c6763849c3bb11e9ae969473df2ae4dd9b34cc",
+      "plain/B/full.json": "f94b4bc35d245f9cf30f6647b6bcdb843ad23f76cd8e709cf322380a1406ecb0",
+      "plain/B/scores.json": "ccd97583391f64d7037deab8b6e82287c9e1a58dc69ed69f115ce81e9b430452",
+      "plain/NORMAL/full.json": "3eedfbfcfa2a839d4a969539568d7abb336df25917f4d9bed92bf01ece088092",
+      "plain/NORMAL/scores.json": "f00808877f7d9ee393949ab3d48827d4abc9d0ed33bd33db5d1919567f57a90e"
+    },
+    "limitations": [
+      "Numerical comparison only on the newly sealed 320/24 ordinary traces and their exact prefixes.",
+      "Normal graph C4 coverage is unassessed: nsr2 has no0038 timing hook.",
+      "Full-vector TV/support diagnostics do not certify a sampled law.",
+      "External activity is allowed; unchanged sources/settings/identities/boots and restoration are required.",
+      "The reference flag is1 throughout; flag-off and old-package numerical equivalence remain unassessed.",
+      "No NEXTN, performance, general hook neutrality or tensor immutability claim."
+    ],
+    "normal_every_position_c4_assessed": false,
+    "normal_unforced_hook_preservation_assessed": false,
+    "numerical_bridge": {
+      "full": {
+        "comparisons": {
+          "A": {
+            "NORMAL_minus_forced": {
+              "full_points": [
+                {
+                  "committed_id": 1184,
+                  "label": "c1-greedy-code",
+                  "max_abs_logprob_delta": 0.0,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.04467450596182909,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "plain_top1": 1184,
+                  "plain_top1_logprob_margin": 6.249999857507646,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 0.0,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.0,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 1,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.04467450596182909,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 1184
+                },
+                {
+                  "committed_id": 3270,
+                  "label": "c1-greedy-code",
+                  "max_abs_logprob_delta": 0.0,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.005442364360264795,
+                    "cutoff_tie": false,
+                    "support": 4
+                  },
+                  "plain_top1": 3270,
+                  "plain_top1_logprob_margin": 3.1250000298023224,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 0.0,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.0,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 4,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 4,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.005442364360264795,
+                    "cutoff_tie": false,
+                    "support": 4
+                  },
+                  "trace_top1": 3270
+                },
+                {
+                  "committed_id": 1184,
+                  "label": "c1-sampled-code",
+                  "max_abs_logprob_delta": 1.9073486328125e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.04467450596182909,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "plain_top1": 1184,
+                  "plain_top1_logprob_margin": 6.249999857507646,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 1.2144218871383848e-16,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 3.7933873244374173e-10,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 1,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.044674506226757615,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 1184
+                },
+                {
+                  "committed_id": 3270,
+                  "label": "c1-sampled-code",
+                  "max_abs_logprob_delta": 3.814697265625e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.005442364360264795,
+                    "cutoff_tie": false,
+                    "support": 4
+                  },
+                  "plain_top1": 3270,
+                  "plain_top1_logprob_margin": 3.1250000298023224,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 5.797372116498676e-15,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 2.7611151616081113e-08,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 4,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 4,
+                  "top_p_tv": 1.3542746597761113e-08,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.005442379755183024,
+                    "cutoff_tie": false,
+                    "support": 4
+                  },
+                  "trace_top1": 3270
+                },
+                {
+                  "committed_id": 1184,
+                  "label": "c4-sampled-0",
+                  "max_abs_logprob_delta": 1.9073486328125e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.04467450596182909,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "plain_top1": 1184,
+                  "plain_top1_logprob_margin": 6.249999857507646,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 1.2144218871383848e-16,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 3.7933873244374173e-10,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 1,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.044674506226757615,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 1184
+                },
+                {
+                  "committed_id": 10765,
+                  "label": "c4-sampled-0",
+                  "max_abs_logprob_delta": 3.814697265625e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.003060828175759589,
+                    "cutoff_tie": false,
+                    "support": 5
+                  },
+                  "plain_top1": 3270,
+                  "plain_top1_logprob_margin": 2.875000074505806,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 4.895792414590865e-15,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 2.230949325913487e-08,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 5,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 5,
+                  "top_p_tv": 1.9115598704627645e-08,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.003060828087936951,
+                    "cutoff_tie": false,
+                    "support": 5
+                  },
+                  "trace_top1": 3270
+                },
+                {
+                  "committed_id": 1184,
+                  "label": "c4-sampled-1",
+                  "max_abs_logprob_delta": 2.4613780975341797,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.04926730605063334,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "plain_top1": 1184,
+                  "plain_top1_logprob_margin": 7.62499979196582,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 0.00013011114008163697,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.0004427227275156555,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 1,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.0488290448768216,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 1184
+                },
+                {
+                  "committed_id": 4226,
+                  "label": "c4-sampled-1",
+                  "max_abs_logprob_delta": 3.2641468048095703,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.004903856029104148,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "plain_top1": 4226,
+                  "plain_top1_logprob_margin": 0.8749999403953552,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 0.02517098090230909,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.06733640298362584,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 2,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 2,
+                  "top_p_tv": 0.049129965893695546,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.03195591651147389,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "trace_top1": 4226
+                },
+                {
+                  "committed_id": 2,
+                  "label": "c4-sampled-2",
+                  "max_abs_logprob_delta": 1.7157020568847656,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.03335668315546203,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "plain_top1": 2,
+                  "plain_top1_logprob_margin": 2.4999999925494194,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 0.01650948067684395,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.040449519059285274,
+                  "top_p_support_equal": false,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 0.5,
+                  "top_p_support_union": 2,
+                  "top_p_tv": 0.07585818054355695,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.007003137719639119,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 2
+                },
+                {
+                  "committed_id": 28952,
+                  "label": "c4-sampled-2",
+                  "max_abs_logprob_delta": 1.3717079162597656,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.014442583370007478,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "plain_top1": 65228,
+                  "plain_top1_logprob_margin": 2.2500000298023224,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 0.006127443259159421,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.030994610895129227,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 2,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 2,
+                  "top_p_tv": 0.027802776820013725,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.01857166316209713,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "trace_top1": 65228
+                },
+                {
+                  "committed_id": 17045,
+                  "label": "c4-sampled-3",
+                  "max_abs_logprob_delta": 3.814697265625e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.049342892153320106,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "plain_top1": 6801,
+                  "plain_top1_logprob_margin": 0.25,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 7.90870668138207e-16,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 1.5017511103989344e-08,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 2,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 2,
+                  "top_p_tv": 1.4670734571620159e-08,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.04934289278701509,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "trace_top1": 6801
+                },
+                {
+                  "committed_id": 10334,
+                  "label": "c4-sampled-3",
+                  "max_abs_logprob_delta": 3.814697265625e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.00875045116429285,
+                    "cutoff_tie": false,
+                    "support": 3
+                  },
+                  "plain_top1": 2884,
+                  "plain_top1_logprob_margin": 0.7499999701976776,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 8.875920144930303e-16,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 8.824581029359519e-09,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 3,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 3,
+                  "top_p_tv": 3.354157843832306e-09,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.008750456858457989,
+                    "cutoff_tie": false,
+                    "support": 3
+                  },
+                  "trace_top1": 2884
+                }
+              ],
+              "max_abs_delta": 0.35329121351242065,
+              "mean_nll_delta": -0.008369392747732086,
+              "outputs_after_prefill": 18,
+              "prefill_max_abs_delta": 0.19008290767669678,
+              "rms_delta": 0.11823975848286893
+            },
+            "status": "FAIL_NORMAL_FORCED_BRIDGE"
+          },
+          "B": {
+            "NORMAL_minus_forced": {
+              "full_points": [
+                {
+                  "committed_id": 1184,
+                  "label": "c1-greedy-code",
+                  "max_abs_logprob_delta": 0.0,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.04467450596182909,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "plain_top1": 1184,
+                  "plain_top1_logprob_margin": 6.249999857507646,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 0.0,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.0,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 1,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.04467450596182909,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 1184
+                },
+                {
+                  "committed_id": 3270,
+                  "label": "c1-greedy-code",
+                  "max_abs_logprob_delta": 0.0,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.005442364360264795,
+                    "cutoff_tie": false,
+                    "support": 4
+                  },
+                  "plain_top1": 3270,
+                  "plain_top1_logprob_margin": 3.1250000298023224,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 0.0,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.0,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 4,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 4,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.005442364360264795,
+                    "cutoff_tie": false,
+                    "support": 4
+                  },
+                  "trace_top1": 3270
+                },
+                {
+                  "committed_id": 1184,
+                  "label": "c1-sampled-code",
+                  "max_abs_logprob_delta": 1.9073486328125e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.04467450596182909,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "plain_top1": 1184,
+                  "plain_top1_logprob_margin": 6.249999857507646,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 1.2144218871383848e-16,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 3.7933873244374173e-10,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 1,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.044674506226757615,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 1184
+                },
+                {
+                  "committed_id": 3270,
+                  "label": "c1-sampled-code",
+                  "max_abs_logprob_delta": 3.814697265625e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.005442364360264795,
+                    "cutoff_tie": false,
+                    "support": 4
+                  },
+                  "plain_top1": 3270,
+                  "plain_top1_logprob_margin": 3.1250000298023224,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 5.797372116498676e-15,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 2.7611151616081113e-08,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 4,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 4,
+                  "top_p_tv": 1.3542746597761113e-08,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.005442379755183024,
+                    "cutoff_tie": false,
+                    "support": 4
+                  },
+                  "trace_top1": 3270
+                },
+                {
+                  "committed_id": 1184,
+                  "label": "c4-sampled-0",
+                  "max_abs_logprob_delta": 1.9073486328125e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.04467450596182909,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "plain_top1": 1184,
+                  "plain_top1_logprob_margin": 6.249999857507646,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 1.2144218871383848e-16,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 3.7933873244374173e-10,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 1,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.044674506226757615,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 1184
+                },
+                {
+                  "committed_id": 10765,
+                  "label": "c4-sampled-0",
+                  "max_abs_logprob_delta": 3.814697265625e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.003060828175759589,
+                    "cutoff_tie": false,
+                    "support": 5
+                  },
+                  "plain_top1": 3270,
+                  "plain_top1_logprob_margin": 2.875000074505806,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 4.895792414590865e-15,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 2.230949325913487e-08,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 5,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 5,
+                  "top_p_tv": 1.9115598704627645e-08,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.003060828087936951,
+                    "cutoff_tie": false,
+                    "support": 5
+                  },
+                  "trace_top1": 3270
+                },
+                {
+                  "committed_id": 1184,
+                  "label": "c4-sampled-1",
+                  "max_abs_logprob_delta": 2.4613780975341797,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.04926730605063334,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "plain_top1": 1184,
+                  "plain_top1_logprob_margin": 7.62499979196582,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 0.00013011114008163697,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.0004427227275156555,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 1,
+                  "top_p_tv": 0.0,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.0488290448768216,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 1184
+                },
+                {
+                  "committed_id": 4226,
+                  "label": "c4-sampled-1",
+                  "max_abs_logprob_delta": 3.2641468048095703,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.004903856029104148,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "plain_top1": 4226,
+                  "plain_top1_logprob_margin": 0.8749999403953552,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 0.02517098090230909,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.06733640298362584,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 2,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 2,
+                  "top_p_tv": 0.049129965893695546,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.03195591651147389,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "trace_top1": 4226
+                },
+                {
+                  "committed_id": 2,
+                  "label": "c4-sampled-2",
+                  "max_abs_logprob_delta": 1.7157020568847656,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.03335668315546203,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "plain_top1": 2,
+                  "plain_top1_logprob_margin": 2.4999999925494194,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 0.01650948067684395,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.040449519059285274,
+                  "top_p_support_equal": false,
+                  "top_p_support_intersection": 1,
+                  "top_p_support_jaccard": 0.5,
+                  "top_p_support_union": 2,
+                  "top_p_tv": 0.07585818054355695,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.007003137719639119,
+                    "cutoff_tie": false,
+                    "support": 1
+                  },
+                  "trace_top1": 2
+                },
+                {
+                  "committed_id": 28952,
+                  "label": "c4-sampled-2",
+                  "max_abs_logprob_delta": 1.3717079162597656,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.014442583370007478,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "plain_top1": 65228,
+                  "plain_top1_logprob_margin": 2.2500000298023224,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 0.006127443259159421,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 0.030994610895129227,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 2,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 2,
+                  "top_p_tv": 0.027802776820013725,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.01857166316209713,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "trace_top1": 65228
+                },
+                {
+                  "committed_id": 17045,
+                  "label": "c4-sampled-3",
+                  "max_abs_logprob_delta": 3.814697265625e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.049342892153320106,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "plain_top1": 6801,
+                  "plain_top1_logprob_margin": 0.25,
+                  "position": 1,
+                  "raw_kl_plain_to_trace": 7.90870668138207e-16,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 1.5017511103989344e-08,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 2,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 2,
+                  "top_p_tv": 1.4670734571620159e-08,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.04934289278701509,
+                    "cutoff_tie": false,
+                    "support": 2
+                  },
+                  "trace_top1": 6801
+                },
+                {
+                  "committed_id": 10334,
+                  "label": "c4-sampled-3",
+                  "max_abs_logprob_delta": 3.814697265625e-06,
+                  "plain_boundary": {
+                    "cutoff_margin": 0.00875045116429285,
+                    "cutoff_tie": false,
+                    "support": 3
+                  },
+                  "plain_top1": 2884,
+                  "plain_top1_logprob_margin": 0.7499999701976776,
+                  "position": 3,
+                  "raw_kl_plain_to_trace": 8.875920144930303e-16,
+                  "raw_kl_underflow": false,
+                  "raw_tv": 8.824581029359519e-09,
+                  "top_p_support_equal": true,
+                  "top_p_support_intersection": 3,
+                  "top_p_support_jaccard": 1.0,
+                  "top_p_support_union": 3,
+                  "top_p_tv": 3.354157843832306e-09,
+                  "trace_boundary": {
+                    "cutoff_margin": 0.008750456858457989,
+                    "cutoff_tie": false,
+                    "support": 3
+                  },
+                  "trace_top1": 2884
+                }
+              ],
+              "max_abs_delta": 0.35329121351242065,
+              "mean_nll_delta": -0.008369392747732086,
+              "outputs_after_prefill": 18,
+              "prefill_max_abs_delta": 0.19008290767669678,
+              "rms_delta": 0.11823975848286893
+            },
+            "status": "FAIL_NORMAL_FORCED_BRIDGE"
+          }
+        },
+        "new_A_B_within_existing_limits": true,
+        "new_A_minus_B_diagnostic": {
+          "full_points": [
+            {
+              "committed_id": 1184,
+              "label": "c1-greedy-code",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.04467450596182909,
+                "cutoff_tie": false,
+                "support": 1
+              },
+              "plain_top1": 1184,
+              "plain_top1_logprob_margin": 6.249999857507646,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 1,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 1,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.04467450596182909,
+                "cutoff_tie": false,
+                "support": 1
+              },
+              "trace_top1": 1184
+            },
+            {
+              "committed_id": 3270,
+              "label": "c1-greedy-code",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.005442364360264795,
+                "cutoff_tie": false,
+                "support": 4
+              },
+              "plain_top1": 3270,
+              "plain_top1_logprob_margin": 3.1250000298023224,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 4,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 4,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.005442364360264795,
+                "cutoff_tie": false,
+                "support": 4
+              },
+              "trace_top1": 3270
+            },
+            {
+              "committed_id": 1184,
+              "label": "c1-sampled-code",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.04467450596182909,
+                "cutoff_tie": false,
+                "support": 1
+              },
+              "plain_top1": 1184,
+              "plain_top1_logprob_margin": 6.249999857507646,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 1,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 1,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.04467450596182909,
+                "cutoff_tie": false,
+                "support": 1
+              },
+              "trace_top1": 1184
+            },
+            {
+              "committed_id": 3270,
+              "label": "c1-sampled-code",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.005442364360264795,
+                "cutoff_tie": false,
+                "support": 4
+              },
+              "plain_top1": 3270,
+              "plain_top1_logprob_margin": 3.1250000298023224,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 4,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 4,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.005442364360264795,
+                "cutoff_tie": false,
+                "support": 4
+              },
+              "trace_top1": 3270
+            },
+            {
+              "committed_id": 1184,
+              "label": "c4-sampled-0",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.04467450596182909,
+                "cutoff_tie": false,
+                "support": 1
+              },
+              "plain_top1": 1184,
+              "plain_top1_logprob_margin": 6.249999857507646,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 1,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 1,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.04467450596182909,
+                "cutoff_tie": false,
+                "support": 1
+              },
+              "trace_top1": 1184
+            },
+            {
+              "committed_id": 10765,
+              "label": "c4-sampled-0",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.003060828175759589,
+                "cutoff_tie": false,
+                "support": 5
+              },
+              "plain_top1": 3270,
+              "plain_top1_logprob_margin": 2.875000074505806,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 5,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 5,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.003060828175759589,
+                "cutoff_tie": false,
+                "support": 5
+              },
+              "trace_top1": 3270
+            },
+            {
+              "committed_id": 1184,
+              "label": "c4-sampled-1",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.04926730605063334,
+                "cutoff_tie": false,
+                "support": 1
+              },
+              "plain_top1": 1184,
+              "plain_top1_logprob_margin": 7.62499979196582,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 1,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 1,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.04926730605063334,
+                "cutoff_tie": false,
+                "support": 1
+              },
+              "trace_top1": 1184
+            },
+            {
+              "committed_id": 4226,
+              "label": "c4-sampled-1",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.004903856029104148,
+                "cutoff_tie": false,
+                "support": 2
+              },
+              "plain_top1": 4226,
+              "plain_top1_logprob_margin": 0.8749999403953552,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 2,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 2,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.004903856029104148,
+                "cutoff_tie": false,
+                "support": 2
+              },
+              "trace_top1": 4226
+            },
+            {
+              "committed_id": 2,
+              "label": "c4-sampled-2",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.03335668315546203,
+                "cutoff_tie": false,
+                "support": 2
+              },
+              "plain_top1": 2,
+              "plain_top1_logprob_margin": 2.4999999925494194,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 2,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 2,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.03335668315546203,
+                "cutoff_tie": false,
+                "support": 2
+              },
+              "trace_top1": 2
+            },
+            {
+              "committed_id": 28952,
+              "label": "c4-sampled-2",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.014442583370007478,
+                "cutoff_tie": false,
+                "support": 2
+              },
+              "plain_top1": 65228,
+              "plain_top1_logprob_margin": 2.2500000298023224,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 2,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 2,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.014442583370007478,
+                "cutoff_tie": false,
+                "support": 2
+              },
+              "trace_top1": 65228
+            },
+            {
+              "committed_id": 17045,
+              "label": "c4-sampled-3",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.049342892153320106,
+                "cutoff_tie": false,
+                "support": 2
+              },
+              "plain_top1": 6801,
+              "plain_top1_logprob_margin": 0.25,
+              "position": 1,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 2,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 2,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.049342892153320106,
+                "cutoff_tie": false,
+                "support": 2
+              },
+              "trace_top1": 6801
+            },
+            {
+              "committed_id": 10334,
+              "label": "c4-sampled-3",
+              "max_abs_logprob_delta": 0.0,
+              "plain_boundary": {
+                "cutoff_margin": 0.00875045116429285,
+                "cutoff_tie": false,
+                "support": 3
+              },
+              "plain_top1": 2884,
+              "plain_top1_logprob_margin": 0.7499999701976776,
+              "position": 3,
+              "raw_kl_plain_to_trace": 0.0,
+              "raw_kl_underflow": false,
+              "raw_tv": 0.0,
+              "top_p_support_equal": true,
+              "top_p_support_intersection": 3,
+              "top_p_support_jaccard": 1.0,
+              "top_p_support_union": 3,
+              "top_p_tv": 0.0,
+              "trace_boundary": {
+                "cutoff_margin": 0.00875045116429285,
+                "cutoff_tie": false,
+                "support": 3
+              },
+              "trace_top1": 2884
+            }
+          ],
+          "max_abs_delta": 0.0,
+          "mean_nll_delta": -0.0,
+          "outputs_after_prefill": 18,
+          "prefill_max_abs_delta": 0.0,
+          "rms_delta": 0.0
+        },
+        "unchanged_calibrated_limits": {
+          "abs_mean_nll": 0.0005,
+          "absolute_cap": 0.02,
+          "max_abs_logprob": 0.002,
+          "mean_cap": 0.005
+        }
+      },
+      "scores": {
+        "comparisons": {
+          "A": {
+            "NORMAL_minus_forced": {
+              "full_points": [],
+              "max_abs_delta": 0.6711336225271225,
+              "mean_nll_delta": -0.001708869423783936,
+              "outputs_after_prefill": 310,
+              "prefill_max_abs_delta": 0.28019583225250244,
+              "rms_delta": 0.07168539526347976
+            },
+            "status": "FAIL_NORMAL_FORCED_BRIDGE"
+          },
+          "B": {
+            "NORMAL_minus_forced": {
+              "full_points": [],
+              "max_abs_delta": 7.748603820800781e-07,
+              "mean_nll_delta": -2.0539956557102767e-08,
+              "outputs_after_prefill": 310,
+              "prefill_max_abs_delta": 4.76837158203125e-07,
+              "rms_delta": 1.2061598608125868e-07
+            },
+            "status": "PASS_NORMAL_FORCED_BRIDGE"
+          }
+        },
+        "new_A_B_within_existing_limits": false,
+        "new_A_minus_B_diagnostic": {
+          "full_points": [],
+          "max_abs_delta": 0.6711336225271225,
+          "mean_nll_delta": 0.0017088488838273787,
+          "outputs_after_prefill": 310,
+          "prefill_max_abs_delta": 0.28019583225250244,
+          "rms_delta": 0.0716853952633783
+        },
+        "unchanged_calibrated_limits": {
+          "abs_mean_nll": 0.0005,
+          "absolute_cap": 0.02,
+          "max_abs_logprob": 0.002,
+          "mean_cap": 0.005
+        }
+      }
+    },
+    "old_package_equivalence_assessed": false,
+    "reference_flag_off_equivalence_assessed": false,
+    "same_hook_enabled_normal_forced_bridge_assessed": true,
+    "sampling_distribution_tested": false,
+    "status": "FAIL_NORMAL_FORCED_BRIDGE",
+    "thresholds_widened": false
+  },
+  "existing_coverage_validator_failure_reproduced": {
+    "reason": "Actual batch4 DECODE missing from a pass/C4 score group",
+    "type": "RuntimeError"
+  },
+  "frozen_manifest_files_verified": 63,
+  "limitations": [
+    "Numerical assessment is diagnostic only: required liveC4 coverage failed before original numerical stage.",
+    "Existing validators and unchanged limits were reused; no post-hoc threshold/position relaxation.",
+    "Actual scheduling trace has all688 exact forced positions per rank but no realC4 in any required A/B score group.",
+    "The existing source regression supports stale admission as a source-consistent mechanism; the live full-flag origin was not traced."
+  ],
+  "numeric_summary": {
+    "full": {
+      "A-B": {
+        "full_vector_max_raw_TV": 0.0,
+        "full_vector_max_top_p_TV": 0.0,
+        "max_abs_delta": 0.0,
+        "mean_nll_delta": -0.0,
+        "outputs_after_prefill": 18,
+        "prefill_max_abs_delta": 0.0,
+        "rms_delta": 0.0
+      },
+      "NORMAL-A": {
+        "full_vector_max_raw_TV": 0.06733640298362584,
+        "full_vector_max_top_p_TV": 0.07585818054355695,
+        "max_abs_delta": 0.35329121351242065,
+        "mean_nll_delta": -0.008369392747732086,
+        "outputs_after_prefill": 18,
+        "prefill_max_abs_delta": 0.19008290767669678,
+        "rms_delta": 0.11823975848286893
+      },
+      "NORMAL-B": {
+        "full_vector_max_raw_TV": 0.06733640298362584,
+        "full_vector_max_top_p_TV": 0.07585818054355695,
+        "max_abs_delta": 0.35329121351242065,
+        "mean_nll_delta": -0.008369392747732086,
+        "outputs_after_prefill": 18,
+        "prefill_max_abs_delta": 0.19008290767669678,
+        "rms_delta": 0.11823975848286893
+      }
+    },
+    "scores": {
+      "A-B": {
+        "max_abs_delta": 0.6711336225271225,
+        "mean_nll_delta": 0.0017088488838273787,
+        "outputs_after_prefill": 310,
+        "prefill_max_abs_delta": 0.28019583225250244,
+        "rms_delta": 0.0716853952633783
+      },
+      "NORMAL-A": {
+        "max_abs_delta": 0.6711336225271225,
+        "mean_nll_delta": -0.001708869423783936,
+        "outputs_after_prefill": 310,
+        "prefill_max_abs_delta": 0.28019583225250244,
+        "rms_delta": 0.07168539526347976
+      },
+      "NORMAL-B": {
+        "max_abs_delta": 7.748603820800781e-07,
+        "mean_nll_delta": -2.0539956557102767e-08,
+        "outputs_after_prefill": 310,
+        "prefill_max_abs_delta": 4.76837158203125e-07,
+        "rms_delta": 1.2061598608125868e-07
+      }
+    }
+  },
+  "original_outer_qualified": false,
+  "original_run_mutated": false,
+  "original_status": "FAIL_STAGE",
+  "pinned_source": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-normal-forced-bridge-parent.py": "5f968c8ffa902cf387ea4a3f8cb119242ef1f26e15311c12268644c5f59653f4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/normal-forced-bridge-arm-v1/src/lib/bench/glm53-forced-reference-arm-v2.py": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/normal-forced-bridge-arm-v1/src/lib/bench/glm53-normal-forced-bridge-arm.py": "106e2024bc25cce277f156e91bc3f5a42427ba994c3dc80e4a7119f9fd8da5e2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2/src/lib/bench/bridge-rebinding.py": "b796ed0a0b7d43973c1d48f34d25425d61ed9668b0b6ba1f0918a90040a9fc27"
+  },
+  "qualification_status": "UNQUALIFIED_C4_COVERAGE",
+  "saved_bindings": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-root-chunks-v2.json": "4d153ea6f46a62446b0c633331868726fe4a34193dad464f9e3cb8ccb7b0fadf",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2-bindings.json": "c3833fde2334331a6ee25add327edc4ed3781fa8b59faae8ecc66d0b1ad7dd43",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2/bundle.json": "910b2b29527afd861c6c191874a18a37daaa22e9c10050ebb9a87bfa4fb73e6e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-normal-forced-bridge-v2-root-checks/result.json": "7a7610514c1301081a7ea6e72bd845eae5a033b202ab0e17c11842b11fa7ad01",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-normal-forced-bridge-v2/normal-forced-bridge-receipt.json": "3e04a319ec6118b0fe3062d3c4c8f134f19b88ca5dc4639f5c94ecbbab3174fc"
+  },
+  "saved_restoration": {
+    "all_four_scheduler_configuration_equal_before_after": true,
+    "exact42": true,
+    "owned_cleanup_zero": true,
+    "same_four_boots_benign_dropins": true,
+    "strict_idle": true
+  },
+  "schema": "GLM53_NSR2_BRIDGE_SAVED_DIAGNOSTICS_V1",
+  "sealed_run_files_verified": 76
+}

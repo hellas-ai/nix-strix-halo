@@ -1,6 +1,6 @@
 # NSR2 production baseline and current numerical bridge
 
-The declarative production stack uses ordinary GLM-5.3-Flash FP8 target decoding. It does **not** enable speculative decoding. The NSR2 diagnostic runtime and launcher have passed their CPU/source gates and closure staging; the prepared same-runtime NORMAL-to-forced bridge still needs its root-owned model run. Build and stage success are not numerical, model-quality or performance qualification.
+The declarative production stack uses ordinary GLM-5.3-Flash FP8 target decoding. It does **not** enable speculative decoding. The NSR2 diagnostic runtime and launcher passed their CPU/source gates and closure staging. Root's bridge-v2 model run completed and restored production, but failed the required real-C4 coverage gate. Its saved numerical diagnostics also exceed the unchanged limits. The bridge is **UNQUALIFIED_C4_COVERAGE**, not a model-quality or performance qualification.
 
 Production is selected by [the NixOS serving module](/mnt/Home/src/nixos-config/machines/x86/strix-halo/glm53-serve.nix) through the separate `nix-strix-halo-glm53` input. [The NixOS flake](/mnt/Home/src/nixos-config/flake.nix) and lock pin commit `56383bb7ea650dc4494c7fc428ef271edfd1d3e6`. That commit applies GLM patches 0001–0015; its immutable runtime is `/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20`, bound by [profile.json](profile.json). The current development `sglang-glm53-rocm` output has later changes and is a different closure. Its separately named MoE/phase observer packages are not selected by this production input.
 
@@ -32,18 +32,40 @@ The source/installed gates forbid GPU initialization, selection and synchronizat
 
 The current prepared bundle is `/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2`: 63 files, manifest SHA `910b2b29527afd861c6c191874a18a37daaa22e9c10050ebb9a87bfa4fb73e6e`. Its external `nsr2-normal-forced-bridge-v2-bindings.json` SHA is `c3833fde2334331a6ee25add327edc4ed3781fa8b59faae8ecc66d0b1ad7dd43`. [The preparation receipt](../glm53-nsr2-self-control-prepare-v1/results/prepared-bundle-actual-v2.json) binds the actual successful local preparation and outer dry check. Preparation refuses existing namespaces; do not rerun stage or preparation into these paths.
 
-Root's current entrypoint, after other owned arms have restored and released the campaign lock, is:
+The completed root invocation used the following entrypoint. Its output namespace is now consumed; do not repeat `--run` there. The default local dry check remains source-only.
 
 ```sh
 P=/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3
 F=/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-normal-forced-bridge-v2
 "$P" -B "$F/src/lib/bench/bridge-outer.py"             # local dry check; no lease or child
-setsid --fork --wait "$P" -B "$F/src/lib/bench/bridge-outer.py" --run
+setsid --fork --wait "$P" -B "$F/src/lib/bench/bridge-outer.py" --run  # recorded invocation; completed, not a retry command
 ```
 
 The existing optional `--lock-fd FD` requires an actual held EX description and passes it to owned children; it never upgrades SH or explicitly unlocks a caller-owned description. The unchanged outer/driver retain durable PID/birth identities, bounded owned children, all-four before/after scheduler/configuration/source snapshots, same boots and benign drop-ins, strict idle checks, unconditional independent exact-42 restoration, and complete owner/cleanup closure. Restoration success cannot turn a numerical failure into PASS.
 
 The numerical sequence is ordinary NORMAL generation without custom keys, sealing every generated ID, then two forced A/B passes on that same scheduler. It retains 320 score and 24 full outputs, 310/18 positive chosen-ID comparisons, twelve full-vector diagnostic points at positions 1/3, and each rank's 688 forced/656 DECODE records. Forced C4 score-group coverage remains mandatory. Maximum absolute chosen-ID logprob difference must be at most .002 and absolute mean NLL difference at most .0005; original .02/.005 caps remain unchanged. Sampling stays temperature 1/top-p .95/all top-k/unseeded, with the original greedy controls. The reference flag is 1 throughout NORMAL and A/B.
+
+Root session 86743 terminated exit 1, chunk `86401e`, with original status `FAIL_STAGE` and `restored: true`. The [saved independent diagnostic receipt](results/bridge-v2-saved-diagnostics.json) verifies all 63 frozen source files, all 76 sealed run files, 15 inner/8 outer owner-cleanup counterparts, identical before/after scheduler configuration, same four boots/benign drop-ins, strict idle and exact-42 restoration. The original outer remains `outer_qualified: false`; its failure is the rejected incomplete control receipt. No original artifact was changed.
+
+Root's [completed independent archive](../../results/glm53-nsr2-normal-forced-bridge-actual-v2.json), SHA `d37f24a091c0688aece90fe71e4fdcb03c71001cae7e50154bf76bdbf803092b`, seals 217 files and independently verifies final health under a separate lease. Native lease evidence is the recorded live EX kernel state followed by the process/lock disappearing; it is not a persisted full-descendant aggregate proof. Final health includes exact 42 followed by stop, seven integer-zero idle fields and unchanged restored unit identities.
+
+All four rank journals contain the exact 688 unique forced ID/mode/sequence positions, with no invalid hook records. However, **every** A/B C4 score group has zero real batch-4 DECODE records: its positive records are M1=32, M2=3, M3=89. The fourth peer decodes alone after the first three. Client concurrency and padded graph execution cannot satisfy the required four-live-request proof.
+
+Re-executing the existing frozen numerical validators after closure gives these diagnostics, with no threshold or position changes:
+
+| Corpus and comparison | Maximum absolute logprob delta | Mean NLL delta |
+| --- | ---: | ---: |
+| Scores NORMAL–A | .671133623 | −.001708869 |
+| Scores NORMAL–B | .000000775 | −.000000021 |
+| Scores A–B | .671133623 | +.001708849 |
+| Full NORMAL–A and NORMAL–B | .353291214 | −.008369393 |
+| Full A–B | 0 | 0 |
+
+The large score deltas occur in `c4-greedy-1/2` in A; B matches their NORMAL values exactly. The full deltas occur in `c4-sampled-1/2`; forced full A/B are bit-identical, including the twelve selected full-vector points. Large differences already occur at position 0 EXTEND, before positive DECODE. NORMAL-versus-forced full raw TV reaches .067336403 and top-p TV .075858181. These are retained losses and distribution diagnostics, not a sampled-law test. The observed peer admission order differs between score A and B; the exact prefill arithmetic/state cause remains unassigned.
+
+The exact NSR2/ajv2 scheduler still has the known continuation-row admission defect: it counts an already-owned chunk continuation against free pool rows and can preserve `batch_is_full` after merging the final chunk, leaving three decoders plus a waiter. The [existing admission regression](../../test-glm53-chunked-admission.py) reproduces that path on actual ajv2 source. [The source-only patch receipt](results/admission-source-check.json) verifies that existing [0053](../../../../pkgs/sglang/glm53/patches/0053-glm53-chunked-owned-row-admission.patch), SHA `a348a0cb678ef55e2d68c1bd06fa0b5081f7e7070166dc6d25e2e3f78b2de041`, applies and reverses with zero fuzz/offset. Only `_get_new_batch_prefill_raw` changes in the module AST. Scheduler SHA `8835e607…` becomes `8d2ca664…`; the patched actual-source CPU regression passes C3→C4 and its pool, PP, pending-beam, beam, split-prefill and full-chunk controls. This is a source-consistent explanation for starvation; the live flag origin was not directly traced.
+
+The smallest corrective package would retain immutable NSR2 plus identical 0061, append only 0053, extend the inventory from three to four changed existing Python files, and remove the two additional stale scheduler bytecode files. It must retain all original native/kernel bytes, twelve self-path wrapper substitutions, the existing installed 0061 gate, and add exact scheduler reversal plus the existing installed-source admission regression. A fresh same-configuration bridge must still pass real C4 coverage, numerical limits and restoration. This correction has not been packaged, deployed or model-qualified; changing client grouping alone cannot repair the scheduler's row accounting.
 
 This sealed control explicitly uses `196608/.83/chunk1024/cadence1`, graph buckets 1/2/3/4 and overlap enabled. That is a matched diagnostic configuration requiring model qualification, not a production-default update. Copied historical environment flags such as `GRAPH_TIMING*`, `MTP_VERIFY_WIDTHS`, `HIP_*SPEC_SAMPLING`, `LIVE_ROWS`, `MHC_*`, `MOE_GROUPED/WMMA/SKIP_ZERO_ROUTES`, `SPARSE_MLA_RDNA` and the later `WMMA_*` tuning bounds have no implementation in NSR2. Their presence in `expected-env.json` is provenance, not proof of activation. Keep the sealed bundle unchanged; strip unsupported launch-policy residues in a fresh matched derivative with its own source and comparison pins.
 

@@ -1,0 +1,49 @@
+{
+  "all_other_module_ast_unchanged": true,
+  "baseline_source": {
+    "path": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py",
+    "sha256": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a"
+  },
+  "changed_ast_methods": [
+    "_get_new_batch_prefill_raw"
+  ],
+  "diagnostic_source": {
+    "path": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py",
+    "sha256": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a"
+  },
+  "existing_CPU_regression": {
+    "patched": {
+      "exit": 0,
+      "stdout": "PASS: actual scheduler/continuation/allocator/filter/merge C3->C4; pool, PP, pending beam, beam, split-prefill and full-chunk bounds\n"
+    },
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-moe-scope/lib/bench/test-glm53-chunked-admission.py",
+    "python": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
+    "python_sha256": "7512b29b9e6a1ef439fcbf5ebb9a36e861a04ea2ef8baf58113635420b7ddcf1",
+    "sha256": "a58e96c3ea96c2903707723cfbe15e4ecf833e2f83913233e05007d13aa41a24",
+    "unpatched_expect_bug": {
+      "exit": 0,
+      "stdout": "PASS: actual source reproduces three decoders + waiting request, one free row, stale full flag\n"
+    }
+  },
+  "minimal_build_delta": {
+    "additional_deleted_bytecode": [
+      "lib/python3.13/site-packages/sglang/srt/managers/__pycache__/scheduler.cpython-313.pyc",
+      "lib/python3.13/site-packages/sglang/srt/managers/__pycache__/scheduler.cpython-313.opt-1.pyc"
+    ],
+    "apply_after_0061": "existing0053 patch with exact expected stdout and no offset/fuzz",
+    "installed_gate": "retain0061 gate; reverse0053 scheduler to pinned baseline; run same actual-source admission CPU fixture against installed candidate without --expect-bug",
+    "keep_baseline": "exact immutable NSR2; retain0061 and original native library/kernel bytes",
+    "live_gate": "fresh same-config NORMAL/A/B, exact688/656 coverage including required realC4 on every rank, unchanged.002/.0005 limits, full restoration; no old run requalification",
+    "source_inventory": "four changed existing Python files, identical0061 helper; every other source unchanged; original12 wrappers self-path-only"
+  },
+  "patch": {
+    "candidate_scheduler_sha256": "8d2ca6640aa407a5b6de7a1d8d9ae64a9e1da84eaa04ef32644238d6e8db1e44",
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-moe-scope/pkgs/sglang/glm53/patches/0053-glm53-chunked-owned-row-admission.patch",
+    "sha256": "a348a0cb678ef55e2d68c1bd06fa0b5081f7e7070166dc6d25e2e3f78b2de041",
+    "zero_fuzz_zero_offset_apply": true,
+    "zero_fuzz_zero_offset_reverse_exact_baseline": true
+  },
+  "schema": "GLM53_NSR2_ADMISSION_SOURCE_CHECK_V1",
+  "scope": "Temporary local source only: no package build, native/GPU/fleet run, runtime mutation, admission-branch live attestation or numerical qualification. Live C4 starvation is consistent with this source bug; its precise live flag origin is not traced.",
+  "status": "PASS_EXACT_SOURCE_PATCH_AND_CPU_REGRESSION_ONLY"
+}

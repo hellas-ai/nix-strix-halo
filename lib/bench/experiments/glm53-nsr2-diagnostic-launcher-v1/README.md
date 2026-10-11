@@ -1,6 +1,6 @@
 # NSR2 diagnostic launcher sources
 
-Use the [current NSR2 production and bridge guide](../glm53-nsr2-forced-reference-v2/README.md) for status, completed build/stage evidence, the prepared bridge entrypoint and acceptance gates. Runtime `ajv2`, launcher `694w` and the 36-pin closure stage are complete; model self-control remains pending. This directory retains their reproducible source recipes and historical CPU receipts.
+Use the [current NSR2 production and bridge guide](../glm53-nsr2-forced-reference-v2/README.md) for status, completed build/stage evidence, the bridge outcome and acceptance gates. This directory retains the exact runtime/launcher recipes and historical CPU receipts.
 
 `launcher.nix` reuses the reviewed `pkgs/sglang/glm53/serve.nix` builder with the exact diagnostic runtime. It pins the original wheel site, PM4 bootstrap, HIP/HSA, interpreters and shell tools. `launcher-source.py` requires the complete executable body to match immutable ordinary NSR2 `y217`, replacing only the runtime path. Historical `l32` differs in its empty tool PATH; source evidence keeps the distinction. Original MSAR and xfcs libraries are unchanged.
 
