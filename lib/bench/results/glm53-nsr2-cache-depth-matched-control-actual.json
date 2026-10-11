@@ -1,0 +1,226 @@
+{
+  "closure_tools": {
+    "failed_first_archive_source": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/close-failed-bridge-v1-failed-source.py",
+      "sha256": "07d26032fcc7895d85a790ace234d8912499818a611ee94d3cc354c9b84f802d"
+    },
+    "failed_first_on_archive_attempt": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/close-failed-bridge-v1-actual-tool.json",
+      "sha256": "f28cacfcd75a13bb7b75c512b1d838fe5e23e9477dd3917e358c0ba095352404"
+    },
+    "off": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/archive-off-actual-tool.json",
+      "sha256": "15e94295b42b78b8bfd33572a4cb70566cb907c884fcc928402ed66841da3e3d"
+    },
+    "on": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/archive-on-actual-tool.json",
+      "sha256": "d16fba000d7d70b9ab064b6a7e7c1dad1f801a535cdbdec7bfda661aecaafd05"
+    }
+  },
+  "grid_off": {
+    "actual_cache_metadata_reader": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/cache-metadata-off-v1-tool.json",
+      "sha256": "e544991e5369b25ebe1b194a21f607b611ed371a9ec495215fc4b9225759e1c2"
+    },
+    "actual_control": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-cache-depth-grid-off-normal-forced-bridge-actual.json",
+      "sha256": "8e7c06262664b36f31c18631a0fa05d518436a41e618453b98d9b18f393b9e85"
+    },
+    "actual_numeric_reader": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/numeric-off-v1-actual-tool.json",
+      "sha256": "946dbe1541611e7238867270dd835ba3cdd911eb1feff87c3e8d9e4fff3966f2"
+    },
+    "cache_metadata_report": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/cache-metadata-off-v1.json",
+      "sha256": "c21aeb8acb39e0bf3aceaa594ff4dee15480c07eb9e12ed2407797043fca8150"
+    },
+    "cache_metadata_status": "VALID_METADATA_NO_OBSERVED_MISMATCH",
+    "cache_metadata_summary": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/cache-metadata-off-v1-summary.json",
+      "sha256": "42b855eaaf33dc3c6bca8d87c0bdbc2337dee7cbffc7d8ef512f3f89c21a90fe"
+    },
+    "completed_control_valid": true,
+    "control_qualified": false,
+    "metadata_counts_per_rank": {
+      "duplicate_observations": 0,
+      "errors": 0,
+      "expected_A_B_RIDs": 32,
+      "invalid_rows": 0,
+      "paired_depth_combinations": [
+        {
+          "actual_key_floor": 0,
+          "count": 32,
+          "operation_global_effective_depth": 0,
+          "prepare_mamba_effective_depth": 0,
+          "raw_tracked_depth": null,
+          "stage": "before_insert"
+        },
+        {
+          "actual_key_floor": 0,
+          "count": 42,
+          "operation_global_effective_depth": 0,
+          "prepare_mamba_effective_depth": 0,
+          "raw_tracked_depth": null,
+          "stage": "skip_insert"
+        }
+      ],
+      "paired_mismatch_operations": 0,
+      "paired_operations": 74,
+      "paired_stage_counts": {
+        "before_insert": 32,
+        "skip_insert": 42
+      },
+      "positive_unmatched_before_insert_depths": [
+        {
+          "count_per_rank": 12,
+          "depth": 1024
+        },
+        {
+          "count_per_rank": 12,
+          "depth": 2048
+        },
+        {
+          "count_per_rank": 12,
+          "depth": 3072
+        },
+        {
+          "count_per_rank": 6,
+          "depth": 4096
+        }
+      ],
+      "same_counts_all_four_ranks": true,
+      "unmatched_before_insert_differences": [],
+      "unmatched_before_insert_rows": 85,
+      "unmatched_rows": 216,
+      "valid_depth_rows": 364
+    },
+    "native_status": "FAIL_NORMAL_FORCED_BRIDGE",
+    "numeric_comparisons": {
+      "full": {
+        "A_minus_B": {
+          "max_abs_delta": 0.07766428589820862,
+          "mean_nll_delta": -0.0020202265586704016,
+          "prefill_max_abs_delta": 0.2602415084838867
+        },
+        "NORMAL_minus_A": {
+          "max_abs_delta": 0.0776643455028534,
+          "mean_nll_delta": 0.0020201713260677126,
+          "prefill_max_abs_delta": 0.26024186611175537
+        },
+        "NORMAL_minus_B": {
+          "max_abs_delta": 3.2782554626464844e-07,
+          "mean_nll_delta": -5.52326026890013e-08,
+          "prefill_max_abs_delta": 3.5762786865234375e-07
+        }
+      },
+      "scores": {
+        "A_minus_B": {
+          "max_abs_delta": 0.42002683877944946,
+          "mean_nll_delta": -0.002921124760213124,
+          "prefill_max_abs_delta": 0.38702189922332764
+        },
+        "NORMAL_minus_A": {
+          "max_abs_delta": 0.42002683877944946,
+          "mean_nll_delta": 0.002921107119697942,
+          "prefill_max_abs_delta": 0.38702189922332764
+        },
+        "NORMAL_minus_B": {
+          "max_abs_delta": 5.960464477539062e-07,
+          "mean_nll_delta": -1.7640515181938098e-08,
+          "prefill_max_abs_delta": 4.76837158203125e-07
+        }
+      }
+    },
+    "positive_off_grid_trigger_observed": false,
+    "saved_numeric_summary": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/numeric-off-v1/summary.json",
+      "sha256": "711786ab7d7336d1478f93ac44540b40f766c10c31c14e31214c92be73c6efd5"
+    }
+  },
+  "grid_on": {
+    "actual_control": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-cache-depth-grid-on-normal-forced-bridge-actual.json",
+      "sha256": "53649ab580b0736ef367272db92b156c5feed54f6d61d01310773bad864faa86"
+    },
+    "cache_metadata_qualification": "UNASSESSED_INCOMPLETE_CONTROL",
+    "complete_saved_readers_not_run": true,
+    "completed_control_valid": false,
+    "completed_traces": [
+      "NORMAL/scores",
+      "NORMAL/full",
+      "A/scores",
+      "A/full"
+    ],
+    "control_qualified": false,
+    "failure_diagnosis": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/cache-reset-failure-on-v1.json",
+      "sha256": "912d0d384879b063303a8f8b4c9a2aa8559aaf53073b0f47f40528bddc82f47a"
+    },
+    "failure_phase": "reset-B",
+    "missing_traces": [
+      "B/scores",
+      "B/full"
+    ],
+    "native_status": "FAIL_STAGE",
+    "numerical_equivalence": "UNASSESSED_INCOMPLETE_CONTROL",
+    "supported_http_error": 400
+  },
+  "model_quality": "UNASSESSED",
+  "performance": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "production": {
+    "both_independent_restoration_health_checks": "PASS_EXACT42_STOP_SEVEN_IDLE_INTEGER_ZEROS_STABLE_IDENTITIES_OWNED_CLEANUP_AND_HEALTH_LEASE_CLOSE",
+    "candidate_promoted": false,
+    "declared_input": "56383bb7ea650dc4494c7fc428ef271edfd1d3e6",
+    "fabric_qos_changed": false
+  },
+  "sampling_law": "UNASSESSED",
+  "schema": "GLM53_NSR2_CACHE_DEPTH_CONTROL_OUTCOMES_V1",
+  "scope": [
+    "Outgoing null tracking does not imply absent incoming matched cache state.",
+    "All expected OFF A/B rows remain below their next checkpoint boundary; positive off-grid donation is unexercised.",
+    "Observed cache-operation splits and sampler row widths are not complete executed GEMM/KDA operands or geometry.",
+    "HTTP400 follows successful load-idle; a specific pending server state, actor or grid cause is unassigned because the response body was lost.",
+    "Original numerical gates, source pins, failures and consumed namespaces remain unchanged.",
+    "Legacy cleanup certifies recorded leaders and descendants without a persisted complete descendant-birth ledger."
+  ],
+  "setup_match": {
+    "diagnostic_geometry": "196608/.83/chunk1024/cadence1, graph buckets1/2/3/4, overlap on; differs from production.",
+    "exact_equal_plan_fields": [
+      "cases",
+      "numerical_limits",
+      "ordinary_sampling",
+      "phase_order",
+      "reference_flag",
+      "budgets_seconds",
+      "configuration"
+    ],
+    "numerical_limits": {
+      "full": {
+        "abs_mean_nll": 0.0005,
+        "absolute_cap": 0.02,
+        "max_abs_logprob": 0.002,
+        "mean_cap": 0.005
+      },
+      "scores": {
+        "abs_mean_nll": 0.0005,
+        "absolute_cap": 0.02,
+        "max_abs_logprob": 0.002,
+        "mean_cap": 0.005
+      }
+    },
+    "only_selected_source_option_difference": "checkpointGridFix; admissionFix and cacheDepthDiagnostic true in both lanes.",
+    "sampling": "Each lane independently seals its unseeded NORMAL IDs; no cross-lane chosen-ID delta or causal speed comparison."
+  },
+  "source_scope": {
+    "outgoing_track_eligibility": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/cache-track-scope-off-v1.json",
+      "sha256": "c81a311a4fbb1e049a986fc5ef1513dbcd55fa928df8ef33783a5e9ba3e72f78"
+    },
+    "scheduling_and_missing_operands": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/scheduling-scope-off-v1.json",
+      "sha256": "438913c2859d60917f91653e6693adaec8c794ca9fd83cb1b7e7c43400eb878c"
+    }
+  },
+  "status": "OFF_COMPLETE_NUMERICAL_FAIL_ON_INCOMPLETE_RESET_STAGE_FAIL"
+}

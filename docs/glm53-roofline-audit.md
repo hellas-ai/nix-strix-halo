@@ -20,14 +20,14 @@ does not justify removing PFC. A source traffic-class setting also needs a
 compatible running library before it can establish packet marking.
 
 There are three current investigation entrypoints. Each guide owns its
-current command, status and acceptance gates; older frozen sources and saved
+current procedure, status and acceptance gates; older frozen sources and saved
 receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
 | Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | V3 completed: 293.47 tok/s through first output, 294.49 tok/s over the host prefill window; production restored |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Saved analysis complete: observed convolution and repeats exact; initial-state differences dominate isolated suffix differences, with a separate Extend arithmetic discrepancy |
-| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Admission candidate completed: real C4 coverage passed on all four ranks; numerical agreement failed; production restored and cleanup verified |
+| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
 measured 114990 uncached input tokens in 391.826 seconds to first productive
@@ -45,44 +45,42 @@ from current NSR2/y217 and 131072/.75/cadence0. It enabled later custom MoE WMMA
 and mHC prefill paths absent in NSR2. These are confirmed differences; their
 individual contributions to the rate difference require a matched control.
 
-The [completed admission control](../lib/bench/results/glm53-nsr2-admission-normal-forced-bridge-actual.json)
-fixes the previous bridge's C3-plus-waiter failure: every required forced C4
-score group now has 119 real batch-4 DECODE records on each rank. Numerical
-agreement still fails the unchanged limits, with maximum chosen-ID logprob
-differences of .732 for scores and 1.047 for full traces. The ordinary pinned
-baseline, four boots and drop-ins were restored; an independent health check
-confirmed exact `42` with a stop finish and all seven idle counters at zero.
-All original owned cleanup certificates passed and 25 recorded local leaders
-were absent after exit. The candidate is not qualified for promotion. The
-independent [saved diagnosis](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/results/admission-bridge-saved-diagnostics.json)
-reproduces the assessment exactly. C1 forced A/B is bit-exact; every large C4
-A/B difference already begins at position0 EXTEND. Peer order and raw prefill
-batch widths differ despite identical reported cache-hit counts. Full-vector
-A/B raw TV reaches .244226. These observations narrow the onset to prefill;
-they do not identify a state or arithmetic cause.
+The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
+binds the completed grid-OFF control and the incomplete grid-ON control.
+Both candidates completed their Nix build, source staging and sealed-bundle
+preparation through the existing entrypoints. OFF retained all six traces and
+119 real C4 DECODE records per required score group on every rank. It failed
+the unchanged numerical limits: maximum positive chosen-ID differences were
+.420 for scores and .0777 for full traces. C1 forced A/B is bit-exact;
+NORMAL agrees closely with B, while C4 differences from A begin during prefill.
+ON completed NORMAL and A, then its reset-B flush returned HTTP 400. B,
+assessment and completed C4 qualification are absent; ON numerical and cache
+metadata qualification remain unassessed. Both lanes independently restored
+the pinned production baseline, exact `42` with stop, seven idle counters at
+zero, stable identities/boots/drop-ins and complete recorded owned cleanup.
+Neither candidate is qualified for promotion or establishes a performance gain.
 
-The checkpoint correction addresses a separately reproduced NSR2 checkpoint
-metadata defect: an off-grid prefix can donate state at depth1600 under a
-depth1024 cache key. Its [actual Nix package build](../lib/bench/results/glm53-nsr2-checkpoint-grid-nix-build-actual.json)
-passes the installed CPU controls, full source inventory and independent
-review. It uses an explicit option in the existing builder, with five declared
-Python sources changed and all 1018 kernel sources/five native libraries
-byte-identical. It has not been staged or model-qualified; occurrence of the
-metadata defect in the saved model run remains unproven. Kernel arithmetic,
-production selection and numerical thresholds remain unchanged.
+OFF's typed cache records are valid and show no observed depth/key mismatch.
+The paired outgoing tracked depths are null/zero; positive unmatched insertions
+are aligned. The observed requests never exercise the positive off-grid
+donation trigger. Outgoing tracking does not describe incoming matched state,
+so these records cannot assign the numerical difference to cache contents.
+The separately reproduced checkpoint defect and its
+[CPU-qualified correction](../lib/bench/results/glm53-nsr2-checkpoint-grid-nix-build-actual.json)
+remain valid source evidence, but are not model-qualified by this pair.
 
-The next matched metadata control has CPU-complete
-[grid OFF](../lib/bench/results/glm53-nsr2-cache-depth-grid-off-nix-build-actual.json)
-and [grid ON](../lib/bench/results/glm53-nsr2-cache-depth-grid-on-nix-build-actual.json)
-packages, both with admission correction and cache-depth collection support.
-Both candidates also completed source staging on all four hosts:
-[OFF](../lib/bench/results/glm53-nsr2-cache-depth-grid-off-runtime-stage-actual.json)
-and [ON](../lib/bench/results/glm53-nsr2-cache-depth-grid-on-runtime-stage-actual.json)
-verified 40/41 pins, unchanged production identities and complete owned cleanup.
-Their sealed 64-file bundles passed preparation and local dry checks:
-[OFF](../lib/bench/results/glm53-nsr2-cache-depth-grid-off-bridge-preparation-actual.json),
-[ON](../lib/bench/results/glm53-nsr2-cache-depth-grid-on-bridge-preparation-actual.json).
-Model qualification remains pending. The existing NSR2 guide owns the procedure.
+Saved cache-operation ranges show whole-versus-split prefill, including a
+797-token suffix processed as 797 versus 256+541. Admission and scheduler
+source explain how such splits can arise; the logs do not retain every
+executed peer, token M, convolution operand or KDA state. The next causal
+comparison should reuse the existing focused collector and replay on those
+actual operands and incoming states. The ON reset failure is consistent with
+the server's stricter idle predicate, but its missing response body prevents
+identifying the rejecting state. The existing NSR2 guide owns these evidence
+links and the current procedure. The earlier
+[admission-only outcome](../lib/bench/results/glm53-nsr2-admission-normal-forced-bridge-actual.json)
+and [saved diagnosis](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/results/admission-bridge-saved-diagnostics.json)
+remain historical provenance.
 
 Consolidation uses these three guides and the existing Nix build, staging and
 bridge entrypoints. Two duplicate adaptive-session scripts have been retired
