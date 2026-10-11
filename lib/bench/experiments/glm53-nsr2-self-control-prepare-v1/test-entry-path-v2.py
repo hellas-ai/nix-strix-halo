@@ -137,6 +137,86 @@ def main():
             for key, bad in (('enabled',1), ('patched_source_sha256','0'*64)):
                 saved = admission[key]; admission[key] = bad; refuses(); admission[key] = saved
             saved = proof['status']; proof['status'] = 'FAILED'; refuses(); proof['status'] = saved
+            # Bind the optional checkpoint change independently. Default and
+            # admission-only results remain exactly as above; no new env flag.
+            selected_grid = profile['checkpoint_grid_fix']
+            checkpoint = {'enabled':True, **{key:selected_grid[key] for key in
+                ('source','baseline_source_sha256','patched_source_sha256','patch_sha256',
+                 'original0039_intent_sha256')}}
+            runtime['checkpoint_grid_fix'] = checkpoint
+            def checkpoint_refuses(fn):
+                try: fn()
+                except ValueError as error:
+                    assert str(error) == 'CHECKPOINT_GRID_VARIANT_NOT_BOUND'
+                else: raise AssertionError('UNPROVEN_CHECKPOINT_ACCEPTED')
+            checkpoint_refuses(lambda:prepare.launch_environment(historical,runtime))
+            proof['checkpoint_grid_fix'] = checkpoint
+            assert prepare.launch_environment(historical,runtime) == (clean,removed)
+            for key,bad in (('enabled',1),('source','wrong'),('baseline_source_sha256','0'*64),
+                            ('patched_source_sha256','0'*64),('patch_sha256','0'*64),
+                            ('original0039_intent_sha256','0'*64)):
+                saved=checkpoint[key]; checkpoint[key]=bad
+                checkpoint_refuses(lambda:prepare.launch_environment(historical,runtime));checkpoint[key]=saved
+            for owner in (runtime,proof):
+                saved=owner.pop('checkpoint_grid_fix')
+                checkpoint_refuses(lambda:prepare.launch_environment(historical,runtime))
+                owner['checkpoint_grid_fix']=saved
+            saved=runtime['checkpoint_grid_fix'];runtime['checkpoint_grid_fix']=dict(checkpoint,patch_sha256='b'*64)
+            checkpoint_refuses(lambda:prepare.launch_environment(historical,runtime))
+            runtime['checkpoint_grid_fix']=saved
+            # Actual sources() body: only source readers/qualifier readbacks
+            # are fake. All schemas, optional fields and pin counts execute.
+            stage={'bindings':{'stage_receipt':None,'runtime':'CPU-candidate','launcher':'CPU-launcher',
+                'runtime_build_receipt':{'path':'CPU-runtime','sha256':'a'*64},
+                'launcher_build_receipt':{'path':'CPU-launcher','sha256':'b'*64}}}
+            bound_runtime={**runtime,'schema':'GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1',
+                'status':'PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE','actual_tool_exit':0,
+                'production_baseline':profile['baseline_runtime']}
+            launcher={'schema':'GLM53_NSR2_DIAGNOSTIC_LAUNCHER_ROOT_BUILD_ACTUAL_V1',
+                'status':'PASS_CPU_NIX_LAUNCHER_BUILD_AND_SOURCE_GATE','actual_tool_exit':0,
+                'runtime':'CPU-candidate','launcher':'CPU-launcher',
+                'runtime_build_receipt':stage['bindings']['runtime_build_receipt'],
+                'launcher_source':{'path':'CPU-launcher-source','sha256':'c'*64}}
+            evidence={'status':'CPU-QUALIFIER','file_pins':{}}
+            adapter=N(contract=lambda:{'production_baseline':profile['baseline_runtime']})
+            reader=N(qualify=lambda *_:evidence)
+            original_read=prepare.read
+            def fixture_read(path):
+                return stage if path==prepare.PLAN else original_read(path)
+            def fixture_pinned(row):
+                return {'CPU-runtime':bound_runtime,'CPU-launcher':launcher,
+                        'CPU-launcher-source':evidence,'CPU-proof':proof}[row['path']]
+            def fixture_load(path,_):
+                assert path in (prepare.REFERENCE/'bridge-rebinding.py',prepare.LAUNCH/'launcher-source.py')
+                return adapter if path.parent==prepare.REFERENCE else reader
+            counts=[]
+            with patch.object(prepare,'load',fixture_load),patch.object(prepare,'read',fixture_read), \
+                 patch.object(prepare,'pinned',fixture_pinned):
+                for has_admission,has_checkpoint in ((False,False),(True,False),(False,True),(True,True)):
+                    for field,value,enabled in (('admission_fix',admission,has_admission),
+                                                ('checkpoint_grid_fix',checkpoint,has_checkpoint)):
+                        for owner in (bound_runtime,proof):
+                            if enabled:owner[field]=value
+                            else:owner.pop(field,None)
+                    count=36+int(has_admission)+int(has_checkpoint)
+                    evidence['file_pins']={f'CPU-pin-{i}':'d'*64 for i in range(count-1)}
+                    assert len(prepare.sources()[3])==count
+                    actual_env=prepare.launch_environment(historical,bound_runtime)
+                    assert actual_env == ((clean,removed) if has_admission else (historical,{}))
+                    counts.append({'admission':has_admission,'checkpoint':has_checkpoint,'stage_pins':count})
+                for owner in (bound_runtime,proof):
+                    saved=owner.pop('checkpoint_grid_fix')
+                    checkpoint_refuses(prepare.sources);owner['checkpoint_grid_fix']=saved
+                saved=bound_runtime['checkpoint_grid_fix']
+                bound_runtime['checkpoint_grid_fix']=dict(checkpoint,patch_sha256='e'*64)
+                checkpoint_refuses(prepare.sources);bound_runtime['checkpoint_grid_fix']=saved
+                saved=checkpoint['original0039_intent_sha256'];checkpoint['original0039_intent_sha256']='f'*64
+                checkpoint_refuses(prepare.sources);checkpoint['original0039_intent_sha256']=saved
+                evidence['file_pins'].pop('CPU-pin-0')
+                try:prepare.sources()
+                except ValueError as error:assert str(error)=='WRONG_STAGE_PIN_COUNT'
+                else:raise AssertionError('WRONG_OPTIONAL_PIN_COUNT_ACCEPTED')
+            assert set(historical)-set(clean)==prepare.UNSUPPORTED_NSR2_ENV
         # Resolve registry-derived names and generic boolean/integer helper
         # callers as well as literals. No serving/native module is imported.
         trees = {}
@@ -216,7 +296,9 @@ def main():
                          'exact two metadata substitutions and actual fresh outer output/checks paths',
                          'new package resolves its own sibling binding and matched bundle/output paths',
                          'default environment unchanged; exact22 removal and supported-value preservation only with proven admission',
+                         'actual sources body binds optional checkpoint pins and36/37/38 counts; missing/mismatch refusals',
                          'actual descriptor key resolution, constant-key helper callers and dynamic debug prefix'],
+              'optional_variant_stage_pin_counts':counts,
               'environment_source_resolution':resolution,
               'source_sha256': {name: prepare.sha(HERE/name) for name in ('prepare.py','test-entry-path-v2.py')},
               'no_bundle_generation_or_child_lease_network_model_calls': True}

@@ -62,6 +62,25 @@ def pinned(row):
     return read(row['path'])
 
 
+def checkpoint_binding(runtime, proof):
+    checkpoint = proof.get('checkpoint_grid_fix')
+    check(runtime.get('checkpoint_grid_fix') == checkpoint, 'CHECKPOINT_GRID_VARIANT_NOT_BOUND')
+    if checkpoint is not None:
+        profile = read(REFERENCE / 'profile.json')
+        selected = profile['checkpoint_grid_fix']
+        expected = {'enabled': True, **{name: selected[name] for name in
+            ('source', 'baseline_source_sha256', 'patched_source_sha256', 'patch_sha256',
+             'original0039_intent_sha256')}}
+        check(type(checkpoint) is dict and checkpoint.get('enabled') is True
+              and checkpoint == expected
+              and proof.get('schema') == 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1'
+              and proof.get('status') == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+              and proof.get('candidate_runtime') == runtime['runtime']
+              and proof.get('baseline_runtime') == profile['baseline_runtime'],
+              'CHECKPOINT_GRID_VARIANT_NOT_BOUND')
+    return checkpoint
+
+
 def sources():
     adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
     check(sha(REFERENCE / 'bridge-rebinding.py') ==
@@ -94,9 +113,10 @@ def sources():
     check(runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
     if admission is not None:
         check(type(admission) is dict and admission.get('enabled') is True, 'ADMISSION_VARIANT_NOT_BOUND')
+    checkpoint = checkpoint_binding(runtime, proof)
     pins = dict(evidence['file_pins'])
     pins[launcher['launcher_source']['path']] = launcher['launcher_source']['sha256']
-    check(len(pins) == 36 + int(admission is not None), 'WRONG_STAGE_PIN_COUNT')
+    check(len(pins) == 36 + int(admission is not None) + int(checkpoint is not None), 'WRONG_STAGE_PIN_COUNT')
     return adapter, plan, stage, pins, runtime
 
 
@@ -104,6 +124,7 @@ def launch_environment(expected, runtime):
     proof = pinned(runtime['construction_correspondence'])
     admission = proof.get('admission_fix')
     check(runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
+    checkpoint_binding(runtime, proof)
     result = dict(expected)
     if admission is None:
         return result, {}
