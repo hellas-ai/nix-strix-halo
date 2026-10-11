@@ -98,10 +98,12 @@ full multi-turn OMP or timing. Neither candidate is qualified for promotion.
 The existing prefill parent now also supports a real three-turn OMP coding task
 requiring one completed subagent and an independent public before/after oracle.
 [Source and CPU checks](../lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
-pass all 38 controls; the CPU baseline oracle executed 11 cases and detected the
-known starting bug. The first live NSR2/y217 attempt failed in preflight before
-client/model/oracle execution, then restored production and closed owned/EX
-cleanup. A maintained fix is underway; full-task performance and end-to-end
+pass all 53 maintained prefill controls; the CPU baseline oracle executed 11
+cases and detected the known starting bug. The first live NSR2/y217 attempt failed in preflight before
+task client/model/oracle execution, then restored production and closed owned/EX
+cleanup. Node metrics now retain runtime checks while controller plans validate
+the OMP client sources. Synthetic component checks reuse the existing guardian;
+GPU results, full-task performance and end-to-end
 improvement remain pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns the workload contract and qualification limits.
 

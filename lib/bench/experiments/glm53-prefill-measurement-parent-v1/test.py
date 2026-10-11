@@ -72,6 +72,80 @@ REAL_OMP_PROJECTION_AST = {
 }
 
 
+
+COMPONENT_PROJECTION_AST = ('0638b7ef00f3080355db618ea44cc62bee53df5e480e71dce2df88a732b8350c', '07c0efa303442c480ee973af85a1245d7dd98bdc2a66768335194bb0d84f759e', '37b202ed6a7ffaa7bfcd738bf2396d12e5d7a5a3fd61100f645e479e7de05e20', '5b9c6ed11b1a15f4ff0b30ec11833c51539e87890fd9dcc11805d9e9983f46bc', '737cc2351fa70c0a0a5feedc86816169bd01510c5e46cec010d98de7bd29f461', '93a7fbacc2b6b31f03ab7d72e138f4715f47b4c4855ba9ec06ce3f7391586596', '9a88bcefcff1394ce8d91b33c5c56ab34491a4503aea406de9510a34acfbe696', 'a661d72928d899d7b952356002055acec8059ee1ef961c24e5c9b25aa24f015b', 'b326968413fa46bb8880b29f8f8bb2426e16cf58fb9f4a599fdb80b215f83c6f')
+
+
+def project_components(node):
+    """Only exact reviewed inactive branches; never hide changed restoration."""
+    class Select(ast.NodeTransformer):
+        def checked(self,value):
+            pin=hashlib.sha256(ast.dump(value,include_attributes=False).encode()).hexdigest()
+            assert pin in COMPONENT_PROJECTION_AST,'UNREVIEWED_COMPONENT_AST_DELTA'
+        def visit_If(self,value):
+            if isinstance(value.test,ast.Name) and value.test.id=='COMPONENT_CHECKS':
+                self.checked(value)
+                return [self.visit(v) for v in value.orelse]
+            return self.generic_visit(value)
+        def visit_IfExp(self,value):
+            if isinstance(value.test,ast.Name) and value.test.id=='COMPONENT_CHECKS':
+                self.checked(value);return self.visit(value.orelse)
+            return self.generic_visit(value)
+    return Select().visit(copy.deepcopy(node))
+
+
+# The remote node query may omit local OMP SDK byte pins, while its runtime
+# qualification remains strict. Only these exact two function deltas specialize
+# to the historical local-client AST; no unrelated function is excluded.
+SOURCE_SCOPE_FUNCTION_AST = {
+    'bound': '13253c6fd2c4ba47fbf06ea4066c4a4c7923b0f7ddceabb1c0d0975c3dd043f4',
+    'query': '59a5089ca0f7939fae629d9a4c9bba2723938d0132860646981d57ed0b352130',
+}
+OUTER_COMPONENT_BRANCH_AST = '682c3bf1022f8de0163ec670ccb63235251dbf1c4f998d46985f7c794126b2d1'
+
+
+def project_source_scope(node):
+    if not isinstance(node,ast.FunctionDef) or node.name not in SOURCE_SCOPE_FUNCTION_AST:
+        return copy.deepcopy(node)
+    pin=hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest()
+    assert pin==SOURCE_SCOPE_FUNCTION_AST[node.name], 'UNREVIEWED_SOURCE_SCOPE_AST_DELTA'
+    node=copy.deepcopy(node);seen=[]
+    if node.name=='bound':
+        assert [a.arg for a in node.args.kwonlyargs]==['source_scope']
+        assert len(node.args.kw_defaults)==1 and ast.literal_eval(node.args.kw_defaults[0])=='local_client'
+        node.args.kwonlyargs=[];node.args.kw_defaults=[]
+    for call in (n for n in ast.walk(node) if isinstance(n,ast.Call)):
+        for keyword in list(call.keywords):
+            if keyword.arg=='source_scope':
+                seen.append((ast.unparse(call.func),ast.dump(keyword.value,include_attributes=False)))
+                call.keywords.remove(keyword)
+    if node.name=='bound':
+        value=ast.dump(ast.Name(id='source_scope',ctx=ast.Load()),include_attributes=False)
+        assert seen==[('plan',value),('wmma_scope',value)]
+    else:
+        assert seen==[('bound',ast.dump(ast.Constant(value='node_metrics'),include_attributes=False))]
+        assert ast.get_docstring(node)=='Node-local metrics: runtime sources verified; local OMP client pins are separate.'
+        node.body[0].value.value='Root runs once on that host through existing run_owned; read-only HTTP.'
+    return node
+
+
+def project_outer_components(node):
+    """Select only the pinned inactive component branch; keep all cleanup AST."""
+    class Select(ast.NodeTransformer):
+        def __init__(self):self.seen=0
+        def visit_If(self,value):
+            if ast.unparse(value.test)=='parent().COMPONENT_CHECKS':
+                pin=hashlib.sha256(ast.dump(value,include_attributes=False).encode()).hexdigest()
+                assert pin==OUTER_COMPONENT_BRANCH_AST, 'UNREVIEWED_OUTER_COMPONENT_AST_DELTA'
+                self.seen+=1
+                assert self.seen==1, 'DUPLICATE_OUTER_COMPONENT_AST_DELTA'
+                return [self.visit(v) for v in value.orelse]
+            return self.generic_visit(value)
+    selected=Select();result=selected.visit(copy.deepcopy(node))
+    assert selected.seen==1, 'MISSING_OUTER_COMPONENT_AST_DELTA'
+    return result
+
+
 def project_real_omp(node):
     """Prove default-path equality without hiding any new cleanup changes."""
     class Select(ast.NodeTransformer):
@@ -123,7 +197,7 @@ def project_real_omp(node):
                 assert not value.orelse and not value.finalbody
                 return self.statements(value.body)
             return self.generic_visit(value)
-    return Select().visit(copy.deepcopy(node))
+    return Select().visit(project_components(node))
 
 
 PRE_OMP_SOURCES = {
@@ -230,6 +304,39 @@ class Controls(unittest.TestCase):
             self.assertEqual(P.measurement_argv(src,root),[P.PYTHON,'-B',str(src/'measure.py'),'--request',
                                                        '--campaign-lock-held','--out',str(root/'cold.json')])
 
+    def test_exact_outer_and_source_scope_specializations_refuse_unknown_changes(self):
+        outer=ast.parse((HERE/'supervisor.py').read_bytes())
+        original=ast.parse(subprocess.check_output(['git','show',
+            'e6249c262c672f531868edb3d4bb089ecaac3279:lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py'],cwd=HERE))
+        self.assertTrue(same(project_outer_components(outer),original))
+        changed=copy.deepcopy(outer)
+        branch=next(n for n in ast.walk(changed) if isinstance(n,ast.If) and ast.unparse(n.test)=='parent().COMPONENT_CHECKS')
+        label=next(n for n in ast.walk(branch.body[2]) if isinstance(n,ast.Constant) and
+                   n.value=='OUTER_COMPONENT_NUMERICS_AND_REMOTE_ZERO')
+        label.value='unreviewed component assertion'
+        with self.assertRaisesRegex(AssertionError,'UNREVIEWED_OUTER_COMPONENT_AST_DELTA'):project_outer_components(changed)
+        changed=copy.deepcopy(outer)
+        branch=next(n for n in ast.walk(changed) if isinstance(n,ast.If) and ast.unparse(n.test)=='parent().COMPONENT_CHECKS')
+        changed.body.append(copy.deepcopy(branch))
+        with self.assertRaisesRegex(AssertionError,'DUPLICATE_OUTER_COMPONENT_AST_DELTA'):project_outer_components(changed)
+        changed=copy.deepcopy(outer)
+        closes=[n for n in ast.walk(changed) if isinstance(n,ast.Call) and ast.unparse(n.func)=='os.close']
+        self.assertEqual(len(closes),2)
+        max(closes,key=lambda n:n.lineno).args[0]=ast.Constant(value=-1)
+        self.assertFalse(same(project_outer_components(changed),original))
+        for name in ('bound','query'):
+            node=function(P.MEASURE,name)
+            for fault in ('forwarding','duplicate','default_or_doc'):
+                changed=copy.deepcopy(node)
+                keywords=[n for n in ast.walk(changed) if isinstance(n,ast.keyword) and n.arg=='source_scope']
+                if fault=='forwarding':keywords[0].value=ast.Constant(value='unreviewed')
+                elif fault=='duplicate':
+                    call=next(n for n in ast.walk(changed) if isinstance(n,ast.Call) and keywords[0] in n.keywords)
+                    call.keywords.append(copy.deepcopy(keywords[0]))
+                elif name=='bound':changed.args.kw_defaults[0]=ast.Constant(value='node_metrics')
+                else:changed.body[0].value.value='unreviewed docstring'
+                with self.assertRaisesRegex(AssertionError,'UNREVIEWED_SOURCE_SCOPE_AST_DELTA'):project_source_scope(changed)
+
     def test_native_first_output_default_and_restoration_vs_immutable(self):
         commit='e6249c262c672f531868edb3d4bb089ecaac3279'
         def immutable(relative):
@@ -239,7 +346,11 @@ class Controls(unittest.TestCase):
         old_outer=immutable('glm53-prefill-measurement-parent-v1/supervisor.py')
         self.assertEqual(hashlib.sha256(old_helper).hexdigest(),'4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef')
         self.assertEqual(hashlib.sha256(old_parent).hexdigest(),'2d4358d7739d2cda975107e8982caa8dda2248ee67453de2aafb8f8e4eb82595')
-        self.assertEqual(old_outer,(HERE/'supervisor.py').read_bytes())
+        self.assertEqual(hashlib.sha256(old_outer).hexdigest(),'d7a5107516b566cf19cd45f23f384ede8bae77941ae13c1d7afb03bdc5675ee7')
+        self.assertTrue(same(ast.parse(old_outer),project_outer_components(ast.parse((HERE/'supervisor.py').read_bytes()))))
+        defaults=[n.value for n in ast.parse((HERE/'parent.py').read_bytes()).body if isinstance(n,ast.Assign)
+                  and any(isinstance(t,ast.Name) and t.id=='COMPONENT_CHECKS' for t in n.targets)]
+        self.assertEqual(len(defaults),1);self.assertIs(ast.literal_eval(defaults[0]),False)
         helper=load('native_first_output_default_companion',P.MEASURE)
         with tempfile.TemporaryDirectory(prefix='immutable-prefill-default-CPU-') as tmp:
             original_helper=Path(tmp)/'measure.py'
@@ -254,7 +365,7 @@ class Controls(unittest.TestCase):
         old_tree=ast.parse(old_helper)
         for name in ('cold_request','assess','bound','query','samples'):
             self.assertTrue(same(next(n for n in old_tree.body if isinstance(n,ast.FunctionDef) and n.name==name),
-                                 function(P.MEASURE,name)),name)
+                                 project_source_scope(function(P.MEASURE,name))),name)
         previous=ast.parse(old_parent)
         for name in ('launch_argv','request_owned','collect_ordinary','ordinary_seal',
                      'ordinary_completion','ordinary_failure_evidence'):
@@ -576,7 +687,7 @@ Path(sys.argv[3]).write_text(json.dumps(v))
             self.assertTrue(same(old,project_real_omp(next(n for n in current_parent.body if isinstance(n,ast.FunctionDef) and n.name==old.name))),old.name)
         prior_helper=ast.parse(old_helper)
         for old in (n for n in prior_helper.body if isinstance(n,ast.FunctionDef) and n.name not in {'plan','wmma_scope'}):
-            self.assertTrue(same(old,project_real_omp(function(P.MEASURE,old.name))),old.name)
+            self.assertTrue(same(old,project_real_omp(project_source_scope(function(P.MEASURE,old.name)))),old.name)
         # Compare old default views against its real immutable plan bytes,
         # never the extended mutable plan reinterpreted as historical output.
         with tempfile.TemporaryDirectory(prefix='immutable-mhc-default-CPU-') as tmp:
@@ -1133,19 +1244,19 @@ class RealOmpParentControls(unittest.TestCase):
         extra=next(n for n in ast.walk(changed) if isinstance(n,ast.keyword) and n.arg is None
                    and isinstance(n.value,ast.IfExp) and ast.unparse(n.value.test)=='REAL_OMP')
         extra.value.body.keys[0].value='unreviewed_scope'
-        with self.assertRaisesRegex(AssertionError,'UNREVIEWED_REAL_OMP_AST_DELTA'):
+        with self.assertRaisesRegex(AssertionError,'UNREVIEWED_(REAL_OMP|COMPONENT)_AST_DELTA'):
             project_real_omp(changed)
         changed=copy.deepcopy(current)
         labels=[n for n in ast.walk(changed) if isinstance(n,ast.IfExp) and
                 ast.unparse(n.test)=='REAL_OMP' and isinstance(n.body,ast.Constant)]
         self.assertEqual(len(labels),1);labels[0].body.value='unreviewed label'
-        with self.assertRaisesRegex(AssertionError,'UNREVIEWED_REAL_OMP_AST_DELTA'):
+        with self.assertRaisesRegex(AssertionError,'UNREVIEWED_(REAL_OMP|COMPONENT)_AST_DELTA'):
             project_real_omp(changed)
 
     def test_explicit_test_class_selection_and_default_complete_inventory(self):
         for names in (None,['Controls'],['RealOmpParentControls']):
             suite,selected=selected_cpu_tests(names)
-            expected=['Controls','RealOmpParentControls'] if names is None else names
+            expected=['Controls','RealOmpParentControls','ComponentParentControls'] if names is None else names
             self.assertEqual(selected,expected)
             self.assertEqual(suite.countTestCases(),sum(len(unittest.defaultTestLoader.getTestCaseNames(globals()[n])) for n in expected))
         for names in (['unknown'],['Controls','Controls']):
@@ -1171,7 +1282,7 @@ class RealOmpParentControls(unittest.TestCase):
         extra=next(k.value for k in calls[0].keywords if k.arg is None)
         out=Path('/cpu-existing-owned-out')
         for real,collection in ((False,None),(False,'CPU_PINNED_PLAN'),(True,None)):
-            env={'REAL_OMP':real,'COLLECTION_PLAN':collection,'real_omp_request_scope':P.real_omp_request_scope,
+            env={'COMPONENT_CHECKS':False,'REAL_OMP':real,'COLLECTION_PLAN':collection,'real_omp_request_scope':P.real_omp_request_scope,
                  'checks':dict(session_completed=True,metric_scope_complete=True),'out':out}
             with patch.object(P,'REAL_OMP',real):
                 label=eval(compile(ast.Expression(scope),'<actual-publication-scope>','eval'),env)
@@ -1190,6 +1301,11 @@ class RealOmpParentControls(unittest.TestCase):
                 expected=('original ordinary NSR2 token-seal collection only' if collection is not None else
                           'cold initial OMP prompt; host and per-rank event diagnostic only')
                 self.assertEqual(label,expected)
+        env={'COMPONENT_CHECKS':True,'REAL_OMP':False,'COLLECTION_PLAN':None,
+             'real_omp_request_scope':P.real_omp_request_scope,'checks':{},'out':out}
+        self.assertEqual(eval(compile(ast.Expression(scope),'<actual-component-publication-scope>','eval'),env),
+                         'synthetic mHC numerics on stopped strix3; no model or timing qualification')
+        self.assertEqual(eval(compile(ast.Expression(extra),'<actual-component-publication-extra>','eval'),env),{})
 
     def test_actual_copy_preserves_opt_in_and_closed_default(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -1199,9 +1315,52 @@ class RealOmpParentControls(unittest.TestCase):
             self.assertEqual(copied.RUNTIME,P.RUNTIME)
             self.assertIsNone(copied.STAGE)
 
+
+class ComponentParentControls(unittest.TestCase):
+    def test_component_modes_refuse_before_source_children_or_lease(self):
+        with patch.object(P,'COMPONENT_CHECKS',True),patch.object(P,'REAL_OMP',True):
+            with self.assertRaisesRegex(AssertionError,'EXCLUSIVE_COMPONENT_CHECKS_MODE'):P.local_plan()
+        with patch.object(P,'COMPONENT_CHECKS',True),patch.object(P,'COLLECTION_PLAN','unproven'):
+            with self.assertRaisesRegex(AssertionError,'EXCLUSIVE_COMPONENT_CHECKS_MODE'):P.local_plan()
+
+    def test_launch_failure_still_cleans_guardian_and_fetches_typed_evidence(self):
+        helper=load('component_parent_companion',P.MEASURE);events=[]
+        with tempfile.TemporaryDirectory() as temporary:
+            out=Path(temporary);src=out/'src';src.mkdir();(src/'measure.py').write_text('CPU source stub')
+            def run(argv,name,timeout):
+                events.append((name,timeout))
+                if name=='component-launch.jsonl':raise RuntimeError('CPU injected command failure')
+            with patch.object(P,'LABEL','codex-prefill-component-cpu'),patch.object(P,'RUNTIME',helper.COMPONENT_RUNTIME), \
+                 patch.object(helper,'component_checks_profile',return_value={'CPU_stub':True}), \
+                 patch.object(P,'COMPONENT_GUARDIAN',HERE.parent/'glm53-kda-boundary-replay-owned-v1/remote-guardian.py'):
+                with self.assertRaisesRegex(RuntimeError,'CPU injected command failure'):
+                    P.component_sequence(run,NS(atom=lambda p,v:p.write_text(json.dumps(v))),helper,src,out,
+                        {h:{'boot':'CPU-boot'} for h in P.HOSTS})
+            names=[name for name,_ in events]
+            self.assertLess(names.index('component-launch.jsonl'),names.index('component-cleanup.jsonl'))
+            self.assertEqual(sum(name.startswith('component-fetch-') for name in names),5)
+            self.assertEqual(dict(events)['component-launch.jsonl'],1300)
+            self.assertEqual(dict(events)['component-cleanup.jsonl'],30)
+
+    def test_restoration_and_ownership_prefix_exact_even_after_component_failure(self):
+        execute=function(HERE/'parent.py','execute')
+        final=next(n for n in execute.body if isinstance(n,ast.Try)).finalbody
+        pin=hashlib.sha256(ast.dump(ast.Module(final[:-1],type_ignores=[]),include_attributes=False).encode()).hexdigest()
+        self.assertEqual(pin,'13635c685a9e9eec4ec11d415f33028e9769df33291da96554495227f06527b4')
+        current=project_components(execute)
+        self.assertEqual(hashlib.sha256(ast.dump(current,include_attributes=False).encode()).hexdigest(),
+                         '2cd4ecbe20a5c45436e9301f469ff3d39db973b5518b2cba45246345f32fa99d')
+        changed=copy.deepcopy(execute)
+        restore=next(n for n in ast.walk(changed) if isinstance(n,ast.Call) and ast.unparse(n.func)=='run'
+                     and len(n.args)==3 and isinstance(n.args[-1],ast.Constant) and n.args[-1].value==360)
+        restore.args[-1].value=361
+        self.assertNotEqual(hashlib.sha256(ast.dump(project_components(changed),include_attributes=False).encode()).hexdigest(),
+                            '2cd4ecbe20a5c45436e9301f469ff3d39db973b5518b2cba45246345f32fa99d')
+
+
 def selected_cpu_tests(selectors=None):
     """No silent selector omission; default executes every maintained class."""
-    available={'Controls':Controls,'RealOmpParentControls':RealOmpParentControls}
+    available={'Controls':Controls,'RealOmpParentControls':RealOmpParentControls,'ComponentParentControls':ComponentParentControls}
     selected=list(selectors) if selectors else list(available)
     if len(selected)!=len(set(selected)) or any(n not in available for n in selected):
         raise ValueError('EXPLICIT_CPU_TEST_CLASS_REQUIRED')

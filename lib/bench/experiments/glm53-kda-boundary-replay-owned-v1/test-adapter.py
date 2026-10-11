@@ -49,6 +49,31 @@ class WithoutServingProvider(ast.NodeTransformer):
         return self.generic_visit(node)
 
 
+COMPONENT_GUARDIAN_DEFAULT_AST = frozenset({
+    '3ea3cd9bba03b1e7a76e66a593a03f1dd60040165177a921a9e377426f4a451b',
+    '72e7e6084252ba47908ea88a2627d132326da85244980790ced53da1dd641d39',
+    'c58bde5cb7e0421c23700400ca235740bb30d1656d967d89634acc43a77e3d10',
+})
+
+
+class WithoutComponentChecks(ast.NodeTransformer):
+    """Specialize only the three exact reviewed absent-component branches."""
+    def visit_If(self, node):
+        condition = ast.unparse(node.test)
+        if condition in ("plan.get('component_checks') is not None",
+                         "original_serving_environment is not None and plan.get('component_checks') is None"):
+            pin = hashlib.sha256(ast.dump(node, include_attributes=False).encode()).hexdigest()
+            assert pin in COMPONENT_GUARDIAN_DEFAULT_AST, 'UNREVIEWED_COMPONENT_GUARDIAN_AST_DELTA'
+            if condition == "plan.get('component_checks') is not None":
+                return [self.visit(n) for n in node.orelse]
+            node.test = ast.parse('original_serving_environment is not None', mode='eval').body
+        return self.generic_visit(node)
+
+
+def guardian_default(node):
+    return WithoutServingProvider().visit(WithoutComponentChecks().visit(copy.deepcopy(node)))
+
+
 def closed_fixture():
     refs={name:dict(path='closed/'+name+'.json',original_path='/test/'+name+'.json',sha256='a'*64)
           for name in ('packet','closure','terminal','chunks','bound_manifest','capture_plan','identities','reader_report')}
@@ -145,7 +170,7 @@ class Adapter(unittest.TestCase):
         self.assertEqual(set(old)-{'main'},set(new)-{'main','fetch_evidence','load_adapter'})
         for name in old.keys()-{'main'}:self.assertEqual(old[name],new[name],name)
         before=nodes(BASE/'remote-guardian.py')
-        after={n.name:ast.dump(WithoutServingProvider().visit(n),include_attributes=False) for n in ast.parse((HERE/'remote-guardian.py').read_text()).body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name!='serving_environment'}
+        after={n.name:ast.dump(guardian_default(n),include_attributes=False) for n in ast.parse((HERE/'remote-guardian.py').read_text()).body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name!='serving_environment'}
         self.assertEqual(before,after)
         self.assertEqual(nodes(BASE/'trained-base.py')['Progress'],nodes(HERE/'progress.py')['Progress'])
         tree=ast.parse((HERE/'remote-helper.py').read_text());run=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='run')
@@ -156,6 +181,30 @@ class Adapter(unittest.TestCase):
         constants={n.targets[0].id:ast.literal_eval(n.value) for n in guardian.body if isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id in ('FIXTURE_SECONDS','GUARDIAN_BOUND_SECONDS','LAUNCH_WAIT_SECONDS')}
         self.assertEqual(constants,dict(FIXTURE_SECONDS=600,GUARDIAN_BOUND_SECONDS=630,LAUNCH_WAIT_SECONDS=635))
         self.assertEqual((4*3036,4*2024,4*12,4*6),(12144,8096,48,24))
+
+    def test_component_guardian_default_projection_rejects_branch_and_keeps_cleanup_mutations(self):
+        tree = ast.parse((HERE/'remote-guardian.py').read_text())
+        guard = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'guard')
+        baseline = next(n for n in ast.parse((BASE/'remote-guardian.py').read_text()).body
+                        if isinstance(n, ast.FunctionDef) and n.name == 'guard')
+        dump = lambda n: ast.dump(n, include_attributes=False)
+        self.assertEqual(dump(guardian_default(guard)), dump(baseline))
+        branches = [n for n in ast.walk(guard) if isinstance(n, ast.If) and ast.unparse(n.test) in
+                    ("plan.get('component_checks') is not None",
+                     "original_serving_environment is not None and plan.get('component_checks') is None")]
+        self.assertEqual(len(branches), 3)
+        changed = copy.deepcopy(guard)
+        branch = next(n for n in ast.walk(changed) if isinstance(n, ast.If)
+                      and ast.unparse(n.test) == "plan.get('component_checks') is not None")
+        branch.body.append(ast.Expr(value=ast.Call(func=ast.Name(id='unreviewed_effect', ctx=ast.Load()),
+                                                  args=[], keywords=[])))
+        with self.assertRaisesRegex(AssertionError, 'UNREVIEWED_COMPONENT_GUARDIAN_AST_DELTA'):
+            guardian_default(changed)
+        changed = copy.deepcopy(guard)
+        cleanup = next(n for n in ast.walk(changed) if isinstance(n, ast.Call)
+                       and isinstance(n.func, ast.Name) and n.func.id == 'cleanup')
+        cleanup.args[1] = ast.Dict(keys=[], values=[])
+        self.assertNotEqual(dump(guardian_default(changed)), dump(baseline))
 
     def test_snapshot_fetch_partial_paths_hashes_and_mutation(self):
         with tempfile.TemporaryDirectory() as d:
@@ -527,7 +576,7 @@ class OriginalServingProvider(unittest.TestCase):
         for name in ('owned.py','remote-helper.py','remote-guardian.py'):
             old=functions(self.fixture/name);new=functions(HERE/name)
             for key in old:
-                node=WithoutServingProvider().visit(copy.deepcopy(new[key]))
+                node=guardian_default(new[key]) if name=='remote-guardian.py' else WithoutServingProvider().visit(copy.deepcopy(new[key]))
                 self.assertEqual(ast.dump(node,include_attributes=False),ast.dump(old[key],include_attributes=False),(name,key))
         for name in ('parent-template.py','fetch.py','progress.py'):
             original='parent-arm.py' if name=='parent-template.py' else name

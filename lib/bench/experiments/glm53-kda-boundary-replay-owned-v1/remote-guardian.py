@@ -146,9 +146,20 @@ def guard(args):
             assert hashlib.sha256((out/'fixture'/name).read_bytes()).hexdigest()==expected,name
         plan=json.loads((out/'fixture/plan.json').read_text());assert plan['runtime']==RUNTIME
         assert plan['remote_helper_sha256']==args.helper_sha
-        original_serving_environment=serving_environment(out/'fixture',plan)
-        argv=[RUNTIME+'/bin/sglang-python',str(out/'fixture/remote-helper.py'),'run','--campaign-lock-held',
-              '--plan',str(out/'fixture/plan.json'),'--out',str(out/'gpu.json')]
+        if plan.get('component_checks') is not None:
+            import importlib.util
+            sys.dont_write_bytecode=True
+            spec=importlib.util.spec_from_file_location('guardian_mhc_component',out/'fixture/remote-helper.py')
+            component=importlib.util.module_from_spec(spec);spec.loader.exec_module(component)
+            assert component.COMPONENT_CHECKS is True and plan['component_checks']==component.component_checks_profile()
+            assert FIXTURE_SECONDS==1240 and GUARDIAN_BOUND_SECONDS==1270 and LAUNCH_WAIT_SECONDS==1275
+            original_serving_environment=component.component_environment(out,'1')
+            argv=[RUNTIME+'/bin/sglang-python',str(out/'fixture/remote-helper.py'),'--request',
+                  '--campaign-lock-held','--out',str(out/'gpu.json')]
+        else:
+            original_serving_environment=serving_environment(out/'fixture',plan)
+            argv=[RUNTIME+'/bin/sglang-python',str(out/'fixture/remote-helper.py'),'run','--campaign-lock-held',
+                  '--plan',str(out/'fixture/plan.json'),'--out',str(out/'gpu.json')]
         read_fd,write_fd=os.pipe()
         leader=os.fork()
         if leader==0:
@@ -176,17 +187,20 @@ def guard(args):
             known[leader]=row['birth']
             atom(out/'fixture-owner.json',dict(**row,argv=argv,guardian=process(os.getpid()),deadline_seconds=FIXTURE_SECONDS,
                                               guardian_total_bound_seconds=GUARDIAN_BOUND_SECONDS,gate='GPU exec blocked until this receipt was fsynced'))
-            if original_serving_environment is not None:
+            if original_serving_environment is not None and plan.get('component_checks') is None:
                 witness=json.loads((out/'fixture-owner.json').read_bytes())
                 witness['original_serving_provider']=dict(
                     prepared_environment={k:original_serving_environment[k] for k in plan['original_serving_provider']['launch_environment']},
                     scope='Fixed allowlist prepared for the gated child exec; actual bootstrap and loaded libraries checked by helper before CUDA init.')
                 atom(out/'fixture-owner.json',witness)
-            with urllib.request.urlopen('http://192.168.23.25:31041/v1/loads?include=core,spec',timeout=5) as response:
-                loads=json.load(response)['loads']
-            keys=('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens','num_active_tokens')
-            atom(out/'remote-idle-before.json',loads)
-            assert loads and all(type(r.get(k)) is int and r[k]==0 for r in loads for k in keys),'Production busy before GPU exec'
+            if plan.get('component_checks') is not None:
+                atom(out/'remote-idle-before.json',component.component_stopped('strix-3',plan['boot']))
+            else:
+                with urllib.request.urlopen('http://192.168.23.25:31041/v1/loads?include=core,spec',timeout=5) as response:
+                    loads=json.load(response)['loads']
+                keys=('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens','num_active_tokens')
+                atom(out/'remote-idle-before.json',loads)
+                assert loads and all(type(r.get(k)) is int and r[k]==0 for r in loads for k in keys),'Production busy before GPU exec'
             os.write(write_fd,b'G')
         finally:os.close(write_fd)
         deadline=min(time.monotonic()+FIXTURE_SECONDS,start+GUARDIAN_BOUND_SECONDS-15)

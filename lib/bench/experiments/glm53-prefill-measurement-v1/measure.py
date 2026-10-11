@@ -44,6 +44,8 @@ MHC_PREFILL = None
 NATIVE_FIRST_OUTPUT = False
 # Explicit real-client task; historical HTTP/native paths remain default.
 REAL_OMP = False
+# Default-off synthetic mHC numerics in the existing guardian-owned subtree.
+COMPONENT_CHECKS = False
 FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None
 FIRST_OUTPUT_COUNT = 114990
 FIRST_OUTPUT_ID_SHA = 'a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a'
@@ -92,7 +94,9 @@ def effective_nonce():
     return LABEL if SEMANTIC_NONCE is None else SEMANTIC_NONCE
 
 
-def plan():
+def plan(*, source_scope='local_client'):
+    need(type(source_scope) is str and source_scope in ('local_client','node_metrics'),
+         'SOURCE_QUALIFICATION_SCOPE')
     nonce = effective_nonce()  # Invalid explicit input refuses before source/lock/HTTP work.
     need(MOE_WMMA is None or (type(MOE_WMMA) is str and MOE_WMMA in ('0','1')), 'INVALID_MOE_WMMA_FLAG')
     need(MHC_PREFILL is None or (type(MHC_PREFILL) is str and MHC_PREFILL in ('0','1')), 'INVALID_MHC_PREFILL_FLAG')
@@ -102,9 +106,11 @@ def plan():
         value.pop('optional_mhc_prefill', None)
     need(type(REAL_OMP) is bool and not (REAL_OMP and NATIVE_FIRST_OUTPUT), 'REAL_OMP_EXCLUSIVE_MODE')
     if REAL_OMP:
-        real_omp_plan(value['optional_real_omp'])
+        real_omp_plan(value['optional_real_omp'], source_scope=source_scope)
     else:
         value.pop('optional_real_omp', None)  # Original plan view is unchanged.
+    if COMPONENT_CHECKS:
+        value['component_checks']=component_checks_profile()
     for path, pin in value['source_pins'].items():
         need(sha(path) == pin, 'SOURCE_PIN')
     bindings = {k: globals()[k] for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')}
@@ -123,8 +129,8 @@ def plan():
                 live_work_performed=False)
 
 
-def bound():
-    plan()
+def bound(*, source_scope='local_client'):
+    plan(source_scope=source_scope)
     need(all(globals()[k] is not None for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL')), 'ROOT_BINDINGS_UNBOUND')
     need(re.fullmatch(r'codex-prefill-[a-z0-9-]+', LABEL), 'NSR2_FRESH_SCOPE')
     if MOE_WMMA is None:
@@ -134,12 +140,12 @@ def bound():
              'MOE_WMMA_FRESH_OVERLAY_REQUIRED')
     need(sha(STAGE) == STAGE_SHA, 'ROOT_RUNTIME_ATTESTATION_PIN')
     if MOE_WMMA is not None:
-        wmma_scope(Path(RUNTIME), Path(SERVE), Path(STAGE))
+        wmma_scope(Path(RUNTIME), Path(SERVE), Path(STAGE), source_scope=source_scope)
 
 
-def wmma_scope(runtime, serve, stage_path):
+def wmma_scope(runtime, serve, stage_path, *, source_scope='local_client'):
     """Same-package source/build/stage proof, never a loaded/model qualification."""
-    expected = plan()['optional_moe_wmma']['source_proof']
+    expected = plan(source_scope=source_scope)['optional_moe_wmma']['source_proof']
     package = runtime/'share/nsr2-forced-reference'
     proof_path, cpu_path = package/'correspondence.json', package/'installed-cpu.json'
     proof, cpu = (json.loads(p.read_bytes()) for p in (proof_path,cpu_path))
@@ -154,7 +160,7 @@ def wmma_scope(runtime, serve, stage_path):
         changed.add(site+'sglang/srt/managers/scheduler.py')
     mhc = None
     if MHC_PREFILL is not None:
-        mhc = plan()['optional_mhc_prefill']
+        mhc = plan(source_scope=source_scope)['optional_mhc_prefill']
         source = mhc['source_proof']
         need(MOE_WMMA == '1' and proof.get('mhc_prefill') == source and source['enabled'] is True,
              'MHC_PREFILL_SOURCE_PROOF')
@@ -253,8 +259,8 @@ def samples(text, rank):
 
 
 def query(host):
-    """Root runs once on that host through existing run_owned; read-only HTTP."""
-    bound()
+    """Node-local metrics: runtime sources verified; local OMP client pins are separate."""
+    bound(source_scope='node_metrics')
     need(os.uname().nodename.split('.')[0] == host, 'QUERY_MUST_EXECUTE_ON_EXPECTED_NODE')
     rank, ip = HOSTS[host]
     with urllib.request.urlopen(f'http://{ip}:31041/metrics', timeout=5) as response:
@@ -588,8 +594,10 @@ def assess(before, after, after_repeat, request):
 
 
 
-def real_omp_plan(profile=None):
-    """Local source validation only: no SDK import, child, lease, or request."""
+def real_omp_plan(profile=None, *, source_scope='local_client'):
+    """Task semantics stay strict; local_client additionally verifies client bytes."""
+    need(type(source_scope) is str and source_scope in ('local_client','node_metrics'),
+         'SOURCE_QUALIFICATION_SCOPE')
     need(type(REAL_OMP) is bool, 'REAL_OMP_BOOLEAN')
     if not REAL_OMP:
         return None
@@ -604,8 +612,9 @@ def real_omp_plan(profile=None):
          and profile['base_url']=='http://192.168.23.25:31041/v1'
          and profile['context_limit']==131072 and profile['max_output_tokens']==1024,
          'REAL_OMP_CLUSTER_SCOPE')
-    for path,pin in profile['source_pins'].items():
-        need(sha(path)==pin, 'REAL_OMP_SOURCE_PIN')
+    if source_scope == 'local_client':
+        for path,pin in profile['source_pins'].items():
+            need(sha(path)==pin, 'REAL_OMP_SOURCE_PIN')
     context=profile['context']
     need(sha(context['path'])==context['sha256'] and Path(context['path']).stat().st_size==context['bytes'],
          'REAL_OMP_LONG_CONTEXT_PIN')
@@ -977,7 +986,215 @@ def real_omp_completion(before,after,repeat,request):
         single_cold_prefill_assessor_applied=False,model_distribution_quality='UNASSESSED',
         performance_qualification=False,hardware_roofline_claim=False)
 
+COMPONENT_RUNTIME = '/nix/store/8j7hmswnk40m27lgc05cx4n92ffr6yz6-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-mhc-prefill-0.5.20'
+COMPONENT_SCRIPTS = {
+    'glm53-mhc-prefill-check.py':'c10f9da3a42d87d6096d325da3c8db6043659dec3a7b461337b99cb2267fe5c8',
+    'glm53-mhc-check.py':'491f705803313bbe8065ab720b9790cb0200f1c9276c026ab4e92c740ed44841',
+    'glm53-mhc-post-check.py':'ecbb476c597dfe91b3b450b12a78d26f877fa7f85338d8c66819d63449736115'}
+COMPONENT_RUNTIME_PINS = {
+    'bin/sglang-python':'4d6bea3c319c98b0c74ebccaac2862c2b6fddcf4e0dcf4ea1c3f74c602529d7d',
+    'bin/..sglang-python-wrapped-wrapped':'6f69a47af972a6ffe97bddcfcb65f3d7c9e6f7cd815e1e561ff7cdae5a7f7df8',
+    'lib/python3.13/site-packages/sglang/kernels/ops/layernorm/mhc.py':
+        'b5807aff08093ef60dfe22d60dfe2ea59ebd480ef1b4f671f2ed9b5b9e10b40e'}
+COMPONENT_COMMANDS = (
+    ('prefill','glm53-mhc-prefill-check.py','1',('32','33','63','65','302','1023','1024','1025')),
+    ('reference-off','glm53-mhc-check.py','0',()),
+    ('reference-on','glm53-mhc-check.py','1',()),
+    ('post','glm53-mhc-post-check.py','1',()))
+COMPONENT_MARKERS = {
+    'prefill':{'PASS'},
+    'reference':{'PASS mHC CPU double reference','PASS nonstandard mHC fallback',
+                 'PASS split mHC projection CPU double reference and graph replay'},
+    'post':{'PASS mHC post independent CPU double reference','PASS general mHC post fallback'}}
+
+
+def component_checks_profile():
+    need(COMPONENT_CHECKS is True and not REAL_OMP and not NATIVE_FIRST_OUTPUT,'EXCLUSIVE_COMPONENT_CHECKS_MODE')
+    for name,pin in COMPONENT_RUNTIME_PINS.items():
+        need(sha(Path(COMPONENT_RUNTIME)/name)==pin,'COMPONENT_RUNTIME_SOURCE_PIN')
+    return dict(schema='GLM53_MHC_COMPONENT_CHECKS_PROFILE_V1',runtime=COMPONENT_RUNTIME,
+        scripts=COMPONENT_SCRIPTS,commands=[dict(name=n,script=s,mhc_prefill=f,args=list(a),seconds=300)
+            for n,s,f,a in COMPONENT_COMMANDS],helper_seconds=1240,guardian_seconds=1270,
+        synthetic_only=True,trained_or_model_numerics=False,timing_qualification=False)
+
+
+def component_stopped(host,boot):
+    import os,subprocess
+    from pathlib import Path
+    assert os.uname().nodename.split('.',1)[0]==host and Path('/proc/sys/kernel/random/boot_id').read_text().strip()==boot
+    raw=subprocess.check_output(['systemctl','show','glm53-serve','--property=ActiveState,SubState,MainPID,ControlGroup'],timeout=5)
+    fields=dict(line.split('=',1) for line in raw.decode().splitlines())
+    assert fields['ActiveState']=='inactive' and fields['SubState']=='dead' and fields['MainPID']=='0','SERVING_NOT_STOPPED'
+    group=fields['ControlGroup']
+    if group:
+        assert group.startswith('/') and '..' not in group.split('/')
+        path=Path('/sys/fs/cgroup')/group.lstrip('/')
+        assert all(not p.read_text().strip() for p in path.rglob('cgroup.procs')),'SERVING_CGROUP_NOT_EMPTY'
+    return dict(host=host,boot=boot,unit_inactive=True,main_pid_zero=True,cgroup_empty=True)
+
+
+def component_environment(root,flag):
+    # The fixed wrapper supplies its Nix closure; no serving-provider equivalence claim.
+    return dict(PATH='/run/current-system/sw/bin',HOME=str(root),TMPDIR=str(root),
+        PYTHONDONTWRITEBYTECODE='1',NIX_PYTHONPATH='',PYTHONPATH='',SGLANG_USE_AITER='0',
+        SGLANG_OPT_USE_TILELANG_MHC_PRE='0',SGLANG_OPT_USE_TILELANG_MHC_POST='0',
+        SGLANG_GLM53_MHC_PREFILL=flag,SGLANG_GLM53_MHC_TILES='32,32,64,4',TILES='')
+
+
+def component_rows(kind,rows,markers):
+    family='reference' if kind.startswith('reference-') else kind
+    need(len(markers)==len(set(markers)) and set(markers)==COMPONENT_MARKERS[family],'COMPONENT_COMPLETE_PASS_MARKERS')
+    def finite(v):return type(v) in (int,float) and math.isfinite(v) and v>=0
+    need(all(isinstance(r,dict) and type(r.get('tokens')) is int for r in rows),'COMPONENT_TYPED_ROWS')
+    if family=='prefill':
+        need([r['tokens'] for r in rows]==[32,33,63,65,302,1023,1024,1025]
+             and all(r['good'] is True and all(finite(r[k]) for k in ('torch_ms','fused_ms','ratio','post_max','combine_max','layer_max'))
+                     and type(r['layer_changed']) is int and 0<=r['layer_changed']<=r['tokens']*4096
+                     and r['layer_values']==r['tokens']*4096 for r in rows),'COMPONENT_PREFILL_ROWS')
+    elif family=='reference':
+        first,projection=rows[:10],rows[10:]
+        need([(r['tokens'],r['base_scale']) for r in first]==[(t,b) for t in (1,17,32,33,1024) for b in (1,10)]
+             and all(set(r) in ({'tokens','base_scale','relative_l2'},{'tokens','base_scale','relative_l2','eager_ms','hip_ms'})
+                     and type(r['base_scale']) is int and len(r['relative_l2'])==3 and all(finite(v) for v in r['relative_l2'])
+                     and r['relative_l2'][0]<1e-5 and r['relative_l2'][1]<1e-5 and r['relative_l2'][2]<.004 for r in first)
+             and [(r['tokens'],r['input_magnitude']) for r in projection]==[(t,m) for t in (1,4,32) for m in (0,1e-5,1,100)]
+             and all(set(r)=={'tokens','input_magnitude','projection','max_abs_double','graph_repeat_exact'}
+                     and r['projection'] is True and r['graph_repeat_exact'] is True and finite(r['max_abs_double']) for r in projection),
+             'COMPONENT_REFERENCE_ROWS')
+    else:
+        need([(r['tokens'],r['hidden'],r['strided'],r['dtype']) for r in rows]==
+             [(t,h,s,d) for t,h,s in ((0,4096,False),(1,4096,False),(17,4096,False),(1024,4096,False),(7,257,False),(17,4096,True))
+              for d in ('torch.bfloat16','torch.float32')]
+             and all(set(r) in ({'tokens','hidden','strided','dtype','relative_l2'},
+                                {'tokens','hidden','strided','dtype','relative_l2','torch_ms','triton_ms'})
+                     and type(r['hidden']) is int and type(r['strided']) is bool
+                     and finite(r['relative_l2']) and r['relative_l2']<(.004 if r['dtype']=='torch.bfloat16' else 1e-6) for r in rows),
+             'COMPONENT_POST_ROWS')
+    for row in rows:
+        for key in ('eager_ms','hip_ms','torch_ms','triton_ms'):
+            if key in row:need(finite(row[key]),'COMPONENT_FINITE_DIAGNOSTICS')
+
+
+def component_output(kind,raw,code):
+    need(type(raw) is bytes and len(raw)<=262144 and type(code) is int,'COMPONENT_EXIT_AND_OUTPUT_BOUND')
+    rows=[];markers=[];unknown=[]
+    pattern=r'rows\s+(\d+): torch\s+(\S+) ms, fused\s+(\S+) ms \(x(\S+)\); max \|d post\| (\S+) \|d comb\| (\S+); layer input differs in (\d+)/(\d+) values \(max (\S+) of row max\) (ok|FAIL)'
+    for line in raw.splitlines():
+        text=line.decode('utf-8',errors='replace')
+        if text in set().union(*COMPONENT_MARKERS.values()):markers.append(text);continue
+        match=re.fullmatch(pattern,text) if kind=='prefill' else None
+        if match:
+            t,a,b,c,d,e,n,total,f,good=match.groups()
+            rows.append(dict(tokens=int(t),torch_ms=float(a),fused_ms=float(b),ratio=float(c),post_max=float(d),
+                combine_max=float(e),layer_changed=int(n),layer_values=int(total),layer_max=float(f),good=good=='ok'))
+            if not all(math.isfinite(v) for v in rows[-1].values() if type(v) is float):
+                rows.pop();unknown.append(dict(bytes=len(line),sha256=hashlib.sha256(line).hexdigest()))
+            continue
+        try:row=json.loads(line)
+        except (ValueError,UnicodeDecodeError):row=None
+        allowed={'tokens','base_scale','relative_l2','eager_ms','hip_ms','projection','input_magnitude',
+                 'max_abs_double','graph_repeat_exact','hidden','strided','dtype','torch_ms','triton_ms'}
+        def safe(v):
+            return type(v) in (int,bool) or (type(v) is float and math.isfinite(v)) or \
+                (type(v) is str and v in ('torch.bfloat16','torch.float32')) or \
+                (type(v) is list and all(type(x) in (int,float) and math.isfinite(x) for x in v))
+        if isinstance(row,dict) and 'tokens' in row and kind!='prefill' and set(row)<=allowed and all(safe(v) for v in row.values()):
+            rows.append(row)
+        else:unknown.append(dict(bytes=len(line),sha256=hashlib.sha256(line).hexdigest()))
+    result=dict(exit_code=code,numerical_complete=False,rows=rows,pass_markers=markers,
+        stdout=dict(bytes=len(raw),lines=len(raw.splitlines()),sha256=hashlib.sha256(raw).hexdigest()),unknown_lines=unknown)
+    try:
+        need(code==0,'COMPONENT_NONZERO_EXIT')
+        component_rows(kind,rows,markers)
+        result['numerical_complete']=True
+    except (ValueError,KeyError,TypeError,IndexError) as exc:
+        result.update(error_type=type(exc).__name__,error_sha256=hashlib.sha256(str(exc).encode()).hexdigest())
+    return result
+
+
+def component_capture(proc,seconds):
+    # All script children inherit the guardian-owned helper's process group.
+    import selectors
+    output=bytearray();end=time.monotonic()+seconds
+    os.set_blocking(proc.stdout.fileno(),False)
+    with selectors.DefaultSelector() as selector:
+        selector.register(proc.stdout,selectors.EVENT_READ)
+        while selector.get_map():
+            need(time.monotonic()<end,'COMPONENT_300_SECOND_BOUND')
+            for key,_ in selector.select(min(.05,max(0,end-time.monotonic()))):
+                chunk=os.read(key.fd,8192)
+                if chunk:
+                    output.extend(chunk);need(len(output)<=262144,'COMPONENT_OUTPUT_BOUND')
+                else:selector.unregister(key.fileobj)
+        code=proc.wait(timeout=max(.001,end-time.monotonic()))
+    return bytes(output),code
+
+
+def component_run(out):
+    profile=component_checks_profile()
+    for name,pin in COMPONENT_SCRIPTS.items():need(sha(HERE/name)==pin,'COMPONENT_SCRIPT_PIN')
+    need(not out.exists(),'FRESH_COMPONENT_RESULT')
+    report=dict(schema='GLM53_MHC_COMPONENT_NUMERICS_V1',status='FAILED_OR_INCOMPLETE',profile=profile,commands=[])
+    def publish():
+        temporary=out.with_suffix('.tmp')
+        with temporary.open('w') as stream:
+            json.dump(report,stream,sort_keys=True,allow_nan=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
+        temporary.replace(out)
+    publish()
+    for name,script,flag,arguments in COMPONENT_COMMANDS:
+        row=dict(name=name,script=script,mhc_prefill=flag,exit_code=None,numerical_complete=False,seconds=300)
+        report['commands'].append(row);start=time.monotonic()
+        try:
+            proc=subprocess.Popen([COMPONENT_RUNTIME+'/bin/sglang-python',str(HERE/script),*arguments],
+                stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
+                env=component_environment(out.parent,flag))
+            raw,code=component_capture(proc,300);row['exit_code']=code
+            row.update(component_output(name,raw,code))
+            if not row['numerical_complete']:break
+        except BaseException as exc:
+            row.update(error_type=type(exc).__name__,error_sha256=hashlib.sha256(str(exc).encode()).hexdigest())
+            break  # Any timeout/nonzero/incomplete result stops all later commands.
+        finally:
+            row['wall_seconds']=time.monotonic()-start
+            if 'proc' in locals():proc.stdout.close();del proc
+            publish()
+    if len(report['commands'])==4 and all(r['numerical_complete'] for r in report['commands']):
+        report['status']='NUMERICS_PASSED_PENDING_GUARDIAN_CLEANUP'
+    publish()
+    return report['status']=='NUMERICS_PASSED_PENDING_GUARDIAN_CLEANUP'
+
+
+def component_completion(numerics,remote,stopped):
+    need(numerics['schema']=='GLM53_MHC_COMPONENT_NUMERICS_V1' and numerics['profile']==component_checks_profile()
+         and numerics['status']=='NUMERICS_PASSED_PENDING_GUARDIAN_CLEANUP','COMPONENT_NUMERICS_INCOMPLETE')
+    need(type(remote['fixture_exit']) is int and remote['fixture_exit']==0 and remote['execution_status']=='COMPLETED' and remote['cleanup']['status']=='PASS'
+         and remote['cleanup']['remaining_owned_descendants']==[] and remote['subreaper'] is True,'COMPONENT_REMOTE_OWNED_ZERO')
+    need([r['name'] for r in numerics['commands']]==[s[0] for s in COMPONENT_COMMANDS],'COMPONENT_SERIAL_ORDER')
+    for row,(_,script,flag,_) in zip(numerics['commands'],COMPONENT_COMMANDS):
+        need(row['script']==script and row['mhc_prefill']==flag and type(row['exit_code']) is int and row['exit_code']==0 and row['numerical_complete'] is True,
+             'COMPONENT_COMMAND_COMPLETION')
+        component_rows(row['name'],row['rows'],row['pass_markers'])
+    return dict(schema='GLM53_MHC_COMPONENT_COMPLETION_V1',status='COMPLETE_SYNTHETIC_MHC_NUMERICS_AND_REMOTE_CLEANUP',
+        numerics=numerics,remote_cleanup=remote['cleanup'],stopped=stopped,synthetic_only=True,
+        trained_weights_or_full_model_quality=False,actual_prefill_dispatch_attested=False,performance_qualified=False)
+
+
 def main():
+    if COMPONENT_CHECKS:
+        parser=argparse.ArgumentParser(description='Existing guardian-owned serial mHC numerics only')
+        mode=parser.add_mutually_exclusive_group(required=True)
+        mode.add_argument('--request',action='store_true')
+        mode.add_argument('--query-host',choices=HOSTS)
+        parser.add_argument('--campaign-lock-held',action='store_true',required=True)
+        parser.add_argument('--out',type=Path)
+        args=parser.parse_args()
+        if args.query_host:
+            print(json.dumps(query(args.query_host)));return
+        need(isinstance(args.out,Path),'COMPONENT_OUTPUT_REQUIRED')
+        passed=component_run(args.out)
+        print(json.dumps(dict(schema='GLM53_MHC_COMPONENT_FILTERED_RESULT_V1',numerics_complete=passed,
+                              guardian_cleanup_required_before_any_component_PASS=True)))
+        raise SystemExit(0 if passed else 1)
     global NATIVE_FIRST_OUTPUT, FIRST_OUTPUT_INPUTS, FIRST_OUTPUT_INPUTS_SHA, REAL_OMP
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group()

@@ -147,7 +147,13 @@ def run(h):
                    'OUTER_SEVEN_COUNTER_HEALTH')
             choice=h.read(lane/'production-chat.json')['choices'][0]
             h.need(choice['message'].get('content')=='42' and choice['finish_reason']=='stop','OUTER_EXACT42_STOP')
-            if parent().COLLECTION_PLAN is not None:
+            if parent().COMPONENT_CHECKS:
+                measurement=dict(component_checks_sha256=h.sha(lane/'component-checks.json'))
+                component=h.read(lane/'component-checks.json')
+                h.need(component['status']=='COMPLETE_SYNTHETIC_MHC_NUMERICS_AND_REMOTE_CLEANUP'
+                       and component['remote_cleanup']['status']=='PASS'
+                       and component['remote_cleanup']['remaining_owned_descendants']==[],'OUTER_COMPONENT_NUMERICS_AND_REMOTE_ZERO')
+            elif parent().COLLECTION_PLAN is not None:
                 h.need(set(result['checks']) == {'session_completed','ordinary_seal_complete',
                     'same_four_boots_and_dropins','restored_exact42_stop','restored_strict_idle','owned_cleanup_zero'},
                     'ORDINARY_COLLECTION_COMPLETION_REQUIRED')

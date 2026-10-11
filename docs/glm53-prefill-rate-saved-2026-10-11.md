@@ -22,10 +22,10 @@ Numerical compatibility, actual mHC invocation, full OMP, physical roofline and
 promotion remain unqualified. The
 [existing evidence JSON](../lib/bench/results/glm53-prefill-rate-saved-2026-10-11.json)
 includes all four completed root closures and unrounded values. Historical
-configuration differences have not been causally isolated. Real OMP's 38 source
-CPU controls passed, but the first live attempt failed in preflight before
-client/model/oracle execution. Restoration and owned/EX closure passed; a
-maintained fix is underway and full-task performance remains pending.
+configuration differences have not been causally isolated. The first real OMP
+live attempt failed in preflight before any task client, model request or oracle
+execution. Restoration and owned/EX closure passed. The maintained fix and
+component mode now pass 53 CPU controls; a full-task rerun remains pending.
 
 The original NSR2/y217 production baseline measured **293.47 uncached input tokens/s by
 TTFT**: 114,990 input tokens, zero cached tokens and 391.825842 seconds to first

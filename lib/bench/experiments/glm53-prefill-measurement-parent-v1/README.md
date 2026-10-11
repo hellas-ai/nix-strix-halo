@@ -336,6 +336,26 @@ owns the summary, unrounded values and all four root closure pins. Actual mHC
 invocation, numerical compatibility, full OMP, physical roofline and promotion
 remain unqualified; the historical 505.67 rate remains an unmatched reference.
 
+## Synthetic mHC component checks
+
+Explicit `COMPONENT_CHECKS=True` uses the same parent and outer with the staged
+8j7 package. The parent stops all four serving units and verifies unchanged
+boots, zero main PIDs and empty unit cgroups before one existing guardian runs
+the pinned scripts on strix-3. The serial sequence covers prefill sizes
+32/33/63/65/302/1023/1024/1025, CPU-double reference checks with mHC OFF and ON,
+and post/fallback checks. Each command has a 300-second bound; any failure stops
+the sequence. Complete rows and all late PASS markers are required, and overall
+completion also requires the guardian's cleanup PASS with zero descendants.
+
+The existing removal, exact42/stop, seven integer-zero idle counters and
+four-host restoration remain final checks on success or failure. This mode is
+OFF by default and exclusive with native, real OMP and ordinary-seal requests.
+The [source receipt](../../results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
+consolidates all 53 CPU controls and the successful local component dry run.
+GPU results are pending. A successful run qualifies the tested synthetic
+geometry; trained model numerics, actual model dispatch and performance need
+separate evidence.
+
 ## Real OMP coding workload
 
 The existing parent and request helper support explicit `REAL_OMP=True` in a
@@ -343,7 +363,7 @@ fresh source-bound copy. The default remains the ordinary cold request. This
 mode reuses installed OMP18.4.6 and its Python SDK inside the same owned request
 subtree; it does not add another serving controller. The
 [source and CPU receipt](../../results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
-records all 38 controls passing and an actual independent oracle run that
+records all 53 controls passing and the actual independent baseline oracle run that
 detects the known starting bug across 11 executed cases, with no skips.
 
 The workload contains three fixed prompts over the long code context. The first
@@ -361,10 +381,12 @@ fallback disabled. The existing request bound is 900 seconds; the internal
 session bound is 840 seconds. Completion means the current coding oracle passed;
 it does not qualify the original sampling distribution or hardware roofline.
 The single-cold-prefill assessor is not applied to these multi-turn counters.
-The first live NSR2/y217 attempt failed in preflight because the OMP SDK source
-closure was absent on strix-3; no client, model or live oracle executed.
-Production restored and owned/EX cleanup closed. A maintained fix is underway;
-full-task performance and a repeatable end-to-end gain remain pending.
+The first live NSR2/y217 attempt failed in preflight because a node metric query
+validated controller-only OMP SDK sources. No task client, model request or live
+oracle executed; production restored and owned/EX cleanup closed. The fixed
+node query retains runtime, source, context and rank checks while local plans
+and real requests validate all client sources. All 53 maintained prefill CPU
+controls pass; a full-task rerun and repeatable end-to-end gain remain pending.
 
 ## Historical entrypoints and preserved evidence
 

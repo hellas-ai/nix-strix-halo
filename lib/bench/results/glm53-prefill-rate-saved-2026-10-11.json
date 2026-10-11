@@ -128,12 +128,16 @@
   },
   "latest_real_omp_attempt": {
     "failure": "Remote metrics preflight validated controller-only OMP SDK source pins; first required source absent on strix-3.",
-    "maintained_source_repair": "IN_PROGRESS",
+    "maintained_source_repair": "PASS_ALL53_CPU_CONTROLS; LIVE_RERUN_PENDING",
     "owned_and_inherited_EX_closed": true,
     "production_restored": true,
     "root_closure": {
       "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-original-preflight-failure-closure-v1.json",
       "sha256": "508212f5a104789a13a31f95b084f47ad8db48ba9a3e183c0790a631b0c184fa"
+    },
+    "source_qualification": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
+      "sha256": "88d9bb521b41f2191ee3d51e27f04ac17b7d2fa79a9bc5f234265a3e6d4d5012"
     },
     "status": "FAILED_BEFORE_MODEL_REQUEST_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
     "task_oracle_or_model_request_executed": false,

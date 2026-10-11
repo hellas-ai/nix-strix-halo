@@ -26,9 +26,11 @@ HERE = Path(__file__).resolve().parent
 BENCH = Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench')
 ASSETS = BENCH / 'experiments/glm53-prefill-measurement-v1'
 MEASURE = ASSETS / 'measure.py'
-MEASURE_SHA = 'a277916dee79c81e554a63137808f832d271960281942dd89177e90417f1a701'
+MEASURE_SHA = 'dab337540625799fc60dd7f4fe33a2a425215541ac12effe3c2c2059805a8421'
 SOURCE_PLAN = ASSETS / 'source-plan.json'
 SOURCE_PLAN_SHA = '31a3f4057427d45214cb976a939cb1b27a11f0081b57016aade109ea7260ed56'
+COMPONENT_GUARDIAN = BENCH / 'experiments/glm53-kda-boundary-replay-owned-v1/remote-guardian.py'
+COMPONENT_GUARDIAN_SHA = '3c9776a1553cbebac7d4fbed15ecfc17401e3967afd918f4664b9990fb9730f9'
 W = G / 'codex/omp-static-graph-fixture-v2'
 IDENTITY_SOURCE = BENCH / 'glm53-moe-operand-capture-arm-v2.py'
 IDENTITY_SHA = '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799'
@@ -38,6 +40,7 @@ MOE_WMMA = None  # Explicit0/1 only after same-package overlay/stage binding.
 MHC_PREFILL = None  # Explicit0/1 only with MOE_WMMA1 and exact0017 package/stage.
 NATIVE_FIRST_OUTPUT = False  # Explicit one-token native distribution diagnostic.
 REAL_OMP = False  # One long-context multi-turn coding task, same owned request lane.
+COMPONENT_CHECKS = False  # Serial synthetic mHC numerics, serving stopped, one existing guardian.
 FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None  # Immutable exact original OMP IDs.
 COLLECTION_PLAN = COLLECTION_PLAN_SHA = None  # Optional original ordinary token seal only.
 ORDINARY_PHASES = ('source_modules', 'configuration_before', 'strict_idle_before', 'collect',
@@ -427,6 +430,8 @@ def source_plan():
     helper.MHC_PREFILL=MHC_PREFILL
     helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
     helper.REAL_OMP=REAL_OMP
+    if COMPONENT_CHECKS:
+        helper.COMPONENT_CHECKS=True
     helper.FIRST_OUTPUT_INPUTS,helper.FIRST_OUTPUT_INPUTS_SHA=FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA
     return helper.plan()
 
@@ -439,7 +444,14 @@ def binding():
     helper.MHC_PREFILL=MHC_PREFILL
     helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
     helper.REAL_OMP=REAL_OMP
+    if COMPONENT_CHECKS:
+        helper.COMPONENT_CHECKS=True
     helper.FIRST_OUTPUT_INPUTS,helper.FIRST_OUTPUT_INPUTS_SHA=FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA
+    if COMPONENT_CHECKS:
+        assert COMPONENT_CHECKS is True and not REAL_OMP and not NATIVE_FIRST_OUTPUT and COLLECTION_PLAN is None, 'EXCLUSIVE_COMPONENT_CHECKS_MODE'
+        assert RUNTIME==helper.COMPONENT_RUNTIME and MOE_WMMA=='1' and MHC_PREFILL in ('0','1'), 'COMPONENT_EXACT_8J7_BINDING'
+        assert sha(COMPONENT_GUARDIAN)==COMPONENT_GUARDIAN_SHA, 'COMPONENT_GUARDIAN_SOURCE_PIN'
+        for name,pin in helper.COMPONENT_SCRIPTS.items():assert sha(BENCH/name)==pin, 'COMPONENT_SCRIPT_PIN'
     assert type(NATIVE_FIRST_OUTPUT) is bool and type(REAL_OMP) is bool and sum((NATIVE_FIRST_OUTPUT,REAL_OMP,COLLECTION_PLAN is not None))<=1, 'EXCLUSIVE_REQUEST_DIAGNOSTIC'
     if REAL_OMP:helper.real_omp_plan()
     if NATIVE_FIRST_OUTPUT:helper.first_output_plan(require_bound=True)
@@ -450,6 +462,13 @@ def binding():
 
 
 def local_plan():
+    if COMPONENT_CHECKS:
+        assert COMPONENT_CHECKS is True and not REAL_OMP and not NATIVE_FIRST_OUTPUT and COLLECTION_PLAN is None, 'EXCLUSIVE_COMPONENT_CHECKS_MODE'
+        return dict(status='LOCAL_PLAN_ONLY',source_sha256=sha(Path(__file__)),source_plan=source_plan(),
+            binding_pending=any(v is None for v in (RUNTIME,SERVE,STAGE,STAGE_SHA)),label=LABEL,
+            whole_outer_seconds=4200,primary_bounds_seconds=dict(stop_four=120,stage=60,helper=1240,
+                guardian_total=1270,owned_remote_launch=1300,remote_cleanup=30,fetch=60,removal=360,restoration=600),
+            synthetic_component_checks_only=True,lease_child_http_gpu_or_service_work=False)
     ordinary = ordinary_plan()
     if ordinary is not None:
         source_plan()
@@ -509,6 +528,9 @@ def bind_helper(destination):
     assert text.count('FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None')==1
     text=text.replace('FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None',
                       'FIRST_OUTPUT_INPUTS = '+repr(FIRST_OUTPUT_INPUTS)+'\nFIRST_OUTPUT_INPUTS_SHA = '+repr(FIRST_OUTPUT_INPUTS_SHA))
+    if COMPONENT_CHECKS:
+        assert text.count('COMPONENT_CHECKS = False')==1
+        text=text.replace('COMPONENT_CHECKS = False','COMPONENT_CHECKS = True')
     with destination.open('x') as stream:stream.write(text)
     shutil.copy2(SOURCE_PLAN,destination.with_name('source-plan.json'))
     return module('prefill_copied_bound_helper',destination)
@@ -548,6 +570,53 @@ def real_omp_request_scope(checks, out):
         single_cold_prefill_assessed=False,native_cold114990_assessed=False,
         ordinary_distribution_quality_assessed=False,performance_qualified=False,
         hardware_roofline_claim=False)
+
+
+def component_sequence(run,base,helper,src,out,before):
+    """One existing guardian owns all four checks; cleanup precedes restoration."""
+    for host in HOSTS:
+        code=inspect.getsource(helper.component_stopped)+'\nimport subprocess,json\n'+\
+            "subprocess.run(['systemctl','stop','glm53-serve'],check=True,timeout=25)\n"+\
+            'print(json.dumps(component_stopped('+repr(host)+','+repr(before[host]['boot'])+')))'
+        run([*SSH,host,shlex.join(['sudo','-n',PYTHON,'-B','-c',code])],'component-stop-'+host+'.jsonl',30)
+    fixture=src/'component-fixture';fixture.mkdir()
+    shutil.copy2(src/'measure.py',fixture/'remote-helper.py')
+    for name in helper.COMPONENT_SCRIPTS:shutil.copy2(BENCH/name,fixture/name)
+    plan=dict(runtime=RUNTIME,remote_helper_sha256=sha(fixture/'remote-helper.py'),
+              component_checks=helper.component_checks_profile(),boot=before['strix-3']['boot'])
+    base.atom(fixture/'plan.json',plan)
+    text=COMPONENT_GUARDIAN.read_text()
+    for old,new in [('RUNTIME=None','RUNTIME='+repr(RUNTIME)),('FIXTURE_SECONDS=600','FIXTURE_SECONDS=1240'),
+                    ('GUARDIAN_BOUND_SECONDS=630','GUARDIAN_BOUND_SECONDS=1270'),('LAUNCH_WAIT_SECONDS=635','LAUNCH_WAIT_SECONDS=1275')]:
+        assert text.count(old)==1;text=text.replace(old,new)
+    guardian=src/'component-guardian.py';guardian.write_text(text)
+    remote='/tmp/glm53-safe-gate-'+LABEL+'-mhc';created=launched=False
+    scp=['scp',*SSH[1:]]
+    try:
+        run([*SSH,'strix-3',shlex.join(['mkdir','-m','700',remote])],'component-mkdir.jsonl',10);created=True
+        run([*scp,'-r',str(fixture),'strix-3:'+remote+'/fixture'],'component-stage.jsonl',25)
+        run([*scp,str(guardian),'strix-3:'+remote+'/remote-guardian.py'],'component-guardian-stage.jsonl',10)
+        code='import hashlib;from pathlib import Path;assert hashlib.sha256(Path('+repr(remote+'/remote-guardian.py')+').read_bytes()).hexdigest()=='+repr(sha(guardian))
+        run([*SSH,'strix-3',shlex.join([PYTHON,'-B','-c',code])],'component-guardian-pin.jsonl',10)
+        launched=True
+        run([*SSH,'strix-3',shlex.join([PYTHON,remote+'/remote-guardian.py','launch','--out',remote,
+             '--helper-sha',plan['remote_helper_sha256'],'--plan-sha',sha(fixture/'plan.json')])],'component-launch.jsonl',1300)
+    finally:
+        try:
+            if launched:
+                run([*SSH,'strix-3',shlex.join([PYTHON,remote+'/remote-guardian.py','stop','--out',remote])],
+                    'component-cleanup.jsonl',30)
+        finally:
+            if created:
+                # No raw fixture/guardian logs are transferred.
+                for name in ('gpu.json','remote-result.json','remote-idle-before.json','fixture-owner.json','guardian-owner.json'):
+                    run([*scp,'strix-3:'+remote+'/'+name,str(out/('component-'+name))],'component-fetch-'+name+'.jsonl',10)
+    numerics=json.loads((out/'component-gpu.json').read_bytes())
+    remote_result=json.loads((out/'component-remote-result.json').read_bytes())
+    stopped=json.loads((out/'component-remote-idle-before.json').read_bytes())
+    assert stopped==dict(host='strix-3',boot=before['strix-3']['boot'],unit_inactive=True,main_pid_zero=True,cgroup_empty=True)
+    base.atom(out/'component-checks.json',helper.component_completion(numerics,remote_result,stopped))
+
 
 def execute(args):
     binding()  # Refuse before inherited lock attestation/output/children.
@@ -643,41 +712,45 @@ def execute(args):
         before = snapshot('before')
         assert all(row['dropins']==[] for row in before.values()), 'DECLARATIVE_BASELINE_NO_DROPINS'
         changed = True
-        run(launch_argv(src, expected), 'launch.jsonl', 720)
-        support.wait_idle(out / 'idle-candidate.json')
-        candidate_before=candidate_snapshot('candidate-before')
-        assert all((candidate_before[h]['main_pid'],candidate_before[h]['main_birth'])!=(before[h]['pid'],before[h]['birth'])
-                   for h in HOSTS), 'FRESH_CANDIDATE_GENERATION'
-        if COLLECTION_PLAN is not None:
-            for kind in ('scores', 'full'):
-                argv = [PYTHON, '-B', str(out/'parent-arm.py'), '--collect-ordinary', kind,
-                        '--campaign-lock-held', '--out', str(out/('ordinary-'+kind+'.json')),
-                        '--ordinary-seal-plan', str(COLLECTION_PLAN),
-                        '--ordinary-seal-plan-sha256', COLLECTION_PLAN_SHA]
-                request_owned(base, argv, out/('ordinary-'+kind+'.jsonl'), 300, ownership, lock_receipt)
-            checks['session_completed'] = True
-            support.wait_idle(out/'idle-after-session.json')
-            candidate_after=candidate_snapshot('candidate-after')
-            assert candidate_after==candidate_before, 'CANDIDATE_IDENTITY_OR_DIRECTORY_CHANGED'
-            base.atom(out/'ordinary-token-seal.json', ordinary_seal(out))
-            checks['ordinary_seal_complete'] = True
+        if COMPONENT_CHECKS:
+            component_sequence(run,base,helper,src,out,before)
+            checks['session_completed']=checks['metric_scope_complete']=True
         else:
-            metric_before=metrics('metrics-before')
-            request_owned(base, measurement_argv(src, out), out/'request.jsonl', 900, ownership, lock_receipt)
-            checks['session_completed'] = True
-            support.wait_idle(out / 'idle-after-session.json')
-            metric_after=metrics('metrics-after')
-            metric_repeat=metrics('metrics-after-repeat')
-            candidate_after=candidate_snapshot('candidate-after')
-            assert candidate_after==candidate_before, 'CANDIDATE_IDENTITY_OR_DIRECTORY_CHANGED'
-            if REAL_OMP:
-                report=helper.real_omp_completion(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
-            elif NATIVE_FIRST_OUTPUT:
-                report=helper.first_output_completion(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
+            run(launch_argv(src, expected), 'launch.jsonl', 720)
+            support.wait_idle(out / 'idle-candidate.json')
+            candidate_before=candidate_snapshot('candidate-before')
+            assert all((candidate_before[h]['main_pid'],candidate_before[h]['main_birth'])!=(before[h]['pid'],before[h]['birth'])
+                       for h in HOSTS), 'FRESH_CANDIDATE_GENERATION'
+            if COLLECTION_PLAN is not None:
+                for kind in ('scores', 'full'):
+                    argv = [PYTHON, '-B', str(out/'parent-arm.py'), '--collect-ordinary', kind,
+                            '--campaign-lock-held', '--out', str(out/('ordinary-'+kind+'.json')),
+                            '--ordinary-seal-plan', str(COLLECTION_PLAN),
+                            '--ordinary-seal-plan-sha256', COLLECTION_PLAN_SHA]
+                    request_owned(base, argv, out/('ordinary-'+kind+'.jsonl'), 300, ownership, lock_receipt)
+                checks['session_completed'] = True
+                support.wait_idle(out/'idle-after-session.json')
+                candidate_after=candidate_snapshot('candidate-after')
+                assert candidate_after==candidate_before, 'CANDIDATE_IDENTITY_OR_DIRECTORY_CHANGED'
+                base.atom(out/'ordinary-token-seal.json', ordinary_seal(out))
+                checks['ordinary_seal_complete'] = True
             else:
-                report=helper.assess(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
-            base.atom(out/'prefill-metrics.json',report)
-            checks['metric_scope_complete'] = True
+                metric_before=metrics('metrics-before')
+                request_owned(base, measurement_argv(src, out), out/'request.jsonl', 900, ownership, lock_receipt)
+                checks['session_completed'] = True
+                support.wait_idle(out / 'idle-after-session.json')
+                metric_after=metrics('metrics-after')
+                metric_repeat=metrics('metrics-after-repeat')
+                candidate_after=candidate_snapshot('candidate-after')
+                assert candidate_after==candidate_before, 'CANDIDATE_IDENTITY_OR_DIRECTORY_CHANGED'
+                if REAL_OMP:
+                    report=helper.real_omp_completion(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
+                elif NATIVE_FIRST_OUTPUT:
+                    report=helper.first_output_completion(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
+                else:
+                    report=helper.assess(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
+                base.atom(out/'prefill-metrics.json',report)
+                checks['metric_scope_complete'] = True
     except BaseException as exc:
         failures.append(dict(phase='candidate', error_type=type(exc).__name__))
         if COLLECTION_PLAN is not None:
@@ -723,9 +796,10 @@ def execute(args):
         checks['owned_cleanup_zero'] = bool(owners) and owners == cleanups and all(r['status'] == 'PASS' and r['remaining_owned_descendants'] == [] for r in receipts)
         result = int(bool(failures) or not all(checks.values()))
         base.atom(out / 'parent-result.json', dict(exit=result, adaptive=args.adaptive, failures=failures, checks=checks,
-                  measurement_scope=('real OMP long-context three-turn coding task; current public oracle only' if REAL_OMP else
+                  measurement_scope=('synthetic mHC numerics on stopped strix3; no model or timing qualification' if COMPONENT_CHECKS else
+                                     ('real OMP long-context three-turn coding task; current public oracle only' if REAL_OMP else
                                      ('original ordinary NSR2 token-seal collection only' if COLLECTION_PLAN is not None else
-                                      'cold initial OMP prompt; host and per-rank event diagnostic only')),
+                                      'cold initial OMP prompt; host and per-rank event diagnostic only'))),
                   numerical_equivalence='UNASSESSED', model_quality='UNASSESSED', retained_PM4_backend='UNATTESTED', fleet_exclusive=False,
                   production_PIDs_may_change_due_to_arm_restart=True, caller_lock_required_until_return=True,
                   **({'request_scope':real_omp_request_scope(checks,out)} if REAL_OMP else {})))
@@ -748,6 +822,8 @@ def main():
     parser.add_argument('--first-output-inputs', type=Path)
     parser.add_argument('--first-output-inputs-sha256')
     args=parser.parse_args()
+    if COMPONENT_CHECKS:
+        assert not (args.native_first_output or args.collect_ordinary or args.ordinary_seal_plan or args.ordinary_seal_plan_template), 'EXCLUSIVE_COMPONENT_CHECKS_MODE'
     assert (args.first_output_inputs is None)==(args.first_output_inputs_sha256 is None), 'FIRST_OUTPUT_INPUTS_ALL_OR_NONE'
     if args.native_first_output:NATIVE_FIRST_OUTPUT=True
     if args.first_output_inputs is not None:

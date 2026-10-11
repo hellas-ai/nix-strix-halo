@@ -472,7 +472,7 @@ class RealOmpControls(unittest.TestCase):
     def test_explicit_test_class_selection_and_default_complete_inventory(self):
         for names in (None,['Controls'],['RealOmpControls']):
             suite,selected=selected_cpu_tests(names)
-            expected=['Controls','RealOmpControls'] if names is None else names
+            expected=['Controls','RealOmpControls','ComponentControls'] if names is None else names
             self.assertEqual(selected,expected)
             self.assertEqual(suite.countTestCases(),sum(len(unittest.defaultTestLoader.getTestCaseNames(globals()[n])) for n in expected))
         for names in (['unknown'],['Controls','Controls']):
@@ -580,6 +580,94 @@ class RealOmpControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'REAL_OMP_FINAL_METRICS_STABILITY'):
                 M.real_omp_completion(before,after,repeat,request)
 
+
+    def test_node_metrics_keeps_runtime_rank_and_task_semantics_without_client_sources(self):
+        # Simulate the exact missing local SDK source on a node. Runtime/source
+        # pins and the existing parser execute; only the HTTP transport is fake.
+        profile=json.loads((HERE/'source-plan.json').read_bytes())['optional_real_omp']
+        missing=next(p for p in profile['source_pins'] if p.endswith('/packages/agent/src/thinking.ts'))
+        source_plan=json.loads((HERE/'source-plan.json').read_bytes())
+        runtime_pin=next(p for p in source_plan['source_pins'] if p!=missing)
+        original_sha=M.sha
+        calls=[];client_pin_attempts=[];bad_rank=False;bad_base=False
+        def available_sha(path):
+            name=str(path)
+            if name==missing:
+                client_pin_attempts.append(name)
+                raise FileNotFoundError('CPU_LOCAL_CLIENT_SOURCE_UNAVAILABLE')
+            if bad_base and name==runtime_pin:return '0'*64
+            return original_sha(path)
+        def transport(url,timeout):
+            self.assertEqual(url,'http://192.168.23.25:31041/metrics')
+            self.assertEqual(timeout,5);calls.append('metrics')
+            rank='1' if bad_rank else '0'
+            labels='model_name="glm-5.3-flash",engine_type="unified",tp_rank="'+rank+'",pp_rank="0",moe_ep_rank="0",dp_rank="0"'
+            raw=''.join('sglang:prefill_effective_tokens_total{'+labels+',mode="'+mode+'"} '+str(value)+'\n'
+                        for mode,value in (('input',200),('device_hit',100),('host_hit',0),('storage_hit',0)))
+            return io.BytesIO(raw.encode())
+        stage=M.G/'codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-original-lifecycle-closure-v1.json'
+        # Original runtime lifecycle fixture; CPU transport stubs do not
+        # qualify a live provider.
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(M,'REAL_OMP',True),patch.object(M,'NATIVE_FIRST_OUTPUT',False), \
+             patch.object(M,'MOE_WMMA',None),patch.object(M,'MHC_PREFILL',None), \
+             patch.object(M,'RUNTIME',M.NSR2),patch.object(M,'SERVE',M.PRODUCTION_SERVE), \
+             patch.object(M,'STAGE',str(stage)),patch.object(M,'STAGE_SHA',original_sha(stage)), \
+             patch.object(M,'LABEL','codex-prefill-real-omp-node-source-cpu'), \
+             patch.object(M,'SEMANTIC_NONCE','codex-prefill-real-omp-node-source-cpu'), \
+             patch.object(M,'sha',side_effect=available_sha), \
+             patch.object(M.os,'uname',return_value=NS(nodename='strix-3')), \
+             patch.object(M.urllib.request,'urlopen',side_effect=transport):
+            for local in (M.plan,M.real_omp_plan,lambda:M.real_omp_request(Path(temporary)/'not-created.json')):
+                with self.assertRaisesRegex(FileNotFoundError,'CPU_LOCAL_CLIENT_SOURCE_UNAVAILABLE'):local()
+            self.assertEqual(calls,[])
+            self.assertFalse((Path(temporary)/'not-created.json').exists())
+            self.assertEqual(len(client_pin_attempts),3)
+            packet=M.query('strix-3')
+            self.assertEqual(calls,['metrics']);self.assertEqual(len(client_pin_attempts),3)
+            self.assertEqual(packet['schema'],'GLM53_PREFILL_NODE_METRICS_V1')
+            self.assertEqual((packet['host'],packet['rank'],packet['node_local_exporter']),('strix-3',0,True))
+            self.assertEqual(packet['values']['sglang:prefill_effective_tokens_total|input'],200.)
+            self.assertEqual(packet['values']['sglang:prefill_effective_tokens_total|device_hit'],100.)
+            bad_rank=True
+            with self.assertRaisesRegex(ValueError,'EXPORTER_NATIVE_RANK_SCOPE'):M.query('strix-3')
+            bad_rank=False;bad_base=True
+            with self.assertRaisesRegex(ValueError,'SOURCE_PIN'):M.query('strix-3')
+            self.assertEqual(len(calls),2)  # The corrupt runtime pin fails before HTTP.
+            bad_base=False
+            invalid=copy.deepcopy(profile);invalid['provider']='foreign'
+            with self.assertRaisesRegex(ValueError,'REAL_OMP_CLUSTER_SCOPE'):
+                M.real_omp_plan(invalid,source_scope='node_metrics')
+            invalid=copy.deepcopy(profile);invalid['context']['sha256']='0'*64
+            with self.assertRaisesRegex(ValueError,'REAL_OMP_LONG_CONTEXT_PIN'):
+                M.real_omp_plan(invalid,source_scope='node_metrics')
+            self.assertEqual(len(client_pin_attempts),3)
+            self.assertEqual(len(calls),2)
+
+    def test_source_scope_is_typed_and_default_local_qualification_is_explicit(self):
+        with patch.object(M,'sha',side_effect=AssertionError('NO_SOURCE_READ')), \
+             patch.object(M.urllib.request,'urlopen',side_effect=AssertionError('NO_HTTP')):
+            for scope in (None,True,False,0,1,'remote',''):
+                for invoke in (lambda:M.plan(source_scope=scope),
+                               lambda:M.bound(source_scope=scope),
+                               lambda:M.real_omp_plan(source_scope=scope),
+                               lambda:M.wmma_scope(Path('/nix/store/cpu-runtime'),Path('/nix/store/cpu-serve'),
+                                                   Path('/cpu-stage.json'),source_scope=scope)):
+                    with self.assertRaisesRegex(ValueError,'SOURCE_QUALIFICATION_SCOPE'):invoke()
+        tree=ast.parse((HERE/'measure.py').read_bytes())
+        functions={n.name:n for n in tree.body if isinstance(n,ast.FunctionDef)}
+        for name in ('plan','bound','wmma_scope','real_omp_plan'):
+            node=functions[name]
+            args=dict(zip((a.arg for a in node.args.kwonlyargs),node.args.kw_defaults))
+            self.assertEqual(ast.literal_eval(args['source_scope']),'local_client')
+        call=next(n for n in ast.walk(functions['query']) if isinstance(n,ast.Call)
+                  and isinstance(n.func,ast.Name) and n.func.id=='bound')
+        self.assertEqual({k.arg:ast.literal_eval(k.value) for k in call.keywords},{'source_scope':'node_metrics'})
+        for name in ('bound','wmma_scope'):
+            for call in ast.walk(functions[name]):
+                if isinstance(call,ast.Call) and isinstance(call.func,ast.Name) and call.func.id in ('plan','wmma_scope'):
+                    self.assertEqual(next(k.value.id for k in call.keywords if k.arg=='source_scope'),'source_scope')
+
     def test_real_plan_unbound_defaults_and_typed_refusal(self):
         with patch.object(M,'REAL_OMP',False):self.assertIsNone(M.real_omp_plan())
         for flag in (None,1,'1'):
@@ -589,9 +677,114 @@ class RealOmpControls(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'ROOT_BINDINGS_UNBOUND'):
                 M.real_omp_request(Path('/cpu-uncreated.json'))
 
+
+class ComponentControls(unittest.TestCase):
+    def complete_commands(self):
+        reference=[dict(tokens=t,base_scale=b,relative_l2=[0.,0.,0.])
+                   for t in (1,17,32,33,1024) for b in (1,10)]
+        reference += [dict(projection=True,tokens=t,input_magnitude=m,max_abs_double=0.,graph_repeat_exact=True)
+                      for t in (1,4,32) for m in (0,1e-5,1,100)]
+        post=[dict(tokens=t,hidden=h,strided=s,dtype=d,relative_l2=0.)
+              for t,h,s in ((0,4096,False),(1,4096,False),(17,4096,False),(1024,4096,False),(7,257,False),(17,4096,True))
+              for d in ('torch.bfloat16','torch.float32')]
+        prefill=[f'rows {t:5d}: torch 1.000 ms, fused 1.000 ms (x1.0); max |d post| 0.00e+00 |d comb| 0.00e+00; layer input differs in 0/{t*4096} values (max 0.0e+00 of row max) ok'
+                 for t in (32,33,63,65,302,1023,1024,1025)]
+        output={}
+        commands=[]
+        for name,script,flag,_ in M.COMPONENT_COMMANDS:
+            family='reference' if name.startswith('reference-') else name
+            lines=prefill if family=='prefill' else [json.dumps(r) for r in (reference if family=='reference' else post)]
+            raw=('\n'.join([*lines,*sorted(M.COMPONENT_MARKERS[family])])+'\n').encode()
+            output[name]=raw
+            commands.append(dict(name=name,script=script,mhc_prefill=flag,**M.component_output(name,raw,0)))
+        return commands,output
+
+    def test_complete_script_output_requires_all_rows_and_late_markers(self):
+        commands,output=self.complete_commands()
+        self.assertTrue(all(c['numerical_complete'] is True for c in commands))
+        for kind,raw in output.items():
+            lines=raw.splitlines()
+            for changed in (lines[:-1],lines[1:]):
+                self.assertFalse(M.component_output(kind,b'\n'.join(changed)+b'\n',0)['numerical_complete'])
+
+    def test_complete_numerics_refuses_incomplete_or_failed_remote_cleanup(self):
+        commands,_=self.complete_commands()
+        profile={'CPU_output_contract_fixture':True}
+        numerics=dict(schema='GLM53_MHC_COMPONENT_NUMERICS_V1',profile=profile,
+                      status='NUMERICS_PASSED_PENDING_GUARDIAN_CLEANUP',commands=commands)
+        remote=dict(fixture_exit=0,execution_status='COMPLETED',subreaper=True,
+                    cleanup=dict(status='PASS',remaining_owned_descendants=[]))
+        with patch.object(M,'component_checks_profile',return_value=profile):
+            self.assertEqual(M.component_completion(numerics,remote,{})['status'],
+                             'COMPLETE_SYNTHETIC_MHC_NUMERICS_AND_REMOTE_CLEANUP')
+            for mutate in (lambda r:r.pop('cleanup'),lambda r:r['cleanup'].__setitem__('status','FAIL'),
+                           lambda r:r['cleanup'].__setitem__('remaining_owned_descendants',[17]),
+                           lambda r:r.__setitem__('fixture_exit',1),lambda r:r.__setitem__('fixture_exit',False),
+                           lambda r:r.__setitem__('subreaper',False)):
+                changed=copy.deepcopy(remote);mutate(changed)
+                with self.assertRaises((ValueError,KeyError)):M.component_completion(numerics,changed,{})
+            changed=copy.deepcopy(numerics);changed['commands'][0]['exit_code']=False
+            with self.assertRaisesRegex(ValueError,'COMPONENT_COMMAND_COMPLETION'):
+                M.component_completion(changed,remote,{})
+
+    def test_late_reference_markers_rows_and_nonzero_are_required(self):
+        rows=[dict(tokens=t,base_scale=b,relative_l2=[0.,0.,0.]) for t in (1,17,32,33,1024) for b in (1,10)]
+        rows += [dict(projection=True,tokens=t,input_magnitude=m,max_abs_double=0.,graph_repeat_exact=True)
+                 for t in (1,4,32) for m in (0,1e-5,1,100)]
+        markers=list(M.COMPONENT_MARKERS['reference'])
+        M.component_rows('reference-on',rows,markers)  # Structural synthetic source fixture, not native proof.
+        for badrows,badmarkers in ((rows,markers[:-1]),(rows[:-1],markers),
+                ([dict(rows[0],relative_l2=[float('nan'),0.,0.]),*rows[1:]],markers)):
+            with self.assertRaises(ValueError):M.component_rows('reference-on',badrows,badmarkers)
+        self.assertFalse(M.component_output('reference-on',b'PASS mHC CPU double reference\n',0)['numerical_complete'])
+        self.assertFalse(M.component_output('reference-on',b'',1)['numerical_complete'])
+
+    def test_failure_or_timeout_stops_later_commands_and_cannot_claim_cleanup(self):
+        for error in (None,TimeoutError('CPU injected timeout')):
+            with tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);output=root/'gpu.json';seen=[];bounds=[]
+                def spawn(argv,**kwargs):
+                    seen.append((argv,kwargs));return NS(stdout=io.BytesIO())
+                def capture(proc,seconds):
+                    bounds.append(seconds)
+                    if error is not None:raise error
+                    return b'',1
+                with patch.object(M,'COMPONENT_CHECKS',True),patch.object(M,'HERE',root), \
+                     patch.object(M,'component_checks_profile',return_value={'runtime':M.COMPONENT_RUNTIME}), \
+                     patch.object(M,'sha',side_effect=lambda p:M.COMPONENT_SCRIPTS[p.name]), \
+                     patch.object(M.subprocess,'Popen',spawn),patch.object(M,'component_capture',capture):
+                    self.assertFalse(M.component_run(output))
+                result=json.loads(output.read_bytes())
+                self.assertEqual(len(seen),1);self.assertEqual(bounds,[300]);self.assertEqual(len(result['commands']),1)
+                self.assertEqual(result['status'],'FAILED_OR_INCOMPLETE')
+                self.assertEqual(Path(seen[0][0][1]).name,'glm53-mhc-prefill-check.py')
+                self.assertNotIn('-B',seen[0][0]);self.assertEqual(seen[0][1]['env']['TILES'],'')
+                self.assertNotIn('remote_cleanup',result)
+
+    def test_stopped_gate_rejects_active_unit_and_nonempty_cgroup(self):
+        import os,subprocess
+        for active,pid,group in (('active','17',''),('inactive','0','/system.slice/glm53-serve.service')):
+            raw=('ActiveState='+active+'\nSubState=dead\nMainPID='+pid+'\nControlGroup='+group+'\n').encode()
+            def read(path,*args,**kwargs):return 'cpu-boot' if str(path).endswith('boot_id') else '17'
+            with patch.object(os,'uname',return_value=NS(nodename='strix-3')), \
+                 patch.object(subprocess,'check_output',return_value=raw), \
+                 patch.object(Path,'read_text',read), \
+                 patch.object(Path,'rglob',return_value=iter([Path('/cpu/cgroup.procs')])):
+                with self.assertRaises(AssertionError):M.component_stopped('strix-3','cpu-boot')
+
+
+    def test_copied_component_helper_keeps_read_only_query_mode(self):
+        with patch.object(M,'COMPONENT_CHECKS',True),patch.object(M,'query',return_value={'CPU_query_stub':True}) as query, \
+             patch.object(sys,'argv',['measure.py','--query-host','strix-3','--campaign-lock-held']), \
+             __import__('contextlib').redirect_stdout(io.StringIO()) as output:
+            M.main()
+        query.assert_called_once_with('strix-3')
+        self.assertEqual(json.loads(output.getvalue()),{'CPU_query_stub':True})
+
+
 def selected_cpu_tests(selectors=None):
     """No silent selector omission; default executes every maintained class."""
-    available={'Controls':Controls,'RealOmpControls':RealOmpControls}
+    available={'Controls':Controls,'RealOmpControls':RealOmpControls,'ComponentControls':ComponentControls}
     selected=list(selectors) if selectors else list(available)
     if len(selected)!=len(set(selected)) or any(n not in available for n in selected):
         raise ValueError('EXPLICIT_CPU_TEST_CLASS_REQUIRED')
