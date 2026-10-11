@@ -1,0 +1,181 @@
+{
+  "actual_tests": {
+    "command": "python3.13 -B lib/bench/experiments/glm53-kda-boundary-replay-v1/test-component.py",
+    "exit_code": 0,
+    "groups": 7,
+    "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.061s\n\nOK\n",
+    "seconds": 0.061,
+    "tool_chunk": "e705c1"
+  },
+  "bindings": {
+    "capture_identities": null,
+    "capture_plan": null,
+    "capture_raw_inventory": null,
+    "capture_terminal_packet": null,
+    "execution_runtime": null,
+    "native_provider": null,
+    "owned_parent": null,
+    "private_manifest": null,
+    "trained_parameters": null
+  },
+  "bounds": {
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "max_allocated_bytes_exclusive": 1073741824,
+    "max_reserved_bytes_exclusive": 1073741824,
+    "parent_seconds": 660,
+    "raw_snapshot_bytes_per_rank_max": 268435456
+  },
+  "causal_attribution": "UNASSIGNED",
+  "controls": [
+    "Exact reviewed safe-gate-v4 two FP64 reference ASTs; non-square state[V,K] analytic shape",
+    "Actual h6 Generic/Extend and chunk selector methods executed with callback stubs; original arithmetic modules equal reviewed96558 bytes",
+    "Independent cloned Q/K/V mutation and exact observer forwarding/restoration on exception",
+    "All four actual TP source slices plus hash-consistent wrong slice refusal",
+    "Exclusive actual snapshot writes, preserved completed bytes and rejected partial write/overflow/existing path",
+    "Unbound refusal/shared absolute deadline/strict allocated-reserved-max1GiB and fixed six-cohort/ten-contrast counts",
+    "Actual h6 conv API keyword contract and cloned update input"
+  ],
+  "declared_counts": {
+    "CPU_FP64_sequences_per_rank": 6,
+    "actual_isolated_fusion_dispatches_per_rank": 12,
+    "conv_update_one_step_calls_per_rank": 2024,
+    "conv_whole_calls_per_rank": 8,
+    "cross_cohort_contrasts_per_rank": 10,
+    "extend_calls_per_rank": 12,
+    "generic_one_step_calls_per_rank": 3036,
+    "matched_conv_records_per_rank": 8,
+    "raw_snapshot_bytes_per_rank": 137822208,
+    "raw_snapshot_count_per_rank": 92,
+    "recurrent_records_per_rank": 12
+  },
+  "interpreter": {
+    "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+    "sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+  },
+  "limitations": [
+    "No live capture packet or raw data was read; capture74830 remains root-owned",
+    "No Torch/Triton import, native library load, GPU/fleet/network/lease/build action",
+    "Existing parent/guardian require fresh source/runtime/provider/raw-file bindings; no runnable controller supplied",
+    "Isolated253 token sequence has4chunks/16heads; target-only captured operands cannot reproduce other peers or original packed launch/strides",
+    "Actual model final suffix state and loaded model parameter/BLAS identity remain unobserved",
+    "Source allocation/count bounds are unmeasured; actual memory, native duration and numerical outcomes remain unqualified"
+  ],
+  "model_quality": "UNASSESSED",
+  "numerical_pass": false,
+  "parameter_evidence": {
+    "actual_selected_checkpoint_bytes": 229632,
+    "actual_trained_execution_binding": null,
+    "model_loaded_parameter_identity": "UNOBSERVED",
+    "no_toy_fallback": true,
+    "parameter_read_tool_chunk": "cad971",
+    "ranks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "records": 20,
+    "selected_bytes_per_rank": 57408
+  },
+  "schema": "GLM53_KDA_BOUNDARY_REPLAY_SOURCE_CPU_V1",
+  "source_files": {
+    "README.md": "f5892dc403e8f48141f5ffefa64fd39e5f94bbacc930df00f9bc466f3bd99045",
+    "component.py": "9d4b045a2313d7a7c84af294f2862bac01b0cd88f091be05c1168017c22573b8",
+    "plan.json": "bb232c96eb497203ebb92bee8b772d702011408b26ea320becc8c055a29bd5fe",
+    "reference.py": "37e18771f2ad7adfa7cfcbc942740ef1ba725f80dd1d784e73259e253c4d523a",
+    "test-component.py": "7cc9438e4b50df7abfc6ee431a4397a4ec0b51cab1e7b6530904cc99d30e0165"
+  },
+  "source_reuse": {
+    "modules": [
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+        "module": "kernels/ops/attention/fla/chunk_delta_h.py",
+        "reviewed96558_sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+        "module": "kernels/ops/attention/fla/chunk_intra.py",
+        "reviewed96558_sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "e567b8ea9e78e818ad6b86a8a2d5a002269abd1062150e478af1f1bdc5f60a8b",
+        "module": "kernels/ops/attention/fla/chunk_o.py",
+        "reviewed96558_sha256": "e567b8ea9e78e818ad6b86a8a2d5a002269abd1062150e478af1f1bdc5f60a8b"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45",
+        "module": "kernels/ops/attention/fla/cumsum.py",
+        "reviewed96558_sha256": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505",
+        "module": "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py",
+        "reviewed96558_sha256": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e",
+        "module": "kernels/ops/attention/fla/index.py",
+        "reviewed96558_sha256": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+        "module": "kernels/ops/attention/fla/kda.py",
+        "reviewed96558_sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6",
+        "module": "kernels/ops/attention/fla/l2norm.py",
+        "reviewed96558_sha256": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0",
+        "module": "kernels/ops/attention/fla/op.py",
+        "reviewed96558_sha256": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8",
+        "module": "kernels/ops/attention/fla/utils.py",
+        "reviewed96558_sha256": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+        "module": "kernels/ops/mamba/causal_conv1d_triton.py",
+        "reviewed96558_sha256": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+        "module": "srt/layers/attention/linear/kernels/kda_triton.py",
+        "reviewed96558_sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+      }
+    ],
+    "reviewed_runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+    "scope": "Exact source bytes/AST only, not native execution or compiler binary identity"
+  },
+  "status": "PASS_SOURCE_CONTRACTS_NATIVE_UNBOUND",
+  "timing": "NOT_COLLECTED"
+}

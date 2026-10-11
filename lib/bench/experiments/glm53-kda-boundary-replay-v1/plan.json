@@ -1,0 +1,937 @@
+{
+  "arithmetic_source_sha256": {
+    "kernels/ops/attention/fla/chunk_delta_h.py": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+    "kernels/ops/attention/fla/chunk_intra.py": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+    "kernels/ops/attention/fla/chunk_o.py": "e567b8ea9e78e818ad6b86a8a2d5a002269abd1062150e478af1f1bdc5f60a8b",
+    "kernels/ops/attention/fla/cumsum.py": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45",
+    "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505",
+    "kernels/ops/attention/fla/index.py": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e",
+    "kernels/ops/attention/fla/kda.py": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+    "kernels/ops/attention/fla/l2norm.py": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6",
+    "kernels/ops/attention/fla/op.py": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0",
+    "kernels/ops/attention/fla/utils.py": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8",
+    "kernels/ops/mamba/causal_conv1d_triton.py": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+    "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+  },
+  "bindings": {
+    "capture_identities": null,
+    "capture_plan": null,
+    "capture_raw_inventory": null,
+    "capture_terminal_packet": null,
+    "execution_runtime": null,
+    "native_provider": null,
+    "owned_parent": null,
+    "private_manifest": null,
+    "trained_parameters": null
+  },
+  "bounds": {
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "max_allocated_bytes_exclusive": 1073741824,
+    "max_reserved_bytes_exclusive": 1073741824,
+    "parent_seconds": 660,
+    "raw_snapshot_bytes_per_rank_max": 268435456
+  },
+  "causal_attribution": "UNASSIGNED",
+  "cohorts": [
+    {
+      "label": "matched-partial-fresh-a",
+      "operands": "partial-fresh-a",
+      "state": "partial-fresh-a"
+    },
+    {
+      "label": "matched-partial-aligned-cached",
+      "operands": "partial-aligned-cached",
+      "state": "partial-aligned-cached"
+    },
+    {
+      "label": "matched-partial-cached-branch",
+      "operands": "partial-cached-branch",
+      "state": "partial-cached-branch"
+    },
+    {
+      "label": "matched-partial-packed1024-cached",
+      "operands": "partial-packed1024-cached",
+      "state": "partial-packed1024-cached"
+    },
+    {
+      "label": "cold-operands-packed-state",
+      "operands": "partial-fresh-a",
+      "state": "partial-packed1024-cached"
+    },
+    {
+      "label": "packed-operands-cold-state",
+      "operands": "partial-packed1024-cached",
+      "state": "partial-fresh-a"
+    }
+  ],
+  "expected": {
+    "CPU_FP64_sequences_per_rank": 6,
+    "actual_isolated_fusion_dispatches_per_rank": 12,
+    "conv_update_one_step_calls_per_rank": 2024,
+    "conv_whole_calls_per_rank": 8,
+    "cross_cohort_contrasts_per_rank": 10,
+    "extend_calls_per_rank": 12,
+    "generic_one_step_calls_per_rank": 3036,
+    "matched_conv_records_per_rank": 8,
+    "raw_snapshot_bytes_per_rank": 137822208,
+    "raw_snapshot_count_per_rank": 92,
+    "recurrent_records_per_rank": 12
+  },
+  "head_dim": 128,
+  "heads_per_rank": 16,
+  "layer": 0,
+  "local_qkv": 6144,
+  "mapping_source_sha256": {
+    "srt/layers/attention/linear/kda_backend.py": "314aea6fa5b845db41aa91e953fc848c4d7427b3fe749083fba9a3f0a44241e6",
+    "srt/layers/linear.py": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47",
+    "srt/model_loader/weight_utils.py": "5e27c1796854962164b85812b7220b53036bcc110f62e0e81802123b7a1744e3",
+    "srt/models/glm5_next.py": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8"
+  },
+  "memory_provenance": {
+    "capture_positive_bytes_per_rank": 56892864,
+    "estimate_scope": "Source-derived conservative component tensor allowance, excluding actual compiler/library/allocator pool behavior; strict native allocated/reserved/max gate and existing guardian deadline remain mandatory.",
+    "incremental_tensor_estimate_bytes": 134217728,
+    "selected_trained_bytes_per_rank": 57408
+  },
+  "model_quality": "UNASSESSED",
+  "native_run": false,
+  "parameter_source": {
+    "actual_loaded_model_parameter_identity": "UNOBSERVED",
+    "conv_bias": null,
+    "lower_bound": -5.0,
+    "model_config": {
+      "path": "/models/GLM-5.3-Flash-FP8/config.json",
+      "sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f"
+    },
+    "model_index": {
+      "path": "/models/GLM-5.3-Flash-FP8/model.safetensors.index.json",
+      "sha256": "3c3f40366a53c3fd7974b4eab7881a365a98c2a4329150befebab99fe7c18b05"
+    },
+    "records": [
+      {
+        "attn_tp_rank": 0,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "07f6daa6804ea4747f3e0e5804b6aead1d1161aaab22d44a58e37beb6bbcb797",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.A_log",
+        "rank": 0,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          1,
+          1,
+          16,
+          1
+        ],
+        "selected_byte_range": [
+          0,
+          64
+        ],
+        "selected_bytes": 64,
+        "selected_sha256": "5b7deba332c238c4157bcb9a103d9abc902b26ceb64cd8bda2af83ca99951832",
+        "suffix": "A_log",
+        "tensor_header": {
+          "data_offsets": [
+            1164632,
+            1164888
+          ],
+          "dtype": "F32",
+          "shape": [
+            64
+          ]
+        },
+        "tp_size": 4,
+        "transform": "F32 contiguous16-head axis2 shard after view(1,1,64,1)"
+      },
+      {
+        "attn_tp_rank": 0,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "6acb4588a9ec1c2f8e936c4b003860adbdc09aebf9f015114f4f9888473ddb64",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.dt_bias",
+        "rank": 0,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048
+        ],
+        "selected_byte_range": [
+          0,
+          8192
+        ],
+        "selected_bytes": 8192,
+        "selected_sha256": "f36f7882dbf69763853543d0d8d1c2d7a6edde3e39d645b219e97bfed7b9d3b7",
+        "suffix": "dt_bias",
+        "tensor_header": {
+          "data_offsets": [
+            1164888,
+            1197656
+          ],
+          "dtype": "F32",
+          "shape": [
+            8192
+          ]
+        },
+        "tp_size": 4,
+        "transform": "F32 contiguous2048-channel axis0 shard"
+      },
+      {
+        "attn_tp_rank": 0,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "714fbd54ce53f7ef926b4c26bb67b22bee38758862625a46f4af0db05f9f4381",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.q_conv1d.weight",
+        "rank": 0,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          0,
+          16384
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "2a79a1ad782c5f5545f246057b74122820f4b51e4802d3578d843f4a844c37e8",
+        "suffix": "q_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            194834224,
+            194899760
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 0,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "81a666b5a7f4a6211101de40cab8dd69841d967143e0426fa7fcd1d092a4f528",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.k_conv1d.weight",
+        "rank": 0,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          0,
+          16384
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "014ef5a3d23456d7c5d7972a8f0be20dbf744d7151edeb811d886e779f6e7268",
+        "suffix": "k_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            60550704,
+            60616240
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 0,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "c3d2ce7063c7bfddc66bbcd4707ab0e1884f5c48a863534f8ebd10fa6496746c",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.v_conv1d.weight",
+        "rank": 0,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          0,
+          16384
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "3a3eb9688aeb3afc49b28470e216989ff5327780ba79cf77275407623f83160c",
+        "suffix": "v_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            262008624,
+            262074160
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 1,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "07f6daa6804ea4747f3e0e5804b6aead1d1161aaab22d44a58e37beb6bbcb797",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.A_log",
+        "rank": 1,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          1,
+          1,
+          16,
+          1
+        ],
+        "selected_byte_range": [
+          64,
+          128
+        ],
+        "selected_bytes": 64,
+        "selected_sha256": "542b9a4b65288c1a7335bc7a2cfc7af585ed5576696ed730987f2ecf91fbc897",
+        "suffix": "A_log",
+        "tensor_header": {
+          "data_offsets": [
+            1164632,
+            1164888
+          ],
+          "dtype": "F32",
+          "shape": [
+            64
+          ]
+        },
+        "tp_size": 4,
+        "transform": "F32 contiguous16-head axis2 shard after view(1,1,64,1)"
+      },
+      {
+        "attn_tp_rank": 1,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "6acb4588a9ec1c2f8e936c4b003860adbdc09aebf9f015114f4f9888473ddb64",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.dt_bias",
+        "rank": 1,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048
+        ],
+        "selected_byte_range": [
+          8192,
+          16384
+        ],
+        "selected_bytes": 8192,
+        "selected_sha256": "8df308ad990af8953ed23e0ba4a76692e807d97ee262fad2bdda75e02961d7f8",
+        "suffix": "dt_bias",
+        "tensor_header": {
+          "data_offsets": [
+            1164888,
+            1197656
+          ],
+          "dtype": "F32",
+          "shape": [
+            8192
+          ]
+        },
+        "tp_size": 4,
+        "transform": "F32 contiguous2048-channel axis0 shard"
+      },
+      {
+        "attn_tp_rank": 1,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "714fbd54ce53f7ef926b4c26bb67b22bee38758862625a46f4af0db05f9f4381",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.q_conv1d.weight",
+        "rank": 1,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          16384,
+          32768
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "88eb8cdef87579d935cd8c69249802825911e4e1c92613db3dbe078c0a380ae6",
+        "suffix": "q_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            194834224,
+            194899760
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 1,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "81a666b5a7f4a6211101de40cab8dd69841d967143e0426fa7fcd1d092a4f528",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.k_conv1d.weight",
+        "rank": 1,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          16384,
+          32768
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "ceee1b00a7b21ee21dc7c100949d6e091e2805cc807425a712e5c5088307c24f",
+        "suffix": "k_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            60550704,
+            60616240
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 1,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "c3d2ce7063c7bfddc66bbcd4707ab0e1884f5c48a863534f8ebd10fa6496746c",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.v_conv1d.weight",
+        "rank": 1,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          16384,
+          32768
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "16df98c5d22e4850b3929d9c1b6efd6358123c338ebd5095f5ed0965214c78ea",
+        "suffix": "v_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            262008624,
+            262074160
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 2,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "07f6daa6804ea4747f3e0e5804b6aead1d1161aaab22d44a58e37beb6bbcb797",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.A_log",
+        "rank": 2,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          1,
+          1,
+          16,
+          1
+        ],
+        "selected_byte_range": [
+          128,
+          192
+        ],
+        "selected_bytes": 64,
+        "selected_sha256": "4a090ee292fc2c2bcd0840cebe59472aa75b20e214393e25b1d7a1b4cac6a673",
+        "suffix": "A_log",
+        "tensor_header": {
+          "data_offsets": [
+            1164632,
+            1164888
+          ],
+          "dtype": "F32",
+          "shape": [
+            64
+          ]
+        },
+        "tp_size": 4,
+        "transform": "F32 contiguous16-head axis2 shard after view(1,1,64,1)"
+      },
+      {
+        "attn_tp_rank": 2,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "6acb4588a9ec1c2f8e936c4b003860adbdc09aebf9f015114f4f9888473ddb64",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.dt_bias",
+        "rank": 2,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048
+        ],
+        "selected_byte_range": [
+          16384,
+          24576
+        ],
+        "selected_bytes": 8192,
+        "selected_sha256": "fc449bced658356ff712566907b449780520588aaf418645816bc9ace87fa530",
+        "suffix": "dt_bias",
+        "tensor_header": {
+          "data_offsets": [
+            1164888,
+            1197656
+          ],
+          "dtype": "F32",
+          "shape": [
+            8192
+          ]
+        },
+        "tp_size": 4,
+        "transform": "F32 contiguous2048-channel axis0 shard"
+      },
+      {
+        "attn_tp_rank": 2,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "714fbd54ce53f7ef926b4c26bb67b22bee38758862625a46f4af0db05f9f4381",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.q_conv1d.weight",
+        "rank": 2,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          32768,
+          49152
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "0a5d8cf1bc4aff2a491cafef2b70f1ce0c29f706df9bf4219e979b9749fc358d",
+        "suffix": "q_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            194834224,
+            194899760
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 2,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "81a666b5a7f4a6211101de40cab8dd69841d967143e0426fa7fcd1d092a4f528",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.k_conv1d.weight",
+        "rank": 2,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          32768,
+          49152
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "3d6aed8a2bdcab18ec4fd854d33947a6d6c2b9565354235a5b364843d6f32c42",
+        "suffix": "k_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            60550704,
+            60616240
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 2,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "c3d2ce7063c7bfddc66bbcd4707ab0e1884f5c48a863534f8ebd10fa6496746c",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.v_conv1d.weight",
+        "rank": 2,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          32768,
+          49152
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "13f2aface6aa7a1bae9d46793d084900fe42671b18198ed5a1bfde8dd0989a59",
+        "suffix": "v_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            262008624,
+            262074160
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 3,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "07f6daa6804ea4747f3e0e5804b6aead1d1161aaab22d44a58e37beb6bbcb797",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.A_log",
+        "rank": 3,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          1,
+          1,
+          16,
+          1
+        ],
+        "selected_byte_range": [
+          192,
+          256
+        ],
+        "selected_bytes": 64,
+        "selected_sha256": "270fd516d60c695ce9d317512bf8ad6cee9ddb10515252046145ab40d99a8eb8",
+        "suffix": "A_log",
+        "tensor_header": {
+          "data_offsets": [
+            1164632,
+            1164888
+          ],
+          "dtype": "F32",
+          "shape": [
+            64
+          ]
+        },
+        "tp_size": 4,
+        "transform": "F32 contiguous16-head axis2 shard after view(1,1,64,1)"
+      },
+      {
+        "attn_tp_rank": 3,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "6acb4588a9ec1c2f8e936c4b003860adbdc09aebf9f015114f4f9888473ddb64",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.dt_bias",
+        "rank": 3,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048
+        ],
+        "selected_byte_range": [
+          24576,
+          32768
+        ],
+        "selected_bytes": 8192,
+        "selected_sha256": "e7798341fce1d937362d36e420baef743dce4bb7e9425851a140f61c4014b651",
+        "suffix": "dt_bias",
+        "tensor_header": {
+          "data_offsets": [
+            1164888,
+            1197656
+          ],
+          "dtype": "F32",
+          "shape": [
+            8192
+          ]
+        },
+        "tp_size": 4,
+        "transform": "F32 contiguous2048-channel axis0 shard"
+      },
+      {
+        "attn_tp_rank": 3,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "714fbd54ce53f7ef926b4c26bb67b22bee38758862625a46f4af0db05f9f4381",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.q_conv1d.weight",
+        "rank": 3,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          49152,
+          65536
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "c79008dfa5a57f0fa73d00e419ddf586116e2d0e4a8085d9f5f84b7b3c28793b",
+        "suffix": "q_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            194834224,
+            194899760
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 3,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "81a666b5a7f4a6211101de40cab8dd69841d967143e0426fa7fcd1d092a4f528",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.k_conv1d.weight",
+        "rank": 3,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          49152,
+          65536
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "1b82ff0debc2c48476ed3baf21702631be3aef4288f408aad918a920f492071e",
+        "suffix": "k_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            60550704,
+            60616240
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      },
+      {
+        "attn_tp_rank": 3,
+        "checkpoint_file": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+        "checkpoint_tensor_sha256": "c3d2ce7063c7bfddc66bbcd4707ab0e1884f5c48a863534f8ebd10fa6496746c",
+        "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+        "key": "model.language_model.layers.0.self_attn.v_conv1d.weight",
+        "rank": 3,
+        "runtime_dtype": "float32",
+        "runtime_shape": [
+          2048,
+          4
+        ],
+        "selected_byte_range": [
+          49152,
+          65536
+        ],
+        "selected_bytes": 16384,
+        "selected_sha256": "02bd5739a03e176da28d73ad0c36e02ce39bbcdb30e5ac1ffd693dfca3bca26f",
+        "suffix": "v_conv1d.weight",
+        "tensor_header": {
+          "data_offsets": [
+            262008624,
+            262074160
+          ],
+          "dtype": "BF16",
+          "shape": [
+            8192,
+            1,
+            4
+          ]
+        },
+        "tp_size": 4,
+        "transform": "BF16 independent Q/K/V contiguous2048-channel shard, cast FP32 and concatenate Q,K,V"
+      }
+    ]
+  },
+  "prefix_states": [
+    64,
+    128,
+    192,
+    253
+  ],
+  "reader_source": {
+    "commit": "56b00658",
+    "path": "../glm53-kda-cache-boundary-reader-v1/read.py",
+    "root_terminal_scope": "Requires future completed independent packet before native binding; no saved data read by this proposal.",
+    "sha256": "7df89e2daa11dddbe6db4a30763c3eae5feb1805490bc7dcf68771748bfb2411"
+  },
+  "reference_source": {
+    "extracted_source_sha256": "37e18771f2ad7adfa7cfcbc942740ef1ba725f80dd1d784e73259e253c4d523a",
+    "functions": [
+      "fp64_delta_step",
+      "reference_step"
+    ],
+    "original_helper": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/safe-gate-fixture-v4/remote-helper.py",
+    "original_helper_sha256": "ab4550dd95b2d9e8f054d2574724a242f8cb7b238a98882a6da8e6f2f22a7f89"
+  },
+  "repetitions": 2,
+  "reuse_owned_lifecycle": {
+    "manifest.json": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/kda-recompute-fixture-v1/manifest.json",
+      "sha256": "dc605e0e44fec3acd515e042a4dd7c9284f2b11cb4a62dbb2cda2d7432e4835b"
+    },
+    "parent-arm.py": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/kda-recompute-fixture-v1/parent-arm.py",
+      "sha256": "cab3c4333954b6e476d7520006ecf81545bebd1ebc8a54ff310e065c97cdbe02"
+    },
+    "remote-guardian.py": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/kda-recompute-fixture-v1/remote-guardian.py",
+      "sha256": "9f9a00fc7abf33b195e5bde4cc91ae9e8ae5aa66889478ab7a2d1aefbee76d58"
+    },
+    "remote-helper.py": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/kda-recompute-fixture-v1/remote-helper.py",
+      "sha256": "664de363967e11e9b2ced32ca6a047b4aa2665676a8dee21bc8b6f240a097fa9"
+    }
+  },
+  "reviewed_arithmetic_reuse": {
+    "modules": [
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+        "module": "kernels/ops/attention/fla/chunk_delta_h.py",
+        "reviewed96558_sha256": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+        "module": "kernels/ops/attention/fla/chunk_intra.py",
+        "reviewed96558_sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "e567b8ea9e78e818ad6b86a8a2d5a002269abd1062150e478af1f1bdc5f60a8b",
+        "module": "kernels/ops/attention/fla/chunk_o.py",
+        "reviewed96558_sha256": "e567b8ea9e78e818ad6b86a8a2d5a002269abd1062150e478af1f1bdc5f60a8b"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45",
+        "module": "kernels/ops/attention/fla/cumsum.py",
+        "reviewed96558_sha256": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505",
+        "module": "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py",
+        "reviewed96558_sha256": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e",
+        "module": "kernels/ops/attention/fla/index.py",
+        "reviewed96558_sha256": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+        "module": "kernels/ops/attention/fla/kda.py",
+        "reviewed96558_sha256": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6",
+        "module": "kernels/ops/attention/fla/l2norm.py",
+        "reviewed96558_sha256": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0",
+        "module": "kernels/ops/attention/fla/op.py",
+        "reviewed96558_sha256": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8",
+        "module": "kernels/ops/attention/fla/utils.py",
+        "reviewed96558_sha256": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+        "module": "kernels/ops/mamba/causal_conv1d_triton.py",
+        "reviewed96558_sha256": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c"
+      },
+      {
+        "AST_identical": true,
+        "byte_identical": true,
+        "h6_sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+        "module": "srt/layers/attention/linear/kernels/kda_triton.py",
+        "reviewed96558_sha256": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+      }
+    ],
+    "reviewed_runtime": "/nix/store/96558ww9zkpjw9igr00m6lhabva6xjj2-sglang-rocm-gfx1151-0.5.20",
+    "scope": "Exact source bytes/AST only, not native execution or compiler binary identity"
+  },
+  "schema": "GLM53_KDA_BOUNDARY_REPLAY_COMPONENT_V1",
+  "scope": "Full253 captured suffix diagnostic with independent clones; original peer geometry and final actual-model state are not reproduced or attested.",
+  "source_baseline_runtime": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20",
+  "source_selectors": {
+    "B": 1,
+    "beta_is_raw": true,
+    "chunk_h_tile_defaults": {
+      "SGLANG_GDN_CHUNK_H_BV": 32,
+      "SGLANG_GDN_CHUNK_H_NUM_STAGES": 2,
+      "SGLANG_GDN_CHUNK_H_NUM_WARPS": 4
+    },
+    "chunk_size": 64,
+    "chunks": 4,
+    "fuse_diagonal": true,
+    "fuse_recompute": true,
+    "heads": 16,
+    "lower_bound": -5.0,
+    "return_intermediate_states": true,
+    "scale": 0.08838834764831845,
+    "use_qk_l2norm": true
+  },
+  "status": "SOURCE_ONLY_NATIVE_UNBOUND",
+  "steps": 253,
+  "timing": "NOT_COLLECTED",
+  "tp_size": 4
+}
