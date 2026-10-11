@@ -317,7 +317,7 @@ The [package](../../results/glm53-nsr2-mhc-prefill-nix-build-actual-v1.json) and
 [launcher](../../results/glm53-nsr2-mhc-prefill-launcher-build-actual-v1.json)
 builds add only0017 to the common package; no0019 single-part path is present.
 Both arms bind `SGLANG_GLM53_MHC_PREFILL` and fixed
-`SGLANG_GLM53_MHC_PREFILL_TILES=32,32,64,4`, including four-rank hashed readback.
+`SGLANG_GLM53_MHC_TILES=32,32,64,4`, including four-rank hashed readback.
 
 The current 131072/.75/chunk1024/cadence0 envelope, identical rendered input
 IDs and common semantic nonce must remain fixed. Source/CPU controls qualify
@@ -327,6 +327,33 @@ counters and 16 owned child cleanups. Fresh source-bound parent/outer copies
 are required before live measurement. Actual mHC invocation,
 numerical compatibility and throughput are unmeasured; the historical 505.67
 rate remains a performance reference, not an attributed mHC gain.
+
+## Real OMP coding workload
+
+The existing parent and request helper support explicit `REAL_OMP=True` in a
+fresh source-bound copy. The default remains the ordinary cold request. This
+mode reuses installed OMP18.4.6 and its Python SDK inside the same owned request
+subtree; it does not add another serving controller. The
+[source and CPU receipt](../../results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
+records all 38 controls passing and an actual independent oracle run that
+detects the known starting bug across 11 executed cases, with no skips.
+
+The workload contains three fixed prompts over the long code context. The first
+must complete one task subagent before the second starts; every prompt must
+finish and settle. The editable workspace starts from fixed Git blobs, only
+`update-python-wheels.py` may change, and the independent public oracle must
+fail before client startup and pass after client shutdown. There is no external
+test feedback or retry. The requested read-only child behavior remains
+unattested; its SDK model identity/selector is checked separately from the
+main client's provider/API/base URL readback. Session usage already includes
+task results and must not be added twice.
+
+Client configuration and environment are isolated, with one local model and
+fallback disabled. The existing request bound is 900 seconds; the internal
+session bound is 840 seconds. Completion means the current coding oracle passed;
+it does not qualify the original sampling distribution or hardware roofline.
+The single-cold-prefill assessor is not applied to these multi-turn counters.
+Actual OMP execution and a repeatable end-to-end gain remain pending.
 
 ## Historical entrypoints and preserved evidence
 

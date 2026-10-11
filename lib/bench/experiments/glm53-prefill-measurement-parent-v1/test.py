@@ -47,6 +47,100 @@ def same(a,b):
     return ast.dump(a,include_attributes=False)==ast.dump(b,include_attributes=False)
 
 
+# Exact reviewed inactive REAL_OMP syntax only. Unknown changes are rejected;
+# cleanup, request ownership, scalar deadlines and all other statements survive.
+REAL_OMP_PROJECTION_AST = {
+    'If': {
+        'a7e5d0ac23fd5ad74e117aa5d368deda8d133d1336872e4e1c1579a866315895', # argv
+        '0e70c80b1e532b142a61a1d1a25147a3ef7d02c353a5c5f3f207cf0740b92a89', # local plan
+        '9800c4b1bd2f00a6601ccbee200752d81c6d1bf4058ecf9cba045b109427c3bd', # completion
+        '1f4bb716bda5f2fd770db4dbc1ed997d619e61bc4714640dc7a8a2e5badd8b6b', # CLI flag
+        '0e0aff285e6173d6ddfadbae50e32efe0022f8ecf4ba8f98c19311d9c609289c', # CLI output
+    },
+    'IfExp': {
+        '10566b8197502617066a9f20268b6f63945a9d0919cb4f696da77d3138f6e59b', # scope label
+        '183c13711c090023c47bf71c645fbcb402ffd7dfaf5a6ca5abc4f83be3426745', # request choice
+    },
+    'keyword': {'5459589e066f122fb65bd0b7d73991913b7482014117f3aa4f4c7101f6083ab8'},
+    'Global': {'0b0064012fc650409237c28129b17205048f96f8de10db7d000727c396ce1db3'},
+    'Expr': {
+        '9a34c4d86fd5c58b7f2bb472a8c1a2045b69ade14878be337fed9aee407f3dc0', # parser option
+        '2a1652b73d4f79e24f5492208623a839ed09463a1e0b184bb1bb57f73921baa8', # exclusivity
+        '0953eb2e8a223a5e22bb896abb5e116a7c119c4e06f35b3417ead19ecf259c42', # mode guard
+    },
+    'Try': {'ea615964fabd1284289be751777b76b4c4cd15b4d650a2d987c0858d6d2202b5'},
+}
+
+
+def project_real_omp(node):
+    """Prove default-path equality without hiding any new cleanup changes."""
+    class Select(ast.NodeTransformer):
+        def __init__(self):self.seen=set()
+        def checked(self,value):
+            pin=hashlib.sha256(ast.dump(value,include_attributes=False).encode()).hexdigest()
+            assert pin in REAL_OMP_PROJECTION_AST[type(value).__name__], 'UNREVIEWED_REAL_OMP_AST_DELTA'
+            assert pin not in self.seen, 'DUPLICATE_REAL_OMP_AST_DELTA'
+            self.seen.add(pin)
+        def statements(self,values):
+            result=[]
+            for value in values:
+                selected=self.visit(value)
+                if selected is not None:result.extend(selected if isinstance(selected,list) else [selected])
+            return result
+        def visit_If(self,value):
+            if ast.unparse(value.test) in ('REAL_OMP','args.real_omp','args.request and REAL_OMP'):
+                self.checked(value);return self.statements(value.orelse)
+            return self.generic_visit(value)
+        def visit_IfExp(self,value):
+            if isinstance(value.test,ast.Name) and value.test.id=='REAL_OMP':
+                self.checked(value);return self.visit(value.orelse)
+            return self.generic_visit(value)
+        def visit_Call(self,value):
+            kept=[]
+            for keyword in value.keywords:
+                if keyword.arg is None and isinstance(keyword.value,ast.IfExp) and \
+                   isinstance(keyword.value.test,ast.Name) and keyword.value.test.id=='REAL_OMP':
+                    self.checked(keyword)
+                    assert isinstance(keyword.value.orelse,ast.Dict) and not keyword.value.orelse.keys
+                else:kept.append(keyword)
+            value.keywords=kept
+            return self.generic_visit(value)
+        def visit_Global(self,value):
+            if 'REAL_OMP' in value.names:
+                self.checked(value);value.names=[n for n in value.names if n!='REAL_OMP']
+            return value
+        def visit_Expr(self,value):
+            text=ast.unparse(value)
+            if text.startswith("parser.add_argument('--real-omp'") or \
+               (isinstance(value.value,ast.Call) and any(isinstance(a,ast.Constant) and a.value in
+                ('REAL_OMP_EXCLUSIVE_MODE','REAL_OMP_REQUEST_MODE_ONLY') for a in value.value.args)):
+                self.checked(value);return None
+            return self.generic_visit(value)
+        def visit_Try(self,value):
+            if any(isinstance(n,ast.Constant) and n.value=='GLM53_REAL_OMP_FILTERED_ERROR_V1'
+                   for handler in value.handlers for n in ast.walk(handler)):
+                self.checked(value)
+                assert not value.orelse and not value.finalbody
+                return self.statements(value.body)
+            return self.generic_visit(value)
+    return Select().visit(copy.deepcopy(node))
+
+
+PRE_OMP_SOURCES = {
+    'parent': (G/'codex/prefill-mhc-prefill-matched-source-v1/parent-off-1.py',
+               'bb2cc90cf0ecc9f5d21bd42d78d8cb8fc887054dbb6983a5c529cc6cf2e7b95c'),
+    'helper': (G/'codex/prefill-mhc-prefill-matched-source-v1/measure.py',
+               '07b043e7497d8634a0c37a1f918e851cd44a1c9e68dbdfef447a631cb18a4d86'),
+}
+
+
+def pre_omp_function(kind,name):
+    """Immutable reviewed mHC source; module bindings do not change functions."""
+    path,pin=PRE_OMP_SOURCES[kind]
+    assert P.sha(path)==pin, 'PRE_OMP_SOURCE_PIN'
+    return function(path,name)
+
+
 def cold_only(node):
     class Select(ast.NodeTransformer):
         def visit_If(self, value):
@@ -61,7 +155,7 @@ def cold_only(node):
             if any(name in ast.dump(value.test) for name in ('COLLECTION_PLAN','NATIVE_FIRST_OUTPUT')):
                 return self.visit(value.orelse)
             return self.generic_visit(value)
-    return Select().visit(copy.deepcopy(node))
+    return Select().visit(project_real_omp(node))
 
 
 def historical_ordinary_fixture():
@@ -169,7 +263,7 @@ class Controls(unittest.TestCase):
         before=next(n for n in previous.body if isinstance(n,ast.FunctionDef) and n.name=='execute')
         after=function(HERE/'parent.py','execute')
         self.assertTrue(same(ast.Module(next(n for n in before.body if isinstance(n,ast.Try)).finalbody,type_ignores=[]),
-                             ast.Module(next(n for n in after.body if isinstance(n,ast.Try)).finalbody,type_ignores=[])))
+                             project_real_omp(ast.Module(next(n for n in after.body if isinstance(n,ast.Try)).finalbody,type_ignores=[]))))
         self.assertTrue(same(cold_only(before),cold_only(after)))
         for n in ast.walk(after):
             if isinstance(n,ast.Call) and ast.unparse(n.func)=='request_owned':
@@ -479,10 +573,10 @@ Path(sys.argv[3]).write_text(json.dumps(v))
         current_parent=ast.parse((HERE/'parent.py').read_bytes());prior_parent=ast.parse(old_parent)
         allowed={'candidate_env','selected_environment','source_plan','binding','bind_helper','identity_code'}
         for old in (n for n in prior_parent.body if isinstance(n,ast.FunctionDef) and n.name not in allowed):
-            self.assertTrue(same(old,next(n for n in current_parent.body if isinstance(n,ast.FunctionDef) and n.name==old.name)),old.name)
+            self.assertTrue(same(old,project_real_omp(next(n for n in current_parent.body if isinstance(n,ast.FunctionDef) and n.name==old.name))),old.name)
         prior_helper=ast.parse(old_helper)
         for old in (n for n in prior_helper.body if isinstance(n,ast.FunctionDef) and n.name not in {'plan','wmma_scope'}):
-            self.assertTrue(same(old,function(P.MEASURE,old.name)),old.name)
+            self.assertTrue(same(old,project_real_omp(function(P.MEASURE,old.name))),old.name)
         # Compare old default views against its real immutable plan bytes,
         # never the extended mutable plan reinterpreted as historical output.
         with tempfile.TemporaryDirectory(prefix='immutable-mhc-default-CPU-') as tmp:
@@ -590,7 +684,7 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
         removed=[n for n in old_final if isinstance(n,ast.If) and 'graph_start' in ast.dump(n.test)]
         self.assertEqual(len(removed),1)
         old_final.remove(removed[0])
-        new_final=copy.deepcopy(next(n for n in new.body if isinstance(n,ast.Try)).finalbody)
+        new_final=project_real_omp(ast.Module(copy.deepcopy(next(n for n in new.body if isinstance(n,ast.Try)).finalbody),type_ignores=[])).body
         for n in ast.walk(ast.Module(new_final,type_ignores=[])):
             if isinstance(n,ast.Call):n.keywords=[k for k in n.keywords if k.arg!='measurement_scope']
         self.assertTrue(same(ast.Module(old_final,type_ignores=[]),ast.Module(new_final,type_ignores=[])))
@@ -612,17 +706,33 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
         original=next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name=='execute')
         self.assertTrue(same(original,cold_only(function(HERE/'parent.py','execute'))))
         for name in ('candidate_env','request_owned','selected_environment','identity_code'):
-            self.assertTrue(same(next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name==name),
-                                 function(HERE/'parent.py',name)),name)
+            historical=next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name==name)
+            current=function(HERE/'parent.py',name)
+            if name=='request_owned':
+                self.assertTrue(same(historical,current),name)
+            else:
+                # These three contain the already reviewed optional mHC scope.
+                # Preserve its exact frozen pre-OMP body; the mHC control above
+                # still tests inactive defaults and positive/malformed flags.
+                self.assertTrue(same(pre_omp_function('parent',name),current),name)
         # Historical plan expression, supplied the current helper's default source
         # plan. Its original helper pin is preserved, not presented as current.
         self.assertEqual(namespace['MEASURE_SHA'],'4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef')
         namespace['source_plan']=P.source_plan
+        # Plan metadata must name the current pinned helper plan, rather than
+        # relabel the immutable historical plan SHA as today's source bytes.
+        namespace['SOURCE_PLAN_SHA']=P.SOURCE_PLAN_SHA
         a=namespace['local_plan']();b=P.local_plan()
         for row in (a,b):row.pop('source_sha256');row.pop('helper_sha256')
         self.assertEqual(a,b)
         self.assertEqual(P.sha(P.MEASURE),P.MEASURE_SHA)
-        self.assertEqual(P.sha(P.SOURCE_PLAN),'d10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2')
+        old_plan=subprocess.check_output(['git','show',frozen+':'+
+            'lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json'],cwd=HERE)
+        self.assertEqual(hashlib.sha256(old_plan).hexdigest(),'d10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2')
+        current_plan=json.loads(P.SOURCE_PLAN.read_bytes())
+        current_plan.pop('optional_mhc_prefill');current_plan.pop('optional_real_omp')
+        self.assertEqual(current_plan,json.loads(old_plan))
+        self.assertEqual(P.sha(P.SOURCE_PLAN),P.SOURCE_PLAN_SHA)
         original_template=P.ordinary_source_plan()
         template=historical_ordinary_fixture()
         with tempfile.TemporaryDirectory() as temporary:
@@ -1000,18 +1110,117 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                 self.assertIn('NO_INHERITED_SHARED_PROMETHEUS_DIRECTORY',code)
                 self.assertEqual(code.count('identity_query('),2)  # definition and one invocation
                 self.assertFalse((src/'not-executed-identity.json').exists())
+                global SETUP_PREFIX_REPRODUCTION
+                SETUP_PREFIX_REPRODUCTION=True
+
+
+
+
+class RealOmpParentControls(unittest.TestCase):
+    def test_exact_inactive_projection_keeps_cleanup_and_refuses_unknown_metadata(self):
+        current=function(HERE/'parent.py','execute')
+        self.assertTrue(same(project_real_omp(current),pre_omp_function('parent','execute')))
+        main=function(P.MEASURE,'main')
+        self.assertTrue(same(project_real_omp(main),pre_omp_function('helper','main')))
+        changed=copy.deepcopy(current)
+        restore_calls=[n for n in ast.walk(changed) if isinstance(n,ast.Call) and
+                       ast.unparse(n.func)=='run' and len(n.args)==3 and
+                       isinstance(n.args[-1],ast.Constant) and n.args[-1].value==360]
+        self.assertEqual(len(restore_calls),1)
+        restore_calls[0].args[-1].value=361
+        self.assertFalse(same(project_real_omp(changed),pre_omp_function('parent','execute')))
+        changed=copy.deepcopy(current)
+        extra=next(n for n in ast.walk(changed) if isinstance(n,ast.keyword) and n.arg is None
+                   and isinstance(n.value,ast.IfExp) and ast.unparse(n.value.test)=='REAL_OMP')
+        extra.value.body.keys[0].value='unreviewed_scope'
+        with self.assertRaisesRegex(AssertionError,'UNREVIEWED_REAL_OMP_AST_DELTA'):
+            project_real_omp(changed)
+        changed=copy.deepcopy(current)
+        labels=[n for n in ast.walk(changed) if isinstance(n,ast.IfExp) and
+                ast.unparse(n.test)=='REAL_OMP' and isinstance(n.body,ast.Constant)]
+        self.assertEqual(len(labels),1);labels[0].body.value='unreviewed label'
+        with self.assertRaisesRegex(AssertionError,'UNREVIEWED_REAL_OMP_AST_DELTA'):
+            project_real_omp(changed)
+
+    def test_explicit_test_class_selection_and_default_complete_inventory(self):
+        for names in (None,['Controls'],['RealOmpParentControls']):
+            suite,selected=selected_cpu_tests(names)
+            expected=['Controls','RealOmpParentControls'] if names is None else names
+            self.assertEqual(selected,expected)
+            self.assertEqual(suite.countTestCases(),sum(len(unittest.defaultTestLoader.getTestCaseNames(globals()[n])) for n in expected))
+        for names in (['unknown'],['Controls','Controls']):
+            with self.assertRaisesRegex(ValueError,'EXPLICIT_CPU_TEST_CLASS_REQUIRED'):selected_cpu_tests(names)
+
+    def test_reuses_request_argv_and_default(self):
+        src=Path('/cpu-owned-src');out=Path('/cpu-owned-out')
+        original=[P.PYTHON,'-B',str(src/'measure.py'),'--request','--campaign-lock-held','--out',str(out/'cold.json')]
+        with patch.object(P,'REAL_OMP',False),patch.object(P,'NATIVE_FIRST_OUTPUT',False):
+            self.assertEqual(P.measurement_argv(src,out),original)
+        with patch.object(P,'REAL_OMP',True),patch.object(P,'NATIVE_FIRST_OUTPUT',False):
+            self.assertEqual(P.measurement_argv(src,out),original+['--real-omp'])
+
+
+    def test_actual_publication_scope_and_legacy_values(self):
+        tree=ast.parse(P.__file__ and Path(P.__file__).read_text())
+        execute=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='execute')
+        calls=[n for n in ast.walk(execute) if isinstance(n,ast.Call)
+               and isinstance(n.func,ast.Name) and n.func.id=='dict'
+               and any(k.arg=='measurement_scope' for k in n.keywords)]
+        self.assertEqual(len(calls),1)
+        scope=next(k.value for k in calls[0].keywords if k.arg=='measurement_scope')
+        extra=next(k.value for k in calls[0].keywords if k.arg is None)
+        out=Path('/cpu-existing-owned-out')
+        for real,collection in ((False,None),(False,'CPU_PINNED_PLAN'),(True,None)):
+            env={'REAL_OMP':real,'COLLECTION_PLAN':collection,'real_omp_request_scope':P.real_omp_request_scope,
+                 'checks':dict(session_completed=True,metric_scope_complete=True),'out':out}
+            with patch.object(P,'REAL_OMP',real):
+                label=eval(compile(ast.Expression(scope),'<actual-publication-scope>','eval'),env)
+                values=eval(compile(ast.Expression(extra),'<actual-publication-extra>','eval'),env)
+            if real:
+                self.assertEqual(label,'real OMP long-context three-turn coding task; current public oracle only')
+                self.assertEqual(values['request_scope']['oracle_current_case_count'],11)
+                self.assertEqual(values['request_scope']['task_completion'],'COMPLETE_TASK_WITH_CURRENT_PUBLIC_ORACLE')
+                self.assertIn('legacy wrapper lifecycle label',values['request_scope']['supervisor_status'])
+                self.assertFalse(values['request_scope']['ordinary_distribution_quality_assessed'])
+                with patch.object(P,'REAL_OMP',True):
+                    failed=P.real_omp_request_scope(dict(session_completed=True,metric_scope_complete=False),out)
+                self.assertEqual(failed['task_completion'],'FAILED_OR_INCOMPLETE_TASK')
+            else:
+                self.assertEqual(values,{})
+                expected=('original ordinary NSR2 token-seal collection only' if collection is not None else
+                          'cold initial OMP prompt; host and per-rank event diagnostic only')
+                self.assertEqual(label,expected)
+
+    def test_actual_copy_preserves_opt_in_and_closed_default(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            destination=Path(temporary)/'measure.py'
+            with patch.object(P,'REAL_OMP',True):copied=P.bind_helper(destination)
+            self.assertTrue(copied.REAL_OMP);self.assertFalse(copied.NATIVE_FIRST_OUTPUT)
+            self.assertEqual(copied.RUNTIME,P.RUNTIME)
+            self.assertIsNone(copied.STAGE)
+
+def selected_cpu_tests(selectors=None):
+    """No silent selector omission; default executes every maintained class."""
+    available={'Controls':Controls,'RealOmpParentControls':RealOmpParentControls}
+    selected=list(selectors) if selectors else list(available)
+    if len(selected)!=len(set(selected)) or any(n not in available for n in selected):
+        raise ValueError('EXPLICIT_CPU_TEST_CLASS_REQUIRED')
+    suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(available[n]) for n in selected)
+    assert suite.countTestCases()>0, 'EMPTY_CPU_TEST_SUITE'
+    return suite,selected
 
 
 if __name__=='__main__':
-    result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
+    suite,selected=selected_cpu_tests(sys.argv[1:])
+    result=unittest.TextTestRunner(verbosity=2).run(suite)
     assert 'torch' not in sys.modules and 'triton' not in sys.modules
-    print(json.dumps(dict(status='PASS_SOURCE_CPU_ONLY' if result.wasSuccessful() else 'FAIL',groups=result.testsRun,
+    print(json.dumps(dict(status='PASS_SOURCE_CPU_ONLY' if result.wasSuccessful() else 'FAIL',groups=result.testsRun,test_classes=selected,
         source_pins={n:P.sha(HERE/n) for n in ('parent.py','supervisor.py','test.py')},
         original_parent_sha256=P.sha(ORIGINAL_PARENT),original_outer_sha256=P.sha(ORIGINAL_OUTER),
-        actual_setup_prefix_exercised=True,
+        actual_setup_prefix_exercised=globals().get('SETUP_PREFIX_REPRODUCTION',False),
         actual_CPU_setproctitle_reproduction=globals().get('TITLE_REPRODUCTION'),
         actual_owned_same_description_reproduction=globals().get('FD_REPRODUCTION'),
         actual_full_request_API_reproduction=globals().get('REQUEST_API_REPRODUCTION'),
-        CPU_setproctitle_extension_loaded=True,
+        CPU_setproctitle_extension_loaded=globals().get('TITLE_REPRODUCTION') is not None,
         lease_http_GPU_native_model_or_service_actions=False),sort_keys=True))
     raise SystemExit(not result.wasSuccessful())

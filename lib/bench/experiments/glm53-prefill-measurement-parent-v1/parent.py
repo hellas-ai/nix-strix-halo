@@ -26,9 +26,9 @@ HERE = Path(__file__).resolve().parent
 BENCH = Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench')
 ASSETS = BENCH / 'experiments/glm53-prefill-measurement-v1'
 MEASURE = ASSETS / 'measure.py'
-MEASURE_SHA = '07b043e7497d8634a0c37a1f918e851cd44a1c9e68dbdfef447a631cb18a4d86'
+MEASURE_SHA = 'a277916dee79c81e554a63137808f832d271960281942dd89177e90417f1a701'
 SOURCE_PLAN = ASSETS / 'source-plan.json'
-SOURCE_PLAN_SHA = '323bdb7d0264e23a255a20297202810ac973946cdd7a2bb8f4abc7e82baec230'
+SOURCE_PLAN_SHA = '31a3f4057427d45214cb976a939cb1b27a11f0081b57016aade109ea7260ed56'
 W = G / 'codex/omp-static-graph-fixture-v2'
 IDENTITY_SOURCE = BENCH / 'glm53-moe-operand-capture-arm-v2.py'
 IDENTITY_SHA = '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799'
@@ -37,6 +37,7 @@ SEMANTIC_NONCE = None  # Original LABEL behavior unless root binds a common nonc
 MOE_WMMA = None  # Explicit0/1 only after same-package overlay/stage binding.
 MHC_PREFILL = None  # Explicit0/1 only with MOE_WMMA1 and exact0017 package/stage.
 NATIVE_FIRST_OUTPUT = False  # Explicit one-token native distribution diagnostic.
+REAL_OMP = False  # One long-context multi-turn coding task, same owned request lane.
 FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None  # Immutable exact original OMP IDs.
 COLLECTION_PLAN = COLLECTION_PLAN_SHA = None  # Optional original ordinary token seal only.
 ORDINARY_PHASES = ('source_modules', 'configuration_before', 'strict_idle_before', 'collect',
@@ -355,6 +356,7 @@ def measurement_argv(src, out):
     if NATIVE_FIRST_OUTPUT:
         result += ['--native-first-output','--first-output-inputs',FIRST_OUTPUT_INPUTS,
                    '--first-output-inputs-sha256',FIRST_OUTPUT_INPUTS_SHA]
+    if REAL_OMP:result += ['--real-omp']
     return result
 
 
@@ -424,6 +426,7 @@ def source_plan():
     helper.LABEL,helper.SEMANTIC_NONCE,helper.MOE_WMMA=LABEL,SEMANTIC_NONCE,MOE_WMMA
     helper.MHC_PREFILL=MHC_PREFILL
     helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
+    helper.REAL_OMP=REAL_OMP
     helper.FIRST_OUTPUT_INPUTS,helper.FIRST_OUTPUT_INPUTS_SHA=FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA
     return helper.plan()
 
@@ -435,8 +438,10 @@ def binding():
     helper.SEMANTIC_NONCE,helper.MOE_WMMA=SEMANTIC_NONCE,MOE_WMMA
     helper.MHC_PREFILL=MHC_PREFILL
     helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
+    helper.REAL_OMP=REAL_OMP
     helper.FIRST_OUTPUT_INPUTS,helper.FIRST_OUTPUT_INPUTS_SHA=FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA
-    assert type(NATIVE_FIRST_OUTPUT) is bool and not (NATIVE_FIRST_OUTPUT and COLLECTION_PLAN is not None), 'EXCLUSIVE_REQUEST_DIAGNOSTIC'
+    assert type(NATIVE_FIRST_OUTPUT) is bool and type(REAL_OMP) is bool and sum((NATIVE_FIRST_OUTPUT,REAL_OMP,COLLECTION_PLAN is not None))<=1, 'EXCLUSIVE_REQUEST_DIAGNOSTIC'
+    if REAL_OMP:helper.real_omp_plan()
     if NATIVE_FIRST_OUTPUT:helper.first_output_plan(require_bound=True)
     helper.bound()
     ordinary_plan()
@@ -456,6 +461,16 @@ def local_plan():
                 removal=360, restoration=600), candidate_identity_sets=2, metric_snapshot_sets=0,
             original_ordinary_token_seal_only=True, lease_child_http_gpu_or_service_work=False)
     value=source_plan()
+    if REAL_OMP:
+        assert COLLECTION_PLAN is None and not NATIVE_FIRST_OUTPUT, 'EXCLUSIVE_REQUEST_DIAGNOSTIC'
+        return dict(status='LOCAL_PLAN_ONLY',source_sha256=sha(Path(__file__)),
+            root_bindings=dict(runtime=RUNTIME,serve=SERVE,scope_attestation=STAGE,scope_sha256=STAGE_SHA),
+            binding_pending=any(v is None for v in (RUNTIME,SERVE,STAGE,STAGE_SHA)),label=LABEL,
+            helper_sha256=MEASURE_SHA,source_plan_sha256=SOURCE_PLAN_SHA,source_plan=value,
+            metric_snapshot_sets=3,candidate_identity_sets=2,whole_outer_seconds=4200,
+            primary_bounds_seconds=dict(startup=720,request=900,removal=360,restoration=600),
+            real_omp_task=True,task_oracle_only=True,performance_qualification=False,
+            lease_child_http_gpu_or_service_work=False)
     if NATIVE_FIRST_OUTPUT:
         assert COLLECTION_PLAN is None, 'EXCLUSIVE_REQUEST_DIAGNOSTIC'
         return dict(status='LOCAL_PLAN_ONLY',source_sha256=sha(Path(__file__)),
@@ -487,6 +502,8 @@ def bind_helper(destination):
     text=text.replace('MOE_WMMA = None','MOE_WMMA = '+repr(MOE_WMMA))
     assert text.count('MHC_PREFILL = None')==1
     text=text.replace('MHC_PREFILL = None','MHC_PREFILL = '+repr(MHC_PREFILL))
+    assert text.count('REAL_OMP = False')==1
+    text=text.replace('REAL_OMP = False','REAL_OMP = '+repr(REAL_OMP))
     assert text.count('NATIVE_FIRST_OUTPUT = False')==1
     text=text.replace('NATIVE_FIRST_OUTPUT = False','NATIVE_FIRST_OUTPUT = '+repr(NATIVE_FIRST_OUTPUT))
     assert text.count('FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None')==1
@@ -513,6 +530,24 @@ def identity_code(destination, rank):
     return inspect.getsource(selected_environment)+'\n'+text+'\nidentity_query('+repr(str(destination))+','+str(rank)+','+repr(expected)+')\n'
 
 
+
+
+def real_omp_request_scope(checks, out):
+    """Task metadata only; the original lifetime and result values stay separate."""
+    assert REAL_OMP is True
+    completed=checks['session_completed'] and checks['metric_scope_complete']
+    return dict(schema='GLM53_REAL_OMP_PARENT_REQUEST_SCOPE_V1',
+        kind='real_omp_long_context_multiturn_tool_coding',
+        task_completion='COMPLETE_TASK_WITH_CURRENT_PUBLIC_ORACLE' if completed else 'FAILED_OR_INCOMPLETE_TASK',
+        first_attempt='Three fixed turns, one requested first-turn task, no oracle feedback or retry.',
+        oracle_current_case_count=11,historical_Pi_28_plus_8_equivalence=False,
+        request_report=dict(path=str(out/'cold.json'),schema='GLM53_REAL_OMP_TASK_RESULT_V1'),
+        completion_report=dict(path=str(out/'prefill-metrics.json'),schema='GLM53_REAL_OMP_COMPLETION_V1'),
+        task_completion_is_independent_of_final_restoration_result=True,
+        supervisor_status='COMPLETE_CURRENT_NSR2_PREFILL is the unchanged legacy wrapper lifecycle label, not cold-prefill or task-quality proof; inspect parent/request/completion reports.',
+        single_cold_prefill_assessed=False,native_cold114990_assessed=False,
+        ordinary_distribution_quality_assessed=False,performance_qualified=False,
+        hardware_roofline_claim=False)
 
 def execute(args):
     binding()  # Refuse before inherited lock attestation/output/children.
@@ -635,7 +670,9 @@ def execute(args):
             metric_repeat=metrics('metrics-after-repeat')
             candidate_after=candidate_snapshot('candidate-after')
             assert candidate_after==candidate_before, 'CANDIDATE_IDENTITY_OR_DIRECTORY_CHANGED'
-            if NATIVE_FIRST_OUTPUT:
+            if REAL_OMP:
+                report=helper.real_omp_completion(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
+            elif NATIVE_FIRST_OUTPUT:
                 report=helper.first_output_completion(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
             else:
                 report=helper.assess(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
@@ -686,10 +723,12 @@ def execute(args):
         checks['owned_cleanup_zero'] = bool(owners) and owners == cleanups and all(r['status'] == 'PASS' and r['remaining_owned_descendants'] == [] for r in receipts)
         result = int(bool(failures) or not all(checks.values()))
         base.atom(out / 'parent-result.json', dict(exit=result, adaptive=args.adaptive, failures=failures, checks=checks,
-                  measurement_scope=('original ordinary NSR2 token-seal collection only' if COLLECTION_PLAN is not None else
-                                     'cold initial OMP prompt; host and per-rank event diagnostic only'),
+                  measurement_scope=('real OMP long-context three-turn coding task; current public oracle only' if REAL_OMP else
+                                     ('original ordinary NSR2 token-seal collection only' if COLLECTION_PLAN is not None else
+                                      'cold initial OMP prompt; host and per-rank event diagnostic only')),
                   numerical_equivalence='UNASSESSED', model_quality='UNASSESSED', retained_PM4_backend='UNATTESTED', fleet_exclusive=False,
-                  production_PIDs_may_change_due_to_arm_restart=True, caller_lock_required_until_return=True))
+                  production_PIDs_may_change_due_to_arm_restart=True, caller_lock_required_until_return=True,
+                  **({'request_scope':real_omp_request_scope(checks,out)} if REAL_OMP else {})))
     return result
 
 

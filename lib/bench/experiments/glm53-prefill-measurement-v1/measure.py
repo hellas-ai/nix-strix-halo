@@ -2,12 +2,16 @@
 """Existing NSR2 metrics + one original OMP cold request; no controller.
 
 Default is a local plan. Root binds a fresh copy and invokes request/query modes
-through the existing owned parent. This module never stages, starts, restores,
-opens a lease, or launches another process.
+through the existing owned parent. This module never builds, stages, starts or
+restores serving, or opens a lease. Optional REAL_OMP launches the installed client
+inside the same owned request subtree; default HTTP/native methods stay unchanged.
 """
 import argparse
 import ast
 import hashlib
+from contextlib import contextmanager, redirect_stdout, redirect_stderr
+import io
+import subprocess
 import importlib.util
 import json
 import math
@@ -38,6 +42,8 @@ MOE_WMMA = None
 MHC_PREFILL = None
 # A single native first-output distribution; no additional prompt rendering.
 NATIVE_FIRST_OUTPUT = False
+# Explicit real-client task; historical HTTP/native paths remain default.
+REAL_OMP = False
 FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None
 FIRST_OUTPUT_COUNT = 114990
 FIRST_OUTPUT_ID_SHA = 'a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a'
@@ -94,6 +100,11 @@ def plan():
     value = json.loads((HERE/'source-plan.json').read_bytes())
     if MHC_PREFILL is None:
         value.pop('optional_mhc_prefill', None)
+    need(type(REAL_OMP) is bool and not (REAL_OMP and NATIVE_FIRST_OUTPUT), 'REAL_OMP_EXCLUSIVE_MODE')
+    if REAL_OMP:
+        real_omp_plan(value['optional_real_omp'])
+    else:
+        value.pop('optional_real_omp', None)  # Original plan view is unchanged.
     for path, pin in value['source_pins'].items():
         need(sha(path) == pin, 'SOURCE_PIN')
     bindings = {k: globals()[k] for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')}
@@ -576,8 +587,398 @@ def assess(before, after, after_repeat, request):
                 raw_chunk_event_samples_available=False,model_quality='UNASSESSED',hardware_roofline_claim=False)
 
 
+
+def real_omp_plan(profile=None):
+    """Local source validation only: no SDK import, child, lease, or request."""
+    need(type(REAL_OMP) is bool, 'REAL_OMP_BOOLEAN')
+    if not REAL_OMP:
+        return None
+    if profile is None:
+        profile=json.loads((HERE/'source-plan.json').read_bytes())['optional_real_omp']
+    need(not NATIVE_FIRST_OUTPUT and profile['turns']==3 and profile['feedback_turns']==0
+         and profile['parent_request_seconds']==900 and profile['maximum_session_seconds']==840,
+         'REAL_OMP_FIXED_SCOPE')
+    need(profile['oracle']['expected_count']==11 and len(profile['oracle']['tests'])==11
+         and profile['allowed_changed_files']==['update-python-wheels.py'], 'REAL_OMP_ORACLE_SCOPE')
+    need(profile['provider']=='glm53-local' and profile['model']=='glm-5.3-flash'
+         and profile['base_url']=='http://192.168.23.25:31041/v1'
+         and profile['context_limit']==131072 and profile['max_output_tokens']==1024,
+         'REAL_OMP_CLUSTER_SCOPE')
+    for path,pin in profile['source_pins'].items():
+        need(sha(path)==pin, 'REAL_OMP_SOURCE_PIN')
+    context=profile['context']
+    need(sha(context['path'])==context['sha256'] and Path(context['path']).stat().st_size==context['bytes'],
+         'REAL_OMP_LONG_CONTEXT_PIN')
+    return profile
+
+
+def omp_blob(profile, ref):
+    # Public fixed Git objects, read only; output never reaches the run log.
+    env={'PATH':str(Path(profile['git']).parent),'GIT_CONFIG_NOSYSTEM':'1',
+         'GIT_CONFIG_GLOBAL':'/dev/null','GIT_TERMINAL_PROMPT':'0'}
+    result=subprocess.run([profile['git'],'cat-file','blob',ref['blob']],
+        cwd=profile['repository'],env=env,stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=5,check=False)
+    need(result.returncode==0 and len(result.stdout)==ref['bytes']
+         and hashlib.sha256(result.stdout).hexdigest()==ref['sha256'], 'REAL_OMP_GIT_BLOB')
+    return result.stdout
+
+
+def omp_oracle(profile, workspace, oracle_bytes):
+    """Pinned independent current public tests; only SCRIPT_DIR is redirected."""
+    import unittest
+    from unittest.mock import patch
+    tree=ast.parse(oracle_bytes)
+    nodes=[n for n in tree.body if isinstance(n,ast.Assign)
+           and any(isinstance(t,ast.Name) and t.id=='SCRIPT_DIR' for t in n.targets)]
+    need(len(nodes)==1, 'REAL_OMP_ORACLE_SOURCE_SHAPE')
+    node=nodes[0]
+    node.value=ast.Call(func=ast.Name(id='Path',ctx=ast.Load()),
+                        args=[ast.Constant(str(workspace))],keywords=[])
+    ast.fix_missing_locations(tree)
+    namespace={'__name__':'independent_current_public_oracle',
+               '__file__':profile['oracle']['source_path']}
+    class BoundedOutput(io.StringIO):
+        def write(self, text):
+            need(self.tell()+len(text)<=65536, 'REAL_OMP_ORACLE_OUTPUT_BOUND')
+            return super().write(text)
+    output=BoundedOutput()
+    with redirect_stdout(output),redirect_stderr(output), \
+         patch('socket.socket',side_effect=ValueError('ORACLE_NETWORK_FORBIDDEN')), \
+         patch('urllib.request.urlopen',side_effect=ValueError('ORACLE_NETWORK_FORBIDDEN')):
+        exec(compile(tree,'<pinned-current-public-oracle>','exec'),namespace)
+        cls=namespace[profile['oracle']['class']]
+        names=unittest.defaultTestLoader.getTestCaseNames(cls)
+        need(sorted(names)==sorted(profile['oracle']['tests']), 'REAL_OMP_ORACLE_INVENTORY')
+        result=unittest.TextTestRunner(stream=output,verbosity=0).run(
+            unittest.defaultTestLoader.loadTestsFromTestCase(cls))
+    raw=output.getvalue().encode()
+    return dict(tests=result.testsRun,failures=len(result.failures),errors=len(result.errors),
+        skipped=len(result.skipped),successful=result.wasSuccessful(),
+        output_bytes=len(raw),output_sha256=hashlib.sha256(raw).hexdigest(),
+        public_source_sha256=profile['oracle']['sha256'],historical_Pi_28_plus_8_claim=False)
+
+
+@contextmanager
+def omp_closed_environment(env):
+    # RpcClient.start merges os.environ; this single helper owns the context.
+    # Keep it closed until stop, so any SDK/subagent launch cannot inherit home.
+    original=dict(os.environ)
+    try:
+        os.environ.clear();os.environ.update(env)
+        yield
+    finally:
+        os.environ.clear();os.environ.update(original)
+
+
+def omp_configuration(profile, root):
+    selected=profile['provider']+'/'+profile['model']
+    config={'modelRoles':{k:selected for k in ('default','task','smol','slow','advisor')},
+        'enabledModels':[selected],'disabledProviders':profile['disabled_providers'],
+        'temperature':1.,'topP':.95,'providers.cacheWarming':'off','retry.enabled':False,
+        'retry.modelFallback':False,'retry.fallbackChains':{},'compaction.enabled':False,
+        'marketplace.autoUpdate':'off','telemetry.otlpExportEnabled':False,
+        'startup.checkUpdate':False,'power.sleepPrevention':'off','mcp.enableProjectConfig':False,
+        'task.maxConcurrency':1,'task.maxRecursionDepth':1,'task.maxRuntimeMs':180000,
+        'task.enableLsp':False,'task.prewalk':False,'task.agentModelOverrides':{}}
+    models={'providers':{profile['provider']:{'baseUrl':profile['base_url'],
+        'api':'openai-completions','auth':'none','models':[{
+            'id':profile['model'],'name':'GLM5.3Flash local fixed task',
+            'reasoning':True,'input':['text'],'contextWindow':profile['context_limit'],
+            'maxTokens':profile['max_output_tokens'],
+            'compat':{'maxTokensField':'max_tokens','supportsReasoningEffort':True}}]}}}
+    agent=root/'agent'
+    for name,value in (('config.yml',config),('models.yml',models)):
+        with (agent/name).open('x') as stream:json.dump(value,stream,sort_keys=True)
+    env={'HOME':str(root/'home'),'XDG_CONFIG_HOME':str(root/'config'),
+         'XDG_CACHE_HOME':str(root/'cache'),'XDG_DATA_HOME':str(root/'data'),
+         'XDG_STATE_HOME':str(root/'state'),'PI_CODING_AGENT_DIR':str(agent),
+         'PATH':profile['closed_path'],'TMPDIR':str(root/'tmp'),'LANG':'C.UTF-8',
+         'PI_SKIP_VERSION_CHECK':'1','PI_EDIT_VARIANT':'hashline','PI_STRICT_EDIT_MODE':'1',
+         'PYTHONDONTWRITEBYTECODE':'1'}
+    return env,dict(config_sha256=sha(agent/'config.yml'),models_sha256=sha(agent/'models.yml'),
+                    closed_environment=True,provider_scope='Pinned configuration plus main RPC model readback; child resolvedModel IDs separately observed, no child wire proof.')
+
+
+def omp_task_model(progress, profile):
+    """Validate the pinned SDK identity/selector API, not a bare model ID."""
+    identity=profile['provider']+'/'+profile['model']
+    need(progress.get('resolvedModelIdentity')==identity, 'REAL_OMP_FOREIGN_TASK_IDENTITY')
+    thinking=progress.get('resolvedThinkingLevel')
+    need(thinking is None or (type(thinking) is str and thinking in
+         ('inherit','off','minimal','low','medium','high','xhigh','max','auto')),
+         'REAL_OMP_TASK_THINKING_DOMAIN')
+    # formatModelSelectorValue appends a level except undefined/inherit.
+    selector=identity if thinking in (None,'inherit') else identity+':'+thinking
+    need(progress.get('resolvedModel')==selector, 'REAL_OMP_TASK_SELECTOR_MISMATCH')
+    fallback_observed='resolvedModelIsFallback' in progress
+    if fallback_observed:
+        need(type(progress['resolvedModelIsFallback']) is bool and
+             progress['resolvedModelIsFallback'] is False, 'REAL_OMP_TASK_FALLBACK')
+    return dict(model_identity=identity,model_selector=selector,thinking_level=thinking,
+        fallback_field_observed=fallback_observed,
+        fallback=False if fallback_observed else None,
+        provider_api_or_wire_readback=False,
+        attribution_scope='SDK_PROGRESS_IDENTITY_SELECTOR; servingModel can describe configured model before its first settled turn')
+
+
+def omp_oracle_pass(value):
+    """All eleven independent cases must execute without failures or skips."""
+    return (value.get('tests')==11 and value.get('successful') is True and
+            all(type(value.get(k)) is int and value[k]==0 for k in ('failures','errors','skipped')))
+
+
+def omp_session(client, profile, prompts):
+    """Actual RPC API path; raw events/history never become saved records."""
+    import threading
+    started=time.monotonic();deadline=started+profile['maximum_session_seconds']
+    guard=threading.Lock();tools={};children={};results={};messages=[];turns=[];problems=[]
+    current={'start':None,'first_text':None}
+    def identifier(value):
+        need(type(value) is str and 0<len(value)<=512,'REAL_OMP_EVENT_ID')
+        return hashlib.sha256(value.encode()).hexdigest()
+    def tool_start(event):
+        with guard:
+            key=identifier(event.tool_call_id)
+            need(key not in tools and len(tools)<profile['max_tool_calls'], 'REAL_OMP_TOOL_BOUND')
+            need(event.tool_name in ('read','edit','task'), 'REAL_OMP_TOOL_ALLOWLIST')
+            tools[key]=dict(name=event.tool_name,started_s=time.monotonic()-started,ended_s=None,error=None)
+    def tool_end(event):
+        with guard:
+            key=identifier(event.tool_call_id);need(key in tools,'REAL_OMP_TOOL_JOIN')
+            need(type(event.is_error) is bool,'REAL_OMP_TOOL_ERROR_DOMAIN')
+            tools[key].update(ended_s=time.monotonic()-started,error=event.is_error)
+    def prompt_result(event):
+        with guard:
+            key=identifier(event.id);need(key not in results,'REAL_OMP_PROMPT_DUPLICATE')
+            results[key]=dict(agent_invoked=event.agent_invoked,status=event.status,error=event.error is not None)
+    def message_update(event):
+        with guard:
+            if event.assistant_message_event.get('type')=='text_delta' and current['first_text'] is None:
+                current['first_text']=time.monotonic()
+    def message_end(event):
+        value=event.message
+        if value.get('role')!='assistant':return
+        with guard:
+            need(value.get('provider')==profile['provider'] and value.get('model')==profile['model'],
+                 'REAL_OMP_FOREIGN_MAIN_MODEL')
+            usage=value.get('usage') or {}
+            fields={k:usage.get(k) for k in ('input','output','cacheRead','cacheWrite','totalTokens')}
+            need(all(type(v) is int and v>=0 for v in fields.values()), 'REAL_OMP_MAIN_USAGE')
+            need(fields['input']+fields['cacheRead']+fields['cacheWrite']+profile['max_output_tokens']<=profile['context_limit'],
+                 'REAL_OMP_OBSERVED_CONTEXT_BOUND')
+            need(value.get('stopReason') in ('stop','length','toolUse','error','aborted'),'REAL_OMP_STOP_REASON')
+            need(all(v is None or (type(v) in (int,float) and math.isfinite(v) and v>=0)
+                 for v in (value.get('duration'),value.get('ttft'))),'REAL_OMP_MESSAGE_TIME_DOMAIN')
+            messages.append(dict(usage=fields,stop_reason=value.get('stopReason'),
+                duration_ms=value.get('duration'),ttft_ms=value.get('ttft')))
+    def notification(event):
+        payload=event.payload;kind=payload.get('type')
+        with guard:
+            if kind=='subagent_lifecycle':
+                value=payload['payload'];key=identifier(value['id']);status=value['status']
+                need(status in ('started','completed','failed','aborted'),'REAL_OMP_TASK_STATUS')
+                if status=='started':
+                    need(key not in children and len(children)<4,'REAL_OMP_TASK_BOUND')
+                    children[key]=dict(started=True,status='started',resolved_model_observed=False)
+                else:
+                    need(key in children,'REAL_OMP_TASK_JOIN');children[key]['status']=status
+            elif kind=='subagent_progress':
+                value=payload['payload']['progress'];key=identifier(value['id'])
+                if key in children and value.get('resolvedModel') is not None:
+                    model_readback=omp_task_model(value,profile)
+                    children[key].update(resolved_model_observed=True,model_readback=model_readback)
+            elif event.parse_error is not None:
+                problems.append('UNKNOWN_EVENT_PARSE_ERROR')
+    callbacks=[client.on_tool_execution_start(tool_start),client.on_tool_execution_end(tool_end),
+        client.on_prompt_result(prompt_result),client.on_message_update(message_update),
+        client.on_message_end(message_end),client.on_unknown_notification(notification)]
+    def remaining():
+        value=deadline-time.monotonic();need(value>0,'REAL_OMP_SESSION_TIMEOUT');return value
+    error=None
+    try:
+        client.install_headless_ui()
+        client.request_raw('set_subagent_subscription',level='events')
+        available=client.get_available_models()
+        need(len(available)==1 and (available[0].provider,available[0].id,available[0].api,available[0].base_url)==
+             (profile['provider'],profile['model'],profile['api'],profile['base_url']),'REAL_OMP_ONLY_CLUSTER_AVAILABLE')
+        for prompt in prompts:
+            state=client.get_state();model=state.model
+            need(model is not None and (model.provider,model.id,model.api,model.base_url)==
+                 (profile['provider'],profile['model'],profile['api'],profile['base_url']), 'REAL_OMP_MODEL_READBACK')
+            current.update(start=time.monotonic(),first_text=None)
+            request_id=client.prompt(prompt);client.wait_for_idle(timeout=remaining())
+            client.wait_for_settled(timeout=remaining())
+            state=client.get_state()  # Never wait for RPC while holding a callback lock.
+            need(state.is_settled and not state.is_streaming and not state.is_compacting
+                 and not state.has_pending_async_work and state.queued_message_count==0,'REAL_OMP_NOT_SETTLED')
+            with guard:
+                outcome=results.get(identifier(request_id))
+                need(outcome is not None and outcome==dict(agent_invoked=True,status='completed',error=False),
+                     'REAL_OMP_PROMPT_NOT_COMPLETE')
+                current_tools=[t for t in tools.values() if t['started_s']>=current['start']-started]
+                if not turns:
+                    need(any(t['name']=='task' and t['ended_s'] is not None and t['error'] is False
+                             for t in current_tools) and len(children)==1 and
+                         all(c['status']=='completed' and c['resolved_model_observed'] for c in children.values()),
+                         'REAL_OMP_FIRST_TURN_TASK_REQUIRED')
+                turns.append(dict(completed=True,settled=True,tool_counts={name:sum(t['name']==name
+                    for t in current_tools) for name in ('read','edit','task')},
+                    task_completed_at_first_yield=(len(children)==1 and all(c['status']=='completed'
+                        and c['resolved_model_observed'] for c in children.values())),
+                    wall_s=time.monotonic()-current['start'],
+                    first_text_s=None if current['first_text'] is None else current['first_text']-current['start'],
+                    prompt_utf8_bytes=len(prompt.encode()),prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest()))
+        need(len(turns)==profile['turns'] and len(children)==1 and
+             all(c['status']=='completed' and c['resolved_model_observed'] for c in children.values()),
+             'REAL_OMP_SUBAGENT_NOT_COMPLETE')
+        need(all(t['ended_s'] is not None and t['error'] is False for t in tools.values())
+             and any(t['name']=='edit' for t in tools.values())
+             and any(t['name']=='task' for t in tools.values()),'REAL_OMP_TOOL_COMPLETION')
+        need(not problems and not client.protocol_errors and not client.listener_errors,
+             'REAL_OMP_PROTOCOL_ERRORS')
+        need(messages and all(m['stop_reason'] not in ('error','aborted') for m in messages),
+             'REAL_OMP_ASSISTANT_ERROR')
+        stats=client.get_session_stats()
+        usage={k:getattr(stats.tokens,k) for k in ('input','output','cache_read','cache_write','total')}
+        need(all(type(v) is int and v>=0 for v in usage.values()),'REAL_OMP_SESSION_USAGE')
+    except BaseException as exc:
+        error=dict(type=type(exc).__name__,message_sha256=hashlib.sha256(str(exc).encode()).hexdigest())
+        usage=None
+    finally:
+        for remove in callbacks:remove()
+    return dict(completed=error is None,turns=turns,tool_calls=list(tools.values()),
+        subagents=list(children.values()),main_messages=messages,usage=usage,
+        usage_includes_task_results=True,task_usage_added_again=False,error=error,
+        wall_s=time.monotonic()-started,feedback_collected=False,
+        subagent_read_only_behavior='REQUESTED; CHILD_TOOL_INVENTORY_UNATTESTED',
+        child_provider_api_and_wire_execution='UNATTESTED; SDK identity/selector progress only')
+
+
+
+def real_omp_server_scope(profile):
+    bench=load('prefill_original_omp',FIXTURE/'glm53-session-check.py')
+    base=profile['base_url'];info=bench.get_json(base.removesuffix('/v1')+'/server_info',timeout=10)
+    required=dict(tp_size=4,pp_size=1,dp_size=1,enable_metrics=True,
+        enable_metrics_for_all_schedulers=True,enable_cache_report=True,context_length=131072,
+        mem_fraction_static=.75,chunked_prefill_size=1024,max_running_requests=4,
+        prefill_decode_interval=0,enable_mixed_chunk=False,disable_overlap_schedule=False,
+        disable_radix_cache=False,page_size=64,speculative_algorithm=None)
+    need(all(k in info and type(info[k]) is type(v) and info[k]==v for k,v in required.items()),
+         'OBSERVED_SERVER_ENVELOPE')
+    graphs=info.get('cuda_graph_config')
+    need(type(graphs) is dict and graphs.get('prefill',{}).get('backend')=='disabled'
+         and graphs.get('decode',{}).get('backend')=='full' and graphs['decode'].get('bs')==[1,2,4],
+         'OBSERVED_EAGER_PREFILL_FULL_DECODE')
+    pool=info.get('max_total_tokens',info.get('max_total_num_tokens'))
+    need(type(pool) is int and pool==131072,'OBSERVED_POOL')
+    idle=bench.get_json(base+'/loads?include=core,spec',timeout=5)
+    need(type(idle.get('loads')) is list and idle['loads'] and
+         all(type(row.get(k)) is int and row[k]==0 for row in idle['loads'] for k in IDLE_KEYS),
+         'STRICT_IDLE')
+    return dict(envelope=required,graph_buckets=[1,2,4],pool=pool,strict_idle=True)
+
+def real_omp_request(out):
+    bound();profile=real_omp_plan()
+    need(isinstance(out,Path) and not os.path.lexists(out)
+         and not any(p.is_symlink() for p in (out,*out.parents)), 'REAL_OMP_FRESH_OUTPUT')
+    lock=load('prefill_existing_lock',LOCK);lock.lock_attested()
+    server_scope=real_omp_server_scope(profile)
+    root=out.with_name(out.stem+'-omp');need(not os.path.lexists(root),'REAL_OMP_FRESH_WORKSPACE')
+    root.mkdir(mode=0o700)
+    for name in ('workspace','agent','home','config','cache','data','state','tmp'):
+        (root/name).mkdir(mode=0o700)
+    workspace=root/'workspace'
+    for name,ref in profile['initial_files'].items():
+        with (workspace/name).open('xb') as stream:stream.write(omp_blob(profile,ref))
+    oracle=omp_blob(profile,profile['oracle'])  # Remains independent from mutable workspace.
+    before=omp_oracle(profile,workspace,oracle)
+    need(before['tests']==11 and before['skipped']==0 and not before['successful'] and before['failures']+before['errors']>0,
+         'REAL_OMP_BASELINE_MUST_FAIL')
+    env,config=omp_configuration(profile,root)
+    # Every .env load location is a fresh controlled tree; no credential/home inheritance.
+    need(not any(root.rglob('.env')),'REAL_OMP_DOTENV_CONFLICT')
+    paths=[profile['sdk_root'],str(Path(profile['source_root'])/'scripts')]
+    previous=list(sys.path)
+    client=None
+    try:
+        sys.path[:0]=paths
+        import importlib
+        rpc=importlib.import_module('omp_rpc')
+        edit=importlib.import_module('edit-benchmark')
+        need(Path(rpc.__file__).resolve()==Path(profile['sdk_root'])/'omp_rpc/__init__.py'
+             and Path(edit.__file__).resolve()==Path(profile['source_root'])/'scripts/edit-benchmark.py',
+             'REAL_OMP_IMPORTED_SOURCE')
+        # Reuse the installed spec/strict edit policy, not its tiny retry benchmark runner.
+        from dataclasses import replace
+        source_spec=edit.build_spec('hashline')
+        task=('Repair update-python-wheels.py using read/edit. Preserve all other files. '
+              'Handle complete numeric ROCm series components, pinned-release prereleases, '
+              'common wheel versions, query/fragment distribution names and gfx1151 device-wheel closure. '
+              'Use the task tool once for an independent bounded read-only review before editing; '
+              'wait for it to finish. No web/network/package installs or shell commands. '
+              'This is one task attempt; do not change tests or obtain oracle feedback.')
+        spec=replace(source_spec,initial_prompt=Path(profile['context']['path']).read_text()+'\n'+task,
+                     tools=('read','edit','task'),retry_instruction='No retry in this measured task.')
+        prompts=[spec.initial_prompt,
+            'Review the repaired file for version-boundary/prerelease and URL query/fragment handling. '
+            'Use local read/edit if needed, no second task or test feedback, then summarize the changes.',
+            'Perform a final local read-only review of preserved package selection and gfx1151 device-wheel closure. '
+            'Finish with a brief summary; do not request more work or change other files.']
+        with omp_closed_environment(env):
+            client=rpc.RpcClient(executable=profile['executable'],provider=profile['provider'],
+                model=profile['model'],cwd=workspace,env={},thinking='low',tools=spec.tools,
+                no_session=True,no_skills=True,no_rules=True,no_title=True,no_ui=True,
+                extra_args=('--no-extensions','--no-lsp','--no-prewalk'),
+                startup_timeout=30.,request_timeout=30.,max_event_history=64,max_stderr_chunks=8)
+            try:
+                client.start();session=omp_session(client,profile,prompts)
+            finally:
+                client.stop()  # Existing request-owned subtree cleanup remains authoritative.
+    finally:
+        sys.path[:]=previous
+    need(all(p.is_file() and not p.is_symlink() for p in workspace.iterdir()),'REAL_OMP_WORKSPACE_FILE_SCOPE')
+    inventory={p.name:sha(p) for p in workspace.iterdir()}
+    after=omp_oracle(profile,workspace,oracle)
+    changed=sorted(k for k in inventory if inventory[k]!=profile['initial_files'].get(k,{}).get('sha256'))
+    source_scope=(set(inventory)==set(profile['initial_files']) and
+                  len(list(workspace.iterdir()))==len(inventory) and changed==profile['allowed_changed_files'])
+    passed=session['completed'] and omp_oracle_pass(after) and source_scope
+    report=dict(schema='GLM53_REAL_OMP_TASK_RESULT_V1',status='COMPLETE_REAL_OMP_TASK' if passed else 'FAIL_REAL_OMP_TASK',
+        session=session,oracle_before=before,first_attempt_oracle_after=after,
+        initial_source_commit=profile['initial_commit'],final_file_sha256=inventory,changed_files=changed,
+        allowed_source_scope=source_scope,client_configuration=config,server_scope=server_scope,
+        rendered_initial_token_ids_equal_native_cold=False,task_oracle_pass=passed,
+        model_distribution_quality='UNASSESSED',hardware_roofline_claim=False,
+        performance_qualification=False,feedback_usage_separate=True)
+    with out.open('x') as stream:json.dump(report,stream,sort_keys=True,allow_nan=False)
+    need(passed,'REAL_OMP_TASK_NOT_QUALIFIED')
+    return report
+
+
+def real_omp_completion(before,after,repeat,request):
+    need(REAL_OMP and request['schema']=='GLM53_REAL_OMP_TASK_RESULT_V1'
+         and request['status']=='COMPLETE_REAL_OMP_TASK' and request['task_oracle_pass'] is True,
+         'REAL_OMP_COMPLETION')
+    # Existing source/identity/idle brackets remain parent gates. Exporter snapshots
+    # are retained separately, not misinterpreted by the single-cold-prefill assessor.
+    need(set(before)==set(after)==set(repeat)==set(HOSTS),'ALL_FOUR_NATIVE_EXPORTERS_REQUIRED')
+    for host,(rank,_) in HOSTS.items():
+        for packet in (before[host],after[host],repeat[host]):
+            need(packet['schema']=='GLM53_PREFILL_NODE_METRICS_V1' and packet['host']==host
+                 and type(packet['rank']) is int and packet['rank']==rank
+                 and packet['node_local_exporter'] is True,'NATIVE_EXPORTER_IDENTITY')
+        need(before[host]['captured_epoch_s']<after[host]['captured_epoch_s']<repeat[host]['captured_epoch_s'],
+             'ORDERED_EXPORTER_CAPTURES')
+        need(after[host]['values']==repeat[host]['values'],'REAL_OMP_FINAL_METRICS_STABILITY')
+    return dict(schema='GLM53_REAL_OMP_COMPLETION_V1',status='COMPLETE_REAL_OMP_TASK_WITH_INDEPENDENT_PUBLIC_ORACLE',
+        oracle_tests=11,session=request['session'],request_sha256=hashlib.sha256(
+            json.dumps(request,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest(),
+        single_cold_prefill_assessor_applied=False,model_distribution_quality='UNASSESSED',
+        performance_qualification=False,hardware_roofline_claim=False)
+
 def main():
-    global NATIVE_FIRST_OUTPUT, FIRST_OUTPUT_INPUTS, FIRST_OUTPUT_INPUTS_SHA
+    global NATIVE_FIRST_OUTPUT, FIRST_OUTPUT_INPUTS, FIRST_OUTPUT_INPUTS_SHA, REAL_OMP
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--request',action='store_true')
@@ -590,11 +991,15 @@ def main():
     parser.add_argument('--after-repeat',type=Path)
     parser.add_argument('--request-report',type=Path)
     parser.add_argument('--native-first-output',action='store_true')
+    parser.add_argument('--real-omp',action='store_true')
     parser.add_argument('--first-output-inputs',type=Path)
     parser.add_argument('--first-output-inputs-sha256')
     args=parser.parse_args()
     need((args.first_output_inputs is None)==(args.first_output_inputs_sha256 is None), 'FIRST_OUTPUT_INPUTS_ALL_OR_NONE')
     if args.native_first_output:NATIVE_FIRST_OUTPUT=True
+    if args.real_omp:REAL_OMP=True
+    need(not (REAL_OMP and NATIVE_FIRST_OUTPUT),'REAL_OMP_EXCLUSIVE_MODE')
+    need(not REAL_OMP or not (args.query_host or args.assess),'REAL_OMP_REQUEST_MODE_ONLY')
     if args.first_output_inputs is not None:
         need(NATIVE_FIRST_OUTPUT, 'FIRST_OUTPUT_INPUTS_REQUIRE_DIAGNOSTIC')
         need(FIRST_OUTPUT_INPUTS is None or (str(args.first_output_inputs)==FIRST_OUTPUT_INPUTS and
@@ -603,7 +1008,14 @@ def main():
     need(not NATIVE_FIRST_OUTPUT or not (args.query_host or args.assess), 'FIRST_OUTPUT_REQUEST_MODE_ONLY')
     if args.request or args.query_host:
         need(args.campaign_lock_held,'EXISTING_OWNED_PARENT_REQUIRED')
-        result=query(args.query_host) if args.query_host else (native_first_output(args.out) if NATIVE_FIRST_OUTPUT else cold_request(args.out))
+        try:
+            result=query(args.query_host) if args.query_host else (real_omp_request(args.out) if REAL_OMP else
+                (native_first_output(args.out) if NATIVE_FIRST_OUTPUT else cold_request(args.out)))
+        except BaseException as exc:
+            if not REAL_OMP:raise
+            print(json.dumps(dict(schema='GLM53_REAL_OMP_FILTERED_ERROR_V1',error_type=type(exc).__name__,
+                error_sha256=hashlib.sha256(str(exc).encode()).hexdigest())))
+            raise SystemExit(1) from None
     elif args.assess:
         plan()
         need(all(isinstance(p,Path) for p in (args.before,args.after,args.after_repeat,args.request_report)),
@@ -612,6 +1024,8 @@ def main():
                         (args.before,args.after,args.after_repeat,args.request_report)))
     else:
         result=plan()
+    if args.request and REAL_OMP:
+        result={k:result[k] for k in ('schema','status','task_oracle_pass','performance_qualification','model_distribution_quality')}
     if args.request and NATIVE_FIRST_OUTPUT:
         result={k:result[k] for k in ('schema','status','input_ids_sha256','prompt_tokens','cached_tokens',
                                      'completion_tokens','timing_qualification','model_quality')}

@@ -88,6 +88,14 @@ This one-output long-prefix result does not supersede the short-fixture losses
 or qualify positive decode, actual WMMA invocation, ordinary sampling law,
 full multi-turn OMP or timing. Neither candidate is qualified for promotion.
 
+The existing prefill parent now also supports a real three-turn OMP coding task
+with one completed subagent and an independent public before/after oracle.
+[Source and CPU checks](../lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
+pass all 38 controls; the baseline oracle executed 11 cases and detected the
+known starting bug. Client/model execution and end-to-end improvement remain
+pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
+owns the workload contract and qualification limits.
+
 The [KDA replay guide](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md)
 owns the captured model difference and completed whole/split controls. All16
 isolated controls and152 repeat pairs are bit-exact; captured core and final-state

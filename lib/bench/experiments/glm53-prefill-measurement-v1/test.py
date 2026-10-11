@@ -466,11 +466,146 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):M.instrumentation(1)
 
 
+
+
+class RealOmpControls(unittest.TestCase):
+    def test_explicit_test_class_selection_and_default_complete_inventory(self):
+        for names in (None,['Controls'],['RealOmpControls']):
+            suite,selected=selected_cpu_tests(names)
+            expected=['Controls','RealOmpControls'] if names is None else names
+            self.assertEqual(selected,expected)
+            self.assertEqual(suite.countTestCases(),sum(len(unittest.defaultTestLoader.getTestCaseNames(globals()[n])) for n in expected))
+        for names in (['unknown'],['Controls','Controls']):
+            with self.assertRaisesRegex(ValueError,'EXPLICIT_CPU_TEST_CLASS_REQUIRED'):selected_cpu_tests(names)
+
+    def test_closed_environment_restores_even_on_start_failure(self):
+        import os
+        before=dict(os.environ)
+        with self.assertRaisesRegex(ValueError,'CPU_START_FAILURE'):
+            with M.omp_closed_environment({'HOME':'/cpu-owned-home','PATH':'/cpu-pinned-bin'}):
+                self.assertEqual(dict(os.environ),{'HOME':'/cpu-owned-home','PATH':'/cpu-pinned-bin'})
+                raise ValueError('CPU_START_FAILURE')
+        self.assertEqual(dict(os.environ),before)
+
+    def test_source_shaped_task_identity_selector_and_fallback_scope(self):
+        # SDK executor.ts3864 initial selection and2046 servingModel publication;
+        # model-resolver.ts201 /model-selector.ts81 exact formatter contracts.
+        profile=dict(provider='glm53-local',model='glm-5.3-flash')
+        identity='glm53-local/glm-5.3-flash'
+        initial=dict(resolvedModelIdentity=identity,resolvedModel=identity)
+        result=M.omp_task_model(initial,profile)
+        self.assertFalse(result['fallback_field_observed']);self.assertIsNone(result['fallback'])
+        for level in ('inherit','off','minimal','low','medium','high','xhigh','max','auto'):
+            selector=identity if level=='inherit' else identity+':'+level
+            actual=dict(resolvedModelIdentity=identity,resolvedModel=selector,
+                        resolvedThinkingLevel=level,resolvedModelIsFallback=False)
+            self.assertEqual(M.omp_task_model(actual,profile)['thinking_level'],level)
+        for mutation in (
+            {'resolvedModel':'glm-5.3-flash'},
+            {'resolvedModelIdentity':'foreign/glm-5.3-flash'},
+            {'resolvedModelIdentity':identity+'@foreign'},
+            {'resolvedModel':identity+':high','resolvedThinkingLevel':'low'},
+            {'resolvedThinkingLevel':'unknown'},
+            {'resolvedModelIsFallback':True},
+            {'resolvedModelIsFallback':None},
+            {'resolvedModelIsFallback':0}):
+            with self.subTest(fields=sorted(mutation)):
+                with self.assertRaises(ValueError):M.omp_task_model(dict(initial,**mutation),profile)
+
+    def test_oracle_requires_all_eleven_executed_cases(self):
+        complete=dict(tests=11,successful=True,failures=0,errors=0,skipped=0)
+        self.assertTrue(M.omp_oracle_pass(complete))
+        # unittest wasSuccessful() can remain True for a skipped test.
+        for key,value in (('skipped',1),('tests',10),('failures',1),('errors',1),
+                          ('successful',False),('skipped',False)):
+            self.assertFalse(M.omp_oracle_pass(dict(complete,**{key:value})))
+        absent=dict(complete);absent.pop('skipped');self.assertFalse(M.omp_oracle_pass(absent))
+
+    def test_actual_session_body_settled_tools_tasks_and_usage(self):
+        class FakeClient:
+            def __init__(self,case):self.case=case;self.listeners={};self.protocol_errors=[];self.listener_errors=[];self.n=0
+            def listen(self,name,fn):self.listeners[name]=fn;return lambda:self.listeners.pop(name,None)
+            def on_tool_execution_start(self,fn):return self.listen('start',fn)
+            def on_tool_execution_end(self,fn):return self.listen('end',fn)
+            def on_prompt_result(self,fn):return self.listen('result',fn)
+            def on_message_update(self,fn):return self.listen('update',fn)
+            def on_message_end(self,fn):return self.listen('message',fn)
+            def on_unknown_notification(self,fn):return self.listen('unknown',fn)
+            def install_headless_ui(self):pass
+            def request_raw(self,name,**kw):assert (name,kw)==('set_subagent_subscription',{'level':'events'})
+            def get_available_models(self):return [NS(provider='glm53-local',id='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1')]
+            def get_state(self):return NS(model=NS(provider='glm53-local',id='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1'),is_settled=self.case!='unsettled',is_streaming=False,is_compacting=False,has_pending_async_work=False,queued_message_count=0)
+            def wait_for_idle(self,timeout):assert timeout>0
+            def wait_for_settled(self,timeout):assert timeout>0
+            def get_session_stats(self):return NS(tokens=NS(input=40,output=5,cache_read=10,cache_write=0,total=55))
+            def prompt(self,prompt):
+                self.n+=1;i=str(self.n)
+                for name in ('read','edit','task'):
+                    key=i+name;self.listeners['start'](NS(tool_call_id=key,tool_name=name,args={'private':'NOT_RETAINED'}))
+                    self.listeners['end'](NS(tool_call_id=key,tool_name=name,result={'private':'NOT_RETAINED'},is_error=self.case=='tool_error'))
+                if ((self.n==1 and self.case not in ('no_task','late_task')) or
+                    (self.n==2 and self.case=='late_task')):
+                    self.listeners['unknown'](NS(payload={'type':'subagent_lifecycle','payload':{'id':'child','status':'started','description':'NOT_RETAINED'}},parse_error=None))
+                    self.listeners['unknown'](NS(payload={'type':'subagent_progress','payload':{'progress':{'id':'child','resolvedModel':'glm53-local/glm-5.3-flash:low','resolvedModelIdentity':'glm53-local/glm-5.3-flash','resolvedThinkingLevel':'low','resolvedModelIsFallback':False,'recentOutput':['NOT_RETAINED']}}},parse_error=None))
+                    self.listeners['unknown'](NS(payload={'type':'subagent_lifecycle','payload':{'id':'child','status':'completed'}},parse_error=None))
+                self.listeners['update'](NS(assistant_message_event={'type':'text_delta','delta':'NOT_RETAINED'}))
+                self.listeners['message'](NS(message={'role':'assistant','provider':'glm53-local','model':'glm-5.3-flash','usage':{'input':20,'output':1,'cacheRead':0,'cacheWrite':0,'totalTokens':21},'stopReason':'stop','content':'NOT_RETAINED'}))
+                self.listeners['result'](NS(id=i,agent_invoked=True,status='error' if self.case=='prompt_error' else 'completed',error=None))
+                return i
+        profile=dict(maximum_session_seconds=840,max_tool_calls=96,turns=3,provider='glm53-local',model='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1',max_output_tokens=1024,context_limit=131072)
+        for case in ('ok','unsettled','no_task','late_task','tool_error','prompt_error'):
+            client=FakeClient(case);result=M.omp_session(client,profile,['CPU_PRIVATE']*3)
+            self.assertEqual(result['completed'],case=='ok');self.assertEqual(client.listeners,{})
+            self.assertNotIn('NOT_RETAINED',json.dumps(result));self.assertNotIn('CPU_PRIVATE',json.dumps(result))
+            if case=='ok':
+                self.assertEqual(result['usage']['total'],55) # Includes task once: never add child diagnostics.
+                self.assertFalse(result['task_usage_added_again']);self.assertEqual(len(result['turns']),3)
+                self.assertGreater(result['turns'][0]['tool_counts']['task'],0)
+                self.assertTrue(result['turns'][0]['task_completed_at_first_yield'])
+            if case in ('late_task','no_task'):
+                self.assertEqual(client.n,1);self.assertEqual(result['turns'],[])
+
+
+    def test_completion_matches_values_not_snapshot_timestamps(self):
+        before={};after={};repeat={}
+        for host,(rank,_) in M.HOSTS.items():
+            base=dict(schema='GLM53_PREFILL_NODE_METRICS_V1',host=host,rank=rank,node_local_exporter=True)
+            before[host]=dict(base,captured_epoch_s=1.,values={'x':1.})
+            after[host]=dict(base,captured_epoch_s=2.,values={'x':2.})
+            repeat[host]=dict(base,captured_epoch_s=3.,values={'x':2.})
+        request=dict(schema='GLM53_REAL_OMP_TASK_RESULT_V1',status='COMPLETE_REAL_OMP_TASK',task_oracle_pass=True,session={})
+        with patch.object(M,'REAL_OMP',True):
+            self.assertFalse(M.real_omp_completion(before,after,repeat,request)['performance_qualification'])
+            repeat[next(iter(repeat))]['values']['x']=3.
+            with self.assertRaisesRegex(ValueError,'REAL_OMP_FINAL_METRICS_STABILITY'):
+                M.real_omp_completion(before,after,repeat,request)
+
+    def test_real_plan_unbound_defaults_and_typed_refusal(self):
+        with patch.object(M,'REAL_OMP',False):self.assertIsNone(M.real_omp_plan())
+        for flag in (None,1,'1'):
+            with patch.object(M,'REAL_OMP',flag):
+                with self.assertRaisesRegex(ValueError,'REAL_OMP_BOOLEAN'):M.real_omp_plan()
+        with patch.object(M,'REAL_OMP',True),patch.object(M,'load',side_effect=AssertionError('NO_LEASE_OR_SDK')):
+            with self.assertRaisesRegex(ValueError,'ROOT_BINDINGS_UNBOUND'):
+                M.real_omp_request(Path('/cpu-uncreated.json'))
+
+def selected_cpu_tests(selectors=None):
+    """No silent selector omission; default executes every maintained class."""
+    available={'Controls':Controls,'RealOmpControls':RealOmpControls}
+    selected=list(selectors) if selectors else list(available)
+    if len(selected)!=len(set(selected)) or any(n not in available for n in selected):
+        raise ValueError('EXPLICIT_CPU_TEST_CLASS_REQUIRED')
+    suite=unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(available[n]) for n in selected)
+    assert suite.countTestCases()>0, 'EMPTY_CPU_TEST_SUITE'
+    return suite,selected
+
+
 if __name__=='__main__':
-    result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Controls))
+    suite,selected=selected_cpu_tests(sys.argv[1:])
+    result=unittest.TextTestRunner(verbosity=2).run(suite)
     assert 'torch' not in sys.modules and 'triton' not in sys.modules
     print(json.dumps(dict(schema='GLM53_PREFILL_MEASUREMENT_CPU_V1',status='PASS_SOURCE_CPU_ONLY' if result.wasSuccessful() else 'FAIL',
-                          groups=result.testsRun,helper_sha256=M.sha(HERE/'measure.py'),
+                          groups=result.testsRun,test_classes=selected,helper_sha256=M.sha(HERE/'measure.py'),
                           test_sha256=M.sha(__file__),plan_sha256=M.sha(HERE/'source-plan.json'),
                           source_pins=M.plan()['source_pins'],gpu_imported_or_initialized=False,
                           http_or_owned_child_or_lease_opened=False,native_result_generated=False),sort_keys=True))

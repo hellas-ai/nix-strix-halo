@@ -1,0 +1,55 @@
+{
+  "CPU_cases": {
+    "helper": 18,
+    "legacy_controls": 26,
+    "parent": 20,
+    "total": 38
+  },
+  "SDK_client_or_model_executed": false,
+  "baseline_oracle": {
+    "cases_executed": 11,
+    "known_starting_bug_detected": true,
+    "skipped": 0
+  },
+  "child_provider_scope": "SDK provider-qualified identity and selector readback; optional fallback absence is unobserved; child API and wire execution remain unattested.",
+  "client": "Installed OMP18.4.6, existing Python SDK modules; no copied SDK or alternate runner.",
+  "coding_quality": "UNASSESSED",
+  "default_REAL_OMP": false,
+  "external_feedback_turns": 0,
+  "hardware_roofline_claim": false,
+  "model_distribution_quality": "UNASSESSED",
+  "performance_qualification": false,
+  "preserved_failed_checks": [
+    "Initial commands ignored named class selectors and ran only legacy Controls; parent reported five stale source assertions. Exact test-only projections and default complete inventory corrected these failures."
+  ],
+  "public_baseline_oracle": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-public-baseline-oracle-cpu-v1.json",
+    "sha256": "032b12b0c8a4f6031bd533d492c2f11c28c707b14fe39ce481178f73e92f873f"
+  },
+  "request_budget_seconds": 900,
+  "root_actual_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-maintained-source-root-tools-v1.json",
+    "sha256": "4de2d107a9c50ab285c0bc9c1c022b6c57aa281630001163bf878d0ab60e8aa9"
+  },
+  "runtime_source_independent_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-maintained-source-independent-review-v3.json",
+    "sha256": "d2ed3a61c05e05f0a3dff9cc15d92fef1feaf6eb69c4bb317f7f2e3cff8f1c56"
+  },
+  "schema": "GLM53_REAL_OMP_MAINTAINED_SOURCE_CPU_ACTUAL_V1",
+  "session_budget_seconds": 840,
+  "source_sha256": {
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "50b293a56fae8e47caaf27695776fade6a8f840b6d3fa7a7665bb0a77dd9b1a1",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "84a5a2036d8492f1e0b78e2ec5b0677eea1d8bd57640277256b92d0ac6a20201",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/measure.py": "a277916dee79c81e554a63137808f832d271960281942dd89177e90417f1a701",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json": "31a3f4057427d45214cb976a939cb1b27a11f0081b57016aade109ea7260ed56",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/test.py": "43429a34eb4ef3717a090ee31101bac421cd97b8e937d028a7bb287f998ae93b"
+  },
+  "status": "PASS_MAINTAINED_SOURCE_ALL38_CPU_CONTROLS_AND_PUBLIC_BASELINE_ORACLE",
+  "subagent_read_only_scope": "Requested, child tool inventory and behavior remain unattested.",
+  "supervisor_source_changed": false,
+  "task_scope": "Three fixed completed and settled prompts; one completed task subagent before second prompt; independent before-fail/after-pass11-case oracle and one allowed changed file.",
+  "test_followup_independent_source_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-test-selection-invariants-independent-source-review-v1.json",
+    "sha256": "1977189d321ea8d3af4829a1e5218e684ac73671047d7efd2db080c612fba331"
+  }
+}
