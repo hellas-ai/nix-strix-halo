@@ -185,8 +185,11 @@ failed post-collection strict idle after scores collection and fixture validatio
 returned. Exact traceback digests identify the gate; its failing load counter or
 type was not saved. Neither final trace nor shared seal exists. Production
 restoration and all 15 inner/one outer owned cleanup pairs independently passed.
-The existing collector is being corrected to retain an explicitly unqualified
-partial trace and safe phase/counter failure evidence. Numerical
+The [reviewed collector correction](../../results/glm53-nsr2-original-ordinary-failure-observability-source-actual-v1.json)
+retains an explicitly unqualified partial trace and safe phase/counter failure
+evidence, including hashed monitor errors. Two focused tests and independent
+source review passed; strict idle, requests and restoration remain unchanged.
+No successful reference retry has run. Numerical
 assessment requires separate qualification. Default cold measurement remains unchanged.
 
 Root prints the plan with `parent.py --ordinary-seal-plan-template`, freezes

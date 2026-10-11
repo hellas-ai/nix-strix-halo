@@ -86,7 +86,8 @@ validation returned. Exact traceback digests identify the gate; the failing load
 counter or type was not retained. No scores/full trace or shared seal was saved.
 Independent closure passed restoration, exact42/stop, seven idle counters,
 15 inner and one outer owner-cleanup pairs, and retained EX through cleanup.
-Failure evidence retention is being corrected through the same collector;
+The [reviewed failure-retention correction](../lib/bench/results/glm53-nsr2-original-ordinary-failure-observability-source-actual-v1.json)
+passed focused CPU checks and independent review through the same collector;
 shared-reference import and numerical controls remain pending.
 The default cold path and restored production stay intact.
 

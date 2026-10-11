@@ -36,6 +36,9 @@ LABEL = 'codex-prefill-current-nsr2-v3'
 SEMANTIC_NONCE = None  # Original LABEL behavior unless root binds a common nonce.
 MOE_WMMA = None  # Explicit0/1 only after same-package overlay/stage binding.
 COLLECTION_PLAN = COLLECTION_PLAN_SHA = None  # Optional original ordinary token seal only.
+ORDINARY_PHASES = ('source_modules', 'configuration_before', 'strict_idle_before', 'collect',
+                   'validate_trace', 'strict_idle_after', 'configuration_after',
+                   'compare_configuration', 'write_trace')
 BUNDLE = G / 'codex/corrected-cache-tail-frozen-v5'
 BUNDLE_SHA = '8d9dd7b8b43237288d3e2362e613ab0838120d18bae2772057e9b50fa50e6e95'
 LOCK_SOURCE = G / 'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
@@ -131,35 +134,134 @@ def collect_ordinary(kind, out):
     lease = lock.lock_attested()  # Same inherited EX description, before HTTP.
     assert out == G/'runs'/LABEL/('ordinary-'+kind+'.json') and not out.exists() \
         and not any(p.is_symlink() for p in (out, *out.parents)), 'FRESH_ORDINARY_OUTPUT'
-    checker, bridge, adapter = ordinary_modules(plan)
+    phase, started, trace, validated, loads = 'source_modules', time.monotonic(), None, False, None
+    def error_metadata(exc):
+        name, message = type(exc).__name__, str(exc).encode()
+        return {'type': name if name in ('AssertionError', 'ValueError', 'TypeError', 'KeyError', 'RuntimeError',
+                'OSError', 'TimeoutError', 'HTTPError', 'URLError', 'JSONDecodeError', 'KeyboardInterrupt') else 'OTHER',
+                'type_sha256': hashlib.sha256(name.encode()).hexdigest(),
+                'message_sha256': hashlib.sha256(message).hexdigest(), 'message_bytes': len(message)}
+    def save(path, value):
+        text = json.dumps(value, sort_keys=True, allow_nan=False)+'\n'
+        created = False
+        try:
+            with path.open('x') as stream:
+                created = True; stream.write(text)
+            return {'path': str(path), 'sha256': sha(path)}
+        except BaseException:
+            if created: path.unlink()
+            raise
+    def partial_copy(value):
+        retained, observations = dict(value), dict(value['observations'])
+        errors = observations['errors']
+        assert type(errors) is list and all(type(error) is str for error in errors), 'ORDINARY_MONITOR_ERROR_TYPES'
+        observations['errors'] = []
+        for error in errors:
+            name = error.split(': ', 1)[0]
+            raw = error.encode()
+            observations['errors'].append({
+                'type': name if name in ('AssertionError', 'ValueError', 'TypeError', 'KeyError', 'RuntimeError',
+                    'OSError', 'TimeoutError', 'HTTPError', 'URLError', 'JSONDecodeError', 'KeyboardInterrupt') else 'OTHER',
+                'type_sha256': hashlib.sha256(name.encode()).hexdigest(),
+                'error_sha256': hashlib.sha256(raw).hexdigest(), 'error_bytes': len(raw)})
+        retained['observations'] = observations
+        return retained
+    def sanitized(data):
+        def tag(value):
+            return type(value).__name__ if type(value) in (dict, list, str, int, float, bool, type(None)) else 'OTHER'
+        raw = data.get('loads') if type(data) is dict else None
+        rows = []
+        for row in raw[:4] if type(raw) is list else []:
+            fields = {}
+            for key in helper.IDLE_KEYS:
+                value = row.get(key) if type(row) is dict else None
+                numeric = value if type(value) is int and -(2**63) <= value < 2**63 else None
+                fields[key] = {'type': tag(value) if type(row) is dict and key in row else 'missing', 'value': numeric}
+            rows.append(fields)
+        return {'phase': phase, 'loads_type': tag(raw), 'row_count': len(raw) if type(raw) is list else None,
+                'truncated_rows': type(raw) is list and len(raw)>4, 'rows': rows}
     url = 'http://192.168.23.25:31041'
     def configuration():
         observed = checker.snapshot(checker.http_json(url+'/server_info', timeout=10))
         return {key: observed[key] for key in adapter.CURRENT_QUALITY_SERVER}
     def idle():
+        nonlocal loads
         data = checker.http_json(url+'/v1/loads?include=core,spec', timeout=5)
+        loads = sanitized(data)
         assert type(data.get('loads')) is list and data['loads'] and all(
             type(row.get(key)) is int and row[key] == 0 for row in data['loads'] for key in helper.IDLE_KEYS), 'ORDINARY_STRICT_IDLE'
         return data
-    before = configuration(); idle_before = idle()
-    from types import SimpleNamespace
-    args = SimpleNamespace(fixtures=Path(plan['fixtures'][kind]['path']), url=url,
-        timeout=plan['HTTP_seconds'], expect_spec=False, warm_prefixes=True,
-        vocab_size=plan['vocabulary'] if kind == 'full' else 0)
-    trace = checker.collect(args)
-    original = Path(plan['fixtures'][kind]['path']).parents[1]
-    bridge.validate_normal(original, kind, trace, checker)
-    idle_after = idle(); after = configuration()
-    assert after == before, 'ORDINARY_CONFIGURATION_CHANGED'
-    trace['ordinary_collection'] = {'schema': 'GLM53_ORIGINAL_NSR2_ORDINARY_COLLECTION_V1',
-        'kind': kind, 'runtime': RUNTIME, 'serve': SERVE, 'plan_sha256': COLLECTION_PLAN_SHA,
-        'caller_lock': lease, 'configuration_before': before, 'configuration_after': after,
-        'strict_idle_before': idle_before, 'strict_idle_after': idle_after,
-        'original_unforced_requests': True, 'quality_or_performance_qualified': False}
-    with out.open('x') as stream:
-        json.dump(trace, stream, sort_keys=True, allow_nan=False); stream.write('\n')
+    try:
+        checker, bridge, adapter = ordinary_modules(plan)
+        phase = 'configuration_before'; before = configuration()
+        phase = 'strict_idle_before'; idle_before = idle()
+        from types import SimpleNamespace
+        args = SimpleNamespace(fixtures=Path(plan['fixtures'][kind]['path']), url=url,
+            timeout=plan['HTTP_seconds'], expect_spec=False, warm_prefixes=True,
+            vocab_size=plan['vocabulary'] if kind == 'full' else 0)
+        phase = 'collect'; trace = checker.collect(args)
+        original = Path(plan['fixtures'][kind]['path']).parents[1]
+        phase = 'validate_trace'; bridge.validate_normal(original, kind, trace, checker); validated = True
+        phase = 'strict_idle_after'; idle_after = idle()
+        phase = 'configuration_after'; after = configuration()
+        phase = 'compare_configuration'; assert after == before, 'ORDINARY_CONFIGURATION_CHANGED'
+        trace['ordinary_collection'] = {'schema': 'GLM53_ORIGINAL_NSR2_ORDINARY_COLLECTION_V1',
+            'kind': kind, 'runtime': RUNTIME, 'serve': SERVE, 'plan_sha256': COLLECTION_PLAN_SHA,
+            'caller_lock': lease, 'configuration_before': before, 'configuration_after': after,
+            'strict_idle_before': idle_before, 'strict_idle_after': idle_after,
+            'original_unforced_requests': True, 'quality_or_performance_qualified': False}
+        phase = 'write_trace'; written = save(out, trace)
+    except BaseException as exc:
+        partial, diagnostic_errors = None, []
+        if trace is not None:
+            try:
+                partial = save(out.with_name('ordinary-'+kind+'.partial.json'), {
+                    'schema': 'GLM53_ORIGINAL_NSR2_ORDINARY_PARTIAL_TRACE_V1', 'status': 'PARTIAL_UNQUALIFIED',
+                    'kind': kind, 'plan_sha256': COLLECTION_PLAN_SHA, 'phase': phase, 'trace': partial_copy(trace),
+                    'fixture_validation_completed': validated, 'quality_or_performance_qualified': False})
+            except BaseException as error: diagnostic_errors.append(error_metadata(error))
+        pinned = {str(Path(__file__)): ('parent', sha(Path(__file__)))}
+        pinned.update({row['path']: (name, row['sha256']) for name, row in plan['source_refs'].items()})
+        frames, tb = [], exc.__traceback__
+        while tb is not None and len(frames)<16:
+            name = tb.tb_frame.f_code.co_filename; source = pinned.get(name)
+            frames.append({'source': source[0] if source else None, 'source_sha256': source[1] if source else None,
+                'filename_sha256': hashlib.sha256(name.encode()).hexdigest(), 'line': tb.tb_lineno,
+                'function_sha256': hashlib.sha256(tb.tb_frame.f_code.co_name.encode()).hexdigest()})
+            tb = tb.tb_next
+        save(out.with_name('ordinary-'+kind+'-failure.json'), {
+            'schema': 'GLM53_ORIGINAL_NSR2_ORDINARY_FAILURE_V1', 'status': 'FAILED_COLLECTION_UNQUALIFIED',
+            'kind': kind, 'phase': phase, 'elapsed_s': time.monotonic()-started,
+            'source_parent_sha256': sha(Path(__file__)), 'plan_sha256': COLLECTION_PLAN_SHA, 'caller_lock': lease,
+            'exception': error_metadata(exc), 'frames': frames, 'loads': loads,
+            'trace_returned': trace is not None, 'fixture_validation_completed': validated,
+            'partial_trace': partial, 'diagnostic_errors': diagnostic_errors, 'quality_or_performance_qualified': False})
+        raise
     return {'status': 'COMPLETE_ORIGINAL_NSR2_ORDINARY_COLLECTION', 'kind': kind,
-            'trace_sha256': sha(out), 'outputs': plan['outputs'][kind]}
+            'trace_sha256': written['sha256'], 'outputs': plan['outputs'][kind]}
+
+
+def ordinary_failure_evidence(out):
+    refs = []
+    for kind in ('scores', 'full'):
+        path = out/('ordinary-'+kind+'-failure.json')
+        if not path.exists(): continue
+        assert not path.is_symlink() and path.stat().st_size <= 65536, 'ORDINARY_FAILURE_FILE'
+        value = json.loads(path.read_bytes())
+        assert value['schema'] == 'GLM53_ORIGINAL_NSR2_ORDINARY_FAILURE_V1' \
+            and value['status'] == 'FAILED_COLLECTION_UNQUALIFIED' and value['kind'] == kind \
+            and value['phase'] in ORDINARY_PHASES and value['quality_or_performance_qualified'] is False, 'ORDINARY_FAILURE_SCHEMA'
+        assert value['source_parent_sha256'] == sha(out/'parent-arm.py') \
+            and value['plan_sha256'] == COLLECTION_PLAN_SHA \
+            and value['caller_lock'] == json.loads((out/'caller-lock.json').read_bytes()), 'ORDINARY_FAILURE_BINDING'
+        partial = value['partial_trace']
+        if partial is not None:
+            actual = out/('ordinary-'+kind+'.partial.json')
+            assert partial['path'] == str(actual) and not actual.is_symlink() \
+                and sha(actual) == partial['sha256'], 'ORDINARY_PARTIAL_BINDING'
+        refs.append({'kind': kind, 'phase': value['phase'], 'failure': {'path': str(path), 'sha256': sha(path)},
+                     'partial_trace': partial})
+    return refs
 
 
 def ordinary_seal(out):
@@ -482,6 +584,10 @@ def execute(args):
             checks['metric_scope_complete'] = True
     except BaseException as exc:
         failures.append(dict(phase='candidate', error_type=type(exc).__name__))
+        if COLLECTION_PLAN is not None:
+            try: failures[-1]['ordinary_failure_evidence'] = ordinary_failure_evidence(out)
+            except BaseException as error:
+                failures[-1]['ordinary_failure_evidence_error_type'] = type(error).__name__
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
         signal.signal(signal.SIGINT, signal.SIG_IGN)

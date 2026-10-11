@@ -602,6 +602,124 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
             fake_network_only=True,all_full_vectors_parsed=True,EX_rejection_before_HTTP=True,
             wrong_geometry_nonfinite_refused=True,ordinary_seal_is_not_quality_or_metrics_PASS=True)
 
+    def test_ordinary_failure_retention_and_actual_parent_attachment(self):
+        import math
+        import threading
+        template=P.ordinary_source_plan();actual_sources=P.ordinary_modules;actual_module=P.module
+        keys=('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens','num_used_tokens',
+              'num_total_tokens','num_active_tokens','num_prealloc_ready_tokens')
+        lease=dict(inherited_fd=4,device=41,inode=1,same_open_description_exclusive=True,separate_shared_open_blocked=True)
+        sentinel='SECRET_RESPONSE_OR_EXCEPTION_TEXT_NOT_TO_PERSIST'
+        for fault in ('nonzero','float','configuration','collect','monitor'):
+            with self.subTest(fault=fault),tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);label='codex-prefill-observability-'+fault+'-cpu';out=root/'runs'/label;out.mkdir(parents=True)
+                plan=root/'plan.json';plan.write_text(json.dumps(template));pin=P.sha(plan)
+                (out/'parent-arm.py').write_bytes((HERE/'parent.py').read_bytes())
+                (out/'caller-lock.json').write_text(json.dumps(lease))
+                counters={'strict':0,'info':0,'generates':0}
+                monitor_failed=threading.Event();returned={}
+                def module(name,path):
+                    if name=='original_ordinary_inherited_lock':return NS(lock_attested=lambda:dict(lease))
+                    return actual_module(name,path)
+                def sources(value):
+                    checker,bridge,adapter=actual_sources(value);info=copy.deepcopy(adapter.CURRENT_QUALITY_SERVER)
+                    info['internal_states']=[{'prefill_decode_interval':0}]
+                    def http(url,body=None,timeout=120):
+                        if url.endswith('/server_info'):
+                            counters['info']+=1;observed=copy.deepcopy(info)
+                            if fault=='configuration' and counters['info']==3:observed['mem_fraction_static']=.76
+                            return observed
+                        if '/loads' in url:
+                            if fault=='monitor' and 'include=core,spec' not in url and threading.current_thread() is not threading.main_thread():
+                                monitor_failed.set();raise RuntimeError(sentinel)
+                            row=dict.fromkeys(keys,0);row['unrelated_private_field']=sentinel
+                            if 'include=core,spec' in url:
+                                counters['strict']+=1
+                                if counters['strict']==2:
+                                    if fault in ('nonzero','monitor'):row['num_active_tokens']=1
+                                    if fault=='float':row['num_waiting_uncached_tokens']=0.0
+                            return {'loads':[row],'unrelated_private_field':sentinel}
+                        self.assertEqual(url,'http://192.168.23.25:31041/generate')
+                        self.assertEqual(timeout,150);self.assertNotIn('custom_params',body['sampling_params'])
+                        self.assertNotIn('rid',body);self.assertNotIn('cache_salt',body)
+                        counters['generates']+=1;n=body['sampling_params']['max_new_tokens'];lp=-math.log(154880)
+                        if fault=='monitor' and n>1:self.assertTrue(monitor_failed.wait(1))
+                        return {'output_ids':[0]*n,'meta_info':{'prompt_tokens':len(body['input_ids']),
+                            'completion_tokens':n,'output_token_logprobs':[[lp,0]]*n,
+                            'output_top_logprobs':[[[lp,0],[lp,1],[lp,2]]]*n,'cached_tokens':0,'finish_reason':'length'}}
+                    checker.http_json=http
+                    if fault=='collect':checker.collect=lambda args:(_ for _ in ()).throw(RuntimeError(sentinel))
+                    if fault=='monitor':
+                        original_collect=checker.collect
+                        def retain_original(args):
+                            value=original_collect(args);returned['trace']=value;return value
+                        checker.collect=retain_original
+                    return checker,bridge,adapter
+                stage=G/'runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json'
+                with patch.object(P,'G',root),patch.object(P,'LABEL',label),patch.object(P,'RUNTIME',template['runtime']), \
+                     patch.object(P,'SERVE',template['serve']),patch.object(P,'STAGE',str(stage)), \
+                     patch.object(P,'STAGE_SHA','cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f'), \
+                     patch.object(P,'COLLECTION_PLAN',plan),patch.object(P,'COLLECTION_PLAN_SHA',pin), \
+                     patch.object(P,'ordinary_source_plan',return_value=template),patch.object(P,'module',module), \
+                     patch.object(P,'ordinary_modules',sources),patch.object(subprocess,'Popen',side_effect=AssertionError('NO_CHILD')):
+                    with self.assertRaises((AssertionError,ValueError,RuntimeError)):
+                        P.collect_ordinary('scores',out/'ordinary-scores.json')
+                    path=out/'ordinary-scores-failure.json';failure=json.loads(path.read_bytes())
+                    self.assertEqual(failure['phase'],{'nonzero':'strict_idle_after','float':'strict_idle_after',
+                        'configuration':'configuration_after','collect':'collect','monitor':'strict_idle_after'}[fault])
+                    self.assertFalse((out/'ordinary-scores.json').exists());self.assertFalse((out/'ordinary-token-seal.json').exists())
+                    self.assertNotIn(sentinel,path.read_text());self.assertNotIn('input_ids',path.read_text())
+                    self.assertNotIn('output_ids',path.read_text());self.assertNotIn('unrelated_private_field',path.read_text())
+                    self.assertFalse(failure['quality_or_performance_qualified'])
+                    for row in failure['loads']['rows']:self.assertEqual(set(row),set(keys))
+                    if fault=='collect':
+                        self.assertIsNone(failure['partial_trace']);self.assertFalse(failure['trace_returned'])
+                        self.assertEqual(failure['exception']['message_sha256'],hashlib.sha256(sentinel.encode()).hexdigest())
+                    else:
+                        partial=failure['partial_trace'];self.assertEqual(partial['sha256'],P.sha(Path(partial['path'])))
+                        retained=json.loads(Path(partial['path']).read_bytes())
+                        self.assertNotIn(sentinel,Path(partial['path']).read_text())
+                        self.assertEqual(retained['status'],'PARTIAL_UNQUALIFIED');self.assertTrue(failure['fixture_validation_completed'])
+                        rows=[r for group in retained['trace']['groups'] for r in group]
+                        self.assertEqual(sum(len(r['output_ids']) for r in rows),320)
+                        self.assertEqual([len(g) for g in retained['trace']['groups']],[1,1,4,4])
+                        self.assertEqual(counters['generates'],14)  # Four original warmups + ten original scored requests.
+                        self.assertEqual(failure['loads']['phase'],'strict_idle_after')
+                        if fault=='monitor':
+                            raw_error='RuntimeError: '+sentinel
+                            original_errors=returned['trace']['observations']['errors']
+                            self.assertTrue(original_errors);self.assertTrue(all(error==raw_error for error in original_errors))
+                            self.assertEqual(retained['trace']['observations']['errors'],[{
+                                'type':'RuntimeError','type_sha256':hashlib.sha256(b'RuntimeError').hexdigest(),
+                                'error_sha256':hashlib.sha256(raw_error.encode()).hexdigest(),'error_bytes':len(raw_error.encode())}
+                                for error in original_errors])
+                    if fault=='nonzero':self.assertEqual(failure['loads']['rows'][0]['num_active_tokens'],{'type':'int','value':1})
+                    if fault=='float':self.assertEqual(failure['loads']['rows'][0]['num_waiting_uncached_tokens'],{'type':'float','value':None})
+                    # Execute the real parent's failure handler, without running lifecycle or commands.
+                    node=function(HERE/'parent.py','execute');handler=next(n for n in node.body if isinstance(n,ast.Try)).handlers
+                    attempt=ast.Try(body=ast.parse("raise RuntimeError('CPU parent child failed')").body,
+                                    handlers=copy.deepcopy(handler),orelse=[],finalbody=[])
+                    namespace=dict(P.__dict__,out=out,failures=[])
+                    exec(compile(ast.fix_missing_locations(ast.Module([attempt],type_ignores=[])),
+                                 'actual-parent-failure-handler','exec'),namespace)
+                    evidence=namespace['failures'][0]['ordinary_failure_evidence'];self.assertEqual(len(evidence),1)
+                    self.assertEqual(evidence[0]['failure'],{'path':str(path),'sha256':P.sha(path)})
+                    self.assertEqual(evidence[0]['partial_trace'],failure['partial_trace'])
+                    raw=path.read_bytes();bad=copy.deepcopy(failure);bad['plan_sha256']='0'*64;path.write_text(json.dumps(bad))
+                    with self.assertRaisesRegex(AssertionError,'ORDINARY_FAILURE_BINDING'):P.ordinary_failure_evidence(out)
+                    path.write_bytes(raw)
+                    if failure['partial_trace'] is not None:
+                        q=Path(failure['partial_trace']['path']);old=q.read_bytes();q.write_bytes(old+b' ')
+                        with self.assertRaisesRegex(AssertionError,'ORDINARY_PARTIAL_BINDING'):P.ordinary_failure_evidence(out)
+                        q.write_bytes(old)
+        global ORDINARY_FAILURE_REPRODUCTION
+        ORDINARY_FAILURE_REPRODUCTION=dict(actual_checker_scores_and_original_four_warmups=True,
+            post_nonzero_and_float_idle_still_fail=True,typed_post_configuration_still_fails=True,
+            returned320_positions_retained_unqualified=True,no_final_trace_or_seal_on_failure=True,
+            actual_parent_failure_handler_authenticates_refs=True,corrupt_plan_or_partial_ref_refused=True,
+            raw_sensitive_response_and_exception_text_absent=True,collect_failure_without_return_does_not_invent_trace=True)
+        ORDINARY_FAILURE_REPRODUCTION.update(actual_returned_monitor_error_hashed=True,original_returned_trace_unmodified=True)
+
     def test_actual_setup_prefix_and_bound_helper(self):
         node=copy.deepcopy(function(HERE/'parent.py','execute'))
         stop=next(i for i,n in enumerate(node.body) if isinstance(n,ast.FunctionDef) and n.name=='run')

@@ -1,0 +1,54 @@
+{
+  "CPU_receipt": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-original-ordinary-seal-failure-observability-source-cpu-v1.json",
+    "sha256": "0caa34e1fb0f8578e53d3571c125d31114898f9c1b32db6dc2c17c8ad0475437"
+  },
+  "actual_focused_CPU": {
+    "exit_code": 0,
+    "seconds": 7.345,
+    "session": 13666,
+    "terminal_chunk": "13b748",
+    "tests": 2
+  },
+  "actual_successful_reference_seal": "NOT_COLLECTED",
+  "baseline_commit": "137bbf69bdfd7c35eb11ab06904f75402d9f6011",
+  "behavior": {
+    "monitor_exception_text_hashed_in_partial_copy": true,
+    "no_final_trace_or_seal_on_failure": true,
+    "original_returned_trace_not_mutated": true,
+    "parent_attaches_authenticated_failure_and_partial_refs": true,
+    "phase_exception_frames_and_exact_seven_load_keys": true,
+    "returned_trace_retained_as": "PARTIAL_UNQUALIFIED"
+  },
+  "failed_counter_or_type": "UNOBSERVED",
+  "independent_source_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-original-ordinary-seal-failure-observability-independent-source-review-v1.json",
+    "sha256": "4db5772e8920ad4023961acdd614733495c59f7fa0ee5aab69b6696f722772dc"
+  },
+  "model_quality": "UNASSESSED",
+  "new_controllers_or_directories": false,
+  "performance": "UNASSESSED",
+  "preserved_failed_collection": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v1.json",
+    "sha256": "765cfab3a07be3a846b1f5cfaff4af7b1c1ff78182d3cda7d32992a737588a5b"
+  },
+  "production_promotion": false,
+  "schema": "GLM53_ORIGINAL_NSR2_ORDINARY_FAILURE_OBSERVABILITY_SOURCE_ACTUAL_V1",
+  "source_pins": {
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/bridge-rebinding.py": "ecb6af7efc8a4d62bc07ff31c1b5ab6e6b81cd396031e9abf5d0763fb57cdc43",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "3edfc2ee74c6d8a8ba9644fac1f700c0c04fe0345502d2e4f9c283c694900a0b",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py": "d7a5107516b566cf19cd45f23f384ede8bae77941ae13c1d7afb03bdc5675ee7",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "8ef01676fe1f180d2cf32a1083ac5346ed91f09bf9048647e4f38436fae56d3e",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/measure.py": "4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json": "d10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2"
+  },
+  "status": "PASS_SOURCE_CPU_AND_INDEPENDENT_REVIEW_ONLY",
+  "unchanged": {
+    "complete_restoration_finally": true,
+    "default_cold_path": true,
+    "fixtures_sampling_groups_outputs_HTTP_limits": true,
+    "lease_and_request_ownership": true,
+    "strict_idle_assert": true,
+    "supervisor_measure_source_plan_and_ecb6_view": true
+  }
+}
