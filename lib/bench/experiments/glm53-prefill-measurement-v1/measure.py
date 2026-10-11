@@ -844,7 +844,9 @@ def omp_configuration(profile, root):
         'compaction':{'enabled':False},'marketplace':{'autoUpdate':'off'},
         'telemetry':{'otlpExportEnabled':False},'startup':{'checkUpdate':False},
         'power':{'sleepPrevention':'off'},'mcp':{'enableProjectConfig':False},
-        'task':{'maxConcurrency':1,'maxRecursionDepth':1,'maxRuntimeMs':180000,
+        # Cold prefill alone measured ~392s; the child needs time to consume
+        # an inherited long context before its bounded read-only review.
+        'task':{'maxConcurrency':1,'maxRecursionDepth':1,'maxRuntimeMs':600000,
                 'enableLsp':False,'prewalk':False,'agentModelOverrides':{}}}
     models={'providers':{profile['provider']:{'baseUrl':profile['base_url'],
         'api':'openai-completions','auth':'none','models':[{
@@ -901,6 +903,11 @@ def omp_session(client, profile, prompts):
     started=time.monotonic();deadline=started+profile['maximum_session_seconds']
     guard=threading.Lock();tools={};children={};results={};messages=[];turns=[];problems=[];budgets=[]
     current={'start':None,'first_text':None}
+    def error_metadata(exc):
+        text=str(exc)
+        return dict(type=type(exc).__name__,
+                    code=text if re.fullmatch(r'REAL_OMP_[A-Z0-9_]+',text) else None,
+                    message_sha256=hashlib.sha256(text.encode()).hexdigest())
     def identifier(value):
         need(type(value) is str and 0<len(value)<=512,'REAL_OMP_EVENT_ID')
         return hashlib.sha256(value.encode()).hexdigest()
@@ -956,9 +963,11 @@ def omp_session(client, profile, prompts):
                 need(status in ('started','completed','failed','aborted'),'REAL_OMP_TASK_STATUS')
                 if status=='started':
                     need(key not in children and len(children)<4,'REAL_OMP_TASK_BOUND')
-                    children[key]=dict(started=True,status='started',resolved_model_observed=False)
+                    children[key]=dict(started=True,status='started',resolved_model_observed=False,
+                                       started_s=time.monotonic()-started,ended_s=None)
                 else:
-                    need(key in children,'REAL_OMP_TASK_JOIN');children[key]['status']=status
+                    need(key in children,'REAL_OMP_TASK_JOIN')
+                    children[key].update(status=status,ended_s=time.monotonic()-started)
             elif kind=='subagent_progress':
                 value=payload['payload']['progress'];key=identifier(value['id'])
                 if key in children and value.get('resolvedModel') is not None:
@@ -1062,13 +1071,16 @@ def omp_session(client, profile, prompts):
         usage={k:getattr(stats.tokens,k) for k in ('input','output','cache_read','cache_write','total')}
         need(all(type(v) is int and v>=0 for v in usage.values()),'REAL_OMP_SESSION_USAGE')
     except BaseException as exc:
-        error=dict(type=type(exc).__name__,message_sha256=hashlib.sha256(str(exc).encode()).hexdigest())
+        error=error_metadata(exc)
         usage=None
     finally:
         for remove in callbacks:remove()
     return dict(completed=error is None,turns=turns,tool_calls=list(tools.values()),
         subagents=list(children.values()),main_messages=messages,usage=usage,
         usage_includes_task_results=True,task_usage_added_again=False,error=error,
+        listener_errors=[dict(error_metadata(event.error),event=event.source_type,
+                             listener_kind=event.listener_kind) for event in client.listener_errors],
+        protocol_error_count=len(client.protocol_errors),
         wall_s=time.monotonic()-started,feedback_collected=False,
         subagent_read_only_behavior='REQUESTED; CHILD_TOOL_INVENTORY_UNATTESTED',
         child_provider_api_and_wire_execution='UNATTESTED; SDK identity/selector progress only',
@@ -1151,7 +1163,9 @@ def real_omp_request(out):
         with omp_closed_environment(env):
             client=rpc.RpcClient(executable=profile['executable'],provider=profile['provider'],
                 model=profile['model'],cwd=workspace,env={},thinking='low',tools=spec.tools,
-                no_session=True,no_skills=True,no_rules=True,no_title=True,no_ui=True,
+                # RPC has no terminal UI. --no-ui also disables extension
+                # notifications, including the request-budget attestations.
+                no_session=True,no_skills=True,no_rules=True,no_title=True,no_ui=False,
                 extra_args=('--no-extensions','--trusted-extension',str(root/'agent/request-budget.mjs'),
                             '--no-lsp','--no-prewalk'),
                 startup_timeout=30.,request_timeout=30.,max_event_history=64,max_stderr_chunks=8)

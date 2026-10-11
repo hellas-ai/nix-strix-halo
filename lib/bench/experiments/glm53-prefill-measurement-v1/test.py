@@ -541,7 +541,7 @@ class RealOmpControls(unittest.TestCase):
     def test_explicit_test_class_selection_and_default_complete_inventory(self):
         for names in (None,['Controls'],['RealOmpControls']):
             suite,selected=selected_cpu_tests(names)
-            expected=['Controls','RealOmpControls','ComponentControls'] if names is None else names
+            expected=['Controls','RealOmpControls','ComponentControls','DirectPackageControls'] if names is None else names
             self.assertEqual(selected,expected)
             self.assertEqual(suite.countTestCases(),sum(len(unittest.defaultTestLoader.getTestCaseNames(globals()[n])) for n in expected))
         for names in (['unknown'],['Controls','Controls']):
@@ -592,7 +592,11 @@ class RealOmpControls(unittest.TestCase):
 
     def test_actual_session_body_settled_tools_tasks_and_usage(self):
         class FakeClient:
-            def __init__(self,case):self.case=case;self.listeners={};self.protocol_errors=[];self.listener_errors=[];self.n=0
+            def __init__(self,case):
+                self.case=case;self.listeners={};self.protocol_errors=[];self.listener_errors=[];self.n=0
+                if case=='listener_failure':
+                    self.listener_errors=[NS(error=ValueError('REAL_OMP_REQUEST_USAGE_INPUT_JOIN'),
+                                             source_type='message_end',listener_kind='message_end')]
             def listen(self,name,fn):self.listeners[name]=fn;return lambda:self.listeners.pop(name,None)
             def on_tool_execution_start(self,fn):return self.listen('start',fn)
             def on_tool_execution_end(self,fn):return self.listen('end',fn)
@@ -664,7 +668,7 @@ class RealOmpControls(unittest.TestCase):
                       'missing_budget':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
                       'wrong_budget_count':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
                       'budget_refused':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN'}
-        for case in (*successes,'unsettled','no_task','late_task','tool_error','prompt_error',*limit_errors):
+        for case in (*successes,'unsettled','no_task','late_task','tool_error','prompt_error','listener_failure',*limit_errors):
             client=FakeClient(case);result=M.omp_session(client,profile,['CPU_PRIVATE']*3)
             self.assertEqual(result['completed'],case in successes);self.assertEqual(client.listeners,{})
             self.assertNotIn('NOT_RETAINED',json.dumps(result));self.assertNotIn('CPU_PRIVATE',json.dumps(result))
@@ -675,6 +679,10 @@ class RealOmpControls(unittest.TestCase):
                 self.assertTrue(result['turns'][0]['task_completed_at_first_yield'])
             if case in ('late_task','no_task','length_no_tools'):
                 self.assertEqual(client.n,1);self.assertEqual(result['turns'],[])
+            if case=='listener_failure':
+                self.assertEqual(result['error']['code'],'REAL_OMP_PROTOCOL_ERRORS')
+                self.assertEqual(result['listener_errors'][0]['code'],'REAL_OMP_REQUEST_USAGE_INPUT_JOIN')
+                self.assertEqual(result['listener_errors'][0]['event'],'message_end')
             if case in limit_errors:
                 self.assertEqual(result['error']['message_sha256'],hashlib.sha256(limit_errors[case].encode()).hexdigest())
                 if case.startswith(('available_','state_')):self.assertEqual(client.n,0)
@@ -712,7 +720,7 @@ class RealOmpControls(unittest.TestCase):
             self.assertEqual(config['enabledModels'],[profile['provider']+'/'+profile['model']])
             self.assertEqual(config['disabledProviders'],profile['disabled_providers'])
             self.assertEqual(config['task'],{'maxConcurrency':1,'maxRecursionDepth':1,
-                'maxRuntimeMs':180000,'enableLsp':False,'prewalk':False,'agentModelOverrides':{}})
+                'maxRuntimeMs':600000,'enableLsp':False,'prewalk':False,'agentModelOverrides':{}})
             self.assertEqual((config['temperature'],config['topP']),(1.,.95))
             self.assertEqual(config['providers'],{'cacheWarming':'off'})
             self.assertEqual(config['retry'],{'enabled':False,'modelFallback':False,'fallbackChains':{}})

@@ -36,8 +36,9 @@ The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
 contains the 24 generic patches, GLM0001–0016 and the independent0053 admission
 fix. Campaign-only patches/checks and observer exports are removed; MSAR stays.
 MoE WMMA defaults off. The canonical package and launcher build succeeded;
-installed dispatch/admission/MSAR checks pass. Staging and model/task qualification
-remain pending. This NSR2-derived package is distinct from the saved runtimes
+installed dispatch/admission/MSAR checks pass. All 29 pinned files were verified
+on each of four nodes; model/task qualification remains pending. This
+NSR2-derived package is distinct from the saved runtimes
 measured below.
 
 Keep the declarative fabric policy: PFC priority3, DSCP26 mapped to priority3,
@@ -144,9 +145,14 @@ pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-
 owns the workload contract and qualification limits.
 
 Focused [canonical-package source and binding checks](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-canonical-direct-package-source-root-tools-v1.json)
-pass; staging and model/task qualification remain pending. V3 was cancelled
+pass; staging is verified and model/task qualification remains pending. V3 was cancelled
 because dotted disk keys left intended SDK controls ineffective. Nested settings
-are fixed, the installed client confirms compaction off, and V4 is running.
+are fixed and the installed client confirms compaction off. V4 failed with an
+aborted child and no edits. V5 repairs the suppressed RPC budget notifications,
+increases the child limit to600 seconds and retains callback error codes.
+The installed-client smoke run completed a child and matched all six main
+budget notifications to responses without listener/protocol errors. All62
+measurement/parent CPU checks pass; the complete V5 task is running.
 REAL requests reserve4096 output tokens with session1500/request1560 seconds;
 each experiment cleans up its processes and leaves services as-is.
 

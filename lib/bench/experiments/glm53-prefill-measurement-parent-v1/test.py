@@ -47,6 +47,19 @@ CHUNK_DEFAULT_AST = {('helper', 'plan'): ('95f24c5f08fff56d58b98bdae0dc1b52160d9
 
 def project_prefill_chunk(node):
     if not isinstance(node,ast.FunctionDef):return copy.deepcopy(node)
+    if node.name=='first_output_plan' and any(isinstance(n,ast.Assign) and
+            isinstance(n.targets[0],ast.Name) and n.targets[0].id=='api_pins' for n in node.body):
+        pin=hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest()
+        assert pin=='1c87ea278375b8628f7f6d3c7a5cd64d203f6a87d4f452d1b376f28d3c15494f', 'UNREVIEWED_PREFILL_CHUNK_AST_DELTA'
+        node=copy.deepcopy(node)
+        node.body=[n for n in node.body if not (
+            isinstance(n,ast.Assign) and isinstance(n.targets[0],ast.Name) and n.targets[0].id in ('api_pins','direct')
+            or isinstance(n,ast.If) and ast.unparse(n.test)=="direct is not None and RUNTIME == direct['runtime']")]
+        class OriginalApi(ast.NodeTransformer):
+            def visit_Name(self,value):
+                if value.id=='api_pins':value.id='FIRST_OUTPUT_API_PINS'
+                return value
+        node=OriginalApi().visit(node)
     matches=[(key,pins) for key,pins in CHUNK_DEFAULT_AST.items() if key[1]==node.name]
     if not matches:return copy.deepcopy(node)
     assert len(matches)==1
@@ -132,6 +145,15 @@ OUTER_COMPONENT_BRANCH_AST = '960c4966d7f3aa3c454ab3901914e0d37af6712b19e445306f
 def project_source_scope(node):
     if not isinstance(node,ast.FunctionDef) or node.name not in SOURCE_SCOPE_FUNCTION_AST:
         return copy.deepcopy(node)
+    node=copy.deepcopy(node)
+    if node.name=='bound' and isinstance(node.body[0],ast.Assign):
+        # The canonical-package path is optional. Specialize its reviewed
+        # branch away before comparing the unchanged NSR2/default path.
+        pin=hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest()
+        assert pin=='e37170eaa0ca405b2c45c812bdc47db2f5f39a8e25d3b82fe4aa0c769e51d817', 'UNREVIEWED_SOURCE_SCOPE_AST_DELTA'
+        node.body[0]=ast.Expr(value=node.body[0].value)
+        assert len(node.body[3].orelse)==1 and isinstance(node.body[3].orelse[0],ast.If)
+        node.body[3]=node.body[3].orelse[0]
     pin=hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest()
     assert pin==SOURCE_SCOPE_FUNCTION_AST[node.name], 'UNREVIEWED_SOURCE_SCOPE_AST_DELTA'
     node=copy.deepcopy(node);seen=[]
@@ -1052,6 +1074,7 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
         self.assertEqual(hashlib.sha256(old_plan).hexdigest(),'d10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2')
         current_plan=json.loads(P.SOURCE_PLAN.read_bytes())
         current_plan.pop('optional_mhc_prefill');current_plan.pop('optional_real_omp')
+        current_plan.pop('optional_direct_package')
         self.assertEqual(current_plan,json.loads(old_plan))
         self.assertEqual(P.sha(P.SOURCE_PLAN),P.SOURCE_PLAN_SHA)
         original_template=P.ordinary_source_plan()

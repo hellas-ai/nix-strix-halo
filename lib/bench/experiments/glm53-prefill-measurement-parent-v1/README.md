@@ -11,22 +11,29 @@ The immediate deliverable is one complete original-runtime three-turn OMP
 coding task with its child and passing independent 11-case oracle. The REAL
 mode now reserves 4096 output tokens per provider request using the supported
 SDK hook and final-wire SGLang tokenization, with a 1500-second session and
-1560-second request allowance. Child180 and outer4200 remain hard limits;
+1560-second request allowance. Child600 and outer4200 remain hard limits;
 ordinary/native requests retain 900 seconds and the prefill chunk remains1024.
 The larger output allowance is distinct from a 4096-token prefill chunk.
 Compare MoE WMMA alone only after the baseline task completes. mHC, static4096,
 adaptive scheduling, speculation, KDA replays and fabric tuning are on hold.
 The canonical Nix recipe now keeps generic24 + GLM0001–0016 +0053, preserves
 MSAR and defaults MoE WMMA off. Campaign-only patches/checks and observer exports
-are removed. The package and launcher build succeeded; staging and model/task
-qualification remain pending. The original-runtime task still uses NSR2/y217.
+are removed. The package and launcher build succeeded; all 29 pinned files
+were verified on each of the four nodes. Model/task qualification remains
+pending. The original-runtime task still uses NSR2/y217.
 
 Focused [canonical-package source and binding checks](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-canonical-direct-package-source-root-tools-v1.json)
 pass. MoE OFF/ON will use the same package, launcher and staged files. V3 was
 cancelled because dotted disk keys left intended SDK controls ineffective;
 owned cleanup passed. Nested settings are fixed, the installed client confirms
-compaction off, and V4 is running. The ledger records exact qualification scopes;
-staging and complete model/task results remain pending.
+compaction off. V4 failed with an aborted child and no file changes. Its
+`--no-ui` option also suppressed the budget notifications required by the
+message collector, masking callback errors. V5 enables RPC notifications,
+allows the child 600 seconds, and preserves callback error codes and child
+timestamps. The installed-client smoke run recorded six validated main
+requests, one completed child and zero listener/protocol errors. All 62
+measurement/parent CPU checks pass. V5 is running; complete task and matched
+canonical-package MoE OFF/ON results remain pending.
 
 The latest original-runtime self-repeat does not reproduce the saved original
 at the unchanged .002/.0005 limits. Across all154880 output logprobs, original
@@ -451,7 +458,7 @@ task results and must not be added twice.
 Client configuration and environment are isolated, with one local model and
 fallback disabled. REAL reserves4096 output tokens per provider request using
 the source-pinned final-wire tokenization hook; it does not select chunk4096.
-The request bound is1560 seconds, session1500, child180 and outer4200.
+The request bound is1560 seconds, session1500, child600 and outer4200.
 Ordinary/native requests remain 900 seconds. Completion means the current coding oracle passed;
 it does not qualify the original sampling distribution or hardware roofline.
 The single-cold-prefill assessor is not applied to these multi-turn counters.
