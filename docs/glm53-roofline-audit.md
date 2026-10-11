@@ -31,7 +31,7 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched 293.59→437.44 tok/s (+49.0%); still 13.5% below historical 505.67; cold first vector ON=original exactly, OFF fails; both short controls still fail |
+| Matched MoE/mHC prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | MoE pooled ON 437.44; first mHC pair 428.01→488.30 tok/s (+14.1%), repeats pending; numerical controls retain their separate failures |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay and full saved analysis closed; 304 snapshots and all numerical rank results equal wheel; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Current-envelope WMMA OFF and ON complete with real C4 coverage and numerical FAIL; both independently restored and closed; cause unassigned |
 
@@ -54,20 +54,25 @@ cleanup. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-
 owns build/stage provenance, the original ordinary seal and earlier attempts.
 The [older 506 tok/s result](glm53-prefill-rate-saved-2026-10-11.md) used different
 runtime/configuration/mHC paths and is not a matched baseline. Its exact rate is
-505.671195 tok/s: the current 437.438 candidate remains 13.5% below that historical
+505.671195 tok/s: that earlier 437.438 candidate remained 13.5% below the historical
 performance reference. The 49.0% figure describes recovery from common OFF,
-not recovery of the previous performance level. No individual mHC/configuration
-contribution has yet been isolated.
+not recovery of the previous performance level. The first isolated mHC pair
+below narrows this gap; historical configuration effects remain unisolated.
 
 The optional mHC prefill control now has
 [completed package](../lib/bench/results/glm53-nsr2-mhc-prefill-nix-build-actual-v1.json)
 and [launcher builds](../lib/bench/results/glm53-nsr2-mhc-prefill-launcher-build-actual-v1.json).
 It adds only0017, leaves the flag OFF by default and omits0019. The existing
-build/stage/prepare/parent path will compare mHC0/1 with MoE WMMA1 and the current
+build/stage/prepare/parent path compares mHC0/1 with MoE WMMA1 and the current
 configuration fixed. The [source and actual stage receipt](../lib/bench/results/glm53-nsr2-mhc-prefill-source-and-stage-actual-v1.json)
 closes CPU controls, 41 file pins on each of four hosts, unchanged production
 identities and 16 owned child cleanups. Native invocation, numerical
-compatibility and performance remain pending.
+compatibility and repeatable performance remain pending. The first closed
+matched pair measured **428.007 OFF / 488.301 ON tok/s**: 14.1% higher throughput
+with mHC enabled and 3.4% below the historical 505.671 result. Both arms restored
+and closed owned/EX cleanup; repeats are pending. The
+[saved-rate note](glm53-prefill-rate-saved-2026-10-11.md) consolidates the current
+rates and both completed root closure references.
 
 The current-envelope shared-reference controls for
 [WMMA OFF](../lib/bench/results/glm53-nsr2-moe-wmma-quality-off-shared-actual-v1.json)

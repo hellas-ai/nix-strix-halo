@@ -1,4 +1,33 @@
 {
+  "latest_closed_mhc_pair": {
+    "status": "FIRST_MATCHED_PAIR_COMPLETE_REPEATS_PENDING",
+    "measurement_scope": "114990 identical uncached input IDs divided by cold TTFT; not full multi-turn OMP",
+    "moe_wmma": "1",
+    "off": {
+      "input_tok_per_ttft_s": 428.006632176158,
+      "ttft_s": 268.66406115097925,
+      "root_closure": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-timing-off-1-root-closure-v1.json",
+        "sha256": "e79a134ee71d5d4bbe217e3246bf3b745900f184b47c53a8080084cd26801bbe"
+      }
+    },
+    "on": {
+      "input_tok_per_ttft_s": 488.3013691542676,
+      "ttft_s": 235.48981687100604,
+      "root_closure": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-prefill-timing-on-1-root-closure-v1.json",
+        "sha256": "6e644d50618178a6735847ffdce5be12b373681f74859475f5893f6a45ca96f4"
+      }
+    },
+    "source_binding_inventory": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-mhc-prefill-matched-source-v1/binding-inventory.json",
+      "sha256": "71987756c959178ed0b02e01bb922c674263ab1361a2669beb5af30f570a0814"
+    },
+    "restoration_and_owned_EX_closure": "PASS_BOTH_ARMS",
+    "numerical_compatibility": "UNASSESSED",
+    "actual_mhc_invocation": "UNOBSERVED",
+    "performance_promotion_or_roofline_qualification": false
+  },
   "current_vs_historical_static": {
     "causal_attribution": "UNESTABLISHED",
     "confirmed_differences": {

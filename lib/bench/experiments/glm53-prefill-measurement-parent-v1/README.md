@@ -11,10 +11,12 @@ and [existing evidence JSON](../../results/glm53-prefill-rate-saved-2026-10-11.j
 for all unrounded values and scope.
 
 The historical ixij/jf8 stack already measured **505.671195 tok/s** with later
-MoE/mHC paths and 196608/.83/cadence4. The matched common-package ON result below
-is **437.437946 tok/s**, still 13.5% lower. Its 49.0% gain is recovery against
-common OFF, while the historical runtime/configuration differences remain
-unisolated. These rates retain their separate numerical qualification scopes.
+MoE/mHC paths and 196608/.83/cadence4. The latest closed mHC ON observation is
+**488.301369 tok/s**, 3.4% below that reference. Its matched OFF observation is
+428.006632 tok/s, a 14.1% throughput gain in this first pair; repeats remain
+pending. The earlier common-package MoE ON result below was 437.437946 tok/s.
+Historical runtime/configuration differences remain unisolated, and these
+timing results do not qualify numerical compatibility or full OMP performance.
 
 This is the single operational guide for this measurement. The six CPU groups
 remain source/lock/request controls, separate from the actual completed result.
@@ -324,9 +326,12 @@ IDs and common semantic nonce must remain fixed. Source/CPU controls qualify
 selection and saved stage proof only. The [actual four-host stage](../../results/glm53-nsr2-mhc-prefill-source-and-stage-actual-v1.json)
 verified all 41 file pins per host, unchanged production identities, idle
 counters and 16 owned child cleanups. Fresh source-bound parent/outer copies
-are required before live measurement. Actual mHC invocation,
-numerical compatibility and throughput are unmeasured; the historical 505.67
-rate remains a performance reference, not an attributed mHC gain.
+were used for the first matched pair. Both arms closed four-rank counters,
+restoration and owned/EX cleanup: OFF 428.006632, ON 488.301369 input tok/s by
+TTFT. The [saved-rate note](../../../../docs/glm53-prefill-rate-saved-2026-10-11.md)
+owns this current summary and its root closure pins. Repeats, actual mHC
+invocation and numerical compatibility remain pending; the historical 505.67
+rate remains a performance reference.
 
 ## Real OMP coding workload
 

@@ -1,4 +1,24 @@
-Current NSR2/y217 production measured **293.47 uncached input tokens/s by
+The historical **505.67 tok/s** result remains the performance reference. The
+latest closed candidate measured **488.30 tok/s**, 3.4% below it. These are cold
+input-token/TTFT rates; full multi-turn OMP performance remains pending.
+
+| Stack / observation | Cold input tok/s | Status |
+|---|---:|---|
+| Historical ixij/jf8 | 505.67 | Different runtime and configuration |
+| Current candidate, MoE WMMA1 / mHC1 | 488.30 | First matched pair closed; repeats pending |
+| Same package, MoE WMMA1 / mHC0 | 428.01 | First matched pair closed |
+| Earlier common package, MoE WMMA1 | 437.44 | Pooled two-run result |
+| Original NSR2/y217 production | 293.47 | Closed baseline |
+
+The first mHC pair used identical 114990 uncached input IDs and fixed current
+settings. OFF/ON TTFT was 268.664/235.490 seconds: a 14.1% throughput gain in this
+pair. Both arms passed four-rank counter scope, restoration and owned/EX cleanup.
+Numerical compatibility and actual mHC invocation remain unqualified. The
+[existing evidence JSON](../lib/bench/results/glm53-prefill-rate-saved-2026-10-11.json)
+now includes both completed root closures; repeated results belong here as they
+close. Historical configuration differences have not been causally isolated.
+
+The original NSR2/y217 production baseline measured **293.47 uncached input tokens/s by
 TTFT**: 114,990 input tokens, zero cached tokens and 391.825842 seconds to first
 productive output. The independent root archive confirms completed measurement,
 restored exact42/stop, seven zero load counters, original four boots/drop-ins,
