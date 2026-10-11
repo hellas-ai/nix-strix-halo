@@ -126,6 +126,19 @@
     },
     "status": "COMPLETE_FOUR_DESCRIPTIVE_COLD_TIMINGS_AND_RESTORATION"
   },
+  "latest_component_check": {
+    "closure": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-parser-failure-closure-v1.json",
+      "sha256": "54bf416d3f7c846b35bc144881cc6f94cd6caa25810a105a924747e21a33eb19"
+    },
+    "numerics_qualified": false,
+    "performance_qualified": false,
+    "source_qualification": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
+      "sha256": "e453fb1805578688fa84a391f95d69fc21a94b8e1071ca2fe987659dbe1866d6"
+    },
+    "status": "FIRST_COMMAND_SCRIPT_PASS_OUTPUT_PARSE_FAILURE; FIX_CPU26_PASS; RERUN_PENDING"
+  },
   "latest_real_omp_attempt": {
     "failure": "Remote metrics preflight validated controller-only OMP SDK source pins; first required source absent on strix-3.",
     "maintained_source_repair": "PASS_ALL53_CPU_CONTROLS; LIVE_RERUN_PENDING",
@@ -137,7 +150,7 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "88d9bb521b41f2191ee3d51e27f04ac17b7d2fa79a9bc5f234265a3e6d4d5012"
+      "sha256": "e453fb1805578688fa84a391f95d69fc21a94b8e1071ca2fe987659dbe1866d6"
     },
     "status": "FAILED_BEFORE_MODEL_REQUEST_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
     "task_oracle_or_model_request_executed": false,

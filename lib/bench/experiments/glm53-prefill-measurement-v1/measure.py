@@ -1078,7 +1078,7 @@ def component_rows(kind,rows,markers):
 def component_output(kind,raw,code):
     need(type(raw) is bytes and len(raw)<=262144 and type(code) is int,'COMPONENT_EXIT_AND_OUTPUT_BOUND')
     rows=[];markers=[];unknown=[]
-    pattern=r'rows\s+(\d+): torch\s+(\S+) ms, fused\s+(\S+) ms \(x(\S+)\); max \|d post\| (\S+) \|d comb\| (\S+); layer input differs in (\d+)/(\d+) values \(max (\S+) of row max\) (ok|FAIL)'
+    pattern=r'rows\s+(\d+): torch\s+(\S+) ms, fused\s+(\S+) ms \(x\s*(\S+)\); max \|d post\| (\S+) \|d comb\| (\S+); layer input differs in (\d+)/(\d+) values \(max (\S+) of row max\) (ok|FAIL)'
     for line in raw.splitlines():
         text=line.decode('utf-8',errors='replace')
         if text in set().union(*COMPONENT_MARKERS.values()):markers.append(text);continue

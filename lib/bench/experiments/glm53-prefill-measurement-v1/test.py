@@ -687,7 +687,7 @@ class ComponentControls(unittest.TestCase):
         post=[dict(tokens=t,hidden=h,strided=s,dtype=d,relative_l2=0.)
               for t,h,s in ((0,4096,False),(1,4096,False),(17,4096,False),(1024,4096,False),(7,257,False),(17,4096,True))
               for d in ('torch.bfloat16','torch.float32')]
-        prefill=[f'rows {t:5d}: torch 1.000 ms, fused 1.000 ms (x1.0); max |d post| 0.00e+00 |d comb| 0.00e+00; layer input differs in 0/{t*4096} values (max 0.0e+00 of row max) ok'
+        prefill=[f'rows {t:5d}: torch {1.0:6.3f} ms, fused {1.0:6.3f} ms (x{1.0:4.1f}); max |d post| 0.00e+00 |d comb| 0.00e+00; layer input differs in 0/{t*4096} values (max 0.0e+00 of row max) ok'
                  for t in (32,33,63,65,302,1023,1024,1025)]
         output={}
         commands=[]

@@ -352,7 +352,12 @@ four-host restoration remain final checks on success or failure. This mode is
 OFF by default and exclusive with native, real OMP and ordinary-seal requests.
 The [source receipt](../../results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
 consolidates all 53 CPU controls and the successful local component dry run.
-GPU results are pending. A successful run qualifies the tested synthetic
+The first GPU script exited0/PASS, but the parser rejected its fixed-width
+`x 1.0` timing field and stopped the sequence before the other three commands.
+Production restoration, owned cleanup and original EX closure passed. The
+parser now accepts the pinned script's padding; its corrected fixed-width CPU
+fixture and all 26 helper controls pass. A complete GPU rerun remains pending.
+A successful run qualifies the tested synthetic
 geometry; trained model numerics, actual model dispatch and performance need
 separate evidence.
 

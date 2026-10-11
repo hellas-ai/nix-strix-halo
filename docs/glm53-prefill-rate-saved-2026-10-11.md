@@ -26,6 +26,10 @@ configuration differences have not been causally isolated. The first real OMP
 live attempt failed in preflight before any task client, model request or oracle
 execution. Restoration and owned/EX closure passed. The maintained fix and
 component mode now pass 53 CPU controls; a full-task rerun remains pending.
+The first component GPU script exited successfully, but a padded timing field
+failed our parser. Production and owned/EX cleanup passed. The parser and its
+fixture are corrected, with all 26 helper controls rerun successfully; the
+remaining three component scripts still need a complete rerun.
 
 The original NSR2/y217 production baseline measured **293.47 uncached input tokens/s by
 TTFT**: 114,990 input tokens, zero cached tokens and 391.825842 seconds to first

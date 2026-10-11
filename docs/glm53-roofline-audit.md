@@ -102,8 +102,10 @@ pass all 53 maintained prefill controls; the CPU baseline oracle executed 11
 cases and detected the known starting bug. The first live NSR2/y217 attempt failed in preflight before
 task client/model/oracle execution, then restored production and closed owned/EX
 cleanup. Node metrics now retain runtime checks while controller plans validate
-the OMP client sources. Synthetic component checks reuse the existing guardian;
-GPU results, full-task performance and end-to-end
+the OMP client sources. Synthetic component checks reuse the existing guardian.
+Their first script exited0/PASS, but our timing parser rejected padding and
+stopped the sequence. Restoration and cleanup passed; the parser fix passed
+all 26 helper controls. Complete GPU results, full-task performance and end-to-end
 improvement remain pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns the workload contract and qualification limits.
 

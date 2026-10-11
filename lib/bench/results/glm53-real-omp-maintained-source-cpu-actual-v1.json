@@ -1,4 +1,5 @@
 {
+  "CPU_case_revalidation": "Helper26 rerun after parser repair; parent24 and guardian3 retained with unchanged bodies and parent helper-pin-only proof.",
   "CPU_cases": {
     "guardian": 3,
     "helper": 26,
@@ -15,7 +16,11 @@
   "child_provider_scope": "SDK provider-qualified identity and selector readback; optional fallback absence is unobserved; child API and wire execution remain unattested.",
   "client": "Installed OMP18.4.6, existing Python SDK modules; no copied SDK or alternate runner.",
   "coding_quality": "UNASSESSED",
-  "component_GPU_result": "PENDING",
+  "component_GPU_result": "FIRST_COMMAND_SCRIPT_PASS_OUTPUT_PARSE_FAILURE; FIX_CPU26_PASS; RERUN_PENDING",
+  "component_first_failure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-parser-failure-closure-v1.json",
+    "sha256": "54bf416d3f7c846b35bc144881cc6f94cd6caa25810a105a924747e21a33eb19"
+  },
   "component_local_dry": {
     "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/prefill-mhc-component-source-dry-v1.json",
     "sha256": "abdd558342931cdd8ab41e88450ae5bf0ce99bdcf3648d9da1169d06571c2aff"
@@ -31,12 +36,28 @@
   },
   "model_distribution_quality": "UNASSESSED",
   "node_metrics_source_scope": "Runtime/base/context/task semantic checks retained; controller-only OMP client source bytes validated by local plans and real requests.",
+  "parser_fix_helper_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-maintained-prefill-helper-parser-width-cpu-v1.log",
+    "sha256": "791d65cf38b112646790b5421a747e1d6244952f63f750f0b6ef0fc3f817d835",
+    "summary": {
+      "groups": 26,
+      "helper_sha256": "10c80ab618ceb9e477bab89644468fe164e0041190af52d21f7002ed5c775864",
+      "plan_sha256": "31a3f4057427d45214cb976a939cb1b27a11f0081b57016aade109ea7260ed56",
+      "status": "PASS_SOURCE_CPU_ONLY",
+      "test_sha256": "39d41253ac484d6dff3d78cf5e92512c197671c8b5f93b6d36c6bbe703be5d68"
+    }
+  },
+  "parser_fix_root_actual_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-parser-fix-root-tools-v1.json",
+    "sha256": "2298f0908fbcc79e0dc9dea35bba45e627d2e33a7d3227bce9be9e3b2cb2afac"
+  },
   "performance_qualification": false,
   "preserved_failed_checks": [
     "Initial commands ignored named class selectors and ran only legacy Controls; parent reported five stale source assertions. Exact test-only projections and default complete inventory corrected these failures.",
     "First parent23 run had two stale source comparisons and one missing component eval fixture flag.",
     "Second parent24 run had one new negative test assume one os.close; original outer contains two.",
-    "Both failures are retained; final runtime source unchanged during test-only corrections."
+    "Both failures are retained; final runtime source unchanged during test-only corrections.",
+    "Component v1 first GPU command exited0 and printed PASS; parser rejected padded x ratio, stopped remaining three commands; restored production and owned/EX closure passed. Corrected parser fixture and reran helper26."
   ],
   "previous_qualification": {
     "CPU_cases": {
@@ -70,12 +91,12 @@
   "source_sha256": {
     "lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/remote-guardian.py": "3c9776a1553cbebac7d4fbed15ecfc17401e3967afd918f4664b9990fb9730f9",
     "lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/test-adapter.py": "f7db83dca61419c123367aef980436824964e5b5f8850a13c6568b1901ac00dd",
-    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "3442581736e70ccd180560c1ef82ac495cb1428ec895e1c76d99142f0eebf3df",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "b0a5d43b4ba8387ea167dbeba5dfb816d896a210df191d2fb25354bbf81f0d96",
     "lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py": "706c49e240696fc7cbd8f691da1b51121813fd04d5fab67d9e9d4e36be48de7a",
     "lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "3880b2c0ff18c2e8e3988ba4b90a8130dc016f213b53e04d2614abaefd1685f5",
-    "lib/bench/experiments/glm53-prefill-measurement-v1/measure.py": "dab337540625799fc60dd7f4fe33a2a425215541ac12effe3c2c2059805a8421",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/measure.py": "10c80ab618ceb9e477bab89644468fe164e0041190af52d21f7002ed5c775864",
     "lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json": "31a3f4057427d45214cb976a939cb1b27a11f0081b57016aade109ea7260ed56",
-    "lib/bench/experiments/glm53-prefill-measurement-v1/test.py": "9baa5afd27c77a114a35d4f082f4a27267a85b60163a2aa12b1cf977dd85df65"
+    "lib/bench/experiments/glm53-prefill-measurement-v1/test.py": "39d41253ac484d6dff3d78cf5e92512c197671c8b5f93b6d36c6bbe703be5d68"
   },
   "status": "PASS_ALL53_MAINTAINED_PREFILL_SOURCE_CPU_CONTROLS_AND_COMPONENT_LOCAL_DRY",
   "subagent_read_only_scope": "Requested, child tool inventory and behavior remain unattested.",
