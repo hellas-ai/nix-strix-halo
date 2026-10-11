@@ -1,6 +1,6 @@
 # Current NSR2 prefill measurement
 
-The completed current NSR2 measurement is **293.47 uncached input tokens/s by
+The completed ordinary NSR2 baseline observation is **293.47 uncached input tokens/s by
 TTFT**, with 114990 input tokens, zero cache hits and 391.825842s to first productive
 output. Host-window throughput is 294.490864–294.491219 tok/s; per-rank accumulated
 model-event throughput is 294.698529–294.864290 tok/s. Root independently closed
@@ -27,7 +27,7 @@ new parent hash bound into its outer. Root first executes that fresh outer
 without `--run`, then adds `--run` only after its local plan qualifies. The
 existing control/restore functions are reused; no new framework is required.
 
-| Binding | Current value |
+| Ordinary NSR2 baseline binding | Observed v3 value |
 |---|---|
 | Runtime | `/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20` |
 | Original declarative launcher | `/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve` |
