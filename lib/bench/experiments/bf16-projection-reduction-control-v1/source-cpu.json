@@ -1,0 +1,575 @@
+{
+  "GPU_initialized": false,
+  "actual_HIP_effect_of_strict_BF16_control": "UNOBSERVED",
+  "backend_API": {
+    "path": "/nix/store/78y0gd6mgfzi329mpqjm85j6qdawdal7-python3.13-therock-python-wheels-gfx1151-10.0.0/lib/python3.13/site-packages/torch/backends/cuda/__init__.py",
+    "sha256": "b709793d640829727d03eed570d3c59b09fa97b08595ee0def1a4fde3de83275"
+  },
+  "base_projection_sha256": "3fcf1e418a213d3b5f4aef94f446cb5a9eb0a0626698c6c3c348a38ffbe9cff5",
+  "bindings": {
+    "execution_runtime": null,
+    "loaded_HIP_identity_contract": null,
+    "loaded_Torch_provider": null,
+    "owned_parent_sha256": null,
+    "private_manifest_sha256": null
+  },
+  "calls": 24,
+  "channel_references_sha256": "2fe897649c38ce1994e27a0fc51eacc20b46b0e25cf3cc6b5cb42da5a7f89d4e",
+  "checkpoint_shards": [
+    {
+      "fused_weight_sha256": "b4643fc6d73d1d6270cf50c778326a55e07fb769803513cd887e3cc6ccdacbe0",
+      "rank": 0,
+      "segments": [
+        {
+          "checkpoint_data_offsets": [
+            194899760,
+            262008624
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 0,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "q",
+          "shard_sha256": "a33754431e8dfbf4965b34dcd0aebc21dedd402691e0480cc0a3dc3d127869ca",
+          "tensor": "model.language_model.layers.0.self_attn.q_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            60616240,
+            127725104
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 2048,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "k",
+          "shard_sha256": "1883af467396dd1aae2ca1ce194c972a19d6f955e48f970ae229ca872a44b2e8",
+          "tensor": "model.language_model.layers.0.self_attn.k_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            262074160,
+            329183024
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 4096,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "v",
+          "shard_sha256": "ad2841af2d3a94849c3f6667acddd83f85eae4f45ed9bb46b3b20b8453d28a1e",
+          "tensor": "model.language_model.layers.0.self_attn.v_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            53734960,
+            54259248
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 6144,
+          "global_shape": [
+            64,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 16,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "b",
+          "shard_sha256": "db4737d0a9c3c7677bf9b2c05fa0db4703de9150aff3b04c3ea7b27b5b22360c",
+          "tensor": "model.language_model.layers.0.self_attn.b_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            54259248,
+            55307824
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 6160,
+          "global_shape": [
+            128,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 128,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "f_a",
+          "shard_sha256": "c6e74274834dbee17fab44cd6e860bad62ea5cd6234d25f1a7dad09bfe30c52c",
+          "tensor": "model.language_model.layers.0.self_attn.f_a_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            57404976,
+            58453552
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 6288,
+          "global_shape": [
+            128,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 128,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "g_a",
+          "shard_sha256": "3ff5bafd3dfdc893becb3fd07a111582e62cc49e6b317e496b90cdfc4cfe5128",
+          "tensor": "model.language_model.layers.0.self_attn.g_a_proj.weight"
+        }
+      ],
+      "shape": [
+        6416,
+        4096
+      ],
+      "stride": [
+        4096,
+        1
+      ],
+      "transform": "Raw BF16 row concatenation; no quantization, dequantization, scale, transpose or repack"
+    },
+    {
+      "fused_weight_sha256": "6e90ed92e25330d56907a13d71339f5ad1147bc8f56a2d42db7b87433925bc26",
+      "rank": 1,
+      "segments": [
+        {
+          "checkpoint_data_offsets": [
+            194899760,
+            262008624
+          ],
+          "checkpoint_first_row": 2048,
+          "dtype": "BF16",
+          "fused_first_row": 0,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "q",
+          "shard_sha256": "37003f1549637b9abfae84971c88bf4c12da9acfbcf2d9b0e19af87306a87140",
+          "tensor": "model.language_model.layers.0.self_attn.q_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            60616240,
+            127725104
+          ],
+          "checkpoint_first_row": 2048,
+          "dtype": "BF16",
+          "fused_first_row": 2048,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "k",
+          "shard_sha256": "ca8d6ce7e159da6acc3401ca05a5fc412551f7c3ecae9c204018ce9f6432c8da",
+          "tensor": "model.language_model.layers.0.self_attn.k_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            262074160,
+            329183024
+          ],
+          "checkpoint_first_row": 2048,
+          "dtype": "BF16",
+          "fused_first_row": 4096,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "v",
+          "shard_sha256": "36f0f93c0c5d2abe39be9d7e1476c82e35e7307117908d252cf1743ee1d2a737",
+          "tensor": "model.language_model.layers.0.self_attn.v_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            53734960,
+            54259248
+          ],
+          "checkpoint_first_row": 16,
+          "dtype": "BF16",
+          "fused_first_row": 6144,
+          "global_shape": [
+            64,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 16,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "b",
+          "shard_sha256": "66bf83fbe2eff27e6e227b27f811ed519b9dd14a77f9df7d8ba38db3d749a252",
+          "tensor": "model.language_model.layers.0.self_attn.b_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            54259248,
+            55307824
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 6160,
+          "global_shape": [
+            128,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 128,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "f_a",
+          "shard_sha256": "c6e74274834dbee17fab44cd6e860bad62ea5cd6234d25f1a7dad09bfe30c52c",
+          "tensor": "model.language_model.layers.0.self_attn.f_a_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            57404976,
+            58453552
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 6288,
+          "global_shape": [
+            128,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 128,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "g_a",
+          "shard_sha256": "3ff5bafd3dfdc893becb3fd07a111582e62cc49e6b317e496b90cdfc4cfe5128",
+          "tensor": "model.language_model.layers.0.self_attn.g_a_proj.weight"
+        }
+      ],
+      "shape": [
+        6416,
+        4096
+      ],
+      "stride": [
+        4096,
+        1
+      ],
+      "transform": "Raw BF16 row concatenation; no quantization, dequantization, scale, transpose or repack"
+    },
+    {
+      "fused_weight_sha256": "f9b43ab9e6918621e4a476ec87517f80ea3304adc4dd2f32ee8e8941a441c00b",
+      "rank": 2,
+      "segments": [
+        {
+          "checkpoint_data_offsets": [
+            194899760,
+            262008624
+          ],
+          "checkpoint_first_row": 4096,
+          "dtype": "BF16",
+          "fused_first_row": 0,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "q",
+          "shard_sha256": "1d3f755186c8b2b04870ef30c9d061dddccfd428adc1aea38ca6a53a5eff383c",
+          "tensor": "model.language_model.layers.0.self_attn.q_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            60616240,
+            127725104
+          ],
+          "checkpoint_first_row": 4096,
+          "dtype": "BF16",
+          "fused_first_row": 2048,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "k",
+          "shard_sha256": "1d8ef07b31cbcc2e697e4dd3a798e72894dcdbc02252eb256b204a52e0d34c88",
+          "tensor": "model.language_model.layers.0.self_attn.k_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            262074160,
+            329183024
+          ],
+          "checkpoint_first_row": 4096,
+          "dtype": "BF16",
+          "fused_first_row": 4096,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "v",
+          "shard_sha256": "35e4ffed8f82388ec8b5549b89d1ba281c15f3d3b5d35c869fd935e2206bb9ea",
+          "tensor": "model.language_model.layers.0.self_attn.v_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            53734960,
+            54259248
+          ],
+          "checkpoint_first_row": 32,
+          "dtype": "BF16",
+          "fused_first_row": 6144,
+          "global_shape": [
+            64,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 16,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "b",
+          "shard_sha256": "3645364cd78395ad51e873a67b2466831202c6aebc622aaff9ea4ca0ce16bccf",
+          "tensor": "model.language_model.layers.0.self_attn.b_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            54259248,
+            55307824
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 6160,
+          "global_shape": [
+            128,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 128,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "f_a",
+          "shard_sha256": "c6e74274834dbee17fab44cd6e860bad62ea5cd6234d25f1a7dad09bfe30c52c",
+          "tensor": "model.language_model.layers.0.self_attn.f_a_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            57404976,
+            58453552
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 6288,
+          "global_shape": [
+            128,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 128,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "g_a",
+          "shard_sha256": "3ff5bafd3dfdc893becb3fd07a111582e62cc49e6b317e496b90cdfc4cfe5128",
+          "tensor": "model.language_model.layers.0.self_attn.g_a_proj.weight"
+        }
+      ],
+      "shape": [
+        6416,
+        4096
+      ],
+      "stride": [
+        4096,
+        1
+      ],
+      "transform": "Raw BF16 row concatenation; no quantization, dequantization, scale, transpose or repack"
+    },
+    {
+      "fused_weight_sha256": "501a1fc3b22d8b1ecffac8cc6f4211cf8bdbd326eb2313b85259586274691f44",
+      "rank": 3,
+      "segments": [
+        {
+          "checkpoint_data_offsets": [
+            194899760,
+            262008624
+          ],
+          "checkpoint_first_row": 6144,
+          "dtype": "BF16",
+          "fused_first_row": 0,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "q",
+          "shard_sha256": "cc1a58f2399c773a00ba0717595debbfd49cddf5438ff46152bfab97eceb0376",
+          "tensor": "model.language_model.layers.0.self_attn.q_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            60616240,
+            127725104
+          ],
+          "checkpoint_first_row": 6144,
+          "dtype": "BF16",
+          "fused_first_row": 2048,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "k",
+          "shard_sha256": "c0030db1b077cde92a6deee223d5d9c566508fff8091b1ab2c1d9b6d9fd82ae7",
+          "tensor": "model.language_model.layers.0.self_attn.k_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            262074160,
+            329183024
+          ],
+          "checkpoint_first_row": 6144,
+          "dtype": "BF16",
+          "fused_first_row": 4096,
+          "global_shape": [
+            8192,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 2048,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "v",
+          "shard_sha256": "fc92c4546d8695d89b4b9636a4b9df2c06e1f876851ade87e68b60242719c0be",
+          "tensor": "model.language_model.layers.0.self_attn.v_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            53734960,
+            54259248
+          ],
+          "checkpoint_first_row": 48,
+          "dtype": "BF16",
+          "fused_first_row": 6144,
+          "global_shape": [
+            64,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 16,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "b",
+          "shard_sha256": "dbe293c89c9da57b3c24ef68983efdea556047e40b1dc5423ef346013982251c",
+          "tensor": "model.language_model.layers.0.self_attn.b_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            54259248,
+            55307824
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 6160,
+          "global_shape": [
+            128,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 128,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "f_a",
+          "shard_sha256": "c6e74274834dbee17fab44cd6e860bad62ea5cd6234d25f1a7dad09bfe30c52c",
+          "tensor": "model.language_model.layers.0.self_attn.f_a_proj.weight"
+        },
+        {
+          "checkpoint_data_offsets": [
+            57404976,
+            58453552
+          ],
+          "checkpoint_first_row": 0,
+          "dtype": "BF16",
+          "fused_first_row": 6288,
+          "global_shape": [
+            128,
+            4096
+          ],
+          "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+          "local_rows": 128,
+          "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+          "segment": "g_a",
+          "shard_sha256": "3ff5bafd3dfdc893becb3fd07a111582e62cc49e6b317e496b90cdfc4cfe5128",
+          "tensor": "model.language_model.layers.0.self_attn.g_a_proj.weight"
+        }
+      ],
+      "shape": [
+        6416,
+        4096
+      ],
+      "stride": [
+        4096,
+        1
+      ],
+      "transform": "Raw BF16 row concatenation; no quantization, dequantization, scale, transpose or repack"
+    }
+  ],
+  "component_sha256": "ad0d8e78fac1fd92c472334a58eec8821c5f4fc9d483de9085c5e5841a2f1da8",
+  "fixture_seconds": 600,
+  "guardian_seconds": 630,
+  "input_sha256": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+  "meaningful_CPU_groups": 6,
+  "memory_each_Torch_allocated_and_reserved_exclusive": 1073741824,
+  "model_loaded_weights_and_BLAS": "UNOBSERVED",
+  "orders": [
+    [
+      "default_bf16",
+      "strict_bf16",
+      "fp32_cast_bf16"
+    ],
+    [
+      "fp32_cast_bf16",
+      "strict_bf16",
+      "default_bf16"
+    ]
+  ],
+  "original_temporal_GEMM_inputs": "NOT_RECONSTRUCTED",
+  "parent_SSH_seconds": 660,
+  "raw_snapshot_bytes": 1316352,
+  "raw_snapshots": 72,
+  "schema": "GLM53_BF16_PROJECTION_REDUCTION_CONTROL_V1",
+  "source_device_tensor_peak_payload_bytes": 222265344,
+  "source_inventory": {
+    "README.md": "1fa7c60bd6378e26dcff5d25fb8b6c64dae163929d913ad45bd00f8bb8c75ed4",
+    "base-projection.py": "3fcf1e418a213d3b5f4aef94f446cb5a9eb0a0626698c6c3c348a38ffbe9cff5",
+    "channel-references.json": "2fe897649c38ce1994e27a0fc51eacc20b46b0e25cf3cc6b5cb42da5a7f89d4e",
+    "component.py": "ad0d8e78fac1fd92c472334a58eec8821c5f4fc9d483de9085c5e5841a2f1da8",
+    "data/input-row-bf16.bin": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+    "prepare-reference.py": "0070d097782b336d4caa95392a4efce170d2b225dbef31427bb6d7d658689b7c",
+    "provenance.json": "e6083db95576900071294c8de4f04baabc2271f478fb7c6793b0afb9a3a36b8e",
+    "test-control.py": "41edf207ba217c79c7c15a1b39af70911ad1f8f0a777d73817d5ab8c960064a5"
+  },
+  "status": "SOURCE_CPU_ONLY_NATIVE_UNBOUND",
+  "tests_sha256": "41edf207ba217c79c7c15a1b39af70911ad1f8f0a777d73817d5ab8c960064a5",
+  "timing_or_quality_qualified": false,
+  "unmeasured_memory": "BLAS allocations outside the Torch allocator remain unmeasured"
+}

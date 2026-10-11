@@ -1,0 +1,258 @@
+{
+  "GPU_native_network_or_lease_execution": false,
+  "all_four_rank_input_rows_verified_bitexact": true,
+  "captured_ranks": {
+    "strix-1": {
+      "binary_sha256": "8c90df5e05b4ba832218a536c78edfa4f29110dd1dbaa5aa94a134de86fa73a2",
+      "case": "partial-fresh-a",
+      "checkpoint_rows": [
+        {
+          "checkpoint_global_row": 7409,
+          "checkpoint_row_sha256": "2fab4dc1a8dffed5cee272c1af4a041b77424d1c83b15e6568ee5bcffbb4ee17",
+          "checkpoint_segment": "q",
+          "local_QKV_channel": 1265
+        },
+        {
+          "checkpoint_global_row": 7235,
+          "checkpoint_row_sha256": "f1ba68713145754139a8ea628fa6a30ad796aaf4acf6addffca63a3dfb9bb758",
+          "checkpoint_segment": "k",
+          "local_QKV_channel": 3139
+        },
+        {
+          "checkpoint_global_row": 7929,
+          "checkpoint_row_sha256": "81d11f7c1c89a2f807a7397c9a0f7f2943701f469d42a5d10b09b04b7f9d19d4",
+          "checkpoint_segment": "k",
+          "local_QKV_channel": 3833
+        },
+        {
+          "checkpoint_global_row": 6684,
+          "checkpoint_row_sha256": "60990fff397449a48350f6843c87efc2a32d03f703b8bf2e874e944c1ef4ca96",
+          "checkpoint_segment": "v",
+          "local_QKV_channel": 4636
+        }
+      ],
+      "dtype": "torch.bfloat16",
+      "extend": 1024,
+      "field": "hidden",
+      "field_bytes": 8192,
+      "field_packet_offset": 0,
+      "field_sha256": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+      "kind": "attn_input",
+      "layer": 0,
+      "packet_bytes": 41040,
+      "packet_offset": 8233,
+      "packet_sha256": "97519823a5e0139145ec3426a6b40361c198f5baf1a15f7d742db4f0fb6dbcfe",
+      "physical_row": 1023,
+      "physical_tokens": 1024,
+      "position": 1023,
+      "prefix": 0,
+      "rank": 3,
+      "records_sha256": "5f7fc11109aa32b4a24e4a1ed681d89900f3435c0bbf118c097ceae565c348a9",
+      "selected_shape": [
+        1,
+        4096
+      ]
+    },
+    "strix-2": {
+      "binary_sha256": "4751a319738a0e7e44577439d4786824559295b4cc649b87a6ac9c3d4af521c7",
+      "case": "partial-fresh-a",
+      "checkpoint_rows": [
+        {
+          "checkpoint_global_row": 4949,
+          "checkpoint_row_sha256": "2581e914ff9b07ccf482cfac638ff9f8d4166b5b4bc4f283f42a962ea0cfa53a",
+          "checkpoint_segment": "q",
+          "local_QKV_channel": 853
+        },
+        {
+          "checkpoint_global_row": 5899,
+          "checkpoint_row_sha256": "30452b906b6685833aab676620a017bbc36c128dfb6fb89c555111897a6cd84f",
+          "checkpoint_segment": "k",
+          "local_QKV_channel": 3851
+        },
+        {
+          "checkpoint_global_row": 4852,
+          "checkpoint_row_sha256": "9cce20ffbf4a2d67d5dbfa3cb4926be0ad1560b4acddd2ed3da2dfda42f24b48",
+          "checkpoint_segment": "v",
+          "local_QKV_channel": 4852
+        },
+        {
+          "checkpoint_global_row": 5401,
+          "checkpoint_row_sha256": "9760205641ab74be4c523f731eb0dc6778b605b940c2b055877646713b0798b5",
+          "checkpoint_segment": "v",
+          "local_QKV_channel": 5401
+        },
+        {
+          "checkpoint_global_row": 5464,
+          "checkpoint_row_sha256": "c77af3b430f3b1ecb2424c39e123a33c38ccb807d4ae448f18fc6ff82a529a8d",
+          "checkpoint_segment": "v",
+          "local_QKV_channel": 5464
+        }
+      ],
+      "dtype": "torch.bfloat16",
+      "extend": 1024,
+      "field": "hidden",
+      "field_bytes": 8192,
+      "field_packet_offset": 0,
+      "field_sha256": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+      "kind": "attn_input",
+      "layer": 0,
+      "packet_bytes": 41040,
+      "packet_offset": 8233,
+      "packet_sha256": "97519823a5e0139145ec3426a6b40361c198f5baf1a15f7d742db4f0fb6dbcfe",
+      "physical_row": 1023,
+      "physical_tokens": 1024,
+      "position": 1023,
+      "prefix": 0,
+      "rank": 2,
+      "records_sha256": "628271e05d6992c9e5bd57de928a5e9b9a79f6d8f5a8bf7e3e4d32280ce42cc9",
+      "selected_shape": [
+        1,
+        4096
+      ]
+    },
+    "strix-3": {
+      "binary_sha256": "e2b873eca3ff1986d454dda7ad712e993c0ef649dcedf93593e9449a5062c1b5",
+      "case": "partial-fresh-a",
+      "checkpoint_rows": [
+        {
+          "checkpoint_global_row": 628,
+          "checkpoint_row_sha256": "6deb1695c2ac2f27c29a2bd117e8304770261ef2e6156468b90f88cca6422031",
+          "checkpoint_segment": "q",
+          "local_QKV_channel": 628
+        },
+        {
+          "checkpoint_global_row": 879,
+          "checkpoint_row_sha256": "28a41125b846924756d906c8ec5d20542f2b2994b96f2a5bb0a08f5f57d97861",
+          "checkpoint_segment": "q",
+          "local_QKV_channel": 879
+        },
+        {
+          "checkpoint_global_row": 1420,
+          "checkpoint_row_sha256": "292f4aa1aae5ae212db305158bdb46036b0638265590beca20d6be76dc091c40",
+          "checkpoint_segment": "k",
+          "local_QKV_channel": 3468
+        }
+      ],
+      "dtype": "torch.bfloat16",
+      "extend": 1024,
+      "field": "hidden",
+      "field_bytes": 8192,
+      "field_packet_offset": 0,
+      "field_sha256": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+      "kind": "attn_input",
+      "layer": 0,
+      "packet_bytes": 41040,
+      "packet_offset": 8233,
+      "packet_sha256": "97519823a5e0139145ec3426a6b40361c198f5baf1a15f7d742db4f0fb6dbcfe",
+      "physical_row": 1023,
+      "physical_tokens": 1024,
+      "position": 1023,
+      "prefix": 0,
+      "rank": 0,
+      "records_sha256": "4c20543d6140c934e5d3fb16b15cab5a8c37388c998670e0d079bcd0a535aaab",
+      "selected_shape": [
+        1,
+        4096
+      ]
+    },
+    "strix-4": {
+      "binary_sha256": "02f7c45dc1a737f20c6f4aca6c2caf791683bbed4c22d4349c71186fa1b63a5f",
+      "case": "partial-fresh-a",
+      "checkpoint_rows": [
+        {
+          "checkpoint_global_row": 2631,
+          "checkpoint_row_sha256": "a01f63d1ca6a9ff9a227f9df5aae07a58ee78b51047454f16770e51955e16428",
+          "checkpoint_segment": "q",
+          "local_QKV_channel": 583
+        },
+        {
+          "checkpoint_global_row": 2679,
+          "checkpoint_row_sha256": "7cfd33543330446d02ced9b836797c6c1930b54d1741bbb6c60b4f71ccf0aa7b",
+          "checkpoint_segment": "q",
+          "local_QKV_channel": 631
+        },
+        {
+          "checkpoint_global_row": 2947,
+          "checkpoint_row_sha256": "ac6313dda0e1c60edb4a952383cb3e43b4ceb4d696e59ef1fcf75e3932a3620b",
+          "checkpoint_segment": "q",
+          "local_QKV_channel": 899
+        },
+        {
+          "checkpoint_global_row": 3076,
+          "checkpoint_row_sha256": "a9bef7606d75a4fbb31906dda22e3f514eb7ad09a783275ebde2ec4dd1ff8812",
+          "checkpoint_segment": "q",
+          "local_QKV_channel": 1028
+        },
+        {
+          "checkpoint_global_row": 3691,
+          "checkpoint_row_sha256": "b4926374c60c109796f2732fce17714363a5271ccb305875eb1f4526c2617118",
+          "checkpoint_segment": "k",
+          "local_QKV_channel": 3691
+        },
+        {
+          "checkpoint_global_row": 2401,
+          "checkpoint_row_sha256": "a54322fdf7c93c6abc4c4ab47176e5790a84db47cd65ba2b7782407b37fdd297",
+          "checkpoint_segment": "v",
+          "local_QKV_channel": 4449
+        },
+        {
+          "checkpoint_global_row": 3367,
+          "checkpoint_row_sha256": "a14763c04321d070e6aa3e8fbcf6a0fe4bd61cd4b0be6c21f7899066e3d47e71",
+          "checkpoint_segment": "v",
+          "local_QKV_channel": 5415
+        },
+        {
+          "checkpoint_global_row": 3507,
+          "checkpoint_row_sha256": "d20ef786834764bd16a45361dae0bd5406b570f78d8df11b1cf77108c2aba59a",
+          "checkpoint_segment": "v",
+          "local_QKV_channel": 5555
+        },
+        {
+          "checkpoint_global_row": 3914,
+          "checkpoint_row_sha256": "de834eed284726b2515ad0b9c924945f29ed1f10846fb7eb51445a52afc58d89",
+          "checkpoint_segment": "v",
+          "local_QKV_channel": 5962
+        }
+      ],
+      "dtype": "torch.bfloat16",
+      "extend": 1024,
+      "field": "hidden",
+      "field_bytes": 8192,
+      "field_packet_offset": 0,
+      "field_sha256": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+      "kind": "attn_input",
+      "layer": 0,
+      "packet_bytes": 41040,
+      "packet_offset": 8233,
+      "packet_sha256": "97519823a5e0139145ec3426a6b40361c198f5baf1a15f7d742db4f0fb6dbcfe",
+      "physical_row": 1023,
+      "physical_tokens": 1024,
+      "position": 1023,
+      "prefix": 0,
+      "rank": 1,
+      "records_sha256": "2bfc42033718f3ea36a967347683641b6d7124a6bb2e2e5ed5859eefad63faee",
+      "selected_shape": [
+        1,
+        4096
+      ]
+    }
+  },
+  "full_binary_hash_validation": "Prior completed pinned receipt; current small extraction rechecks records and selected packet/field bytes",
+  "input_bytes": 8192,
+  "input_file": "data/input-row-bf16.bin",
+  "input_sha256": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+  "root_complete_capture_receipt": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-layer-input-capture-actual-v4.json",
+    "sha256": "fbb2b93773555b5a2ddf094e0f2e384fc323757b91c2209feafc36a8d9883fe9"
+  },
+  "saved_audit": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-vk/lib/bench/results/glm53-layer-capture-projection-saved-v4.json",
+    "sha256": "70e4860d79860eedc33e8314d3b79d0e93761e9f4955aeac7f56d10de06f0473"
+  },
+  "saved_reader": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-layer-input-capture-read-v4.py",
+    "sha256": "70271563b44dfe2f06ae9d518cdc2ac757df3979a383ce1a3ced4760d7e4c16d"
+  },
+  "schema": "GLM53_BF16_PROJECTION_PLACEMENT_INPUT_PROVENANCE_V1",
+  "source_capture_run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4"
+}

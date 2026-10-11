@@ -1,0 +1,1336 @@
+{
+  "GPU_or_network_action": false,
+  "actual_model_weights_and_BLAS_solution": "UNOBSERVED",
+  "arithmetic": "Exact sum of dyadic BF16 products as rational integers, then nearest-even BF16; no GPU reduction emulation.",
+  "comparison_source": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-vk/lib/bench/experiments/bf16-projection-placement-binding-v1/compare-rows.py",
+    "sha256": "2889f851bc1e6b81b501ba790f9f841966f04722a201754035ec463a7ff00415"
+  },
+  "component_sha256": "ad0d8e78fac1fd92c472334a58eec8821c5f4fc9d483de9085c5e5841a2f1da8",
+  "evidence_sha256": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-layer-input-capture-read-v4.py": "70271563b44dfe2f06ae9d518cdc2ac757df3979a383ce1a3ced4760d7e4c16d",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-layer-input-capture-actual-v4.json": "fbb2b93773555b5a2ddf094e0f2e384fc323757b91c2209feafc36a8d9883fe9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/bf16-projection-placement-root-terminal-packet-v1.json": "36014e09a4580ec7b66a951bdf7c16baf314f0adff4c1db77aa3742620068a9c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1-supervisor/owned/layout-runtime-copy-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1-supervisor/owned/layout-runtime-copy-owner.json": "748f42f030d3934b09b4b15a140cd26221877f563fb981e5318ae63647e00e21",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1-supervisor/owned/projection-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1-supervisor/owned/projection-owner.json": "b31a9398e7229ffdf99598be3ea42a3231e68af2604b3901cc97ab298ac1cda4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1-supervisor/result.json": "88302ab8dc92c452c88e9ccc0fb60ad1a4078bea4364b5835fbb178095cbfe70",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1/after-chat.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1/after.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1/before.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1/idle-after-chat.json": "1e24c8c2b1d39dca50816648e970cf6fca4e997942f220db3f85d64b1440994b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1/parent-result.json": "0fb3cef46e201a588dfd70b55714234a743c8dd2de955b7abcf2f75ea153120e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1/production-chat.json": "b2c4eaa9bfcc9c9c3d33c27e25e85756d32887c24e35a0d73afa61f7ec830a50",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-bf16-projection-placement-v1/remote-result.json": "084263e988387d4cc9cfb3cae508adb4e54a0192fe6118afb798d3e56083093b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/capture-plan.json": "879793772dc8bc6230662903e02aa219967849ee82e1a1c339a4553456a3a1fb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-1/fetch.json": "6fba59f7dcb76a1306902b01850bbeebe9a6504aac3c7687eb93677b7c1152e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-1/samples.bin": "8c90df5e05b4ba832218a536c78edfa4f29110dd1dbaa5aa94a134de86fa73a2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-1/samples.jsonl": "5f7fc11109aa32b4a24e4a1ed681d89900f3435c0bbf118c097ceae565c348a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-2/fetch.json": "0e4faf52d0fa9e04e398f01961f3f8cdb9e1265161c5a435d4869ae42cff997d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-2/samples.bin": "4751a319738a0e7e44577439d4786824559295b4cc649b87a6ac9c3d4af521c7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-2/samples.jsonl": "628271e05d6992c9e5bd57de928a5e9b9a79f6d8f5a8bf7e3e4d32280ce42cc9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-3/fetch.json": "68806dd4620a06d0152ca5ee847ff3c34ace10718263349852160a7c8de5df4d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-3/samples.bin": "e2b873eca3ff1986d454dda7ad712e993c0ef649dcedf93593e9449a5062c1b5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-3/samples.jsonl": "4c20543d6140c934e5d3fb16b15cab5a8c37388c998670e0d079bcd0a535aaab",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-4/fetch.json": "64695cceb74bd3c6f0d45fc030951251c404f042f1db29d9425b8ffc0b88a2f3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-4/samples.bin": "02f7c45dc1a737f20c6f4aca6c2caf791683bbed4c22d4349c71186fa1b63a5f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-v4/captures/strix-4/samples.jsonl": "2bfc42033718f3ea36a967347683641b6d7124a6bb2e2e5ed5859eefad63faee"
+  },
+  "generator_sha256": "0070d097782b336d4caa95392a4efce170d2b225dbef31427bb6d7d658689b7c",
+  "input_sha256": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+  "performance_or_quality": "UNASSESSED",
+  "planned_raw_snapshot_bytes": 1316352,
+  "previous_native_changed_channel_exact_round_matches": {
+    "M1024_row1023": 4,
+    "M1024_row447": 13,
+    "M448_row447": 13,
+    "changed_channels": 21
+  },
+  "previous_native_row_association": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-vk/lib/bench/results/glm53-bf16-projection-capture-comparison-v1.json",
+    "sha256": "cb2ad1ac6932c2770b03cfcf35048c5875813f0b4ef99f241b780c10b61a7b7a"
+  },
+  "ranks": [
+    {
+      "channels": [
+        {
+          "channel": 0,
+          "checkpoint_weight_row_sha256": "902dba6bc394b2717184379ff1fd7458cc41e0abb204d4e0a88cd1380b5b41e5",
+          "cold_matches_exact_round": true,
+          "cold_word": 48787,
+          "exact_denominator": 2199023255552,
+          "exact_dot_float64": -0.28667392176021167,
+          "exact_dyadic_round_BF16_word": 48787,
+          "exact_numerator": -630402620711,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48787
+        },
+        {
+          "channel": 628,
+          "checkpoint_weight_row_sha256": "6deb1695c2ac2f27c29a2bd117e8304770261ef2e6156468b90f88cca6422031",
+          "cold_matches_exact_round": true,
+          "cold_word": 46998,
+          "exact_denominator": 4398046511104,
+          "exact_dot_float64": -1.7881877511172206e-05,
+          "exact_dyadic_round_BF16_word": 46998,
+          "exact_numerator": -78645329,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": false,
+          "seed_word": 46997
+        },
+        {
+          "channel": 879,
+          "checkpoint_weight_row_sha256": "28a41125b846924756d906c8ec5d20542f2b2994b96f2a5bb0a08f5f57d97861",
+          "cold_matches_exact_round": false,
+          "cold_word": 14937,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": 0.0008297284302898333,
+          "exact_dyadic_round_BF16_word": 14938,
+          "exact_numerator": 912296057,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 14938
+        },
+        {
+          "channel": 1024,
+          "checkpoint_weight_row_sha256": "ab34520d14a231c0dc62713ad17c61236b7fd24e5c41bf76edf1a5401be5a28a",
+          "cold_matches_exact_round": true,
+          "cold_word": 15653,
+          "exact_denominator": 549755813888,
+          "exact_dot_float64": 0.04020500898150203,
+          "exact_dyadic_round_BF16_word": 15653,
+          "exact_numerator": 22102937435,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15653
+        },
+        {
+          "channel": 2047,
+          "checkpoint_weight_row_sha256": "4956d387758705f1cda48445f8f32827d223745f4ec4fdae73f8366fff7c3368",
+          "cold_matches_exact_round": true,
+          "cold_word": 16103,
+          "exact_denominator": 17592186044416,
+          "exact_dot_float64": 0.45165807289669146,
+          "exact_dyadic_round_BF16_word": 16103,
+          "exact_numerator": 7945652846861,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 16103
+        },
+        {
+          "channel": 2048,
+          "checkpoint_weight_row_sha256": "8ecc4898f679ab6161e9b08bb229d146b418f1e0e2efdfd0ea1bd98212b0a5eb",
+          "cold_matches_exact_round": true,
+          "cold_word": 15957,
+          "exact_denominator": 8796093022208,
+          "exact_dot_float64": 0.20752044147036486,
+          "exact_dyadic_round_BF16_word": 15957,
+          "exact_numerator": 1825369107183,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15957
+        },
+        {
+          "channel": 3072,
+          "checkpoint_weight_row_sha256": "21cc4c024d3815f463b7f7ab8cbecf7768b7c51a4c6269fc0da33ad1efdf9f5e",
+          "cold_matches_exact_round": true,
+          "cold_word": 48851,
+          "exact_denominator": 549755813888,
+          "exact_dot_float64": -0.412650244355973,
+          "exact_dyadic_round_BF16_word": 48851,
+          "exact_numerator": -226856870937,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48851
+        },
+        {
+          "channel": 3468,
+          "checkpoint_weight_row_sha256": "292f4aa1aae5ae212db305158bdb46036b0638265590beca20d6be76dc091c40",
+          "cold_matches_exact_round": true,
+          "cold_word": 14610,
+          "exact_denominator": 34359738368,
+          "exact_dot_float64": 0.00013945813407190144,
+          "exact_dyadic_round_BF16_word": 14610,
+          "exact_numerator": 4791745,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": false,
+          "seed_word": 14611
+        },
+        {
+          "channel": 4095,
+          "checkpoint_weight_row_sha256": "46508c0e3d7c13b4781b53b3ac558147a00318a00fcf686d7ce9cadb810d4e6e",
+          "cold_matches_exact_round": true,
+          "cold_word": 16059,
+          "exact_denominator": 274877906944,
+          "exact_dot_float64": 0.3659170107312093,
+          "exact_dyadic_round_BF16_word": 16059,
+          "exact_numerator": 100582502025,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 16059
+        },
+        {
+          "channel": 4096,
+          "checkpoint_weight_row_sha256": "058dda9c00de398b1f97f59fb4ccf13d94a8f16996f1bc4dd36e61671b93b472",
+          "cold_matches_exact_round": true,
+          "cold_word": 15741,
+          "exact_denominator": 8589934592,
+          "exact_dot_float64": 0.06173290603328496,
+          "exact_dyadic_round_BF16_word": 15741,
+          "exact_numerator": 530281625,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15741
+        },
+        {
+          "channel": 5120,
+          "checkpoint_weight_row_sha256": "a1be5c9026e0fe3e6eade22bcefadf6cf473c31ff7245c0617959e766b1a0f68",
+          "cold_matches_exact_round": true,
+          "cold_word": 48415,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": -0.03871637102110981,
+          "exact_dyadic_round_BF16_word": 48415,
+          "exact_numerator": -42569100123,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48415
+        },
+        {
+          "channel": 6143,
+          "checkpoint_weight_row_sha256": "b0584ecb25094bd706819be773dc4d6795dbe7026fb39e02724e88c473dac3ce",
+          "cold_matches_exact_round": true,
+          "cold_word": 48778,
+          "exact_denominator": 137438953472,
+          "exact_dot_float64": -0.2701709006287274,
+          "exact_dyadic_round_BF16_word": 48778,
+          "exact_numerator": -37132005841,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48778
+        }
+      ],
+      "rank": 0,
+      "weight_receipt": {
+        "fused_weight_sha256": "b4643fc6d73d1d6270cf50c778326a55e07fb769803513cd887e3cc6ccdacbe0",
+        "rank": 0,
+        "segments": [
+          {
+            "checkpoint_data_offsets": [
+              194899760,
+              262008624
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 0,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "q",
+            "shard_sha256": "a33754431e8dfbf4965b34dcd0aebc21dedd402691e0480cc0a3dc3d127869ca",
+            "tensor": "model.language_model.layers.0.self_attn.q_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              60616240,
+              127725104
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 2048,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "k",
+            "shard_sha256": "1883af467396dd1aae2ca1ce194c972a19d6f955e48f970ae229ca872a44b2e8",
+            "tensor": "model.language_model.layers.0.self_attn.k_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              262074160,
+              329183024
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 4096,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "v",
+            "shard_sha256": "ad2841af2d3a94849c3f6667acddd83f85eae4f45ed9bb46b3b20b8453d28a1e",
+            "tensor": "model.language_model.layers.0.self_attn.v_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              53734960,
+              54259248
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 6144,
+            "global_shape": [
+              64,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 16,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "b",
+            "shard_sha256": "db4737d0a9c3c7677bf9b2c05fa0db4703de9150aff3b04c3ea7b27b5b22360c",
+            "tensor": "model.language_model.layers.0.self_attn.b_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              54259248,
+              55307824
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 6160,
+            "global_shape": [
+              128,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 128,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "f_a",
+            "shard_sha256": "c6e74274834dbee17fab44cd6e860bad62ea5cd6234d25f1a7dad09bfe30c52c",
+            "tensor": "model.language_model.layers.0.self_attn.f_a_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              57404976,
+              58453552
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 6288,
+            "global_shape": [
+              128,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 128,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "g_a",
+            "shard_sha256": "3ff5bafd3dfdc893becb3fd07a111582e62cc49e6b317e496b90cdfc4cfe5128",
+            "tensor": "model.language_model.layers.0.self_attn.g_a_proj.weight"
+          }
+        ],
+        "shape": [
+          6416,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "transform": "Raw BF16 row concatenation; no quantization, dequantization, scale, transpose or repack"
+      }
+    },
+    {
+      "channels": [
+        {
+          "channel": 0,
+          "checkpoint_weight_row_sha256": "b74a550c924b23509558459966269897a161f44a825aab82b45cc4e174c18f9e",
+          "cold_matches_exact_round": true,
+          "cold_word": 48622,
+          "exact_denominator": 137438953472,
+          "exact_dot_float64": -0.11603789081709692,
+          "exact_dyadic_round_BF16_word": 48622,
+          "exact_numerator": -15948126277,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48622
+        },
+        {
+          "channel": 583,
+          "checkpoint_weight_row_sha256": "a01f63d1ca6a9ff9a227f9df5aae07a58ee78b51047454f16770e51955e16428",
+          "cold_matches_exact_round": false,
+          "cold_word": 14583,
+          "exact_denominator": 549755813888,
+          "exact_dot_float64": 0.00011720277143467683,
+          "exact_dyadic_round_BF16_word": 14582,
+          "exact_numerator": 64432905,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 14582
+        },
+        {
+          "channel": 631,
+          "checkpoint_weight_row_sha256": "7cfd33543330446d02ced9b836797c6c1930b54d1741bbb6c60b4f71ccf0aa7b",
+          "cold_matches_exact_round": false,
+          "cold_word": 47745,
+          "exact_denominator": 2199023255552,
+          "exact_dot_float64": -0.000988350633178925,
+          "exact_dyadic_round_BF16_word": 47746,
+          "exact_numerator": -2173406027,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 47746
+        },
+        {
+          "channel": 899,
+          "checkpoint_weight_row_sha256": "ac6313dda0e1c60edb4a952383cb3e43b4ceb4d696e59ef1fcf75e3932a3620b",
+          "cold_matches_exact_round": false,
+          "cold_word": 15675,
+          "exact_denominator": 8796093022208,
+          "exact_dot_float64": 0.045776813289080565,
+          "exact_dyadic_round_BF16_word": 15676,
+          "exact_numerator": 402657107951,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 15676
+        },
+        {
+          "channel": 1024,
+          "checkpoint_weight_row_sha256": "32e7aac82c12ba75c4c4847572ae71ed1f973a203ccff955d20c7ca25e2132e2",
+          "cold_matches_exact_round": true,
+          "cold_word": 48538,
+          "exact_denominator": 8796093022208,
+          "exact_dot_float64": -0.07509592756412076,
+          "exact_dyadic_round_BF16_word": 48538,
+          "exact_numerator": -660550764443,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48538
+        },
+        {
+          "channel": 1028,
+          "checkpoint_weight_row_sha256": "a9bef7606d75a4fbb31906dda22e3f514eb7ad09a783275ebde2ec4dd1ff8812",
+          "cold_matches_exact_round": true,
+          "cold_word": 48012,
+          "exact_denominator": 549755813888,
+          "exact_dot_float64": -0.004257227197740576,
+          "exact_dyadic_round_BF16_word": 48012,
+          "exact_numerator": -2340435403,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": false,
+          "seed_word": 48011
+        },
+        {
+          "channel": 2047,
+          "checkpoint_weight_row_sha256": "91dea84ae89f6710d90f691477450de7d7137f41c858cdd99ec4102842ce3167",
+          "cold_matches_exact_round": true,
+          "cold_word": 16094,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": 0.4342482344354721,
+          "exact_dyadic_round_BF16_word": 16094,
+          "exact_numerator": 477460983103,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 16094
+        },
+        {
+          "channel": 2048,
+          "checkpoint_weight_row_sha256": "ca8afdd39c4dfdae108eaedd991899ac5b64155bf841f7a83a9ba4d7d790e300",
+          "cold_matches_exact_round": true,
+          "cold_word": 48807,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": -0.3255920139954469,
+          "exact_dyadic_round_BF16_word": 48807,
+          "exact_numerator": -357992205299,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48807
+        },
+        {
+          "channel": 3072,
+          "checkpoint_weight_row_sha256": "55de9567e678e8642c4e78369b377399205b1a731ba93be3049636f7ed79ad98",
+          "cold_matches_exact_round": true,
+          "cold_word": 15810,
+          "exact_denominator": 8796093022208,
+          "exact_dot_float64": 0.0948239383839109,
+          "exact_dyadic_round_BF16_word": 15810,
+          "exact_numerator": 834080182757,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15810
+        },
+        {
+          "channel": 3691,
+          "checkpoint_weight_row_sha256": "b4926374c60c109796f2732fce17714363a5271ccb305875eb1f4526c2617118",
+          "cold_matches_exact_round": false,
+          "cold_word": 47485,
+          "exact_denominator": 549755813888,
+          "exact_dot_float64": -0.00024178188505175058,
+          "exact_dyadic_round_BF16_word": 47486,
+          "exact_numerator": -132920997,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 47486
+        },
+        {
+          "channel": 4095,
+          "checkpoint_weight_row_sha256": "b878e2ef411dece22ad05548dafbb82be5025e9f49c0e8e88024f1561f24dc9e",
+          "cold_matches_exact_round": true,
+          "cold_word": 48811,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": -0.333395005546663,
+          "exact_dyadic_round_BF16_word": 48811,
+          "exact_numerator": -366571685241,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48811
+        },
+        {
+          "channel": 4096,
+          "checkpoint_weight_row_sha256": "c801aaf91e15cc0c080997f4260ffb1b6805085ab29244f4724bae2b948ab20b",
+          "cold_matches_exact_round": true,
+          "cold_word": 48733,
+          "exact_denominator": 549755813888,
+          "exact_dot_float64": -0.21621233327277878,
+          "exact_dyadic_round_BF16_word": 48733,
+          "exact_numerator": -118863987251,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48733
+        },
+        {
+          "channel": 4449,
+          "checkpoint_weight_row_sha256": "a54322fdf7c93c6abc4c4ab47176e5790a84db47cd65ba2b7782407b37fdd297",
+          "cold_matches_exact_round": false,
+          "cold_word": 16059,
+          "exact_denominator": 2199023255552,
+          "exact_dot_float64": 0.3662123586832422,
+          "exact_dyadic_round_BF16_word": 16060,
+          "exact_numerator": 805309493215,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 16060
+        },
+        {
+          "channel": 5120,
+          "checkpoint_weight_row_sha256": "a8bbdabc21e4a382889bf25143c16a93d97e7a1381435b0d515d5e75a2c1c6b8",
+          "cold_matches_exact_round": true,
+          "cold_word": 48408,
+          "exact_denominator": 4398046511104,
+          "exact_dot_float64": -0.03709583410477535,
+          "exact_dyadic_round_BF16_word": 48408,
+          "exact_numerator": -163149203761,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48408
+        },
+        {
+          "channel": 5415,
+          "checkpoint_weight_row_sha256": "a14763c04321d070e6aa3e8fbcf6a0fe4bd61cd4b0be6c21f7899066e3d47e71",
+          "cold_matches_exact_round": false,
+          "cold_word": 46693,
+          "exact_denominator": 274877906944,
+          "exact_dot_float64": -3.5441589716356248e-06,
+          "exact_dyadic_round_BF16_word": 46702,
+          "exact_numerator": -974211,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": false,
+          "seed_word": 46729
+        },
+        {
+          "channel": 5555,
+          "checkpoint_weight_row_sha256": "d20ef786834764bd16a45361dae0bd5406b570f78d8df11b1cf77108c2aba59a",
+          "cold_matches_exact_round": false,
+          "cold_word": 48257,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": -0.015808297562216467,
+          "exact_dyadic_round_BF16_word": 48258,
+          "exact_numerator": -17381406985,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 48258
+        },
+        {
+          "channel": 5962,
+          "checkpoint_weight_row_sha256": "de834eed284726b2515ad0b9c924945f29ed1f10846fb7eb51445a52afc58d89",
+          "cold_matches_exact_round": false,
+          "cold_word": 46450,
+          "exact_denominator": 137438953472,
+          "exact_dot_float64": -6.389527698047459e-07,
+          "exact_dyadic_round_BF16_word": 46380,
+          "exact_numerator": -87817,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": false,
+          "seed_word": 46401
+        },
+        {
+          "channel": 6143,
+          "checkpoint_weight_row_sha256": "f7f1baf241364a363174e0569726779d66613f15b5593ebab94a4f60407ca770",
+          "cold_matches_exact_round": true,
+          "cold_word": 48325,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": -0.024086997736048943,
+          "exact_dyadic_round_BF16_word": 48325,
+          "exact_numerator": -26483934089,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48325
+        }
+      ],
+      "rank": 1,
+      "weight_receipt": {
+        "fused_weight_sha256": "6e90ed92e25330d56907a13d71339f5ad1147bc8f56a2d42db7b87433925bc26",
+        "rank": 1,
+        "segments": [
+          {
+            "checkpoint_data_offsets": [
+              194899760,
+              262008624
+            ],
+            "checkpoint_first_row": 2048,
+            "dtype": "BF16",
+            "fused_first_row": 0,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "q",
+            "shard_sha256": "37003f1549637b9abfae84971c88bf4c12da9acfbcf2d9b0e19af87306a87140",
+            "tensor": "model.language_model.layers.0.self_attn.q_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              60616240,
+              127725104
+            ],
+            "checkpoint_first_row": 2048,
+            "dtype": "BF16",
+            "fused_first_row": 2048,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "k",
+            "shard_sha256": "ca8d6ce7e159da6acc3401ca05a5fc412551f7c3ecae9c204018ce9f6432c8da",
+            "tensor": "model.language_model.layers.0.self_attn.k_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              262074160,
+              329183024
+            ],
+            "checkpoint_first_row": 2048,
+            "dtype": "BF16",
+            "fused_first_row": 4096,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "v",
+            "shard_sha256": "36f0f93c0c5d2abe39be9d7e1476c82e35e7307117908d252cf1743ee1d2a737",
+            "tensor": "model.language_model.layers.0.self_attn.v_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              53734960,
+              54259248
+            ],
+            "checkpoint_first_row": 16,
+            "dtype": "BF16",
+            "fused_first_row": 6144,
+            "global_shape": [
+              64,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 16,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "b",
+            "shard_sha256": "66bf83fbe2eff27e6e227b27f811ed519b9dd14a77f9df7d8ba38db3d749a252",
+            "tensor": "model.language_model.layers.0.self_attn.b_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              54259248,
+              55307824
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 6160,
+            "global_shape": [
+              128,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 128,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "f_a",
+            "shard_sha256": "c6e74274834dbee17fab44cd6e860bad62ea5cd6234d25f1a7dad09bfe30c52c",
+            "tensor": "model.language_model.layers.0.self_attn.f_a_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              57404976,
+              58453552
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 6288,
+            "global_shape": [
+              128,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 128,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "g_a",
+            "shard_sha256": "3ff5bafd3dfdc893becb3fd07a111582e62cc49e6b317e496b90cdfc4cfe5128",
+            "tensor": "model.language_model.layers.0.self_attn.g_a_proj.weight"
+          }
+        ],
+        "shape": [
+          6416,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "transform": "Raw BF16 row concatenation; no quantization, dequantization, scale, transpose or repack"
+      }
+    },
+    {
+      "channels": [
+        {
+          "channel": 0,
+          "checkpoint_weight_row_sha256": "c21ba191fce72bde04ee2309b45c5aeb5c95cf157603537acb09d7d3ff749dc9",
+          "cold_matches_exact_round": true,
+          "cold_word": 48738,
+          "exact_denominator": 34359738368,
+          "exact_dot_float64": -0.22054702040622942,
+          "exact_dyadic_round_BF16_word": 48738,
+          "exact_numerator": -7577937919,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48738
+        },
+        {
+          "channel": 853,
+          "checkpoint_weight_row_sha256": "2581e914ff9b07ccf482cfac638ff9f8d4166b5b4bc4f283f42a962ea0cfa53a",
+          "cold_matches_exact_round": false,
+          "cold_word": 48926,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": -0.6191426555969883,
+          "exact_dyadic_round_BF16_word": 48927,
+          "exact_numerator": -680754549081,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 48927
+        },
+        {
+          "channel": 1024,
+          "checkpoint_weight_row_sha256": "da2657a02d1dffc3ca7e20a7824cea6398c7a9a2e6ed21ae41e914f45d4412ae",
+          "cold_matches_exact_round": true,
+          "cold_word": 15982,
+          "exact_denominator": 34359738368,
+          "exact_dot_float64": 0.23196504978113808,
+          "exact_dyadic_round_BF16_word": 15982,
+          "exact_numerator": 7970258421,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15982
+        },
+        {
+          "channel": 2047,
+          "checkpoint_weight_row_sha256": "65b4a30b458c593d3de631137e108ebcdeb362ddbdf7c91754c101a58676b018",
+          "cold_matches_exact_round": true,
+          "cold_word": 48717,
+          "exact_denominator": 137438953472,
+          "exact_dot_float64": -0.19995429472328397,
+          "exact_dyadic_round_BF16_word": 48717,
+          "exact_numerator": -27481509009,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48717
+        },
+        {
+          "channel": 2048,
+          "checkpoint_weight_row_sha256": "4a78d2724e568d1d94f2804942dbde7c1ede92bb6a1e4beb5c10a922301834ba",
+          "cold_matches_exact_round": true,
+          "cold_word": 48786,
+          "exact_denominator": 2199023255552,
+          "exact_dot_float64": -0.28452715668072415,
+          "exact_dyadic_round_BF16_word": 48786,
+          "exact_numerator": -625681834377,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48786
+        },
+        {
+          "channel": 3072,
+          "checkpoint_weight_row_sha256": "3b201f0c0eaf4164c829b1d7e54b60d76aadf9d7b6405b88fadc90bf727aff8b",
+          "cold_matches_exact_round": true,
+          "cold_word": 15829,
+          "exact_denominator": 137438953472,
+          "exact_dot_float64": 0.10379953847586876,
+          "exact_dyadic_round_BF16_word": 15829,
+          "exact_numerator": 14266099939,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15829
+        },
+        {
+          "channel": 3851,
+          "checkpoint_weight_row_sha256": "30452b906b6685833aab676620a017bbc36c128dfb6fb89c555111897a6cd84f",
+          "cold_matches_exact_round": false,
+          "cold_word": 47227,
+          "exact_denominator": 549755813888,
+          "exact_dot_float64": -5.949435035290662e-05,
+          "exact_dyadic_round_BF16_word": 47226,
+          "exact_numerator": -32707365,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": false,
+          "seed_word": 47225
+        },
+        {
+          "channel": 4095,
+          "checkpoint_weight_row_sha256": "e7a8a882343c166ed10b5acc6a325dd756d7ba94e200c6268c910df0f6e25aa6",
+          "cold_matches_exact_round": true,
+          "cold_word": 16171,
+          "exact_denominator": 68719476736,
+          "exact_dot_float64": 0.6694003947923193,
+          "exact_dyadic_round_BF16_word": 16171,
+          "exact_numerator": 46000844857,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 16171
+        },
+        {
+          "channel": 4096,
+          "checkpoint_weight_row_sha256": "11bf09d94302fed3f68d2e2cbb59243eb8e7bbd21617b999555cf67698a89259",
+          "cold_matches_exact_round": true,
+          "cold_word": 48772,
+          "exact_denominator": 137438953472,
+          "exact_dot_float64": -0.25708528831455624,
+          "exact_dyadic_round_BF16_word": 48772,
+          "exact_numerator": -35333532979,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48772
+        },
+        {
+          "channel": 4852,
+          "checkpoint_weight_row_sha256": "9cce20ffbf4a2d67d5dbfa3cb4926be0ad1560b4acddd2ed3da2dfda42f24b48",
+          "cold_matches_exact_round": false,
+          "cold_word": 14494,
+          "exact_denominator": 549755813888,
+          "exact_dot_float64": 7.563334838778246e-05,
+          "exact_dyadic_round_BF16_word": 14495,
+          "exact_numerator": 41579873,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 14495
+        },
+        {
+          "channel": 5120,
+          "checkpoint_weight_row_sha256": "74e0e6380efaadb6fa80777af8c8629fefdb43de16ccb826b6fe32c504d36188",
+          "cold_matches_exact_round": true,
+          "cold_word": 15849,
+          "exact_denominator": 34359738368,
+          "exact_dot_float64": 0.11368739503086545,
+          "exact_dyadic_round_BF16_word": 15849,
+          "exact_numerator": 3906269149,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15849
+        },
+        {
+          "channel": 5401,
+          "checkpoint_weight_row_sha256": "9760205641ab74be4c523f731eb0dc6778b605b940c2b055877646713b0798b5",
+          "cold_matches_exact_round": false,
+          "cold_word": 47363,
+          "exact_denominator": 2199023255552,
+          "exact_dot_float64": -0.00012571397337524104,
+          "exact_dyadic_round_BF16_word": 47364,
+          "exact_numerator": -276447951,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 47364
+        },
+        {
+          "channel": 5464,
+          "checkpoint_weight_row_sha256": "c77af3b430f3b1ecb2424c39e123a33c38ccb807d4ae448f18fc6ff82a529a8d",
+          "cold_matches_exact_round": false,
+          "cold_word": 46923,
+          "exact_denominator": 137438953472,
+          "exact_dot_float64": -1.1954114597756416e-05,
+          "exact_dyadic_round_BF16_word": 46921,
+          "exact_numerator": -1642961,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": false,
+          "seed_word": 46920
+        },
+        {
+          "channel": 6143,
+          "checkpoint_weight_row_sha256": "eb02b4f28730e271b3c98960902ba5d803d69ac87531d3af40fd32a3e6ea7bac",
+          "cold_matches_exact_round": true,
+          "cold_word": 15843,
+          "exact_denominator": 137438953472,
+          "exact_dot_float64": 0.11107973653270165,
+          "exact_dyadic_round_BF16_word": 15843,
+          "exact_numerator": 15266682741,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15843
+        }
+      ],
+      "rank": 2,
+      "weight_receipt": {
+        "fused_weight_sha256": "f9b43ab9e6918621e4a476ec87517f80ea3304adc4dd2f32ee8e8941a441c00b",
+        "rank": 2,
+        "segments": [
+          {
+            "checkpoint_data_offsets": [
+              194899760,
+              262008624
+            ],
+            "checkpoint_first_row": 4096,
+            "dtype": "BF16",
+            "fused_first_row": 0,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "q",
+            "shard_sha256": "1d3f755186c8b2b04870ef30c9d061dddccfd428adc1aea38ca6a53a5eff383c",
+            "tensor": "model.language_model.layers.0.self_attn.q_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              60616240,
+              127725104
+            ],
+            "checkpoint_first_row": 4096,
+            "dtype": "BF16",
+            "fused_first_row": 2048,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "k",
+            "shard_sha256": "1d8ef07b31cbcc2e697e4dd3a798e72894dcdbc02252eb256b204a52e0d34c88",
+            "tensor": "model.language_model.layers.0.self_attn.k_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              262074160,
+              329183024
+            ],
+            "checkpoint_first_row": 4096,
+            "dtype": "BF16",
+            "fused_first_row": 4096,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "v",
+            "shard_sha256": "35e4ffed8f82388ec8b5549b89d1ba281c15f3d3b5d35c869fd935e2206bb9ea",
+            "tensor": "model.language_model.layers.0.self_attn.v_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              53734960,
+              54259248
+            ],
+            "checkpoint_first_row": 32,
+            "dtype": "BF16",
+            "fused_first_row": 6144,
+            "global_shape": [
+              64,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 16,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "b",
+            "shard_sha256": "3645364cd78395ad51e873a67b2466831202c6aebc622aaff9ea4ca0ce16bccf",
+            "tensor": "model.language_model.layers.0.self_attn.b_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              54259248,
+              55307824
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 6160,
+            "global_shape": [
+              128,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 128,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "f_a",
+            "shard_sha256": "c6e74274834dbee17fab44cd6e860bad62ea5cd6234d25f1a7dad09bfe30c52c",
+            "tensor": "model.language_model.layers.0.self_attn.f_a_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              57404976,
+              58453552
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 6288,
+            "global_shape": [
+              128,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 128,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "g_a",
+            "shard_sha256": "3ff5bafd3dfdc893becb3fd07a111582e62cc49e6b317e496b90cdfc4cfe5128",
+            "tensor": "model.language_model.layers.0.self_attn.g_a_proj.weight"
+          }
+        ],
+        "shape": [
+          6416,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "transform": "Raw BF16 row concatenation; no quantization, dequantization, scale, transpose or repack"
+      }
+    },
+    {
+      "channels": [
+        {
+          "channel": 0,
+          "checkpoint_weight_row_sha256": "94ca3f6386ba000a0408a56e543d061962f09464b07f551d4db3c342339dae3c",
+          "cold_matches_exact_round": true,
+          "cold_word": 48724,
+          "exact_denominator": 34359738368,
+          "exact_dot_float64": -0.20712884809472598,
+          "exact_dyadic_round_BF16_word": 48724,
+          "exact_numerator": -7116893029,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48724
+        },
+        {
+          "channel": 1024,
+          "checkpoint_weight_row_sha256": "743b29c21887a019e013d746eec1a1cc20dfad93f4110665d018d640d0056ed5",
+          "cold_matches_exact_round": true,
+          "cold_word": 48673,
+          "exact_denominator": 274877906944,
+          "exact_dot_float64": -0.15686987612207304,
+          "exact_dyadic_round_BF16_word": 48673,
+          "exact_numerator": -43120063211,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48673
+        },
+        {
+          "channel": 1265,
+          "checkpoint_weight_row_sha256": "2fab4dc1a8dffed5cee272c1af4a041b77424d1c83b15e6568ee5bcffbb4ee17",
+          "cold_matches_exact_round": false,
+          "cold_word": 15058,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": 0.0016060490861491417,
+          "exact_dyadic_round_BF16_word": 15059,
+          "exact_numerator": 1765869645,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 15059
+        },
+        {
+          "channel": 2047,
+          "checkpoint_weight_row_sha256": "c9afd8a249cf53e9af0504c698713d72f566df779cc9aad41d1e0dd2dc2364d9",
+          "cold_matches_exact_round": true,
+          "cold_word": 15784,
+          "exact_denominator": 274877906944,
+          "exact_dot_float64": 0.08189466835392523,
+          "exact_dyadic_round_BF16_word": 15784,
+          "exact_numerator": 22511035027,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15784
+        },
+        {
+          "channel": 2048,
+          "checkpoint_weight_row_sha256": "8212345e8f4dc3c1786d4398fcffb07f880a7d99a41a0cce17a33e6a468c1657",
+          "cold_matches_exact_round": true,
+          "cold_word": 48574,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": -0.09258494513323967,
+          "exact_dyadic_round_BF16_word": 48574,
+          "exact_numerator": -101798223731,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48574
+        },
+        {
+          "channel": 3072,
+          "checkpoint_weight_row_sha256": "71eda998682e2887f3218452e87b0ca073043a005d32a4d12584a180bf7fc6fb",
+          "cold_matches_exact_round": true,
+          "cold_word": 48729,
+          "exact_denominator": 68719476736,
+          "exact_dot_float64": -0.21211016831512097,
+          "exact_dyadic_round_BF16_word": 48729,
+          "exact_numerator": -14576099777,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48729
+        },
+        {
+          "channel": 3139,
+          "checkpoint_weight_row_sha256": "f1ba68713145754139a8ea628fa6a30ad796aaf4acf6addffca63a3dfb9bb758",
+          "cold_matches_exact_round": false,
+          "cold_word": 14556,
+          "exact_denominator": 1099511627776,
+          "exact_dot_float64": 0.00010447706972627202,
+          "exact_dyadic_round_BF16_word": 14555,
+          "exact_numerator": 114873753,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 14555
+        },
+        {
+          "channel": 3833,
+          "checkpoint_weight_row_sha256": "81d11f7c1c89a2f807a7397c9a0f7f2943701f469d42a5d10b09b04b7f9d19d4",
+          "cold_matches_exact_round": false,
+          "cold_word": 47278,
+          "exact_denominator": 34359738368,
+          "exact_dot_float64": -8.329292177222669e-05,
+          "exact_dyadic_round_BF16_word": 47279,
+          "exact_numerator": -2861923,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": true,
+          "seed_word": 47279
+        },
+        {
+          "channel": 4095,
+          "checkpoint_weight_row_sha256": "2ff595f07008ec96b5dc6263d8cec12943174e82f751583a3118bf28d07e44c5",
+          "cold_matches_exact_round": true,
+          "cold_word": 16041,
+          "exact_denominator": 4398046511104,
+          "exact_dot_float64": 0.33031882774162113,
+          "exact_dyadic_round_BF16_word": 16041,
+          "exact_numerator": 1452757567901,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 16041
+        },
+        {
+          "channel": 4096,
+          "checkpoint_weight_row_sha256": "e543729e92ee0a0b1c5a0705e4f3e3618b6ff21564e671b518fb263a371e624d",
+          "cold_matches_exact_round": true,
+          "cold_word": 16044,
+          "exact_denominator": 137438953472,
+          "exact_dot_float64": 0.33536671457841294,
+          "exact_dyadic_round_BF16_word": 16044,
+          "exact_numerator": 46092450281,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 16044
+        },
+        {
+          "channel": 4636,
+          "checkpoint_weight_row_sha256": "60990fff397449a48350f6843c87efc2a32d03f703b8bf2e874e944c1ef4ca96",
+          "cold_matches_exact_round": true,
+          "cold_word": 48021,
+          "exact_denominator": 4398046511104,
+          "exact_dot_float64": -0.004531928500682625,
+          "exact_dyadic_round_BF16_word": 48021,
+          "exact_numerator": -19931632331,
+          "role": "captured_cold_seed_changed",
+          "seed_matches_exact_round": false,
+          "seed_word": 48020
+        },
+        {
+          "channel": 5120,
+          "checkpoint_weight_row_sha256": "869e6343eaa82afe30f52b1fcbd155fed474654beae4a51cda4ac6cd57064aac",
+          "cold_matches_exact_round": true,
+          "cold_word": 15812,
+          "exact_denominator": 68719476736,
+          "exact_dot_float64": 0.0959460733429296,
+          "exact_dyadic_round_BF16_word": 15812,
+          "exact_numerator": 6593363955,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 15812
+        },
+        {
+          "channel": 6143,
+          "checkpoint_weight_row_sha256": "445a10b5ddcbcd5347b7438dcf09a28b5b0bf33c7d2c1b8f1e2859f91304aebc",
+          "cold_matches_exact_round": true,
+          "cold_word": 48672,
+          "exact_denominator": 17179869184,
+          "exact_dot_float64": -0.15587288473034278,
+          "exact_dyadic_round_BF16_word": 48672,
+          "exact_numerator": -2677875769,
+          "role": "representative_unchanged",
+          "seed_matches_exact_round": true,
+          "seed_word": 48672
+        }
+      ],
+      "rank": 3,
+      "weight_receipt": {
+        "fused_weight_sha256": "501a1fc3b22d8b1ecffac8cc6f4211cf8bdbd326eb2313b85259586274691f44",
+        "rank": 3,
+        "segments": [
+          {
+            "checkpoint_data_offsets": [
+              194899760,
+              262008624
+            ],
+            "checkpoint_first_row": 6144,
+            "dtype": "BF16",
+            "fused_first_row": 0,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "q",
+            "shard_sha256": "cc1a58f2399c773a00ba0717595debbfd49cddf5438ff46152bfab97eceb0376",
+            "tensor": "model.language_model.layers.0.self_attn.q_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              60616240,
+              127725104
+            ],
+            "checkpoint_first_row": 6144,
+            "dtype": "BF16",
+            "fused_first_row": 2048,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "k",
+            "shard_sha256": "c0030db1b077cde92a6deee223d5d9c566508fff8091b1ab2c1d9b6d9fd82ae7",
+            "tensor": "model.language_model.layers.0.self_attn.k_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              262074160,
+              329183024
+            ],
+            "checkpoint_first_row": 6144,
+            "dtype": "BF16",
+            "fused_first_row": 4096,
+            "global_shape": [
+              8192,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 2048,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "v",
+            "shard_sha256": "fc92c4546d8695d89b4b9636a4b9df2c06e1f876851ade87e68b60242719c0be",
+            "tensor": "model.language_model.layers.0.self_attn.v_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              53734960,
+              54259248
+            ],
+            "checkpoint_first_row": 48,
+            "dtype": "BF16",
+            "fused_first_row": 6144,
+            "global_shape": [
+              64,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 16,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "b",
+            "shard_sha256": "dbe293c89c9da57b3c24ef68983efdea556047e40b1dc5423ef346013982251c",
+            "tensor": "model.language_model.layers.0.self_attn.b_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              54259248,
+              55307824
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 6160,
+            "global_shape": [
+              128,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 128,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "f_a",
+            "shard_sha256": "c6e74274834dbee17fab44cd6e860bad62ea5cd6234d25f1a7dad09bfe30c52c",
+            "tensor": "model.language_model.layers.0.self_attn.f_a_proj.weight"
+          },
+          {
+            "checkpoint_data_offsets": [
+              57404976,
+              58453552
+            ],
+            "checkpoint_first_row": 0,
+            "dtype": "BF16",
+            "fused_first_row": 6288,
+            "global_shape": [
+              128,
+              4096
+            ],
+            "header_sha256": "4727368ca83ad19ddfea0bfcb0fbf4427087b5b0bf648968b863962454e85c15",
+            "local_rows": 128,
+            "path": "/models/GLM-5.3-Flash-FP8/model-00002-of-00062.safetensors",
+            "segment": "g_a",
+            "shard_sha256": "3ff5bafd3dfdc893becb3fd07a111582e62cc49e6b317e496b90cdfc4cfe5128",
+            "tensor": "model.language_model.layers.0.self_attn.g_a_proj.weight"
+          }
+        ],
+        "shape": [
+          6416,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "transform": "Raw BF16 row concatenation; no quantization, dequantization, scale, transpose or repack"
+      }
+    }
+  ],
+  "schema": "GLM53_BF16_PROJECTION_EXACT_CHANNELS_V1",
+  "selection": "All original cold/seed changed QKV channels plus nine unchanged channels: per segment hints0,1024,2047, advance only if changed/already selected.",
+  "status": "PREDECLARED_SOURCE_CPU_REFERENCES_WITHOUT_NATIVE_CONTROL"
+}
