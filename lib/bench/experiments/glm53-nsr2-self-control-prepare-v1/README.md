@@ -1,6 +1,6 @@
 # NSR2 bridge preparation sources
 
-Use the [current NSR2 production and bridge guide](../glm53-nsr2-forced-reference-v2/README.md) for the single current entrypoint, exact prepared-v2 bindings and unchanged acceptance gates. The runtime/launcher builds and actual closure stage are complete, and local preparation plus the outer dry check passed. No model result is implied. This source recipe and its original stage proposal remain reproducible; existing stage and prepared namespaces must not be overwritten or retried.
+Use the [current NSR2 production and bridge guide](../glm53-nsr2-forced-reference-v2/README.md) for the single current entrypoint, completed admission control and unchanged acceptance gates. This directory retains the preparation recipe and its original stage proposal. Existing stage and prepared namespaces must not be overwritten or retried.
 
 `prepare.py` binds actual successful build/stage receipts and copies the 59 manifest-listed historical files into a fresh 63-file bundle without generating tokens. It preserves IDs, warmups, grouping, ordinary sampling, all numerical rows and the owned/lease/health/restoration bodies. Only package provenance, private guard paths, external bindings and fresh labels change. The binding lives beside the bundle to avoid a manifest hash cycle. `--run` remains root-owned through the existing bridge outer; this preparation program never launches serving.
 

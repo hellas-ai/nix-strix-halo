@@ -27,7 +27,7 @@ receipts retain their historical scope.
 |---|---|---|
 | Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | V3 completed: 293.47 tok/s through first output, 294.49 tok/s over the host prefill window; production restored |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Saved analysis complete: observed convolution and repeats exact; initial-state differences dominate isolated suffix differences, with a separate Extend arithmetic discrepancy |
-| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Admission candidate built, staged on all four hosts and sealed for the unchanged-threshold bridge; previous V2 remains failed |
+| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Admission candidate completed: real C4 coverage passed on all four ranks; numerical agreement failed; production restored and cleanup verified |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
 measured 114990 uncached input tokens in 391.826 seconds to first productive
@@ -45,17 +45,31 @@ from current NSR2/y217 and 131072/.75/cadence0. It enabled later custom MoE WMMA
 and mHC prefill paths absent in NSR2. These are confirmed differences; their
 individual contributions to the rate difference require a matched control.
 
-The [completed NSR2 bridge](../lib/bench/results/glm53-nsr2-normal-forced-bridge-actual-v2.json)
-failed its required real batch-4 coverage: each forced C4 score group ran three
-peers, then the fourth alone. The exact installed scheduler reproduces the
-owned-continuation admission bug in the existing CPU regression. The existing
-0053 patch applies and reverses cleanly, changing only the admission method;
-its live C4 and numerical qualification remains pending. Saved numerical
-diagnostics also exceed the fixed limits, with differences beginning at the
-first output of affected peer groups. The source and ordering evidence does
-not yet identify their arithmetic cause. The original production baseline,
-four boots and drop-ins were restored; an independent health check confirmed
-exact `42` with a stop finish and all seven idle counters at zero.
+The [completed admission control](../lib/bench/results/glm53-nsr2-admission-normal-forced-bridge-actual.json)
+fixes the previous bridge's C3-plus-waiter failure: every required forced C4
+score group now has 119 real batch-4 DECODE records on each rank. Numerical
+agreement still fails the unchanged limits, with maximum chosen-ID logprob
+differences of .732 for scores and 1.047 for full traces. The ordinary pinned
+baseline, four boots and drop-ins were restored; an independent health check
+confirmed exact `42` with a stop finish and all seven idle counters at zero.
+All original owned cleanup certificates passed and 25 recorded local leaders
+were absent after exit. The candidate is not qualified for promotion. The
+independent saved diagnosis will distinguish first-output EXTEND differences
+from positive-position DECODE differences.
+
+The next source correction addresses a separately reproduced NSR2 checkpoint
+metadata defect: an off-grid prefix can donate state at depth1600 under a
+depth1024 cache key. Its rebase passes the actual-method CPU controls and
+independent review; its occurrence in the saved model run is unproven. It is
+being packaged as an explicit option in the existing builder. Kernel
+arithmetic, production selection and numerical thresholds remain unchanged.
+
+Consolidation uses these three guides and the existing Nix build, staging and
+bridge entrypoints. Two duplicate adaptive-session scripts have been retired
+after their active test was redirected to the exact preserved source; frozen
+receipts and imported historical sources remain available. The fresh candidate
+launcher removes 22 flags with no consumers in its pinned source, with their
+former values recorded in the bundle. Fabric QoS remains enabled.
 
 Adaptive prefill failed its numerical gate. BN1 lost performance; BN2 gains
 were shape-dependent and did not establish an OMP improvement. These results
