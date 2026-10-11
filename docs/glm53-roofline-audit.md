@@ -78,6 +78,11 @@ receipts and imported historical sources remain available. Preparation removes
 22 launch flags with no consumers in the candidate's pinned source, recording
 their former values in the bundle. Fabric QoS remains enabled.
 
+Keep one current operational procedure per lane. Extend the existing build
+and run entrypoints, store bulky evidence outside Git, and retire superseded
+working paths after checking their dependents. Each candidate must leave a
+reviewable source change, completed checks and a clear qualification result.
+
 Adaptive prefill failed its numerical gate. BN1 lost performance; BN2 gains
 were shape-dependent and did not establish an OMP improvement. These results
 do not qualify a production promotion. New defaults require matching numerical
