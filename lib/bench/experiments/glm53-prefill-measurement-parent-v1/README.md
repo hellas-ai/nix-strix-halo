@@ -116,6 +116,15 @@ and argument shape. Hashline categories distinguish argument validation,
 grammar, missing/stale snapshot tags and unseen anchors; they do not attest
 repair correctness. Raw tool contents remain excluded.
 
+The [installed hashline-after-child smoke](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/omp-hashline-after-child-loopback-smoke-v1.json)
+passes default and requested-high cases using a scripted loopback provider.
+The parent reads a synthetic one-line file, completes a child terminal yield,
+edits with the exact returned snapshot tag, and verifies `VALUE = 1` became
+`VALUE = 2`. Read/task/edit/read all return without errors. This verifies that
+the parent's snapshot survives synchronous child cleanup and that the installed
+strict hashline path can apply a valid patch. It supplies no repair or feedback
+to the real benchmark and does not qualify GLM model/task correctness.
+
 On October 12, canonical closures were missing from the controller and three
 nodes. The surviving strix-2 copies restored the exact store paths; all 29 file
 pins were reverified on four hosts. The [fresh stage receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/canonical-runtime-restage-20261012-v2.json)

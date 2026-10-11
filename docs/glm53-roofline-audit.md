@@ -197,6 +197,10 @@ unobserved path metadata does not establish malformed arguments: installed
 hashline calls carry an `input` string. V10 makes one tool-contract reminder
 explicit and avoids reopening temporary child artifacts. If editing fails
 again, stop prompt adjustments and inspect bounded diagnostic metadata first.
+An installed-client loopback check confirms read/task/edit/read succeeds with
+the actual returned snapshot tag after synchronous child cleanup. Both default
+and requested-high child cases repair a synthetic one-line file without tool
+errors. This verifies the edit integration, not the model's real repair.
 The canonical closures were restored from strix-2 after disappearing from the
 controller and three nodes. All 29 file pins match on all four hosts again;
 active closures now have GC roots. New candidate sources bind the October 12
