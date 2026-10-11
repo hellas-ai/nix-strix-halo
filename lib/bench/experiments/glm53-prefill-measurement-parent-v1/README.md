@@ -199,6 +199,13 @@ loads, 20 inner/one outer owned pairs, 74 recorded process births and retained
 EX. The final scores idle check took two samples; the other three took one.
 This qualifies original unforced-token collection, with model quality and
 performance still unassessed. Its consumed namespace must not be reused.
+The historical collector retains its original `ecb6` bridge-source pin. The
+current working bridge has changed; authentication refuses that stale working
+path. Historical CPU controls use the authenticated original D3 archive and
+also check the refusal. Any future reference collection needs reviewed archive
+bindings; replacing the recorded expected hash with the current source would
+change the reference's provenance. The native first-output branch below does
+not select this historical collector.
 
 The [reviewed optional collector](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-source-actual-v1.json)
 uses this existing parent and outer for one original NSR2/y217 scores/full
@@ -244,6 +251,44 @@ reviewed shared-reference import, fixed first-token gates and completed OFF/ON
 numerical failures. Common-OFF ordinary neutrality and the 114,990-token cold
 prefix remain unqualified. These short fixtures do not qualify full OMP
 chat/EOS/tool behavior.
+
+## Native cold-prefix first-output diagnostic
+
+The existing helper and parent now have an explicit default-off
+`NATIVE_FIRST_OUTPUT` branch. Bind `FIRST_OUTPUT_INPUTS/FIRST_OUTPUT_INPUTS_SHA`
+to the immutable exact-ID artifact and leave `COLLECTION_PLAN=None`.
+The [source qualification receipt](../../results/glm53-prefill-native-first-output-source-actual-v1.json)
+binds all four frozen files, nine helper/fourteen parent CPU groups and independent
+source review. It qualifies the opt-in source path only.
+The [offline CPU reconstruction](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-cold114990-offline-tokenizer-cpu-v1.json)
+reproduced all 114990 IDs and the original compact-list hash without a model
+request. Bind the same `SEMANTIC_NONCE` in original NSR2, common OFF and common
+ON source copies: it fixes the native RID and salt while run labels and output
+namespaces stay fresh. Use the existing parent/supervisor and completed closure
+attestations; no new builder, stager or operational controller is needed.
+
+The native `/generate` request uses ordinary T1/top-p .95/EOS/penalties, one
+output token, `return_logprob=true`, `logprob_start_len=-1`, top3 and all154880
+vocabulary IDs with text disabled. It has no seed or forced-reference keys.
+Output-only `-1` avoids prompt-wide vocabulary output. The helper retains the
+600-second HTTP budget, existing 900-second owned child/inherited EX,
+4200-second outer and conservative 116032-token admission reservation.
+
+`cold.json` retains the complete finite normalized first-output vector and
+selected-ID/top3 alignment. The existing `prefill-metrics.json` filename carries
+an explicit native diagnostic completion schema, zero-cache/four-rank/113-chunk
+checks and `timing_qualification=false`; it contains no throughput rate.
+The unchanged outer closes source/identity/ownership, unconditional restoration,
+exact42/stop, seven integer-zero loads and EX. Its generic historical completion
+label must be interpreted with the saved diagnostic report.
+
+Future numerical comparison must index all three vectors at the original arm's
+selected token, because unseeded sampled IDs may differ. A one-output native
+request differs from the ordinary 1024-token output budget: it can establish
+only cold-prefix first-distribution compatibility. It does not qualify positive
+DECODE/C4, ordinary full sampling behavior, chat/EOS/tools, full OMP, timing,
+actual WMMA invocation or physical roofline. No native diagnostic run is yet
+qualified.
 
 ## Historical entrypoints and preserved evidence
 

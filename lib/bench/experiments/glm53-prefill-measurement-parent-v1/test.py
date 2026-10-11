@@ -50,17 +50,130 @@ def same(a,b):
 def cold_only(node):
     class Select(ast.NodeTransformer):
         def visit_If(self, value):
-            if 'COLLECTION_PLAN' in ast.dump(value.test):
-                return [self.visit(n) for n in value.orelse]
+            if any(name in ast.dump(value.test) for name in ('COLLECTION_PLAN','NATIVE_FIRST_OUTPUT')):
+                result=[]
+                for node in value.orelse:
+                    selected=self.visit(node)
+                    result.extend(selected if isinstance(selected,list) else [selected])
+                return result
             return self.generic_visit(value)
         def visit_IfExp(self, value):
-            if 'COLLECTION_PLAN' in ast.dump(value.test):
+            if any(name in ast.dump(value.test) for name in ('COLLECTION_PLAN','NATIVE_FIRST_OUTPUT')):
                 return self.visit(value.orelse)
             return self.generic_visit(value)
     return Select().visit(copy.deepcopy(node))
 
 
+def historical_ordinary_fixture():
+    """Resolve the closed D3 historical view for CPU fixtures, using its real hash."""
+    packet=HERE.parents[1]/'results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-actual-v3.json'
+    assert P.sha(packet)=='c400246e66df4e5baa8193f3aa1f07b2ec55be80dcfbf6ee87ff8801b0a8be0b'
+    root=json.loads(packet.read_bytes())
+    assert root['status']=='ORIGINAL_UNFORCED_COLLECTION_RESTORATION_AND_OWNED_CLEANUP_PASS'
+    def pinned(ref):
+        path=Path(ref['path']);assert P.sha(path)==ref['sha256']
+        return json.loads(path.read_bytes())
+    assert root['independent_closure']['sha256']=='441d21ef44874ec07db5362387bf0f32f11c4832ab919b4b012125878dc6f627'
+    closure=pinned(root['independent_closure']);binding=pinned(root['source_bindings'])
+    original=pinned(root['seal_collection']['collection_plan'])
+    assert original==P.ordinary_source_plan()
+    archived=root['seal_collection']['original_archived_source']
+    assert archived==closure['seal_collection']['original_archived_source']==binding['archived_configuration_source']
+    assert original['source_refs']['envelope_view']=={
+        'path':archived['original_path'],'sha256':archived['sha256']}
+    assert archived['sha256']=='ecb6af7efc8a4d62bc07ff31c1b5ab6e6b81cd396031e9abf5d0763fb57cdc43'
+    assert P.sha(Path(archived['path']))==archived['sha256']
+    # Only this temporary CPU fixture uses the authenticated archive path. The
+    # original plan, closed artifacts and runtime resolver remain unchanged.
+    fixture=copy.deepcopy(original)
+    fixture['source_refs']['envelope_view']['path']=archived['path']
+    return fixture
+
+
 class Controls(unittest.TestCase):
+    def test_native_first_output_copied_child_cli(self):
+        helper=load('native_first_output_parent_companion',P.MEASURE)
+        inputs=G/'codex/nsr2-cache-depth-bridge-root/nsr2-cold114990-input-ids-v1.json'
+        pin='cd0083e2271cfddb868fd0ce06376194ccdd13c346dff76eb3ff67241c77ca8c'
+        stage=G/'runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json'
+        stage_sha='cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f'
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);src=root/'src';src.mkdir()
+            with patch.object(P,'G',root),patch.object(P,'NATIVE_FIRST_OUTPUT',True), \
+                 patch.object(P,'FIRST_OUTPUT_INPUTS',str(inputs)),patch.object(P,'FIRST_OUTPUT_INPUTS_SHA',pin), \
+                 patch.object(P,'RUNTIME',helper.NSR2),patch.object(P,'SERVE',helper.PRODUCTION_SERVE), \
+                 patch.object(P,'STAGE',str(stage)),patch.object(P,'STAGE_SHA',stage_sha), \
+                 patch.object(P,'LABEL','codex-prefill-first-output-cpu'):
+                bound=P.binding();self.assertTrue(bound.NATIVE_FIRST_OUTPUT)
+                copied=P.bind_helper(src/'measure.py')
+                self.assertEqual(copied.FIRST_OUTPUT_INPUTS,str(inputs));self.assertEqual(copied.FIRST_OUTPUT_INPUTS_SHA,pin)
+                self.assertEqual(copied.first_output_plan(require_bound=True),bound.first_output_plan(require_bound=True))
+                argv=P.measurement_argv(src,root)
+                self.assertIn('--native-first-output',argv)
+                self.assertEqual(argv[argv.index('--first-output-inputs')+1],str(inputs))
+                self.assertEqual(argv[argv.index('--first-output-inputs-sha256')+1],pin)
+                observed=[];native=copied.native_first_output
+                def diagnostic(out):
+                    self.assertEqual(out,root/'cold.json')
+                    self.assertEqual(copied.first_output_plan(require_bound=True)['input_ids']['compact_json_sha256'],
+                                     'a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a')
+                    observed.append('actual copied child CLI selected native')
+                    return dict(schema='CPU_CLI_SELECTION_ONLY',status='CPU_STUB',input_ids_sha256=helper.FIRST_OUTPUT_ID_SHA,
+                                prompt_tokens=114990,cached_tokens=0,completion_tokens=1,timing_qualification=False,model_quality='UNASSESSED')
+                # Process-local CLI selection survives copying: the child starts with defaults.
+                copied.NATIVE_FIRST_OUTPUT=False;copied.FIRST_OUTPUT_INPUTS=copied.FIRST_OUTPUT_INPUTS_SHA=None
+                with patch.object(copied,'native_first_output',diagnostic), \
+                     patch.object(copied,'cold_request',side_effect=AssertionError('NO_COLD_TIMING_REQUEST')), \
+                     patch.object(sys,'argv',argv[2:]),contextlib.redirect_stdout(io.StringIO()) as stdout:
+                    copied.main()
+                self.assertEqual(observed,['actual copied child CLI selected native'])
+                self.assertEqual(json.loads(stdout.getvalue())['schema'],'CPU_CLI_SELECTION_ONLY')
+                self.assertFalse((root/'cold.json').exists());self.assertFalse((root/'runs').exists())
+                self.assertIs(P.local_plan()['timing_qualification'],False)
+                self.assertEqual(P.local_plan()['primary_bounds_seconds']['request'],900)
+                self.assertEqual(P.local_plan()['whole_outer_seconds'],4200)
+            # Defaults retain the original argv exactly, without new opt-in fields.
+            self.assertEqual(P.measurement_argv(src,root),[P.PYTHON,'-B',str(src/'measure.py'),'--request',
+                                                       '--campaign-lock-held','--out',str(root/'cold.json')])
+
+    def test_native_first_output_default_and_restoration_vs_immutable(self):
+        commit='e6249c262c672f531868edb3d4bb089ecaac3279'
+        def immutable(relative):
+            return subprocess.check_output(['git','show',commit+':lib/bench/experiments/'+relative],cwd=HERE)
+        old_helper=immutable('glm53-prefill-measurement-v1/measure.py')
+        old_parent=immutable('glm53-prefill-measurement-parent-v1/parent.py')
+        old_outer=immutable('glm53-prefill-measurement-parent-v1/supervisor.py')
+        self.assertEqual(hashlib.sha256(old_helper).hexdigest(),'4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef')
+        self.assertEqual(hashlib.sha256(old_parent).hexdigest(),'2d4358d7739d2cda975107e8982caa8dda2248ee67453de2aafb8f8e4eb82595')
+        self.assertEqual(old_outer,(HERE/'supervisor.py').read_bytes())
+        helper=load('native_first_output_default_companion',P.MEASURE)
+        old={'__file__':str(P.MEASURE),'__name__':'immutable_prefill_default'}
+        exec(compile(old_helper,'immutable-e624-prefill-helper','exec'),old)
+        self.assertEqual(helper.plan(),old['plan']())
+        a=io.StringIO();b=io.StringIO()
+        with patch.object(sys,'argv',['measure.py']),contextlib.redirect_stdout(a):old['main']()
+        with patch.object(sys,'argv',['measure.py']),contextlib.redirect_stdout(b):helper.main()
+        self.assertEqual(a.getvalue(),b.getvalue())
+        old_tree=ast.parse(old_helper)
+        for name in ('cold_request','assess','bound','query','samples','wmma_scope'):
+            self.assertTrue(same(next(n for n in old_tree.body if isinstance(n,ast.FunctionDef) and n.name==name),
+                                 function(P.MEASURE,name)),name)
+        previous=ast.parse(old_parent)
+        for name in ('candidate_env','launch_argv','request_owned','selected_environment','identity_code',
+                     'collect_ordinary','ordinary_seal','ordinary_completion','ordinary_failure_evidence'):
+            self.assertTrue(same(next(n for n in previous.body if isinstance(n,ast.FunctionDef) and n.name==name),
+                                 function(HERE/'parent.py',name)),name)
+        before=next(n for n in previous.body if isinstance(n,ast.FunctionDef) and n.name=='execute')
+        after=function(HERE/'parent.py','execute')
+        self.assertTrue(same(ast.Module(next(n for n in before.body if isinstance(n,ast.Try)).finalbody,type_ignores=[]),
+                             ast.Module(next(n for n in after.body if isinstance(n,ast.Try)).finalbody,type_ignores=[])))
+        self.assertTrue(same(cold_only(before),cold_only(after)))
+        for n in ast.walk(after):
+            if isinstance(n,ast.Call) and ast.unparse(n.func)=='request_owned':
+                self.assertIn(ast.literal_eval(n.args[3]),(300,900))
+        with patch.object(P,'NATIVE_FIRST_OUTPUT',True),patch.object(P,'module',side_effect=AssertionError('NO_SETUP_OR_OWNED_CHILD')):
+            with self.assertRaisesRegex(AssertionError,'PREFILL_ROOT_SCOPE_UNBOUND'):P.execute(NS(label=P.LABEL,adaptive='0'))
+
     def test_actual_owned_child_same_description_forwarding(self):
         base=load('prefill_actual_original_owned',P.BUNDLE/'src/parent-arm.py')
         ownership=load('prefill_actual_child_ownership',P.BUNDLE/'src/owned-process.py')
@@ -435,18 +548,31 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
         exec(compile(previous,'immutable-prefill-source','exec'),namespace)
         original=next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name=='execute')
         self.assertTrue(same(original,cold_only(function(HERE/'parent.py','execute'))))
-        for name in ('candidate_env','request_owned','selected_environment','identity_code','bind_helper','source_plan'):
+        for name in ('candidate_env','request_owned','selected_environment','identity_code'):
             self.assertTrue(same(next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name==name),
                                  function(HERE/'parent.py',name)),name)
+        # Historical plan expression, supplied the current helper's default source
+        # plan. Its original helper pin is preserved, not presented as current.
+        self.assertEqual(namespace['MEASURE_SHA'],'4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef')
+        namespace['source_plan']=P.source_plan
         a=namespace['local_plan']();b=P.local_plan()
-        a.pop('source_sha256');b.pop('source_sha256');self.assertEqual(a,b)
-        self.assertEqual(P.sha(P.MEASURE),'4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef')
+        for row in (a,b):row.pop('source_sha256');row.pop('helper_sha256')
+        self.assertEqual(a,b)
+        self.assertEqual(P.sha(P.MEASURE),P.MEASURE_SHA)
         self.assertEqual(P.sha(P.SOURCE_PLAN),'d10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2')
-        template=P.ordinary_source_plan()
+        original_template=P.ordinary_source_plan()
+        template=historical_ordinary_fixture()
         with tempfile.TemporaryDirectory() as temporary:
-            path=Path(temporary)/'plan.json';path.write_text(json.dumps(template))
+            path=Path(temporary)/'plan.json';path.write_text(json.dumps(original_template))
+            # The mutable working source must never be presented as historical ecb6.
+            self.assertNotEqual(P.sha(Path(original_template['source_refs']['envelope_view']['path'])),
+                                original_template['source_refs']['envelope_view']['sha256'])
+            with patch.object(P,'COLLECTION_PLAN',path),patch.object(P,'COLLECTION_PLAN_SHA',P.sha(path)):
+                with self.assertRaisesRegex(AssertionError,'ORDINARY_SOURCE_OR_FIXTURE_CHANGED'):P.ordinary_plan()
+            path.write_text(json.dumps(template))
             pin=P.sha(path)
-            with patch.object(P,'COLLECTION_PLAN',path),patch.object(P,'COLLECTION_PLAN_SHA',pin):
+            with patch.object(P,'COLLECTION_PLAN',path),patch.object(P,'COLLECTION_PLAN_SHA',pin), \
+                 patch.object(P,'ordinary_source_plan',return_value=template):
                 self.assertEqual(P.ordinary_plan(),template)
                 self.assertTrue(P.local_plan()['binding_pending'])
                 with patch.object(P,'RUNTIME','/nix/store/wrong-runtime'):
@@ -468,7 +594,7 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                 with self.assertRaisesRegex(AssertionError,'ORDINARY_PLAN_ALL_OR_NONE'):P.ordinary_plan()
 
     def test_ordinary_execute_child_cli_preserves_cli_only_plan(self):
-        template=P.ordinary_source_plan()
+        template=historical_ordinary_fixture()
         loops=[node for node in ast.walk(function(HERE/'parent.py','execute')) if isinstance(node,ast.For)
                and isinstance(node.target,ast.Name) and node.target.id=='kind'
                and ast.literal_eval(node.iter)==('scores','full')]
@@ -497,6 +623,7 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
                      patch.object(child,'STAGE',str(stage)), \
                      patch.object(child,'STAGE_SHA','cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f'), \
                      patch.object(child,'LABEL',out.name),patch.object(child,'module',module), \
+                     patch.object(child,'ordinary_source_plan',return_value=template), \
                      patch.object(child,'ordinary_modules',side_effect=AssertionError('NO_HTTP_OR_COLLECTION')):
                     # The old argv ends at --out: the copied source's unset plan refuses before EX/HTTP.
                     old=argv[:argv.index('--ordinary-seal-plan')]
@@ -521,7 +648,7 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
 
     def test_ordinary_child_actual_collect_and_seal_with_fake_transport(self):
         import math
-        template=P.ordinary_source_plan();source_modules=P.ordinary_modules;actual_module=P.module
+        template=historical_ordinary_fixture();source_modules=P.ordinary_modules;actual_module=P.module
         observed=[];receipt=dict(inherited_fd=4,device=41,inode=1,
             same_open_description_exclusive=True,separate_shared_open_blocked=True)
         secret='SECRET_TRANSPORT_TEXT_NOT_TO_PERSIST'
@@ -637,7 +764,7 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
     def test_ordinary_failure_retention_and_actual_parent_attachment(self):
         import math
         import threading
-        template=P.ordinary_source_plan();actual_sources=P.ordinary_modules;actual_module=P.module
+        template=historical_ordinary_fixture();actual_sources=P.ordinary_modules;actual_module=P.module
         keys=('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens','num_used_tokens',
               'num_total_tokens','num_active_tokens','num_prealloc_ready_tokens')
         lease=dict(inherited_fd=4,device=41,inode=1,same_open_description_exclusive=True,separate_shared_open_blocked=True)

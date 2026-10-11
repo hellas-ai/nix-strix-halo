@@ -16,7 +16,7 @@ from pathlib import Path
 import re
 import sys
 import time
-from types import SimpleNamespace
+from types import FunctionType, SimpleNamespace
 import urllib.request
 
 sys.dont_write_bytecode = True
@@ -34,6 +34,19 @@ RUNTIME = SERVE = STAGE = STAGE_SHA = LABEL = None
 SEMANTIC_NONCE = None
 # Explicit0/1 selects the same reviewed0016 overlay; None keeps plain NSR2.
 MOE_WMMA = None
+# A single native first-output distribution; no additional prompt rendering.
+NATIVE_FIRST_OUTPUT = False
+FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None
+FIRST_OUTPUT_COUNT = 114990
+FIRST_OUTPUT_ID_SHA = 'a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a'
+VOCAB_SIZE = 154880
+FIRST_OUTPUT_CHECKER = G/'codex/normal-forced-bridge-arm-v1/src/lib/bench/glm53-generated-prefix-check.py'
+FIRST_OUTPUT_CHECKER_SHA = '33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a'
+FIRST_OUTPUT_API_PINS = {
+    NSR2+'/lib/python3.13/site-packages/sglang/srt/managers/io_struct.py':
+        'cc4e6a88ddfeaa78fc4518990013859168d5bc141905cd66252f9d020aa86cd5',
+    NSR2+'/lib/python3.13/site-packages/sglang/srt/sampling/sampling_params.py':
+        '7295f275a1a286ae5a4414bcedd1d48a3a9824a0c2a5c915e091ed06b6f74730'}
 HOSTS = {'strix-3': (0,'192.168.23.25'), 'strix-4': (1,'192.168.23.26'),
          'strix-2': (2,'192.168.23.192'), 'strix-1': (3,'192.168.23.136')}
 IDLE_KEYS = ('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens',
@@ -80,6 +93,9 @@ def plan():
     bindings = {k: globals()[k] for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')}
     if MOE_WMMA is not None:
         bindings['MOE_WMMA'] = MOE_WMMA
+    diagnostic = first_output_plan()
+    if diagnostic is not None:
+        value = dict(value, native_first_output=diagnostic)
     return dict(value, bindings=bindings,
                 effective_semantic_nonce=nonce,
                 live_work_performed=False)
@@ -290,6 +306,179 @@ def cold_request(out):
     return report
 
 
+def first_output_plan(*, require_bound=False):
+    need(type(NATIVE_FIRST_OUTPUT) is bool, 'NATIVE_FIRST_OUTPUT_BOOLEAN')
+    need((FIRST_OUTPUT_INPUTS is None) == (FIRST_OUTPUT_INPUTS_SHA is None), 'FIRST_OUTPUT_INPUTS_ALL_OR_NONE')
+    if not NATIVE_FIRST_OUTPUT:
+        need(FIRST_OUTPUT_INPUTS is None, 'FIRST_OUTPUT_INPUTS_REQUIRE_DIAGNOSTIC')
+        return None
+    value = dict(schema='GLM53_PREFILL_NATIVE_FIRST_OUTPUT_PLAN_V1',
+        input_ids=dict(path=FIRST_OUTPUT_INPUTS, sha256=FIRST_OUTPUT_INPUTS_SHA,
+                      tokens=FIRST_OUTPUT_COUNT, compact_json_sha256=FIRST_OUTPUT_ID_SHA),
+        checker=dict(path=str(FIRST_OUTPUT_CHECKER), sha256=FIRST_OUTPUT_CHECKER_SHA),
+        native_api_sources=FIRST_OUTPUT_API_PINS,
+        endpoint='/generate', max_new_tokens=1, vocab_size=VOCAB_SIZE,
+        request_identity_base=effective_nonce(),
+        page_rounded_prompt_and_original_output_reserve=116032,
+        sampling_params=dict(max_new_tokens=1, temperature=1., top_p=.95, top_k=-1, min_p=0.,
+            frequency_penalty=0., presence_penalty=0., repetition_penalty=1., ignore_eos=False),
+        input_binding_pending=FIRST_OUTPUT_INPUTS is None,
+        scope='native cold-prefix first distribution only; no timing or positive-DECODE/C4 qualification')
+    if FIRST_OUTPUT_INPUTS is None:
+        need(not require_bound, 'FIRST_OUTPUT_INPUTS_UNBOUND')
+        return value
+    need(type(FIRST_OUTPUT_INPUTS) is str and Path(FIRST_OUTPUT_INPUTS).is_absolute() and
+         type(FIRST_OUTPUT_INPUTS_SHA) is str and re.fullmatch('[0-9a-f]{64}', FIRST_OUTPUT_INPUTS_SHA),
+         'FIRST_OUTPUT_INPUTS_BINDING')
+    path = Path(FIRST_OUTPUT_INPUTS)
+    need(not any(p.is_symlink() for p in (path,*path.parents)) and path.stat().st_size <= 2*1024*1024,
+         'FIRST_OUTPUT_INPUTS_FILE')
+    need(sha(path)==FIRST_OUTPUT_INPUTS_SHA, 'FIRST_OUTPUT_INPUTS_PIN')
+    payload = json.loads(path.read_bytes())
+    need(type(payload) is dict and set(payload)=={'input_ids'}, 'FIRST_OUTPUT_INPUTS_SCHEMA')
+    ids = payload['input_ids']
+    need(type(ids) is list and len(ids)==FIRST_OUTPUT_COUNT and
+         all(type(x) is int and 0<=x<VOCAB_SIZE for x in ids), 'FIRST_OUTPUT_INPUT_IDS')
+    need(hashlib.sha256(json.dumps(ids,separators=(',',':')).encode()).hexdigest()==FIRST_OUTPUT_ID_SHA,
+         'FIRST_OUTPUT_EXACT_OMP_IDS')
+    need(sha(FIRST_OUTPUT_CHECKER)==FIRST_OUTPUT_CHECKER_SHA, 'FIRST_OUTPUT_CHECKER_PIN')
+    need(all(sha(path)==pin for path,pin in FIRST_OUTPUT_API_PINS.items()), 'FIRST_OUTPUT_NATIVE_API_PINS')
+    return value
+
+
+def native_first_output(out):
+    # The immutable exact-ID artifact is validated before lock/HTTP/output work.
+    spec = first_output_plan(require_bound=True)
+    need(spec is not None and isinstance(out,Path), 'FIRST_OUTPUT_DIAGNOSTIC_REQUIRED')
+    bound()
+    lock = load('prefill_existing_lock', LOCK)
+    lock.lock_attested()
+    need(not out.exists() and not any(p.is_symlink() for p in (out,*out.parents)), 'FRESH_OUTPUT')
+    bench = load('prefill_original_omp', FIXTURE/'glm53-session-check.py')
+    base = 'http://192.168.23.25:31041'
+    info = bench.get_json(base+'/server_info', timeout=10)
+    required = dict(tp_size=4,pp_size=1,dp_size=1,enable_metrics=True,
+                    enable_metrics_for_all_schedulers=True,enable_cache_report=True,
+                    context_length=131072,mem_fraction_static=.75,
+                    chunked_prefill_size=1024,max_running_requests=4,
+                    prefill_decode_interval=0,enable_mixed_chunk=False,
+                    disable_overlap_schedule=False,disable_radix_cache=False,
+                    page_size=64,speculative_algorithm=None)
+    need(all(k in info and type(info[k]) is type(v) and info[k]==v for k,v in required.items()),
+         'OBSERVED_SERVER_ENVELOPE')
+    graphs = info.get('cuda_graph_config')
+    need(type(graphs) is dict and graphs.get('prefill',{}).get('backend')=='disabled' and
+         graphs.get('decode',{}).get('backend')=='full' and type(graphs['decode'].get('bs')) is list and
+         all(type(x) is int for x in graphs['decode']['bs']) and graphs['decode']['bs']==[1,2,4],
+         'OBSERVED_EAGER_PREFILL_FULL_DECODE')
+    pool = info.get('max_total_tokens',info.get('max_total_num_tokens'))
+    need(type(pool) is int and pool==131072, 'OBSERVED_POOL')
+    idle = bench.get_json(base+'/v1/loads?include=core,spec', timeout=5)
+    need(type(idle.get('loads')) is list and idle['loads'] and
+         all(type(r.get(k)) is int and r[k]==0 for r in idle['loads'] for k in IDLE_KEYS), 'STRICT_IDLE')
+    ids = json.loads(Path(FIRST_OUTPUT_INPUTS).read_bytes())['input_ids']
+    # A second hash closes the actual body against the pre-action artifact check.
+    need(sha(FIRST_OUTPUT_INPUTS)==FIRST_OUTPUT_INPUTS_SHA and
+         hashlib.sha256(json.dumps(ids,separators=(',',':')).encode()).hexdigest()==FIRST_OUTPUT_ID_SHA,
+         'FIRST_OUTPUT_INPUTS_CHANGED')
+    identity_base = effective_nonce()
+    rid, salt = identity_base+'-native-first-output', identity_base+'-native-first-output-cache'
+    body = dict(input_ids=ids, rid=rid, cache_salt=salt, stream=False,
+        sampling_params=spec['sampling_params'], return_logprob=True, logprob_start_len=-1,
+        top_logprobs_num=3, token_ids_logprob=list(range(VOCAB_SIZE)), return_text_in_logprobs=False)
+    checker = load('prefill_native_response_checker', FIRST_OUTPUT_CHECKER)
+    response = checker.http_json(base+'/generate', body, timeout=600)
+    meta = response['meta_info']
+    need(type(meta.get('prompt_tokens')) is int and meta['prompt_tokens']==FIRST_OUTPUT_COUNT and
+         type(meta.get('completion_tokens')) is int and meta['completion_tokens']==1 and
+         type(meta.get('cached_tokens')) is int and meta['cached_tokens']==0, 'NATIVE_COLD_TOKEN_COUNTS')
+    need(type(meta.get('finish_reason')) is dict and meta['finish_reason'].get('type') in ('stop','length'),
+         'NATIVE_FIRST_OUTPUT_FINISH')
+    need(all(type(item[0]) in (int,float) for rows in
+         (meta['output_token_logprobs'],*meta['output_top_logprobs'],*meta['output_token_ids_logprobs'])
+         for item in rows), 'NATIVE_LOGPROB_NUMBER_TYPES')
+    # Reuse the exact parser/math, overriding only its historical ignore_eos=True
+    # sampling helper. No generation_body/forced-reference/seed path is used.
+    parse = FunctionType(checker.parse_generation.__code__,
+                         dict(checker.__dict__, sampling=lambda _:dict(spec['sampling_params'])),
+                         argdefs=checker.parse_generation.__defaults__)
+    row = parse(response, dict(label='native-first-output',input_ids=ids), VOCAB_SIZE)
+    need(all(0<=token<VOCAB_SIZE for token in row['output_ids']), 'NATIVE_SELECTED_TOKEN')
+    vector = row['output_vocab_logprobs'][0]
+    top = row['output_top_logprobs'][0]
+    need(len({token for _,token in top})==3 and all(0<=token<VOCAB_SIZE and
+         abs(vector[token]-lp)<2e-5 for lp,token in top), 'NATIVE_TOP_LOGPROB_ALIGNMENT')
+    report = dict(schema='GLM53_PREFILL_NATIVE_FIRST_OUTPUT_V1',
+        status='NATIVE_COLD_FIRST_DISTRIBUTION_COLLECTED_NUMERICAL_COMPATIBILITY_UNASSESSED',
+        input_ids_source=spec['input_ids'], input_ids_sha256=FIRST_OUTPUT_ID_SHA,
+        prompt_tokens=FIRST_OUTPUT_COUNT,cached_tokens=0,uncached_tokens=FIRST_OUTPUT_COUNT,
+        completion_tokens=1,output_ids=row['output_ids'],output_logprobs=row['output_logprobs'],
+        output_top_logprobs=row['output_top_logprobs'],output_vocab_logprobs=row['output_vocab_logprobs'],
+        finish_reason=row['finish_reason'],sampling_params=row['sampling_params'],
+        rid_sha256=hashlib.sha256(rid.encode()).hexdigest(),cache_salt_sha256=hashlib.sha256(salt.encode()).hexdigest(),
+        request_body_sha256=hashlib.sha256(json.dumps(body,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+        checker=spec['checker'],native_api_sources=spec['native_api_sources'],server_scope=required,decode_graph_config=graphs,
+        page_rounded_prompt_and_original_output_reserve=116032,pool_headroom_tokens=15040,
+        diagnostic_max_new_tokens=1,timing_qualification=False,model_quality='UNASSESSED',
+        positive_DECODE_or_C4_or_whole_OMP_qualification=False,hardware_roofline_claim=False)
+    with out.open('x') as stream:stream.write(json.dumps(report,indent=2)+'\n')
+    return report
+
+
+def first_output_completion(before, after, repeat, request):
+    spec = first_output_plan(require_bound=True)
+    need(request['schema']=='GLM53_PREFILL_NATIVE_FIRST_OUTPUT_V1' and request['cached_tokens']==0 and
+         request['input_ids_sha256']==FIRST_OUTPUT_ID_SHA and request['prompt_tokens']==FIRST_OUTPUT_COUNT and
+         request['completion_tokens']==1 and request['timing_qualification'] is False and
+         all(type(request[k]) is int for k in ('prompt_tokens','cached_tokens','uncached_tokens','completion_tokens')) and
+         request['uncached_tokens']==FIRST_OUTPUT_COUNT and request['sampling_params']==spec['sampling_params'] and
+         request['input_ids_source']==spec['input_ids'] and
+         request['rid_sha256']==hashlib.sha256((spec['request_identity_base']+'-native-first-output').encode()).hexdigest() and
+         request['cache_salt_sha256']==hashlib.sha256((spec['request_identity_base']+'-native-first-output-cache').encode()).hexdigest(),
+         'NATIVE_FIRST_OUTPUT_REPORT')
+    checker = load('prefill_saved_native_vector_checker', FIRST_OUTPUT_CHECKER)
+    need(type(request['output_ids']) is list and len(request['output_ids'])==1 and
+         type(request['output_ids'][0]) is int and 0<=request['output_ids'][0]<VOCAB_SIZE and
+         len(request['output_logprobs'])==len(request['output_vocab_logprobs'])==1, 'NATIVE_SAVED_OUTPUT_COUNTS')
+    vector = checker.full_vector([[value,i] for i,value in enumerate(request['output_vocab_logprobs'][0])],VOCAB_SIZE)
+    need(abs(vector[request['output_ids'][0]]-request['output_logprobs'][0])<2e-5, 'NATIVE_SAVED_SELECTED_ALIGNMENT')
+    need(type(request['output_top_logprobs']) is list and len(request['output_top_logprobs'])==1 and
+         len(request['output_top_logprobs'][0])==3, 'NATIVE_SAVED_TOP_COUNTS')
+    top = [checker.lp_pair(item) for item in request['output_top_logprobs'][0]]
+    need(len({token for _,token in top})==3 and all(a[0]>=b[0] for a,b in zip(top,top[1:])) and
+         all(0<=token<VOCAB_SIZE and abs(vector[token]-lp)<2e-5 for lp,token in top), 'NATIVE_SAVED_TOP_ALIGNMENT')
+    need(set(before)==set(after)==set(repeat)==set(HOSTS), 'ALL_FOUR_NATIVE_EXPORTERS_REQUIRED')
+    rows = []
+    for host,(rank,_) in HOSTS.items():
+        for packet in (before[host],after[host],repeat[host]):
+            need(packet['schema']=='GLM53_PREFILL_NODE_METRICS_V1' and packet['host']==host and
+                 type(packet['rank']) is int and packet['rank']==rank and packet['node_local_exporter'] is True,
+                 'NATIVE_EXPORTER_IDENTITY')
+        need(before[host]['captured_epoch_s']<after[host]['captured_epoch_s']<repeat[host]['captured_epoch_s'] and
+             after[host]['values']==repeat[host]['values'], 'STABLE_ORDERED_COUNTERS')
+        b,a = before[host]['values'],after[host]['values']
+        def delta(key, optional=False):
+            need(key in a and (key in b or optional), 'REQUIRED_METRIC_SERIES')
+            old = b.get(key,0)
+            need(all(type(x) in (int,float) and math.isfinite(x) and x>=0 for x in (old,a[key])) and
+                 a[key]>=old, 'METRIC_RESET_OR_INVALID')
+            return a[key]-old
+        need(delta('sglang:per_stage_req_latency_seconds_count|prefill_forward',True)==1 and
+             delta('sglang:prefill_effective_tokens_total|input')==FIRST_OUTPUT_COUNT and
+             all(delta('sglang:prefill_effective_tokens_total|'+tag)==0 for tag in ('device_hit','host_hit','storage_hit')) and
+             delta('sglang:cuda_graph_passes_total|prefill_none',True)==math.ceil(FIRST_OUTPUT_COUNT/1024),
+             'ONE_ISOLATED_COLD_NATIVE_PREFILL')
+        for key in ('sglang:num_retracted_requests_total|','sglang:cuda_graph_passes_total|prefill_cuda_graph'):
+            need(key not in b or key in a, 'OPTIONAL_COUNTER_DISAPPEARED')
+            if key in a:need(delta(key,True)==0, 'NATIVE_PREFILL_SCOPE_CHANGED')
+        rows.append(dict(host=host,rank=rank,uncached_tokens=FIRST_OUTPUT_COUNT,eager_prefill_batches=113))
+    return dict(schema='GLM53_PREFILL_NATIVE_FIRST_OUTPUT_COMPLETION_V1',
+        status='FOUR_RANK_COLD_FIRST_DISTRIBUTION_COLLECTION_COMPLETE',ranks=rows,
+        diagnostic_kind='native-cold-prefix-first-distribution',
+        input_ids_sha256=FIRST_OUTPUT_ID_SHA,timing_qualification=False,model_quality='UNASSESSED',
+        positive_DECODE_or_C4_or_whole_OMP_qualification=False,hardware_roofline_claim=False)
+
+
 def assess(before, after, after_repeat, request):
     need(request['schema']=='GLM53_PREFILL_COLD_REQUEST_V1' and request['cached_tokens']==0,
          'EXACT_COLD_REQUEST_REQUIRED')
@@ -353,6 +542,7 @@ def assess(before, after, after_repeat, request):
 
 
 def main():
+    global NATIVE_FIRST_OUTPUT, FIRST_OUTPUT_INPUTS, FIRST_OUTPUT_INPUTS_SHA
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--request',action='store_true')
@@ -364,10 +554,21 @@ def main():
     parser.add_argument('--after',type=Path)
     parser.add_argument('--after-repeat',type=Path)
     parser.add_argument('--request-report',type=Path)
+    parser.add_argument('--native-first-output',action='store_true')
+    parser.add_argument('--first-output-inputs',type=Path)
+    parser.add_argument('--first-output-inputs-sha256')
     args=parser.parse_args()
+    need((args.first_output_inputs is None)==(args.first_output_inputs_sha256 is None), 'FIRST_OUTPUT_INPUTS_ALL_OR_NONE')
+    if args.native_first_output:NATIVE_FIRST_OUTPUT=True
+    if args.first_output_inputs is not None:
+        need(NATIVE_FIRST_OUTPUT, 'FIRST_OUTPUT_INPUTS_REQUIRE_DIAGNOSTIC')
+        need(FIRST_OUTPUT_INPUTS is None or (str(args.first_output_inputs)==FIRST_OUTPUT_INPUTS and
+             args.first_output_inputs_sha256==FIRST_OUTPUT_INPUTS_SHA), 'FIRST_OUTPUT_FROZEN_INPUT_BINDING')
+        FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA=str(args.first_output_inputs),args.first_output_inputs_sha256
+    need(not NATIVE_FIRST_OUTPUT or not (args.query_host or args.assess), 'FIRST_OUTPUT_REQUEST_MODE_ONLY')
     if args.request or args.query_host:
         need(args.campaign_lock_held,'EXISTING_OWNED_PARENT_REQUIRED')
-        result=query(args.query_host) if args.query_host else cold_request(args.out)
+        result=query(args.query_host) if args.query_host else (native_first_output(args.out) if NATIVE_FIRST_OUTPUT else cold_request(args.out))
     elif args.assess:
         plan()
         need(all(isinstance(p,Path) for p in (args.before,args.after,args.after_repeat,args.request_report)),
@@ -376,6 +577,9 @@ def main():
                         (args.before,args.after,args.after_repeat,args.request_report)))
     else:
         result=plan()
+    if args.request and NATIVE_FIRST_OUTPUT:
+        result={k:result[k] for k in ('schema','status','input_ids_sha256','prompt_tokens','cached_tokens',
+                                     'completion_tokens','timing_qualification','model_quality')}
     print(json.dumps(result,indent=2))
 
 

@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 BENCH = Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench')
 ASSETS = BENCH / 'experiments/glm53-prefill-measurement-v1'
 MEASURE = ASSETS / 'measure.py'
-MEASURE_SHA = '4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef'
+MEASURE_SHA = 'af8e14066fb33afc5ac6ce63677b20179783e5d934e233d7280ba727be45ba41'
 SOURCE_PLAN = ASSETS / 'source-plan.json'
 SOURCE_PLAN_SHA = 'd10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2'
 W = G / 'codex/omp-static-graph-fixture-v2'
@@ -35,6 +35,8 @@ IDENTITY_SHA = '93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799
 LABEL = 'codex-prefill-current-nsr2-v3'
 SEMANTIC_NONCE = None  # Original LABEL behavior unless root binds a common nonce.
 MOE_WMMA = None  # Explicit0/1 only after same-package overlay/stage binding.
+NATIVE_FIRST_OUTPUT = False  # Explicit one-token native distribution diagnostic.
+FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None  # Immutable exact original OMP IDs.
 COLLECTION_PLAN = COLLECTION_PLAN_SHA = None  # Optional original ordinary token seal only.
 ORDINARY_PHASES = ('source_modules', 'configuration_before', 'strict_idle_before', 'collect',
                    'validate_trace', 'strict_idle_after', 'configuration_after',
@@ -343,8 +345,12 @@ def launch_argv(src, env):
 
 
 def measurement_argv(src, out):
-    return [PYTHON, '-B', str(src/'measure.py'), '--request', '--campaign-lock-held',
-            '--out', str(out/'cold.json')]
+    result = [PYTHON, '-B', str(src/'measure.py'), '--request', '--campaign-lock-held',
+              '--out', str(out/'cold.json')]
+    if NATIVE_FIRST_OUTPUT:
+        result += ['--native-first-output','--first-output-inputs',FIRST_OUTPUT_INPUTS,
+                   '--first-output-inputs-sha256',FIRST_OUTPUT_INPUTS_SHA]
+    return result
 
 
 def request_owned(base, argv, log, timeout, ownership, lock_receipt):
@@ -405,6 +411,8 @@ def source_plan():
     assert sha(IDENTITY_SOURCE)==IDENTITY_SHA and sha(LOCK_SOURCE)==LOCK_SHA
     helper=module('prefill_measurement_source',MEASURE)
     helper.LABEL,helper.SEMANTIC_NONCE,helper.MOE_WMMA=LABEL,SEMANTIC_NONCE,MOE_WMMA
+    helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
+    helper.FIRST_OUTPUT_INPUTS,helper.FIRST_OUTPUT_INPUTS_SHA=FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA
     return helper.plan()
 
 
@@ -413,6 +421,10 @@ def binding():
     helper=module('prefill_measurement_binding',MEASURE)
     helper.RUNTIME,helper.SERVE,helper.STAGE,helper.STAGE_SHA,helper.LABEL=RUNTIME,SERVE,STAGE,STAGE_SHA,LABEL
     helper.SEMANTIC_NONCE,helper.MOE_WMMA=SEMANTIC_NONCE,MOE_WMMA
+    helper.NATIVE_FIRST_OUTPUT=NATIVE_FIRST_OUTPUT
+    helper.FIRST_OUTPUT_INPUTS,helper.FIRST_OUTPUT_INPUTS_SHA=FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA
+    assert type(NATIVE_FIRST_OUTPUT) is bool and not (NATIVE_FIRST_OUTPUT and COLLECTION_PLAN is not None), 'EXCLUSIVE_REQUEST_DIAGNOSTIC'
+    if NATIVE_FIRST_OUTPUT:helper.first_output_plan(require_bound=True)
     helper.bound()
     ordinary_plan()
     assert not (G/'runs'/LABEL).exists(), 'FRESH_PREFILL_LABEL'
@@ -431,6 +443,16 @@ def local_plan():
                 removal=360, restoration=600), candidate_identity_sets=2, metric_snapshot_sets=0,
             original_ordinary_token_seal_only=True, lease_child_http_gpu_or_service_work=False)
     value=source_plan()
+    if NATIVE_FIRST_OUTPUT:
+        assert COLLECTION_PLAN is None, 'EXCLUSIVE_REQUEST_DIAGNOSTIC'
+        return dict(status='LOCAL_PLAN_ONLY',source_sha256=sha(Path(__file__)),
+            root_bindings=dict(runtime=RUNTIME,serve=SERVE,scope_attestation=STAGE,scope_sha256=STAGE_SHA),
+            binding_pending=any(v is None for v in (RUNTIME,SERVE,STAGE,STAGE_SHA)),label=LABEL,
+            helper_sha256=MEASURE_SHA,source_plan_sha256=SOURCE_PLAN_SHA,source_plan=value,
+            metric_snapshot_sets=3,candidate_identity_sets=2,whole_outer_seconds=4200,
+            primary_bounds_seconds=dict(startup=720,request=900,removal=360,restoration=600),
+            native_first_output_diagnostic=True,timing_qualification=False,
+            lease_child_http_gpu_or_service_work=False)
     return dict(status='LOCAL_PLAN_ONLY',source_sha256=sha(Path(__file__)),
         root_bindings=dict(runtime=RUNTIME,serve=SERVE,scope_attestation=STAGE,scope_sha256=STAGE_SHA),
         binding_pending=any(v is None for v in (RUNTIME,SERVE,STAGE,STAGE_SHA)),label=LABEL,
@@ -450,6 +472,11 @@ def bind_helper(destination):
     text=text.replace('SEMANTIC_NONCE = None','SEMANTIC_NONCE = '+repr(SEMANTIC_NONCE))
     assert text.count('MOE_WMMA = None')==1
     text=text.replace('MOE_WMMA = None','MOE_WMMA = '+repr(MOE_WMMA))
+    assert text.count('NATIVE_FIRST_OUTPUT = False')==1
+    text=text.replace('NATIVE_FIRST_OUTPUT = False','NATIVE_FIRST_OUTPUT = '+repr(NATIVE_FIRST_OUTPUT))
+    assert text.count('FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None')==1
+    text=text.replace('FIRST_OUTPUT_INPUTS = FIRST_OUTPUT_INPUTS_SHA = None',
+                      'FIRST_OUTPUT_INPUTS = '+repr(FIRST_OUTPUT_INPUTS)+'\nFIRST_OUTPUT_INPUTS_SHA = '+repr(FIRST_OUTPUT_INPUTS_SHA))
     with destination.open('x') as stream:stream.write(text)
     shutil.copy2(SOURCE_PLAN,destination.with_name('source-plan.json'))
     return module('prefill_copied_bound_helper',destination)
@@ -591,7 +618,10 @@ def execute(args):
             metric_repeat=metrics('metrics-after-repeat')
             candidate_after=candidate_snapshot('candidate-after')
             assert candidate_after==candidate_before, 'CANDIDATE_IDENTITY_OR_DIRECTORY_CHANGED'
-            report=helper.assess(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
+            if NATIVE_FIRST_OUTPUT:
+                report=helper.first_output_completion(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
+            else:
+                report=helper.assess(metric_before,metric_after,metric_repeat,json.loads((out/'cold.json').read_bytes()))
             base.atom(out/'prefill-metrics.json',report)
             checks['metric_scope_complete'] = True
     except BaseException as exc:
@@ -647,7 +677,7 @@ def execute(args):
 
 
 def main():
-    global COLLECTION_PLAN, COLLECTION_PLAN_SHA
+    global COLLECTION_PLAN, COLLECTION_PLAN_SHA, NATIVE_FIRST_OUTPUT, FIRST_OUTPUT_INPUTS, FIRST_OUTPUT_INPUTS_SHA
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--campaign-lock-held', action='store_true')
@@ -658,10 +688,22 @@ def main():
     parser.add_argument('--ordinary-seal-plan-template', action='store_true')
     parser.add_argument('--collect-ordinary', choices=('scores', 'full'))
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--native-first-output', action='store_true')
+    parser.add_argument('--first-output-inputs', type=Path)
+    parser.add_argument('--first-output-inputs-sha256')
     args=parser.parse_args()
+    assert (args.first_output_inputs is None)==(args.first_output_inputs_sha256 is None), 'FIRST_OUTPUT_INPUTS_ALL_OR_NONE'
+    if args.native_first_output:NATIVE_FIRST_OUTPUT=True
+    if args.first_output_inputs is not None:
+        assert NATIVE_FIRST_OUTPUT, 'FIRST_OUTPUT_INPUTS_REQUIRE_DIAGNOSTIC'
+        assert FIRST_OUTPUT_INPUTS is None or (str(args.first_output_inputs)==FIRST_OUTPUT_INPUTS and
+               args.first_output_inputs_sha256==FIRST_OUTPUT_INPUTS_SHA), 'FIRST_OUTPUT_FROZEN_INPUT_BINDING'
+        FIRST_OUTPUT_INPUTS,FIRST_OUTPUT_INPUTS_SHA=str(args.first_output_inputs),args.first_output_inputs_sha256
     assert (args.ordinary_seal_plan is None) == (args.ordinary_seal_plan_sha256 is None), 'ORDINARY_PLAN_ALL_OR_NONE'
     if args.ordinary_seal_plan is not None:
         COLLECTION_PLAN, COLLECTION_PLAN_SHA = str(args.ordinary_seal_plan), args.ordinary_seal_plan_sha256
+    assert type(NATIVE_FIRST_OUTPUT) is bool and not (NATIVE_FIRST_OUTPUT and
+        (COLLECTION_PLAN is not None or args.collect_ordinary is not None or args.ordinary_seal_plan_template)), 'EXCLUSIVE_REQUEST_DIAGNOSTIC'
     if args.ordinary_seal_plan_template:
         assert not args.run and args.collect_ordinary is None
         print(json.dumps(ordinary_source_plan(), indent=2, sort_keys=True)); return 0

@@ -7,6 +7,7 @@ import copy
 from dataclasses import dataclass
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import sys
@@ -43,6 +44,158 @@ def actual_method(relative,name,namespace):
 
 
 class Controls(unittest.TestCase):
+    def test_native_first_output_actual_transport_and_parser(self):
+        inputs=M.G/'codex/nsr2-cache-depth-bridge-root/nsr2-cold114990-input-ids-v1.json'
+        pin='cd0083e2271cfddb868fd0ce06376194ccdd13c346dff76eb3ff67241c77ca8c'
+        self.assertEqual(M.sha(inputs),pin)
+        ids=json.loads(inputs.read_bytes())['input_ids']
+        lp=-__import__('math').log(M.VOCAB_SIZE)
+        info=dict(tp_size=4,pp_size=1,dp_size=1,enable_metrics=True,enable_metrics_for_all_schedulers=True,
+            enable_cache_report=True,context_length=131072,mem_fraction_static=.75,chunked_prefill_size=1024,
+            max_running_requests=4,prefill_decode_interval=0,enable_mixed_chunk=False,disable_overlap_schedule=False,
+            disable_radix_cache=False,page_size=64,speculative_algorithm=None,max_total_tokens=131072,
+            cuda_graph_config={'prefill':{'backend':'disabled'},'decode':{'backend':'full','bs':[1,2,4]}})
+        real_load=M.load;observed=[];locks=[];matched_reports=[];matched_bodies=[]
+        def load(name,path):
+            if name=='prefill_existing_lock':return NS(lock_attested=lambda:locks.append('same inherited EX stub'))
+            return real_load(name,path)
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch.object(M,'NATIVE_FIRST_OUTPUT',True),patch.object(M,'FIRST_OUTPUT_INPUTS',str(inputs)), \
+             patch.object(M,'FIRST_OUTPUT_INPUTS_SHA',pin),patch.object(M,'LABEL','codex-prefill-native-cpu'), \
+             patch.object(M,'SEMANTIC_NONCE','codex-prefill-native-shared-cpu'), \
+             patch.object(M,'RUNTIME',M.NSR2),patch.object(M,'SERVE',M.PRODUCTION_SERVE), \
+             patch.object(M,'STAGE',str(M.G/'runs/codex-nsr2-diagnostic-runtime-stage-v1/result.json')), \
+             patch.object(M,'STAGE_SHA','cfc49703f9a4bfe0d09cf9bc25d4b1e570875c6762c76576bdbe28d83bc55c5f'), \
+             patch.object(M,'load',load):
+            for case in ('ok','eos','cached','boolean_cache','count','missing_vector','duplicate_id','nan','unnormalized',
+                         'selected_misaligned','top_misaligned','abort','wrong_config','boolean_graph_bucket'):
+                output=Path(temporary)/(case+'.json');posts=[]
+                def transport(request,timeout):
+                    url=request.full_url if hasattr(request,'full_url') else request
+                    if url.endswith('/server_info'):
+                        self.assertEqual(timeout,10);value=copy.deepcopy(info)
+                        if case=='wrong_config':value['prefill_decode_interval']=4
+                        if case=='boolean_graph_bucket':value['cuda_graph_config']['decode']['bs'][0]=True
+                    elif url.endswith('/v1/loads?include=core,spec'):
+                        self.assertEqual(timeout,5);value={'loads':[dict.fromkeys(M.IDLE_KEYS,0)]}
+                    else:
+                        self.assertEqual(url,'http://192.168.23.25:31041/generate');self.assertEqual(timeout,600)
+                        self.assertEqual(request.get_method(),'POST');body=json.loads(request.data);posts.append(body)
+                        self.assertEqual(body['input_ids'],ids)
+                        self.assertEqual(body['rid'],'codex-prefill-native-shared-cpu-native-first-output')
+                        self.assertEqual(body['cache_salt'],'codex-prefill-native-shared-cpu-native-first-output-cache')
+                        self.assertEqual(body['sampling_params'],dict(max_new_tokens=1,temperature=1.,top_p=.95,
+                            top_k=-1,min_p=0.,frequency_penalty=0.,presence_penalty=0.,repetition_penalty=1.,ignore_eos=False))
+                        self.assertEqual(set(body),{'input_ids','rid','cache_salt','stream','sampling_params','return_logprob',
+                            'logprob_start_len','top_logprobs_num','token_ids_logprob','return_text_in_logprobs'})
+                        self.assertIs(body['stream'],False);self.assertIs(body['return_logprob'],True)
+                        self.assertEqual((body['logprob_start_len'],body['top_logprobs_num']),(-1,3))
+                        self.assertIs(body['return_text_in_logprobs'],False)
+                        self.assertEqual(body['token_ids_logprob'],list(range(M.VOCAB_SIZE)))
+                        meta={'prompt_tokens':114990,'completion_tokens':1,'cached_tokens':0,
+                            'finish_reason':{'type':'stop' if case=='eos' else 'length'},
+                            'output_token_logprobs':[[lp,7]],'output_top_logprobs':[[[lp,0],[lp,1],[lp,2]]],
+                            'output_token_ids_logprobs':[[[lp,i] for i in range(M.VOCAB_SIZE)]]}
+                        if case=='cached':meta['cached_tokens']=1024
+                        if case=='boolean_cache':meta['cached_tokens']=False
+                        if case=='count':meta['completion_tokens']=2
+                        if case=='missing_vector':meta['output_token_ids_logprobs'][0].pop()
+                        if case=='duplicate_id':meta['output_token_ids_logprobs'][0][-1][1]=0
+                        if case=='nan':meta['output_token_ids_logprobs'][0][0][0]=float('nan')
+                        if case=='unnormalized':meta['output_token_ids_logprobs'][0][0][0]=0.
+                        if case=='selected_misaligned':meta['output_token_logprobs'][0][0]-=1.
+                        if case=='top_misaligned':meta['output_top_logprobs'][0][2][0]-=1.
+                        if case=='abort':meta['finish_reason']={'type':'abort'}
+                        value={'output_ids':[7],'meta_info':meta}
+                    observed.append(url)
+                    return io.BytesIO(json.dumps(value).encode())
+                with patch.object(M.urllib.request,'urlopen',transport):
+                    if case in ('ok','eos'):
+                        with patch.object(M,'LABEL','codex-prefill-native-fresh-'+case):result=M.native_first_output(output)
+                        matched_reports.append(result);matched_bodies.append(posts[0])
+                        self.assertEqual(json.loads(output.read_bytes()),result)
+                        self.assertEqual(result['prompt_tokens'],114990)
+                        self.assertEqual(result['input_ids_sha256'],M.FIRST_OUTPUT_ID_SHA)
+                        self.assertEqual(len(result['output_vocab_logprobs'][0]),154880)
+                        self.assertIs(result['timing_qualification'],False)
+                        self.assertEqual(result['model_quality'],'UNASSESSED')
+                        self.assertFalse(any(k in result for k in ('ttft_s','request_wall_s','input_tok_per_ttft_s')))
+                    else:
+                        with self.assertRaises((AssertionError,ValueError)):M.native_first_output(output)
+                        self.assertFalse(output.exists())
+                self.assertEqual(len(posts),0 if case in ('wrong_config','boolean_graph_bucket') else 1)
+        self.assertEqual(len(locks),14)
+        self.assertEqual(sum(url.endswith('/generate') for url in observed),12)
+        self.assertEqual(matched_bodies[0],matched_bodies[1])
+        for field in ('rid_sha256','cache_salt_sha256','request_body_sha256'):
+            self.assertEqual(matched_reports[0][field],matched_reports[1][field])
+
+    def test_native_first_output_preaction_refusals(self):
+        inputs=M.G/'codex/nsr2-cache-depth-bridge-root/nsr2-cold114990-input-ids-v1.json'
+        pin='cd0083e2271cfddb868fd0ce06376194ccdd13c346dff76eb3ff67241c77ca8c'
+        with tempfile.TemporaryDirectory() as temporary,patch.object(M,'load',side_effect=AssertionError('NO_LOCK_OR_HTTP_IMPORT')):
+            out=Path(temporary)/'not-created.json'
+            for flag in (1,0,'1',None):
+                with patch.object(M,'NATIVE_FIRST_OUTPUT',flag):
+                    with self.assertRaisesRegex(ValueError,'NATIVE_FIRST_OUTPUT_BOOLEAN'):M.native_first_output(out)
+            with patch.object(M,'NATIVE_FIRST_OUTPUT',True):
+                with self.assertRaisesRegex(ValueError,'FIRST_OUTPUT_INPUTS_UNBOUND'):M.native_first_output(out)
+                with patch.object(M,'FIRST_OUTPUT_INPUTS',str(inputs)):
+                    with self.assertRaisesRegex(ValueError,'FIRST_OUTPUT_INPUTS_ALL_OR_NONE'):M.native_first_output(out)
+                with patch.object(M,'FIRST_OUTPUT_INPUTS',str(inputs)),patch.object(M,'FIRST_OUTPUT_INPUTS_SHA','0'*64):
+                    with self.assertRaisesRegex(ValueError,'FIRST_OUTPUT_INPUTS_PIN'):M.native_first_output(out)
+                bad=Path(temporary)/'bad.json';bad.write_text(json.dumps({'input_ids':[0]*114990}))
+                with patch.object(M,'FIRST_OUTPUT_INPUTS',str(bad)),patch.object(M,'FIRST_OUTPUT_INPUTS_SHA',M.sha(bad)):
+                    with self.assertRaisesRegex(ValueError,'FIRST_OUTPUT_EXACT_OMP_IDS'):M.native_first_output(out)
+                with patch.object(M,'FIRST_OUTPUT_INPUTS',str(inputs)),patch.object(M,'FIRST_OUTPUT_INPUTS_SHA',pin):
+                    with self.assertRaisesRegex(ValueError,'ROOT_BINDINGS_UNBOUND'):M.native_first_output(out)
+            self.assertFalse(out.exists())
+
+    def test_native_first_output_counter_completion_has_no_timing(self):
+        inputs=M.G/'codex/nsr2-cache-depth-bridge-root/nsr2-cold114990-input-ids-v1.json'
+        pin='cd0083e2271cfddb868fd0ce06376194ccdd13c346dff76eb3ff67241c77ca8c'
+        lp=-__import__('math').log(154880)
+        with patch.object(M,'NATIVE_FIRST_OUTPUT',True),patch.object(M,'FIRST_OUTPUT_INPUTS',str(inputs)), \
+             patch.object(M,'FIRST_OUTPUT_INPUTS_SHA',pin),patch.object(M,'SEMANTIC_NONCE','codex-prefill-native-shared-cpu'):
+            spec=M.first_output_plan(require_bound=True)
+            request=dict(schema='GLM53_PREFILL_NATIVE_FIRST_OUTPUT_V1',cached_tokens=0,uncached_tokens=114990,
+                input_ids_sha256=M.FIRST_OUTPUT_ID_SHA,prompt_tokens=114990,completion_tokens=1,
+                input_ids_source=spec['input_ids'],sampling_params=spec['sampling_params'],timing_qualification=False,
+                rid_sha256=hashlib.sha256((spec['request_identity_base']+'-native-first-output').encode()).hexdigest(),
+                cache_salt_sha256=hashlib.sha256((spec['request_identity_base']+'-native-first-output-cache').encode()).hexdigest(),
+                output_ids=[7],output_logprobs=[lp],output_top_logprobs=[[[lp,0],[lp,1],[lp,2]]],
+                output_vocab_logprobs=[[lp]*154880])
+            before={};after={};repeat={}
+            for host,(rank,_) in M.HOSTS.items():
+                values={f'sglang:prefill_effective_tokens_total|{tag}':0 for tag in ('input','device_hit','host_hit','storage_hit')}
+                before[host]=dict(schema='GLM53_PREFILL_NODE_METRICS_V1',host=host,rank=rank,node_local_exporter=True,
+                                  captured_epoch_s=1.,values=values)
+                after[host]=copy.deepcopy(before[host]);after[host]['captured_epoch_s']=2.
+                after[host]['values'].update({'sglang:prefill_effective_tokens_total|input':114990,
+                    'sglang:per_stage_req_latency_seconds_count|prefill_forward':1,
+                    'sglang:cuda_graph_passes_total|prefill_none':113})
+                repeat[host]=copy.deepcopy(after[host]);repeat[host]['captured_epoch_s']=3.
+            result=M.first_output_completion(before,after,repeat,request)
+            self.assertEqual(len(result['ranks']),4);self.assertIs(result['timing_qualification'],False)
+            self.assertEqual(result['diagnostic_kind'],'native-cold-prefix-first-distribution')
+            self.assertFalse(any('seconds' in k or 'ttft' in k for k in result))
+            for field,wrong in (('sglang:prefill_effective_tokens_total|input',114989),
+                                ('sglang:cuda_graph_passes_total|prefill_none',112),
+                                ('sglang:prefill_effective_tokens_total|device_hit',1)):
+                a=copy.deepcopy(after);r=copy.deepcopy(repeat)
+                for packet in (a['strix-3'],r['strix-3']):packet['values'][field]=wrong
+                with self.assertRaises(ValueError):M.first_output_completion(before,a,r,request)
+            bad=copy.deepcopy(request);bad['output_logprobs'][0]-=1.
+            with self.assertRaisesRegex(ValueError,'NATIVE_SAVED_SELECTED_ALIGNMENT'):
+                M.first_output_completion(before,after,repeat,bad)
+            bad=copy.deepcopy(request);bad['output_top_logprobs'][0][2][0]-=1.
+            with self.assertRaisesRegex(ValueError,'NATIVE_SAVED_TOP_ALIGNMENT'):
+                M.first_output_completion(before,after,repeat,bad)
+            for key in ('rid_sha256','cache_salt_sha256'):
+                bad=copy.deepcopy(request);bad[key]='0'*64
+                with self.assertRaisesRegex(ValueError,'NATIVE_FIRST_OUTPUT_REPORT'):
+                    M.first_output_completion(before,after,repeat,bad)
+
     def test_actual_timer_fifo_drain_without_synchronize(self):
         events=[]
         class Event:

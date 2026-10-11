@@ -1,0 +1,109 @@
+{
+  "comparison_commit": "e6249c262c672f531868edb3d4bb089ecaac3279",
+  "complete_maintained_checks": {
+    "helper": {
+      "actual_session": 94523,
+      "exit_code": 0,
+      "groups": 9,
+      "terminal_chunk": "1383f6"
+    },
+    "parent": {
+      "actual_session": 73061,
+      "exit_code": 0,
+      "groups": 14,
+      "terminal_chunk": "b1a6cd"
+    }
+  },
+  "historical_fixture_scope": "Test-only authenticated original D3 path/SHA resolution plus explicit stale working-source refusal. Runtime ordinary collector is unchanged; prior failures remain in the CPU receipt.",
+  "independent_source_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-independent-source-review-v1.json",
+    "sha256": "37d90b0b89fcb44d73684cf9e7c389de92555dcc9d072643c3db33b29a1d9f80"
+  },
+  "input_ids": {
+    "count": 114990,
+    "list_sha256": "a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a",
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-cold114990-input-ids-v1.json",
+    "provenance": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-cold114990-offline-tokenizer-cpu-v1.json",
+      "sha256": "d02430f375073c3964e56e9eaf0c4583e4bc0420dcd5da293b4a46a3f5bbfb19"
+    },
+    "sha256": "cd0083e2271cfddb868fd0ce06376194ccdd13c346dff76eb3ff67241c77ca8c"
+  },
+  "lifecycle": {
+    "http_budget_seconds": 600,
+    "inherited_EX": true,
+    "outer_budget_seconds": 4200,
+    "owned_request_budget_seconds": 900,
+    "restoration_and_owned_cleanup": "existing unconditional parent/outer path",
+    "unchanged_supervisor": true
+  },
+  "native_reports": {
+    "cold": "Complete first-output vector and selected/top3 alignment",
+    "completion": "Explicit native diagnostic schema/kind with timing_qualification=false; no throughput rates"
+  },
+  "observation_scope": "Observed graph configuration comes from one coordinator; rank source/PID/exporter identity does not establish per-rank graph or WMMA execution.",
+  "qualification": {
+    "actual_WMMA_invocation": "UNOBSERVED",
+    "actual_native_run": false,
+    "full_OMP": "UNASSESSED",
+    "native_cold_first_distribution": "UNASSESSED",
+    "ordinary_sampling_law": "UNASSESSED",
+    "physical_roofline": "UNASSESSED",
+    "positive_DECODE_and_C4": "UNASSESSED",
+    "production_promotion": false,
+    "source_and_CPU": true,
+    "timing": "UNASSESSED"
+  },
+  "request_policy": {
+    "conservative_reservation": 116032,
+    "endpoint": "/generate",
+    "forced_reference": false,
+    "input_tokens": 114990,
+    "logprob_start_len": -1,
+    "max_new_tokens": 1,
+    "native_RID_and_salt": "existing effective_nonce() binding",
+    "ordinary_EOS_and_penalties": true,
+    "return_logprob": true,
+    "return_text_in_logprobs": false,
+    "seed": null,
+    "temperature": 1,
+    "token_ids_logprob_count": 154880,
+    "top_logprobs_num": 3,
+    "top_p": 0.95
+  },
+  "schema": "GLM53_PREFILL_NATIVE_FIRST_OUTPUT_SOURCE_ROOT_ACTUAL_V1",
+  "scope": "Source-only opt-in native first-output diagnostic in the existing cold-prefill helper and parent; source and CPU qualification do not qualify native numerics, timing or full-session behavior.",
+  "source_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-source-cpu-v1.json",
+    "sha256": "35a76a32de4401e4ad032d2ec9fadc9bc39c37c62d04e4a5404f826d3d398271"
+  },
+  "source_files": [
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-v1/measure.py",
+      "sha256": "af8e14066fb33afc5ac6ce63677b20179783e5d934e233d7280ba727be45ba41"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-v1/test.py",
+      "sha256": "f866239ed9457b1f434da8728ccb471bfda30cc9dd52553ba5bab9b140e07452"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py",
+      "sha256": "e9457ed407eb4c06d5d2dfd0cc5f7fbc94de8197055ca9a9313d7b9fed165035"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py",
+      "sha256": "08f059aecd8902ee51bca714a404450816c94c585e9870375652bdee4b690236"
+    }
+  ],
+  "status": "SOURCE_CPU_AND_INDEPENDENT_REVIEW_PASS_NATIVE_FIRST_OUTPUT_DIAGNOSTIC_ONLY",
+  "unchanged_dependencies": [
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json",
+      "sha256": "d10981413edfc6228f7afb5e374943558e22ba008021bfb3982bade0446a0dc2"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py",
+      "sha256": "d7a5107516b566cf19cd45f23f384ede8bae77941ae13c1d7afb03bdc5675ee7"
+    }
+  ]
+}
