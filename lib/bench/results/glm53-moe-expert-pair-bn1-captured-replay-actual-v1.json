@@ -1,0 +1,1634 @@
+{
+  "AA_pairs_per_group": 4,
+  "actual_launch_commit": "8e28e80f",
+  "actual_terminal_exit": 0,
+  "actual_tool_session": 19606,
+  "all_16_synthetic_route_controls_bitwise_equal": true,
+  "all_192_eager_baselines_bitwise_equal": true,
+  "all_192_eager_candidates_bitwise_equal": true,
+  "all_192_graph_baselines_bitwise_equal": true,
+  "all_192_graph_candidates_bitwise_equal": true,
+  "archive_source": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/archive-expert-pair-bn1-captured-replay-root-v1.py",
+    "sha256": "fc9f79380c9a8311ab9c106469dab2667dce0ddc0d94b8e9409f0114d046d406"
+  },
+  "authoritative_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bn1-root-terminal-packet-v1.json",
+    "sha256": "18f78b8e71808d70640d4868dd8ec172dee783b72685988d724e4574d48aca0c"
+  },
+  "conditional_scope_unattested": [
+    "online_reload",
+    "loaded_object_state"
+  ],
+  "empty_intervals_per_group": 4,
+  "evidence_sha256": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/controller-owner.json": "a52d2b2a508544320f58993bc5889f0897efd700edaaa2a0ae112c015959e464",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/lease-acquired.json": "a70df69593796e111a56c41c2e8e14b5c2052d80e108b119491d2957c3cfa1c3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/owned-zero-and-retained-lease.json": "1e9a72db46d54c59d12f45b92e9991f8961863918cd614ee88ec7a26686acf5a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/owned/replay-parent-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/owned/replay-parent-descendants.json": "c2124f2c291662ab264a03bc59df4f82f6210c568e7132ec2a4f6b7ca2c866e2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/owned/replay-parent-output.jsonl": "6c89f5517aa4def8f05717d6cf064776fd625e8c5f7ae845b91158aa56c8c034",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/owned/replay-parent-owner.json": "bbc52647b9b7ba36f166ce9147d1bd05ebc857a322e4ac42bd835d7595b56780",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/owned/replay-parent-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/replay-parent-completion.json": "5dc381c9f33d53936ae3adf2acb350285e550bbfcb5b5ff08f58d09ae8013684",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/replay-parent-lease.json": "a70df69593796e111a56c41c2e8e14b5c2052d80e108b119491d2957c3cfa1c3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/replay-parent-stdout-summary.json": "de1582717cc02ae5b0c3410083e6adbdd8f16167e6b84baaf37ce3945aaaf627",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/result.json": "b67ea00414ffb53f4853f70b26e3c881e849553faa1596d0e43a86448d1f4227",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1-supervisor/source-plan.json": "962a589544bff7fb3ab4826ed6252614b22bfecd625d6065af22df8ef7a37392",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-1.log.owner.json": "ce737f379fb68b7c04cb292ba190c1c5926c456ed71bf11ccf51d98061093c6c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-2.log.owner.json": "6610654be991ad4f4d5bdd6fc2a2fbc9315af33bd263c8f2d9877c6ecde1cac5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-3.log.owner.json": "3b9626c6e3d35744070dd43c974502d1e82f75cfc2a2c017d23b38141586f69f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0-strix-4.log.owner.json": "6643c491d4f5b1c141a176ecea200c167379af4ecb0bbb4e0e159879138fa5a4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-0.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-1.log.owner.json": "c40b268e77fc1a042f3d75f0e3355f3f11ceed53d15fde296e8d3e9841f1bae6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-2.log.owner.json": "39ef9b7e7c39ec09a433f5a3e8210369b46c9536820df248425c9e4cf8a6ac3c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-3.log.owner.json": "8993a372acd10bc7037a05bf1d47a3af2bde292d4f4df8462e0f45d72d811e9d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1-strix-4.log.owner.json": "aa46318af79ca4e413d19be096cf018b5e220e2377445d0d864d6b3c82f367a2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-1.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-1.log.owner.json": "27ee1563c5adc4133e04280b9689f07fb9e7c6ea041b0babcdae7ca5da3ca9ac",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-2.log.owner.json": "94eba782c3cb7204de6953e3b81155b02c3b2294c94d2efed58e32763624587a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-3.log.owner.json": "ba019e7131c55d423fa817d229fdbed463a2200045d59d03833c6d1915beb2d3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2-strix-4.log.owner.json": "41362c1a37ede0a792094292ea3ea1360a80026aab06f19c319cfc0d059214a0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-2.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-1.log.owner.json": "5efb814ca8d66ae8dcc00464acb71dab7961886897f2795528bbcb6619f4e0b5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-2.log.owner.json": "62ff0c51632ddaa1547e23aaec1a3344d9fa466507dfac33452c7cbec4448917",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-3.log.owner.json": "a6f80c1c9fbc9a8154a9d570ba2e52bf7200f46698ace3d3f1663bbb4376ce0e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3-strix-4.log.owner.json": "8a6cdcbb1f53e211b04569c49e0d24c3ba4c198a30a699409fadaae5c4e7dd7b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-baseline-3.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-1.log.owner.json": "d7c40e9cf6f29028daaf2a6e71a456d12c34e20f0c15de63c73a72cae3d5bd3e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-2.log.owner.json": "5d5224190e9e59ebf74b21c0271580be6d9780649e579da1966a6004319350c7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-3.log.owner.json": "fe6da9f773214b929510569d4d85ca0c9b38e98ed0fc6fb27317d6f08e549d31",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0-strix-4.log.owner.json": "04419361bc2edd00a260eef8e3427b1704243ae36d2ec0dd259d3c8d180dc875",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-0.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-1.log.owner.json": "9a9e3169aa0eda5b6dcd8db365a0492231e0f555968cba4bfa2c545a00482b1d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-2.log.owner.json": "914a3cba0fb28eef19d97699cf1f039065fef455c90ca733c98948615e488f45",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-3.log.owner.json": "9ef91970cc937139f3a10b0944752c636bace1c3a44463566fc5edadfcbb8aaa",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1-strix-4.log.owner.json": "20dbbbcfa849ab4dca8a9d7afb43f4bae0444d2b882bf4b6897588caeaf6570d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-1.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-1.log.owner.json": "377eea168e5ec85a4eb11f1b056171ac0c20306e3d3427e132dd8aa259215333",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-2.log.owner.json": "8e772118e95bdbb84cf1333b5021b3bb3990be0415bf5386f3a4377b61796d69",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-3.log.owner.json": "8497c342abaa1265a8db123c01be71c59367c38d0131b7818b8b6d61acf27263",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2-strix-4.log.owner.json": "aedb0882304822fe92d878452fcecb23a2af5dfd8c357bbec79dc4981b30c323",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-2.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-1.log.owner.json": "97c0cffd110965b90d6c228e47a4ba980dac6977db035577b2baff361de65092",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-2.log.owner.json": "8c27cecb88b22a6019c0580596b49087cdbf43f32b438545661ab6de231fdbee",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-3.log.owner.json": "f7bdef8f5d88919479531eb4b7a3749c044caf74e91ed717dcfce7e4f79fad57",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3-strix-4.log.owner.json": "5560e18df7f18cbaa5bb0a06b281373711020be755ae3226c5ca0f9b285ca91e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-candidate-3.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-1.log.owner.json": "0357fa0f63a5d9965940d4b859080324ffc9cbd288b5589ecf33a5aa0585b2c3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-2.log.owner.json": "529427a3c0eec94e9e14e4a97d69c04524509e09dbe5c722119a661f067aeb24",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-3.log.owner.json": "5466cfdef8281a94a7d8f1cd80f3e1ad76f0590b4c6f0ffff4b427241c18a3a0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat-strix-4.log.owner.json": "b23309a0e668ece196bf877be267603a84afa5b83431ea86e77e5cf246a1c57d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-chat.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-1.log.owner.json": "feebcf5d47fa14944406f1e46b8bc5ef8c5b7067ebbffdf9359bb48f6fe92555",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-2.log.owner.json": "ee7352219e7aec54f8d90b51bfe733bf63be71c4825eccf5e32f553706e76fd7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-3.log.owner.json": "31e157291852e070e84ae12e4283ac5a6e88cb2d0f9e186672aa92b2fea6a57e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after-strix-4.log.owner.json": "99cad22c88fba89336d84eca27c955f3a6fd937b486e3a5a933a523bf8409cf4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/after.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/aggregate-cleanup.json": "385c43ee1c4442eee63d3093cfbb8ee23ab9f543f6874a20c28bc39bf09a8429",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/all-rank-baseline.json": "c241487c68ff5bc90edaa8990fa7c0c529bf8d6d13d21a8b72087246ff060e3c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-plan.json": "74ffcfee52acbd61e8779719905e96ba9f91488d90bd5ca8e06f7d7d6865095b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/copy-fixture.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/copy-fixture.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/copy-fixture.log.owner.json": "12dc38885c45a2a3697cf8159890ba261c5ce5e9a1757b3f7384d0e4be726619",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/copy-guardian.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/copy-guardian.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/copy-guardian.log.owner.json": "c34004e95e119ab8f35e94b59ca83ed7168b8013fccac6d81226c937a42d0e31",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/fetch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/fetch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/fetch.log.owner.json": "6675555494b88bdf56535ea065a03cefc153e70b4b683a5ccab67657f9b2ac35",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/fixture/plan.json": "fe9e85ab5779391b5e0b56ac57a0cd1a1c16cfbdc2f7d0a05fb85e3fc9f71a3f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/idle-immediately-before.json": "f90c1bf0142c52fbaa47ba6bfe42da14728ef0e026664ef5a64eb8d8e52086d8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/lane-result.json": "0fcb3b3ab96e493cfc64e7ff4f41ae12d42006d5cbfef4f0c45815efa14d37cd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/lane.json": "f8835cb97a5e919499f2e362aa6677cac9de9f5ceabcd429304b0ea5de4c92af",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/launch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/launch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/launch.log.owner.json": "635721259aed411c3810478c262b17170a6a6b5108cb24f6715f2c1fcf924498",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/mkdir.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/mkdir.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/mkdir.log.owner.json": "b59cdee69d3948025afee28993e6ec551a4d379ff9d10c9be594d3d27e7ca6c1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/fixture-owner.json": "20c1f7580e63a8e73c3e79362a2020641cc8e77a915dc1d9e303a0955c90a5dc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/fixture/plan.json": "fe9e85ab5779391b5e0b56ac57a0cd1a1c16cfbdc2f7d0a05fb85e3fc9f71a3f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/gpu.json": "71e74161041fc3156c4c24341aea5e0cce5dec0aeebd76f9681b281aab17ab4e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/guardian-owner.json": "03dd0fd1acd4a421eca86204699929c5210b1292f6cba83e3670b8a7e0612ac7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/guardian.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/launcher-owner.json": "fe9986695b9d400656c0d805cd361d9a99f32db8d0fd5ddfd5ef19898e0ee740",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/native-output/compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/native-output/compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/native-output/progress.jsonl": "11adb2ee0276c5afc94b095e9e4d4d6b3213233b2ae921a49d412d5391aa0db3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/native-output/result.json": "71e74161041fc3156c4c24341aea5e0cce5dec0aeebd76f9681b281aab17ab4e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/remote-idle-before.json": "9836ad965321a3db5c5a0e26d3ac8038ee70c373a76429d99e50370cffe21089",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/remote-result.json": "a32f2d05f7bd2daa2c869c5e300b0a41aa8911a1a51cb6de2c4bde51e484ebf2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/subreaper.json": "297afad25c08b763a2f5bc20a490dc1da041916875fe39490b2f0de50fa40035",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-pins.log": "bfe3998210c2a5e7f5ef330f5d1eb0ee894054ca9490b2b97628c0bd21dc33ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-pins.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-pins.log.owner.json": "32e76af52709d26956f368b4229353ca8761fd44360739d0aa63e4c48a3253f2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/stop.log": "825b0c59b2c3ed113d660b2851c7c044f69dec9463e74643043b5e1f62099867",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/stop.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/stop.log.owner.json": "310ef077d07a82a28bc2269de69dda78575f8242772fd3cbf147c53a0b44adf7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/copy-fixture.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/copy-fixture.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/copy-fixture.log.owner.json": "bbdd0c365677080215cf7591c5ea99c6ee92f7531d984146bc9a2c115001f348",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/copy-guardian.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/copy-guardian.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/copy-guardian.log.owner.json": "6af4bf93bb5cd557db94a9f784800a46bc4ceed59eeedde46385ed47410cbd8c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/fetch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/fetch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/fetch.log.owner.json": "9ca26983f22e53ad921948c1e6bc800b054c3a09b751daecbdb13f5d82d9208d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/fixture/plan.json": "01e414e061c91618efeb3951ea1966c4a4cc526bb68fd8556ac072d973f5b6de",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/idle-immediately-before.json": "48470f7ffba8688944c49bc3e45c394cf4a553e017fb31324b35d5dd3ab03b8f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/lane-result.json": "0fcb3b3ab96e493cfc64e7ff4f41ae12d42006d5cbfef4f0c45815efa14d37cd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/lane.json": "bd3367a4edbf1bdd4b3cd3c106b13937ad904c0109df979cf2a88aea74c8db1a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/launch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/launch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/launch.log.owner.json": "6d2c591dfee8986dd63ae6559744a6408f63e4458aa5325192c2079789dbbab4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/mkdir.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/mkdir.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/mkdir.log.owner.json": "1fd89f83a44f9d7552c94596b9e6f232b1404fdd7a22da6a99851c7e6ffd813e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/fixture-owner.json": "35e5dbf334ccbdb3a15ae3f1ba38001ca0b9f3ea84f5f4b23bd1337f1d44632a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/fixture/plan.json": "01e414e061c91618efeb3951ea1966c4a4cc526bb68fd8556ac072d973f5b6de",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/gpu.json": "77e578043a8c8174baf289f91f1d7f1fa1740b3251fb48d2a811a1b93684333f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/guardian-owner.json": "c6fd62cd911acd73e27e93f1907ddd3508928b0eb3814d1d21502bf7666eecab",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/guardian.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/launcher-owner.json": "40f9e86170e2474856e0a8e13cc2960c171347f173f8af00f29b1308b0c652b6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/native-output/compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/native-output/compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/native-output/progress.jsonl": "2d94554b6efa0ffd444cf9c8c873abc098c586d06f40c56a65ab3d7b42267db2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/native-output/result.json": "77e578043a8c8174baf289f91f1d7f1fa1740b3251fb48d2a811a1b93684333f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/remote-idle-before.json": "43e5bfbfe5ff5199d3e1e4a169daeb5fc9577a4066b68121233e2f7c9818d4ad",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/remote-result.json": "c1c83f66cb04d8009cf9305632030abbb8dc19fcb11c45b8ed9191eda242cac2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/subreaper.json": "c53812502e631dfed3ebde5e4a8f4adcef21e6ef443ecb294c79f1a338f98cfa",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-pins.log": "bfe3998210c2a5e7f5ef330f5d1eb0ee894054ca9490b2b97628c0bd21dc33ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-pins.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-pins.log.owner.json": "7463db7d2ff083454bbcfa156c8203e5e92d96a3368c745543cf16c15d8c8788",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/stop.log": "2c71f23c36c7216fd295b7b5e2ceacb359a7c6f7a98acd51e656324a67dc72e0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/stop.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/stop.log.owner.json": "ac38df8d2b630c98425d1fbacdaf018fe236f18920e609a26c81896da2ef9644",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/copy-fixture.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/copy-fixture.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/copy-fixture.log.owner.json": "670cf7a0d7b7c626221918f039e822621f310f6a742c216c405489b8ac55c2a5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/copy-guardian.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/copy-guardian.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/copy-guardian.log.owner.json": "66471cef2a7fd4d100755ef7f94a660f3ba9200808d1ab282ba1f3d880f88f78",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/fetch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/fetch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/fetch.log.owner.json": "ee6dcd627e58767f3de000f6183a42ad84775de96e094bd84f4501a94f5054de",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/fixture/plan.json": "c68b43c64022e244006c49f5330e6e1cb73dfb7ae66375d245d12c0fca779ed7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/idle-immediately-before.json": "1f314fcabdcaf72059468dea4e7c2a4d1a3fbfd35db4d933ed5264b2332563f8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/lane-result.json": "0fcb3b3ab96e493cfc64e7ff4f41ae12d42006d5cbfef4f0c45815efa14d37cd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/lane.json": "85d1f636c0fb5839bc51323163293b926287112d8055ccca41dbbf1344d57e19",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/launch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/launch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/launch.log.owner.json": "6dda39c06dd9e9ea1d8f07ae0e3fd1d74dbaddc39a555488301bc55528808877",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/mkdir.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/mkdir.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/mkdir.log.owner.json": "0259a77666fb953c8341be4ae4c355ee773779dd3fd90f009bac7b640a082b50",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/fixture-owner.json": "a0b871cf54381b53486ee625476106376ff8b9d0085cd3d4cfb963fb7d99b017",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/fixture/plan.json": "c68b43c64022e244006c49f5330e6e1cb73dfb7ae66375d245d12c0fca779ed7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/gpu.json": "23c0f03b536eaaefae13e911d8eea987e2ca3d6e7ffb10f9f23dccf840234837",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/guardian-owner.json": "9e7717e3f73a622474f9946643be46792a855e28464d4564bcb592bc4e244250",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/guardian.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/launcher-owner.json": "c78b291fa23dd0c5cee86bfdfe891fcc5e3079018b4364228c052c62ef05f40b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/native-output/compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/native-output/compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/native-output/progress.jsonl": "da8132ece31969bc987256d78722ea5e77b7968f22f31a035c13b40f1bd4996b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/native-output/result.json": "23c0f03b536eaaefae13e911d8eea987e2ca3d6e7ffb10f9f23dccf840234837",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/remote-idle-before.json": "5e99d0153207547382086253f8c56ee29fd9f6291142f9b8b00892e3dc8f1b79",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/remote-result.json": "fd5bf2f11bff35eda14c0b98eeaade4b32cd68fdabb52dfd275edbc009b56812",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/subreaper.json": "4501dd4f48164a4dcf703d2aa35d39206f9daa669ef502a80a0e8391c87be9ac",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-pins.log": "bfe3998210c2a5e7f5ef330f5d1eb0ee894054ca9490b2b97628c0bd21dc33ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-pins.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-pins.log.owner.json": "0c62d9e47919c240429e784a5856dd67a156fa9279b72733e5cd941c0f869a4b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/stop.log": "280a8017c3c07ff3ae140536ff4c54b009004d7e558aa937aa6c11f1e7e2485e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/stop.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/stop.log.owner.json": "fb406617e09509a33165d9a684a4fbd07c8580ab8e7855aabd314551f99ec7be",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/copy-fixture.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/copy-fixture.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/copy-fixture.log.owner.json": "cdad63e065eb74c33f525ec7cf87931c7d29aabbadaf8489bba9124fa099bd8b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/copy-guardian.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/copy-guardian.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/copy-guardian.log.owner.json": "d6f6c72ee2e49a621e5288fd47f107df6a528ecbcff44616dc124b1df9411853",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/fetch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/fetch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/fetch.log.owner.json": "90690179dc32fbbc017b03c224a7142145a8bdbfaef7e7d32df23f449527f48c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/fixture/plan.json": "243536ccaca125f9c120ad229e4f3b8cbd4c2038fbd2f83172b5d205734aaafb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/idle-immediately-before.json": "b653b0c80ef0a5441292a11ae5700ee126e5accab380d450433d29b274b19556",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/lane-result.json": "0fcb3b3ab96e493cfc64e7ff4f41ae12d42006d5cbfef4f0c45815efa14d37cd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/lane.json": "03e1abbd7472dfd79917079b0cb5d9f2102fa42760de057fef793c41a8d7db48",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/launch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/launch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/launch.log.owner.json": "40fa4340d3ee44d03330dc12aa1d549e3ad3ec9c81607c17baf2b101b14a6eff",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/mkdir.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/mkdir.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/mkdir.log.owner.json": "ad81b7c87862e6d2b2b9da812965596c8dc1fd62612190a0e06bc5dc8d445be1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/fixture-owner.json": "15e731a11537fb1db37dd98758c6bd2ec0d404283490d28f68f3b48f587fc318",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/fixture/plan.json": "243536ccaca125f9c120ad229e4f3b8cbd4c2038fbd2f83172b5d205734aaafb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/gpu.json": "a39eb962b4b46d6e2784dcf901e12e143a2771fda715eb888d99e9f17b2b9160",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/guardian-owner.json": "c2975a7fab98447f39a54232ad95c16384a804da7384bf1579b1efd4494ad464",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/guardian.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/launcher-owner.json": "823352800dc27e3100112612e47dfed86d9b86ac75a479db81258c461fab11c3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/native-output/compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/native-output/compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/native-output/progress.jsonl": "8a11cef7a051ba1c26a2dadee89130077c79286d0fe333de3bd356987f2a13ac",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/native-output/result.json": "a39eb962b4b46d6e2784dcf901e12e143a2771fda715eb888d99e9f17b2b9160",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/remote-idle-before.json": "74aaf2978fcbe460bc811f56be346e1ecd51b65a5886ddfdb8ac9d40e86390d6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/remote-result.json": "cf8396f575fdcecbe8aef7116782d7b3ec0231844fec71727549c0ff6621267a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/subreaper.json": "5d23dfaf32e1aae26ec8b42cbd67808e9aa5b6acf685899d8eb65fd39f52ab48",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-pins.log": "bfe3998210c2a5e7f5ef330f5d1eb0ee894054ca9490b2b97628c0bd21dc33ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-pins.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-pins.log.owner.json": "51bc9713aa585a416e240a26f05818228b4c0c7331abbd67854e299716ae1555",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/stop.log": "9baba2236fc9670adc68b4cf8c6d1416ddf997e5cccd54290a1e26d3939b6e21",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/stop.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/stop.log.owner.json": "63fda0938f1d3b0d7791c05fd490c8cb995a1ed2992868a4c9670da99a036472",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-1.log.owner.json": "a95d50611ad9b8d589d9b319afb210657eaf3dab8cc5fa3119224f50b0edbbaf",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-2.log.owner.json": "93dbc04635fb1614ab7478e80b64bcc66fb51b8da33e9e9078317d98bf1795d0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-3.log.owner.json": "ffcf8b635a10a97994478fe2f61bb9c46033a15d0774c6239a1d76f789883cb7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0-strix-4.log.owner.json": "41fa00de562bdb2150db823900236fcbc975ea7fed5f73544c1813d667339739",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-0.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-1.log.owner.json": "cb2a2f21b5da95386a62508b9a7543fbef5c6a2fa247176e5ff7d77a382dc691",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-2.log.owner.json": "03951e7a9b90563ee60c7adccb6486196e22aefbd8977b84b3033bd1ac43cf33",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-3.log.owner.json": "e30eaff1439cb2fadf041e2e1eceedc2009eafa8ad07ae32568003f9824b575a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1-strix-4.log.owner.json": "421959232efed2be49db83b2e11eacc80fc3eae6fa803fc0809df8b1aea670b0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-1.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-1.log.owner.json": "50c11fb4441a1fd9ea2b7f74d2ef82d89b1bda7352447d72735e416e0d9bea1d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-2.log.owner.json": "7175f85f1fd3ea7dcf42de52ef9236321d3355f1eca17e60b907e04f59fbe43c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-3.log.owner.json": "3a9ec7b2db80a118cc453e29b3239687276ed3c6a4c48df51c7e866304695263",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2-strix-4.log.owner.json": "d33d40a13cdf757ef18bb07ef80894d96efc45b19f009bf75a348155da03e9de",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-2.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-1.log.owner.json": "af005a18040ab0cb0aaaa7b755c9294a0175b6985746758e72db1edbc8f568ae",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-2.log.owner.json": "b32b941aba6883244c3e67caea118be744ec8f9ef6972f90d8e569690e417db2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-3.log.owner.json": "f5a1f6dc8b0cc728c4132a021ac5b272b0b8b5ec59010a7d782ec332f2659004",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3-strix-4.log.owner.json": "268491e9a7eed37c8b19fa6e76266d50468fe724669f7bcc0e1262e7d366e4e8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-baseline-3.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-1.log.owner.json": "c2fde7ddc9228a1c21fb85626eb88341b2f5062dbb8b05dacafbcc9fde3cabce",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-2.log.owner.json": "96fa58d867c171bf10f6c79181163ea8c978a82aabef44cd2f8e22003110f969",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-3.log.owner.json": "17338d983c61dc08d9b2d304d1d7a7166df0db4e15cbbfc2b496dda5115c90bf",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0-strix-4.log.owner.json": "7765ea18605835baf7d81421b6d214d47396551920410f3c849f7e3e5ac670cb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-0.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-1.log.owner.json": "49d930a20af25c1f7b32efea1c9ab37ecc5f5ad88760107c38bf6c195cca74db",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-2.log.owner.json": "2387657cc6c35b00df7215c2e6e6d1eea7fad3581c7c976f2c7d2b083cd5cf4b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-3.log.owner.json": "ff42385b6f1b3201b3a4e8febf9afff3d29dc59322d5c2ecd82611cd97d3287e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1-strix-4.log.owner.json": "e649092f53abd1548cee2a556e2b7a578d5440b47ae41d6f63ec63832743072a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-1.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-1.log.owner.json": "ccc76a3e647561735fee5a403c626b02058f69d69e3789ba3fe18f68aecbb105",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-2.log.owner.json": "a45329cd4b111560f63d1e9d47e0649f3ef12930967761c7543d6c2e5babf681",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-3.log.owner.json": "a7a24d9ac8877d9739d4c18367924c0b869b708ca31942de4d60c8e4b0fa8ac1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2-strix-4.log.owner.json": "af4586a7866fc34d6e40e3652704dcce4bcd671716518f05686ed9b19033c937",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-2.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-1.log.owner.json": "cfde79cf0e2726457c73a9872ab177639120c67cf94e002fd10c6fbe5ea357b5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-2.log.owner.json": "f8018e6fc76e335e9b3a07f28396ee23412c067b6b8123959f402326fae174ab",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-3.log.owner.json": "54d61b62bc1047ac30d00cd29c13e1fe181b93fc15bafd4cbb66ad641ed7e18a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3-strix-4.log.owner.json": "66ba2979d77d95b7308f5f3c263a976e1eb230bcc10dce97f68d22e72c160e35",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-candidate-3.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-1.log": "33d752f1140ff43a6e3fb8bbf35c248889546ae5ff8cf99c25d709d25ad3b4ec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-1.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-1.log.owner.json": "027aa1face9fd8dcc647fac1531800278df823dbc95a0e9054c5cabbae7a6d4c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-2.log": "b2147a7734bb2f52ea2b24ed2cbc79c1b8593c5776b834a44e81ba20e60e09a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-2.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-2.log.owner.json": "cf999e58bcf3250dd1cc989cce46e2fb2d7c4284c2a0f46703f475b612879a46",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-3.log": "147585f2f563c709fee1a3b3fefff60db237b896d999cea9cd2c8986e403ec62",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-3.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-3.log.owner.json": "dd2d543ec11a0d922a4f3b14a39d0d077956ce08085f99e568075cd240e1b7f1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-4.log": "ae26daad0cca52e4aac7e2978df27a8c52c28622c1f095fa76eda5554452c5e6",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-4.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before-strix-4.log.owner.json": "0c0f776ceb9621263fed35e72328f1e42f7be0560ee6d2abebe5e05850af4e5e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/before.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-plan.json": "ff57c3c0654681bce8cf7c45d01be6648f871ddadcbf8e40c6473920bb13e6c2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/copy-fixture.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/copy-fixture.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/copy-fixture.log.owner.json": "38852e7d109382fd936dd05ee41a95f2e16402f92705a0227a9c10cb9db28841",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/copy-guardian.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/copy-guardian.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/copy-guardian.log.owner.json": "aa1dcc5af8095a5670bffcb3107f55ad87c619457f3820e03b82d5a8ba4e690f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/fetch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/fetch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/fetch.log.owner.json": "d43eeec1122ef994fd315703153f3c8d2bed05360fe33ce374583b7c4b5c0552",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/fixture/plan.json": "e49a15d62fc1da2c8e413b5defd09d84046fbefdd811bcaa6e82f290d510757e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/idle-immediately-before.json": "b1fa5dc1f45e8655c9580c96983c61c857d5eb4329491a8db99563ea7c755ab2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/lane-result.json": "0fcb3b3ab96e493cfc64e7ff4f41ae12d42006d5cbfef4f0c45815efa14d37cd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/lane.json": "6e0fb56ec7bbcf822b35f8697611f076ccc7bc7c96fea0f514b5ba52fb84f924",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/launch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/launch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/launch.log.owner.json": "631158a413f48a69a283212f7bebcd9f8e63c40998e231ebf8e7737fca6783c9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/mkdir.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/mkdir.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/mkdir.log.owner.json": "3d4b8cb2ee8229e6c2f1eb3e4e27f7bdbe9100f5e91218f8301e74af308e69c8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/fixture-owner.json": "cbf0f5d7813ed5af3eb2b4d44bfe0a38c3751a086b1104fa8d78f4884bceeab3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/fixture/plan.json": "e49a15d62fc1da2c8e413b5defd09d84046fbefdd811bcaa6e82f290d510757e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/gpu.json": "50c9f42fbbe7ec3c905a807224b5f8ebe4516fa1dd7b7c18bf60eee026503925",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/guardian-owner.json": "24d2e3803ca801f12e7e5bbbc81486b8d3bb2aca22890ec16d518f1406e1ad61",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/guardian.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/launcher-owner.json": "d4b87d5399c72c05e0f946f1226105f9d203f5a645baf5e7d4d422139b453afa",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/native-output/compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/native-output/compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/native-output/compiler/metadata-16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a.hsaco": "16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/native-output/compiler/metadata-959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4.amdgcn": "959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/native-output/compiler/paired-2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437.hsaco": "2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/native-output/compiler/paired-d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc.amdgcn": "d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/native-output/progress.jsonl": "52668dcefb3bcabb14adcbaaabde13ac576ca12b90bbcc08e4d1c014fb81374c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/native-output/result.json": "50c9f42fbbe7ec3c905a807224b5f8ebe4516fa1dd7b7c18bf60eee026503925",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/remote-idle-before.json": "1fff0471b93fd63a0522dc0bb168c6806f34830150aa8f40feb31a8c94ab9ad0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/remote-result.json": "e74a6a478a508ea7f5a23dc5e5a83eb189f40814971778f189a9d8f1a0836d9c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/subreaper.json": "99c0cb5cadd2691cd29e1d024516adc94e2e92e04bed43408870b1bc7de633d7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-pins.log": "bfe3998210c2a5e7f5ef330f5d1eb0ee894054ca9490b2b97628c0bd21dc33ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-pins.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-pins.log.owner.json": "65faa7faecd610d35fc056ac9350dc9daadb788a5da447076e5a8440c5cc9807",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/stop.log": "697f09a64029cc6f3e37feeb0ba35a66d288d51514223939762933149a7b3e0e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/stop.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/stop.log.owner.json": "c61916166980c8209fb9d7729624426ade0bc070c57efb02038f601231f3a114",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/copy-fixture.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/copy-fixture.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/copy-fixture.log.owner.json": "8b8b280384dbbd49fc783795c2d7a03504c19084a553046a82ca1daa735bb32b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/copy-guardian.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/copy-guardian.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/copy-guardian.log.owner.json": "558dee875a700f678dbed3c9e931243ded78881c6c1313419be8895452decddc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/fetch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/fetch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/fetch.log.owner.json": "c6e35abe03ba48ccc6243c287d3ded22c4ab77cdfe09b8cd683a1b0661f90cd9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/fixture/plan.json": "6e340e3136c245f34adab1f09a94fef5be7f2be67386d0144d5423bbeaae0819",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/idle-immediately-before.json": "9e70eb287cf7b138bd2fa758b9522eca64df03f13282cb343d3b50d632d7d6e4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/lane-result.json": "0fcb3b3ab96e493cfc64e7ff4f41ae12d42006d5cbfef4f0c45815efa14d37cd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/lane.json": "7f1390a2275aafb936c1fd4a53c3298105353a26afef629ea2b2fc55752ca937",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/launch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/launch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/launch.log.owner.json": "cde099ec3f4d3cc70768fb65fb5722c0add1531f44a92b85c94b6a81d5d5e1ff",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/mkdir.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/mkdir.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/mkdir.log.owner.json": "9e9390b8518941229ddc30ea45243f4d703cb704ba6b89811628ae08f45e8bef",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/fixture-owner.json": "6828661868745d254d4828ea03ab307d42af48defbe019ded70895e2e0821170",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/fixture/plan.json": "6e340e3136c245f34adab1f09a94fef5be7f2be67386d0144d5423bbeaae0819",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/gpu.json": "58be76773e95fb2695b84893dba2b5a6bdbd5f76fc5d6a459e52c5c1f8c6be33",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/guardian-owner.json": "a9e8de6b628b484f83436bb3f4a79dff3650f375cb3718e123e99529ebfcdcc5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/guardian.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/launcher-owner.json": "f3e9cacd8bf414d54a25e5abe22fface30d873a2df1d8feb1722fd731c41112a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/native-output/compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/native-output/compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/native-output/compiler/metadata-16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a.hsaco": "16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/native-output/compiler/metadata-959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4.amdgcn": "959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/native-output/compiler/paired-2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437.hsaco": "2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/native-output/compiler/paired-d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc.amdgcn": "d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/native-output/progress.jsonl": "7656ed6f0ea0e6cf48222e5341b36b9701f3c292017d65ec9a04f397522d613e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/native-output/result.json": "58be76773e95fb2695b84893dba2b5a6bdbd5f76fc5d6a459e52c5c1f8c6be33",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/remote-idle-before.json": "a378a2968791508bbbc542c16df09f7eaab5162a2f3e7fb408372724a0c58b27",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/remote-result.json": "07980e9bd30aa55b32043bc2b90fe1e342f3da5dc59d322843ce5b6d78285676",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/subreaper.json": "fd883da37409ee08af87ffa8001e880252ac768bd00aee21134c549f1d18d0bb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-pins.log": "bfe3998210c2a5e7f5ef330f5d1eb0ee894054ca9490b2b97628c0bd21dc33ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-pins.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-pins.log.owner.json": "11e6990151c20ae6648d9c40b5a20390241d129d2b55658c702ef1c9031812ac",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/stop.log": "329f4bfbea66e444728d4b55227f3a0fbb68443b199c459eb4f686bca0e3d371",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/stop.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/stop.log.owner.json": "5d6b52651b6eab074ca00ee42ca6c6ae71eda437186e7601788a831c5809a505",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/copy-fixture.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/copy-fixture.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/copy-fixture.log.owner.json": "bec8705dcd75fa722213f7a4ee731f954e8e0e41164c949c26bb3e940462d67c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/copy-guardian.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/copy-guardian.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/copy-guardian.log.owner.json": "6340afdf7b4b64e0ecee71ab967985737c375961b09b4149119f46e02b1de4b0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/fetch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/fetch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/fetch.log.owner.json": "3d5ceaf217e460ec42ceb9ab9d6d784ec67f8b44c6add935ed5ec03354e8f592",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/fixture/plan.json": "2212e4a3f520a0ce02e41292f5fd9385a1cf6c65995cb7edcdbc963a28cce51e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/idle-immediately-before.json": "5ad74e8523b15fba8a52c7e4742413e4413718d483c65693ba010029b9b749f9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/lane-result.json": "0fcb3b3ab96e493cfc64e7ff4f41ae12d42006d5cbfef4f0c45815efa14d37cd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/lane.json": "64c4e4dbaed8b02b0a00c5b6b5f4793dc906f6a6bb5379400233ac7be2c6c239",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/launch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/launch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/launch.log.owner.json": "be97b91974855868474491aae32603795626b60ca46341550e25bd0ac9c5ceae",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/mkdir.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/mkdir.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/mkdir.log.owner.json": "5b3eb4b863b2c948b17855da44cebc2671935538a7828a9fc4b9e12709106f33",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/fixture-owner.json": "8d8307a2bc4b3661cc574ee13e2d2eb6676d00f58b9753471c4170122c2d6487",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/fixture/plan.json": "2212e4a3f520a0ce02e41292f5fd9385a1cf6c65995cb7edcdbc963a28cce51e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/gpu.json": "0e3d05f81484c4800a5b4a91c962d8d4aadb20d55eb53d62074c8bb9f37a1ee5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/guardian-owner.json": "262c8dec4ebab4fbca1812a3839947791bc157fc25e754e9f0dbc260731d0eca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/guardian.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/launcher-owner.json": "ca1cdd1854ea34702b2f5dfec1e508f91cd3bcd83031a6972e4947159b377e1c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/native-output/compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/native-output/compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/native-output/compiler/metadata-16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a.hsaco": "16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/native-output/compiler/metadata-959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4.amdgcn": "959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/native-output/compiler/paired-2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437.hsaco": "2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/native-output/compiler/paired-d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc.amdgcn": "d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/native-output/progress.jsonl": "213cd5bb5b34e2eef3c306cf3e154ce68dcbd0f3acc23fdfeb47c45f36bae6b4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/native-output/result.json": "0e3d05f81484c4800a5b4a91c962d8d4aadb20d55eb53d62074c8bb9f37a1ee5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/remote-idle-before.json": "93f9e6c65818e6c45025d0e2562524ec976a106974e358e9112f9e9439b859f7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/remote-result.json": "418a42fb1ef1351e5d48b5e89d53cf6a9d321509da60a9c3663e9281fa9c169c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/subreaper.json": "5279012f40349f0f0e9ef4e2ffa9e0bbe6e716a03098eddab13fa7ada2de7321",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-pins.log": "bfe3998210c2a5e7f5ef330f5d1eb0ee894054ca9490b2b97628c0bd21dc33ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-pins.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-pins.log.owner.json": "be3fe0d662e1ba3d86545ad893383d9c9d2a3d74a94d6447f334d6bac3178f2d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/stop.log": "37d9e0043e45c40caa67e5f255d8e72ec50475c86eaac8560ce443166a12f95f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/stop.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/stop.log.owner.json": "dd436cbd1872256699129f76ea4c891b5b1f1c782a05034d8b4a43506774a50b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/copy-fixture.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/copy-fixture.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/copy-fixture.log.owner.json": "1201994ab15dab70671c3921cd5b969210ff032fbdd8e9bcc4da34cdb5b643df",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/copy-guardian.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/copy-guardian.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/copy-guardian.log.owner.json": "54245839be2565d392bf94ae0b23d86473e85b390002ad1b5de7f6630c86bfe5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/fetch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/fetch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/fetch.log.owner.json": "2d3fd3ca1d92e3e4c6150ce8203ee5cc0f3be4a2a24290a626f98dca754edec0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/fixture/plan.json": "b2e1625c6ddd876cd5379cff19e3479fe00683fff642a79925659a96c6c4d69b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/idle-immediately-before.json": "6fd167cf6a72c30d0cf663b14382b8adaafc01807796045f220a950fa9f9aa1d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/lane-result.json": "0fcb3b3ab96e493cfc64e7ff4f41ae12d42006d5cbfef4f0c45815efa14d37cd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/lane.json": "705893731a3cd6a597fdd3d2e780c5b0b7487557ae9bcebb4538273057572d2f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/launch.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/launch.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/launch.log.owner.json": "2d98ce21c3c9ac7cfe6c3cf8e46d52565d59a4d93fcf71f0efbec23a5be01819",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/mkdir.log": "a2b2c6bd2704adc3f57ac6d6249022027209b6abeb50b61174e218629cd36d7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/mkdir.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/mkdir.log.owner.json": "d85ff82cf17e72d654bbc668b433cabdc7bbf6b9d0671eaf317618b8cbcfcf9e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/fixture-owner.json": "0c11a942f3c4d2a6abd5f37974974c02fa1cbeaf16eb930dd5b068cfe97f3053",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/fixture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/fixture/plan.json": "b2e1625c6ddd876cd5379cff19e3479fe00683fff642a79925659a96c6c4d69b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/fixture/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/gpu.json": "b43dd34ffe47249c851adfe479c8aa7c0c8150bb8b759badcb0f962e51e641ea",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/guardian-owner.json": "11a41e64bfc59992cd7e722b3f4f2ca8f0be02f3b8ce17914540bdd46fc7059e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/guardian.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/launcher-owner.json": "a5e505679505a11e5870f0901a7aa2cf28c01e844aa1141d1f4f9378c4bdcfc0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/native-output/compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/native-output/compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/native-output/compiler/metadata-16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a.hsaco": "16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/native-output/compiler/metadata-959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4.amdgcn": "959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/native-output/compiler/paired-2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437.hsaco": "2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/native-output/compiler/paired-d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc.amdgcn": "d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/native-output/progress.jsonl": "a641a6a48853698b88c6ecbd824fdebe13b9a9ed88c7b5635b04d2ec83785a4e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/native-output/result.json": "b43dd34ffe47249c851adfe479c8aa7c0c8150bb8b759badcb0f962e51e641ea",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/remote-idle-before.json": "ef9019dc9ab3fb43dd5387aacfe06b971e55d3737386c5d6b21a080caa30fb2e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/remote-result.json": "0427fd7f3d48ce1dfcae9937bc8f2d85198b815803b048ae619e4ed16262d9f1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/subreaper.json": "0dbb1433bb3e10b3a6a7a1c8ffe87cdb67d6f1fb4d89e18376b11d51fb7058ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-pins.log": "bfe3998210c2a5e7f5ef330f5d1eb0ee894054ca9490b2b97628c0bd21dc33ca",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-pins.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-pins.log.owner.json": "f1cb2ead0764b169e3e23b5971abf63be32fabf6f687196bbdc0e0a04b75d147",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/stop.log": "ce3ccbb0a04818fdc2022e50ee362e2396feff74d37eee5b9211c8f9647ef946",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/stop.log.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/stop.log.owner.json": "1c159ff821a5caeae4b99045660655b0360db76423f2562da8787946dcd08fbd",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-0-sample-01.json": "1c753889af31865483d39b276113efef38e1f1ed340d386c24980158adda184f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-0.json": "1c753889af31865483d39b276113efef38e1f1ed340d386c24980158adda184f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-0.samples.jsonl": "863f984dbb098f2f2e7ea2e8073a2893802db0f674d873fda4fbdb943ef61dd3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-1-sample-01.json": "dc750375177274a75454911f1124f340b7a41bcc2a7fdaa7af33dbd6239f3441",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-1.json": "dc750375177274a75454911f1124f340b7a41bcc2a7fdaa7af33dbd6239f3441",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-1.samples.jsonl": "802d4eb994d2eec4645de8920538b4d9a130a97ad2b6899354b65bca6eb830d4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-2-sample-01.json": "f5e4dbcf14bf3dc20a3ab1b064db96c02f418f1eec9c436b7fad86d05df36d85",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-2.json": "f5e4dbcf14bf3dc20a3ab1b064db96c02f418f1eec9c436b7fad86d05df36d85",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-2.samples.jsonl": "59f3a59772ab4a9b1fb0c961ed31adbc66882df863bdd16a4378ab93220ba1b3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-3-sample-01.json": "a431c11e96ed87165ca20877001a682761c83af6b68df410df6d860ed65b10f5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-3.json": "a431c11e96ed87165ca20877001a682761c83af6b68df410df6d860ed65b10f5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-baseline-3.samples.jsonl": "f40c9b3cae8e349f794995fb184fe7dab09fbe6165c12fff46cbf958e33afb81",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-0-sample-01.json": "971d5d280d0ce3efa36e997989e9964ca0fc217978f08ecd28340b19dcb63211",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-0.json": "971d5d280d0ce3efa36e997989e9964ca0fc217978f08ecd28340b19dcb63211",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-0.samples.jsonl": "7e1dc5694087d9992e59f7312a638bf1dad43b31fe0c5305afb55b79e4e7861f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-1-sample-01.json": "65f4ec8743e48967639ffb506ae8bbcf0b6b03b23842ec0452d7cec7bd128351",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-1.json": "65f4ec8743e48967639ffb506ae8bbcf0b6b03b23842ec0452d7cec7bd128351",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-1.samples.jsonl": "8349eed7a1d9b40eaea9ad80af2a378b87eede522ac76e00bcb5358248219e38",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-2-sample-01.json": "33921760489f0c160ae585c9b89c29e2125570c4eb2250692d83a7b3f8a031b5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-2.json": "33921760489f0c160ae585c9b89c29e2125570c4eb2250692d83a7b3f8a031b5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-2.samples.jsonl": "4c7fb87e4912fda42489a9bb3e3f8889402d8ecc8db25ab97172c1078510baac",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-3-sample-01.json": "6b751bb6c4c800d26120c5020642bf5dfe7b3af97131de1e80890d3e16ae2639",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-3.json": "6b751bb6c4c800d26120c5020642bf5dfe7b3af97131de1e80890d3e16ae2639",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-candidate-3.samples.jsonl": "54a5fc77ef05bf91790ee04eb0b7a6dd49ecbbbe478417a536ab4a97f3311656",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-chat-sample-01.json": "42055be3f6711d22ff098f10f9e6d7387458168bd2d05a5ab3da2e6a3d763524",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-chat-sample-02.json": "5cc6f4b5b5ce2f7f3d79b9cba7d28453440bb6c1eaaf95eb18d0bfca827193d5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-chat.json": "5cc6f4b5b5ce2f7f3d79b9cba7d28453440bb6c1eaaf95eb18d0bfca827193d5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-chat.samples.jsonl": "68bb7e1fc22d64b09e834f8a011853324da81b6c5b01c0f9c756d4cad64a648f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after-sample-01.json": "94319ad6240c698e47d6ac5a2db3bf1cc45dfba69aedd96ec8cc909607984016",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after.json": "94319ad6240c698e47d6ac5a2db3bf1cc45dfba69aedd96ec8cc909607984016",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-after.samples.jsonl": "55a5943f032e8ef5a38d07b3f8b7900c0e45fbf8cac9375d778c8691d10acaa7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-baseline-0.json": "98a59c8c0fb7f313af44ed52c6ae6e3a39bc19af2b54e5dfc6f26211f6fb8b39",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-baseline-1.json": "1986d6380c502a38a68e34192a9237bdb3aeefbf809784bed9e35773457b688c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-baseline-2.json": "0c8b3671e52b45e854788c07235f30db8d5e0b7c34fc559c7ba4f089a0d46114",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-baseline-3.json": "bf35b5da2e52540ba6412347bdc4340a4313b34e5ba8f973611e108ec15e04ef",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-before.json": "b8b7b23753360d768ee356541fa6c58ea4d3840ab8c1e8d1adfe206d25b98a95",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-candidate-0.json": "6c541573eca2cbe51844ecd8c06810719d66308b401f239515b5276096a36bec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-candidate-1.json": "a232455cb4abb84c4ed05172567515ff51c9466825ee358e825c29974c16a38b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-candidate-2.json": "be55de48b244c12199bd4d963b2942161705f2439479ef0c9550ccc307e17c20",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/idle-candidate-3.json": "b685eee578e79d4a30af5d50804746b94516559d7e7d0d9529cec7df854b5502",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/lock-attestation.json": "861b5760ee1586aefdf7ab277cea256f645c5b1625a5d02e3127fa604dcb865c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/parent-owner.json": "72901b86455001521e70421d376317decf60cb84e9ab5413e8d1d1ef163b2bad",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/parent-result.json": "83689e2ebc1bcdc23a8cd1cc7c223c6d18cf0dafc70e20c37a33bdb6afda1f21",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/production-chat.json": "3bc3bf6c19b2af1af93e40036781145a165cfa0f7731c12c11db2550138376e4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/src/parent.py": "64a2d50530e1e3f21f2b981c32976bfdce7bd1ad27c8b190e60c0f7e642fba44",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/src/remote-guardian.py": "4b4648016fc2b5cd9ad9f8edcccbf0fc942f81619b9531706244f4e09b08a129",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/src/remote-helper.py": "2346fec871a34844820e002771aae08c07aea04c17bd32ab7e1dcb52e1c5d049"
+  },
+  "exact42_stop": true,
+  "exclusive_HIP_provider_identity": "UNASSESSED",
+  "graph_repeat_count": 16,
+  "independent_owned_closure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bn1-independent-closure-root-v1.json",
+    "sha256": "4a8ccea455aa4d72229c29615195288114f08448ba7cbc12135c9d0bcb4b4d5b"
+  },
+  "input_id": "20f422ae6aa6334193d3b66623f24151229b776650f830c340e6962171d0880a",
+  "intermediate_outputs": "UNOBSERVED",
+  "model_quality_OMP_physical_DRAM_roofline_or_model_speedup": "UNASSESSED",
+  "native_reports": {
+    "0": {
+      "baseline": {
+        "candidate_packets": 0,
+        "compiled_kernels": {
+          "bytes_bound": 67108864,
+          "extra_native_queries": false,
+          "kernels": [
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 121124,
+                    "path": "compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn",
+                    "sha256": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 17624,
+                    "path": "compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco",
+                    "sha256": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 101
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "baseline"
+            }
+          ],
+          "native_counters_used": false,
+          "occupancy": "UNASSESSED",
+          "schema": "GLM53_MOE_COMPILED_HOST_EVIDENCE_V1",
+          "specialization_bound": 12,
+          "unavailable_launch_result_roles": []
+        },
+        "eager_packets": 48,
+        "elapsed_seconds": 20.89358104100029,
+        "graph_baseline_packets": 48,
+        "graph_candidate_packets": 0,
+        "peak_allocated_bytes": 1480884224,
+        "remote_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/remote-result.json",
+          "sha256": "a32f2d05f7bd2daa2c869c5e300b0a41aa8911a1a51cb6de2c4bde51e484ebf2"
+        },
+        "report": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-0/remote-evidence/gpu.json",
+          "sha256": "71e74161041fc3156c4c24341aea5e0cce5dec0aeebd76f9681b281aab17ab4e"
+        },
+        "route_controls": 0,
+        "status": "PASS_CAPTURED_GATE_UP_BITWISE",
+        "timing_groups": 0
+      },
+      "candidate": {
+        "candidate_packets": 48,
+        "compiled_kernels": {
+          "bytes_bound": 67108864,
+          "extra_native_queries": false,
+          "kernels": [
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 121124,
+                    "path": "compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn",
+                    "sha256": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 17624,
+                    "path": "compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco",
+                    "sha256": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 101
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "baseline"
+            },
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 139434,
+                    "path": "compiler/paired-d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc.amdgcn",
+                    "sha256": "d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 19624,
+                    "path": "compiler/paired-2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437.hsaco",
+                    "sha256": "2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 93
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 64
+                }
+              },
+              "role": "paired"
+            },
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 40916,
+                    "path": "compiler/metadata-959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4.amdgcn",
+                    "sha256": "959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 8960,
+                    "path": "compiler/metadata-16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a.hsaco",
+                    "sha256": "16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 31
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "metadata"
+            }
+          ],
+          "native_counters_used": false,
+          "occupancy": "UNASSESSED",
+          "schema": "GLM53_MOE_COMPILED_HOST_EVIDENCE_V1",
+          "specialization_bound": 12,
+          "unavailable_launch_result_roles": []
+        },
+        "eager_packets": 48,
+        "elapsed_seconds": 107.82445867600109,
+        "graph_baseline_packets": 48,
+        "graph_candidate_packets": 48,
+        "peak_allocated_bytes": 1480884224,
+        "remote_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/remote-result.json",
+          "sha256": "e74a6a478a508ea7f5a23dc5e5a83eb189f40814971778f189a9d8f1a0836d9c"
+        },
+        "report": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-0/remote-evidence/gpu.json",
+          "sha256": "50c9f42fbbe7ec3c905a807224b5f8ebe4516fa1dd7b7c18bf60eee026503925"
+        },
+        "route_controls": 4,
+        "status": "PASS_REPEAT16_CAPTURED_EXPERT_PAIR_COMPONENT",
+        "timing_groups": 96
+      }
+    },
+    "1": {
+      "baseline": {
+        "candidate_packets": 0,
+        "compiled_kernels": {
+          "bytes_bound": 67108864,
+          "extra_native_queries": false,
+          "kernels": [
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 121124,
+                    "path": "compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn",
+                    "sha256": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 17624,
+                    "path": "compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco",
+                    "sha256": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 101
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "baseline"
+            }
+          ],
+          "native_counters_used": false,
+          "occupancy": "UNASSESSED",
+          "schema": "GLM53_MOE_COMPILED_HOST_EVIDENCE_V1",
+          "specialization_bound": 12,
+          "unavailable_launch_result_roles": []
+        },
+        "eager_packets": 48,
+        "elapsed_seconds": 21.061772180000844,
+        "graph_baseline_packets": 48,
+        "graph_candidate_packets": 0,
+        "peak_allocated_bytes": 1480884224,
+        "remote_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/remote-result.json",
+          "sha256": "c1c83f66cb04d8009cf9305632030abbb8dc19fcb11c45b8ed9191eda242cac2"
+        },
+        "report": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-1/remote-evidence/gpu.json",
+          "sha256": "77e578043a8c8174baf289f91f1d7f1fa1740b3251fb48d2a811a1b93684333f"
+        },
+        "route_controls": 0,
+        "status": "PASS_CAPTURED_GATE_UP_BITWISE",
+        "timing_groups": 0
+      },
+      "candidate": {
+        "candidate_packets": 48,
+        "compiled_kernels": {
+          "bytes_bound": 67108864,
+          "extra_native_queries": false,
+          "kernels": [
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 121124,
+                    "path": "compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn",
+                    "sha256": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 17624,
+                    "path": "compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco",
+                    "sha256": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 101
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "baseline"
+            },
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 139434,
+                    "path": "compiler/paired-d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc.amdgcn",
+                    "sha256": "d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 19624,
+                    "path": "compiler/paired-2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437.hsaco",
+                    "sha256": "2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 93
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 64
+                }
+              },
+              "role": "paired"
+            },
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 40916,
+                    "path": "compiler/metadata-959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4.amdgcn",
+                    "sha256": "959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 8960,
+                    "path": "compiler/metadata-16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a.hsaco",
+                    "sha256": "16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 31
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "metadata"
+            }
+          ],
+          "native_counters_used": false,
+          "occupancy": "UNASSESSED",
+          "schema": "GLM53_MOE_COMPILED_HOST_EVIDENCE_V1",
+          "specialization_bound": 12,
+          "unavailable_launch_result_roles": []
+        },
+        "eager_packets": 48,
+        "elapsed_seconds": 110.044743931001,
+        "graph_baseline_packets": 48,
+        "graph_candidate_packets": 48,
+        "peak_allocated_bytes": 1480884224,
+        "remote_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/remote-result.json",
+          "sha256": "07980e9bd30aa55b32043bc2b90fe1e342f3da5dc59d322843ce5b6d78285676"
+        },
+        "report": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-1/remote-evidence/gpu.json",
+          "sha256": "58be76773e95fb2695b84893dba2b5a6bdbd5f76fc5d6a459e52c5c1f8c6be33"
+        },
+        "route_controls": 4,
+        "status": "PASS_REPEAT16_CAPTURED_EXPERT_PAIR_COMPONENT",
+        "timing_groups": 96
+      }
+    },
+    "2": {
+      "baseline": {
+        "candidate_packets": 0,
+        "compiled_kernels": {
+          "bytes_bound": 67108864,
+          "extra_native_queries": false,
+          "kernels": [
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 121124,
+                    "path": "compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn",
+                    "sha256": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 17624,
+                    "path": "compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco",
+                    "sha256": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 101
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "baseline"
+            }
+          ],
+          "native_counters_used": false,
+          "occupancy": "UNASSESSED",
+          "schema": "GLM53_MOE_COMPILED_HOST_EVIDENCE_V1",
+          "specialization_bound": 12,
+          "unavailable_launch_result_roles": []
+        },
+        "eager_packets": 48,
+        "elapsed_seconds": 13.94240492300014,
+        "graph_baseline_packets": 48,
+        "graph_candidate_packets": 0,
+        "peak_allocated_bytes": 1480884224,
+        "remote_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/remote-result.json",
+          "sha256": "fd5bf2f11bff35eda14c0b98eeaade4b32cd68fdabb52dfd275edbc009b56812"
+        },
+        "report": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-2/remote-evidence/gpu.json",
+          "sha256": "23c0f03b536eaaefae13e911d8eea987e2ca3d6e7ffb10f9f23dccf840234837"
+        },
+        "route_controls": 0,
+        "status": "PASS_CAPTURED_GATE_UP_BITWISE",
+        "timing_groups": 0
+      },
+      "candidate": {
+        "candidate_packets": 48,
+        "compiled_kernels": {
+          "bytes_bound": 67108864,
+          "extra_native_queries": false,
+          "kernels": [
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 121124,
+                    "path": "compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn",
+                    "sha256": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 17624,
+                    "path": "compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco",
+                    "sha256": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 101
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "baseline"
+            },
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 139434,
+                    "path": "compiler/paired-d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc.amdgcn",
+                    "sha256": "d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 19624,
+                    "path": "compiler/paired-2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437.hsaco",
+                    "sha256": "2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 93
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 64
+                }
+              },
+              "role": "paired"
+            },
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 40916,
+                    "path": "compiler/metadata-959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4.amdgcn",
+                    "sha256": "959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 8960,
+                    "path": "compiler/metadata-16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a.hsaco",
+                    "sha256": "16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 31
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "metadata"
+            }
+          ],
+          "native_counters_used": false,
+          "occupancy": "UNASSESSED",
+          "schema": "GLM53_MOE_COMPILED_HOST_EVIDENCE_V1",
+          "specialization_bound": 12,
+          "unavailable_launch_result_roles": []
+        },
+        "eager_packets": 48,
+        "elapsed_seconds": 85.7066943389982,
+        "graph_baseline_packets": 48,
+        "graph_candidate_packets": 48,
+        "peak_allocated_bytes": 1480884224,
+        "remote_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/remote-result.json",
+          "sha256": "418a42fb1ef1351e5d48b5e89d53cf6a9d321509da60a9c3663e9281fa9c169c"
+        },
+        "report": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-2/remote-evidence/gpu.json",
+          "sha256": "0e3d05f81484c4800a5b4a91c962d8d4aadb20d55eb53d62074c8bb9f37a1ee5"
+        },
+        "route_controls": 4,
+        "status": "PASS_REPEAT16_CAPTURED_EXPERT_PAIR_COMPONENT",
+        "timing_groups": 96
+      }
+    },
+    "3": {
+      "baseline": {
+        "candidate_packets": 0,
+        "compiled_kernels": {
+          "bytes_bound": 67108864,
+          "extra_native_queries": false,
+          "kernels": [
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 121124,
+                    "path": "compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn",
+                    "sha256": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 17624,
+                    "path": "compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco",
+                    "sha256": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 101
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "baseline"
+            }
+          ],
+          "native_counters_used": false,
+          "occupancy": "UNASSESSED",
+          "schema": "GLM53_MOE_COMPILED_HOST_EVIDENCE_V1",
+          "specialization_bound": 12,
+          "unavailable_launch_result_roles": []
+        },
+        "eager_packets": 48,
+        "elapsed_seconds": 15.103565141998843,
+        "graph_baseline_packets": 48,
+        "graph_candidate_packets": 0,
+        "peak_allocated_bytes": 1480884224,
+        "remote_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/remote-result.json",
+          "sha256": "cf8396f575fdcecbe8aef7116782d7b3ec0231844fec71727549c0ff6621267a"
+        },
+        "report": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/baseline-rank-3/remote-evidence/gpu.json",
+          "sha256": "a39eb962b4b46d6e2784dcf901e12e143a2771fda715eb888d99e9f17b2b9160"
+        },
+        "route_controls": 0,
+        "status": "PASS_CAPTURED_GATE_UP_BITWISE",
+        "timing_groups": 0
+      },
+      "candidate": {
+        "candidate_packets": 48,
+        "compiled_kernels": {
+          "bytes_bound": 67108864,
+          "extra_native_queries": false,
+          "kernels": [
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 121124,
+                    "path": "compiler/baseline-056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4.amdgcn",
+                    "sha256": "056bc2fa09346c3880a0a36535ed8c6e3c13d80f0dde17753dae4d9c3193bfa4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 17624,
+                    "path": "compiler/baseline-2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661.hsaco",
+                    "sha256": "2829700e22d8b718a1298ec85512cc0938fd456a19296dfef794eb2270226661"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 101
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "baseline"
+            },
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 139434,
+                    "path": "compiler/paired-d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc.amdgcn",
+                    "sha256": "d6ce87a75f5da1f479c2ea23546ab393af3884bebb2ef27a9947fa5b2d7564fc"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 19624,
+                    "path": "compiler/paired-2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437.hsaco",
+                    "sha256": "2ea964bb9db9519880ae522af27821c777aaffc398486731dde529ba5858c437"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 93
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 64
+                }
+              },
+              "role": "paired"
+            },
+            {
+              "artifacts": {
+                "amdgcn": {
+                  "ref": {
+                    "bytes": 40916,
+                    "path": "compiler/metadata-959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4.amdgcn",
+                    "sha256": "959fee80c06f90b2d5861c282e00bd48df223dc32d88cab8faabf3018b515ed4"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                },
+                "hsaco": {
+                  "ref": {
+                    "bytes": 8960,
+                    "path": "compiler/metadata-16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a.hsaco",
+                    "sha256": "16ef7d831e443812e86215dfb5d7f394a2ba860a932017345d7ea3bae815ed5a"
+                  },
+                  "status": "OBSERVED_COMPILE_ARTIFACT"
+                }
+              },
+              "attributes": {
+                "n_regs": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 31
+                },
+                "n_spills": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 0
+                },
+                "num_warps": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 4
+                },
+                "shared": {
+                  "status": "OBSERVED_HOST_ATTRIBUTE",
+                  "value": 128
+                }
+              },
+              "role": "metadata"
+            }
+          ],
+          "native_counters_used": false,
+          "occupancy": "UNASSESSED",
+          "schema": "GLM53_MOE_COMPILED_HOST_EVIDENCE_V1",
+          "specialization_bound": 12,
+          "unavailable_launch_result_roles": []
+        },
+        "eager_packets": 48,
+        "elapsed_seconds": 96.96196310599771,
+        "graph_baseline_packets": 48,
+        "graph_candidate_packets": 48,
+        "peak_allocated_bytes": 1480884224,
+        "remote_closure": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/remote-result.json",
+          "sha256": "0427fd7f3d48ce1dfcae9937bc8f2d85198b815803b048ae619e4ed16262d9f1"
+        },
+        "report": {
+          "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-moe-expert-pair-bn1-repeat16-v1/candidate-rank-3/remote-evidence/gpu.json",
+          "sha256": "b43dd34ffe47249c851adfe479c8aa7c0c8150bb8b759badcb0f962e51e641ea"
+        },
+        "route_controls": 4,
+        "status": "PASS_REPEAT16_CAPTURED_EXPERT_PAIR_COMPONENT",
+        "timing_groups": 96
+      }
+    }
+  },
+  "original_bound_plan": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bn1-bound-plan-v1.json",
+    "sha256": "74ffcfee52acbd61e8779719905e96ba9f91488d90bd5ca8e06f7d7d6865095b"
+  },
+  "parent_checks": {
+    "all_four_baselines": true,
+    "all_four_candidates": true,
+    "exact42_stop": true,
+    "owned_zero": true,
+    "strict_idle": true,
+    "unchanged_four_identities": true
+  },
+  "per_rank_timing_groups": 96,
+  "production_identities": {
+    "strix-1": {
+      "birth": 2556104,
+      "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+      "dropins": [],
+      "pid": 1152068
+    },
+    "strix-2": {
+      "birth": 2395395,
+      "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+      "dropins": [],
+      "pid": 1042687
+    },
+    "strix-3": {
+      "birth": 2011707,
+      "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+      "dropins": [],
+      "pid": 911352
+    },
+    "strix-4": {
+      "birth": 2556586,
+      "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+      "dropins": [],
+      "pid": 1278755
+    }
+  },
+  "quartets_per_group": 8,
+  "raw_tool_chunks": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bn1-actual-tool-chunks-v1.json",
+    "sha256": "282b804cfb3429a96d25eef11d56f7f00145d86fe61ed72dd5046278c703c832"
+  },
+  "raw_tool_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bn1-actual-tool-terminal-v1.json",
+    "sha256": "9b9723ac362db4fae113a6f773a132daaf185e8d0609bb3019675361063ae115"
+  },
+  "retained_EX_closed_before_actual_terminal": true,
+  "schema": "GLM53_MOE_EXPERT_PAIR_BN1_CAPTURED_REPLAY_ACTUAL_V1",
+  "seven_idle_integer_zero": true,
+  "status": "PASS_REPEAT16_EXPERT_PAIR_BN1_CAPTURED_REPLAY_AND_HEALTH",
+  "timing_scope": "Whole graph spans include both metadata and projection for each of16 C4 calls; divided-by16 logical-call diagnostic; once-before-graph flush; no subtraction"
+}

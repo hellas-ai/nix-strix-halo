@@ -1,0 +1,68 @@
+{
+  "actual_native_tool_exit": 0,
+  "actual_native_tool_session": 19606,
+  "actual_root_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bn1-root-saved-actual-tools-v1.json",
+    "sha256": "b7a0b4ee8c5dd0515dddd1f50eccec34c4eff11c147266195c188e98f44572a6"
+  },
+  "analysis_source": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-expert-pair-bn1-analysis-v1/analyze.py",
+    "sha256": "96836b7a86fde76eb12ede4f40f553eb26002fafe55e654e26c62969f275cbff"
+  },
+  "bound_analysis": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bn1-saved-analysis-bound-root-v1.json",
+    "sha256": "b2ff70db9dc125b9af50fab4c324204e2795c51ef01e9c1daae7998f250609cc"
+  },
+  "compact": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-expert-pair-bn1-saved-compact-actual-v1.json",
+    "sha256": "c78fa4feac44d0e0c690205bafa29d3a9de39a7f3ae65ad1406941984f27f9d8"
+  },
+  "counts": {
+    "AA_pairs": 1536,
+    "ABBA_samples": 12288,
+    "cases": 384,
+    "eager_all_rank_baselines": 192,
+    "empty_samples": 1536,
+    "graph_all_rank_baselines": 192,
+    "local_candidate_eager_comparisons": 192,
+    "local_candidate_graph_comparisons": 192,
+    "quartets": 3072,
+    "synthetic_baseline_reference_controls": 16
+  },
+  "decision": {
+    "C1": "Unchanged baseline, mixed noise",
+    "C4_pooled_mean_slowdown_percent_max": 38.51702231010839,
+    "C4_pooled_mean_slowdown_percent_min": 15.931286376740905,
+    "all_C4_case_means_slower": 192,
+    "all_C4_quartets_slower": 1536,
+    "default_on": false,
+    "model_quality_OMP_occupancy_DRAM_roofline": "UNASSESSED",
+    "promote": false,
+    "register_counts": "baseline101 paired93 metadata31; no spill reported; occupancy UNASSESSED"
+  },
+  "full_analysis": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-expert-pair-bn1-saved-analysis-actual-v1.json",
+    "sha256": "f110b1988c15225d666fa6b657b39f421142e3b884726a9ee43cb2b280a5d44c"
+  },
+  "root_agent_all32_pools_controls_compiler_health_identical_except_analysis_output_path": true,
+  "root_agent_full_analysis_byte_identical": true,
+  "root_closure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bn1-independent-closure-root-v1.json",
+    "sha256": "4a8ccea455aa4d72229c29615195288114f08448ba7cbc12135c9d0bcb4b4d5b"
+  },
+  "root_native_receipt": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-moe-expert-pair-bn1-captured-replay-actual-v1.json",
+    "sha256": "1a6dc51286b17d07e452bd2afb7f5a486d8033d0a8bbf4d4ac114761e0c1fdb4"
+  },
+  "root_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bn1-root-terminal-packet-v1.json",
+    "sha256": "18f78b8e71808d70640d4868dd8ec172dee783b72685988d724e4574d48aca0c"
+  },
+  "schema": "GLM53_MOE_EXPERT_PAIR_BN1_SAVED_COMPLETION_ROOT_V1",
+  "scope": "Fixed saved operand repeated event-graph component; every raw loss/AA/empty control retained. No causal attribution or whole-model claim.",
+  "status": "ROOT_INDEPENDENT_FULL_AND_COMPACT_REPRODUCED",
+  "summary_source": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-moe-expert-pair-bn1-analysis-v1/summarize.py",
+    "sha256": "ddd396555f05fcdb1370838ebd2fbaaaac491730ee4257e6536163447a82298f"
+  }
+}

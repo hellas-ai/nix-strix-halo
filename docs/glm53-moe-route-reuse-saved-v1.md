@@ -106,6 +106,18 @@ or a general promotion; long-context critical-rank loss remains part of the
 decision. Common-baseline compatibility, actual padded-row numerics and full
 model quality still require independent qualification.
 
+The fixed BN1 follow-up completed actual session19606, exit0, with all native,
+restoration and owned-closure gates passing. Root and the saved-analysis agent
+independently reproduced the full384-case report byte for byte. Every one of
+the1536 C4 quartets and192 C4 case means was slower: pooled losses range from
+15.93% to38.52% across warm and pressure conditions. The smaller tile reports
+93 registers instead of159, with no spills, but doubles the projection grid;
+neither fact establishes the cause of the loss or actual occupancy. BN1 is
+rejected and remains disabled. The original BN2 result is unchanged. All losses,
+AA drift and compiler evidence are retained in
+`lib/bench/results/glm53-moe-expert-pair-bn1-saved-completion-root-v1.json`
+and the [completed BN1 report](../lib/bench/experiments/glm53-moe-expert-pair-bn1-analysis-v1/COMPLETED.md).
+
 Reproduce locally with no Torch/Triton import or native work:
 
 ```
