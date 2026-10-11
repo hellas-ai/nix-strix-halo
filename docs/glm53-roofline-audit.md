@@ -31,7 +31,7 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Ordinary NSR2 293.47 tok/s; common-package OFF control 291.83 tok/s, both restored; remaining matched lanes pending |
+| Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Ordinary NSR2 293.47 tok/s; matched OFF/ON 291.83/434.40 tok/s, both restored; repeat/drift and quality pending |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Capture, replay and saved analysis complete; isolated same-input whole/split controls are bit-exact; captured core/state reproduction has losses and projection operands already differ; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
@@ -60,8 +60,11 @@ patches. Staging verified 40 pins per node, unchanged production identities,
 strict idle and complete owned/EX closure. The
 [first common-package OFF control](../lib/bench/results/glm53-nsr2-moe-wmma-prefill-off-1-actual-v1.json)
 completed at291.83 tok/s with identical input IDs and independently closed
-metrics, restoration and cleanup. Common OFF compatibility, ON numerical
-checks and the remaining matched cold OMP lanes remain pending. The earlier
+metrics, restoration and cleanup. The
+[first ON control](../lib/bench/results/glm53-nsr2-moe-wmma-prefill-on-1-actual-v1.json)
+closed at434.40 tok/s: 48.85% higher throughput and32.82% shorter TTFT in this
+pair. Actual kernel invocation remains unobserved. Common OFF compatibility,
+ON numerical checks and repeat/drift lanes remain pending. The earlier
 four-lane historical-runtime proposal is superseded.
 The [source integration receipt](../lib/bench/results/glm53-nsr2-moe-wmma-source-integration-actual-v1.json)
 binds the frozen source, CPU checks, independent reviews and completed stages.

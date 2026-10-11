@@ -156,7 +156,13 @@ hash, zero cache hits and 113 eager chunks on every rank. Root independently
 closed metric assessment, restored production health, all 32 owned pairs and
 75 recorded births. This single observation is 0.56% below the saved ordinary
 NSR2 rate; it does not qualify common-OFF numerical neutrality or a speedup.
-The ON lanes and final OFF drift control still need completed receipts.
+The [first completed ON control](../../results/glm53-nsr2-moe-wmma-prefill-on-1-actual-v1.json)
+measured 434.395578 tok/s by TTFT (264.712640s), with the same actual input
+IDs and all four metric scopes. Independent closure passed restoration,
+32 owned pairs and 72 recorded births. This first pair has 48.85% higher
+throughput and 32.82% shorter TTFT with ON; repeats, OFF drift and numerical
+qualification remain pending. Actual kernel invocation was not recorded.
+The second ON lane and final OFF drift control still need completed receipts.
 Use fixed OFF/ON/ON/OFF order in four separate existing
 single-lane outers; keep `adaptive=0` and retain both OFF drift and every loss.
 Derivatives retain the same control/restore functions, 4200-second
