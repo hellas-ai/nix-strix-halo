@@ -17,6 +17,9 @@ CHANGED = ('sglang/srt/layers/sampler.py',
            'sglang/srt/sampling/sampling_batch_info.py')
 ADMISSION_SOURCE = 'sglang/srt/managers/scheduler.py'
 CHECKPOINT_SOURCE = 'sglang/srt/managers/schedule_batch.py'
+DIAGNOSTIC_SOURCES = ('sglang/srt/mem_cache/unified_cache/components/mamba.py',
+                      'sglang/srt/mem_cache/unified_radix_cache.py')
+DIAGNOSTIC_ADDED = 'sglang/srt/mem_cache/glm53_cache_depth_diagnostic.py'
 RECEIPTS = {'share/nsr2-forced-reference/correspondence.json',
             'share/nsr2-forced-reference/installed-cpu.json'}
 
@@ -48,24 +51,31 @@ def inventory(root):
     return rows
 
 
-def changed_sources(admission_fix=False, checkpoint_grid_fix=False):
+def changed_sources(admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False):
     check(type(admission_fix) is bool, 'ADMISSION_OPTION_NOT_BOOLEAN')
     check(type(checkpoint_grid_fix) is bool, 'CHECKPOINT_OPTION_NOT_BOOLEAN')
+    check(type(cache_depth_diagnostic) is bool, 'DIAGNOSTIC_OPTION_NOT_BOOLEAN')
     return CHANGED + ((ADMISSION_SOURCE,) if admission_fix else ()) + \
-        ((CHECKPOINT_SOURCE,) if checkpoint_grid_fix else ())
+        ((CHECKPOINT_SOURCE,) if checkpoint_grid_fix else ()) + \
+        (DIAGNOSTIC_SOURCES if cache_depth_diagnostic else ())
 
 
-def stale_bytecode(rows, admission_fix=False, checkpoint_grid_fix=False):
+def added_sources(cache_depth_diagnostic=False):
+    changed_sources(False, False, cache_depth_diagnostic)
+    return (ADDED,) + ((DIAGNOSTIC_ADDED,) if cache_depth_diagnostic else ())
+
+
+def stale_bytecode(rows, admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False):
     result = set()
-    for changed in changed_sources(admission_fix, checkpoint_grid_fix):
+    for changed in changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic):
         source = Path(SITE) / changed
         prefix = str(source.parent / '__pycache__' / (source.stem + '.'))
         result.update(name for name in rows if name.startswith(prefix) and name.endswith('.pyc'))
     return result
 
 
-def baseline(root, profile, admission_fix=False, checkpoint_grid_fix=False):
-    changed_sources(admission_fix, checkpoint_grid_fix)
+def baseline(root, profile, admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False):
+    changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
     check(str(root) == profile['baseline_runtime'], 'NOT_EXACT_NSR2_STORE_BASE')
     rows = inventory(root)
     check(len(rows) == profile['baseline_files'] and
@@ -83,6 +93,15 @@ def baseline(root, profile, admission_fix=False, checkpoint_grid_fix=False):
               'CHECKPOINT_BASELINE_SOURCE_CHANGED')
         check(sorted(stale_bytecode(rows, False, True) - stale_bytecode(rows)) == selected['stale_bytecode'],
               'CHECKPOINT_BASELINE_BYTECODE_CHANGED')
+    if cache_depth_diagnostic:
+        selected = profile['cache_depth_diagnostic']
+        check(set(selected['baseline_sources_sha256']) == set(DIAGNOSTIC_SOURCES),
+              'DIAGNOSTIC_BASELINE_SCOPE_CHANGED')
+        for name, pin in selected['baseline_sources_sha256'].items():
+            check(rows[SITE + '/' + name]['sha256'] == pin, 'DIAGNOSTIC_BASELINE_SOURCE_CHANGED')
+        check(sorted(stale_bytecode(rows, False, False, True) - stale_bytecode(rows)) == selected['stale_bytecode'],
+              'DIAGNOSTIC_BASELINE_BYTECODE_CHANGED')
+        check(SITE + '/' + DIAGNOSTIC_ADDED not in rows, 'DIAGNOSTIC_HELPER_ALREADY_PRESENT')
     check(set(profile['wrappers']) == {name for name in rows if name.startswith('bin/')},
           'WRAPPER_CLOSURE_CHANGED')
     for name, pin in profile['wrappers'].items():
@@ -155,12 +174,48 @@ def exact_checkpoint_patch(root, patch, profile, reverse=False):
     check(digest(source.read_bytes()) == pins[after], 'CHECKPOINT_PATCH_OUTPUT_CHANGED')
 
 
+def diagnostic_inputs(profile, cache_depth_diagnostic=False, diagnostic_patch=None):
+    changed_sources(False, False, cache_depth_diagnostic)
+    if cache_depth_diagnostic:
+        selected = profile['cache_depth_diagnostic']
+        check(selected['default_enabled'] is False and
+              set(selected['baseline_sources_sha256']) == set(DIAGNOSTIC_SOURCES) and
+              set(selected['patched_sources_sha256']) == set((*DIAGNOSTIC_SOURCES, DIAGNOSTIC_ADDED)),
+              'DIAGNOSTIC_PROFILE_SCOPE_CHANGED')
+        check(diagnostic_patch is not None and digest(diagnostic_patch.read_bytes()) == selected['patch_sha256'],
+              'DIAGNOSTIC_PATCH_CHANGED_OR_MISSING')
+    else:
+        check(diagnostic_patch is None, 'DIAGNOSTIC_PATCH_WITH_OPTION_OFF')
+
+
+def exact_diagnostic_patch(root, patch, profile, reverse=False):
+    diagnostic_inputs(profile, True, patch)
+    selected = profile['cache_depth_diagnostic']
+    before, after = ('patched_sources_sha256', 'baseline_sources_sha256') if reverse else \
+                    ('baseline_sources_sha256', 'patched_sources_sha256')
+    for name, pin in selected[before].items():
+        check(digest((root / SITE / name).read_bytes()) == pin, 'DIAGNOSTIC_PATCH_INPUT_CHANGED')
+    if not reverse:
+        check(not (root / SITE / DIAGNOSTIC_ADDED).exists(), 'DIAGNOSTIC_HELPER_ALREADY_PRESENT')
+    result = subprocess.run(['patch', '--batch', '--fuzz=0', *(['--reverse'] if reverse else []),
+        '-p1', '--input', str(patch)], cwd=root / SITE, capture_output=True, text=True)
+    check(result.returncode == 0 and result.stdout == ''.join('patching file ' + name + '\n'
+          for name in (DIAGNOSTIC_ADDED, *DIAGNOSTIC_SOURCES)) and result.stderr == '',
+          'DIAGNOSTIC_PATCH_NOT_ZERO_FUZZ_ZERO_OFFSET')
+    for name, pin in selected[after].items():
+        check(digest((root / SITE / name).read_bytes()) == pin, 'DIAGNOSTIC_PATCH_OUTPUT_CHANGED')
+    if reverse:
+        check(not (root / SITE / DIAGNOSTIC_ADDED).exists(), 'DIAGNOSTIC_HELPER_NOT_REVERSED')
+
+
 def construct(base, candidate, patch, profile, admission_fix=False, admission_patch=None,
-              checkpoint_grid_fix=False, checkpoint_patch=None):
+              checkpoint_grid_fix=False, checkpoint_patch=None,
+              cache_depth_diagnostic=False, diagnostic_patch=None):
     """Called by the Nix builder only. The installed store base is never modified."""
-    baseline(base, profile, admission_fix, checkpoint_grid_fix)
+    baseline(base, profile, admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
     admission_inputs(profile, admission_fix, admission_patch)
     checkpoint_inputs(profile, checkpoint_grid_fix, checkpoint_patch)
+    diagnostic_inputs(profile, cache_depth_diagnostic, diagnostic_patch)
     check(digest(patch.read_bytes()) == profile['patch_sha256'], 'PATCH_CHANGED')
     check(not candidate.exists(), 'CANDIDATE_EXISTS')
     shutil.copytree(base, candidate, symlinks=True)
@@ -171,7 +226,7 @@ def construct(base, candidate, patch, profile, admission_fix=False, admission_pa
         old = (base / name).read_bytes()
         target.chmod(target.stat().st_mode | 0o200)
         target.write_bytes(old.replace(str(base).encode(), str(candidate).encode()))
-    for name in changed_sources(admission_fix, checkpoint_grid_fix):
+    for name in changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic):
         path = candidate / SITE / name
         path.chmod(path.stat().st_mode | 0o200)
     exact_patch(candidate, patch)
@@ -179,29 +234,36 @@ def construct(base, candidate, patch, profile, admission_fix=False, admission_pa
         exact_admission_patch(candidate, admission_patch, profile)
     if checkpoint_grid_fix:
         exact_checkpoint_patch(candidate, checkpoint_patch, profile)
+    if cache_depth_diagnostic:
+        exact_diagnostic_patch(candidate, diagnostic_patch, profile)
     removed = profile['stale_hook_bytecode'] + (profile['admission_fix']['stale_bytecode'] if admission_fix else [])
     if checkpoint_grid_fix:
         removed += profile['checkpoint_grid_fix']['stale_bytecode']
+    if cache_depth_diagnostic:
+        removed += profile['cache_depth_diagnostic']['stale_bytecode']
     for name in removed:
         (candidate / name).unlink()
-    return correspondence(base, candidate, profile, admission_fix, checkpoint_grid_fix)
+    return correspondence(base, candidate, profile, admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
 
 
-def correspondence(base, candidate, profile, admission_fix=False, checkpoint_grid_fix=False):
-    changed_sources(admission_fix, checkpoint_grid_fix)
-    old = baseline(base, profile, admission_fix, checkpoint_grid_fix)
+def correspondence(base, candidate, profile, admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False):
+    changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
+    old = baseline(base, profile, admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
     new = inventory(candidate)
     removed = set(profile['stale_hook_bytecode'])
     if admission_fix:
         removed.update(profile['admission_fix']['stale_bytecode'])
     if checkpoint_grid_fix:
         removed.update(profile['checkpoint_grid_fix']['stale_bytecode'])
+    if cache_depth_diagnostic:
+        removed.update(profile['cache_depth_diagnostic']['stale_bytecode'])
     allowed_extra = RECEIPTS & new.keys()
-    check(new.keys() - old.keys() == {SITE + '/' + ADDED} | allowed_extra,
+    check(new.keys() - old.keys() == {SITE + '/' + name for name in added_sources(cache_depth_diagnostic)} | allowed_extra,
           'UNEXPECTED_ADDED_PACKAGE_FILE')
     check(old.keys() - new.keys() == removed, 'UNEXPECTED_DELETED_PACKAGE_FILE')
     changed = {name for name in old.keys() & new.keys() if old[name] != new[name]}
-    expected = {SITE + '/' + name for name in changed_sources(admission_fix, checkpoint_grid_fix)} | set(profile['wrappers'])
+    selected_sources = changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
+    expected = {SITE + '/' + name for name in selected_sources} | set(profile['wrappers'])
     check(changed == expected, 'UNEXPECTED_PACKAGE_BYTE_CHANGE')
     for name, pin in profile['patched_sources'].items():
         check(new[SITE + '/sglang/' + name]['sha256'] == pin, 'PATCHED_SOURCE_CHANGED')
@@ -211,6 +273,9 @@ def correspondence(base, candidate, profile, admission_fix=False, checkpoint_gri
     if checkpoint_grid_fix:
         check(new[SITE + '/' + CHECKPOINT_SOURCE]['sha256'] == profile['checkpoint_grid_fix']['patched_source_sha256'],
               'CHECKPOINT_PATCHED_SOURCE_CHANGED')
+    if cache_depth_diagnostic:
+        for name, pin in profile['cache_depth_diagnostic']['patched_sources_sha256'].items():
+            check(new[SITE + '/' + name]['sha256'] == pin, 'DIAGNOSTIC_PATCHED_SOURCE_CHANGED')
     for name in profile['wrappers']:
         raw = (base / name).read_bytes()
         check((candidate / name).read_bytes() == raw.replace(str(base).encode(), str(candidate).encode()),
@@ -228,9 +293,9 @@ def correspondence(base, candidate, profile, admission_fix=False, checkpoint_gri
         'baseline_tree_sha256': profile['baseline_tree_sha256'],
         'candidate_tree_sha256': digest(canonical(new)),
         'baseline_files': len(old), 'candidate_files': len(new),
-        'changed_python_files': sorted(SITE + '/' + name for name in changed_sources(admission_fix, checkpoint_grid_fix)),
-        'added_python_files': [SITE + '/' + ADDED],
-        'other_python_files_byte_identical': len(python) - len(changed_sources(admission_fix, checkpoint_grid_fix)),
+        'changed_python_files': sorted(SITE + '/' + name for name in selected_sources),
+        'added_python_files': [SITE + '/' + name for name in added_sources(cache_depth_diagnostic)],
+        'other_python_files_byte_identical': len(python) - len(selected_sources),
         'kernel_source_files_byte_identical': len(kernels),
         'library_bytes_identical': {name: old[name]['sha256'] for name in libraries},
         'wrapper_rebase_only': {name: {'old_sha256': old[name]['sha256'],
@@ -251,6 +316,11 @@ def correspondence(base, candidate, profile, admission_fix=False, checkpoint_gri
             'patched_source_sha256': selected['patched_source_sha256'],
             'patch_sha256': selected['patch_sha256'],
             'original0039_intent_sha256': selected['original0039_intent_sha256']}
+    if cache_depth_diagnostic:
+        selected = profile['cache_depth_diagnostic']
+        result['cache_depth_diagnostic'] = {'enabled': True, 'patch_sha256': selected['patch_sha256'],
+            'baseline_sources_sha256': selected['baseline_sources_sha256'],
+            'patched_sources_sha256': selected['patched_sources_sha256']}
     return result
 
 
@@ -265,20 +335,25 @@ def main():
     parser.add_argument('--admission-patch', type=Path)
     parser.add_argument('--checkpoint-grid-fix', action='store_true')
     parser.add_argument('--checkpoint-grid-patch', type=Path)
+    parser.add_argument('--cache-depth-diagnostic', action='store_true')
+    parser.add_argument('--cache-depth-patch', type=Path)
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
     profile = json.loads(args.profile.read_bytes())
     admission_inputs(profile, args.admission_fix, args.admission_patch)
     checkpoint_inputs(profile, args.checkpoint_grid_fix, args.checkpoint_grid_patch)
+    diagnostic_inputs(profile, args.cache_depth_diagnostic, args.cache_depth_patch)
     if args.mode == 'baseline':
-        rows = baseline(args.baseline, profile, args.admission_fix, args.checkpoint_grid_fix)
+        rows = baseline(args.baseline, profile, args.admission_fix, args.checkpoint_grid_fix, args.cache_depth_diagnostic)
         result = {'status': 'PASS_BASELINE_BYTE_INVENTORY', 'files': len(rows),
                   'sha256': digest(canonical(rows))}
     else:
         check(args.candidate is not None, 'CANDIDATE_REQUIRED')
         result = construct(args.baseline, args.candidate, args.patch, profile, args.admission_fix, args.admission_patch,
-                           args.checkpoint_grid_fix, args.checkpoint_grid_patch) if args.mode == 'construct' \
-            else correspondence(args.baseline, args.candidate, profile, args.admission_fix, args.checkpoint_grid_fix)
+                           args.checkpoint_grid_fix, args.checkpoint_grid_patch,
+                           args.cache_depth_diagnostic, args.cache_depth_patch) if args.mode == 'construct' \
+            else correspondence(args.baseline, args.candidate, profile, args.admission_fix, args.checkpoint_grid_fix,
+                                args.cache_depth_diagnostic)
     data = json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + '\n'
     if args.out:
         with args.out.open('x') as stream:

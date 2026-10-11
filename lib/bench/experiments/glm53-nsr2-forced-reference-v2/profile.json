@@ -18,6 +18,27 @@
   "baseline_python_files": 3729,
   "baseline_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
   "baseline_tree_sha256": "7dcceaf60b38421129f8fe5abdf2676d33b7c4c98331c48b685a0409e5119f68",
+  "cache_depth_diagnostic": {
+    "baseline_sources_sha256": {
+      "sglang/srt/mem_cache/unified_cache/components/mamba.py": "1235889c687b8ca6fce95992e5f5ac4bb25dcaa7610f168ae21e6ffb9371d095",
+      "sglang/srt/mem_cache/unified_radix_cache.py": "df8b72f0382c452d58497d3020c9f666f03ec1d6e5979ec4ea6efc3dbafc9b41"
+    },
+    "cpu_test_sha256": "6aaf63eddac08babc81b0104a1efc73762bd4fb8881a540ad93c133b6b23941c",
+    "default_enabled": false,
+    "patch_sha256": "71f92514318697b95b2480110e3356947c1c8e1220e5f9147e0bc52f1269f08e",
+    "patched_sources_sha256": {
+      "sglang/srt/mem_cache/glm53_cache_depth_diagnostic.py": "df27aff75590bd629d92ae1af68c76fe53635e9326e94e36dbe1b8aa0f73ad07",
+      "sglang/srt/mem_cache/unified_cache/components/mamba.py": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+      "sglang/srt/mem_cache/unified_radix_cache.py": "92744ae4876479c3bf7838cb6c55888d2416629f9ea1b3b37a8d0c5288a3214b"
+    },
+    "scope": "Existing0060 host-only default-off diagnostic. Exact patch/context, no kernel/ELF arithmetic or cache state values; logging is diagnosis, not performance or numerical-cause proof.",
+    "stale_bytecode": [
+      "lib/python3.13/site-packages/sglang/srt/mem_cache/__pycache__/unified_radix_cache.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/srt/mem_cache/__pycache__/unified_radix_cache.cpython-313.pyc",
+      "lib/python3.13/site-packages/sglang/srt/mem_cache/unified_cache/components/__pycache__/mamba.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/srt/mem_cache/unified_cache/components/__pycache__/mamba.cpython-313.pyc"
+    ]
+  },
   "checkpoint_grid_fix": {
     "baseline_source_sha256": "06777e7b4c8a1d0b978a42c0370cf359a552fe7a23db411262f650db19755f7d",
     "cpu_fixture_sha256": "5768725911b9a40725d88d15382441414efd09a3aed4e8e89242b6a7def66fe4",

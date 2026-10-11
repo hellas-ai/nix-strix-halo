@@ -55,13 +55,22 @@ def main():
         fails(lambda option=option: m.changed_sources(False, option))
     fails(lambda: m.checkpoint_inputs(real, False, checkpoint_patch))
     fails(lambda: m.checkpoint_inputs(real, True, None))
+    diagnostic_patch = HERE.parents[3] / 'pkgs/sglang/glm53/patches/0060-glm53-cache-depth-diagnostic.patch'
+    diagnostic_test = HERE.parents[1] / 'glm53-cache-depth-diagnostic-cpu.py'
+    m.diagnostic_inputs(real, True, diagnostic_patch)
+    assert m.digest(diagnostic_test.read_bytes()) == real['cache_depth_diagnostic']['cpu_test_sha256']
+    for option in (None, 0, 1, 'true'):
+        fails(lambda option=option: m.changed_sources(False, False, option))
+    fails(lambda: m.diagnostic_inputs(real, False, diagnostic_patch))
+    fails(lambda: m.diagnostic_inputs(real, True, None))
     nix_bindings = []
-    for admission, checkpoint in ((False, False), (True, False), (False, True), (True, True)):
+    for admission, checkpoint, diagnostic in ((a,c,d) for a in (False,True) for c in (False,True) for d in (False,True)):
         expr = 'import ' + str(HERE / 'default.nix') + ''' {
             python3 = "/CPU/python"; patch = "/CPU/patch";
             runCommand = name: attrs: script: { inherit name script;
-                inherit (attrs.passthru) admissionFix checkpointGridFix; };
-            admissionFix = ''' + str(admission).lower() + '; checkpointGridFix = ' + str(checkpoint).lower() + '; }'
+                inherit (attrs.passthru) admissionFix checkpointGridFix cacheDepthDiagnostic; };
+            admissionFix = ''' + str(admission).lower() + '; checkpointGridFix = ' + str(checkpoint).lower() + \
+            '; cacheDepthDiagnostic = ' + str(diagnostic).lower() + '; }'
         evaluated = subprocess.run(['nix-instantiate','--eval','--strict','--json','--expr',expr],
             capture_output=True, text=True, check=True)
         binding = json.loads(evaluated.stdout)
@@ -69,18 +78,28 @@ def main():
         assert ('--admission-fix' in binding['script']) is admission
         assert ('--checkpoint-grid-fix' in binding['script']) is checkpoint
         assert ('--checkpoint-fixture' in binding['script']) is checkpoint
+        assert binding['cacheDepthDiagnostic'] is diagnostic
+        assert ('--cache-depth-diagnostic' in binding['script']) is diagnostic
+        assert ('--cache-depth-test' in binding['script']) is diagnostic
         assert binding['name'] == 'sglang-rocm-gfx1151-nsr2-forced-reference' + \
-            ('-admission' if admission else '') + ('-checkpoint-grid' if checkpoint else '') + '-0.5.20'
-        nix_bindings.append({k:binding[k] for k in ('name','admissionFix','checkpointGridFix')})
+            ('-admission' if admission else '') + ('-checkpoint-grid' if checkpoint else '') + \
+            ('-cache-depth' if diagnostic else '') + '-0.5.20'
+        nix_bindings.append({k:binding[k] for k in ('name','admissionFix','checkpointGridFix','cacheDepthDiagnostic')})
     with tempfile.TemporaryDirectory(prefix='nsr2-overlay-policy-CPU-') as tmp:
         root = Path(tmp); base = root / 'base'; base.mkdir(); candidate = root / 'candidate'
         # Construct actual source overlays (not Nix builds), preserving all
         # installed binaries. Exercise each independent checkpoint selection
         # through its actual rewritten wrapper and installed CPU entrypoint.
         checkpoint_overlays = []
+        diagnostic_overlays = []
         baseline = Path(real['baseline_runtime'])
         forced_patch = HERE.parent / 'glm53-nsr2-forced-reference-v1/assets/0061.patch'
         reviewed_test = forced_patch.parent / 'reviewed-test.py'
+        historical = subprocess.check_output(['git','show','8337a737:' +
+            'lib/bench/experiments/glm53-nsr2-forced-reference-v2/package-source.py'], cwd=HERE)
+        assert m.digest(historical) == '09b385f22dd04e548005d9dd69f8a7f53057f5f02b6e156bfbd0a1222ceba387'
+        previous = root / 'checkpoint-policy.py'; previous.write_bytes(historical)
+        previous_policy = load(previous, 'previous_checkpoint_policy_CPU')
         for admission in (False, True):
             selected = root / ('actual-checkpoint-admission' if admission else 'actual-checkpoint')
             closure = m.construct(baseline, selected, forced_patch, real, admission,
@@ -88,6 +107,7 @@ def main():
             assert len(closure['changed_python_files']) == 4 + int(admission)
             assert len(closure['removed_stale_hook_bytecode']) == 8 + 2 * int(admission)
             assert closure['checkpoint_grid_fix']['enabled'] is True
+            assert closure == previous_policy.correspondence(baseline, selected, real, admission, True)
             assert m.digest((selected / m.SITE / m.ADMISSION_SOURCE).read_bytes()) == \
                 real['admission_fix']['patched_source_sha256' if admission else 'baseline_source_sha256']
             installed_out = root / ('installed-both.json' if admission else 'installed-checkpoint.json')
@@ -119,6 +139,51 @@ def main():
             fails(lambda: m.correspondence(baseline, selected, real, admission, True)); stale.unlink()
             checkpoint_overlays.append({'admission_fix':admission, 'correspondence':closure,
                 'installed_CPU':installed, 'installed_CPU_exit':execution.returncode})
+        # Actual matched diagnostic packages: admission on, grid off/on.
+        for checkpoint in (False, True):
+            selected = root / ('actual-diagnostic-grid' if checkpoint else 'actual-diagnostic')
+            closure = m.construct(baseline, selected, forced_patch, real, True, admission_patch,
+                checkpoint, checkpoint_patch if checkpoint else None, True, diagnostic_patch)
+            assert len(closure['changed_python_files']) == 6 + int(checkpoint)
+            assert len(closure['added_python_files']) == 2
+            assert len(closure['removed_stale_hook_bytecode']) == 12 + 2 * int(checkpoint)
+            assert closure['cache_depth_diagnostic']['enabled'] is True
+            installed_out = root / ('diagnostic-grid.json' if checkpoint else 'diagnostic.json')
+            cmd = [str(selected / 'bin/sglang-python'), str(HERE / 'test-installed.py'),
+                '--runtime', str(selected), '--baseline', str(baseline), '--profile', str(HERE / 'profile.json'),
+                '--auditor', str(HERE / 'package-source.py'), '--patch', str(forced_patch),
+                '--reviewed-test', str(reviewed_test), '--admission-fix', '--admission-patch', str(admission_patch),
+                '--admission-test', str(admission_test), '--cache-depth-diagnostic',
+                '--cache-depth-patch', str(diagnostic_patch), '--cache-depth-test', str(diagnostic_test),
+                '--out', str(installed_out)]
+            if checkpoint:
+                cmd += ['--checkpoint-grid-fix', '--checkpoint-grid-patch', str(checkpoint_patch),
+                        '--checkpoint-grid-test', str(checkpoint_test), '--checkpoint-fixture', str(checkpoint_fixture)]
+            execution = subprocess.run(cmd, capture_output=True, text=True,
+                env={**environ, 'PYTHONDONTWRITEBYTECODE':'1', 'NIX_PYTHONPATH':'', 'PYTHONPATH':'',
+                     'ROCP_TOOL_LIBRARIES':'', 'HIP_VISIBLE_DEVICES':'', 'ROCR_VISIBLE_DEVICES':'',
+                     'CUDA_VISIBLE_DEVICES':'', 'OMP_NUM_THREADS':'1'}, timeout=180)
+            assert execution.returncode == 0, execution.stderr
+            installed = json.loads(installed_out.read_bytes())
+            actual = installed['cache_depth_diagnostic']['installed_actual_CPU']
+            assert actual['status'] == 'PASS' and actual['gpu_initialized'] is False and len(actual['cases']) == 13
+            # All pre-existing source receipts/fields retain exact policy
+            # semantics when diagnostic is off, including combined grid.
+            off = root / ('actual-checkpoint-admission' if checkpoint else 'actual-admission-policy')
+            if not checkpoint:
+                m.construct(baseline, off, forced_patch, real, True, admission_patch)
+            assert m.correspondence(baseline, off, real, True, checkpoint) == \
+                previous_policy.correspondence(baseline, off, real, True, checkpoint)
+            fails(lambda: m.correspondence(baseline, selected, real, True, checkpoint, False))
+            helper = selected / m.SITE / m.DIAGNOSTIC_ADDED
+            saved = helper.read_bytes(); helper.write_bytes(saved + b'\n')
+            fails(lambda: m.correspondence(baseline, selected, real, True, checkpoint, True)); helper.write_bytes(saved)
+            stale = selected / real['cache_depth_diagnostic']['stale_bytecode'][0]; stale.write_bytes(b'stale')
+            fails(lambda: m.correspondence(baseline, selected, real, True, checkpoint, True)); stale.unlink()
+            diagnostic_overlays.append({'checkpoint_grid_fix':checkpoint, 'correspondence':closure,
+                'installed_CPU':installed, 'installed_CPU_exit':execution.returncode})
+        wrong_diagnostic = root / 'wrong-diagnostic.patch'; wrong_diagnostic.write_bytes(diagnostic_patch.read_bytes() + b'\n')
+        fails(lambda: m.exact_diagnostic_patch(selected, wrong_diagnostic, real, reverse=True))
         bad = root / 'bad-checkpoint.patch'; bad.write_bytes(checkpoint_patch.read_bytes() + b'\n')
         fails(lambda: m.exact_checkpoint_patch(selected, bad, real, reverse=True))
         historical = subprocess.run(['git', 'show', HISTORICAL_COMMIT + ':' +
@@ -138,6 +203,7 @@ def main():
                 Path(real['baseline_runtime']), BASELINE_CANDIDATE, real)
         assert 'admission_fix' not in default_result
         assert 'checkpoint_grid_fix' not in default_result
+        assert 'cache_depth_diagnostic' not in default_result
         scheduler_root = root / 'scheduler-only'
         scheduler = scheduler_root / m.SITE / m.ADMISSION_SOURCE
         scheduler.parent.mkdir(parents=True)
@@ -224,7 +290,7 @@ def main():
         fails(lambda: m.correspondence(base, candidate, profile)); target.unlink(); target.write_bytes(saved)
         wrong = dict(profile, baseline_runtime=str(root/'other'))
         fails(lambda: m.baseline(base, wrong))
-    value = {'schema':'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_SOURCE_CPU_V3',
+    value = {'schema':'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_SOURCE_CPU_V4',
         'status':'PASS_SAVED_BASELINE_AND_SOURCE_OVERLAY_CPU_CONTROLS',
         'baseline_tree_sha256':real['baseline_tree_sha256'],
         'groups':['actual12088 baseline file closure and12 wrapper/six bytecode scope',
@@ -235,16 +301,20 @@ def main():
             'default actual ajv2 closure equals pinned historical auditor policy',
             'actual NSR2 scheduler0053 zero-fuzz forward/reverse and old/new admission methods',
             'opt-in four-source/two-extra-bytecode scope, mode/source/cache/input refusals',
-            'actual Nix expression binds four independent option combinations without builds',
+            'actual Nix expression binds eight independent option combinations without builds',
             'actual checkpoint-only and combined overlays, rewritten wrappers and installed CPU gates',
-            'static finished/unfinished/branch/short/aligned/non-GLM metadata, reverse and option/hash/cache refusals'],
+            'static finished/unfinished/branch/short/aligned/non-GLM metadata, reverse and option/hash/cache refusals',
+            'actual diagnostic admission/grid-off and admission/grid-on overlays and installed0060 CPU gates',
+            'all diagnostic-off default/admission/grid policy fields preserved; logger/hash/cache/option refusals'],
         'admission_regression_outputs':outputs,
         'default_policy_historical_auditor_sha256':HISTORICAL_AUDITOR,
         'admission_sources':{'patch':m.digest(admission_patch.read_bytes()),
                              'existing_actual_source_test':m.digest(admission_test.read_bytes())},
         'checkpoint_grid_fix_source_overlays':checkpoint_overlays,
+        'cache_depth_diagnostic_source_overlays':diagnostic_overlays,
         'actual_Nix_source_option_bindings':nix_bindings,
-        'source_overlays_constructed_and_CPU_wrappers_executed':2,
+        'source_overlays_constructed':5,
+        'CPU_wrappers_executed':4,
         'no_Nix_build_native_or_model_execution':True,
         'installed_gate_pending_root_build':True,
         'GPU_network_lease_build_calls':0,
