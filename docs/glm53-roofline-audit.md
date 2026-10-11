@@ -27,23 +27,35 @@ receipts retain their historical scope.
 |---|---|---|
 | Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | V3 completed: 293.47 tok/s through first output, 294.49 tok/s over the host prefill window; production restored |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | V2 collected all four source shards: 368 snapshots /551288832 bytes; health and cleanup verified, saved arithmetic analysis running |
-| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Diagnostic closure staged and bridge v2 prepared; ordinary-versus-forced numerical control pending |
+| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | V2 restored and closed; all six traces collected, but real C4 coverage failed. The existing admission fix is the next candidate |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
-measured 114990 uncached input tokens in391.826 seconds to first productive
+measured 114990 uncached input tokens in 391.826 seconds to first productive
 output: **293.47 tok/s**, including request overhead and TP waits. All four
 ranks' counters match 113 eager chunks and zero cache hits; stable scheduler
 identities and private metric directories were verified. Host prefill windows
-were390.470 seconds, or294.49 tok/s. Model-event sums were389.976–390.195
+were 390.470 seconds, or 294.49 tok/s. Model-event sums were 389.976–390.195
 seconds, including TP waits and stream gaps. Timer perturbation, GPU busy time,
 numerical equivalence and physical roofline remain unassessed.
 
 The [older static cold OMP run](glm53-prefill-rate-saved-2026-10-11.md)
-measured about506 input tokens/s (115002 tokens /227.424 seconds to first
-productive output). Its ixij/jf8 runtime and196608/.83/cadence4 settings differ
-from current NSR2/y217 and131072/.75/cadence0. It enabled later custom MoE WMMA
+measured about 506 input tokens/s (115002 tokens /227.424 seconds to first
+productive output). Its ixij/jf8 runtime and 196608/.83/cadence4 settings differ
+from current NSR2/y217 and 131072/.75/cadence0. It enabled later custom MoE WMMA
 and mHC prefill paths absent in NSR2. These are confirmed differences; their
 individual contributions to the rate difference require a matched control.
+
+The [completed NSR2 bridge](../lib/bench/results/glm53-nsr2-normal-forced-bridge-actual-v2.json)
+failed its required real batch-4 coverage: each forced C4 score group ran three
+peers, then the fourth alone. The exact installed scheduler reproduces the
+owned-continuation admission bug in the existing CPU regression. The existing
+0053 patch applies and reverses cleanly, changing only the admission method;
+its live C4 and numerical qualification remains pending. Saved numerical
+diagnostics also exceed the fixed limits, with differences beginning at the
+first output of affected peer groups. The source and ordering evidence does
+not yet identify their arithmetic cause. The original production baseline,
+four boots and drop-ins were restored; an independent health check confirmed
+exact `42` with a stop finish and all seven idle counters at zero.
 
 Adaptive prefill failed its numerical gate. BN1 lost performance; BN2 gains
 were shape-dependent and did not establish an OMP improvement. These results
