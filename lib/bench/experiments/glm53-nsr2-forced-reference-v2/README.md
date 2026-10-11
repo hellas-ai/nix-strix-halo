@@ -70,6 +70,8 @@ The existing builder accepts three independent, strictly boolean, default-false 
 
 Optional proofs are absent when disabled. Enabled `cache_depth_diagnostic` binds `enabled`, `patch_sha256`, `baseline_sources_sha256` and `patched_sources_sha256`; the installed receipt also retains the actual CPU results. Collection separately requires `SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC=1`. Logs expose raw/effective/key depths and RID chronology, not encoded track indices, GPU peer geometry or state values. Finished zero-depth fillers emit `before_insert`; unfinished requests without a tracked state emit `skip_insert`. A `skip_insert` cannot prove a wrong-depth donation.
 
+The sealed plans retain the old informational `configuration.source_runtime` label. Exact bound package correspondence and optional proofs describe each actual variant; no controller uses that label as an attestation. Completed bundles remain immutable.
+
 The planned matched control keeps admission and diagnostic ON in both lanes and changes only the grid option:
 
 | Lane | `admissionFix` | `checkpointGridFix` | `cacheDepthDiagnostic` | Reader/stage pins |
