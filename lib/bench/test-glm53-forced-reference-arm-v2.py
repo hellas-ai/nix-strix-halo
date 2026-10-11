@@ -5,6 +5,7 @@ import ast
 import fcntl
 import hashlib
 import importlib.util
+import io
 import json
 import math
 from pathlib import Path
@@ -15,6 +16,7 @@ import tempfile
 from types import SimpleNamespace as NS
 from unittest.mock import patch
 import urllib.request
+import urllib.error
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent
@@ -195,12 +197,45 @@ def test_reset(bundle):
          patch.object(q, 'wait_idle') as idle, patch.object(urllib.request, 'urlopen', side_effect=request):
         result = arm.reset_cache(bundle, 'http://strix-3:31041', 15)
         assert result['status'] == 'PASS_IDLE_CACHE_RESET' and idle.call_count == 2
-        assert calls == [('http://strix-3:31041/flush_cache', 'POST', 15)]
+        assert calls == [('http://strix-3:31041/flush_cache?timeout=10.0', 'POST', 15)]
         fails(lambda: arm.reset_cache(bundle, 'http://other', 15))
+        before = (len(calls), idle.call_count)
+        for timeout in (10, 14.99, float('nan'), float('inf'), True):
+            fails(lambda: arm.reset_cache(bundle, 'http://strix-3:31041', timeout))
+        assert (len(calls), idle.call_count) == before
         Response.status = 400; fails(lambda: arm.reset_cache(bundle, 'http://strix-3:31041', 15))
         Response.status = 200
         with patch.object(Response, 'read', return_value=b'Flush cache failed.\n'):
             fails(lambda: arm.reset_cache(bundle, 'http://strix-3:31041', 15))
+
+    class ErrorBody(io.BytesIO):
+        def __init__(self, body, unreadable=False):
+            super().__init__(body); self.read_sizes = []; self.unreadable = unreadable
+        def read(self, size=-1):
+            self.read_sizes.append(size)
+            if self.unreadable: raise OSError('Private response read diagnostic')
+            return super().read(size)
+
+    for body, expected in ((b'Another flush_cache is already in progress.', 'ALREADY_PENDING'),
+                           (b'Timed out waiting for idle state.', 'IDLE_WAIT_TIMEOUT'),
+                           (b'Flush cache failed.\n', 'FLUSH_REJECTED'),
+                           (b'Private response content', 'UNCLASSIFIED_RESPONSE'),
+                           (b'Private response content' * 100, 'RESPONSE_TOO_LARGE'),
+                           (None, 'RESPONSE_READ_FAILED')):
+        fp = ErrorBody(body or b'', unreadable=body is None)
+        error = urllib.error.HTTPError('http://private.invalid/?credential=secret', 400,
+                                       'Private response header', {}, fp)
+        with patch.object(arm, 'verify', return_value={}), patch.object(arm, 'modules', return_value=(q, None, None, None)), \
+             patch.object(q, 'wait_idle') as idle, patch.object(urllib.request, 'urlopen', side_effect=error) as post:
+            try: arm.reset_cache(bundle, 'http://strix-3:31041', 15)
+            except RuntimeError as exc:
+                assert str(exc) == f'Cache reset rejected: HTTP 400; reason={expected}'
+                assert exc.__suppress_context__ is True
+            else: raise AssertionError('Rejected flush accepted')
+            assert post.call_count == 1 and idle.call_count == 1
+            assert post.call_args.args[0].full_url == 'http://strix-3:31041/flush_cache?timeout=10.0'
+            assert post.call_args.kwargs == {'timeout': 15}
+        assert fp.read_sizes == [257] and fp.closed
 
 
 def synthetic_trace(bundle, kind, pass_name):

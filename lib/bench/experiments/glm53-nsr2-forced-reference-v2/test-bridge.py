@@ -136,6 +136,61 @@ def journal_controls(adapter, plan, old):
         fails(lambda: adapter.validate_diagnostic_assets(diagnostic))
 
 
+def reset_controls(adapter, plan, old):
+    candidate = HERE.parents[1] / 'glm53-forced-reference-arm-v2.py'
+    assert adapter.sha(candidate) == adapter.RESET_HELPER_SHA
+    original = ast.parse((old / adapter.RESET_HELPER).read_text())
+    actual = ast.parse(candidate.read_text())
+    actual.body = [node for node in actual.body if not (
+        isinstance(node, ast.Import) and [alias.name for alias in node.names] == ['urllib.error'])]
+    for tree in (original, actual):
+        tree.body = [node for node in tree.body if not (
+            isinstance(node, ast.FunctionDef) and node.name == 'reset_cache')]
+    assert ast.dump(original) == ast.dump(actual)
+    with tempfile.TemporaryDirectory(prefix='nsr2-reset-selection-CPU-') as tmp:
+        bundle = Path(tmp)
+        target = bundle / adapter.RESET_HELPER
+        target.parent.mkdir(parents=True)
+        baseline = (old / adapter.RESET_HELPER).read_bytes()
+        target.write_bytes(baseline)
+        selected = json.loads(json.dumps(plan))
+        selected['bindings']['bundle_path'] = str(bundle)
+        assert adapter.validate_reset_cache_asset(selected) is False
+        adapter.prepare_reset_cache_asset(bundle, selected)
+        assert adapter.validate_reset_cache_asset(selected) is True
+        assert target.read_bytes() == candidate.read_bytes()
+        # The actual adapter driver now selects the revised reset function.
+        reference = adapter.driver(bundle, selected).base(bundle)
+        calls, idle = [], []
+        class Response:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def read(self): return b'Cache flushed.\n'
+        def post(request, timeout):
+            calls.append((request.full_url, request.get_method(), timeout))
+            return Response()
+        with patch.object(reference, 'verify', lambda _: None), \
+             patch.object(reference, 'modules', lambda _: (N(wait_idle=lambda url: idle.append(url)), None, None, None)), \
+             patch.object(reference.urllib.request, 'urlopen', post):
+            assert reference.reset_cache(bundle, 'http://strix-3:31041', 15)['before_after_strict_idle']
+        assert calls == [('http://strix-3:31041/flush_cache?timeout=10.0', 'POST', 15)]
+        assert idle == ['http://strix-3:31041'] * 2
+        for change in (lambda p: p.pop('cache_reset_policy'),
+                       lambda p: p['cache_reset_policy'].update(server_idle_wait_seconds=0),
+                       lambda p: p['reviewed_sources'].update(reference=plan['reviewed_sources']['reference'])):
+            wrong = json.loads(json.dumps(selected)); change(wrong)
+            fails(lambda: adapter.validate_reset_cache_asset(wrong))
+        target.write_bytes(target.read_bytes() + b'\n# Unreviewed source\n')
+        fails(lambda: adapter.validate_reset_cache_asset(selected))
+        target.write_bytes(baseline)
+        (bundle / 'bundle.json').write_text('{}')
+        before = target.read_bytes()
+        fails(lambda: adapter.prepare_reset_cache_asset(bundle, selected))
+        assert target.read_bytes() == before
+    assert adapter.sha(old / adapter.RESET_HELPER) == adapter.RESET_BASELINE_SHA
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
@@ -154,6 +209,7 @@ def main():
         manifest = json.loads((old / 'bundle.json').read_bytes())
         for name, pin in manifest['files'].items():
             assert adapter.sha(old / name) == pin
+        reset_controls(adapter, plan, old)
         journal_controls(adapter, plan, old)
         for name, factory, changed in [('bridge', adapter.bridge_source, {'live', 'assess'}),
                                       ('outer', adapter.outer_source, {'control_receipt', 'output_paths', 'main'})]:
@@ -226,7 +282,8 @@ def main():
             'actual ordinary collector and all320 forced-ID derivation on fake handles',
             'pre-lease null binding, widened limit, nonfinite and reference-default refusals',
             'same journal query and exact original numerical records with typed metadata sidecars',
-            'conditional exact parser/package binding and malformed identity/schema/hash refusals'],
+            'conditional exact parser/package binding and malformed identity/schema/hash refusals',
+            'fresh reset helper selection, actual deferred POST, unchanged other bodies and sealed/source/policy refusals'],
         source_sha256={name:adapter.sha(HERE/name) for name in
             ('bridge-rebinding.py','bridge-driver.py','bridge-outer.py','bridge-plan-unbound.json','test-bridge.py')},
         no_actual_model_numerical_sampling_law_C4_graph_or_health_qualification=True,

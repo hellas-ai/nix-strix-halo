@@ -21,6 +21,7 @@ import shlex
 import signal
 import sys
 import time
+import urllib.error
 import urllib.request
 
 sys.dont_write_bytecode = True
@@ -313,12 +314,29 @@ def collect(bundle, kind, pass_name, url, timeout):
 def reset_cache(bundle, url, timeout):
     verify(bundle); q, _, _, _ = modules(bundle)
     check(url.rstrip('/') == 'http://strix-3:31041', 'Fixed rank0 cache-reset URL required')
+    check(type(timeout) in (int, float) and math.isfinite(timeout) and timeout >= 15,
+          'Cache reset client timeout must be finite and at least 15 seconds')
     q.wait_idle(url)
     # Deployed endpoint returns plaintext, so do not pass it to http_json.
-    request = urllib.request.Request(url.rstrip('/') + '/flush_cache', method='POST')
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        text = response.read()
-        check(response.status == 200 and text.startswith(b'Cache flushed.\n'), 'Cache reset not acknowledged')
+    request = urllib.request.Request(url.rstrip('/') + '/flush_cache?timeout=10.0', method='POST')
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            text = response.read()
+            check(response.status == 200 and text.startswith(b'Cache flushed.\n'), 'Cache reset not acknowledged')
+    except urllib.error.HTTPError as exc:
+        reason = 'RESPONSE_READ_FAILED'
+        try:
+            body = exc.read(257)
+            reasons = {b'Another flush_cache is already in progress.': 'ALREADY_PENDING',
+                       b'Timed out waiting for idle state.': 'IDLE_WAIT_TIMEOUT',
+                       b'Flush cache failed.\n': 'FLUSH_REJECTED'}
+            reason = 'RESPONSE_TOO_LARGE' if len(body) > 256 else reasons.get(body, 'UNCLASSIFIED_RESPONSE')
+        except Exception:
+            pass
+        finally:
+            exc.close()
+        # Fixed enums survive hash-only log classification without exposing the body or URL.
+        raise RuntimeError(f'Cache reset rejected: HTTP {exc.code}; reason={reason}') from None
     q.wait_idle(url)
     return {'status': 'PASS_IDLE_CACHE_RESET', 'endpoint': '/flush_cache',
             'response_sha256': hashlib.sha256(text).hexdigest(), 'before_after_strict_idle': True}

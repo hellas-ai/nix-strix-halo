@@ -17,9 +17,66 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 
 
+def temporary_assembly(prepare, args):
+    with tempfile.TemporaryDirectory(prefix='nsr2-reset-assembly-CPU-') as temporary:
+        campaign = Path(temporary); (campaign / 'codex').mkdir()
+        bundle = campaign / 'codex/nsr2-cache-reset-temporary-assembly'
+        binding = bundle.with_name(bundle.name + '-bindings.json')
+        with patch.object(prepare, 'G', campaign), patch.object(prepare, 'BUNDLE', bundle), \
+             patch.object(prepare, 'BINDING', binding), patch.object(prepare, 'PLAN', args.stage_plan.resolve()):
+            assembled = prepare.prepare(args.stage_receipt.resolve(), args.stage_receipt_sha256)
+            adapter = prepare.load(bundle / 'src/lib/bench/bridge-rebinding.py', 'CPU_assembled_adapter')
+            plan = adapter.contract(binding, bound=True)
+            manifest = adapter.verify_bundle(bundle, plan)
+            expected_policy = {'server_idle_wait_seconds': 10.0, 'minimum_client_seconds': 15,
+                               'error_body_read_limit': 257, 'retries': 0}
+            selected = 'src/lib/bench/glm53-forced-reference-arm-v2.py'
+            selected_sha = '96bbf7582d32b617b452262264ad34a9c377bfe3e9a3137aca7e59ce092347f1'
+            assert plan['cache_reset_policy'] == expected_policy
+            assert plan['reviewed_sources']['reference'] == {'path': str(bundle / selected), 'sha256': selected_sha}
+            assert manifest['files'][selected] == prepare.sha(bundle / selected) == selected_sha
+            driver = adapter.driver(bundle, plan)
+            reference = driver.base(bundle)
+            assert reference.reset_cache.__code__.co_filename == str(bundle / selected)
+            historical = Path(plan['historical_bundle'])
+            prior_files = prepare.read(historical / 'bundle.json')['files']
+            numerical, helpers = {}, {}
+            for name, pin in prior_files.items():
+                if name.startswith(('fixtures/', 'normal/', 'baseline/', 'plan/')):
+                    assert (bundle / name).read_bytes() == (historical / name).read_bytes()
+                    numerical[name] = prepare.sha(bundle / name)
+                    assert numerical[name] == pin
+                if name.startswith(('support/', 'src/lib/bench/')) and name not in (
+                        selected, 'src/lib/bench/glm53-normal-forced-bridge-arm.py'):
+                    assert (bundle / name).read_bytes() == (historical / name).read_bytes()
+                    helpers[name] = prepare.sha(bundle / name)
+                    assert helpers[name] == pin
+            assert numerical and helpers
+            assert assembled['lease_child_network_model_actions'] == 0
+            result = {'schema': 'GLM53_NSR2_CACHE_RESET_TEMPORARY_ASSEMBLY_CPU_V1',
+                      'status': 'PASS_ACTUAL_PREPARE_BOUND_CONTRACT_AND_SEALED_BUNDLE',
+                      'stage_plan': {'path': str(args.stage_plan.resolve()), 'sha256': prepare.sha(args.stage_plan)},
+                      'stage_receipt': {'path': str(args.stage_receipt.resolve()), 'sha256': args.stage_receipt_sha256},
+                      'selected_reference_sha256': selected_sha, 'cache_reset_policy': expected_policy,
+                      'file_count': assembled['file_count'], 'original_numerical_file_pins': numerical,
+                      'unchanged_inherited_helper_pins': helpers,
+                      'actual_driver_reference_uses_copied_reset_source': True,
+                      'source_sha256': {name: prepare.sha(HERE/name) for name in ('prepare.py','test-entry-path-v2.py')},
+                      'temporary_bundle_only': True, 'lease_child_network_model_actions': 0,
+                      'scope': 'CPU assembly/source selection only; no stage, request, reset, live health or numerical qualification.'}
+    assert not campaign.exists()
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--stage-plan', type=Path)
+    parser.add_argument('--stage-receipt', type=Path)
+    parser.add_argument('--stage-receipt-sha256')
     args = parser.parse_args()
+    stage_args = (args.stage_plan, args.stage_receipt, args.stage_receipt_sha256)
+    if any(value is not None for value in stage_args) and not all(value is not None for value in stage_args):
+        parser.error('--stage-plan, --stage-receipt and --stage-receipt-sha256 are required together')
     spec = importlib.util.spec_from_file_location('nsr2_path_CPU', HERE / 'prepare.py')
     prepare = importlib.util.module_from_spec(spec); spec.loader.exec_module(prepare)
     calls = []
@@ -35,6 +92,12 @@ def main():
         raise AssertionError('NETWORK_CHILD_LEASE_FORBIDDEN')
     with patch.object(subprocess, 'Popen', forbidden), patch.object(urllib.request, 'urlopen', forbidden), \
          patch.object(fcntl, 'flock', forbidden):
+        if args.stage_plan is not None:
+            result = temporary_assembly(prepare, args)
+            with args.out.open('x') as stream:
+                json.dump(result, stream, sort_keys=True, indent=2); stream.write('\n')
+            print(json.dumps({'status': result['status'], 'sha256': prepare.sha(args.out)}))
+            return
         for name in ('bridge-driver.py', 'bridge-outer.py'):
             source = prepare.entry_source(name)
             path = prepare.BUNDLE / 'src/lib/bench' / name

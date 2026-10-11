@@ -11,6 +11,11 @@ from types import ModuleType
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 CONTRACT = HERE / 'bridge-plan-unbound.json'
+RESET_HELPER = 'src/lib/bench/glm53-forced-reference-arm-v2.py'
+RESET_BASELINE_SHA = '77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951'
+RESET_HELPER_SHA = '96bbf7582d32b617b452262264ad34a9c377bfe3e9a3137aca7e59ce092347f1'
+RESET_POLICY = {'server_idle_wait_seconds': 10.0, 'minimum_client_seconds': 15,
+                'error_body_read_limit': 257, 'retries': 0}
 CACHE_DEPTH_PARSER_SHA = '801bdd9f150f896d6ae7e10e0d8c81a3fea1f3b2ca15a2605d2688aff8feb2b2'
 CACHE_DEPTH_PROOF = {
     'enabled': True,
@@ -65,8 +70,39 @@ def contract(path=CONTRACT, bound=False):
               and package['baseline_runtime'] == plan['production_baseline'], 'WRONG_NSR2_PACKAGE_CLOSURE')
         check(sha(Path(binding['bundle_path']) / 'bundle.json') == binding['bundle_sha256'],
               'FRESH_BRIDGE_BUNDLE_CHANGED')
+    validate_reset_cache_asset(plan)
     validate_diagnostic_assets(plan)
     return plan
+
+
+def validate_reset_cache_asset(plan):
+    baseline = {'path': str(Path(plan['historical_bundle']) / RESET_HELPER),
+                'sha256': RESET_BASELINE_SHA}
+    policy = plan.get('cache_reset_policy')
+    if policy is None:
+        check(plan['reviewed_sources']['reference'] == baseline, 'UNBOUND_CACHE_RESET_SOURCE')
+        return False
+    check(policy == RESET_POLICY, 'CACHE_RESET_POLICY_CHANGED')
+    bundle = plan['bindings'].get('bundle_path')
+    check(isinstance(bundle, str), 'UNBOUND_CACHE_RESET_SOURCE')
+    reference = {'path': str(Path(bundle) / RESET_HELPER), 'sha256': RESET_HELPER_SHA}
+    check(plan['reviewed_sources']['reference'] == reference
+          and sha(reference['path']) == RESET_HELPER_SHA, 'CACHE_RESET_SOURCE_CHANGED')
+    return True
+
+
+def prepare_reset_cache_asset(bundle, plan):
+    """Select the reviewed reset fix only while assembling a fresh bundle."""
+    check(str(bundle) == plan['bindings']['bundle_path']
+          and not (bundle / 'bundle.json').exists(), 'RESET_REQUIRES_UNSEALED_BUNDLE')
+    check(validate_reset_cache_asset(plan) is False, 'CACHE_RESET_ALREADY_SELECTED')
+    target = bundle / RESET_HELPER
+    source = HERE.parents[1] / 'glm53-forced-reference-arm-v2.py'
+    check(sha(target) == RESET_BASELINE_SHA and sha(source) == RESET_HELPER_SHA,
+          'CACHE_RESET_SOURCE_CHANGED')
+    target.write_bytes(source.read_bytes())
+    plan['reviewed_sources']['reference'] = {'path': str(target), 'sha256': RESET_HELPER_SHA}
+    plan['cache_reset_policy'] = dict(RESET_POLICY)
 
 
 def diagnostic_package(plan):
@@ -261,6 +297,7 @@ def validate_current_reference_flags(initial):
 
 
 def verify_bundle(bundle, plan):
+    reset_selected = validate_reset_cache_asset(plan)
     validate_diagnostic_assets(plan)
     binding = plan['bindings']
     check(str(bundle) == binding['bundle_path'] and sha(bundle / 'bundle.json') == binding['bundle_sha256'],
@@ -285,12 +322,13 @@ def verify_bundle(bundle, plan):
         check(not Path(name).is_absolute() and '..' not in Path(name).parts and not item.is_symlink()
               and sha(item) == pin, 'BUNDLE_SOURCE_CHANGED')
     prior = json.loads(Path(plan['reviewed_sources']['manifest']['path']).read_bytes())['files']
-    # These helpers contain the transport/ownership, API parser and numerical
-    # policy bodies. The adapter changes none of them.
+    # Preserve every inherited helper except the explicitly pinned reset fix.
+    # Its complete source is reviewed; no numerical or ownership body changes.
     for name, pin in prior.items():
         if ((name.startswith('support/') or name.startswith('src/lib/bench/'))
                 and name != 'src/lib/bench/glm53-normal-forced-bridge-arm.py'):
-            check(sha(bundle / name) == pin, 'INHERITED_BODY_CHANGED')
+            expected = RESET_HELPER_SHA if reset_selected and name == RESET_HELPER else pin
+            check(sha(bundle / name) == expected, 'INHERITED_BODY_CHANGED')
     # Preserve original request IDs, warmup bodies, grouping and all logprob rows.
     for kind in ('scores', 'full'):
         historical = Path(plan['historical_bundle']) / 'fixtures' / (kind + '-requests.json')
@@ -311,6 +349,7 @@ def verify_bundle(bundle, plan):
 
 
 def driver(bundle, plan):
+    validate_reset_cache_asset(plan)
     reference = view(Path(plan['reviewed_sources']['reference']['path']).read_text(),
         bundle / 'src/lib/bench/glm53-forced-reference-arm-v2.py', 'nsr2_reference_view')
     reference.RUNTIME = plan['bindings']['runtime']

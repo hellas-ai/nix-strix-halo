@@ -102,7 +102,7 @@ def cache_depth_binding(runtime, proof):
 def sources():
     adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
     check(sha(REFERENCE / 'bridge-rebinding.py') ==
-          '2b076d0695ff99b0a0135edd8c794898b32a55a3ea5a5325d4cc826f4265c456', 'BRIDGE_ADAPTER_CHANGED')
+          '42aafe98f70607eebf849dfee27d4022ec7763de9434f69104f1bf420eb716d7', 'BRIDGE_ADAPTER_CHANGED')
     plan = adapter.contract()
     stage = read(PLAN); binding = stage['bindings']
     check(binding['stage_receipt'] is None, 'PROPOSAL_STAGE_MUST_REMAIN_NULL')
@@ -235,6 +235,7 @@ def prepare(stage_path, stage_sha):
     for name in manifest['files']:
         target = BUNDLE / name; target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(old / name, target)
+    adapter.prepare_reset_cache_asset(BUNDLE, plan)
     adapter.prepare_diagnostic_assets(BUNDLE, plan)
     arm = BUNDLE / 'guards/glm_arm.sh'
     needle = 'G=' + str(old / 'guards')
