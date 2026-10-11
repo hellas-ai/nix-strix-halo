@@ -1,11 +1,53 @@
 {
+  "current_vs_historical_static": {
+    "causal_attribution": "UNESTABLISHED",
+    "confirmed_differences": {
+      "cadence": "0 versus4",
+      "decode_buckets": "[1,2,4] versus[1,2,3,4]",
+      "expert_prefill": "NSR2 lacks glm53_moe_wmma and its dispatch; ixij configured enabled WMMA path",
+      "instrumentation": "Current metrics/all-schedulers/device timer/SPT enabled; historical graph DECODE diagnostics",
+      "memory_fraction": ".75 versus.83",
+      "mhc_prefill": "NSR2 uses FP32 F.linear; ixij has configured enabled prefill/single-part/combine-norm paths",
+      "pool": "131072 versus196608",
+      "runtime": "NSR2 versus ixij"
+    },
+    "confirmed_shared_launcher_defaults": {
+      "BF16_shadow_min_M": 16,
+      "KDA_NOSYNC": 1,
+      "MSAR": 1,
+      "PM4_CLR_and_ROCR": "same default library paths",
+      "ROCm_Triton_RMSNorm": 1,
+      "WMMA_GEMV": 1,
+      "fused_QKVBFG": 1,
+      "router_GEMV": 1
+    },
+    "matched_AB": false,
+    "scope_limits": "Available/configured branches are source evidence, not retained actual per-phase dispatch or timing attribution. Historical uncached count and full EXTEND event spans were not retained.",
+    "source_locations": {
+      "current_mhc": "mhc.py:1876-1905",
+      "historical_MoE": "fused_moe.py:479-490; fused_moe_triton_kernels.py:916-950",
+      "historical_mhc": "mhc.py:1884,1936,2022",
+      "shared_launcher_defaults": "both glm53-serve scripts:19-38"
+    },
+    "source_pins": {
+      "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/layernorm/mhc.py": "48bd2b8a5629ae60576fcd7b1441efd4fdfdeb5a263aa882915c7ba0aeea4727",
+      "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "446a841ec1e25df0ebe3b88f2778c469d5479d8beca014f00f25708f12505ded",
+      "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f",
+      "/nix/store/jf8bjmfcrhx743nf38cphzl0ady67cm7-glm53-serve/bin/glm53-serve": "18f7024b657d9f35523392ed441d059eafc65b53be87f2daaa09fd9260b53237",
+      "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/layernorm/mhc.py": "1c65bd324c0de4d868015317b84b1eb44339da3c1729f5b3aba86a55695a3ccf",
+      "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7",
+      "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "848cef37fe1367ce17b45265fe79e34039e1b76372e0c1081759e35ee61f8204",
+      "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve/bin/glm53-serve": "f444b04aae87fd95e7442ef0d223a390a904bbbaa4b7dcd16c66a213b59f97ec"
+    }
+  },
   "gpu_measurement_scope": {
     "OMP_graph_samples": "DECODE_ONLY",
-    "full115K_OMP_prefill": "NOT_RETAINED",
+    "current_NSR2_115K": "PER_RANK_ACCUMULATED_EXTEND_MODEL_EVENTS_RETAINED_NOT_GPU_ONLY",
     "historical_EXTEND_trace_directories": [
       "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/p-prefill8/torchprof-prefill",
       "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/prefill-prof-c4096/torchprof-prefill"
     ],
+    "historical_full115K_OMP_prefill": "NOT_RETAINED",
     "historical_scope": "Different older14.5K/configuration instrumented EXTEND traces; not requalified here and not substituted as current GPU-only prefill. Standalone component timings are not whole-model prefill."
   },
   "live_calls": false,
@@ -13,6 +55,7 @@
     "OMP_equivalence": "UNASSESSED",
     "OMP_model_quality": "UNASSESSED",
     "adaptive_followup_numeric_gate": "FAIL_THRESHOLDS_UNCHANGED",
+    "current_NSR2_measurement": "UNASSESSED",
     "static_followup_partial_packed_control": "MISMATCH_RETAINED"
   },
   "rows": [
@@ -172,10 +215,159 @@
       },
       "retained_load_sample_count": 649,
       "run": "codex-adaptive-session-on-v1"
+    },
+    {
+      "actual_tool_exit": 0,
+      "actual_tool_session": 55609,
+      "assessment_input_pins": {
+        "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/candidate-after.json": "560c8118934d019fa9f80c4858ded05b62e1a0a8ad75aff486b9a3c64632b406",
+        "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/candidate-before.json": "560c8118934d019fa9f80c4858ded05b62e1a0a8ad75aff486b9a3c64632b406",
+        "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/metrics-after-repeat.json": "9d3c0321f06eb9a2c9d2bda3e5b31992e64cf6aa3728cb06e52d9d5af6ef740d",
+        "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/metrics-after.json": "8473b607c450f38773de6f705dd2af028e1fe87c69f081afc5262c02b8f391c0",
+        "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/metrics-before.json": "1eb6bef32ca49c86ad0d938078c4f933261659b68da4fe37e359d5aace9e35b5"
+      },
+      "assessment_recomputed_exactly": true,
+      "candidate_identities_and_private_directories_equal": true,
+      "config": {
+        "actual_PM4_backend": "UNATTESTED",
+        "adaptive": "0",
+        "cadence": 0,
+        "cold_scheduling_budget_source_tokens": 1024,
+        "configured_PM4": "launcher default1",
+        "context": 131072,
+        "decode_backend": "full",
+        "decode_graph_buckets": [
+          1,
+          2,
+          4
+        ],
+        "dp": 1,
+        "max_requests": 4,
+        "memory_fraction": 0.75,
+        "metrics_device_timer": true,
+        "overlap": true,
+        "page_size": 64,
+        "pool": 131072,
+        "pp": 1,
+        "prefill_backend": "disabled",
+        "prefill_ceiling_knob": 1024,
+        "runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+        "serve": "/nix/store/y217sbfy6293ji4z1zc898186dlfd3v9-glm53-serve/bin/glm53-serve",
+        "speculative_algorithm": null,
+        "tp": 4
+      },
+      "existing_helper": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/src/measure.py",
+        "sha256": "e8d261bb9513ed9748847e59378bcf5c8636fd93120c4ce15248266aa90cf9aa"
+      },
+      "expected_env": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/expected-env.json",
+        "sha256": "3bbf1447ede9e5e8d5a623723055258e45528d153f16428c1d3bd5daf2a083b6"
+      },
+      "first_request": {
+        "cached_tokens": 0,
+        "finish_reason": "tool_calls",
+        "original_input_ids_sha256": "a5c49340e41f2cdb8bc6e6156ec75068f835abf0b412af59ad25fd703ff2219a",
+        "output_tokens": 13,
+        "prompt_tokens": 114990,
+        "prompt_tokens_per_ttft_second": 293.4722209332129,
+        "reported_prompt_cache_details": null,
+        "ttft_seconds": 391.82584175886586
+      },
+      "fleet_exclusive": false,
+      "gpu_only_full_prefill_seconds": null,
+      "host_and_event_measurement": {
+        "event_queue_empty_observed": false,
+        "physical_roofline_claim": false,
+        "pure_GPU_busy_or_critical_path_claim": false,
+        "queue_drain_basis": "pinned existing copy_done synchronization then DeviceTimer._report; no added synchronization",
+        "ranks": [
+          {
+            "eager_prefill_batches": 113.0,
+            "host_prefill_window_s": 390.4705177959986,
+            "input_tok_per_host_window_s": 294.490863610032,
+            "input_tok_per_summed_model_event_s": 294.75784043443224,
+            "rank": 0,
+            "retraction_absence_interpretation": "pinned lazy counter never incremented",
+            "retraction_series_observed": false,
+            "summed_extend_model_event_s": 390.11684924316404,
+            "uncached_tokens": 114990
+          },
+          {
+            "eager_prefill_batches": 113.0,
+            "host_prefill_window_s": 390.4700461649991,
+            "input_tok_per_host_window_s": 294.49121931214466,
+            "input_tok_per_summed_model_event_s": 294.76112881170945,
+            "rank": 1,
+            "retraction_absence_interpretation": "pinned lazy counter never incremented",
+            "retraction_series_observed": false,
+            "summed_extend_model_event_s": 390.1124970703125,
+            "uncached_tokens": 114990
+          },
+          {
+            "eager_prefill_batches": 113.0,
+            "host_prefill_window_s": 390.47015356799966,
+            "input_tok_per_host_window_s": 294.4911383091786,
+            "input_tok_per_summed_model_event_s": 294.6985293347129,
+            "rank": 2,
+            "retraction_absence_interpretation": "pinned lazy counter never incremented",
+            "retraction_series_observed": false,
+            "summed_extend_model_event_s": 390.19536425781274,
+            "uncached_tokens": 114990
+          },
+          {
+            "eager_prefill_batches": 113.0,
+            "host_prefill_window_s": 390.47012989700306,
+            "input_tok_per_host_window_s": 294.4911561617573,
+            "input_tok_per_summed_model_event_s": 294.86428983475855,
+            "rank": 3,
+            "retraction_absence_interpretation": "pinned lazy counter never incremented",
+            "retraction_series_observed": false,
+            "summed_extend_model_event_s": 389.97601257324243,
+            "uncached_tokens": 114990
+          }
+        ],
+        "raw_chunk_event_samples_available": false,
+        "slowest_accumulated_rank_event_tok_per_s": 294.6985293347129,
+        "summed_TP_rank_time": false,
+        "timer_perturbation": "UNASSESSED"
+      },
+      "independent_closure": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-root-v3/independent-closure.json",
+        "sha256": "9f80a03e425c5d5f715aec66b2f3fa8f06bb699e802cdabf9f878a3d6388c6d5"
+      },
+      "independently_observed_uncached_prompt_tokens": 114990,
+      "model_quality": "UNASSESSED",
+      "parent_checks": {
+        "metric_scope_complete": true,
+        "owned_cleanup_zero": true,
+        "restored_exact42_stop": true,
+        "restored_strict_idle": true,
+        "same_four_boots_and_dropins": true,
+        "session_completed": true
+      },
+      "parent_result": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/parent-result.json",
+        "sha256": "52d7cf854b0e0b2de3f06a64e60e60a8f8c4e21e43cd920ecf9265707e13ab72"
+      },
+      "raw_cold_request": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/cold.json",
+        "sha256": "62d52e093c2580dd3543ffbaa4b97a5e62b43ca40b425af62b25ea8456b8a720"
+      },
+      "raw_prefill_metrics": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-current-nsr2-v3/prefill-metrics.json",
+        "sha256": "8f4b815bb349e1573c33e579be18654ea548146b5a499a8ac8f1e0501fa7ea6d"
+      },
+      "restoration_and_owned_closure": "PASS_INDEPENDENT_ROOT_ARCHIVE",
+      "root_actual_receipt": {
+        "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json",
+        "sha256": "7617da65c4df1692ab0be80f22085374c2936cef1276d402f68c96c83ff83bb7"
+      },
+      "run": "codex-prefill-current-nsr2-v3"
     }
   ],
   "schema": "GLM53_SAVED_COLD_PREFILL_RATE_REVIEW_V1",
-  "scope": "Saved first-request prompt-token/first-productive-SSE TTFT rates only; not GPU-only prefill, current-production measurement, model quality, or physical roofline.",
+  "scope": "Saved first-request TTFT rates plus completed current NSR2 host/model-event counter scope; not pure GPU-only prefill, critical path, model quality, physical traffic or roofline.",
   "source_refs": {
     "/mnt/Home/src/nix-strix-halo-glm53-roofline/docs/glm53-omp-static-graph-completed-v2.md": "c4c5eed974810156d7bc24a30b2669296376ce82a34a0c9c4992be6e9837b42a",
     "/mnt/Home/src/nix-strix-halo-glm53-roofline/docs/glm53-omp-static-graph-saved-analysis-v1.md": "ee37ecbaf1ef2fa045357ba078fb919e6fc0b3a154deb4e6be9698f2c5cdf4a3",
