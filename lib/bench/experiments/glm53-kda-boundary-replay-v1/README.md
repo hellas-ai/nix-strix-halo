@@ -1,3 +1,8 @@
+Current root-owned execution is the
+[corrected v2 replay](../glm53-kda-boundary-replay-v2-recipe/README.md).
+This source folder is reused by v2. Its name does not designate an active v1
+run; the failed original fixture and partial native receipt remain unchanged.
+
 # Captured layer-0 KDA replay component, unbound
 
 `component.py` is a source-only numerical component for the focused cache-boundary

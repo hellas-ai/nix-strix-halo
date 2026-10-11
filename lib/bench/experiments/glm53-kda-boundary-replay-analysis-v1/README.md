@@ -1,3 +1,7 @@
+The single native execution entrypoint is the
+[corrected v2 replay](../glm53-kda-boundary-replay-v2-recipe/README.md).
+This folder is its saved-data analyzer, not another execution controller.
+
 # Saved captured KDA replay analysis
 
 This is a CPU-only reader for the **completed** owned replay. The default prints

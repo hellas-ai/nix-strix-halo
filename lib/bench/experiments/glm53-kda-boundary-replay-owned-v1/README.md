@@ -1,3 +1,8 @@
+Current execution guidance is consolidated in the
+[corrected v2 replay entrypoint](../glm53-kda-boundary-replay-v2-recipe/README.md).
+This folder contains its reusable source adapter and validation contracts.
+The failed private v1 fixture is historical and must remain unchanged.
+
 This is a source-only, default-unbound adapter for the four-shard captured KDA
 suffix component. It preserves the historical KDA recompute parent/guardian's
 owned command, inherited EX lease, cancellation, 600-second helper,
@@ -27,26 +32,12 @@ independently rechecks private copied input bytes and reruns that reader
 before importing Torch. All seven cases and all unmarked peer metadata are
 retained; fetched raw input inventories still include original `fetch.json`.
 
-After filling the remaining fields in a **fresh** root binding, root can call:
-
-```sh
-/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13 -B \
-  lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/prepare.py \
-  --binding /absolute/fresh-root-binding.json --out /absolute/fresh-private-fixture
-```
-
-Preparation performs local file/source/CPU checks only. It copies the unchanged
-component and reference into `component/`, with only its declared bindings
-filled, writes the twenty actual checkpoint TP slices, and generates the
-parent/guardian constants and complete private manifest. Root then reviews
-and freezes the bundle and runs the bound helper's `cpu` mode. The actual
-parent invocation remains the old caller-owned interface:
-
-```sh
-PINNED_PYTHON -B /absolute/fresh-private-fixture/parent-arm.py --run \
-  --campaign-lock-held --manifest-sha ACTUAL_MANIFEST_SHA \
-  --label codex-kda-boundary-replay-v1
-```
+The corrected v2 private binding, preparation and supervisor already exist.
+Use the single entrypoint above; do not repeat preparation or launch a separate
+parent from this source folder. `prepare.py` remains the source generator used
+by that reviewed fixture, and the original caller-owned parent interface is
+preserved in its source. Bound inputs and frozen historical manifests are not
+edited by documentation consolidation.
 
 The same inherited, already exclusive open file description must remain held
 through all parent and aggregate outer cleanup and health checks. The existing
