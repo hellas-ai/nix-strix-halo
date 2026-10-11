@@ -143,14 +143,12 @@ Trained-model quality, full-task performance and end-to-end improvement remain
 pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns the workload contract and qualification limits.
 
-The [current root evidence](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-root-tools-v1.json)
-retains the prior62 inventory and adds two focused nested-settings checks, without
-rerunning the full suite. Installed RPC readback confirms compaction=false,
-one local model and cap4096 with zero model prompts; child runtime limits remain
-unattested. V3 was cancelled for ineffective dotted disk settings and closed
-owned/EX cleanup. V4 is running; task outcome is pending. REAL uses4096 output
-tokens, session1500/request1560, child180 and outer4200; ordinary/native remain900s.
-Each experiment checks owned cleanup and leaves services as-is.
+Focused [canonical-package source and binding checks](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-canonical-direct-package-source-root-tools-v1.json)
+pass; staging and model/task qualification remain pending. V3 was cancelled
+because dotted disk keys left intended SDK controls ineffective. Nested settings
+are fixed, the installed client confirms compaction off, and V4 is running.
+REAL requests reserve4096 output tokens with session1500/request1560 seconds;
+each experiment cleans up its processes and leaves services as-is.
 
 The second original-runtime OMP attempt reached its first response, then hit
 the configured1024 output-token limit without any tool or subagent call. No

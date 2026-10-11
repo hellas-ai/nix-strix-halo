@@ -42,6 +42,7 @@
     "setup": "Each experiment configures what it requires and accepts the preceding experiment's state."
   },
   "current_real_omp_source_repair": {
+    "CPU_inventory": 65,
     "cancelled_V3": {
       "actual_exit_code": 1,
       "actual_tool_session": 7425,
@@ -54,6 +55,13 @@
       "owned_pairs": 19,
       "scope": "Cancelled invalid settings; no complete coding task or quality conclusion. Owned processes and EX closed; services left as-is.",
       "status": "CANCELLED_INVALID_DISK_SETTINGS_OWNED_AND_EX_CLOSED"
+    },
+    "canonical_direct_package_support": {
+      "focused_cases": 3,
+      "full_inventory_rerun": false,
+      "model_quality": "UNASSESSED",
+      "stage_scope": "Ordinary nix copy and four-host file readbacks. Same immutable runtime/launcher/stage for MoE 0/1; no overlay correspondence or runtime-selection controller.",
+      "status": "SOURCE_BINDING_READY_ACTUAL_STAGE_GPU_AND_TASK_PENDING"
     },
     "canonical_nix_build": {
       "actual_exit_code": 0,
@@ -86,14 +94,17 @@
         "sha256": "b426370ed7392e5d893c283188c055a533cd8a0fd9933c1cf26e8bf5889834ba"
       },
       "launch_chunk_id": "9ab8fc",
+      "scope": "Frozen original-runtime f28ac75e copies; unchanged by current direct-package support.",
+      "source_commit": "f28ac75ea609cea264d8218df68045e1b60eb567",
       "source_inventory": {
         "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-real-omp-original-source-v4/binding-inventory.json",
         "sha256": "914fc797b2eec28a05022f36f85e3d07b14a2b142de331da904fc763df35c57f"
       },
       "status": "RUNNING_RESULT_PENDING"
     },
-    "focused_CPU_cases": 2,
+    "focused_CPU_cases": 3,
     "full62_rerun": false,
+    "full65_rerun": false,
     "installed_RPC_preflight": {
       "auto_compaction_enabled": false,
       "available_models": 1,
@@ -105,6 +116,8 @@
         "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-installed-readback-v1.json",
         "sha256": "b7ce2b9988e2c72a844f08c021a33b02d855692daad2f95fcb6660bf8e948673"
       },
+      "scope": "PRIOR_NESTED_SETTINGS_BASELINE; NOT_RERUN_ON_CURRENT_DIRECT_PACKAGE_SOURCE",
+      "source_helper_sha256": "0624c9f8c02378dd4a77bfd9381f95df42af358a437751bc5c19f59d03373358",
       "status": "PASS_INSTALLED_RPC_NESTED_SETTINGS_PREFLIGHT"
     },
     "live_task_result": "RUNNING_RESULT_PENDING",
@@ -114,11 +127,12 @@
       "context_window": 131072,
       "final_wire_hook_sha256": "b82f4c9b02762e28ebd0eb923975ee03b8d044aa8c031d5ce8a0925337e8b124",
       "guard": "Tokenize the final wire; require ceil(count/64)*64 +4096+64 <131072, then change only max_tokens.",
-      "installed_client_and_full_task_on_this_source": "INSTALLED_RPC_PREFLIGHT_PASS_WITH_ZERO_MODEL_PROMPTS; FULL_TASK_UNASSESSED",
+      "installed_client_and_full_task_on_this_source": "CURRENT_DIRECT_PACKAGE_SOURCE_UNEXECUTED; PRIOR_NESTED_RPC_PREFLIGHT_PASS_WITH_ZERO_PROMPTS; FULL_TASK_UNASSESSED",
       "main_model_readback": {
         "autoCompactionEnabled": false,
         "contextWindow": 131072,
-        "maxTokens": 4096
+        "maxTokens": 4096,
+        "scope": "PRIOR0624_NESTED_SETTINGS_BASELINE; NOT_RERUN_CURRENT"
       },
       "main_token_count": "Must join SDK input+cacheRead+cacheWrite.",
       "max_tokens": 4096,
@@ -129,15 +143,20 @@
       "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-sequential-development-maintained-root-tools-v1.json",
       "sha256": "78a0f6c1a518b3872d43362ec29af7991dfe9929013202c6951a464d5340837e"
     },
-    "request_seconds": 1560,
-    "root_actual_tools": {
+    "previous_nested_settings_focused_CPU_cases": 2,
+    "previous_nested_settings_root_actual_tools": {
       "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-root-tools-v1.json",
       "sha256": "0b7e9b6b3aa527cb55ee5811ced8032bc19fffa021a1563f1e1854adcba5b2b0"
+    },
+    "request_seconds": 1560,
+    "root_actual_tools": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-canonical-direct-package-source-root-tools-v1.json",
+      "sha256": "58e294e452918fc5bbcdcc832ac58e40cf4c6d5727c5d598778021a728f990af"
     },
     "session_seconds": 1500,
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "3faf98013c3540c933634ea7432a8359ed5a3d03b6471d3d12ca5d7fffd0e614"
+      "sha256": "04fffefc53ab629f86065fa6ae8f0acd93e7f202677847c7c54a0a92680c93a9"
     }
   },
   "current_vs_historical_static": {
@@ -330,7 +349,7 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "3faf98013c3540c933634ea7432a8359ed5a3d03b6471d3d12ca5d7fffd0e614"
+      "sha256": "04fffefc53ab629f86065fa6ae8f0acd93e7f202677847c7c54a0a92680c93a9"
     },
     "status": "COMPLETE_SYNTHETIC_MHC_NUMERICS_RESTORATION_AND_OWNED_EX_CLOSED",
     "synthetic_numerics_qualified": true
@@ -340,7 +359,7 @@
     "performance_or_promotion_qualified": false,
     "qualification_receipt": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "3faf98013c3540c933634ea7432a8359ed5a3d03b6471d3d12ca5d7fffd0e614"
+      "sha256": "04fffefc53ab629f86065fa6ae8f0acd93e7f202677847c7c54a0a92680c93a9"
     },
     "root_actual_tools": {
       "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-mhc-root-tools-v1.json",
@@ -364,7 +383,7 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "3faf98013c3540c933634ea7432a8359ed5a3d03b6471d3d12ca5d7fffd0e614"
+      "sha256": "04fffefc53ab629f86065fa6ae8f0acd93e7f202677847c7c54a0a92680c93a9"
     },
     "status": "FIRST_OMP_RESPONSE_LENGTH_FAILED_TASK_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
     "task_quality_or_performance_qualified": false,
@@ -433,7 +452,7 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "3faf98013c3540c933634ea7432a8359ed5a3d03b6471d3d12ca5d7fffd0e614"
+      "sha256": "04fffefc53ab629f86065fa6ae8f0acd93e7f202677847c7c54a0a92680c93a9"
     },
     "status": "FAILED_BEFORE_MODEL_REQUEST_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
     "task_oracle_or_model_request_executed": false,

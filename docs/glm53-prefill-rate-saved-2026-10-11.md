@@ -44,12 +44,10 @@ includes all four completed root closures and unrounded values. Historical
 configuration differences have not been causally isolated. The first real OMP
 live attempt failed in preflight before any task client, model request or oracle
 execution. Restoration and owned/EX closure passed. The maintained fix and
-component mode passed the historical 57 CPU controls. The prior full62 inventory
-(31 helper, 28 parent, three unchanged guardian) remains retained. The
-[current root evidence](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-root-tools-v1.json)
-adds two focused changed-path tests, without a full rerun, and installed RPC
-readback of compaction=false, one local model and cap4096 with zero model prompts.
-Child runtime limits remain unattested.
+component mode passed the historical 57 CPU controls. Focused
+[canonical-package source and binding checks](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-canonical-direct-package-source-root-tools-v1.json)
+pass. Staging and a complete model task remain pending; the ledger preserves
+the exact test and installed-client scopes.
 The original-runtime full-task rerun
 reached the task client but failed after its first response hit the 1024 output
 limit: zero tool calls, zero subagents and no changed files. All 11 public tests

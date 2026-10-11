@@ -1,11 +1,11 @@
 {
-  "CPU_case_revalidation": "Prior full62 inventory retained (helper31/parent28/unchanged guardian3). Only two changed-path helper tests ran after nested settings; no full62 rerun.",
+  "CPU_case_revalidation": "65-case inventory only (helper34/parent28/guardian3); prior full62 retained, two focused nested-settings checks and three focused direct-package checks. No full65 rerun.",
   "CPU_cases": {
     "guardian": 3,
-    "helper": 31,
+    "helper": 34,
     "initial_legacy_controls_preserved": 26,
     "parent": 28,
-    "total": 62
+    "total": 65
   },
   "SDK_client_or_model_executed": true,
   "baseline_native_self_repeat": {
@@ -47,6 +47,13 @@
     "cases_executed": 11,
     "known_starting_bug_detected": true,
     "skipped": 0
+  },
+  "canonical_direct_package_support": {
+    "focused_cases": 3,
+    "full_inventory_rerun": false,
+    "model_quality": "UNASSESSED",
+    "stage_scope": "Ordinary nix copy and four-host file readbacks. Same immutable runtime/launcher/stage for MoE 0/1; no overlay correspondence or runtime-selection controller.",
+    "status": "SOURCE_BINDING_READY_ACTUAL_STAGE_GPU_AND_TASK_PENDING"
   },
   "canonical_nix_build": {
     "actual_exit_code": 0,
@@ -136,15 +143,20 @@
   },
   "component_qualification_scope": "All four pinned synthetic commands complete, 64 validated rows, remote cleanup PASS, restoration and original local birth/EX closure PASS; trained weights, actual model dispatch, model quality and performance remain unqualified.",
   "component_scope": "Four fixed serial synthetic mHC scripts on stopped strix-3, one existing guardian; numeric completion requires cleanup PASS.",
-  "current_focused_CPU_cases": 2,
+  "current_focused_CPU_cases": 3,
   "current_source_validation": {
     "changed_helper_functions": [
-      "omp_configuration",
-      "omp_session"
+      "plan",
+      "bound",
+      "wmma_scope",
+      "first_output_plan",
+      "real_omp_plan"
     ],
-    "other_helper_functions_byte_equivalent_AST": 35,
-    "parent_change": "MEASURE_SHA header only",
-    "source_plan_unchanged": true
+    "changed_parent_functions": [
+      "source_plan"
+    ],
+    "other_helper_functions_AST_identical": 32,
+    "parent_changes": "Two hash headers and runtime/launcher forwarding in source_plan; other22 parent bodies AST identical."
   },
   "current_task_execution": {
     "actual_tool_session": 50055,
@@ -153,6 +165,8 @@
       "sha256": "b426370ed7392e5d893c283188c055a533cd8a0fd9933c1cf26e8bf5889834ba"
     },
     "launch_chunk_id": "9ab8fc",
+    "scope": "Frozen original-runtime f28ac75e copies; unchanged by current direct-package support.",
+    "source_commit": "f28ac75ea609cea264d8218df68045e1b60eb567",
     "source_inventory": {
       "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-real-omp-original-source-v4/binding-inventory.json",
       "sha256": "914fc797b2eec28a05022f36f85e3d07b14a2b142de331da904fc763df35c57f"
@@ -183,6 +197,7 @@
   },
   "external_feedback_turns": 0,
   "full62_rerun": false,
+  "full65_rerun": false,
   "hardware_roofline_claim": false,
   "installed_RPC_preflight": {
     "auto_compaction_enabled": false,
@@ -195,6 +210,8 @@
       "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-installed-readback-v1.json",
       "sha256": "b7ce2b9988e2c72a844f08c021a33b02d855692daad2f95fcb6660bf8e948673"
     },
+    "scope": "PRIOR_NESTED_SETTINGS_BASELINE; NOT_RERUN_ON_CURRENT_DIRECT_PACKAGE_SOURCE",
+    "source_helper_sha256": "0624c9f8c02378dd4a77bfd9381f95df42af358a437751bc5c19f59d03373358",
     "status": "PASS_INSTALLED_RPC_NESTED_SETTINGS_PREFLIGHT"
   },
   "live_first_attempt_failure": {
@@ -348,6 +365,11 @@
     "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-sequential-development-maintained-root-tools-v1.json",
     "sha256": "78a0f6c1a518b3872d43362ec29af7991dfe9929013202c6951a464d5340837e"
   },
+  "previous_nested_settings_focused_CPU_cases": 2,
+  "previous_nested_settings_root_actual_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-root-tools-v1.json",
+    "sha256": "0b7e9b6b3aa527cb55ee5811ced8032bc19fffa021a1563f1e1854adcba5b2b0"
+  },
   "previous_qualification": {
     "CPU_cases": {
       "helper": 18,
@@ -372,11 +394,12 @@
     "context_window": 131072,
     "final_wire_hook_sha256": "b82f4c9b02762e28ebd0eb923975ee03b8d044aa8c031d5ce8a0925337e8b124",
     "guard": "Tokenize the final wire; require ceil(count/64)*64 +4096+64 <131072, then change only max_tokens.",
-    "installed_client_and_full_task_on_this_source": "INSTALLED_RPC_PREFLIGHT_PASS_WITH_ZERO_MODEL_PROMPTS; FULL_TASK_UNASSESSED",
+    "installed_client_and_full_task_on_this_source": "CURRENT_DIRECT_PACKAGE_SOURCE_UNEXECUTED; PRIOR_NESTED_RPC_PREFLIGHT_PASS_WITH_ZERO_PROMPTS; FULL_TASK_UNASSESSED",
     "main_model_readback": {
       "autoCompactionEnabled": false,
       "contextWindow": 131072,
-      "maxTokens": 4096
+      "maxTokens": 4096,
+      "scope": "PRIOR0624_NESTED_SETTINGS_BASELINE; NOT_RERUN_CURRENT"
     },
     "main_token_count": "Must join SDK input+cacheRead+cacheWrite.",
     "max_tokens": 4096,
@@ -385,8 +408,8 @@
   },
   "request_budget_seconds": 1560,
   "root_actual_tools": {
-    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-root-tools-v1.json",
-    "sha256": "0b7e9b6b3aa527cb55ee5811ced8032bc19fffa021a1563f1e1854adcba5b2b0"
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-canonical-direct-package-source-root-tools-v1.json",
+    "sha256": "58e294e452918fc5bbcdcc832ac58e40cf4c6d5727c5d598778021a728f990af"
   },
   "runtime_source_independent_review": {
     "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-maintained-source-independent-review-v3.json",
@@ -395,16 +418,16 @@
   "runtime_source_independent_review_scope": "Historical source review; current nested-settings delta is bound by root_actual_tools.",
   "schema": "GLM53_PREFILL_MAINTAINED_SOURCE_CPU_ACTUAL_V2",
   "session_budget_seconds": 1500,
-  "source_commit": "f28ac75ea609cea264d8218df68045e1b60eb567",
+  "source_commit": "bbe5cc5e",
   "source_sha256": {
     "lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/remote-guardian.py": "3c9776a1553cbebac7d4fbed15ecfc17401e3967afd918f4664b9990fb9730f9",
     "lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/test-adapter.py": "f7db83dca61419c123367aef980436824964e5b5f8850a13c6568b1901ac00dd",
-    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "eb5a1ad1814e91cbc91d556b257da361a1196831b71d7fde1ed69f6d034afaf6",
+    "lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py": "1955c28d0c56cdfb7c0c1578eb779975435a048e738d8a2c24b1b99c67810a3e",
     "lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py": "405559409137acc8dac8c6fac444853a92ca3074c1c8417d0e018feae8771eb8",
     "lib/bench/experiments/glm53-prefill-measurement-parent-v1/test.py": "c461f29de37961e6e4733b73cf979fe2f4fdc380f605a5fb5adf6b5ff63cfa64",
-    "lib/bench/experiments/glm53-prefill-measurement-v1/measure.py": "0624c9f8c02378dd4a77bfd9381f95df42af358a437751bc5c19f59d03373358",
-    "lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json": "b87112d34fb4498283b02ecbbb31c602ba123e9e231085679ec76f30f8d3e3c6",
-    "lib/bench/experiments/glm53-prefill-measurement-v1/test.py": "b070e409fd69dd14a89ef458f358de56f2d614b832fc59dc60a775049928df8b"
+    "lib/bench/experiments/glm53-prefill-measurement-v1/measure.py": "8b8560195786b48851626f1e7d2073bca2728779f99a3ef4e433ae288f312d35",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/source-plan.json": "c87e00e3dc091e6ca41ead6669387424665710ca189f5c7f7e2cb4eba30a21b0",
+    "lib/bench/experiments/glm53-prefill-measurement-v1/test.py": "9c5d4cc248c2d69dab5c5ed117b60d3ab4e62fee1979ff3068eec0765e71722e"
   },
   "static_prefill_chunk": {
     "cold_batches_114990": [
@@ -426,7 +449,7 @@
       "sha256": "311efd2747a210c4ba57680ddf9f336e25fc4f0a97283921a7526bb5400ec98d"
     }
   },
-  "status": "NESTED_SETTINGS_FOCUSED_CPU_AND_INSTALLED_RPC_PASS_TASK_PENDING",
+  "status": "PASS_FOCUSED3_SOURCE_BINDING_ONLY_STAGE_AND_TASK_PENDING",
   "subagent_read_only_scope": "Requested, child tool inventory and behavior remain unattested.",
   "supervisor_source_changed": true,
   "task_scope": "Three fixed completed and settled prompts; one completed task subagent before second prompt; independent before-fail/after-pass11-case oracle and one allowed changed file.",

@@ -21,13 +21,12 @@ MSAR and defaults MoE WMMA off. Campaign-only patches/checks and observer export
 are removed. The package and launcher build succeeded; staging and model/task
 qualification remain pending. The original-runtime task still uses NSR2/y217.
 
-The [current root evidence](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-nested-settings-root-tools-v1.json)
-retains the prior62 CPU inventory and adds two focused changed-path checks,
-without a full rerun. Installed RPC readback confirms compaction=false, one
-local model and cap4096 with zero model prompts; child runtime limits remain
-unattested. V3 was cancelled because dotted disk keys left the intended controls
-ineffective; owned/EX closure passed. Nested settings are fixed and V4 is running,
-with task outcome pending.
+Focused [canonical-package source and binding checks](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-canonical-direct-package-source-root-tools-v1.json)
+pass. MoE OFF/ON will use the same package, launcher and staged files. V3 was
+cancelled because dotted disk keys left intended SDK controls ineffective;
+owned cleanup passed. Nested settings are fixed, the installed client confirms
+compaction off, and V4 is running. The ledger records exact qualification scopes;
+staging and complete model/task results remain pending.
 
 The latest original-runtime self-repeat does not reproduce the saved original
 at the unchanged .002/.0005 limits. Across all154880 output logprobs, original
