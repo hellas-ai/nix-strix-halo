@@ -16,8 +16,10 @@ ordinary/native requests retain 900 seconds and the prefill chunk remains1024.
 The larger output allowance is distinct from a 4096-token prefill chunk.
 Compare MoE WMMA alone only after the baseline task completes. mHC, static4096,
 adaptive scheduling, speculation, KDA replays and fabric tuning are on hold.
-The integration deliverable is a small source-declarative Nix package/launcher
-change containing retained improvements, rather than another store-path overlay.
+The canonical Nix recipe now keeps generic24 + GLM0001–0016 +0053, preserves
+MSAR and defaults MoE WMMA off. Campaign-only patches/checks and observer exports
+are removed. Its build and direct task comparison remain pending; the saved
+original-runtime task still uses NSR2/y217.
 
 The [current root tools receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-sequential-development-maintained-root-tools-v1.json)
 records 62 passing CPU controls: 31 helper, 28 parent and three unchanged guardian

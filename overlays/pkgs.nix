@@ -354,28 +354,11 @@ let
       vllm-rocm = final."vllm-rocm-therock-${suffix}";
     }
     // lib.optionalAttrs (supportsTherockRocm && supportsTherockPython && suffix == "gfx1151") {
-      # GLM-5.3-Flash campaign runtime (pkgs/sglang/glm53): sglang-rocm plus GLM FP8 decode/prefill patches and the
-      # opt-in MSCCL++ small-message all-reduce. Same SGLang source and kernels as sglang-rocm.
+      # GLM-5.3-Flash runtime with the retained compatibility patches and opt-in MoE prefill implementation.
       sglang-glm53-rocm = prev.callPackage ../pkgs/sglang/glm53 {
         pythonPackages = final.${therockPythonConfig.packagesAttr};
         rocmSdk = final."therock-rocm-${suffix}";
         inherit (final) sglang-rocm mscclpp-rocm;
-      };
-      sglang-glm53-moe-observer-rocm = prev.callPackage ../pkgs/sglang/glm53/observer.nix {
-        pythonPackages = final.${therockPythonConfig.packagesAttr};
-        inherit (final) sglang-glm53-rocm;
-        observerName = "moe-operands";
-        observerDirectory = ../lib/bench/experiments/glm53-moe-decode-operands-v3;
-        observerPatchName = "producer.patch";
-        observerTestName = "test-producer.py";
-      };
-      sglang-glm53-phase-observer-rocm = prev.callPackage ../pkgs/sglang/glm53/observer.nix {
-        pythonPackages = final.${therockPythonConfig.packagesAttr};
-        inherit (final) sglang-glm53-rocm;
-        observerName = "phase-clock";
-        observerDirectory = ../lib/bench/experiments/glm53-phase-clock-cohorts-v3;
-        observerPatchName = "phase-clock.patch";
-        observerTestName = "test_cohorts.py";
       };
       sglang-v41-rocm = prev.callPackage ../pkgs/sglang/v41 {
         pythonPackages = final.${therockPythonConfig.packagesAttr};
@@ -411,18 +394,12 @@ let
         rocm-pm4-rocr = rocmPm4.rocr;
         rocm-pm4-rocr-split = rocmPm4.rocrSplit;
         rocm-pm4-rocr-tmpring = rocmPm4.rocrTmpring;
-        # Launcher for this checkout's GLM runtime, with PM4 replay. Production qualification belongs to its pinned closure.
+        # Launcher for this checkout's GLM runtime, with optional PM4 replay.
         glm53-serve = prev.callPackage ../pkgs/sglang/glm53/serve.nix {
           inherit (final) sglang-glm53-rocm therock-python-wheels;
           rocm-pm4-clr-split = rocmPm4.clrSplit;
           rocm-pm4-rocr-split = rocmPm4.rocrSplit;
           rocm-pm4-bootstrap = rocmPm4.bootstrap;
-        };
-        glm53-moe-observer-serve = final.glm53-serve.override {
-          sglang-glm53-rocm = final.sglang-glm53-moe-observer-rocm;
-        };
-        glm53-phase-observer-serve = final.glm53-serve.override {
-          sglang-glm53-rocm = final.sglang-glm53-phase-observer-rocm;
         };
       }
     )

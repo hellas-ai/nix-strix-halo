@@ -32,9 +32,12 @@ cause unresolved, and prevents attributing that reference difference to WMMA.
 The [repeat record](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-original-repeat-root-tools-v1.json)
 preserves both the fixed-limit failure and saved-only equality check.
 
-The next integration must consolidate retained changes in the source-declarative
-[package recipe](../pkgs/sglang/glm53/default.nix). Its broad experimental patch
-set and the candidate store-path overlays are not the intended final stack.
+The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
+contains the 24 generic patches, GLM0001–0016 and the independent0053 admission
+fix. Campaign-only patches/checks and observer exports are removed; MSAR stays.
+MoE WMMA defaults off. Focused dispatch/admission controls and pure Nix evaluation
+pass; the build and task comparison remain pending. This is an NSR2-derived
+package, distinct from the saved runtimes measured below.
 
 Keep the declarative fabric policy: PFC priority3, DSCP26 mapped to priority3,
 and global RX/TX pause disabled. The
