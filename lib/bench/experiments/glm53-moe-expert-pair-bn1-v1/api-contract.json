@@ -1,0 +1,95 @@
+{
+  "API": {
+    "CPU_route_discovery": false,
+    "CPU_tensor_values_or_sync": false,
+    "M1_metadata_or_candidate": false,
+    "baseline_M1_grid": [
+      512,
+      8
+    ],
+    "current_stream": "Caller stream shared by metadata then projection; no input/workspace mutation until completion.",
+    "fresh_nonalias_workspace_required": true,
+    "metadata_M4_grid": [
+      1
+    ],
+    "metadata_num_stages": 1,
+    "metadata_num_warps": 4,
+    "original_expert_slots": 288,
+    "pair_semantics": "Successive active occurrences of each expert; original slots retained. Inactive original slots own zero-output groups; odd last active occurrence owns a single path.",
+    "paired_M4_grid": [
+      1024,
+      32
+    ],
+    "route_slots": 32,
+    "workspace_bytes": 256,
+    "workspace_dtype": "int32",
+    "workspace_shape": [
+      32,
+      2
+    ]
+  },
+  "baseline_decoder_AST_sha256": "2e4e6fd6fcb0225067986efb06089c2d733f69e22e37d087d7d0fc837b442d0d",
+  "baseline_installed_sources": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f",
+    "kernels/ops/quantization/fp8_utils.py": "67dfe9869f2e79250f8cef9a14f1c32cb93cf8f02807f42841411990848881e6"
+  },
+  "bindings": {
+    "capture_plan": null,
+    "conditional_scope": null,
+    "identities": null,
+    "native_environment": null,
+    "native_parent": null
+  },
+  "functions": {
+    "baseline": "_gfx1151_fp8_moe_gemv",
+    "metadata": "pair_original_routes32",
+    "paired": "_gfx1151_fp8_moe_gemv_pair2"
+  },
+  "future_native_delta": [
+    "Load pair-kernel handles; allocate one256B GPU int32 workspace per resident packet.",
+    "Baseline C1 uses the byte-identical existing launch; C4 launches GPU metadata then paired gate/up on the same stream.",
+    "Every candidate graph repetition includes both kernels:16 calls mean32 kernel nodes, so old16-node candidate topology is insufficient.",
+    "All192 reconstructed eager and graph baseline comparisons qualify the global gate before any candidate; each rank requires all48 eager and48 graph candidate matches before its own timings. No global-candidate-before-timing claim.",
+    "Measure metadata cost and original A/B output slots; do not hide preprocessing outside event spans."
+  ],
+  "kernel_call": {
+    "BLOCK_N": 2,
+    "K": 4096,
+    "KG": 16,
+    "MUL_ROUTE": false,
+    "N": 1024,
+    "SKIP_ZERO_ROUTE": true,
+    "TOP_K": 8,
+    "num_stages": 1,
+    "num_warps": 4
+  },
+  "limits": [
+    "No GPU module import, compilation, execution or numerical oracle in this preparation.",
+    "Compiler reductions, registers/spills, occupancy and performance unassessed.",
+    "No loaded-weight/model/OMP/physical-DRAM equivalence."
+  ],
+  "paired_kernel_call": {
+    "BLOCK_N": 1,
+    "K": 4096,
+    "KG": 16,
+    "MUL_ROUTE": false,
+    "N": 1024,
+    "SKIP_ZERO_ROUTE": true,
+    "TOP_K": 8,
+    "num_stages": 1,
+    "num_warps": 4
+  },
+  "reviewed_BN2_contract": {
+    "path": "glm53-moe-expert-pair-v1/api-contract.json",
+    "sha256": "63f2e02eb10c265f9bcc9bc1c6e18fd6c5a0cc16f91e50cff236584883af40b8"
+  },
+  "runtime": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+  "schema": "GLM53_MOE_EXPERT_PAIR_BN1_SOURCE_CONTRACT_V1",
+  "sources": {
+    "baseline-kernel.py": "6d8d91d76930ec7f24b9671afc501a9011ec30dfe5ffa9aa827fe5604df68022",
+    "launch.py": "c2a9603c6aa8d9690b42526cd655efc0acd21e8dbfcb897e93611c365793ff07",
+    "pair-kernel.py": "c29e1c80d2fefe49cc90ac8f258be7db440d2f25a8631f438f4ef5e9d5e57a63"
+  },
+  "status": "SOURCE_PROPOSAL_NATIVE_UNTESTED",
+  "variant": "Fixed paired C4 BN1; all baseline calls and C1 BN2 unchanged"
+}
