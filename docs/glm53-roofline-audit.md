@@ -111,6 +111,13 @@ Trained-model quality, full-task performance and end-to-end improvement remain
 pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns the workload contract and qualification limits.
 
+The second original-runtime OMP attempt reached its first response, then hit
+the configured1024 output-token limit without any tool or subagent call. No
+files changed; the independent 11-case before/after oracle retained its starting
+one failure and one error. Production restoration and owned/EX closure passed.
+This establishes a failed task attempt, with 119206 initial input tokens, and
+does not qualify full-session performance.
+
 The saved mHC phase comparison locates the gain in whole-model EXTEND spans:
 about 32.24 seconds less per rank, with 113 eager chunks and 13 graph decode
 forwards in every arm. Decode remained about 44.3–44.6 ms per forward. These

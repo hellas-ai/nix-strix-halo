@@ -31,8 +31,13 @@ includes all four completed root closures and unrounded values. Historical
 configuration differences have not been causally isolated. The first real OMP
 live attempt failed in preflight before any task client, model request or oracle
 execution. Restoration and owned/EX closure passed. The maintained fix and
-component mode now pass 57 CPU controls; the original-runtime full-task rerun is
-running. A typed static chunk selector preserves the 1024 default and can bind
+component mode now pass 57 CPU controls. The original-runtime full-task rerun
+reached the task client but failed after its first response hit the 1024 output
+limit: zero tool calls, zero subagents and no changed files. All 11 public tests
+executed before and after with the same starting one failure and one error.
+Production restoration and owned/EX closure passed. This task used 119206
+initial input tokens, so its client timings are a separate workload. A typed
+static chunk selector preserves the 1024 default and can bind
 4096 in a fresh copy; 4096 quality and performance remain unqualified.
 The first component GPU script exited successfully, but a padded timing field
 failed our parser. Production and owned/EX cleanup passed. The parser and its

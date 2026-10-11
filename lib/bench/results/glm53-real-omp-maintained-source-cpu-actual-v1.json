@@ -1,5 +1,5 @@
 {
-  "CPU_case_revalidation": "All helper29 and parent25 rerun after static selector change; unchanged guardian3 retained.",
+  "CPU_case_revalidation": "All helper29 and parent25 CPU-only tests pass; unchanged guardian3 retained. Separate original OMP live attempt failed at its first1024-token response.",
   "CPU_cases": {
     "guardian": 3,
     "helper": 29,
@@ -7,7 +7,7 @@
     "parent": 25,
     "total": 57
   },
-  "SDK_client_or_model_executed": false,
+  "SDK_client_or_model_executed": true,
   "baseline_oracle": {
     "cases_executed": 11,
     "known_starting_bug_detected": true,
@@ -15,7 +15,7 @@
   },
   "child_provider_scope": "SDK provider-qualified identity and selector readback; optional fallback absence is unobserved; child API and wire execution remain unattested.",
   "client": "Installed OMP18.4.6, existing Python SDK modules; no copied SDK or alternate runner.",
-  "coding_quality": "UNASSESSED",
+  "coding_quality": "FAILED_ORIGINAL_REAL_OMP_FIRST_RESPONSE_LENGTH; ZERO_TOOL_CALLS_OR_FILES_CHANGED",
   "component_GPU_complete": {
     "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-mhc-components-complete-root-closure-v2.json",
     "sha256": "7df08044222c5eb95e170345961668c6f7682d0b9eaf79ae3b79dd5fde460ee6"
@@ -85,6 +85,14 @@
   "live_first_attempt_failure": {
     "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-original-preflight-failure-closure-v1.json",
     "sha256": "508212f5a104789a13a31f95b084f47ad8db48ba9a3e183c0790a631b0c184fa"
+  },
+  "live_second_attempt_failure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-original-task-failure-closure-v2.json",
+    "sha256": "d6cade093e44b7aeee51b85e3b5d1d547efcb160b3bddd59c08c54969b432c2a"
+  },
+  "live_second_attempt_root_actual_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-original-task-failure-root-tools-v2.json",
+    "sha256": "7f9aca486f89e4aaa1437c1ce86239080e4b861fa6d4c93504468cd94c96734c"
   },
   "model_distribution_quality": "UNASSESSED",
   "node_metrics_source_scope": "Runtime/base/context/task semantic checks retained; controller-only OMP client source bytes validated by local plans and real requests.",

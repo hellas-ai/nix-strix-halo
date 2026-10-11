@@ -411,8 +411,14 @@ validated controller-only OMP SDK sources. No task client, model request or live
 oracle executed; production restored and owned/EX cleanup closed. The fixed
 node query retains runtime, source, context and rank checks while local plans
 and real requests validate all client sources. All 57 maintained prefill CPU
-controls pass; the original-runtime full-task rerun is running and repeatable
-end-to-end gain remains pending.
+controls pass. The second original-runtime attempt reached the client, but its
+first response ended with `length` after1024 output tokens and made zero tool
+or child calls. The exact `REAL_OMP_FIRST_TURN_TASK_REQUIRED` guard failed. No
+files changed; all 11 public cases ran before and after with the same one
+failure and one error. The session took442.79s with119206 initial input tokens;
+it is separate from the cold114990 rate. Production restoration, owned cleanup
+and original outer EX closure passed. Task success and repeatable end-to-end
+gain remain pending.
 
 ## Historical entrypoints and preserved evidence
 

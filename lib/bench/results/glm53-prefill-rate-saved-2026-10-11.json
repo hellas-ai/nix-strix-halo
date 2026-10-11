@@ -185,12 +185,81 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "36544bc0265f4d1663f0402b25ce202deb4150c26d52718932f54291ec94acd4"
+      "sha256": "21ce86e7917abf215ed5c9c584acf8ce0795c81832ad65de4c53736eec096b1f"
     },
     "status": "COMPLETE_SYNTHETIC_MHC_NUMERICS_RESTORATION_AND_OWNED_EX_CLOSED",
     "synthetic_numerics_qualified": true
   },
   "latest_real_omp_attempt": {
+    "closure": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-original-task-failure-closure-v2.json",
+      "sha256": "d6cade093e44b7aeee51b85e3b5d1d547efcb160b3bddd59c08c54969b432c2a"
+    },
+    "root_actual_tools": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-real-omp-original-task-failure-root-tools-v2.json",
+      "sha256": "7f9aca486f89e4aaa1437c1ce86239080e4b861fa6d4c93504468cd94c96734c"
+    },
+    "source_qualification": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
+      "sha256": "21ce86e7917abf215ed5c9c584acf8ce0795c81832ad65de4c53736eec096b1f"
+    },
+    "status": "FIRST_OMP_RESPONSE_LENGTH_FAILED_TASK_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
+    "task_quality_or_performance_qualified": false,
+    "task_summary": {
+      "changed_files": [],
+      "completed_turns": 0,
+      "error": {
+        "message_sha256": "182163bfb0e8fa7ac895989e23225a70fbb518f1c9e5345cb9b31871ab20b773",
+        "type": "ValueError"
+      },
+      "main_message": {
+        "duration_ms": 441736.701437,
+        "stop_reason": "length",
+        "ttft_ms": 394940.545225,
+        "usage": {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 119206,
+          "output": 1024,
+          "totalTokens": 120230
+        }
+      },
+      "oracle_after": {
+        "errors": 1,
+        "failures": 1,
+        "historical_Pi_28_plus_8_claim": false,
+        "output_bytes": 1099,
+        "output_sha256": "0c6bb546799cdc3fdb3f16cf65db1b9ab3b9381c9e639fbe18079d0842673cea",
+        "public_source_sha256": "4fdfe053992e1d6e3bc293365417a4e946976f2ee6ae5a52b4f5393ba4873da8",
+        "skipped": 0,
+        "successful": false,
+        "tests": 11
+      },
+      "oracle_before": {
+        "errors": 1,
+        "failures": 1,
+        "historical_Pi_28_plus_8_claim": false,
+        "output_bytes": 1099,
+        "output_sha256": "0c6bb546799cdc3fdb3f16cf65db1b9ab3b9381c9e639fbe18079d0842673cea",
+        "public_source_sha256": "4fdfe053992e1d6e3bc293365417a4e946976f2ee6ae5a52b4f5393ba4873da8",
+        "skipped": 0,
+        "successful": false,
+        "tests": 11
+      },
+      "session_wall_s": 442.78927437006496,
+      "subagents": 0,
+      "tool_calls": 0
+    }
+  },
+  "live_calls": false,
+  "numeric_scope": {
+    "OMP_equivalence": "UNASSESSED",
+    "OMP_model_quality": "UNASSESSED",
+    "adaptive_followup_numeric_gate": "FAIL_THRESHOLDS_UNCHANGED",
+    "current_NSR2_measurement": "UNASSESSED",
+    "static_followup_partial_packed_control": "MISMATCH_RETAINED"
+  },
+  "previous_real_omp_preflight_attempt": {
     "failure": "Remote metrics preflight validated controller-only OMP SDK source pins; first required source absent on strix-3.",
     "maintained_source_repair": "PASS_ALL57_CPU_CONTROLS; ORIGINAL_V2_LIVE_RUNNING",
     "owned_and_inherited_EX_closed": true,
@@ -206,14 +275,6 @@
     "status": "FAILED_BEFORE_MODEL_REQUEST_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
     "task_oracle_or_model_request_executed": false,
     "whole_OMP_or_roofline_qualification": false
-  },
-  "live_calls": false,
-  "numeric_scope": {
-    "OMP_equivalence": "UNASSESSED",
-    "OMP_model_quality": "UNASSESSED",
-    "adaptive_followup_numeric_gate": "FAIL_THRESHOLDS_UNCHANGED",
-    "current_NSR2_measurement": "UNASSESSED",
-    "static_followup_partial_packed_control": "MISMATCH_RETAINED"
   },
   "rows": [
     {
