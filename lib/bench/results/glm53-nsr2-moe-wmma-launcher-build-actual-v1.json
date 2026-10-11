@@ -1,0 +1,50 @@
+{
+  "actual_derivation": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-launcher-actual-derivation-v1.json",
+    "sha256": "ed055b91e870af72e227c828bc7820c714d225f06aec6c429c1bd4ad799c5d1e"
+  },
+  "actual_tool": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-launcher-build-tool-v1.json",
+    "sha256": "ee1627dc19b948ff4e42031d0ee4a7696a1d1b657e2d601321bc401e619be1a3"
+  },
+  "actual_tool_exit": 0,
+  "actual_tool_session": 47564,
+  "build_log": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-launcher-build-log-v1.txt",
+    "sha256": "17750d5265feb625c1f913ca3eff838a95689ed12c31182f9d1b905608445dc6"
+  },
+  "file_pin_count": 39,
+  "independent_source": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-launcher-independent-source-v1.json",
+    "sha256": "fdd9d442344e1dadfc028e007526528fd4acc020f98d1b96a43bc18b8f7c1e15"
+  },
+  "launcher": "/nix/store/zgcrxkngbcgmx04603m8w97p7sf3l7yw-glm53-serve-nsr2-forced-reference",
+  "launcher_source": {
+    "path": "/nix/store/zgcrxkngbcgmx04603m8w97p7sf3l7yw-glm53-serve-nsr2-forced-reference/share/nsr2-forced-reference/launcher-source.json",
+    "sha256": "ca05868adf3ddafbf0f23ec78d700272178575ecd44e4cf6a18bd35de2a83ae9"
+  },
+  "model_quality": "UNASSESSED",
+  "native_GPU_or_model_work": false,
+  "performance": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "root_launch_commit": "5ec77397",
+  "runtime": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20",
+  "runtime_build_receipt": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-moe-wmma-nix-build-actual-v1.json",
+    "sha256": "598d89776ad1e8db5257c54df210a3eaa942e06ab12710757afb774151420a3d"
+  },
+  "schema": "GLM53_NSR2_DIAGNOSTIC_LAUNCHER_ROOT_BUILD_ACTUAL_V1",
+  "scope": "Actual launcher build and independent source gate; executable exactly ordinary y217 with runtime-path substitution. Current builder pin changes only previously reviewed description metadata.",
+  "serving_activation": false,
+  "source_plan": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-launcher-source-plan-v2.json",
+    "sha256": "830089d71be932a9b0daa5cb362e68f8d9f7817e706e16ac2425964479e60704"
+  },
+  "source_sha256": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-diagnostic-launcher-v1/launcher-source.py": "5cb415c9adedc7d60ca6796ab92485d39fc5f78c8620195cdcafe075fd895e89",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-diagnostic-launcher-v1/launcher.nix": "bf2e046d1d4031c26a65cda8aac3622f77348883c7c5a8eff3cee52f8d53cdd5",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/glm53-node.sh": "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/pkgs/sglang/glm53/serve.nix": "c77a4d538d06c7e797390adebabefe8aaad9f2261d92a15106c29bac155310e3"
+  },
+  "status": "PASS_CPU_NIX_LAUNCHER_BUILD_AND_SOURCE_GATE"
+}

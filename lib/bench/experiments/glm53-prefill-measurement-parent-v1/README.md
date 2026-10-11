@@ -89,8 +89,15 @@ The sole changed variable is `SGLANG_GLM53_MOE_WMMA`. Existing patch0016 changes
 both gate/up and down; its rounding remains subject to numerical qualification.
 The [source feasibility finding](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-source-feasibility-v1.json)
 shows that this patch applies exactly to NSR2 without the historical mHC patches.
-It is source/CPU evidence only: candidate Nix build, source/stage/helper binding,
-numerical checks and the cold runs remain pending. Keep MoE AUTO tiles and all
+The [actual package build](../../results/glm53-nsr2-moe-wmma-nix-build-actual-v1.json)
+and [actual launcher build](../../results/glm53-nsr2-moe-wmma-launcher-build-actual-v1.json)
+passed their installed CPU and independent byte/source gates. The
+[completed common stage](../../results/glm53-nsr2-moe-wmma-runtime-stage-actual-v1.json)
+verified 40 exact pins per node, unchanged production identities, strict idle
+and owned/EX closure. The same closed stage is valid for both runtime flags.
+Model dispatch,
+common OFF compatibility, ON numerical checks and the cold runs remain pending.
+Keep MoE AUTO tiles and all
 other kernel opt-ins unchanged. The earlier four-lane ixij/mHC proposal is
 superseded; historical runtime/results retain their original scope.
 
@@ -137,9 +144,13 @@ qualify the matched 131072/.75/cadence0 envelope. Preserve .002/.0005 floors,
 Known packed-prefix losses remain independent; exact conversion/native controls
 and equal greedy outputs do not qualify changed reductions.
 
-Candidate overlay/source-plan/stage bindings remain pending;
-the helper still requires the original NSR2/
-y217. Future derivatives retain the same control/restore functions, 4200-second
+The existing helper/parent now accept an explicit `MOE_WMMA='0'|'1'` binding
+only with exact package/launcher proof and a completed common-runtime stage.
+Scheduler readback must match the flag and six identical AUTO tuning defaults;
+unset bindings retain the original NSR2/y217 path. Fresh lane bindings and runs
+remain pending. Use fixed OFF/ON/ON/OFF order in four separate existing
+single-lane outers; keep `adaptive=0` and retain both OFF drift and every loss.
+Derivatives retain the same control/restore functions, 4200-second
 lane bound and original y217 restoration. Root alone binds and runs fresh lanes.
 
 ## Historical entrypoints and preserved evidence

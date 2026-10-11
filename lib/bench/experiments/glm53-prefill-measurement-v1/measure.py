@@ -32,6 +32,8 @@ LOCK = G/'prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py'
 RUNTIME = SERVE = STAGE = STAGE_SHA = LABEL = None
 # None preserves the original LABEL nonce; root may bind a common prompt nonce.
 SEMANTIC_NONCE = None
+# Explicit0/1 selects the same reviewed0016 overlay; None keeps plain NSR2.
+MOE_WMMA = None
 HOSTS = {'strix-3': (0,'192.168.23.25'), 'strix-4': (1,'192.168.23.26'),
          'strix-2': (2,'192.168.23.192'), 'strix-1': (3,'192.168.23.136')}
 IDLE_KEYS = ('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens',
@@ -71,10 +73,14 @@ def effective_nonce():
 
 def plan():
     nonce = effective_nonce()  # Invalid explicit input refuses before source/lock/HTTP work.
+    need(MOE_WMMA is None or (type(MOE_WMMA) is str and MOE_WMMA in ('0','1')), 'INVALID_MOE_WMMA_FLAG')
     value = json.loads((HERE/'source-plan.json').read_bytes())
     for path, pin in value['source_pins'].items():
         need(sha(path) == pin, 'SOURCE_PIN')
-    return dict(value, bindings={k: globals()[k] for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')},
+    bindings = {k: globals()[k] for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')}
+    if MOE_WMMA is not None:
+        bindings['MOE_WMMA'] = MOE_WMMA
+    return dict(value, bindings=bindings,
                 effective_semantic_nonce=nonce,
                 live_work_performed=False)
 
@@ -82,9 +88,71 @@ def plan():
 def bound():
     plan()
     need(all(globals()[k] is not None for k in ('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL')), 'ROOT_BINDINGS_UNBOUND')
-    need(RUNTIME == NSR2 and SERVE == PRODUCTION_SERVE and
-         re.fullmatch(r'codex-prefill-[a-z0-9-]+', LABEL), 'NSR2_FRESH_SCOPE')
+    need(re.fullmatch(r'codex-prefill-[a-z0-9-]+', LABEL), 'NSR2_FRESH_SCOPE')
+    if MOE_WMMA is None:
+        need(RUNTIME == NSR2 and SERVE == PRODUCTION_SERVE, 'NSR2_FRESH_SCOPE')
+    else:
+        need(RUNTIME != NSR2 and Path(RUNTIME).parent == Path(SERVE).parent == Path('/nix/store'),
+             'MOE_WMMA_FRESH_OVERLAY_REQUIRED')
     need(sha(STAGE) == STAGE_SHA, 'ROOT_RUNTIME_ATTESTATION_PIN')
+    if MOE_WMMA is not None:
+        wmma_scope(Path(RUNTIME), Path(SERVE), Path(STAGE))
+
+
+def wmma_scope(runtime, serve, stage_path):
+    """Same-package source/build/stage proof, never a loaded/model qualification."""
+    expected = plan()['optional_moe_wmma']['source_proof']
+    package = runtime/'share/nsr2-forced-reference'
+    proof_path, cpu_path = package/'correspondence.json', package/'installed-cpu.json'
+    proof, cpu = (json.loads(p.read_bytes()) for p in (proof_path,cpu_path))
+    need(proof['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1'
+         and proof['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+         and proof['baseline_runtime'] == NSR2 and proof['candidate_runtime'] == str(runtime)
+         and proof.get('moe_wmma') == expected, 'MOE_WMMA_SOURCE_PROOF')
+    site = 'lib/python3.13/site-packages/'
+    changed = {site+n for n in expected['baseline_sources_sha256']} | {site+'sglang/'+n for n in
+        ('srt/layers/sampler.py','srt/model_executor/model_runner.py','srt/sampling/sampling_batch_info.py')}
+    if proof.get('admission_fix') is not None:
+        changed.add(site+'sglang/srt/managers/scheduler.py')
+    need(set(proof['changed_python_files']) == changed and set(proof['added_python_files']) ==
+         {site+'sglang/srt/sampling/glm53_forced_decode_reference.py',site+'sglang/kernels/ops/moe/glm53_moe_wmma.py'},
+         'MOE_WMMA_OTHER_SOURCE_CHANGES')
+    need(cpu['schema'] == 'GLM53_NSR2_FORCED_REFERENCE_INSTALLED_CPU_V1'
+         and cpu['status'] == 'PASS_INSTALLED_ACTUAL_METHOD_AND_EXACT_NSR2_SOURCE_CPU'
+         and cpu['runtime'] == str(runtime) and cpu['baseline'] == NSR2
+         and cpu['correspondence'] == proof and cpu['GPU_initialization_selection_sync_forbidden'] is True
+         and cpu['moe_wmma']['status'] == 'PASS_ACTUAL_SOURCE_DISPATCH_CPU_STUBS_ONLY', 'MOE_WMMA_INSTALLED_CPU')
+    required = {str(runtime/site/n):pin for n,pin in expected['patched_sources_sha256'].items()}
+    required.update({str(p):sha(p) for p in (proof_path,cpu_path,serve/'bin/glm53-serve')})
+    stage = json.loads(stage_path.read_bytes())
+    source = json.loads((stage_path.parent/'source-plan.json').read_bytes())
+    need(stage['schema'] == 'GLM53_NSR2_DIAGNOSTIC_RUNTIME_STAGE_RESULT_V1'
+         and stage['status'] == 'PINNED_NSR2_DIAGNOSTIC_RUNTIME_STAGED' and stage['failures'] == []
+         and stage['same_four_production_identities'] is True and stage['changes_to_serving'] is False
+         and stage['GPU_or_RDMA_initialization'] is False and stage['copy_store_path'] == str(serve)
+         and source['runtime'] == str(runtime) and source['copy_store_path'] == str(serve)
+         and source['binding_plan_sha256'] == stage['binding_plan_sha256'], 'MOE_WMMA_COMPLETED_STAGE')
+    pins = source['file_pins']
+    need(all(pins.get(p) == pin and sha(p) == pin for p,pin in required.items()), 'MOE_WMMA_STAGE_SOURCE_PINS')
+    need(set(stage['verified_hosts']) == set(HOSTS) and all(
+         set(row['files']) == set(pins) and all(v is True for v in row['files'].values())
+         for row in stage['verified_hosts'].values()), 'MOE_WMMA_STAGE_HOSTS')
+    cleanup = stage['owned_closure']['cleanup']
+    need(cleanup['status'] == 'PASS' and cleanup['remaining_owned_descendants'] == [], 'MOE_WMMA_STAGE_CLEANUP')
+    initial = json.loads((stage_path.parent/'lease-acquired.json').read_bytes())
+    closed = stage['owned_closure']['lease']
+    need(initial == closed and all(lease['same_open_description_EX'] is True
+         and lease['separate_shared_and_exclusive_opens_blocked'] is True
+         and all(type(lease[k]) is int and lease[k] > 0 for k in ('device','inode','inherited_fd'))
+         for lease in (initial,closed)), 'MOE_WMMA_STAGE_EX_CLOSURE')
+    launcher = (serve/'bin/glm53-serve').read_bytes()
+    original = Path(PRODUCTION_SERVE+'/bin/glm53-serve').read_bytes()
+    need(launcher == original.replace(NSR2.encode(),str(runtime).encode()) and original.count(NSR2.encode()) == 1,
+         'MOE_WMMA_LAUNCHER_REBASE')
+    for name,pin in proof['library_bytes_identical'].items():
+        need(sha(Path(NSR2)/name) == sha(runtime/name) == pin, 'MOE_WMMA_LIBRARY_CHANGED')
+    return dict(source_proof=expected, same_package_runtime=str(runtime), flag=MOE_WMMA,
+                native_dispatch_numerics_or_performance_qualified=False)
 
 
 def instrumentation(enabled=False):

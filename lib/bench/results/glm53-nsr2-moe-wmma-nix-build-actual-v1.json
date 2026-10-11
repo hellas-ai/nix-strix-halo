@@ -1,0 +1,74 @@
+{
+  "actual_derivation": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-actual-derivation-v1.json",
+    "sha256": "b8b2e9c6b4aa9e491002bf6802539c22258064e1e03d04ebf7ff4506fb1537fa"
+  },
+  "actual_tool": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-build-tool-v1.json",
+    "sha256": "7d7451be6961ccdd8dcb0ab4a3c10c32639367994c39f374534a9e525d2ae1ea"
+  },
+  "actual_tool_exit": 0,
+  "actual_tool_session": 51555,
+  "admission_fix": {
+    "baseline_source_sha256": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a",
+    "enabled": true,
+    "patch_sha256": "a348a0cb678ef55e2d68c1bd06fa0b5081f7e7070166dc6d25e2e3f78b2de041",
+    "patched_source_sha256": "8d2ca6640aa407a5b6de7a1d8d9ae64a9e1da84eaa04ef32644238d6e8db1e44",
+    "source": "sglang/srt/managers/scheduler.py"
+  },
+  "build_log": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-actual-build-log-v1.txt",
+    "sha256": "b8fa3a6acbdc432915b2f2c8b9eb5d16c9a67f49636bd7c9753beaa584d3c6f9"
+  },
+  "common_pair_OFF_compatibility": "UNASSESSED",
+  "construction_correspondence": {
+    "path": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20/share/nsr2-forced-reference/correspondence.json",
+    "sha256": "10e454d15988ed10f25e4886050305aeb6e26123e302d52774866b84b482c618"
+  },
+  "default_moe_wmma_flag": "OFF",
+  "default_reference_flag": "OFF",
+  "derivation": "/nix/store/zaxzaqi5qyb3s029605xpazy41jz6sdw-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20.drv",
+  "final_correspondence": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-final-correspondence-v1.json",
+    "sha256": "cb527e59d9724f62727e8d6d191b6ca254231e6125eb6c7cef713df0dadb42f4"
+  },
+  "installed_cpu": {
+    "path": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20/share/nsr2-forced-reference/installed-cpu.json",
+    "sha256": "7871dcc7f0d12e625ec02c95a666d1fcbf96511beb47aa6adbffbbedcc403466"
+  },
+  "model_quality": "UNASSESSED",
+  "moe_wmma": {
+    "baseline_sources_sha256": {
+      "sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7",
+      "sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "848cef37fe1367ce17b45265fe79e34039e1b76372e0c1081759e35ee61f8204"
+    },
+    "enabled": true,
+    "patch_sha256": "4dd34aa71e228daaeac7a9e46d1b254a2d92da7f6eaa1dc2687ad01e2ae54b91",
+    "patched_sources_sha256": {
+      "sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "c91daf26af40984f70a64c13e0815b80e75ef3a26f0d2345270fd3ff50664852",
+      "sglang/kernels/ops/moe/glm53_moe_wmma.py": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7",
+      "sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f"
+    }
+  },
+  "performance": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "production_baseline": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "root_launch_commit": "5ec77397",
+  "runtime": "/nix/store/lfbvgfjnchn2vlyivb1xvsyqcmgrkcy3-sglang-rocm-gfx1151-nsr2-forced-reference-admission-moe-wmma-0.5.20",
+  "schema": "GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1",
+  "scope": "Actual Nix CPU build plus independent exact byte correspondence; six Python sources changed, two modules added, twelve stale pycs removed, one existing kernel source changed, 1017 other kernel sources and five native libraries byte-identical. Eligibility/tiles/two dispatch branches were CPU source controls, not model execution. Configured Nix builder made a failed SSH attempt then build completed; no serving activation or GPU work.",
+  "source_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-package-source-cpu-v2.json",
+    "sha256": "25b6cc34b7d2654a0e48649a303a145709552148c3a9427c6c307c683a034f3e"
+  },
+  "source_sha256": {
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/default.nix": "7d8a8284ad672ab1942853693fb7f8416e86b0e1b60c6dcb368458a3e9b11dcf",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/package-source.py": "731371876e69ee80704e902601bc0fbcd159d95d5309696d0c67a038d7e10cbd",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/profile.json": "71771e6763572e0b24c8dc6d3789163f1b3a12d398a85bb9cb15e6f335153329",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/test-installed.py": "7d0dddfd40c0e76bf011f27e617848a0683e88552f36c4c0d400efb144f1fa1b",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/test-package-source.py": "57619ad74b1e15655682d0dc9a49db71ab00938cefca5c5dc5587115e6ffcf2c",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/pkgs/sglang/glm53/patches/0016-glm53-moe-wmma-prefill.patch": "4dd34aa71e228daaeac7a9e46d1b254a2d92da7f6eaa1dc2687ad01e2ae54b91",
+    "/mnt/Home/src/nix-strix-halo-glm53-roofline/pkgs/sglang/glm53/patches/0053-glm53-chunked-owned-row-admission.patch": "a348a0cb678ef55e2d68c1bd06fa0b5081f7e7070166dc6d25e2e3f78b2de041"
+  },
+  "status": "PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE"
+}

@@ -91,6 +91,27 @@
     "missing_or_foreign_rank_metrics": "REFUSE",
     "tokens": "SSE original input IDs length equals final prompt_tokens; unique new cache salt, n=1, cache reporting enabled; cache count zero corroborated by all-four effective-input deltas=N and tier deltas=0"
   },
+  "optional_moe_wmma": {
+    "default": null,
+    "explicit_values": [
+      "0",
+      "1"
+    ],
+    "scope": "Same optional0016 NSR2 overlay/launcher/stage for both OFF and ON. Original NSR2 numerical compatibility and ON quality/performance remain unqualified. No mHC/other arithmetic opt-ins.",
+    "source_proof": {
+      "baseline_sources_sha256": {
+        "sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7",
+        "sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "848cef37fe1367ce17b45265fe79e34039e1b76372e0c1081759e35ee61f8204"
+      },
+      "enabled": true,
+      "patch_sha256": "4dd34aa71e228daaeac7a9e46d1b254a2d92da7f6eaa1dc2687ad01e2ae54b91",
+      "patched_sources_sha256": {
+        "sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "c91daf26af40984f70a64c13e0815b80e75ef3a26f0d2345270fd3ff50664852",
+        "sglang/kernels/ops/moe/glm53_moe_wmma.py": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7",
+        "sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f"
+      }
+    }
+  },
   "parent_reuse": {
     "do_not_run_historical_ixij_candidate_unmodified": true,
     "fresh_parent_and_outer_output_namespaces": null,
@@ -125,6 +146,7 @@
     "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/prefill/codex/fp8-route-transpose-graph-fixture-v1/parent-arm.py": "82703f4fc8cd541f39b740bdbddbf5576a303f72209f664d0e3f0e6473c45803",
     "/mnt/Home/src/nixos-config/machines/x86/strix-halo/glm53-serve.nix": "68a80e8494df32c1c521c2d74feec5679975a7954ca00e0e2cca3678f0b95b90",
     "/mnt/Home/src/nixos-config/network.nix": "1137b8e1a121ab0a2d1c9854ea46fc4749b56cfcc1da9f500b944af91d387881",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7",
     "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/observability.py": "8a3bc4f773354a00178911214ab2f9380abc63362dbb3f17c1cc2d5ed2eabee5",
     "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/arg_groups/fields/serving.py": "5aadb1eafd1e7fee1b53bd171055c9384ce19dc3b8b5f3abeeff5151b81fffa2",
     "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/engine.py": "7d79f61f6171902d60dcece76ce6ee16e11c4dae6e9e98e620941be92effc6b0",
@@ -132,6 +154,7 @@
     "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/serving_chat.py": "047e4391dc87816a62da34392eea9379fcb1f93025e70c3b327de8b596f59b09",
     "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/usage_processor.py": "883c4c3ba95eb52fa57d5bf732d128063bac0b032f484776331220f61b7498a5",
     "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/environ.py": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8",
+    "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "848cef37fe1367ce17b45265fe79e34039e1b76372e0c1081759e35ee61f8204",
     "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/schedule_batch.py": "06777e7b4c8a1d0b978a42c0370cf359a552fe7a23db411262f650db19755f7d",
     "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler.py": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a",
     "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/scheduler_components/batch_result_processor.py": "e4fb82ba6bc501f2e8f29a0fc76ce240d1d128210122619c899917433c2b6ddb",

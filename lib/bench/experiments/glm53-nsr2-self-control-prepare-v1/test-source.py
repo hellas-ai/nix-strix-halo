@@ -65,6 +65,45 @@ def observer_stage_receipt(module):
             'live_actions_performed': 0}
 
 
+def wmma_environment(module):
+    """Optional proof/flag policy using typed CPU dictionaries, no build claim."""
+    profile=module.read(module.REFERENCE/'profile.json')
+    selected={'enabled':True,**{k:profile['moe_wmma'][k] for k in
+        ('patch_sha256','baseline_sources_sha256','patched_sources_sha256')}}
+    admission={'enabled':True,**{k:profile['admission_fix'][k] for k in
+        ('source','baseline_source_sha256','patched_source_sha256','patch_sha256')}}
+    runtime=dict(runtime='/CPU-common-0016',moe_wmma=selected,admission_fix=admission,
+                 construction_correspondence={'path':'/CPU-proof','sha256':'0'*64})
+    proof=dict(schema='GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1',
+        status='PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE',baseline_runtime=profile['baseline_runtime'],
+        candidate_runtime=runtime['runtime'],moe_wmma=selected,admission_fix=admission)
+    expected={k:'1' for k in module.UNSUPPORTED_NSR2_ENV};expected['GLM_CONTEXT_LENGTH']='131072'
+    with patch.object(module,'pinned',lambda _:proof):
+        off,removed=module.launch_environment(expected,runtime)
+        assert off=={'GLM_CONTEXT_LENGTH':'131072','SGLANG_GLM53_MOE_WMMA':'0'}
+        assert set(removed)==module.UNSUPPORTED_NSR2_ENV-{'SGLANG_GLM53_MOE_WMMA'}
+        for flag in ('0','1'):
+            actual,_=module.launch_environment(expected,runtime,{'moe_wmma':{'runtime_flag':flag}})
+            assert actual['SGLANG_GLM53_MOE_WMMA']==flag
+        for flag in (True,1,'true','2'):
+            refused(lambda:module.launch_environment(expected,runtime,{'moe_wmma':{'runtime_flag':flag}}),
+                    'MOE_WMMA_RUNTIME_FLAG')
+        refused(lambda:module.launch_environment(expected,runtime,{'moe_wmma':{'runtime_flag':'1','extra':1}}),
+                'MOE_WMMA_RUNTIME_FLAG')
+        wrong=deepcopy(runtime);wrong['moe_wmma']['patch_sha256']='f'*64
+        refused(lambda:module.moe_wmma_binding(wrong,proof),'MOE_WMMA_VARIANT_NOT_BOUND')
+        original=deepcopy(proof);proof.pop('moe_wmma')
+        plain={k:v for k,v in runtime.items() if k!='moe_wmma'}
+        actual,removed=module.launch_environment(expected,plain)
+        assert actual=={'GLM_CONTEXT_LENGTH':'131072'} and set(removed)==module.UNSUPPORTED_NSR2_ENV
+        refused(lambda:module.launch_environment(expected,plain,{'moe_wmma':{'runtime_flag':'1'}}),
+                'MOE_WMMA_VARIANT_NOT_BOUND')
+        proof.clear();proof.update(original)
+    return {'source_proof_exact':True,'default0_overrides_historical1':True,
+            'explicit0_and1_retained_only_for_same_proof':True,'wrong_flag_proof_and_unselected_marker_refused':True,
+            'old_plain_environment_exactly_preserved':True,'native_numerical_or_build_qualification':False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
@@ -145,6 +184,7 @@ def main():
         # a lease; no actual fresh fixture preparation occurred in these checks.
         refused(lambda: adapter.contract(bound=True), 'UNBOUND_BEFORE_LEASE_OR_CHILD')
         observer = observer_stage_receipt(module)
+        wmma = wmma_environment(module)
     value = dict(schema='GLM53_NSR2_SELF_CONTROL_PREPARATION_CPU_V1',
         status='PASS_COMPLETED_BUILD_PINS_AND_ACTUAL_SOURCE_REFUSALS',
         groups=['actual two completed build receipts and36 immutable stage pins',
@@ -159,7 +199,7 @@ def main():
         launcher_build_receipt_sha256=stage['bindings']['launcher_build_receipt']['sha256'],
         private_fixture_generation_performed=False, no_live_numerical_health_or_lease_qualification=True,
         default_kda_observer_enabled=False,
-        observer_stage_receipt=observer,
+        observer_stage_receipt=observer,optional_moe_wmma_CPU=wmma,
         child_network_lease_build_model_calls=0)
     with args.out.open('x') as stream:
         json.dump(value, stream, sort_keys=True, indent=2); stream.write('\n')

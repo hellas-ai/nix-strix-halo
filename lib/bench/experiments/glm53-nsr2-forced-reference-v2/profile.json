@@ -55,6 +55,26 @@
     ]
   },
   "historical_source_derivation_scope": "Original immutable nsr2 output, GLM0001..0015; no0061/0038. Native libraries are copied byte-identically, not rebuilt.",
+  "moe_wmma": {
+    "baseline_sources_sha256": {
+      "sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "49b7240ac02e75fb2cd353615ea7400928f4e592d8c8d027f4b12206cdef1ef7",
+      "sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "848cef37fe1367ce17b45265fe79e34039e1b76372e0c1081759e35ee61f8204"
+    },
+    "default_enabled": false,
+    "patch_sha256": "4dd34aa71e228daaeac7a9e46d1b254a2d92da7f6eaa1dc2687ad01e2ae54b91",
+    "patched_sources_sha256": {
+      "sglang/kernels/ops/moe/fused_moe_triton_kernels.py": "c91daf26af40984f70a64c13e0815b80e75ef3a26f0d2345270fd3ff50664852",
+      "sglang/kernels/ops/moe/glm53_moe_wmma.py": "9ed1a9a2bc0bb10ffa3ed6906e68b5e2d5c874e68edf51d5e2e2a281a4e145e7",
+      "sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py": "34ce699bc8ca85a23a786ff8d093151ce4515d7d7b5c2c0a741abf5dccaad10f"
+    },
+    "scope": "Exact0016 default-off arithmetic candidate affecting gate/up and down. Source/CPU checks do not establish native execution, OFF numerical equivalence to NSR2, ON model quality, performance or roofline.",
+    "stale_bytecode": [
+      "lib/python3.13/site-packages/sglang/kernels/ops/moe/__pycache__/fused_moe_triton_kernels.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/kernels/ops/moe/__pycache__/fused_moe_triton_kernels.cpython-313.pyc",
+      "lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/__pycache__/fused_moe.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/srt/layers/moe/moe_runner/triton_utils/__pycache__/fused_moe.cpython-313.pyc"
+    ]
+  },
   "patch_sha256": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
   "patched_sources": {
     "srt/layers/sampler.py": "5ac36528a7de48a5796c376d3ee307e9ce1bb57d306eff70827f6fb169b58e5e",

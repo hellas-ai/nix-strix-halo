@@ -10,6 +10,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace as NS
 import typing
 import unittest
@@ -159,6 +160,70 @@ class Controls(unittest.TestCase):
             with self.assertRaises(ValueError):M.assess(b,changed,c,request)
         with self.assertRaises(ValueError):M.samples(text,0)  # text is native TP3, not central TP0.
         with self.assertRaises(ValueError):M.samples(text.replace(' 0',' NaN'),3)
+
+    def test_optional_wmma_exact_source_and_closed_stage_gate(self):
+        assets=HERE.parent/'glm53-nsr2-forced-reference-v2'
+        auditor=M.load('wmma_measurement_source_CPU',assets/'package-source.py')
+        profile=json.loads((assets/'profile.json').read_bytes())
+        source_proof=M.plan()['optional_moe_wmma']['source_proof']
+        self.assertEqual(source_proof,{'enabled':True,**{k:profile['moe_wmma'][k] for k in
+            ('patch_sha256','baseline_sources_sha256','patched_sources_sha256')}})
+        with tempfile.TemporaryDirectory(prefix='wmma-measurement-CPU-') as tmp:
+            root=Path(tmp);runtime=root/'runtime';serve=root/'serve';stage_path=root/'stage/result.json'
+            site='lib/python3.13/site-packages/'
+            for name in auditor.WMMA_SOURCES:
+                destination=runtime/site/name;destination.parent.mkdir(parents=True,exist_ok=True)
+                destination.write_bytes((Path(M.NSR2)/site/name).read_bytes())
+            patch_path=assets.parents[3]/'pkgs/sglang/glm53/patches/0016-glm53-moe-wmma-prefill.patch'
+            auditor.exact_wmma_patch(runtime,patch_path,profile)
+            launcher=serve/'bin/glm53-serve';launcher.parent.mkdir(parents=True)
+            launcher.write_bytes(Path(M.PRODUCTION_SERVE+'/bin/glm53-serve').read_bytes().replace(
+                M.NSR2.encode(),str(runtime).encode()))
+            package=runtime/'share/nsr2-forced-reference';package.mkdir(parents=True)
+            changed={site+n for n in auditor.CHANGED+auditor.WMMA_SOURCES}
+            proof=dict(schema='GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1',
+                status='PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE',baseline_runtime=M.NSR2,
+                candidate_runtime=str(runtime),moe_wmma=source_proof,changed_python_files=sorted(changed),
+                added_python_files=[site+auditor.ADDED,site+auditor.WMMA_ADDED],
+                library_bytes_identical={})  # Deliberately CPU fixture; no package/build attestation.
+            cpu=dict(schema='GLM53_NSR2_FORCED_REFERENCE_INSTALLED_CPU_V1',
+                status='PASS_INSTALLED_ACTUAL_METHOD_AND_EXACT_NSR2_SOURCE_CPU',runtime=str(runtime),
+                baseline=M.NSR2,correspondence=proof,GPU_initialization_selection_sync_forbidden=True,
+                moe_wmma={'status':'PASS_ACTUAL_SOURCE_DISPATCH_CPU_STUBS_ONLY'})
+            proof_path=package/'correspondence.json';cpu_path=package/'installed-cpu.json'
+            proof_path.write_text(json.dumps(proof));cpu_path.write_text(json.dumps(cpu))
+            pins={str(runtime/site/n):p for n,p in source_proof['patched_sources_sha256'].items()}
+            pins.update({str(p):M.sha(p) for p in (proof_path,cpu_path,launcher)})
+            source=dict(runtime=str(runtime),copy_store_path=str(serve),binding_plan_sha256='1'*64,file_pins=pins)
+            lease=dict(device=41,inode=123,inherited_fd=4,same_open_description_EX=True,
+                       separate_shared_and_exclusive_opens_blocked=True)
+            stage=dict(schema='GLM53_NSR2_DIAGNOSTIC_RUNTIME_STAGE_RESULT_V1',
+                status='PINNED_NSR2_DIAGNOSTIC_RUNTIME_STAGED',failures=[],same_four_production_identities=True,
+                changes_to_serving=False,GPU_or_RDMA_initialization=False,copy_store_path=str(serve),
+                binding_plan_sha256='1'*64,verified_hosts={h:{'files':{p:True for p in pins}} for h in M.HOSTS},
+                owned_closure={'cleanup':{'status':'PASS','remaining_owned_descendants':[]},'lease':lease})
+            stage_path.parent.mkdir();(stage_path.parent/'source-plan.json').write_text(json.dumps(source))
+            (stage_path.parent/'lease-acquired.json').write_text(json.dumps(lease))
+            def save():stage_path.write_text(json.dumps(stage))
+            save()
+            for flag in ('0','1'):
+                with patch.object(M,'MOE_WMMA',flag):
+                    self.assertEqual(M.plan()['bindings']['MOE_WMMA'],flag)
+                    self.assertEqual(M.wmma_scope(runtime,serve,stage_path)['flag'],flag)
+            for mutate,code in (
+                (lambda:stage['verified_hosts'].pop('strix-4'),'MOE_WMMA_STAGE_HOSTS'),
+                (lambda:stage['owned_closure']['cleanup'].update(remaining_owned_descendants=[123]),'MOE_WMMA_STAGE_CLEANUP'),
+                (lambda:stage['owned_closure']['lease'].update(same_open_description_EX=False),'MOE_WMMA_STAGE_EX_CLOSURE')):
+                original=copy.deepcopy(stage);mutate();save()
+                with self.assertRaisesRegex(ValueError,code):M.wmma_scope(runtime,serve,stage_path)
+                stage.clear();stage.update(original);save()
+            module_path=runtime/site/auditor.WMMA_ADDED
+            module_path.write_bytes(module_path.read_bytes()+b'\n')
+            with self.assertRaisesRegex(ValueError,'MOE_WMMA_STAGE_SOURCE_PINS'):M.wmma_scope(runtime,serve,stage_path)
+        for flag in (False,0,1,'true','2'):
+            with patch.object(M,'MOE_WMMA',flag),patch.object(M,'load',side_effect=AssertionError('no lock import')):
+                with self.assertRaisesRegex(ValueError,'INVALID_MOE_WMMA_FLAG'):M.cold_request(HERE/'not-created.json')
+        self.assertNotIn('MOE_WMMA',M.plan()['bindings'])
 
     def test_default_unbound_and_original_messages(self):
         self.assertEqual(M.plan()['bindings'],dict.fromkeys(('RUNTIME','SERVE','STAGE','STAGE_SHA','LABEL','SEMANTIC_NONCE')))

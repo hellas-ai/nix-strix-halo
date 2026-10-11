@@ -51,9 +51,17 @@ from current NSR2/y217 and 131072/.75/cadence0. It enabled later custom MoE WMMA
 and mHC prefill paths absent in NSR2. These are confirmed differences; their
 individual contributions to the rate difference require a matched control.
 The current prefill guide uses one common NSR2-derived patch0016 runtime for
-OFF/ON, with only the MoE WMMA flag changed. Exact source feasibility passed
-without historical mHC patches; build, numerical and OMP qualification remain
-pending. The earlier four-lane historical-runtime proposal is superseded.
+OFF/ON, with only the MoE WMMA flag changed. The actual
+[runtime build](../lib/bench/results/glm53-nsr2-moe-wmma-nix-build-actual-v1.json),
+[launcher build](../lib/bench/results/glm53-nsr2-moe-wmma-launcher-build-actual-v1.json)
+and [four-node stage](../lib/bench/results/glm53-nsr2-moe-wmma-runtime-stage-actual-v1.json)
+passed CPU, exact source/byte and ownership gates without historical mHC
+patches. Staging verified 40 pins per node, unchanged production identities,
+strict idle and complete owned/EX closure. Common OFF compatibility, ON
+numerical checks and matched cold OMP measurements remain pending. The earlier
+four-lane historical-runtime proposal is superseded.
+The [source integration receipt](../lib/bench/results/glm53-nsr2-moe-wmma-source-integration-actual-v1.json)
+binds the frozen source, CPU checks, independent reviews and completed stages.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
 binds the completed grid-OFF control and the incomplete grid-ON control.

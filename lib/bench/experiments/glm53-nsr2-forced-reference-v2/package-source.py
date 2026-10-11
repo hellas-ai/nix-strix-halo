@@ -20,6 +20,9 @@ CHECKPOINT_SOURCE = 'sglang/srt/managers/schedule_batch.py'
 DIAGNOSTIC_SOURCES = ('sglang/srt/mem_cache/unified_cache/components/mamba.py',
                       'sglang/srt/mem_cache/unified_radix_cache.py')
 DIAGNOSTIC_ADDED = 'sglang/srt/mem_cache/glm53_cache_depth_diagnostic.py'
+WMMA_SOURCES = ('sglang/kernels/ops/moe/fused_moe_triton_kernels.py',
+                'sglang/srt/layers/moe/moe_runner/triton_utils/fused_moe.py')
+WMMA_ADDED = 'sglang/kernels/ops/moe/glm53_moe_wmma.py'
 RECEIPTS = {'share/nsr2-forced-reference/correspondence.json',
             'share/nsr2-forced-reference/installed-cpu.json'}
 
@@ -51,31 +54,32 @@ def inventory(root):
     return rows
 
 
-def changed_sources(admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False):
+def changed_sources(admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False, moe_wmma=False):
     check(type(admission_fix) is bool, 'ADMISSION_OPTION_NOT_BOOLEAN')
     check(type(checkpoint_grid_fix) is bool, 'CHECKPOINT_OPTION_NOT_BOOLEAN')
     check(type(cache_depth_diagnostic) is bool, 'DIAGNOSTIC_OPTION_NOT_BOOLEAN')
+    check(type(moe_wmma) is bool, 'WMMA_OPTION_NOT_BOOLEAN')
     return CHANGED + ((ADMISSION_SOURCE,) if admission_fix else ()) + \
         ((CHECKPOINT_SOURCE,) if checkpoint_grid_fix else ()) + \
-        (DIAGNOSTIC_SOURCES if cache_depth_diagnostic else ())
+        (DIAGNOSTIC_SOURCES if cache_depth_diagnostic else ()) + (WMMA_SOURCES if moe_wmma else ())
 
 
-def added_sources(cache_depth_diagnostic=False):
-    changed_sources(False, False, cache_depth_diagnostic)
-    return (ADDED,) + ((DIAGNOSTIC_ADDED,) if cache_depth_diagnostic else ())
+def added_sources(cache_depth_diagnostic=False, moe_wmma=False):
+    changed_sources(False, False, cache_depth_diagnostic, moe_wmma)
+    return (ADDED,) + ((DIAGNOSTIC_ADDED,) if cache_depth_diagnostic else ()) + ((WMMA_ADDED,) if moe_wmma else ())
 
 
-def stale_bytecode(rows, admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False):
+def stale_bytecode(rows, admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False, moe_wmma=False):
     result = set()
-    for changed in changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic):
+    for changed in changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic, moe_wmma):
         source = Path(SITE) / changed
         prefix = str(source.parent / '__pycache__' / (source.stem + '.'))
         result.update(name for name in rows if name.startswith(prefix) and name.endswith('.pyc'))
     return result
 
 
-def baseline(root, profile, admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False):
-    changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
+def baseline(root, profile, admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False, moe_wmma=False):
+    changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic, moe_wmma)
     check(str(root) == profile['baseline_runtime'], 'NOT_EXACT_NSR2_STORE_BASE')
     rows = inventory(root)
     check(len(rows) == profile['baseline_files'] and
@@ -102,6 +106,14 @@ def baseline(root, profile, admission_fix=False, checkpoint_grid_fix=False, cach
         check(sorted(stale_bytecode(rows, False, False, True) - stale_bytecode(rows)) == selected['stale_bytecode'],
               'DIAGNOSTIC_BASELINE_BYTECODE_CHANGED')
         check(SITE + '/' + DIAGNOSTIC_ADDED not in rows, 'DIAGNOSTIC_HELPER_ALREADY_PRESENT')
+    if moe_wmma:
+        selected = profile['moe_wmma']
+        check(set(selected['baseline_sources_sha256']) == set(WMMA_SOURCES), 'WMMA_BASELINE_SCOPE_CHANGED')
+        for name, pin in selected['baseline_sources_sha256'].items():
+            check(rows[SITE + '/' + name]['sha256'] == pin, 'WMMA_BASELINE_SOURCE_CHANGED')
+        check(sorted(stale_bytecode(rows, False, False, False, True) - stale_bytecode(rows)) ==
+              selected['stale_bytecode'], 'WMMA_BASELINE_BYTECODE_CHANGED')
+        check(SITE + '/' + WMMA_ADDED not in rows, 'WMMA_MODULE_ALREADY_PRESENT')
     check(set(profile['wrappers']) == {name for name in rows if name.startswith('bin/')},
           'WRAPPER_CLOSURE_CHANGED')
     for name, pin in profile['wrappers'].items():
@@ -208,14 +220,49 @@ def exact_diagnostic_patch(root, patch, profile, reverse=False):
         check(not (root / SITE / DIAGNOSTIC_ADDED).exists(), 'DIAGNOSTIC_HELPER_NOT_REVERSED')
 
 
+def wmma_inputs(profile, moe_wmma=False, wmma_patch=None):
+    changed_sources(False, False, False, moe_wmma)
+    if moe_wmma:
+        selected = profile['moe_wmma']
+        check(selected['default_enabled'] is False and
+              set(selected['baseline_sources_sha256']) == set(WMMA_SOURCES) and
+              set(selected['patched_sources_sha256']) == set((*WMMA_SOURCES, WMMA_ADDED)),
+              'WMMA_PROFILE_SCOPE_CHANGED')
+        check(wmma_patch is not None and digest(wmma_patch.read_bytes()) == selected['patch_sha256'],
+              'WMMA_PATCH_CHANGED_OR_MISSING')
+    else:
+        check(wmma_patch is None, 'WMMA_PATCH_WITH_OPTION_OFF')
+
+
+def exact_wmma_patch(root, patch, profile, reverse=False):
+    wmma_inputs(profile, True, patch)
+    selected = profile['moe_wmma']
+    before, after = ('patched_sources_sha256', 'baseline_sources_sha256') if reverse else \
+                    ('baseline_sources_sha256', 'patched_sources_sha256')
+    for name, pin in selected[before].items():
+        check(digest((root / SITE / name).read_bytes()) == pin, 'WMMA_PATCH_INPUT_CHANGED')
+    if not reverse:
+        check(not (root / SITE / WMMA_ADDED).exists(), 'WMMA_MODULE_ALREADY_PRESENT')
+    result = subprocess.run(['patch', '--batch', '--fuzz=0', *(['--reverse'] if reverse else []),
+        '-p1', '--input', str(patch)], cwd=root / SITE, capture_output=True, text=True)
+    check(result.returncode == 0 and result.stdout == ''.join('patching file ' + name + '\n'
+          for name in (WMMA_ADDED, *WMMA_SOURCES)) and result.stderr == '',
+          'WMMA_PATCH_NOT_ZERO_FUZZ_ZERO_OFFSET')
+    for name, pin in selected[after].items():
+        check(digest((root / SITE / name).read_bytes()) == pin, 'WMMA_PATCH_OUTPUT_CHANGED')
+    if reverse:
+        check(not (root / SITE / WMMA_ADDED).exists(), 'WMMA_MODULE_NOT_REVERSED')
+
+
 def construct(base, candidate, patch, profile, admission_fix=False, admission_patch=None,
               checkpoint_grid_fix=False, checkpoint_patch=None,
-              cache_depth_diagnostic=False, diagnostic_patch=None):
+              cache_depth_diagnostic=False, diagnostic_patch=None, moe_wmma=False, wmma_patch=None):
     """Called by the Nix builder only. The installed store base is never modified."""
-    baseline(base, profile, admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
+    baseline(base, profile, admission_fix, checkpoint_grid_fix, cache_depth_diagnostic, moe_wmma)
     admission_inputs(profile, admission_fix, admission_patch)
     checkpoint_inputs(profile, checkpoint_grid_fix, checkpoint_patch)
     diagnostic_inputs(profile, cache_depth_diagnostic, diagnostic_patch)
+    wmma_inputs(profile, moe_wmma, wmma_patch)
     check(digest(patch.read_bytes()) == profile['patch_sha256'], 'PATCH_CHANGED')
     check(not candidate.exists(), 'CANDIDATE_EXISTS')
     shutil.copytree(base, candidate, symlinks=True)
@@ -226,7 +273,7 @@ def construct(base, candidate, patch, profile, admission_fix=False, admission_pa
         old = (base / name).read_bytes()
         target.chmod(target.stat().st_mode | 0o200)
         target.write_bytes(old.replace(str(base).encode(), str(candidate).encode()))
-    for name in changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic):
+    for name in changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic, moe_wmma):
         path = candidate / SITE / name
         path.chmod(path.stat().st_mode | 0o200)
     exact_patch(candidate, patch)
@@ -236,19 +283,23 @@ def construct(base, candidate, patch, profile, admission_fix=False, admission_pa
         exact_checkpoint_patch(candidate, checkpoint_patch, profile)
     if cache_depth_diagnostic:
         exact_diagnostic_patch(candidate, diagnostic_patch, profile)
+    if moe_wmma:
+        exact_wmma_patch(candidate, wmma_patch, profile)
     removed = profile['stale_hook_bytecode'] + (profile['admission_fix']['stale_bytecode'] if admission_fix else [])
     if checkpoint_grid_fix:
         removed += profile['checkpoint_grid_fix']['stale_bytecode']
     if cache_depth_diagnostic:
         removed += profile['cache_depth_diagnostic']['stale_bytecode']
+    if moe_wmma:
+        removed += profile['moe_wmma']['stale_bytecode']
     for name in removed:
         (candidate / name).unlink()
-    return correspondence(base, candidate, profile, admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
+    return correspondence(base, candidate, profile, admission_fix, checkpoint_grid_fix, cache_depth_diagnostic, moe_wmma)
 
 
-def correspondence(base, candidate, profile, admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False):
-    changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
-    old = baseline(base, profile, admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
+def correspondence(base, candidate, profile, admission_fix=False, checkpoint_grid_fix=False, cache_depth_diagnostic=False, moe_wmma=False):
+    changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic, moe_wmma)
+    old = baseline(base, profile, admission_fix, checkpoint_grid_fix, cache_depth_diagnostic, moe_wmma)
     new = inventory(candidate)
     removed = set(profile['stale_hook_bytecode'])
     if admission_fix:
@@ -257,12 +308,14 @@ def correspondence(base, candidate, profile, admission_fix=False, checkpoint_gri
         removed.update(profile['checkpoint_grid_fix']['stale_bytecode'])
     if cache_depth_diagnostic:
         removed.update(profile['cache_depth_diagnostic']['stale_bytecode'])
+    if moe_wmma:
+        removed.update(profile['moe_wmma']['stale_bytecode'])
     allowed_extra = RECEIPTS & new.keys()
-    check(new.keys() - old.keys() == {SITE + '/' + name for name in added_sources(cache_depth_diagnostic)} | allowed_extra,
+    check(new.keys() - old.keys() == {SITE + '/' + name for name in added_sources(cache_depth_diagnostic, moe_wmma)} | allowed_extra,
           'UNEXPECTED_ADDED_PACKAGE_FILE')
     check(old.keys() - new.keys() == removed, 'UNEXPECTED_DELETED_PACKAGE_FILE')
     changed = {name for name in old.keys() & new.keys() if old[name] != new[name]}
-    selected_sources = changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic)
+    selected_sources = changed_sources(admission_fix, checkpoint_grid_fix, cache_depth_diagnostic, moe_wmma)
     expected = {SITE + '/' + name for name in selected_sources} | set(profile['wrappers'])
     check(changed == expected, 'UNEXPECTED_PACKAGE_BYTE_CHANGE')
     for name, pin in profile['patched_sources'].items():
@@ -276,6 +329,9 @@ def correspondence(base, candidate, profile, admission_fix=False, checkpoint_gri
     if cache_depth_diagnostic:
         for name, pin in profile['cache_depth_diagnostic']['patched_sources_sha256'].items():
             check(new[SITE + '/' + name]['sha256'] == pin, 'DIAGNOSTIC_PATCHED_SOURCE_CHANGED')
+    if moe_wmma:
+        for name, pin in profile['moe_wmma']['patched_sources_sha256'].items():
+            check(new[SITE + '/' + name]['sha256'] == pin, 'WMMA_PATCHED_SOURCE_CHANGED')
     for name in profile['wrappers']:
         raw = (base / name).read_bytes()
         check((candidate / name).read_bytes() == raw.replace(str(base).encode(), str(candidate).encode()),
@@ -286,7 +342,9 @@ def correspondence(base, candidate, profile, admission_fix=False, checkpoint_gri
     libraries = [name for name in old if name.endswith('.so')]
     check(all(old[name] == new[name] for name in python if name not in expected),
           'OTHER_MODEL_KERNEL_PYTHON_CHANGED')
-    check(all(old[name] == new[name] for name in kernels + libraries), 'KERNEL_OR_ELF_CHANGED')
+    changed_kernels = {SITE + '/' + WMMA_SOURCES[0]} if moe_wmma else set()
+    check(all(old[name] == new[name] for name in kernels + libraries if name not in changed_kernels),
+          'KERNEL_OR_ELF_CHANGED')
     result = {'schema': 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1',
         'status': 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE',
         'baseline_runtime': str(base), 'candidate_runtime': str(candidate),
@@ -294,9 +352,9 @@ def correspondence(base, candidate, profile, admission_fix=False, checkpoint_gri
         'candidate_tree_sha256': digest(canonical(new)),
         'baseline_files': len(old), 'candidate_files': len(new),
         'changed_python_files': sorted(SITE + '/' + name for name in selected_sources),
-        'added_python_files': [SITE + '/' + name for name in added_sources(cache_depth_diagnostic)],
+        'added_python_files': [SITE + '/' + name for name in added_sources(cache_depth_diagnostic, moe_wmma)],
         'other_python_files_byte_identical': len(python) - len(selected_sources),
-        'kernel_source_files_byte_identical': len(kernels),
+        'kernel_source_files_byte_identical': len(kernels) - len(changed_kernels),
         'library_bytes_identical': {name: old[name]['sha256'] for name in libraries},
         'wrapper_rebase_only': {name: {'old_sha256': old[name]['sha256'],
             'new_sha256': new[name]['sha256'], **profile['wrappers'][name]} for name in profile['wrappers']},
@@ -321,6 +379,11 @@ def correspondence(base, candidate, profile, admission_fix=False, checkpoint_gri
         result['cache_depth_diagnostic'] = {'enabled': True, 'patch_sha256': selected['patch_sha256'],
             'baseline_sources_sha256': selected['baseline_sources_sha256'],
             'patched_sources_sha256': selected['patched_sources_sha256']}
+    if moe_wmma:
+        selected = profile['moe_wmma']
+        result['moe_wmma'] = {'enabled': True, 'patch_sha256': selected['patch_sha256'],
+            'baseline_sources_sha256': selected['baseline_sources_sha256'],
+            'patched_sources_sha256': selected['patched_sources_sha256']}
     return result
 
 
@@ -337,23 +400,26 @@ def main():
     parser.add_argument('--checkpoint-grid-patch', type=Path)
     parser.add_argument('--cache-depth-diagnostic', action='store_true')
     parser.add_argument('--cache-depth-patch', type=Path)
+    parser.add_argument('--moe-wmma', action='store_true')
+    parser.add_argument('--moe-wmma-patch', type=Path)
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
     profile = json.loads(args.profile.read_bytes())
     admission_inputs(profile, args.admission_fix, args.admission_patch)
     checkpoint_inputs(profile, args.checkpoint_grid_fix, args.checkpoint_grid_patch)
     diagnostic_inputs(profile, args.cache_depth_diagnostic, args.cache_depth_patch)
+    wmma_inputs(profile, args.moe_wmma, args.moe_wmma_patch)
     if args.mode == 'baseline':
-        rows = baseline(args.baseline, profile, args.admission_fix, args.checkpoint_grid_fix, args.cache_depth_diagnostic)
+        rows = baseline(args.baseline, profile, args.admission_fix, args.checkpoint_grid_fix, args.cache_depth_diagnostic, args.moe_wmma)
         result = {'status': 'PASS_BASELINE_BYTE_INVENTORY', 'files': len(rows),
                   'sha256': digest(canonical(rows))}
     else:
         check(args.candidate is not None, 'CANDIDATE_REQUIRED')
         result = construct(args.baseline, args.candidate, args.patch, profile, args.admission_fix, args.admission_patch,
                            args.checkpoint_grid_fix, args.checkpoint_grid_patch,
-                           args.cache_depth_diagnostic, args.cache_depth_patch) if args.mode == 'construct' \
+                           args.cache_depth_diagnostic, args.cache_depth_patch, args.moe_wmma, args.moe_wmma_patch) if args.mode == 'construct' \
             else correspondence(args.baseline, args.candidate, profile, args.admission_fix, args.checkpoint_grid_fix,
-                                args.cache_depth_diagnostic)
+                                args.cache_depth_diagnostic, args.moe_wmma)
     data = json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + '\n'
     if args.out:
         with args.out.open('x') as stream:

@@ -127,6 +127,21 @@ def cache_depth_binding(runtime, proof):
     return diagnostic
 
 
+def moe_wmma_binding(runtime, proof):
+    selected = proof.get('moe_wmma')
+    check(runtime.get('moe_wmma') == selected, 'MOE_WMMA_VARIANT_NOT_BOUND')
+    if selected is not None:
+        profile = read(REFERENCE / 'profile.json')
+        expected = {'enabled': True, **{name: profile['moe_wmma'][name] for name in
+            ('patch_sha256', 'baseline_sources_sha256', 'patched_sources_sha256')}}
+        check(selected == expected and selected['enabled'] is True
+              and proof.get('schema') == 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1'
+              and proof.get('status') == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+              and proof.get('candidate_runtime') == runtime['runtime']
+              and proof.get('baseline_runtime') == profile['baseline_runtime'], 'MOE_WMMA_VARIANT_NOT_BOUND')
+    return selected
+
+
 def sources():
     adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
     check(sha(REFERENCE / 'bridge-rebinding.py') ==
@@ -166,6 +181,7 @@ def sources():
         check(type(admission) is dict and admission.get('enabled') is True, 'ADMISSION_VARIANT_NOT_BOUND')
     checkpoint = checkpoint_binding(policy, proof)
     diagnostic = cache_depth_binding(policy, proof)
+    wmma = moe_wmma_binding(policy, proof)
     pins = dict(evidence['file_pins'])
     pins[launcher['launcher_source']['path']] = launcher['launcher_source']['sha256']
     if observer:
@@ -178,7 +194,7 @@ def sources():
         check(pins == exact, 'WRONG_OBSERVER_STAGE_PIN_UNION')
     else:
         check(len(pins) == 36 + int(admission is not None) + int(checkpoint is not None)
-              + 3 * int(diagnostic is not None), 'WRONG_STAGE_PIN_COUNT')
+              + 3 * int(diagnostic is not None) + 3 * int(wmma is not None), 'WRONG_STAGE_PIN_COUNT')
     return adapter, plan, stage, pins, runtime
 
 
@@ -191,9 +207,20 @@ def launch_environment(expected, runtime, stage=None):
     check(runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
     checkpoint_binding(runtime, proof)
     diagnostic = cache_depth_binding(runtime, proof)
+    wmma = moe_wmma_binding(runtime, proof)
     result = dict(expected)
     if diagnostic is not None:
         result['SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'] = '1'
+    if wmma is not None:
+        # Historical expected-env contains WMMA1. Do not inherit that opt-in:
+        # absent fresh selection means OFF even when0016 is installed.
+        marker = (stage or {}).get('moe_wmma', {'runtime_flag': '0'})
+        check(type(marker) is dict and set(marker) == {'runtime_flag'} and
+              type(marker['runtime_flag']) is str and marker['runtime_flag'] in ('0', '1'),
+              'MOE_WMMA_RUNTIME_FLAG')
+        result['SGLANG_GLM53_MOE_WMMA'] = marker['runtime_flag']
+    else:
+        check('moe_wmma' not in (stage or {}), 'MOE_WMMA_VARIANT_NOT_BOUND')
     if admission is None:
         return result, {}
     profile = read(REFERENCE / 'profile.json')
@@ -208,7 +235,8 @@ def launch_environment(expected, runtime, stage=None):
           and proof.get('baseline_runtime') == profile['baseline_runtime'], 'ADMISSION_VARIANT_NOT_BOUND')
     check(UNSUPPORTED_NSR2_ENV <= expected.keys(), 'UNSUPPORTED_ENV_SET_CHANGED')
     unsupported = UNSUPPORTED_NSR2_ENV - ({'SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'}
-                                        if diagnostic is not None else set())
+                                        if diagnostic is not None else set()) - \
+        ({'SGLANG_GLM53_MOE_WMMA'} if wmma is not None else set())
     removed = {name: result.pop(name) for name in sorted(unsupported)}
     return result, removed
 

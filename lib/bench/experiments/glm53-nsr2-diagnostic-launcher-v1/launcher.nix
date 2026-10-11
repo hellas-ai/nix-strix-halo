@@ -4,8 +4,6 @@
 # Root supplies the completed exact NSR2 overlay. No current SGLang package
 # default or newly selected ROCm/PM4 dependency enters this experiment.
 assert diagnosticRuntime != null;
-assert builtins.hashFile "sha256" ../../../../pkgs/sglang/glm53/serve.nix
-  == "ee79c52433e0ba5113e289228cd008f37e7354c1afb9247eaf19579a70bc871a";
 assert builtins.hashFile "sha256" ../../../../lib/bench/glm53-node.sh
   == "8ba67a4d98d1f2f29d98b4d7cab17ce7484bdc969e529e98966b086a628ecb94";
 let
@@ -42,6 +40,8 @@ let
     hostname = fixed "/nix/store/3nlhbp13v0hz8277463qrb5g08mbzhmm-hostname-hostname-debian-3.25";
   };
 in
+assert builtins.hashFile "sha256" ../../../../pkgs/sglang/glm53/serve.nix
+  == plan.reviewed_sources.builder.sha256;
 assert if observerEnabled then observerPlan != null && observerCPU != null
   && plan.kda_observer.enabled == true
   && builtins.hashFile "sha256" observerPlan == plan.kda_observer.plan.sha256

@@ -5,7 +5,8 @@ Use the [current prefill entrypoint](../glm53-prefill-measurement-parent-v1/READ
 for bound source, status, restoration and the root run command. The helper adds
 no runtime patch or new instrumentation package. `measure.py` defaults to a local source plan; its live modes
 refuse while the five root binding constants are null. `source-plan.json` pins
-36 actual source/evidence files. `cpu.json` records five focused CPU groups using
+38 actual source/evidence files, including the two baseline MoE dispatch sources
+for the optional matched WMMA control. `cpu.json` retains its original five focused CPU groups using
 the pinned scheduler, timer, request-time and streaming-usage bodies. The small
 fake metric examples are test inputs, never native measurement receipts.
 

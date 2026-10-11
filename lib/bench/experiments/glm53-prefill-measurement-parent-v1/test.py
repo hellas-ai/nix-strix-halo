@@ -255,6 +255,58 @@ Path(sys.argv[3]).write_text(json.dumps(v))
                     with self.assertRaisesRegex(ValueError,'INVALID_SEMANTIC_NONCE'):P.binding()
                 self.assertFalse((root/'runs').exists())
 
+    def test_optional_wmma_same_environment_copy_and_actual_scheduler_guard(self):
+        helper=load('prefill_wmma_parent_companion',P.MEASURE)
+        runtime='/nix/store/CPU-source-only-common-nsr2-0016';serve='/nix/store/CPU-source-only-rebased-serve'
+        base_environment=None
+        with patch.object(P,'RUNTIME',runtime),patch.object(P,'SERVE',serve), tempfile.TemporaryDirectory(prefix='tmp') as tmp:
+            for flag in (None,'0','1'):
+                with patch.object(P,'MOE_WMMA',flag):
+                    env=P.candidate_env('0')
+                    if flag is None:base_environment=env;self.assertNotIn('SGLANG_GLM53_MOE_WMMA',env)
+                    else:
+                        tuning={k:v for k,v in env.items() if k.startswith('SGLANG_GLM53_MOE_WMMA')}
+                        self.assertEqual(len(tuning),7);self.assertEqual(tuning.pop('SGLANG_GLM53_MOE_WMMA'),flag)
+                        self.assertEqual(tuning,dict(SGLANG_GLM53_MOE_WMMA_BLOCK_M='auto',SGLANG_GLM53_MOE_WMMA_BLOCK_N='0',
+                            SGLANG_GLM53_MOE_WMMA_WARPS='0',SGLANG_GLM53_MOE_WMMA_BLOCK_K='0',
+                            SGLANG_GLM53_MOE_WMMA_GROUP_M='8',SGLANG_GLM53_MOE_WMMA_STAGES='1'))
+                        self.assertEqual({k:v for k,v in env.items() if not k.startswith('SGLANG_GLM53_MOE_WMMA')},base_environment)
+                        argv=P.launch_argv(Path('/CPU-only'),env)
+                        self.assertIn('SGLANG_GLM53_MOE_WMMA='+flag,argv)
+                    copied=P.bind_helper(Path(tmp)/('helper-'+str(flag)+'.py'))
+                    self.assertEqual(copied.MOE_WMMA,flag)
+                    self.assertEqual('MOE_WMMA' in copied.plan()['bindings'],flag is not None)
+                    code=P.identity_code(Path(tmp)/'unexecuted.json',0)
+                    invocation=ast.parse(code).body[-1].value
+                    expected=ast.literal_eval(invocation.args[-1])
+                    self.assertEqual(expected,{k:v for k,v in env.items() if k in
+                        ('GLM_RUNTIME','SGLANG_ENABLE_METRICS_DEVICE_TIMER','SPT_NOENV') or k.startswith('SGLANG_GLM53_MOE_WMMA')})
+                    raw=b'\0'.join(k.encode()+b'='+v.encode() for k,v in expected.items())+b'\0PROMETHEUS_MULTIPROC_DIR='+tmp.encode()+b'\0'
+                    stat=Path(tmp).stat()
+                    fixed=NS(st_mode=stat.st_mode,st_uid=1000,st_dev=stat.st_dev,st_ino=stat.st_ino)
+                    with patch.object(Path,'stat',return_value=fixed):
+                        result=P.selected_environment(raw,expected)
+                        for k,v in expected.items():self.assertEqual(result[k]['value_sha256'],hashlib.sha256(v.encode()).hexdigest())
+                        if flag is not None:
+                            for k in ('SGLANG_GLM53_MOE_WMMA','SGLANG_GLM53_MOE_WMMA_BLOCK_K'):
+                                bad=raw.replace(k.encode()+b'='+expected[k].encode()+b'\0',k.encode()+b'=bad\0')
+                                with self.assertRaisesRegex(AssertionError,'FIXED_METRIC_ENVIRONMENT'):P.selected_environment(bad,expected)
+            for flag in (True,0,'true'):
+                with patch.object(P,'MOE_WMMA',flag):
+                    with self.assertRaisesRegex(AssertionError,'INVALID_MOE_WMMA_FLAG'):P.candidate_env('0')
+        # New option changes binding/identity preparation only. The actual
+        # controller including its entire finally remains the reviewed body.
+        previous=subprocess.check_output(['git','show','5ec77397fdfc95f1da718e5a6548c98126bebaa1:'+
+            'lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py'],cwd=HERE)
+        prior=next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name=='execute')
+        old_env=next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name=='candidate_env')
+        namespace={'RUNTIME':runtime,'SERVE':serve}
+        exec(compile(ast.Module([old_env],type_ignores=[]),'immutable-pre-WMMA-environment','exec'),namespace)
+        self.assertEqual(namespace['candidate_env']('0'),base_environment)
+        self.assertTrue(same(prior,function(HERE/'parent.py','execute')))
+        self.assertTrue(same(function(HERE/'parent.py','request_owned'),next(n for n in ast.parse(previous).body
+            if isinstance(n,ast.FunctionDef) and n.name=='request_owned')))
+
     def test_unbound_before_lock_or_owned_work(self):
         p=P.local_plan()
         self.assertTrue(p['binding_pending'])

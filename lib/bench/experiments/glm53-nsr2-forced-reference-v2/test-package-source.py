@@ -15,6 +15,8 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 HISTORICAL_AUDITOR = '88cc102753f027c9b09bf7067474f8105af0cdd0b4b0c30edf26f00fc56af90d'
 HISTORICAL_COMMIT = 'e8bdcf335cefd8dfc954ef0dce43ae989fbf48b8'
+PRE_WMMA_COMMIT = '5ec77397fdfc95f1da718e5a6548c98126bebaa1'
+PRE_WMMA_AUDITOR_SHA256 = '12761e747836d87acdb5f9ac4cae6151468c7d27ebe8a26f1f42d9ddf75c3f67'
 BASELINE_CANDIDATE = Path('/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20')
 
 def load(path, name):
@@ -26,8 +28,100 @@ def fails(fn):
     except (ValueError, KeyError): return
     raise AssertionError('NEGATIVE_ACCEPTED')
 
+def wmma_controls(out):
+    """Focused source construction/dispatch, without installed native imports."""
+    m = load(HERE / 'package-source.py', 'nsr2_wmma_policy_CPU')
+    real = json.loads((HERE / 'profile.json').read_bytes())
+    base = Path(real['baseline_runtime'])
+    wmma_patch = HERE.parents[3] / 'pkgs/sglang/glm53/patches/0016-glm53-moe-wmma-prefill.patch'
+    admission_patch = HERE.parents[3] / 'pkgs/sglang/glm53/patches/0053-glm53-chunked-owned-row-admission.patch'
+    forced_patch = HERE.parent / 'glm53-nsr2-forced-reference-v1/assets/0061.patch'
+    qualifier = load(HERE / 'test-installed.py', 'nsr2_wmma_actual_dispatch_CPU')
+    m.wmma_inputs(real, True, wmma_patch)
+    for value in (None, 0, 1, 'true'):
+        fails(lambda value=value: m.changed_sources(False, False, False, value))
+    fails(lambda: m.wmma_inputs(real, True, None))
+    fails(lambda: m.wmma_inputs(real, False, wmma_patch))
+    bindings = []
+    for enabled in (False, True):
+        expr = 'import ' + str(HERE / 'default.nix') + ''' {
+            python3 = "/CPU/python"; patch = "/CPU/patch";
+            runCommand = name: attrs: script: { inherit name script;
+                inherit (attrs.passthru) moeWmma newArithmeticOrRecompiledLibraries; };
+            moeWmma = ''' + str(enabled).lower() + '; }'
+        row = json.loads(subprocess.check_output(['nix-instantiate','--eval','--strict','--json','--expr',expr]))
+        assert row['moeWmma'] is enabled and row['newArithmeticOrRecompiledLibraries'] is enabled
+        assert ('--moe-wmma ' in row['script']) is enabled
+        assert row['name'] == 'sglang-rocm-gfx1151-nsr2-forced-reference' + ('-moe-wmma' if enabled else '') + '-0.5.20'
+        bindings.append({k: row[k] for k in ('name','moeWmma','newArithmeticOrRecompiledLibraries')})
+    historical = subprocess.check_output(['git', 'show', PRE_WMMA_COMMIT + ':' +
+        'lib/bench/experiments/glm53-nsr2-forced-reference-v2/package-source.py'], cwd=HERE)
+    assert m.digest(historical) == PRE_WMMA_AUDITOR_SHA256
+    with tempfile.TemporaryDirectory(prefix='nsr2-0016-source-CPU-') as tmp:
+        root = Path(tmp)
+        # Historical default candidate remains checked with the actual old
+        # policy, not a newly manufactured default baseline.
+        previous = root / 'previous-policy.py'
+        previous.write_bytes(historical)
+        old = load(previous, 'nsr2_pre_wmma_policy_CPU')
+        prior_default = old.correspondence(base, BASELINE_CANDIDATE, real)
+        assert m.correspondence(base, BASELINE_CANDIDATE, real) == prior_default
+        candidate = root / 'common-admission-wmma'
+        proof = m.construct(base, candidate, forced_patch, real, True, admission_patch,
+                            moe_wmma=True, wmma_patch=wmma_patch)
+        assert len(proof['changed_python_files']) == 6 and len(proof['added_python_files']) == 2
+        assert len(proof['removed_stale_hook_bytecode']) == 12
+        assert proof['kernel_source_files_byte_identical'] == prior_default['kernel_source_files_byte_identical'] - 1
+        assert proof['library_bytes_identical'] == prior_default['library_bytes_identical']
+        dispatch = qualifier.qualify_moe_wmma(candidate, real)
+        fails(lambda: m.correspondence(base, candidate, real, True))
+        for name in (*m.WMMA_SOURCES, m.WMMA_ADDED):
+            file = candidate / m.SITE / name; saved = file.read_bytes(); file.write_bytes(saved + b'\n')
+            fails(lambda: m.correspondence(base, candidate, real, True, moe_wmma=True)); file.write_bytes(saved)
+        stale = candidate / real['moe_wmma']['stale_bytecode'][0]; stale.write_bytes(b'stale')
+        fails(lambda: m.correspondence(base, candidate, real, True, moe_wmma=True)); stale.unlink()
+        bad = root / 'wrong.patch'; bad.write_bytes(wmma_patch.read_bytes() + b'\n')
+        fails(lambda: m.exact_wmma_patch(candidate, bad, real, reverse=True))
+        reversed_root = root / 'reverse'
+        for name in (*m.WMMA_SOURCES, m.WMMA_ADDED):
+            file = reversed_root / m.SITE / name; file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(candidate / m.SITE / name, file)
+        m.exact_wmma_patch(reversed_root, wmma_patch, real, reverse=True)
+        assert not (reversed_root / m.SITE / m.WMMA_ADDED).exists()
+        assert all((reversed_root / m.SITE / name).read_bytes() == (base / m.SITE / name).read_bytes()
+                   for name in m.WMMA_SOURCES)
+        # Existing launcher evidence consumes changed/added pins dynamically;
+        # this is a CPU fixture receipt, never a claim of an actual build.
+        save = candidate / 'share/nsr2-forced-reference'; save.mkdir(parents=True)
+        (save / 'correspondence.json').write_text(json.dumps(proof))
+        cpu = dict(schema='GLM53_NSR2_FORCED_REFERENCE_INSTALLED_CPU_V1',
+            status='PASS_INSTALLED_ACTUAL_METHOD_AND_EXACT_NSR2_SOURCE_CPU', runtime=str(candidate),baseline=str(base),
+            GPU_initialization_selection_sync_forbidden=True,
+            wrapper_module_origin=str(candidate/m.SITE/'sglang/__init__.py'),wrapper_cache_numerics_id=str(candidate),
+            moe_wmma=dispatch)
+        (save / 'installed-cpu.json').write_text(json.dumps(cpu))
+        launcher = load(HERE.parent/'glm53-nsr2-diagnostic-launcher-v1/launcher-source.py','wmma_launcher_union_CPU')
+        evidence = launcher.ordinary_runtime_evidence(candidate, {'production_baseline':str(base)})
+        for name in (*m.WMMA_SOURCES,m.WMMA_ADDED):
+            path = candidate/m.SITE/name
+            assert evidence['file_pins'][str(path)] == m.digest(path.read_bytes())
+    value = dict(schema='GLM53_NSR2_MOE_WMMA_PACKAGE_SOURCE_CPU_V1', status='PASS_SOURCE_CPU_ONLY',
+        default_correspondence_exactly_preserved=True, default_OFF_numerical_equivalence_assessed=False,
+        source_constructed_common_variant=proof, actual_source_dispatch_CPU=dispatch,
+        existing_launcher_dynamic_pin_union=True, Nix_expression_bindings=bindings,
+        historical_auditor_commit=PRE_WMMA_COMMIT, historical_auditor_sha256=m.digest(historical),
+        source_sha256={name:m.digest((HERE/name).read_bytes()) for name in
+            ('default.nix','package-source.py','profile.json','test-installed.py','test-package-source.py')},
+        package_build_native_GPU_network_lease_model_or_service_actions=False)
+    with out.open('x') as stream: json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+    print(json.dumps({'status':value['status'],'out':str(out)}))
+
+
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('--out', type=Path, required=True); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--moe-wmma-only',action='store_true'); a = p.parse_args()
+    if a.moe_wmma_only:
+        wmma_controls(a.out); return
     m = load(HERE / 'package-source.py', 'nsr2_overlay_policy_CPU')
     real = json.loads((HERE / 'profile.json').read_bytes())
     rows = m.baseline(Path(real['baseline_runtime']), real)
