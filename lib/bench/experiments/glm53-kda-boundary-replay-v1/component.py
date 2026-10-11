@@ -236,7 +236,7 @@ def conv_lane(torch,fn,update,inputs,trained,mode,deadline,check_memory):
         for i in range(253):
             check_budget(deadline,check_memory)
             out=update(raw[i:i+1].clone(),histories.transpose(-1,-2),weights,
-                       conv_state_indices=idx,activation='silu',validate_data=True)
+                       conv_state_indices=idx,intermediate_state_indices=idx,activation='silu',validate_data=True)
             outputs.append(out.clone().cpu())
         result=torch.cat(outputs,dim=0)
     history=histories[1:2].clone().cpu()

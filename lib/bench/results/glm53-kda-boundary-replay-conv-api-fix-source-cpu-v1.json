@@ -1,0 +1,82 @@
+{
+  "actual_CPU_test": {
+    "actual_chunk": "fe05e8",
+    "actual_exit": 0,
+    "command": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13 -B lib/bench/experiments/glm53-kda-boundary-replay-v1/test-api-fix.py",
+    "groups": 2,
+    "reported_seconds": 0.052
+  },
+  "adjacent_Generic_Extend_Python_frontends_checked": true,
+  "bounds": {
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "max_allocated_bytes_exclusive": 1073741824,
+    "max_reserved_bytes_exclusive": 1073741824,
+    "parent_seconds": 660,
+    "raw_snapshot_bytes_per_rank_max": 268435456
+  },
+  "corrected_actual_keywords_accepted": true,
+  "corrected_component": {
+    "path": "lib/bench/experiments/glm53-kda-boundary-replay-v1/component.py",
+    "sha256": "f3ff5a07dcf650a9d2a7766cbebc564bce784b9c7808bc2ac41ff44a8b949835"
+  },
+  "failed_root_actual_chunks": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-boundary-replay-root-chunks-v1.json",
+    "sha256": "479e84e611b06e5885068b1eb5dfeafc5b3f3de0c9ed389cb14a24f931212075"
+  },
+  "failed_root_actual_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-boundary-replay-root-terminal-v1.json",
+    "sha256": "43a211f308772afba2190615848328c516d2d1ca15857d9ab39f63c687a9236b"
+  },
+  "fixed_expected_counts": {
+    "CPU_FP64_sequences_per_rank": 6,
+    "actual_isolated_fusion_dispatches_per_rank": 12,
+    "conv_update_one_step_calls_per_rank": 2024,
+    "conv_whole_calls_per_rank": 8,
+    "cross_cohort_contrasts_per_rank": 10,
+    "extend_calls_per_rank": 12,
+    "generic_one_step_calls_per_rank": 3036,
+    "matched_conv_records_per_rank": 8,
+    "raw_snapshot_bytes_per_rank": 137822208,
+    "raw_snapshot_count_per_rank": 92,
+    "recurrent_records_per_rank": 12
+  },
+  "frozen_failed_v1_unchanged": true,
+  "intermediate_window_spec_tree_flags_remain_false": true,
+  "model_quality": "UNASSESSED",
+  "no_fleet_or_lease_or_service_actions": true,
+  "no_native_import_or_load": true,
+  "numerical_pass": false,
+  "omission_reproduced_with_validation_enabled": true,
+  "only_native_call_delta": "intermediate_state_indices=idx (same slot1 as conv_state_indices)",
+  "original_failed_component": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-boundary-replay-root-fixture-v1/component/component.py",
+    "sha256": "9d4b045a2313d7a7c84af294f2862bac01b0cd88f091be05c1168017c22573b8"
+  },
+  "restored_AST_after_removing_only_added_index_keyword": true,
+  "schema": "GLM53_KDA_BOUNDARY_REPLAY_CONV_API_FIX_SOURCE_CPU_V1",
+  "source_files": {
+    "lib/bench/experiments/glm53-kda-boundary-replay-v1/README.md": "f3ee432e60dca761c25b5912e59a6038179861ecce12986bac73459d064cd4c0",
+    "lib/bench/experiments/glm53-kda-boundary-replay-v1/component.py": "f3ff5a07dcf650a9d2a7766cbebc564bce784b9c7808bc2ac41ff44a8b949835",
+    "lib/bench/experiments/glm53-kda-boundary-replay-v1/plan.json": "bb232c96eb497203ebb92bee8b772d702011408b26ea320becc8c055a29bd5fe",
+    "lib/bench/experiments/glm53-kda-boundary-replay-v1/test-api-fix.py": "52ace97ed1b4ed8115c288270814c3d6567c0e599b5a709a7c0a86e5306ea59c"
+  },
+  "status": "SOURCE_CPU_PASS_NATIVE_UNQUALIFIED",
+  "test_scope": "Exact installed Python prelude/frontends; CPU tensor metadata and launch callbacks, no GPU arithmetic",
+  "unchanged_arithmetic_pins": {
+    "kernels/ops/attention/fla/chunk_delta_h.py": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+    "kernels/ops/attention/fla/chunk_intra.py": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+    "kernels/ops/attention/fla/chunk_o.py": "e567b8ea9e78e818ad6b86a8a2d5a002269abd1062150e478af1f1bdc5f60a8b",
+    "kernels/ops/attention/fla/cumsum.py": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45",
+    "kernels/ops/attention/fla/fused_sigmoid_gating_recurrent.py": "0cf7b4dbed432cec721c60b69629a4cb53d1600b865699f461da82618098b505",
+    "kernels/ops/attention/fla/index.py": "bb0b99067ba9f2f24d4c52fa75e6c008ce3837c519e20c18c0bad1e4a3c5db0e",
+    "kernels/ops/attention/fla/kda.py": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+    "kernels/ops/attention/fla/l2norm.py": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6",
+    "kernels/ops/attention/fla/op.py": "592dc573983a1a20a00e1cea3b2d5a2a43ec8881d6bb45ad7a1f1faebb1cb7d0",
+    "kernels/ops/attention/fla/utils.py": "a68e3e5994426250e58fec33033647a8d5bb9cd64865dca4cb9d16f33c0155f8",
+    "kernels/ops/mamba/causal_conv1d_triton.py": "31cb0e1e34b26ed0f77c28bd7505af8a1499a2e4c73efb039eb41a23f74f5c8c",
+    "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89"
+  },
+  "wrong_feature_stride_refused": true,
+  "wrong_index_shape_refused": true
+}

@@ -109,3 +109,20 @@ independent Q/K/V mutation and observer restoration, verify all real checkpoint
 slices and a wrong-slice negative, exercise the actual exclusive snapshot writer
 including failure, and test unbound/deadline/memory refusal plus the actual conv
 API keyword contract. No Torch/Triton/native code is imported or executed.
+
+The first owned replay (root session72414) failed at the installed conv-update
+validation prelude: `conv_state_indices` with `validate_data=True` also requires
+`intermediate_state_indices`, even when no intermediate window is requested.
+The source correction passes the same slot1 index as both arguments. It does
+not disable validation or supply any intermediate window, accepted-token or tree
+buffer. The installed kernel reads this extra index only under
+`SAVE_INTERMEDIATE`, which remains false for this call. Frozen failed-v1 bytes
+and receipts are unchanged; root must bind a fresh fixture for any later run.
+
+`python3 -B test-api-fix.py` runs two targeted CPU groups against the exact
+installed9ff arithmetic files. It reproduces the omission assertion, accepts
+the actual corrected caller arguments, rejects wrong index shape/history stride,
+and executes the full Python conv/Generic/Extend frontends with metadata and
+launch callbacks. These controls check argument/flag forwarding, not GPU
+arithmetic. All12 arithmetic pins, clones, canaries,92 raw records and
+600/630/660-second bounds are unchanged. No new native execution is qualified.
