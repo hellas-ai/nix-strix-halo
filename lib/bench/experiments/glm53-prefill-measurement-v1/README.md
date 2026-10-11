@@ -128,21 +128,8 @@ introduced; event/Prometheus overhead remains part of the instrumentation.
 
 ## Source and saved assessment
 
-The current parent reuses the completed OMP ownership/restoration helpers and
-forwards its same open EX descriptor only to the request child. Historical
-ixij/jf8 launch instructions and deadline calculations are superseded by the
-[current entrypoint](../glm53-prefill-measurement-parent-v1/README.md).
-The helper itself starts no service, opens no lease and stages no runtime.
-Tracked bindings stay null; the parent copies the helper with only constant
-bindings changed. Do not run a bare `--request` command or reopen a lock to
-work around inherited-descriptor refusal.
-
-Local source/CPU checks remain:
-
-```sh
-python3 -B lib/bench/experiments/glm53-prefill-measurement-v1/measure.py
-python3 -B lib/bench/experiments/glm53-prefill-measurement-v1/test.py
-```
+Use the [current parent guide](../glm53-prefill-measurement-parent-v1/README.md)
+for source checks, fresh bindings, ownership and restoration procedures.
 
 Once root supplies the completed run and closure, use its copied helper and
 saved maps for local assessment, with no HTTP or GPU work:
