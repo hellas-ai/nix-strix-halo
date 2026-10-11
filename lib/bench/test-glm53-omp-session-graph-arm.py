@@ -71,7 +71,9 @@ def execute_journal(path, lines, identity=None, limit=None):
 
 class OMPGraphSourceTests(unittest.TestCase):
     def test_exact_measurement_and_static_env(self):
-        old = ast.parse((arm.W / 'lib/bench/glm53-adaptive-session-arm.py').read_text())
+        retained = arm.G / 'codex/adaptive-session-arm-v1.py'
+        assert arm.sha(retained) == '401c0a2d7c255ccb71b3ce1ee5cad66e393e4f8a656097fa451d4813a96f2c16'
+        old = ast.parse(retained.read_text())
         new = ast.parse((HERE / 'glm53-omp-session-graph-arm.py').read_text())
         def method(tree, name):
             return next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
