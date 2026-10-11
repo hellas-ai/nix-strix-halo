@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""One NSR2 cold OMP prefill, existing metrics and reviewed restoration.
+"""One development-cluster experiment with existing metrics and owned cleanup.
 
 Default local plan only; root binds actual current-runtime scope before --run.
-Owned/EX/removal/restoration come from the completed OMP parent.
+Each experiment sets up its services and leaves them as-is afterward.
 """
 import argparse
 import ast
@@ -26,9 +26,9 @@ HERE = Path(__file__).resolve().parent
 BENCH = Path('/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench')
 ASSETS = BENCH / 'experiments/glm53-prefill-measurement-v1'
 MEASURE = ASSETS / 'measure.py'
-MEASURE_SHA = 'cf624bcbb83d510b9529b9da5366f90806acd7844bc97c727aa91ca433baef0b'
+MEASURE_SHA = '7799f49990ca9785bb86a67187adea9b326691b81f617849e5b88fa971c23141'
 SOURCE_PLAN = ASSETS / 'source-plan.json'
-SOURCE_PLAN_SHA = '31a3f4057427d45214cb976a939cb1b27a11f0081b57016aade109ea7260ed56'
+SOURCE_PLAN_SHA = 'b87112d34fb4498283b02ecbbb31c602ba123e9e231085679ec76f30f8d3e3c6'
 COMPONENT_GUARDIAN = BENCH / 'experiments/glm53-kda-boundary-replay-owned-v1/remote-guardian.py'
 COMPONENT_GUARDIAN_SHA = '3c9776a1553cbebac7d4fbed15ecfc17401e3967afd918f4664b9990fb9730f9'
 W = G / 'codex/omp-static-graph-fixture-v2'
@@ -477,7 +477,7 @@ def local_plan():
         return dict(status='LOCAL_PLAN_ONLY',source_sha256=sha(Path(__file__)),source_plan=source_plan(),
             binding_pending=any(v is None for v in (RUNTIME,SERVE,STAGE,STAGE_SHA)),label=LABEL,
             whole_outer_seconds=4200,primary_bounds_seconds=dict(stop_four=120,stage=60,helper=1240,
-                guardian_total=1270,owned_remote_launch=1300,remote_cleanup=30,fetch=60,removal=360,restoration=600),
+                guardian_total=1270,owned_remote_launch=1300,remote_cleanup=30,fetch=60),
             synthetic_component_checks_only=True,lease_child_http_gpu_or_service_work=False)
     ordinary = ordinary_plan()
     if ordinary is not None:
@@ -486,8 +486,8 @@ def local_plan():
             root_bindings=dict(runtime=RUNTIME, serve=SERVE, scope_attestation=STAGE, scope_sha256=STAGE_SHA),
             binding_pending=any(v is None for v in (RUNTIME, SERVE, STAGE, STAGE_SHA)), label=LABEL,
             ordinary_plan=ordinary, ordinary_plan_sha256=COLLECTION_PLAN_SHA,
-            whole_outer_seconds=4200, primary_bounds_seconds=dict(startup=720, collection_each=300,
-                removal=360, restoration=600), candidate_identity_sets=2, metric_snapshot_sets=0,
+            whole_outer_seconds=4200, primary_bounds_seconds=dict(startup=720, collection_each=300),
+            candidate_identity_sets=2, metric_snapshot_sets=0,
             original_ordinary_token_seal_only=True, lease_child_http_gpu_or_service_work=False)
     value=source_plan()
     if REAL_OMP:
@@ -497,7 +497,7 @@ def local_plan():
             binding_pending=any(v is None for v in (RUNTIME,SERVE,STAGE,STAGE_SHA)),label=LABEL,
             helper_sha256=MEASURE_SHA,source_plan_sha256=SOURCE_PLAN_SHA,source_plan=value,
             metric_snapshot_sets=3,candidate_identity_sets=2,whole_outer_seconds=4200,
-            primary_bounds_seconds=dict(startup=720,request=900,removal=360,restoration=600),
+            primary_bounds_seconds=dict(startup=720,request=value['optional_real_omp']['parent_request_seconds']),
             real_omp_task=True,task_oracle_only=True,performance_qualification=False,
             lease_child_http_gpu_or_service_work=False)
     if NATIVE_FIRST_OUTPUT:
@@ -507,7 +507,7 @@ def local_plan():
             binding_pending=any(v is None for v in (RUNTIME,SERVE,STAGE,STAGE_SHA)),label=LABEL,
             helper_sha256=MEASURE_SHA,source_plan_sha256=SOURCE_PLAN_SHA,source_plan=value,
             metric_snapshot_sets=3,candidate_identity_sets=2,whole_outer_seconds=4200,
-            primary_bounds_seconds=dict(startup=720,request=900,removal=360,restoration=600),
+            primary_bounds_seconds=dict(startup=720,request=900),
             native_first_output_diagnostic=True,timing_qualification=False,
             lease_child_http_gpu_or_service_work=False)
     return dict(status='LOCAL_PLAN_ONLY',source_sha256=sha(Path(__file__)),
@@ -516,7 +516,7 @@ def local_plan():
         helper_sha256=MEASURE_SHA,source_plan_sha256=SOURCE_PLAN_SHA,
         original_parent_sha256='0f8e5ebaf6c7a2ca33287a909f744fc764fc5bd8487e6fea6b172218a6e2398c',
         metric_snapshot_sets=3,candidate_identity_sets=2,whole_outer_seconds=4200,
-        primary_bounds_seconds=dict(startup=720,request=900,removal=360,restoration=600),
+        primary_bounds_seconds=dict(startup=720,request=900),
         source_plan=value,lease_child_http_gpu_or_service_work=False)
 
 
@@ -579,7 +579,7 @@ def real_omp_request_scope(checks, out):
         oracle_current_case_count=11,historical_Pi_28_plus_8_equivalence=False,
         request_report=dict(path=str(out/'cold.json'),schema='GLM53_REAL_OMP_TASK_RESULT_V1'),
         completion_report=dict(path=str(out/'prefill-metrics.json'),schema='GLM53_REAL_OMP_COMPLETION_V1'),
-        task_completion_is_independent_of_final_restoration_result=True,
+        task_completion_is_independent_of_owned_cleanup_result=True,
         supervisor_status='COMPLETE_CURRENT_NSR2_PREFILL is the unchanged legacy wrapper lifecycle label, not cold-prefill or task-quality proof; inspect parent/request/completion reports.',
         single_cold_prefill_assessed=False,native_cold114990_assessed=False,
         ordinary_distribution_quality_assessed=False,performance_qualified=False,
@@ -587,7 +587,7 @@ def real_omp_request_scope(checks, out):
 
 
 def component_sequence(run,base,helper,src,out,before):
-    """One existing guardian owns all four checks; cleanup precedes restoration."""
+    """One existing guardian owns all four checks; its processes are cleaned up."""
     for host in HOSTS:
         code=inspect.getsource(helper.component_stopped)+'\nimport subprocess,json\n'+\
             "subprocess.run(['systemctl','stop','glm53-serve'],check=True,timeout=25)\n"+\
@@ -669,18 +669,28 @@ def execute(args):
 
     def snapshot(label):
         rows = {}
+        # The preceding development experiment may leave this unit stopped or
+        # configured differently. Record that state without requiring a baseline.
+        code = '''
+import hashlib,json,subprocess
+from pathlib import Path
+pid=int(subprocess.check_output(['systemctl','show','glm53-serve.service','-p','MainPID','--value'],text=True).strip())
+assert pid>=0
+def birth():return int(Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[1].split()[19]) if pid else 0
+born=birth()
+dropins=[{'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in
+         sorted(Path('/run/systemd/system/glm53-serve.service.d').glob('*')) if p.is_file()]
+boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+assert birth()==born
+print(json.dumps({'pid':pid,'birth':born,'boot':boot,'dropins':dropins}))
+'''
         for host in HOSTS:
-            command = shlex.join(['sudo', '-n', PYTHON, '-B', '-c', support.SNAPSHOT])
+            command = shlex.join(['sudo', '-n', PYTHON, '-B', '-c', code])
             values = run([*SSH, host, command], label + '-' + host + '.jsonl', 12, 'snapshot')
             assert len(values) == 1
             rows[host] = values[0]
         base.atom(out / (label + '.json'), rows)
         return rows
-
-    def chat42(timeout=25):
-        support.chat42(out / 'production-chat.json', timeout=timeout)
-        choice = json.loads((out / 'production-chat.json').read_text())['choices'][0]
-        assert choice['message'].get('content') == '42' and choice['finish_reason'] == 'stop'
 
     def candidate_snapshot(label):
         rows={}
@@ -707,11 +717,10 @@ def execute(args):
         base.atom(out/(label+'.json'),rows)
         return rows
 
-    changed = False
     before = None
     failures = []
-    checks = dict(session_completed=False, metric_scope_complete=False, same_four_boots_and_dropins=False,
-                  restored_exact42_stop=False, restored_strict_idle=False, owned_cleanup_zero=False)
+    checks = dict(session_completed=False, metric_scope_complete=False, same_four_boots=False,
+                  owned_cleanup_zero=False)
 
     if COLLECTION_PLAN is not None:
         checks.pop('metric_scope_complete'); checks['ordinary_seal_complete'] = False
@@ -722,10 +731,7 @@ def execute(args):
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGINT, interrupted)
     try:
-        support.idle(out / 'idle-before.json')
         before = snapshot('before')
-        assert all(row['dropins']==[] for row in before.values()), 'DECLARATIVE_BASELINE_NO_DROPINS'
-        changed = True
         if COMPONENT_CHECKS:
             component_sequence(run,base,helper,src,out,before)
             checks['session_completed']=checks['metric_scope_complete']=True
@@ -733,8 +739,6 @@ def execute(args):
             run(launch_argv(src, expected), 'launch.jsonl', 720)
             support.wait_idle(out / 'idle-candidate.json')
             candidate_before=candidate_snapshot('candidate-before')
-            assert all((candidate_before[h]['main_pid'],candidate_before[h]['main_birth'])!=(before[h]['pid'],before[h]['birth'])
-                       for h in HOSTS), 'FRESH_CANDIDATE_GENERATION'
             if COLLECTION_PLAN is not None:
                 for kind in ('scores', 'full'):
                     argv = [PYTHON, '-B', str(out/'parent-arm.py'), '--collect-ordinary', kind,
@@ -750,7 +754,9 @@ def execute(args):
                 checks['ordinary_seal_complete'] = True
             else:
                 metric_before=metrics('metrics-before')
-                request_owned(base, measurement_argv(src, out), out/'request.jsonl', 900, ownership, lock_receipt)
+                request_seconds=helper.plan()['optional_real_omp']['parent_request_seconds'] if REAL_OMP else 900
+                assert type(request_seconds) is int and request_seconds>0, 'TYPED_REQUEST_DEADLINE'
+                request_owned(base, measurement_argv(src, out), out/'request.jsonl', request_seconds, ownership, lock_receipt)
                 checks['session_completed'] = True
                 support.wait_idle(out / 'idle-after-session.json')
                 metric_after=metrics('metrics-after')
@@ -774,36 +780,12 @@ def execute(args):
     finally:
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
         signal.signal(signal.SIGINT, signal.SIG_IGN)
-        if changed:
-            try:
-                run(['env', 'GLM_UNIT=glm53-serve', 'bash', str(src / 'glm_arm.sh'), '--remove'], 'restore.jsonl', 360)
-            except BaseException as exc:
-                failures.append(dict(phase='remove', error_type=type(exc).__name__))
-            deadline = time.monotonic() + 600
-            while time.monotonic() < deadline:
-                try:
-                    chat42(min(25, max(.001, deadline - time.monotonic())))
-                    checks['restored_exact42_stop'] = True
-                    break
-                except Exception:
-                    time.sleep(min(2, max(0, deadline - time.monotonic())))
-        else:
-            try:
-                chat42()
-                checks['restored_exact42_stop'] = True
-            except BaseException as exc:
-                failures.append(dict(phase='chat42', error_type=type(exc).__name__))
         try:
             after = snapshot('after')
-            assert before is not None and all(before[h]['boot'] == after[h]['boot'] and before[h]['dropins'] == after[h]['dropins'] for h in HOSTS)
-            checks['same_four_boots_and_dropins'] = True
+            assert before is not None and all(before[h]['boot'] == after[h]['boot'] for h in HOSTS)
+            checks['same_four_boots'] = True
         except BaseException as exc:
             failures.append(dict(phase='final-snapshot', error_type=type(exc).__name__))
-        try:
-            support.wait_idle(out / 'idle-after-restored-chat.json')
-            checks['restored_strict_idle'] = True
-        except BaseException as exc:
-            failures.append(dict(phase='final-idle', error_type=type(exc).__name__))
         owners = {p.name.removesuffix('.owner.json') for p in out.glob('*.owner.json')}
         cleanups = {p.name.removesuffix('.cleanup.json') for p in out.glob('*.cleanup.json')}
         receipts = [json.loads(p.read_text()) for p in out.glob('*.cleanup.json')]
@@ -815,7 +797,7 @@ def execute(args):
                                      ('original ordinary NSR2 token-seal collection only' if COLLECTION_PLAN is not None else
                                       'cold initial OMP prompt; host and per-rank event diagnostic only'))),
                   numerical_equivalence='UNASSESSED', model_quality='UNASSESSED', retained_PM4_backend='UNATTESTED', fleet_exclusive=False,
-                  production_PIDs_may_change_due_to_arm_restart=True, caller_lock_required_until_return=True,
+                  services_left_as_is=True, service_PIDs_may_change_during_setup=True, caller_lock_required_until_return=True,
                   **({'request_scope':real_omp_request_scope(checks,out)} if REAL_OMP else {})))
     return result
 

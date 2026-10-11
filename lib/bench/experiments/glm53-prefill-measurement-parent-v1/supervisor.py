@@ -137,16 +137,19 @@ def run(h):
                    and inherited['separate_shared_open_blocked'] is True and inherited['same_open_description_exclusive'] is True, 'INHERITED_EX_LEASE_REQUIRED')
             result = h.read(lane / 'parent-result.json')
             h.need(code == result['exit'] == 0 and result['adaptive'] == adaptive and result['failures'] == []
-                   and all(v is True for v in result['checks'].values()), 'LANE_COMPLETION_AND_RESTORATION_REQUIRED')
-            # Independently read the actual final health saved by the parent.
-            final_idle=h.read(lane/'idle-after-restored-chat.json')
-            keys=('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens','num_used_tokens',
-                  'num_total_tokens','num_active_tokens','num_prealloc_ready_tokens')
-            h.need(isinstance(final_idle.get('loads'),list) and final_idle['loads'] and
-                   all(type(row.get(key)) is int and row[key]==0 for row in final_idle['loads'] for key in keys),
-                   'OUTER_SEVEN_COUNTER_HEALTH')
-            choice=h.read(lane/'production-chat.json')['choices'][0]
-            h.need(choice['message'].get('content')=='42' and choice['finish_reason']=='stop','OUTER_EXACT42_STOP')
+                   and all(v is True for v in result['checks'].values()), 'LANE_COMPLETION_AND_OWNED_CLEANUP_REQUIRED')
+            expected_checks={'session_completed','same_four_boots','owned_cleanup_zero',
+                             'ordinary_seal_complete' if parent().COLLECTION_PLAN is not None else 'metric_scope_complete'}
+            h.need(set(result['checks'])==expected_checks,'EXACT_EXPERIMENT_COMPLETION_CHECKS')
+            # A serving experiment must settle before its final counter snapshot.
+            # Components deliberately stop serving and qualify their own cleanup.
+            if not parent().COMPONENT_CHECKS:
+                final_idle=h.read(lane/'idle-after-session.json')
+                keys=('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens','num_used_tokens',
+                      'num_total_tokens','num_active_tokens','num_prealloc_ready_tokens')
+                h.need(isinstance(final_idle.get('loads'),list) and final_idle['loads'] and
+                       all(type(row.get(key)) is int and row[key]==0 for row in final_idle['loads'] for key in keys),
+                       'OUTER_SEVEN_COUNTER_SESSION_IDLE')
             if parent().COMPONENT_CHECKS:
                 measurement=dict(component_checks_sha256=h.sha(lane/'component-checks.json'))
                 component=h.read(lane/'component-checks.json')
@@ -154,9 +157,6 @@ def run(h):
                        and component['remote_cleanup']['status']=='PASS'
                        and component['remote_cleanup']['remaining_owned_descendants']==[],'OUTER_COMPONENT_NUMERICS_AND_REMOTE_ZERO')
             elif parent().COLLECTION_PLAN is not None:
-                h.need(set(result['checks']) == {'session_completed','ordinary_seal_complete',
-                    'same_four_boots_and_dropins','restored_exact42_stop','restored_strict_idle','owned_cleanup_zero'},
-                    'ORDINARY_COLLECTION_COMPLETION_REQUIRED')
                 measurement = parent().ordinary_completion(lane)
             else:
                 measurement = dict(request_sha256=h.sha(lane/'cold.json'),

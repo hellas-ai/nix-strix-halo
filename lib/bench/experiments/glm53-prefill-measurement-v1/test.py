@@ -600,40 +600,208 @@ class RealOmpControls(unittest.TestCase):
             def on_message_update(self,fn):return self.listen('update',fn)
             def on_message_end(self,fn):return self.listen('message',fn)
             def on_unknown_notification(self,fn):return self.listen('unknown',fn)
+            def on_ui_request(self,fn):return self.listen('ui',fn)
             def install_headless_ui(self):pass
             def request_raw(self,name,**kw):assert (name,kw)==('set_subagent_subscription',{'level':'events'})
-            def get_available_models(self):return [NS(provider='glm53-local',id='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1')]
-            def get_state(self):return NS(model=NS(provider='glm53-local',id='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1'),is_settled=self.case!='unsettled',is_streaming=False,is_compacting=False,has_pending_async_work=False,queued_message_count=0)
+            def model(self,scope):
+                value=NS(provider='glm53-local',id='glm-5.3-flash',api='openai-completions',
+                    base_url='http://192.168.23.25:31041/v1',context_window=131072,max_tokens=4096)
+                if self.case=='available_context_bool' and scope=='available':value.context_window=True
+                if self.case=='available_max_float' and scope=='available':value.max_tokens=4096.
+                if self.case=='state_context_float' and scope=='state':value.context_window=131072.
+                if self.case=='state_max_1024' and scope=='state':value.max_tokens=1024
+                return value
+            def get_available_models(self):return [self.model('available')]
+            def get_state(self):return NS(model=self.model('state'),is_settled=self.case!='unsettled',is_streaming=False,is_compacting=False,has_pending_async_work=False,queued_message_count=0)
             def wait_for_idle(self,timeout):assert timeout>0
             def wait_for_settled(self,timeout):assert timeout>0
             def get_session_stats(self):return NS(tokens=NS(input=40,output=5,cache_read=10,cache_write=0,total=55))
             def prompt(self,prompt):
                 self.n+=1;i=str(self.n)
-                for name in ('read','edit','task'):
+                for name in (() if self.case=='length_no_tools' else ('read','edit','task')):
                     key=i+name;self.listeners['start'](NS(tool_call_id=key,tool_name=name,args={'private':'NOT_RETAINED'}))
                     self.listeners['end'](NS(tool_call_id=key,tool_name=name,result={'private':'NOT_RETAINED'},is_error=self.case=='tool_error'))
-                if ((self.n==1 and self.case not in ('no_task','late_task')) or
+                if ((self.n==1 and self.case not in ('no_task','late_task','length_no_tools')) or
                     (self.n==2 and self.case=='late_task')):
                     self.listeners['unknown'](NS(payload={'type':'subagent_lifecycle','payload':{'id':'child','status':'started','description':'NOT_RETAINED'}},parse_error=None))
                     self.listeners['unknown'](NS(payload={'type':'subagent_progress','payload':{'progress':{'id':'child','resolvedModel':'glm53-local/glm-5.3-flash:low','resolvedModelIdentity':'glm53-local/glm-5.3-flash','resolvedThinkingLevel':'low','resolvedModelIsFallback':False,'recentOutput':['NOT_RETAINED']}}},parse_error=None))
                     self.listeners['unknown'](NS(payload={'type':'subagent_lifecycle','payload':{'id':'child','status':'completed'}},parse_error=None))
                 self.listeners['update'](NS(assistant_message_event={'type':'text_delta','delta':'NOT_RETAINED'}))
-                self.listeners['message'](NS(message={'role':'assistant','provider':'glm53-local','model':'glm-5.3-flash','usage':{'input':20,'output':1,'cacheRead':0,'cacheWrite':0,'totalTokens':21},'stopReason':'stop','content':'NOT_RETAINED'}))
+                usage={'input':20,'output':1,'cacheRead':0,'cacheWrite':0,'totalTokens':21}
+                if self.case=='boundary_uncached':usage.update(input=126848,totalTokens=126849)
+                if self.case=='boundary_cached':usage.update(cacheRead=126772,cacheWrite=56,totalTokens=126849)
+                if self.case=='cached_overflow':usage.update(cacheRead=126773,cacheWrite=56,totalTokens=126850)
+                if self.case=='output_overflow':usage.update(output=4097,totalTokens=4117)
+                if self.case=='length_no_tools':usage.update(input=119206,output=1024,totalTokens=120230)
+                full=usage['input']+usage['cacheRead']+usage['cacheWrite']
+                if self.case=='wrong_budget_count':full+=1
+                reserved=((full+63)//64)*64+4096+64
+                row=dict(schema='GLM53_REAL_OMP_REQUEST_BUDGET_V1',status='VALIDATED_PRE_DISPATCH',
+                    agent_kind='main',exact_input_tokens=full,input_ids_sha256='a'*64,
+                    original_fitted_cap=1024,applied_cap=4096,page_reserved_tokens=reserved,
+                    headroom_tokens=131072-reserved,tokenizer_max_model_len=262144,context_limit=131072)
+                if self.case=='budget_refused':
+                    row=dict(schema='GLM53_REAL_OMP_REQUEST_BUDGET_V1',status='REFUSED',agent_kind='main',
+                        reason='REAL_OMP_BUDGET_TOKENIZE',original_fitted_cap=1024)
+                if self.case!='missing_budget' and self.case not in ('cached_overflow','output_overflow'):
+                    self.listeners['ui'](NS(method='notify',message='GLM53_REAL_OMP_BUDGET '+json.dumps(row)))
+                self.listeners['message'](NS(message={'role':'assistant','provider':'glm53-local','model':'glm-5.3-flash','usage':usage,'stopReason':'length' if self.case=='length_no_tools' else 'stop','content':'NOT_RETAINED'}))
                 self.listeners['result'](NS(id=i,agent_invoked=True,status='error' if self.case=='prompt_error' else 'completed',error=None))
                 return i
-        profile=dict(maximum_session_seconds=840,max_tool_calls=96,turns=3,provider='glm53-local',model='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1',max_output_tokens=1024,context_limit=131072)
-        for case in ('ok','unsettled','no_task','late_task','tool_error','prompt_error'):
+        profile=dict(maximum_session_seconds=1500,max_tool_calls=96,turns=3,provider='glm53-local',model='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1',max_output_tokens=4096,context_limit=131072)
+        successes=('ok','boundary_uncached','boundary_cached')
+        limit_errors={'available_context_bool':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
+                      'available_max_float':'REAL_OMP_AVAILABLE_MODEL_LIMITS',
+                      'state_context_float':'REAL_OMP_MODEL_LIMIT_READBACK',
+                      'state_max_1024':'REAL_OMP_MODEL_LIMIT_READBACK',
+                      'cached_overflow':'REAL_OMP_OBSERVED_CONTEXT_BOUND',
+                      'output_overflow':'REAL_OMP_OBSERVED_OUTPUT_BOUND',
+                      'length_no_tools':'REAL_OMP_FIRST_TURN_TASK_REQUIRED',
+                      'missing_budget':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
+                      'wrong_budget_count':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
+                      'budget_refused':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN'}
+        for case in (*successes,'unsettled','no_task','late_task','tool_error','prompt_error',*limit_errors):
             client=FakeClient(case);result=M.omp_session(client,profile,['CPU_PRIVATE']*3)
-            self.assertEqual(result['completed'],case=='ok');self.assertEqual(client.listeners,{})
+            self.assertEqual(result['completed'],case in successes);self.assertEqual(client.listeners,{})
             self.assertNotIn('NOT_RETAINED',json.dumps(result));self.assertNotIn('CPU_PRIVATE',json.dumps(result))
-            if case=='ok':
+            if case in successes:
                 self.assertEqual(result['usage']['total'],55) # Includes task once: never add child diagnostics.
                 self.assertFalse(result['task_usage_added_again']);self.assertEqual(len(result['turns']),3)
                 self.assertGreater(result['turns'][0]['tool_counts']['task'],0)
                 self.assertTrue(result['turns'][0]['task_completed_at_first_yield'])
-            if case in ('late_task','no_task'):
+            if case in ('late_task','no_task','length_no_tools'):
                 self.assertEqual(client.n,1);self.assertEqual(result['turns'],[])
+            if case in limit_errors:
+                self.assertEqual(result['error']['message_sha256'],hashlib.sha256(limit_errors[case].encode()).hexdigest())
+                if case.startswith(('available_','state_')):self.assertEqual(client.n,0)
+            if case.startswith('boundary_'):
+                self.assertTrue(all(m['observed_full_input_tokens']==126848 and
+                    m['page_reserved_tokens']==131008 and m['headroom_tokens']==64 for m in result['main_messages']))
+            if case=='length_no_tools':
+                self.assertEqual(result['main_messages'][0]['page_reserved_tokens'],123392)
+                self.assertEqual(result['main_messages'][0]['headroom_tokens'],7680)
+            self.assertEqual(result['configured_output_budget'],4096)
+            self.assertEqual(result['context_guard_scope'],
+                             'TOKENIZE_PRE_DISPATCH_AND_MAIN_USAGE_JOIN; FREE_POOL_AND_CHILD_COMPLETENESS_UNATTESTED')
+        for key,value in (('max_output_tokens',1024),('max_output_tokens',4096.),
+                          ('max_output_tokens',True),('context_limit',131072.)):
+            client=FakeClient('ok');result=M.omp_session(client,dict(profile,**{key:value}),['CPU_PRIVATE']*3)
+            self.assertFalse(result['completed']);self.assertEqual(client.n,0);self.assertEqual(client.listeners,{})
+            self.assertEqual(result['error']['message_sha256'],hashlib.sha256(b'REAL_OMP_SESSION_LIMITS').hexdigest())
 
+
+    def test_real_output_budget_profile_and_actual_private_configuration(self):
+        profile=json.loads((HERE/'source-plan.json').read_bytes())['optional_real_omp']
+        self.assertEqual(profile['max_output_tokens'],4096)
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);(root/'agent').mkdir()
+            env,receipt=M.omp_configuration(profile,root)
+            models=json.loads((root/'agent/models.yml').read_bytes())
+            model=models['providers'][profile['provider']]['models'][0]
+            self.assertEqual((model['contextWindow'],model['maxTokens']),(131072,4096))
+            self.assertEqual(model['compat']['maxTokensField'],'max_tokens')
+            config=json.loads((root/'agent/config.yml').read_bytes())
+            self.assertEqual((config['task.maxConcurrency'],config['task.maxRecursionDepth'],
+                              config['task.maxRuntimeMs']),(1,1,180000))
+            self.assertEqual((config['temperature'],config['topP']),(1.,.95))
+            self.assertFalse(config['retry.enabled']);self.assertFalse(config['compaction.enabled'])
+            self.assertTrue(receipt['closed_environment'])
+            self.assertEqual((root/'agent/request-budget.mjs').read_text(),M.REAL_OMP_BUDGET_HOOK)
+            self.assertEqual(receipt['budget_hook_sha256'],profile['request_budget_hook']['sha256'])
+            self.assertEqual(env['PI_CODING_AGENT_DIR'],str(root/'agent'))
+            mutations=(('max_output_tokens',1024),('max_output_tokens',4096.),
+                       ('max_output_tokens',True),('max_output_tokens','4096'),
+                       ('context_limit',131072.),('context_limit',True),('context_limit','131072'))
+            for index,(key,value) in enumerate(mutations):
+                bad=dict(profile,**{key:value});target=root/str(index);(target/'agent').mkdir(parents=True)
+                with self.assertRaisesRegex(ValueError,'REAL_OMP_CONFIGURED_LIMITS'):
+                    M.omp_configuration(bad,target)
+                self.assertEqual(list((target/'agent').iterdir()),[])
+                with patch.object(M,'REAL_OMP',True),patch.object(M,'NATIVE_FIRST_OUTPUT',False), \
+                     patch.object(M,'sha',side_effect=AssertionError('NO_SOURCE_WORK')):
+                    with self.assertRaisesRegex(ValueError,'REAL_OMP_CLUSTER_SCOPE'):
+                        M.real_omp_plan(bad,source_scope='node_metrics')
+            bad=copy.deepcopy(profile);bad['request_budget_hook']['sha256']='0'*64
+            target=root/'wrong-hook';(target/'agent').mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError,'REAL_OMP_BUDGET_HOOK_PIN'):
+                M.omp_configuration(bad,target)
+            self.assertEqual(list((target/'agent').iterdir()),[])
+
+    def test_actual_trusted_budget_hook_fake_fetch_and_fail_closed(self):
+        import subprocess,shutil
+        node=shutil.which('node');self.assertIsNotNone(node,'EXPLICIT_NODE_CPU_INTERPRETER_REQUIRED')
+        javascript=r"""
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const hook=(await import(pathToFileURL(process.argv[1]))).default;
+const payload={model:'glm-5.3-flash',messages:[{role:'user',content:'CPU_PRIVATE'}],
+  tools:[{type:'function',function:{name:'read'}}],tool_choice:'auto',reasoning_effort:'low',
+  temperature:1,top_p:.95,max_tokens:1024,stream:true,n:1};
+const model={provider:'glm53-local',id:'glm-5.3-flash',api:'openai-completions',
+  baseUrl:'http://192.168.23.25:31041/v1',contextWindow:131072,maxTokens:4096};
+let tested=0;
+for(const name of ['ok','metadata_minus1','at_boundary','over_boundary','bad_count','bad_token',
+                  'bad_metadata','http400','transport_error','oversize','kwargs_null','media',
+                  'session','session_id','nested_reasoning','competing_cap','n2','wrong_model','invalid_fitted','not_low']){
+  let callback,aborted=false,calls=0;const notifications=[];
+  hook({on:(event,fn)=>{assert.equal(event,'before_provider_request');callback=fn;}});
+  const p=structuredClone(payload),m=structuredClone(model);
+  if(name==='kwargs_null')p.chat_template_kwargs={reasoning_effort:null};
+  if(name==='media')p.messages[0].content=[{type:'image_url',image_url:{url:'CPU_PRIVATE'}}];
+  if(name==='session')p.session_params={id:'CPU_PRIVATE'};
+  if(name==='session_id')p.session_id='CPU_PRIVATE';
+  if(name==='nested_reasoning')p.reasoning={effort:'high'};
+  if(name==='competing_cap')p.max_completion_tokens=1024;
+  if(name==='n2')p.n=2;
+  if(name==='wrong_model')m.baseUrl='http://CPU_FORBIDDEN';
+  if(name==='invalid_fitted')p.max_tokens='CPU_PRIVATE';
+  if(name==='not_low')p.reasoning_effort='high';
+  const original=JSON.stringify(p);
+  globalThis.fetch=async(url,options)=>{
+    calls++;assert.equal(url,'http://192.168.23.25:31041/v1/tokenize');
+    assert.equal(options.method,'POST');assert.equal(options.redirect,'error');
+    assert.ok(options.signal instanceof AbortSignal);
+    const expected=structuredClone(p);expected.max_tokens=4096;expected.stream=false;
+    assert.deepEqual(JSON.parse(options.body),expected);
+    if(name==='transport_error')throw new Error('CPU_PRIVATE');
+    if(name==='http400')return new Response('CPU_PRIVATE',{status:400});
+    if(name==='oversize')return new Response('x'.repeat(2097153));
+    const count=name==='at_boundary'?126848:name==='over_boundary'?126849:119206;
+    const value={tokens:Array(count).fill(3),count,max_model_len:name==='metadata_minus1'?-1:262144};
+    if(name==='bad_count')value.count++;
+    if(name==='bad_token')value.tokens[0]=154880;
+    if(name==='bad_metadata')value.max_model_len='CPU_PRIVATE';
+    return new Response(JSON.stringify(value));
+  };
+  const ctx={model:m,agent:{kind:'main'},abort:()=>{aborted=true;},
+    ui:{notify:message=>{assert.ok(message.startsWith('GLM53_REAL_OMP_BUDGET '));
+      assert.ok(!message.includes('CPU_PRIVATE'));notifications.push(JSON.parse(message.slice(22)));}}};
+  const success=['ok','metadata_minus1','at_boundary'].includes(name);
+  let replacement;
+  try{replacement=await callback({payload:p},ctx);assert.ok(success);}
+  catch(error){assert.ok(!success);assert.ok(aborted);assert.ok(!String(error).includes('CPU_PRIVATE'));}
+  assert.equal(JSON.stringify(p),original);
+  if(success){
+    assert.ok(!aborted);const expected=structuredClone(p);expected.max_tokens=4096;
+    assert.deepEqual(replacement,expected);assert.equal(replacement.stream,true);
+    assert.equal(notifications[0].status,'VALIDATED_PRE_DISPATCH');
+    assert.equal(notifications[0].applied_cap,4096);assert.equal(notifications[0].original_fitted_cap,1024);
+    assert.ok(notifications[0].page_reserved_tokens<131072);
+    assert.match(notifications[0].input_ids_sha256,/^[0-9a-f]{64}$/);
+  }else assert.equal(notifications[0].status,'REFUSED');
+  if(['kwargs_null','media','session','session_id','nested_reasoning','competing_cap','n2','wrong_model','invalid_fitted','not_low'].includes(name))
+    assert.equal(calls,0);
+  tested++;
+}
+console.log(JSON.stringify({status:'PASS_ACTUAL_HOOK_FAKE_TRANSPORT_ONLY',cases:tested}));
+"""
+        with tempfile.TemporaryDirectory() as temporary:
+            source=Path(temporary)/'request-budget.mjs';source.write_text(M.REAL_OMP_BUDGET_HOOK)
+            with patch.object(M.urllib.request,'urlopen',side_effect=AssertionError('NO_PYTHON_HTTP')):
+                result=subprocess.run([node,'--input-type=module','-e',javascript,str(source)],
+                    stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=False)
+            self.assertEqual(result.returncode,0,result.stderr.decode())
+            self.assertEqual(json.loads(result.stdout),dict(status='PASS_ACTUAL_HOOK_FAKE_TRANSPORT_ONLY',cases=20))
 
     def test_static_chunk_real_omp_is_not_a_single_cold_counter_ceiling(self):
         before={};after={};repeat={}

@@ -2,9 +2,17 @@
 
 ## Current stack — 2026-10-11
 
-The restored production baseline is the pinned NSR2 SGLang 0.5.20 runtime
-with the y217 launcher and official FP8 checkpoint. The
-[saved production readback](../lib/bench/results/glm53-restored-production-config-readback-actual-v1.json)
+This is a development cluster. Experiments run sequentially, set up what they
+need, clean up owned processes and leave the cluster as-is. The active work is
+one complete original-runtime coding task, then one MoE WMMA-only comparison.
+The existing runner's old-runtime restore and restored42 requirements have
+been removed. Further mHC, static4096, adaptive, speculation, KDA and fabric
+experiments are on hold. Physical roofline measurement is not a prerequisite
+for a useful measured task improvement.
+
+The last saved baseline configuration uses pinned NSR2 SGLang 0.5.20,
+the y217 launcher and official FP8 checkpoint. The
+[saved configuration readback](../lib/bench/results/glm53-restored-production-config-readback-actual-v1.json)
 records TP4/DP1, 131072 context and token pool, memory fraction .75, page64,
 1024-token prefill chunks, four request capacity, FCFS, overlap enabled,
 prefill/decode interval0, eager prefill, and full decode graphs at batches1/2/4.
@@ -13,9 +21,20 @@ speculation disabled, and EPLB disabled. This metadata does not qualify model
 numerics or identify every executing kernel.
 
 Latest measured candidate cold prefill is **491.99 tok/s**; the historical
-reference is **505.67 tok/s**, and plain NSR2 production measured **293.47 tok/s**.
+reference is **505.67 tok/s**, and plain NSR2 measured **293.47 tok/s**.
 The candidate's native first-output numerical check failed. These rates have
 separate configuration and numerical scopes, detailed below.
+
+The fresh original-runtime self-repeat also fails its saved reference. Its
+entire154880-logprob vector equals the old WMMA-OFF vector; the saved original
+equals old WMMA-ON. This establishes two observed output classes, with the
+cause unresolved, and prevents attributing that reference difference to WMMA.
+The [repeat record](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-original-repeat-root-tools-v1.json)
+preserves both the fixed-limit failure and saved-only equality check.
+
+The next integration must consolidate retained changes in the source-declarative
+[package recipe](../pkgs/sglang/glm53/default.nix). Its broad experimental patch
+set and the candidate store-path overlays are not the intended final stack.
 
 Keep the declarative fabric policy: PFC priority3, DSCP26 mapped to priority3,
 and global RX/TX pause disabled. The
@@ -30,15 +49,14 @@ policy/lifecycle checks passed; healthy cycles make no writes and unrelated
 DSCP entries remain intact. This source change has not been activated and does
 not establish packet marking or a throughput gain.
 
-There are three current investigation entrypoints. Each guide owns its
-current procedure, status and acceptance gates; older frozen sources and saved
-receipts retain their historical scope.
+The prefill guide owns the active task workflow. The other guides retain
+historical results; their investigation lanes are on hold.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Matched MoE/mHC prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | mHC pooled OFF 432.40→ON 491.99 tok/s (+13.8%); all four arms closed; numerical controls retain their separate failures |
-| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay and full saved analysis closed; 304 snapshots and all numerical rank results equal wheel; model numerical FAIL retained |
-| NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Current-envelope WMMA OFF and ON complete with real C4 coverage and numerical FAIL; both independently restored and closed; cause unassigned |
+| Original OMP task, then MoE-only comparison | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Complete three turns, child and11-case oracle; current task repair uses4096 output reserve and1500/1560s limits |
+| KDA cache-boundary difference — on hold | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Historical provider replay and saved numerical losses retained |
+| Forced-reference controls — on hold | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Historical C4 differences retained; native original self-repeat now also differs |
 
 The [plain NSR2 baseline cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
 measured 114990 uncached input tokens in 391.826 seconds to first productive
@@ -107,8 +125,8 @@ full multi-turn OMP or timing. Neither candidate is qualified for promotion.
 
 The existing prefill parent now also supports a real three-turn OMP coding task
 requiring one completed subagent and an independent public before/after oracle.
-[Source and CPU checks](../lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
-pass all 57 maintained prefill controls; the CPU baseline oracle executed 11
+[Historical source and CPU checks](../lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
+passed 57 controls; the CPU baseline oracle executed 11
 cases and detected the known starting bug. The first live NSR2/y217 attempt failed in preflight before
 task client/model/oracle execution, then restored production and closed owned/EX
 cleanup. Node metrics now retain runtime checks while controller plans validate
@@ -120,6 +138,12 @@ validated rows, followed by production restoration and owned/EX closure.
 Trained-model quality, full-task performance and end-to-end improvement remain
 pending. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns the workload contract and qualification limits.
+
+The [current root tools receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-sequential-development-maintained-root-tools-v1.json)
+records 62 passing controls: 31 helper, 28 parent and three unchanged guardian
+checks. REAL uses 4096 output tokens, session1500/request1560 seconds, child180
+and outer4200; ordinary/native requests remain 900 seconds. This source workflow
+sets up each experiment, checks its owned cleanup and leaves services as-is.
 
 The second original-runtime OMP attempt reached its first response, then hit
 the configured1024 output-token limit without any tool or subagent call. No
@@ -155,14 +179,14 @@ admission variants remove the fixed unsupported launch flags and record their
 former values. The completed logger-OFF control removed 22; logger-ON retains
 the source-proven diagnostic flag and removes 21. Fabric QoS remains enabled.
 
-Keep one current operational procedure per lane. Extend the existing build
+Keep the prefill guide as the current operational procedure. Extend the existing build
 and run entrypoints, store bulky evidence outside Git, and retire superseded
 working paths after checking their dependents. Each candidate must leave a
 reviewable source change, completed checks and a clear qualification result.
 
 Adaptive prefill failed its numerical gate. BN1 lost performance; BN2 gains
 were shape-dependent and did not establish an OMP improvement. These results
-do not qualify a production promotion. New defaults require matching numerical
+do not qualify numerical compatibility or full OMP improvement. Retained changes require matching numerical
 controls and a repeatable end-to-end OMP gain on all four ranks. Component
 timings and useful-byte estimates alone do not establish the hardware roofline.
 

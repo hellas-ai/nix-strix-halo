@@ -1,5 +1,39 @@
 # Current NSR2 prefill measurement
 
+The cluster is for development. Run experiments sequentially: each sets up
+what it needs, cleans up its owned processes, and leaves the cluster as-is.
+The maintained parent and outer leave services as-is; they require neither
+an old-runtime restore nor a restored `42` response or drop-in equality.
+Within-run runtime/rank identities, counter deltas, cancellation and request
+cleanup still determine whether a measurement is valid.
+
+The immediate deliverable is one complete original-runtime three-turn OMP
+coding task with its child and passing independent 11-case oracle. The REAL
+mode now reserves 4096 output tokens per provider request using the supported
+SDK hook and final-wire SGLang tokenization, with a 1500-second session and
+1560-second request allowance. Child180 and outer4200 remain hard limits;
+ordinary/native requests retain 900 seconds and the prefill chunk remains1024.
+The larger output allowance is distinct from a 4096-token prefill chunk.
+Compare MoE WMMA alone only after the baseline task completes. mHC, static4096,
+adaptive scheduling, speculation, KDA replays and fabric tuning are on hold.
+The integration deliverable is a small source-declarative Nix package/launcher
+change containing retained improvements, rather than another store-path overlay.
+
+The [current root tools receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-sequential-development-maintained-root-tools-v1.json)
+records 62 passing CPU controls: 31 helper, 28 parent and three unchanged guardian
+checks (SHA256 `78a0f6c1a518b3872d43362ec29af7991dfe9929013202c6951a464d5340837e`).
+
+The latest original-runtime self-repeat does not reproduce the saved original
+at the unchanged .002/.0005 limits. Across all154880 output logprobs, original
+equals old WMMA-ON exactly, while original-repeat equals old WMMA-OFF exactly.
+These two observed classes do not identify a cause or isolate a WMMA regression.
+The [repeat comparison](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-original-repeat-saved-comparison-v1.json)
+and [root evidence](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-original-repeat-root-tools-v1.json)
+retain the fixed failure and saved-only equality check. Numerical differences
+remain visible during diagnostic task comparisons; promotion needs meaningful
+quality evidence. Historical procedures and receipts below keep their original
+scope, including their former restoration checks.
+
 The completed ordinary NSR2 baseline observation is **293.47 uncached input tokens/s by
 TTFT**, with 114990 input tokens, zero cache hits and 391.825842s to first productive
 output. Host-window throughput is 294.490864–294.491219 tok/s; per-rank accumulated
@@ -18,13 +52,10 @@ owned/EX cleanup. The earlier common-package MoE ON result below was 437.437946 
 Historical runtime/configuration differences remain unisolated, and these
 timing results do not qualify numerical compatibility or full OMP performance.
 
-This is the single operational guide for this measurement. The six CPU groups
-remain source/lock/request controls, separate from the actual completed result.
-Root's successful v3 invocation is retained for provenance, not repeated:
-
-```sh
-/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3 -B /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-current-nsr2-source-v3/supervisor.py --run
-```
+This is the single operational guide. The original six CPU groups retain their
+historical source/lock/request scope, separate from the completed measurement.
+The completed v3 invocation is retained in its source-binding receipt; its
+occupied output namespace is historical evidence.
 
 The v3 outputs are now closed evidence. Both run and outer dry-plan guards
 refuse reuse of their occupied namespaces. For source-only preparation use
@@ -33,7 +64,7 @@ sources stay default-unbound. Any future root run requires fresh parent/outer
 copies, the same fresh label in both, reviewed runtime/stage bindings and the
 new parent hash bound into its outer. Root first executes that fresh outer
 without `--run`, then adds `--run` only after its local plan qualifies. The
-existing control/restore functions are reused; no new framework is required.
+existing setup, measurement and owned-process functions are reused.
 
 | Ordinary NSR2 baseline binding | Observed v3 value |
 |---|---|
@@ -49,7 +80,7 @@ It does not establish loaded-module or numerical equivalence. The diagnostic
 ajv2 runtime is not selected. Exact bindings, source correspondence and local
 dry pins are in [the v3 receipt](../../results/glm53-current-nsr2-prefill-source-binding-v3.json).
 
-The serving envelope remains plain TP4/PP1/DP1, context/pool 131072, memory .75,
+The completed v3 serving envelope was plain TP4/PP1/DP1, context/pool 131072, memory .75,
 page 64, chunk 1024, cadence 0, four request capacity, overlap enabled, eager prefill
 and full decode graphs [1,2,4]. The request uses the frozen initial OMP messages,
 tools and `code115k.txt`, ordinary T1/top-p .95/low reasoning, with output
@@ -58,18 +89,18 @@ Metrics/all-schedulers/cache-report flags and the existing device timer enable
 observation. `SPT_NOENV=1` protects the external environment needed by the
 identity guard; it changes process-title handling, not model arithmetic.
 
-The outer holds EX through ownership closure and restoration. The original
-parent runner remains unchanged for every command except the request. V3 derives
+The frozen v3 outer held EX through ownership closure and restoration. Its
+parent runner was unchanged for every command except the request. V3 derived
 that pinned runner with only optional inherited descriptors and `pass_fds`
 augmentation, forwarding the same open EX description to the request helper.
 The helper keeps its original strong attestation. No lock is reopened or guard
 weakened. Independent before/after identities and private local Prometheus
-storage delimit each rank's counters. Restoration removes the experiment's99
-and starts the original Nix unit: no50 repair or old launcher installation.
+storage delimited each rank's counters. Historical restoration removed the experiment's99
+and started the original Nix unit: no50 repair or old launcher installation.
 Exact untrimmed42/stop, seven zero loads, original boots/drop-ins and actual owned
-cleanup remain required. The bound is4200 seconds, with3574 seconds of declared
+cleanup were required. The bound was4200 seconds, with3574 seconds of declared
 command/cleanup/idle allowance and626 seconds for setup; the outer is the final
-wall bound. Historical decode-journal collection is omitted.
+wall bound. The maintained workflow above does not repeat that restoration.
 
 The unchanged helper assessment of completed v3 `cold.json` and its three
 metric maps matches the native saved report exactly. Actual uncached tokens/TTFT,
@@ -81,7 +112,7 @@ These measurements qualify neither model numerics nor a physical roofline.
 The exact metric/export/cache predicates live in the
 [measurement contract](../glm53-prefill-measurement-v1/README.md).
 
-## Minimum matched cold-prefill control
+## Matched cold-prefill control — on hold
 
 Reuse this parent/outer for fresh sequential OFF/ON/ON/OFF lanes. Keep the current
 131072/.75/chunk1024/cadence0 C1 envelope, eager prefill, full decode [1,2,4],
@@ -125,8 +156,8 @@ Page-rounded prompt plus output reserve 116032 leaves 15040 tokens in the pool.
 Use fresh candidate processes/private counters, the same startup/graph capture
 policy and no extra model warmup request. Measure first cold C1 with a unique
 salt, no global flush and zero cache/tier hits. Retain all four stable exporter
-brackets, 113 eager EXTEND batches/rank, independent identities and normal
-restoration/Owned/EX closure. First-use JIT/weight-cache work remains in its
+brackets, 113 eager EXTEND batches/rank, independent identities and
+Owned/EX closure. First-use JIT/weight-cache work remains in its
 observed window; compiler-cache equality is unassessed. Timer/metrics/all-scheduler/
 cache-report flags and `SPT_NOENV=1` stay identical. Report TTFT, host-window and
 all four accumulated event rates separately; no rank summation or critical-path
@@ -193,8 +224,8 @@ observe replay. Such records establish successful host submission only.
 
 Use fixed OFF/ON/ON/OFF order in four separate existing
 single-lane outers; keep `adaptive=0` and retain both OFF drift and every loss.
-Derivatives retain the same control/restore functions, 4200-second
-lane bound and original y217 restoration. Root alone binds and runs fresh lanes.
+Fresh derivatives retain the setup/measurement/Owned functions and4200-second
+lane bound, and leave services as-is. Root alone binds and runs them.
 
 ## Original ordinary reference collection
 
@@ -240,7 +271,7 @@ exact integer-zero counters; persistent busy, float zero and boolean false fail.
 Sample-ledger transport errors become type/hash/length records before persistence.
 Four focused CPU controls plus two privacy/failure controls passed, with an
 independent AST review. Generation requests, 300-second owned children,
-150-second HTTP and 4200-second outer bounds, and restoration stay unchanged.
+150-second HTTP and4200-second outer bounds stayed unchanged in that historical correction.
 This source correction does not qualify a reference seal or model numerics.
 
 Root prints the plan with `parent.py --ordinary-seal-plan-template`, freezes
@@ -251,7 +282,7 @@ must pass before `--run`. The paired `--ordinary-seal-plan` and
 Keep the pinned current-envelope view unchanged through collection and closure;
 archive its exact bytes with original path/hash provenance for later imports.
 Completion records `ordinary-scores.json`, `ordinary-full.json` and
-`ordinary-token-seal.json`, with original restoration and cleanup gates.
+`ordinary-token-seal.json`; the current outer requires collection and owned cleanup.
 It reports collection only; cold timing/metric files are not produced.
 
 The [NSR2 bridge guide](../glm53-nsr2-forced-reference-v2/README.md) owns the
@@ -286,8 +317,8 @@ Output-only `-1` avoids prompt-wide vocabulary output. The helper retains the
 selected-ID/top3 alignment. The existing `prefill-metrics.json` filename carries
 an explicit native diagnostic completion schema, zero-cache/four-rank/113-chunk
 checks and `timing_qualification=false`; it contains no throughput rate.
-The unchanged outer closes source/identity/ownership, unconditional restoration,
-exact42/stop, seven integer-zero loads and EX. Its generic historical completion
+The current outer closes source/identity/ownership, the final seven integer-zero
+session loads and EX, then leaves services as-is. Its generic historical completion
 label must be interpreted with the saved diagnostic report.
 
 The [completed three-arm receipt](../../results/glm53-nsr2-native-cold-first-three-arm-actual-v1.json)
@@ -373,11 +404,11 @@ and post/fallback checks. Each command has a 300-second bound; any failure stops
 the sequence. Complete rows and all late PASS markers are required, and overall
 completion also requires the guardian's cleanup PASS with zero descendants.
 
-The existing removal, exact42/stop, seven integer-zero idle counters and
-four-host restoration remain final checks on success or failure. This mode is
+The current final checks require unchanged four-host boots and owned cleanup;
+serving stays stopped after this component mode. This mode is
 OFF by default and exclusive with native, real OMP and ordinary-seal requests.
 The [source receipt](../../results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
-consolidates all 57 CPU controls and the successful local component dry run.
+consolidated the historical 57 CPU controls and successful local component dry run.
 The first GPU script exited0/PASS, but the parser rejected its fixed-width
 `x 1.0` timing field and stopped the sequence before the other three commands.
 Production restoration, owned cleanup and original EX closure passed. The
@@ -399,7 +430,7 @@ fresh source-bound copy. The default remains the ordinary cold request. This
 mode reuses installed OMP18.4.6 and its Python SDK inside the same owned request
 subtree; it does not add another serving controller. The
 [source and CPU receipt](../../results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
-records all 57 controls passing and the actual independent baseline oracle run that
+records the historical 57 controls and actual independent baseline oracle run that
 detects the known starting bug across 11 executed cases, with no skips.
 
 The workload contains three fixed prompts over the long code context. The first
@@ -413,16 +444,18 @@ main client's provider/API/base URL readback. Session usage already includes
 task results and must not be added twice.
 
 Client configuration and environment are isolated, with one local model and
-fallback disabled. The existing request bound is 900 seconds; the internal
-session bound is 840 seconds. Completion means the current coding oracle passed;
+fallback disabled. REAL reserves4096 output tokens per provider request using
+the source-pinned final-wire tokenization hook; it does not select chunk4096.
+The request bound is1560 seconds, session1500, child180 and outer4200.
+Ordinary/native requests remain 900 seconds. Completion means the current coding oracle passed;
 it does not qualify the original sampling distribution or hardware roofline.
 The single-cold-prefill assessor is not applied to these multi-turn counters.
 The first live NSR2/y217 attempt failed in preflight because a node metric query
 validated controller-only OMP SDK sources. No task client, model request or live
 oracle executed; production restored and owned/EX cleanup closed. The fixed
 node query retains runtime, source, context and rank checks while local plans
-and real requests validate all client sources. All 57 maintained prefill CPU
-controls pass. The second original-runtime attempt reached the client, but its
+and real requests validate all client sources. The current 62-control result
+is linked above. The second original-runtime attempt reached the client, but its
 first response ended with `length` after1024 output tokens and made zero tool
 or child calls. The exact `REAL_OMP_FIRST_TURN_TASK_REQUIRED` guard failed. No
 files changed; all 11 public cases ran before and after with the same one
@@ -438,7 +471,7 @@ gain remain pending.
 | `G/codex/prefill-current-nsr2-source-v1` | Obsolete launch: environment guard failed before a cold request. Preserve frozen source, original result and restoration receipt. |
 | `G/codex/prefill-current-nsr2-source-v2` | Obsolete launch: request child lacked inherited EX, before HTTP. Preserve its source/result; root owns restoration and terminal evidence. |
 | `G/codex/prefill-current-nsr2-source-v3` and run `codex-prefill-current-nsr2-v3` | Completed current measurement and restoration. Read-only evidence; output namespaces must not be reused. |
-| `G/codex/omp-static-graph-fixture-v2/parent-arm.py` and its historical outer | Completed old ixij/jf8, larger-pool/cadence 4 evidence. Do not run unchanged against current production. |
+| `G/codex/omp-static-graph-fixture-v2/parent-arm.py` and its historical outer | Completed old ixij/jf8, larger-pool/cadence4 evidence. Do not use it as the current experiment entrypoint. |
 | `G/codex/adaptive-session-supervisor-v1.py` | Historical OFF/ON workload evidence. ON restoration and later numerical qualification failed; no adaptive promotion. |
 | Helper `measure.py --request` | Internal request primitive requiring the inherited descriptor. Use the reviewed parent, not a bare command or a new lock. |
 | Saved rate doc/JSON, CPU receipts, source-plan and frozen G bundles | Retained evidence, not current operational entrypoints. No deletion or rewritten historical status. |
@@ -446,6 +479,6 @@ gain remain pending.
 The [saved rate note](../../../../docs/glm53-prefill-rate-saved-2026-10-11.md)
 reports older prompt/TTFT observations (static505.67 and experimental
 adaptive589.32 input tokens/s), with their configuration and qualification
-limits. Neither is a fresh current-production GPU-only prefill measurement.
+limits. Neither is a fresh GPU-only prefill measurement.
 Focused local checks remain `python3 -B test.py` from this directory; `cpu.json`,
 `cpu-v2.json` and `cpu-v3.json` retain their separate historical scopes.

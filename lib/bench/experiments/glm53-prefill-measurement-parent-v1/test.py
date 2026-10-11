@@ -35,6 +35,7 @@ P.MEASURE=P.ASSETS/'measure.py';P.SOURCE_PLAN=P.ASSETS/'source-plan.json'
 S=load('prefill_supervisor_tested',HERE/'supervisor.py')
 ORIGINAL_PARENT=G/'codex/omp-static-graph-fixture-v2/parent-arm.py'
 ORIGINAL_OUTER=G/'codex/omp-static-graph-supervisor-v2.py'
+DEVELOPMENT_BASE_COMMIT='3904ce92e69395e082fd0e569f06a2d78bf60e32'
 
 
 # Only exact static-chunk deltas specialize to the pinned prior default AST.
@@ -125,7 +126,7 @@ SOURCE_SCOPE_FUNCTION_AST = {
     'bound': '13253c6fd2c4ba47fbf06ea4066c4a4c7923b0f7ddceabb1c0d0975c3dd043f4',
     'query': '59a5089ca0f7939fae629d9a4c9bba2723938d0132860646981d57ed0b352130',
 }
-OUTER_COMPONENT_BRANCH_AST = '682c3bf1022f8de0163ec670ccb63235251dbf1c4f998d46985f7c794126b2d1'
+OUTER_COMPONENT_BRANCH_AST = '960c4966d7f3aa3c454ab3901914e0d37af6712b19e445306f33a88e174773bd'
 
 
 def project_source_scope(node):
@@ -282,7 +283,143 @@ def historical_ordinary_fixture():
     return fixture
 
 
+def development_tail(out, *, fault=None, component=False, real=False):
+    """Execute the actual post-setup parent body with local service/Owned stubs."""
+    node=copy.deepcopy(function(HERE/'parent.py','execute'))
+    start=next(i for i,n in enumerate(node.body) if isinstance(n,ast.Assign)
+               and any(isinstance(t,ast.Name) and t.id=='before' for t in n.targets))
+    node.body=node.body[start:]
+    src=out/'src';src.mkdir();events=[];handlers={}
+    def atom(path,value):path.write_text(json.dumps(value))
+    def owned(name):
+        atom(out/(name+'.owner.json'),{'CPU_stub':True})
+        atom(out/(name+'.cleanup.json'),dict(status='PASS' if fault!='owned' else 'FAIL',
+             remaining_owned_descendants=[] if fault!='owned' else [{'pid':123,'birth':456}]))
+    def run(argv,name,timeout,mode=None):
+        assert '--remove' not in argv
+        events.append((name,timeout));owned(name)
+        if fault=='launch':raise RuntimeError('CPU launch failure')
+    def snapshot(label):
+        events.append((label,None));owned(label)
+        return {h:dict(pid=0 if label=='before' else 123,birth=0 if label=='before' else 456,
+                       boot=('different' if fault=='boot' and label=='after' else 'CPU-boot'),
+                       dropins=[dict(path='preceding.conf' if label=='before' else 'current.conf',sha256='0'*64)])
+                for h in P.HOSTS}
+    def candidate(label):
+        events.append((label,None))
+        return {h:dict(rank=i,main_pid=123,main_birth=456,
+                       runtime='wrong' if fault=='identity' and label=='candidate-after' else 'CPU-selected')
+                for i,h in enumerate(P.HOSTS)}
+    def idle(path):
+        events.append((path.name,None))
+        atom(path,dict(loads=[{k:0 for k in ('num_running_reqs','num_waiting_reqs','num_waiting_uncached_tokens',
+             'num_used_tokens','num_total_tokens','num_active_tokens','num_prealloc_ready_tokens')}]))
+    def request(base,argv,log,seconds,ownership,receipt):
+        events.append(('request',seconds));owned('request')
+        if fault=='cancel':handlers[P.signal.SIGTERM](P.signal.SIGTERM,None)
+        if fault=='request':raise RuntimeError('CPU request failure')
+        atom(out/'cold.json',{'CPU_stub':True})
+    def components(*_):
+        events.append(('component-stopped',None));owned('component')
+        atom(out/'component-checks.json',dict(status='COMPLETE_SYNTHETIC_MHC_NUMERICS_AND_REMOTE_CLEANUP',
+             remote_cleanup=dict(status='PASS',remaining_owned_descendants=[])))
+    ns=dict(P.__dict__,out=out,src=src,base=NS(atom=atom),ownership=NS(),lock_receipt={'CPU_stub':True},
+       expected={'CPU_stub':True},snapshot=snapshot,candidate_snapshot=candidate,run=run,
+       metrics=lambda label:dict(label=label),support=NS(wait_idle=idle),request_owned=request,
+       helper=NS(plan=lambda:{'optional_real_omp':{'parent_request_seconds':1560}},
+                 assess=lambda *_:{'CPU_stub':True},real_omp_completion=lambda *_:{'CPU_stub':True}),
+       measurement_argv=lambda *_:['CPU-request'],launch_argv=lambda *_:['CPU-launch'],component_sequence=components,
+       COMPONENT_CHECKS=component,REAL_OMP=real,NATIVE_FIRST_OUTPUT=False,COLLECTION_PLAN=None,
+       signal=NS(SIGTERM=P.signal.SIGTERM,SIGINT=P.signal.SIGINT,SIG_IGN=P.signal.SIG_IGN,
+                 signal=lambda signum,handler:handlers.__setitem__(signum,handler)))
+    exec(compile(ast.Module([node],type_ignores=[]),'actual-development-parent-tail','exec'),ns)
+    with patch.object(P,'REAL_OMP',real):code=ns['execute'](NS(adaptive='0'))
+    return code,json.loads((out/'parent-result.json').read_bytes()),events
+
+
 class Controls(unittest.TestCase):
+    def test_development_success_failure_cancel_and_owned_zero(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            for fault in (None,'request','cancel','owned','identity','boot','launch'):
+                out=Path(temporary)/str(fault);out.mkdir()
+                code,result,events=development_tail(out,fault=fault)
+                self.assertEqual(code,0 if fault is None else 1,fault)
+                self.assertIs(result['services_left_as_is'],True)
+                self.assertEqual(set(result['checks']),{'session_completed','metric_scope_complete','same_four_boots','owned_cleanup_zero'})
+                self.assertIn(('after',None),events)
+                self.assertFalse(any('restore' in name or '42' in name for name,_ in events))
+                self.assertNotIn(('idle-before.json',None),events)
+                if fault in ('request','cancel','launch'):
+                    self.assertIs(result['checks']['owned_cleanup_zero'],True)
+                    self.assertEqual(result['failures'][0],{'phase':'candidate','error_type':'RuntimeError'})
+                if fault=='owned':self.assertIs(result['checks']['owned_cleanup_zero'],False)
+            out=Path(temporary)/'real';out.mkdir()
+            code,result,events=development_tail(out,real=True)
+            self.assertEqual(code,0);self.assertIn(('request',1560),events)
+            out=Path(temporary)/'component';out.mkdir()
+            code,result,events=development_tail(out,component=True)
+            self.assertEqual(code,0);self.assertIn(('component-stopped',None),events)
+            self.assertFalse(any(name in ('launch.jsonl','idle-candidate.json','idle-after-session.json','request') for name,_ in events))
+
+    def test_actual_snapshot_accepts_inactive_unit_and_prior_dropin(self):
+        node=function(HERE/'parent.py','snapshot')
+        assignment=next(n for n in node.body if isinstance(n,ast.Assign)
+                        and any(isinstance(t,ast.Name) and t.id=='code' for t in n.targets))
+        code=ast.literal_eval(assignment.value)
+        with tempfile.TemporaryDirectory() as temporary:
+            dropin=Path(temporary)/'99-glm53.conf';dropin.write_text('preceding experiment')
+            original=Path.read_text
+            def text(path,*args,**kwargs):
+                if str(path)=='/proc/sys/kernel/random/boot_id':return 'CPU-boot'
+                if str(path).startswith('/proc/'):raise AssertionError('INACTIVE_UNIT_HAS_NO_PROCESS_READ')
+                return original(path,*args,**kwargs)
+            with patch.object(subprocess,'check_output',return_value='0'), \
+                 patch.object(subprocess,'run',side_effect=AssertionError('NO_ACTIVE_UNIT_GATE')), \
+                 patch.object(Path,'glob',return_value=[dropin]),patch.object(Path,'read_text',text), \
+                 contextlib.redirect_stdout(io.StringIO()) as output:
+                exec(compile(code,'actual-development-snapshot','exec'),{})
+            row=json.loads(output.getvalue())
+            self.assertEqual((row['pid'],row['birth']),(0,0));self.assertEqual(row['boot'],'CPU-boot')
+            self.assertEqual(row['dropins'],[dict(path=str(dropin),sha256=P.sha(dropin))])
+            # Exercise the inherited record_mode='snapshot' parser itself,
+            # including its real local Owned leader reservation and cleanup.
+            row['boot']='12345678-1234-1234-1234-123456789abc'
+            row['dropins'][0]['path']='/run/systemd/system/glm53-serve.service.d/99-glm53.conf'
+            base=load('development_snapshot_actual_base',P.BUNDLE/'src/parent-arm.py')
+            owned=load('development_snapshot_actual_owned',P.BUNDLE/'src/owned-process.py')
+            log=Path(temporary)/'snapshot.jsonl'
+            values=base.run_owned([P.PYTHON,'-B','-c','import json;print(json.dumps('+repr(row)+'))'],
+                                  log,10,owned,'snapshot')
+            self.assertEqual(values,[row])
+            self.assertEqual(json.loads(log.read_bytes()),row)
+            cleanup=json.loads(log.with_suffix('.jsonl.cleanup.json').read_bytes())
+            self.assertEqual(cleanup['status'],'PASS');self.assertEqual(cleanup['remaining_owned_descendants'],[])
+
+    def test_actual_outer_serving_and_component_completion(self):
+        outer=function(HERE/'supervisor.py','run')
+        loop=next(n for n in ast.walk(outer) if isinstance(n,ast.For) and ast.unparse(n.target)=='(adaptive, label)')
+        start=next(i for i,n in enumerate(loop.body) if isinstance(n,ast.Assign)
+                   and any(isinstance(t,ast.Name) and t.id=='result' for t in n.targets))
+        end=next(i for i,n in enumerate(loop.body) if isinstance(n,ast.Expr) and ast.unparse(n.value.func)=='completed.append')
+        block=ast.Module(copy.deepcopy(loop.body[start:end]),type_ignores=[])
+        with tempfile.TemporaryDirectory() as temporary:
+            for component,fault in ((False,None),(True,None),(False,'idle'),(False,'owned'),(True,'remote')):
+                lane=Path(temporary)/(str(component)+str(fault));lane.mkdir()
+                code,result,_=development_tail(lane,component=component,fault='owned' if fault=='owned' else None)
+                if fault=='idle':
+                    path=lane/'idle-after-session.json';value=json.loads(path.read_bytes());value['loads'][0]['num_running_reqs']=False
+                    path.write_text(json.dumps(value))
+                if fault=='remote':
+                    path=lane/'component-checks.json';value=json.loads(path.read_bytes());value['remote_cleanup']['status']='FAIL'
+                    path.write_text(json.dumps(value))
+                def need(ok,message):
+                    if not ok:raise AssertionError(message)
+                env=dict(h=NS(read=lambda path:json.loads(path.read_bytes()),need=need,sha=P.sha),lane=lane,code=code,adaptive='0',
+                         parent=lambda:NS(COMPONENT_CHECKS=component,COLLECTION_PLAN=None))
+                if fault is None:exec(compile(block,'actual-development-outer-completion','exec'),env)
+                else:
+                    with self.assertRaises(AssertionError):exec(compile(block,'actual-development-outer-completion','exec'),env)
+
     def test_native_first_output_copied_child_cli(self):
         helper=load('native_first_output_parent_companion',P.MEASURE)
         inputs=G/'codex/nsr2-cache-depth-bridge-root/nsr2-cold114990-input-ids-v1.json'
@@ -332,7 +469,10 @@ class Controls(unittest.TestCase):
         outer=ast.parse((HERE/'supervisor.py').read_bytes())
         original=ast.parse(subprocess.check_output(['git','show',
             'e6249c262c672f531868edb3d4bb089ecaac3279:lib/bench/experiments/glm53-prefill-measurement-parent-v1/supervisor.py'],cwd=HERE))
-        self.assertTrue(same(project_outer_components(outer),original))
+        old_run=next(n for n in original.body if isinstance(n,ast.FunctionDef) and n.name=='run')
+        new_run=next(n for n in outer.body if isinstance(n,ast.FunctionDef) and n.name=='run')
+        outer_cleanup=lambda n:ast.Module(next(v for v in n.body if isinstance(v,ast.Try) and v.finalbody).finalbody,type_ignores=[])
+        self.assertTrue(same(outer_cleanup(new_run),outer_cleanup(old_run)))
         changed=copy.deepcopy(outer)
         branch=next(n for n in ast.walk(changed) if isinstance(n,ast.If) and ast.unparse(n.test)=='parent().COMPONENT_CHECKS')
         label=next(n for n in ast.walk(branch.body[2]) if isinstance(n,ast.Constant) and
@@ -347,7 +487,8 @@ class Controls(unittest.TestCase):
         closes=[n for n in ast.walk(changed) if isinstance(n,ast.Call) and ast.unparse(n.func)=='os.close']
         self.assertEqual(len(closes),2)
         max(closes,key=lambda n:n.lineno).args[0]=ast.Constant(value=-1)
-        self.assertFalse(same(project_outer_components(changed),original))
+        changed_run=next(n for n in changed.body if isinstance(n,ast.FunctionDef) and n.name=='run')
+        self.assertFalse(same(outer_cleanup(changed_run),outer_cleanup(old_run)))
         for name in ('bound','query'):
             node=function(P.MEASURE,name)
             for fault in ('forwarding','duplicate','default_or_doc'):
@@ -361,7 +502,7 @@ class Controls(unittest.TestCase):
                 else:changed.body[0].value.value='unreviewed docstring'
                 with self.assertRaisesRegex(AssertionError,'UNREVIEWED_SOURCE_SCOPE_AST_DELTA'):project_source_scope(changed)
 
-    def test_native_first_output_default_and_restoration_vs_immutable(self):
+    def test_native_first_output_default_and_ownership_vs_immutable(self):
         commit='e6249c262c672f531868edb3d4bb089ecaac3279'
         def immutable(relative):
             return subprocess.check_output(['git','show',commit+':lib/bench/experiments/'+relative],cwd=HERE)
@@ -371,7 +512,6 @@ class Controls(unittest.TestCase):
         self.assertEqual(hashlib.sha256(old_helper).hexdigest(),'4637acc3bdb9b264c673d25620a8bbbeda327886a3f67ecad4f3f3a4c2be1cef')
         self.assertEqual(hashlib.sha256(old_parent).hexdigest(),'2d4358d7739d2cda975107e8982caa8dda2248ee67453de2aafb8f8e4eb82595')
         self.assertEqual(hashlib.sha256(old_outer).hexdigest(),'d7a5107516b566cf19cd45f23f384ede8bae77941ae13c1d7afb03bdc5675ee7')
-        self.assertTrue(same(ast.parse(old_outer),project_outer_components(ast.parse((HERE/'supervisor.py').read_bytes()))))
         defaults=[n.value for n in ast.parse((HERE/'parent.py').read_bytes()).body if isinstance(n,ast.Assign)
                   and any(isinstance(t,ast.Name) and t.id=='COMPONENT_CHECKS' for t in n.targets)]
         self.assertEqual(len(defaults),1);self.assertIs(ast.literal_eval(defaults[0]),False)
@@ -397,12 +537,18 @@ class Controls(unittest.TestCase):
                                  function(HERE/'parent.py',name)),name)
         before=next(n for n in previous.body if isinstance(n,ast.FunctionDef) and n.name=='execute')
         after=function(HERE/'parent.py','execute')
-        self.assertTrue(same(ast.Module(next(n for n in before.body if isinstance(n,ast.Try)).finalbody,type_ignores=[]),
-                             project_real_omp(ast.Module(next(n for n in after.body if isinstance(n,ast.Try)).finalbody,type_ignores=[]))))
-        self.assertTrue(same(cold_only(before),cold_only(after)))
+        # The development lifecycle deliberately changes; request ownership and
+        # the final owner/cleanup bijection retain the historical implementation.
+        def ledger(node):
+            body=next(n for n in node.body if isinstance(n,ast.Try)).finalbody
+            start=next(i for i,n in enumerate(body) if isinstance(n,ast.Assign)
+                       and any(isinstance(t,ast.Name) and t.id=='owners' for t in n.targets))
+            return ast.Module(body[start:-1],type_ignores=[])
+        self.assertTrue(same(ledger(before),ledger(after)))
         for n in ast.walk(after):
             if isinstance(n,ast.Call) and ast.unparse(n.func)=='request_owned':
-                self.assertIn(ast.literal_eval(n.args[3]),(300,900))
+                if isinstance(n.args[3],ast.Constant):self.assertEqual(ast.literal_eval(n.args[3]),300)
+                else:self.assertEqual(ast.unparse(n.args[3]),'request_seconds')
         with patch.object(P,'NATIVE_FIRST_OUTPUT',True),patch.object(P,'module',side_effect=AssertionError('NO_SETUP_OR_OWNED_CHILD')):
             with self.assertRaisesRegex(AssertionError,'PREFILL_ROOT_SCOPE_UNBOUND'):P.execute(NS(label=P.LABEL,adaptive='0'))
 
@@ -703,8 +849,8 @@ Path(sys.argv[3]).write_text(json.dumps(v))
             for flag in (True,0,'true'):
                 with patch.object(P,'MOE_WMMA',flag):
                     with self.assertRaisesRegex(AssertionError,'INVALID_MOE_WMMA_FLAG'):P.candidate_env('0')
-        # New option changes binding/identity preparation only. The actual
-        # controller including its entire finally remains the reviewed body.
+        # Option defaults and the request ownership body remain historical;
+        # the separately exercised development lifecycle leaves services as-is.
         previous=subprocess.check_output(['git','show','5ec77397fdfc95f1da718e5a6548c98126bebaa1:'+
             'lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py'],cwd=HERE)
         prior=next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name=='execute')
@@ -712,7 +858,6 @@ Path(sys.argv[3]).write_text(json.dumps(v))
         namespace={'RUNTIME':runtime,'SERVE':serve}
         exec(compile(ast.Module([old_env],type_ignores=[]),'immutable-pre-WMMA-environment','exec'),namespace)
         self.assertEqual(namespace['candidate_env']('0'),base_environment)
-        self.assertTrue(same(prior,cold_only(function(HERE/'parent.py','execute'))))
         self.assertTrue(same(function(HERE/'parent.py','request_owned'),next(n for n in ast.parse(previous).body
             if isinstance(n,ast.FunctionDef) and n.name=='request_owned')))
 
@@ -757,7 +902,7 @@ Path(sys.argv[3]).write_text(json.dumps(v))
         old_helper=subprocess.check_output(['git','show',commit+':lib/bench/experiments/glm53-prefill-measurement-v1/measure.py'],cwd=HERE)
         helper=load('mhc_default_control_companion',P.MEASURE)
         current_parent=ast.parse((HERE/'parent.py').read_bytes());prior_parent=ast.parse(old_parent)
-        allowed={'candidate_env','selected_environment','source_plan','binding','bind_helper','identity_code'}
+        allowed={'candidate_env','selected_environment','source_plan','binding','bind_helper','identity_code','local_plan','execute'}
         for old in (n for n in prior_parent.body if isinstance(n,ast.FunctionDef) and n.name not in allowed):
             self.assertTrue(same(old,project_real_omp(next(n for n in current_parent.body if isinstance(n,ast.FunctionDef) and n.name==old.name))),old.name)
         prior_helper=ast.parse(old_helper)
@@ -858,22 +1003,11 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
             global TITLE_REPRODUCTION
             TITLE_REPRODUCTION=results
 
-    def test_original_restoration_and_outer_cleanup_ast(self):
+    def test_original_ownership_and_outer_cleanup_ast(self):
         self.assertEqual(P.sha(ORIGINAL_PARENT),'0f8e5ebaf6c7a2ca33287a909f744fc764fc5bd8487e6fea6b172218a6e2398c')
         self.assertEqual(P.sha(ORIGINAL_OUTER),'5086976ff77f2c30d4f04b32b026ff1a443b50087b113f4c5c2ccff2c2d9579f')
-        for name in ('sha','module','launch_argv','run','snapshot','chat42','interrupted'):
+        for name in ('sha','module','launch_argv','run','interrupted'):
             self.assertTrue(same(function(ORIGINAL_PARENT,name),function(HERE/'parent.py',name)),name)
-        old=function(ORIGINAL_PARENT,'execute')
-        new=function(HERE/'parent.py','execute')
-        old_final=copy.deepcopy(next(n for n in old.body if isinstance(n,ast.Try)).finalbody)
-        # Sole removed original finally branch is historical DECODE journal harvest.
-        removed=[n for n in old_final if isinstance(n,ast.If) and 'graph_start' in ast.dump(n.test)]
-        self.assertEqual(len(removed),1)
-        old_final.remove(removed[0])
-        new_final=project_real_omp(ast.Module(copy.deepcopy(next(n for n in new.body if isinstance(n,ast.Try)).finalbody),type_ignores=[])).body
-        for n in ast.walk(ast.Module(new_final,type_ignores=[])):
-            if isinstance(n,ast.Call):n.keywords=[k for k in n.keywords if k.arg!='measurement_scope']
-        self.assertTrue(same(ast.Module(old_final,type_ignores=[]),ast.Module(new_final,type_ignores=[])))
         old_outer=function(ORIGINAL_OUTER,'run')
         new_outer=function(HERE/'supervisor.py','run')
         self.assertTrue(same(function(ORIGINAL_OUTER,'helper'),function(HERE/'supervisor.py','helper')))
@@ -890,7 +1024,6 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
         old=NS();namespace={'__file__':str(HERE/'parent.py'),'__name__':'immutable_prefill_source'}
         exec(compile(previous,'immutable-prefill-source','exec'),namespace)
         original=next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name=='execute')
-        self.assertTrue(same(original,cold_only(function(HERE/'parent.py','execute'))))
         for name in ('candidate_env','request_owned','selected_environment','identity_code'):
             historical=next(n for n in ast.parse(previous).body if isinstance(n,ast.FunctionDef) and n.name==name)
             current=function(HERE/'parent.py',name)
@@ -909,7 +1042,9 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
         # relabel the immutable historical plan SHA as today's source bytes.
         namespace['SOURCE_PLAN_SHA']=P.SOURCE_PLAN_SHA
         a=namespace['local_plan']();b=P.local_plan()
-        for row in (a,b):row.pop('source_sha256');row.pop('helper_sha256')
+        for row in (a,b):
+            row.pop('source_sha256');row.pop('helper_sha256')
+            row['primary_bounds_seconds'].pop('removal',None);row['primary_bounds_seconds'].pop('restoration',None)
         self.assertEqual(a,b)
         self.assertEqual(P.sha(P.MEASURE),P.MEASURE_SHA)
         old_plan=subprocess.check_output(['git','show',frozen+':'+
@@ -1305,28 +1440,28 @@ print(json.dumps(dict(before_fixed=all(matches(before,k,v) for k,v in expected.i
 class RealOmpParentControls(unittest.TestCase):
     def test_exact_inactive_projection_keeps_cleanup_and_refuses_unknown_metadata(self):
         current=function(HERE/'parent.py','execute')
-        self.assertTrue(same(project_real_omp(current),pre_omp_function('parent','execute')))
         main=function(P.MEASURE,'main')
         self.assertTrue(same(project_real_omp(main),pre_omp_function('helper','main')))
-        changed=copy.deepcopy(current)
-        restore_calls=[n for n in ast.walk(changed) if isinstance(n,ast.Call) and
-                       ast.unparse(n.func)=='run' and len(n.args)==3 and
-                       isinstance(n.args[-1],ast.Constant) and n.args[-1].value==360]
-        self.assertEqual(len(restore_calls),1)
-        restore_calls[0].args[-1].value=361
-        self.assertFalse(same(project_real_omp(changed),pre_omp_function('parent','execute')))
+        publication=next(n for n in ast.walk(current) if isinstance(n,ast.Call) and ast.unparse(n.func)=='dict'
+                         and any(k.arg=='measurement_scope' for k in n.keywords))
+        selected=ast.Module([ast.Expr(copy.deepcopy(publication))],type_ignores=[])
+        project_real_omp(selected)
         changed=copy.deepcopy(current)
         extra=next(n for n in ast.walk(changed) if isinstance(n,ast.keyword) and n.arg is None
                    and isinstance(n.value,ast.IfExp) and ast.unparse(n.value.test)=='REAL_OMP')
         extra.value.body.keys[0].value='unreviewed_scope'
+        changed_publication=next(n for n in ast.walk(changed) if isinstance(n,ast.Call) and ast.unparse(n.func)=='dict'
+                                and any(k.arg=='measurement_scope' for k in n.keywords))
         with self.assertRaisesRegex(AssertionError,'UNREVIEWED_(REAL_OMP|COMPONENT)_AST_DELTA'):
-            project_real_omp(changed)
+            project_real_omp(ast.Module([ast.Expr(changed_publication)],type_ignores=[]))
         changed=copy.deepcopy(current)
         labels=[n for n in ast.walk(changed) if isinstance(n,ast.IfExp) and
                 ast.unparse(n.test)=='REAL_OMP' and isinstance(n.body,ast.Constant)]
         self.assertEqual(len(labels),1);labels[0].body.value='unreviewed label'
+        changed_publication=next(n for n in ast.walk(changed) if isinstance(n,ast.Call) and ast.unparse(n.func)=='dict'
+                                and any(k.arg=='measurement_scope' for k in n.keywords))
         with self.assertRaisesRegex(AssertionError,'UNREVIEWED_(REAL_OMP|COMPONENT)_AST_DELTA'):
-            project_real_omp(changed)
+            project_real_omp(ast.Module([ast.Expr(changed_publication)],type_ignores=[]))
 
     def test_explicit_test_class_selection_and_default_complete_inventory(self):
         for names in (None,['Controls'],['RealOmpParentControls']):
@@ -1417,20 +1552,22 @@ class ComponentParentControls(unittest.TestCase):
             self.assertEqual(dict(events)['component-launch.jsonl'],1300)
             self.assertEqual(dict(events)['component-cleanup.jsonl'],30)
 
-    def test_restoration_and_ownership_prefix_exact_even_after_component_failure(self):
+    def test_component_cancellation_keeps_owned_cleanup_without_service_restore(self):
         execute=function(HERE/'parent.py','execute')
         final=next(n for n in execute.body if isinstance(n,ast.Try)).finalbody
-        pin=hashlib.sha256(ast.dump(ast.Module(final[:-1],type_ignores=[]),include_attributes=False).encode()).hexdigest()
-        self.assertEqual(pin,'13635c685a9e9eec4ec11d415f33028e9769df33291da96554495227f06527b4')
-        current=project_components(execute)
-        self.assertEqual(hashlib.sha256(ast.dump(current,include_attributes=False).encode()).hexdigest(),
-                         '2cd4ecbe20a5c45436e9301f469ff3d39db973b5518b2cba45246345f32fa99d')
-        changed=copy.deepcopy(execute)
-        restore=next(n for n in ast.walk(changed) if isinstance(n,ast.Call) and ast.unparse(n.func)=='run'
-                     and len(n.args)==3 and isinstance(n.args[-1],ast.Constant) and n.args[-1].value==360)
-        restore.args[-1].value=361
-        self.assertNotEqual(hashlib.sha256(ast.dump(project_components(changed),include_attributes=False).encode()).hexdigest(),
-                            '2cd4ecbe20a5c45436e9301f469ff3d39db973b5518b2cba45246345f32fa99d')
+        self.assertEqual([ast.unparse(n) for n in final[:2]],
+                         ['signal.signal(signal.SIGTERM, signal.SIG_IGN)','signal.signal(signal.SIGINT, signal.SIG_IGN)'])
+        constants=[n.value for n in ast.walk(execute) if isinstance(n,ast.Constant) and isinstance(n.value,str)]
+        self.assertNotIn('--remove',constants);self.assertNotIn('restore.jsonl',constants)
+        self.assertNotIn('idle-after-restored-chat.json',constants)
+        self.assertIn('owned_cleanup_zero',constants)
+        baseline=subprocess.check_output(['git','show',DEVELOPMENT_BASE_COMMIT+':'+
+             'lib/bench/experiments/glm53-prefill-measurement-parent-v1/parent.py'],cwd=HERE)
+        original=next(n for n in ast.parse(baseline).body if isinstance(n,ast.FunctionDef) and n.name=='execute')
+        old_final=next(n for n in original.body if isinstance(n,ast.Try)).finalbody
+        ledger=lambda values:next(n for n in values if isinstance(n,ast.Assign)
+             and any(isinstance(t,ast.Subscript) and ast.unparse(t)=="checks['owned_cleanup_zero']" for t in n.targets))
+        self.assertTrue(same(ledger(final),ledger(old_final)))
 
 
 def selected_cpu_tests(selectors=None):

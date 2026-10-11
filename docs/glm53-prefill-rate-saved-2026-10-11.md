@@ -9,7 +9,7 @@ remains pending.
 | Current candidate, MoE WMMA1 / mHC1 | 491.99 | Timing closed; native first-output numerical FAIL |
 | Same package, MoE WMMA1 / mHC0 | 432.40 | Pooled two-run result; all four arms closed |
 | Earlier common package, MoE WMMA1 | 437.44 | Pooled two-run result |
-| Original NSR2/y217 production | 293.47 | Closed baseline |
+| Original NSR2/y217 | 293.47 | Closed baseline |
 
 The OFF1/ON1/ON2/OFF2 sequence used identical 114990 uncached input IDs and fixed
 current settings. Individual rates were 428.01/488.30/495.73/436.88
@@ -24,6 +24,13 @@ uncached tokens in 113 eager chunks and 13 graph decode forwards. Decode
 remained about 44.3–44.6 ms per forward; these short runs establish no decode
 gain. Model-event spans include peer waits and host gaps, so they do not measure
 physical DRAM traffic or establish a roofline.
+The subsequent original-runtime self-repeat also fails against the saved
+original (.0389809012 selected absolute logprob difference; raw TV .0368461053).
+Saved full vectors form two exact classes: original/old WMMA-ON and
+original-repeat/old WMMA-OFF. Baseline reproducibility is therefore unresolved;
+the earlier ON match and OFF failure do not isolate optimization correctness.
+The [repeat evidence](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-original-repeat-root-tools-v1.json)
+keeps thresholds unchanged and assigns no cause.
 The native cold first-output check now fails the existing .002/.0005 limits
 for both mHC arms against original NSR2. Selected-position absolute logprob
 differences are .051375 OFF and .023645 ON; full-vector TV is .059969 and
@@ -37,14 +44,24 @@ includes all four completed root closures and unrounded values. Historical
 configuration differences have not been causally isolated. The first real OMP
 live attempt failed in preflight before any task client, model request or oracle
 execution. Restoration and owned/EX closure passed. The maintained fix and
-component mode now pass 57 CPU controls. The original-runtime full-task rerun
+component mode passed the historical 57 CPU controls. The current sequential
+workflow passes 62 controls: 31 helper, 28 parent and three unchanged guardian
+checks, recorded in the [root tools receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-sequential-development-maintained-root-tools-v1.json).
+The original-runtime full-task rerun
 reached the task client but failed after its first response hit the 1024 output
 limit: zero tool calls, zero subagents and no changed files. All 11 public tests
 executed before and after with the same starting one failure and one error.
-Production restoration and owned/EX closure passed. This task used 119206
+The historical restoration and owned/EX closure passed. This task used 119206
 initial input tokens, so its client timings are a separate workload. A typed
 static chunk selector preserves the 1024 default and can bind
-4096 in a fresh copy; 4096 quality and performance remain unqualified.
+4096 in a fresh copy; that lane is on hold. The active task repair increases
+the REAL output budget to4096 using a final-wire tokenization hook, with
+1500/1560-second session/request limits; child180 and outer4200 remain fixed.
+Ordinary/native requests retain 900 seconds. These are output-budget changes,
+distinct from prefill chunk size. Future development experiments run
+sequentially and leave the cluster as-is, with owned-process cleanup and
+within-run measurement checks. The next result is a complete original-runtime
+task before one MoE-only candidate comparison.
 The first component GPU script exited successfully, but a padded timing field
 failed our parser. Production and owned/EX cleanup passed. The parser and its
 fixture are corrected, with all 26 helper controls rerun successfully; the
@@ -52,14 +69,14 @@ complete rerun passed all four scripts with 64 validated rows, including
 reference, graph-replay and fallback cases. Production restoration and owned/EX
 closure passed again; trained-model quality and full OMP remain unqualified.
 
-The original NSR2/y217 production baseline measured **293.47 uncached input tokens/s by
+The original NSR2/y217 baseline measured **293.47 uncached input tokens/s by
 TTFT**: 114,990 input tokens, zero cached tokens and 391.825842 seconds to first
 productive output. The independent root archive confirms completed measurement,
 restored exact42/stop, seven zero load counters, original four boots/drop-ins,
 owned cleanup and EX closure. This is one cold initial OMP request, not a
 multi-turn session or numerical-quality qualification.
 
-The current configuration is plain TP4/PP1/DP1, context/pool 131072, memory .75,
+The completed cold measurement used plain TP4/PP1/DP1, context/pool 131072, memory .75,
 page 64, chunk 1024, cadence 0, maximum 4 requests, overlap enabled, eager prefill and
 full decode graphs [1,2,4]. It uses ordinary T1/top-p .95/low reasoning, the frozen
 OMP messages/tools and coding context, a fresh cache salt and output reserve 1024.
@@ -67,7 +84,7 @@ The rendered input IDs determine the numerator; 13 output tokens end with a
 file-tool call. Existing metrics and the device timer are enabled. Their timing
 perturbation has not been measured.
 
-The unchanged helper independently reproduces the saved metric report exactly.
+The saved helper independently reproduced the metric report exactly.
 All four native exports show 114990 input tokens, zero device/host/storage hits,
 113 eager prefill batches and one whole host prefill window. Candidate scheduler
 and unit identities, runtime/timer values and each private Prometheus directory

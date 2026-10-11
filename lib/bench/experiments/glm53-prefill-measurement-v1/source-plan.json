@@ -175,6 +175,7 @@
       "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/omp-static-graph-fixture-v2/code115k.txt",
       "sha256": "ce26cd0ab0d95b7f56f86b272a3bb80f5262f39c925c827e4271e9f7e309b5e4"
     },
+    "context_headroom_scope": "Exact pre-dispatch tokenize count plus4096+64 headway/page64; main returned input+cacheRead+cacheWrite must join; free-pool and child completeness unattested",
     "context_limit": 131072,
     "disabled_providers": [
       "abliteration",
@@ -297,9 +298,9 @@
         "sha256": "dcd3b19b294c55e28debdb3a3d23625c3b601e4e791a0923e4f0ed0d1d0d1601"
       }
     },
-    "max_output_tokens": 1024,
+    "max_output_tokens": 4096,
     "max_tool_calls": 96,
-    "maximum_session_seconds": 840,
+    "maximum_session_seconds": 1500,
     "model": "glm-5.3-flash",
     "oracle": {
       "blob": "6bb52d2e37e8581e2535feb9e9c69c916cf7b652",
@@ -323,10 +324,20 @@
         "test_gfx1151_closure_includes_split_device_wheels"
       ]
     },
-    "parent_request_seconds": 900,
+    "output_budget_scope": "REAL_OMP_ONLY_FRESH_TASK_PROTOCOL; ordinary cold1024 and native1 unchanged",
+    "parent_request_seconds": 1560,
     "provider": "glm53-local",
     "python": "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3",
     "repository": "/mnt/Home/src/nix-strix-halo-glm53-roofline",
+    "request_budget_hook": {
+      "budget": "ceil(exact_input_count/64)*64+4096+64 <131072",
+      "context_limit_authority": "strict profile and observed server_info131072; tokenizer max_model_len metadata only",
+      "endpoint": "http://192.168.23.25:31041/v1/tokenize",
+      "response_max_bytes": 2097152,
+      "scope": "supported trusted SDK before_provider_request; final text-only payload copied with query streamfalse; only generation max_tokens4096 replaced; synchronous abort on refusal",
+      "sha256": "b82f4c9b02762e28ebd0eb923975ee03b8d044aa8c031d5ce8a0925337e8b124",
+      "timeout_seconds": 10
+    },
     "sdk_root": "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/python/omp-rpc/src",
     "snapshot_text_policy": "NO_PROMPTS_ARGUMENTS_ENV_ASSISTANT_TOOL_TEXT_OR_TRACEBACKS",
     "source_pins": {
@@ -335,7 +346,12 @@
       "/nix/store/l1jfhazixswpmxj7380w7aw5x7yiysss-omp-18.4.6/lib/omp/omp": "4862668d6cc256b2468d8ad5952535c1fac2e968c02445fd6552d7ee29e7e08d",
       "/nix/store/msr1v91ybfw6j12rs5mfl8ghb2rqsnsr-git-2.55.0/bin/git": "d324045fccf930f1b1f174e0ad94e49a50d4d1df1175322e41338c25a2239d13",
       "/nix/store/svx59425zxp552p2b8gm11qj5r09b56i-bash-5.3p15/bin/bash": "0f2e8b62037cc1187fe7136e114892b7a180821e7f52bba2930e002293e566d2",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/agent/src/agent.ts": "78da4aea9d556f3ddca596425530d8f545f035e7a26f0404cdd8bffafa9f9700",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/agent/src/output-budget.ts": "6ea576053822c6bc8c74505a9267100770aaa241c6a5df97eecaa9a338add8c9",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/agent/src/thinking.ts": "5aa8301db8d6f8b3e7544dfcd5ecb136cd4a14d07b6644297809ea6991ef41a9",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/ai/src/providers/openai-completions.ts": "5bbdab98251655c0464f0f3313f7b7f87fa19ec3c35a250f3d4f9862bcb34272",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/ai/src/providers/openai-shared.ts": "46750d264ac2bbc2a933c74befedf4d895718474ca2db0b6240b302970bb22b3",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/ai/src/utils/openai-http.ts": "ce20fa99ffa019df49a9680f8291d07f2b2b0050b0e7475cc369396dd4eb3e39",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/catalog/src/compat/provider-ids.ts": "6f1eafe9485f8b4ad92ffb140972af12895ba4bbbca8059dc5eb8fabfd1686d0",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/catalog/src/compat/rules/providers/abliteration.kdl": "4ab370712fd24021ed5bc14c175e448f273613e5301e750e17c3219174913179",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/catalog/src/compat/rules/providers/aiand.kdl": "56035e5c2ccaf89f64acbdb9854bebf637f500547811926384061b65c049960b",
@@ -430,13 +446,19 @@
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/config/model-resolver.ts": "85e9b57c5a804bd8edeaf90c9eb2f5e8beb85a2867e4279b55bd774ccfda571d",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/config/model-settings.ts": "d0cef41cc2053d55f78d459c11d7efd3a85311cd9332730a846cde2664340f91",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/config/models-config-schema-bundle.ts": "6418b7783931793949954c9271af62c4b49a5c0d42b4d5d4d2c99e44b38dbe43",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/extensibility/extensions/runner.ts": "2afd58d1e6668262cee01d1be868320c857aed208c3ced890f0c7930bc898ff2",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/extensibility/extensions/types.ts": "75ca94d79354e20ea21bd6450224dc54f10c003e5bcb67f706dc024f087452e3",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/main.ts": "0aee96de3e168699701b013d515a8808c70481ac643ba160b0bc2f261904a1d3",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/mcp/settings.ts": "045940ff689ca0656ab36c97814da9ffbf76de48eb0d8ed0ef65f3c251d96235",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/modes/rpc/rpc-mode.ts": "6f59e772245d9276726e1f37476caca852dae328302c1222360bfccb6ae3e817",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/modes/rpc/rpc-subagents.ts": "b8b2e9d6de76319d4224a39b542d7f9bb8f465946494082d7db3cacbf7a3d2d2",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/modes/settings.ts": "39b1bdccd61c4ba6ea3ad7515371d3b0ff899fc57165bbb759b0a745688ac97a",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/sdk.ts": "97fc3bb3cd9ffe43b190da942c8ac326a62975484d46bc87f8c8d1ebf3db982d",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/session/agent-session.ts": "9fa86ee23ef081eff4ec68baa47732b40627cd3acc7fd6a8d1dd01fc5cbd8355",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/session/context-settings.ts": "3967798858932a67754b07b2186e07a50f02403f680aa3a036da23b141b90329",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/session/retry-fallback-chains.ts": "a33e4851140eacc37ffa719784ce8c435e6e4314cb22590e4c18918e328c0e0c",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/session/session-stats.ts": "dd526cc2c45fd42d8410e3e414d546fd197fffe902ac5a217f967b4bae911190",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/session/settings-stream-fn.ts": "bc02db2dff94a821f2bfe95db87b92aa27a3842b6983a4eda1b22b472d5e0d1a",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/session/settings.ts": "a0ebc1fdb4d4a63360b6ddd2144f58f861d9f49b6d80c015bfb06af8df0b6720",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/session/turn-recovery.ts": "ecc85990f80b39c200a3fb68296ff3cf61fb4abd166826335cdb0fefdb6349c8",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/coding-agent/src/task/agents.ts": "c978977edd83b8f05759763af9b931243390fbe95cd5ca4437a352fda90710e0",
@@ -448,6 +470,7 @@
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/tui/src/thinking.ts": "7500a8a9ccd1bd2118e207d37ad0faca5745c4400990f6ca3edbbdd6aff9aad6",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/utils/src/dirs.ts": "f3f7bd8a59b56da26744f2efdaa5ab95021a0a7618fd77d259ce9518128dcc42",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/utils/src/env.ts": "34fa45972ee3a1555d1fce9b0d2606c6ba3cba5184d6fac06179e7b1ba075cce",
+      "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/utils/src/fetch-retry.ts": "3463bfca5f022598d90c8d36c1142ac0ed80157e98f3252fcf8fc15a1c1b9d4a",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/packages/wire/src/index.ts": "4bae703ad97159c646985bd207c19a576b3f61ec312f3a73d79610d4d36f0ad1",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/python/omp-rpc/src/omp_rpc/__init__.py": "c666e76b76649acb627311e79058a85828e97bc7a8c88b9f7ef83e0dfdde8113",
       "/nix/store/xd9271dyk17g7648mhlnr86m92f30d3c-source/python/omp-rpc/src/omp_rpc/client.py": "3472e0fb71a5e1f36307cfc2a381504f7222f6461ea9c5b16ce3cb308525896b",
@@ -465,6 +488,13 @@
       "read_only": "Requested child behavior only; parent --tools does not constrain bundled task tools",
       "selector": "formatModelSelectorValue(identity, resolvedThinkingLevel); no @route for fixed custom provider",
       "thinking": "SDK emitted level retained; child low not inferred from root setting"
+    },
+    "tokenize_source_pins": {
+      "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/http_server.py": "26b2357b12e382997e7ac3c475505147e2433974bc229c540b31291d6f872ad7",
+      "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/protocol.py": "9125d49034cc3c5650bed2bb046b1bfaee2591478d689a7b35724dff92335971",
+      "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/serving_chat.py": "047e4391dc87816a62da34392eea9379fcb1f93025e70c3b327de8b596f59b09",
+      "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/entrypoints/openai/serving_tokenize.py": "7ef745d2d1ba1bee722a3ddc3ec0feb700a6e0aef40645ad67b7d04876e921f2",
+      "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang/srt/managers/tokenizer_manager.py": "952fdfcf54b13af6851993d4b7599d4b1efeb6aa630a7554584a1a047eda94f2"
     },
     "turns": 3,
     "version": "18.4.6"

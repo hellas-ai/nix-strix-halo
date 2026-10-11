@@ -623,6 +623,79 @@ def assess(before, after, after_repeat, request):
 
 
 
+REAL_OMP_BUDGET_HOOK = r"""import { createHash } from 'node:crypto';
+export default function (pi) {
+  pi.on('before_provider_request', async (event, ctx) => {
+    let reason = 'REAL_OMP_BUDGET_PAYLOAD';
+    let fitted = null;
+    const kind = ['main','sub'].includes(ctx.agent?.kind) ? ctx.agent.kind : 'unknown';
+    try {
+      const p = event.payload, m = ctx.model;
+      if (!p || typeof p !== 'object' || Array.isArray(p) || !m ||
+          m.provider !== 'glm53-local' || m.id !== 'glm-5.3-flash' ||
+          m.api !== 'openai-completions' || m.baseUrl !== 'http://192.168.23.25:31041/v1' ||
+          m.contextWindow !== 131072 || m.maxTokens !== 4096 ||
+          !['main','sub'].includes(kind) || p.model !== m.id || p.reasoning_effort !== 'low' ||
+          !Array.isArray(p.messages) || p.messages.length === 0 ||
+          (p.n !== undefined && p.n !== 1) ||
+          (p.max_completion_tokens !== undefined && p.max_completion_tokens !== null) ||
+          ['prompt','input_ids','image_data','audio_data','video_data','modalities','session_id','session_params','reasoning']
+            .some(k => Object.hasOwn(p,k)) ||
+          (p.chat_template_kwargs && Object.hasOwn(p.chat_template_kwargs,'reasoning_effort')) ||
+          !p.messages.every(v => v && (v.content === undefined || v.content === null || typeof v.content === 'string' ||
+            (Array.isArray(v.content) && v.content.every(c => c && c.type === 'text' && typeof c.text === 'string')))))
+        throw new Error(reason);
+      if (!Number.isSafeInteger(p.max_tokens) || p.max_tokens < 1 || p.max_tokens > 4096) throw new Error(reason);
+      fitted = p.max_tokens;
+      // JSON-copy the final wire object. Only the tokenize query disables streaming.
+      const query = JSON.parse(JSON.stringify(p)); query.max_tokens = 4096; query.stream = false;
+      reason = 'REAL_OMP_BUDGET_TOKENIZE';
+      const response = await fetch('http://192.168.23.25:31041/v1/tokenize', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(query),
+        signal:AbortSignal.timeout(10000), redirect:'error'
+      });
+      if (!response.ok || !response.body) throw new Error(reason);
+      const reader = response.body.getReader(); const chunks = []; let size = 0;
+      try {
+        for (;;) {
+          const part = await reader.read(); if (part.done) break;
+          size += part.value.byteLength; if (size > 2097152) throw new Error(reason);
+          chunks.push(part.value);
+        }
+      } finally { await reader.cancel(); }
+      const raw = new Uint8Array(size); let offset = 0;
+      for (const chunk of chunks) { raw.set(chunk,offset); offset += chunk.byteLength; }
+      reason = 'REAL_OMP_BUDGET_TOKENIZE_RESPONSE';
+      const value = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
+      if (!value || typeof value !== 'object' || Array.isArray(value) ||
+          Object.keys(value).sort().join(',') !== 'count,max_model_len,tokens' ||
+          !Number.isSafeInteger(value.count) || value.count < 1 ||
+          !Array.isArray(value.tokens) || value.tokens.length !== value.count ||
+          !value.tokens.every(t => Number.isSafeInteger(t) && t >= 0 && t < 154880) ||
+          !Number.isSafeInteger(value.max_model_len)) throw new Error(reason);
+      reason = 'REAL_OMP_BUDGET_CONTEXT';
+      const reserve = Math.ceil(value.count/64)*64 + 4096 + 64;
+      if (!(reserve < 131072)) throw new Error(reason);
+      const inputHash = createHash('sha256').update(JSON.stringify(value.tokens)).digest('hex');
+      ctx.ui.notify('GLM53_REAL_OMP_BUDGET ' + JSON.stringify({
+        schema:'GLM53_REAL_OMP_REQUEST_BUDGET_V1',status:'VALIDATED_PRE_DISPATCH',agent_kind:kind,
+        exact_input_tokens:value.count,input_ids_sha256:inputHash,original_fitted_cap:fitted,
+        applied_cap:4096,page_reserved_tokens:reserve,headroom_tokens:131072-reserve,
+        tokenizer_max_model_len:value.max_model_len,context_limit:131072
+      }),'info');
+      return { ...p, max_tokens:4096 }; // No other generation field changes.
+    } catch (_) {
+      try { ctx.ui.notify('GLM53_REAL_OMP_BUDGET ' + JSON.stringify({
+        schema:'GLM53_REAL_OMP_REQUEST_BUDGET_V1',status:'REFUSED',agent_kind:kind,
+        reason,original_fitted_cap:fitted
+      }),'error'); } finally { ctx.abort(); }
+      // ExtensionRunner swallows throws; synchronous ctx.abort is required too.
+      throw new Error(reason);
+    }
+  });
+}
+"""
+
 def real_omp_plan(profile=None, *, source_scope='local_client'):
     """Task semantics stay strict; local_client additionally verifies client bytes."""
     need(type(source_scope) is str and source_scope in ('local_client','node_metrics'),
@@ -633,14 +706,19 @@ def real_omp_plan(profile=None, *, source_scope='local_client'):
     if profile is None:
         profile=json.loads((HERE/'source-plan.json').read_bytes())['optional_real_omp']
     need(not NATIVE_FIRST_OUTPUT and profile['turns']==3 and profile['feedback_turns']==0
-         and profile['parent_request_seconds']==900 and profile['maximum_session_seconds']==840,
+         and profile['parent_request_seconds']==1560 and profile['maximum_session_seconds']==1500,
          'REAL_OMP_FIXED_SCOPE')
     need(profile['oracle']['expected_count']==11 and len(profile['oracle']['tests'])==11
          and profile['allowed_changed_files']==['update-python-wheels.py'], 'REAL_OMP_ORACLE_SCOPE')
     need(profile['provider']=='glm53-local' and profile['model']=='glm-5.3-flash'
          and profile['base_url']=='http://192.168.23.25:31041/v1'
-         and profile['context_limit']==131072 and profile['max_output_tokens']==1024,
+         and type(profile['context_limit']) is int and profile['context_limit']==131072
+         and type(profile['max_output_tokens']) is int and profile['max_output_tokens']==4096,
          'REAL_OMP_CLUSTER_SCOPE')
+    need(profile['request_budget_hook']['sha256']==hashlib.sha256(REAL_OMP_BUDGET_HOOK.encode()).hexdigest(),
+         'REAL_OMP_BUDGET_HOOK_PIN')
+    for path,pin in profile['tokenize_source_pins'].items():
+        need(sha(path)==pin, 'REAL_OMP_TOKENIZE_SOURCE_PIN')
     if source_scope == 'local_client':
         for path,pin in profile['source_pins'].items():
             need(sha(path)==pin, 'REAL_OMP_SOURCE_PIN')
@@ -710,6 +788,11 @@ def omp_closed_environment(env):
 
 
 def omp_configuration(profile, root):
+    need(type(profile['context_limit']) is int and profile['context_limit']==131072
+         and type(profile['max_output_tokens']) is int and profile['max_output_tokens']==4096,
+         'REAL_OMP_CONFIGURED_LIMITS')
+    need(profile['request_budget_hook']['sha256']==hashlib.sha256(REAL_OMP_BUDGET_HOOK.encode()).hexdigest(),
+         'REAL_OMP_BUDGET_HOOK_PIN')
     selected=profile['provider']+'/'+profile['model']
     config={'modelRoles':{k:selected for k in ('default','task','smol','slow','advisor')},
         'enabledModels':[selected],'disabledProviders':profile['disabled_providers'],
@@ -728,6 +811,7 @@ def omp_configuration(profile, root):
     agent=root/'agent'
     for name,value in (('config.yml',config),('models.yml',models)):
         with (agent/name).open('x') as stream:json.dump(value,stream,sort_keys=True)
+    with (agent/'request-budget.mjs').open('x') as stream:stream.write(REAL_OMP_BUDGET_HOOK)
     env={'HOME':str(root/'home'),'XDG_CONFIG_HOME':str(root/'config'),
          'XDG_CACHE_HOME':str(root/'cache'),'XDG_DATA_HOME':str(root/'data'),
          'XDG_STATE_HOME':str(root/'state'),'PI_CODING_AGENT_DIR':str(agent),
@@ -735,7 +819,8 @@ def omp_configuration(profile, root):
          'PI_SKIP_VERSION_CHECK':'1','PI_EDIT_VARIANT':'hashline','PI_STRICT_EDIT_MODE':'1',
          'PYTHONDONTWRITEBYTECODE':'1'}
     return env,dict(config_sha256=sha(agent/'config.yml'),models_sha256=sha(agent/'models.yml'),
-                    closed_environment=True,provider_scope='Pinned configuration plus main RPC model readback; child resolvedModel IDs separately observed, no child wire proof.')
+                    closed_environment=True,budget_hook_sha256=sha(agent/'request-budget.mjs'),
+                    provider_scope='Pinned configuration plus main RPC model readback; trusted SDK hook validates request input/cap when invoked, no free-pool or child completeness proof.')
 
 
 def omp_task_model(progress, profile):
@@ -770,7 +855,7 @@ def omp_session(client, profile, prompts):
     """Actual RPC API path; raw events/history never become saved records."""
     import threading
     started=time.monotonic();deadline=started+profile['maximum_session_seconds']
-    guard=threading.Lock();tools={};children={};results={};messages=[];turns=[];problems=[]
+    guard=threading.Lock();tools={};children={};results={};messages=[];turns=[];problems=[];budgets=[]
     current={'start':None,'first_text':None}
     def identifier(value):
         need(type(value) is str and 0<len(value)<=512,'REAL_OMP_EVENT_ID')
@@ -803,12 +888,21 @@ def omp_session(client, profile, prompts):
             usage=value.get('usage') or {}
             fields={k:usage.get(k) for k in ('input','output','cacheRead','cacheWrite','totalTokens')}
             need(all(type(v) is int and v>=0 for v in fields.values()), 'REAL_OMP_MAIN_USAGE')
-            need(fields['input']+fields['cacheRead']+fields['cacheWrite']+profile['max_output_tokens']<=profile['context_limit'],
-                 'REAL_OMP_OBSERVED_CONTEXT_BOUND')
+            # OpenAI Usage.input excludes cacheRead/cacheWrite. This is a
+            # post-response observation, not a next-prompt admission proof.
+            full_input=fields['input']+fields['cacheRead']+fields['cacheWrite']
+            page_reserved=((full_input+63)//64)*64+profile['max_output_tokens']+64
+            need(page_reserved<profile['context_limit'], 'REAL_OMP_OBSERVED_CONTEXT_BOUND')
+            need(fields['output']<=profile['max_output_tokens'], 'REAL_OMP_OBSERVED_OUTPUT_BOUND')
+            main=[row for row in budgets if row['status']=='VALIDATED_PRE_DISPATCH' and row['agent_kind']=='main']
+            need(len(main)>len(messages) and main[len(messages)]['exact_input_tokens']==full_input,
+                 'REAL_OMP_REQUEST_USAGE_INPUT_JOIN')
             need(value.get('stopReason') in ('stop','length','toolUse','error','aborted'),'REAL_OMP_STOP_REASON')
             need(all(v is None or (type(v) in (int,float) and math.isfinite(v) and v>=0)
                  for v in (value.get('duration'),value.get('ttft'))),'REAL_OMP_MESSAGE_TIME_DOMAIN')
             messages.append(dict(usage=fields,stop_reason=value.get('stopReason'),
+                observed_full_input_tokens=full_input,page_reserved_tokens=page_reserved,
+                headroom_tokens=profile['context_limit']-page_reserved,
                 duration_ms=value.get('duration'),ttft_ms=value.get('ttft')))
     def notification(event):
         payload=event.payload;kind=payload.get('type')
@@ -828,22 +922,62 @@ def omp_session(client, profile, prompts):
                     children[key].update(resolved_model_observed=True,model_readback=model_readback)
             elif event.parse_error is not None:
                 problems.append('UNKNOWN_EVENT_PARSE_ERROR')
+    def budget_notification(event):
+        prefix='GLM53_REAL_OMP_BUDGET '
+        if event.method!='notify' or type(event.message) is not str or not event.message.startswith(prefix):return
+        with guard:
+            need(len(event.message.encode())<=2048 and len(budgets)<256, 'REAL_OMP_BUDGET_NOTIFICATION_BOUND')
+            try:row=json.loads(event.message[len(prefix):])
+            except (ValueError,TypeError):raise ValueError('REAL_OMP_BUDGET_NOTIFICATION') from None
+            need(type(row) is dict and row.get('schema')=='GLM53_REAL_OMP_REQUEST_BUDGET_V1'
+                 and row.get('agent_kind') in ('main','sub','unknown'), 'REAL_OMP_BUDGET_NOTIFICATION')
+            common={'schema','status','agent_kind','original_fitted_cap'}
+            fitted=row.get('original_fitted_cap')
+            need(fitted is None or (type(fitted) is int and 1<=fitted<=4096), 'REAL_OMP_BUDGET_FITTED_CAP')
+            if row.get('status')=='REFUSED':
+                need(set(row)==common|{'reason'} and row['reason'] in (
+                    'REAL_OMP_BUDGET_PAYLOAD','REAL_OMP_BUDGET_TOKENIZE',
+                    'REAL_OMP_BUDGET_TOKENIZE_RESPONSE','REAL_OMP_BUDGET_CONTEXT'),
+                    'REAL_OMP_BUDGET_NOTIFICATION')
+            else:
+                need(set(row)==common|{'exact_input_tokens','input_ids_sha256','applied_cap',
+                    'page_reserved_tokens','headroom_tokens','tokenizer_max_model_len','context_limit'}
+                    and row['status']=='VALIDATED_PRE_DISPATCH' and row['agent_kind'] in ('main','sub') and type(fitted) is int,
+                    'REAL_OMP_BUDGET_NOTIFICATION')
+                need(all(type(row[k]) is int for k in ('exact_input_tokens','applied_cap','page_reserved_tokens',
+                     'headroom_tokens','tokenizer_max_model_len','context_limit')) and
+                     row['exact_input_tokens']>0 and row['applied_cap']==4096 and row['context_limit']==131072 and
+                     row['page_reserved_tokens']==((row['exact_input_tokens']+63)//64)*64+4096+64 and
+                     row['page_reserved_tokens']<131072 and row['headroom_tokens']==131072-row['page_reserved_tokens'] and
+                     type(row['input_ids_sha256']) is str and re.fullmatch('[0-9a-f]{64}',row['input_ids_sha256']),
+                     'REAL_OMP_BUDGET_NOTIFICATION')
+            budgets.append(row)
     callbacks=[client.on_tool_execution_start(tool_start),client.on_tool_execution_end(tool_end),
         client.on_prompt_result(prompt_result),client.on_message_update(message_update),
-        client.on_message_end(message_end),client.on_unknown_notification(notification)]
+        client.on_message_end(message_end),client.on_unknown_notification(notification),
+        client.on_ui_request(budget_notification)]
     def remaining():
         value=deadline-time.monotonic();need(value>0,'REAL_OMP_SESSION_TIMEOUT');return value
     error=None
     try:
+        need(type(profile['context_limit']) is int and profile['context_limit']==131072
+             and type(profile['max_output_tokens']) is int and profile['max_output_tokens']==4096,
+             'REAL_OMP_SESSION_LIMITS')
         client.install_headless_ui()
         client.request_raw('set_subagent_subscription',level='events')
         available=client.get_available_models()
         need(len(available)==1 and (available[0].provider,available[0].id,available[0].api,available[0].base_url)==
              (profile['provider'],profile['model'],profile['api'],profile['base_url']),'REAL_OMP_ONLY_CLUSTER_AVAILABLE')
+        need(type(available[0].context_window) is int and available[0].context_window==profile['context_limit']
+             and type(available[0].max_tokens) is int and available[0].max_tokens==profile['max_output_tokens'],
+             'REAL_OMP_AVAILABLE_MODEL_LIMITS')
         for prompt in prompts:
             state=client.get_state();model=state.model
             need(model is not None and (model.provider,model.id,model.api,model.base_url)==
                  (profile['provider'],profile['model'],profile['api'],profile['base_url']), 'REAL_OMP_MODEL_READBACK')
+            need(type(model.context_window) is int and model.context_window==profile['context_limit']
+                 and type(model.max_tokens) is int and model.max_tokens==profile['max_output_tokens'],
+                 'REAL_OMP_MODEL_LIMIT_READBACK')
             current.update(start=time.monotonic(),first_text=None)
             request_id=client.prompt(prompt);client.wait_for_idle(timeout=remaining())
             client.wait_for_settled(timeout=remaining())
@@ -875,6 +1009,8 @@ def omp_session(client, profile, prompts):
              and any(t['name']=='task' for t in tools.values()),'REAL_OMP_TOOL_COMPLETION')
         need(not problems and not client.protocol_errors and not client.listener_errors,
              'REAL_OMP_PROTOCOL_ERRORS')
+        need(budgets and all(row['status']=='VALIDATED_PRE_DISPATCH' for row in budgets) and
+             sum(row['agent_kind']=='main' for row in budgets)==len(messages), 'REAL_OMP_BUDGET_COMPLETION')
         need(messages and all(m['stop_reason'] not in ('error','aborted') for m in messages),
              'REAL_OMP_ASSISTANT_ERROR')
         stats=client.get_session_stats()
@@ -890,7 +1026,11 @@ def omp_session(client, profile, prompts):
         usage_includes_task_results=True,task_usage_added_again=False,error=error,
         wall_s=time.monotonic()-started,feedback_collected=False,
         subagent_read_only_behavior='REQUESTED; CHILD_TOOL_INVENTORY_UNATTESTED',
-        child_provider_api_and_wire_execution='UNATTESTED; SDK identity/selector progress only')
+        child_provider_api_and_wire_execution='UNATTESTED; SDK identity/selector progress only',
+        request_budget_observations=budgets,
+        context_guard_scope='TOKENIZE_PRE_DISPATCH_AND_MAIN_USAGE_JOIN; FREE_POOL_AND_CHILD_COMPLETENESS_UNATTESTED',
+        configured_output_budget=profile['max_output_tokens'],context_limit=profile['context_limit'],
+        context_page_size=64)
 
 
 
@@ -967,7 +1107,8 @@ def real_omp_request(out):
             client=rpc.RpcClient(executable=profile['executable'],provider=profile['provider'],
                 model=profile['model'],cwd=workspace,env={},thinking='low',tools=spec.tools,
                 no_session=True,no_skills=True,no_rules=True,no_title=True,no_ui=True,
-                extra_args=('--no-extensions','--no-lsp','--no-prewalk'),
+                extra_args=('--no-extensions','--trusted-extension',str(root/'agent/request-budget.mjs'),
+                            '--no-lsp','--no-prewalk'),
                 startup_timeout=30.,request_timeout=30.,max_event_history=64,max_stderr_chunks=8)
             try:
                 client.start();session=omp_session(client,profile,prompts)
