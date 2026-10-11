@@ -300,6 +300,21 @@ def compiler_rows(report,rank,mode):
     return rows
 
 
+def capture_files(structure,root):
+    need(structure['schema']=='GLM53_MOE_SAVED_OPERANDS_STRUCTURE_V2'
+        and structure['status']=='PASS_SAVED_OPERAND_STRUCTURE','CAPTURE_STRUCTURE_SCHEMA')
+    rows=structure['ranks']
+    need(type(rows) is list and len(rows)==4,'CAPTURE_STRUCTURE_FOUR_RANK_LIST')
+    inventory={}
+    for rank,row in enumerate(rows):
+        need(type(row['rank']) is int and row['rank']==rank,'CAPTURE_STRUCTURE_RANK_ORDER')
+        pins=row['file_sha256']
+        need(type(pins) is dict and set(pins)=={'operands.bin','records.jsonl'}
+            and all(type(pin) is str and HEX.fullmatch(pin) for pin in pins.values()),'CAPTURE_STRUCTURE_FILE_PINS')
+        for name,pin in pins.items():inventory[str(root/f'rank-{rank}'/name)]=pin
+    return inventory
+
+
 def analyze(binding):
     global PARENT,PREPARED,PLAN
     inventory=bind(binding)
@@ -332,9 +347,7 @@ def analyze(binding):
     package=Path(plan['runtime'])/'lib/python3.13/site-packages/sglang'
     for name,pin in {**plan['installed_sources'],**cp['source_sha256']}.items():
         check_ref(dict(path=str(package/name),sha256=pin),inventory)
-    for rank,row in PREPARED['structure']['ranks'].items():
-        for name,pin in row['file_sha256'].items():
-            inventory[str(Path(cp['capture_root'])/f'rank-{rank}'/name)]=pin
+    inventory.update(capture_files(PREPARED['structure'],Path(cp['capture_root'])))
     native=PREPARED['native_environment']
     for ref in [native['python'],*native['modules'].values()]:check_ref(ref,inventory)
     scope=parse(check_ref(plan['bindings']['scope_attestation'],inventory))

@@ -85,3 +85,51 @@ exercise the actual pair-parent parser, both16/32-kernel topologies, metadata
 and synthetic-control refusal, compiler artifact bounds, first-sample/loss
 retention,384-to32 pooling, terminal/health refusal and source/output safety.
 Temporary synthetic documents never become actual tool/native evidence.
+
+Actual session69463 is complete (exit0), with four candidate native reports,
+all numerical/control checks and production/owned closure validated. The first
+saved analyzer invocation failed at `.items()` on the reader's rank list and
+created no output. That invocation stays preserved. The narrow correction
+checks the real four-rank list/order and both file hashes/rank. An eighth CPU
+group executes the exact completed component preflight and rehashes all eight
+sealed capture files; schema/order/count corruption controls refuse.
+
+The corrected agent invocation produced fresh campaign files:
+
+- `codex/moe-observer-build-v2/expert-pair-saved-analysis-agent-v2.json`, SHA
+  `91590bb4121b45662be086e5f6e6a9f5b0c59a170476f8d057a00bc2803e509a`.
+- `codex/moe-observer-build-v2/expert-pair-saved-compact-agent-v2.json`, SHA
+  `00ee94e330da9fe236720928a8933a75a4875f95bf6c46bfaeea537bb56c4464`.
+
+All384 cases,3072 quartets,1536 AA pairs and1536 empty samples remain included.
+Warm C4 raw pooled mean spans divided by16 are below. B includes metadata plus
+projection; the whole spans, rather than these diagnostic averages, are timed.
+
+| Rank | Cohort | A→B span/16 µs | Mean decrease | Faster/slower quartets | Max absolute AA drift/16 µs |
+|---|---|---:|---:|---:|---:|
+|0|14k|627.95→558.87|11.00%|96/0|6.06|
+|1|14k|676.14→605.77|10.41%|96/0|44.04|
+|2|14k|688.31→621.51|9.70%|96/0|36.34|
+|3|14k|769.43→710.58|7.65%|96/0|27.74|
+|0|long|655.83→647.08|1.33%|78/18|6.19|
+|1|long|703.99→698.50|0.78%|72/24|30.81|
+|2|long|700.99→699.12|0.27%|55/41|39.03|
+|3|long|769.97→778.50|−1.11%|23/73|32.26|
+
+The pressure condition is consistent with the short-context direction:
+7.65–11.00% warm and8.28–10.94% pressure decreases, all96 short-C4 paired
+quartets faster on each rank. Long pressure means decrease1.54/1.43/0.54% on
+ranks0/1/2 and increase1.16% on rank3. Some individual long cases lose on every
+rank. AA drift exceeds the small long effects; no formal independent-sample or
+causal claim follows. C1 B is the identical baseline kernel, with warm ratios
+0.99997–1.01583, mixed paired signs and visible noise. No C1 gain is established.
+
+Ordinary compiled host metadata is identical across ranks: baseline101,
+paired159 and metadata31 registers; zero spills,128 shared bytes and4 warps
+for each. Saved ISA/HSACO sizes/hashes validate; occupancy remains UNASSESSED.
+The decision is **no general promotion**: the captured short-C4 component is
+promising, but long rank3 loses, C1 is unchanged, actual padded model routing
+is not captured, and model/OMP performance and quality remain unqualified.
+The compact completion receipt binds actual terminal, source, corrected
+invocation, outputs and root-attributed independent closure without rerunning
+native work or upgrading historical failures.

@@ -139,6 +139,24 @@ def run():
         assert ast.dump(Relocate().visit(before),include_attributes=False)==ast.dump(after,include_attributes=False)
         results['unbound_source_closure_and_retained_reviewed_health_ownership_body']='PASS'
 
+        # Actual completed capture/component CPU preflight, not synthetic
+        # projection markers. This exercises the reader's real rank-list API.
+        preflight_path=Path('/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/expert-pair-bound-plan-v1.json')
+        preflight_pin='3b7286ded9390ab5a3dd29642176a4a06fc938faea348661d3e867c11a3f666a'
+        assert sha(preflight_path.read_bytes())==preflight_pin
+        component=load(P.COMPONENT,'completed_pair_cpu_preflight')
+        actual_plan=component.parse(preflight_path.read_bytes());actual=component.preflight(actual_plan)
+        cp=component.parse(component.read(actual_plan['bindings']['capture_plan']))
+        capture_pins=A.capture_files(actual['structure'],Path(cp['capture_root']))
+        assert len(capture_pins)==8 and len(actual['packets'])==4 and all(len(rows)==48 for rows in actual['packets'])
+        for path,pin in capture_pins.items():assert sha(Path(path).read_bytes())==pin
+        for mutation in (lambda s:s.update(ranks={str(i):r for i,r in enumerate(s['ranks'])}),
+            lambda s:s['ranks'].reverse(),lambda s:s['ranks'].pop(),lambda s:s['ranks'][0].update(rank=False),
+            lambda s:s['ranks'][0]['file_sha256'].pop('operands.bin'),
+            lambda s:s['ranks'][0]['file_sha256'].update(extra='0'*64)):
+            bad=copy.deepcopy(actual['structure']);mutation(bad);refuse(lambda:A.capture_files(bad,Path(cp['capture_root'])))
+        results['actual_completed_preflight_rank_list_order_and_complete_eight_capture_pins']='PASS'
+
         A.PARENT=P
         for candidate,count in ((False,96),(True,5284)):
             report,prepared,plan,raw=fixture(F,P,calls,controls,candidate)
@@ -242,6 +260,8 @@ def run():
     return dict(schema='GLM53_MOE_EXPERT_PAIR_SAVED_ANALYZER_CPU_V1',status='PASS_FOCUSED_CPU_SOURCE_CONTROLS',groups=results,
         source_sha256={p.name:sha(p.read_bytes()) for p in sorted(HERE.iterdir()) if p.is_file()},
         test_dependency_sha256={str(p):pin for p,pin in DEPS.items()},required_source_sha256=inventory,
+        completed_preflight_plan=dict(path=str(preflight_path),sha256=preflight_pin),
+        completed_capture_file_sha256=capture_pins,
         actual_execution_bindings='UNBOUND',GPU_initialized=False,native_libraries_loaded=False,network_or_owned_process_actions=False,
         numerical_equivalence='UNASSESSED; artificial byte/schema markers only',actual_tool_terminal_evidence='NOT_CREATED')
 
