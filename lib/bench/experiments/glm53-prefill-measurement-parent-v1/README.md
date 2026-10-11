@@ -180,7 +180,13 @@ uses this existing parent and outer for one original NSR2/y217 scores/full
 token seal in the current envelope. It preserves the original checker, fixtures,
 sampling, warmups and groups: 320 score outputs and 24 full outputs. Two bounded
 300-second owned children replace the cold measurement block; both attest the
-same inherited EX before HTTP. Actual collection is in progress; numerical
+same inherited EX before HTTP. The [first actual attempt](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v1.json)
+failed post-collection strict idle after scores collection and fixture validation
+returned. Exact traceback digests identify the gate; its failing load counter or
+type was not saved. Neither final trace nor shared seal exists. Production
+restoration and all 15 inner/one outer owned cleanup pairs independently passed.
+The existing collector is being corrected to retain an explicitly unqualified
+partial trace and safe phase/counter failure evidence. Numerical
 assessment requires separate qualification. Default cold measurement remains unchanged.
 
 Root prints the plan with `parent.py --ordinary-seal-plan-template`, freezes

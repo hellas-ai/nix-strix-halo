@@ -31,7 +31,7 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); shared ordinary reference running, quality pending |
+| Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); original reference failed post-collection strict idle and restored, quality pending |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Capture, replay and saved analysis complete; isolated same-input whole/split controls are bit-exact; captured core/state reproduction has losses and projection operands already differ; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
@@ -80,7 +80,13 @@ actual shared-seal quality controls remain pending.
 The [reviewed original ordinary collector](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-source-actual-v1.json)
 reuses the same prefill parent/outer to retain one original NSR2/y217 scores/full
 token seal. Focused CPU checks and independent review passed, including a corrected
-plan-forwarding defect. Original reference collection is in progress;
+plan-forwarding defect. The [first actual reference attempt](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v1.json)
+failed the post-collection strict-idle gate after scores collection and fixture
+validation returned. Exact traceback digests identify the gate; the failing load
+counter or type was not retained. No scores/full trace or shared seal was saved.
+Independent closure passed restoration, exact42/stop, seven idle counters,
+15 inner and one outer owner-cleanup pairs, and retained EX through cleanup.
+Failure evidence retention is being corrected through the same collector;
 shared-reference import and numerical controls remain pending.
 The default cold path and restored production stay intact.
 
