@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Stdlib saved numerical/refusal controls; no native imports or network."""
 import copy
+from contextlib import redirect_stdout
 import importlib.util
+import io
 import json
 from pathlib import Path
 import struct
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -67,6 +70,48 @@ def completion_fixture(root):
 
 
 class SavedAnalysis(unittest.TestCase):
+    def test_actual_assess_uses_wrapped_producer_identities(self):
+        # Actual assess path: the strict capture reader's identities JSON is
+        # {schema,ranks}, rather than an unwrapped numeric-key dictionary.
+        with tempfile.TemporaryDirectory() as d:
+            def write(path,value):
+                raw=json.dumps(value).encode();path.write_bytes(raw)
+                return {'path':str(path),'sha256':A.sha(raw)}
+            root=Path(d);fixture=root/'fixture';fixture.mkdir();run=root/'run';run.mkdir()
+            manifest=write(fixture/'manifest.json',{'files':{'owned.py':A.OWNED_SHA,'fetch.py':'1'*64}})
+            write(fixture/'plan.json',{'runtime':'/source-only-runtime','bindings':{'completed_capture':{}}})
+            data=run/'remote-evidence';data.mkdir();write(data/'fetch-manifest.json',{})
+            for rank in range(4):
+                directory=data/f'rank-{rank}';directory.mkdir();write(directory/'report.json',{'rank':rank})
+                (directory/'replay.bin').write_bytes(b'')
+            ids={'schema':'GLM53_KDA_BOUNDARY_EXPECTED_PRODUCERS_V1',
+                 'ranks':{str(i):{'pid':100+i,'birth':200+i,'boot':'unit-test-only'} for i in range(4)}}
+            values={'identities':ids,'capture_plan':{},'reader_report':{}}
+            component=SimpleNamespace(source_plan=lambda:{'parameter_source':{},'arithmetic_source_sha256':{}})
+            hosts=('strix-3','strix-4','strix-2','strix-1');seen=[]
+            def read_rank(directory,plan,rank,identity):
+                self.assertEqual(directory,fixture/'capture'/hosts[rank])
+                self.assertIs(identity,ids['ranks'][str(rank)]);seen.append(rank);return {}
+            reader=SimpleNamespace(read_rank=read_rank,analyze_rank=lambda *_:{'lifecycle_joins_exact':True})
+            owned=SimpleNamespace(verify=lambda *_:(component,reader,values,{},{}),
+                validate_output=lambda *_args,**_kwargs:{},HOSTS=hosts,RAW_TOTAL=551288832)
+            fetch=SimpleNamespace(checked_local=lambda *_:None)
+            with patch.object(A,'complete',return_value={}),patch.object(A,'load',side_effect=[owned,fetch]),\
+                 patch.object(A,'rank_analysis',side_effect=lambda _raw,report,*_:report):
+                result=A.assess(fixture,manifest['sha256'],run,{'source_only_test':True})
+            self.assertEqual(seen,list(range(4)))
+            self.assertEqual([r['rank'] for r in result['ranks']],list(range(4)))
+            output=root/'compact.json'
+            argv=['analyze.py','--fixture',str(fixture),'--manifest-sha256',manifest['sha256'],
+                  '--run',str(run),'--root-receipt',str(root/'source-only.json'),
+                  '--root-receipt-sha256','2'*64,'--out',str(output)]
+            with patch.object(sys,'argv',argv),patch.object(A,'assess',return_value=result),redirect_stdout(io.StringIO()):
+                self.assertEqual(A.main(),0)
+            raw=output.read_bytes()
+            self.assertEqual(json.loads(raw),result)
+            self.assertEqual(raw.count(b'\n'),1)
+            self.assertEqual(A.OUTPUT_LIMIT,128*1024**2)
+
     def test_hand_computed_bits_nonfinite_and_cross_dtype(self):
         a=bf16([0x3f80,0x4000,0,0x7fc1,0x7f80,0xff80],[6])
         b=bf16([0x3f81,0x3f80,0x8000,0xffc2,0xff80,0xff80],[6])

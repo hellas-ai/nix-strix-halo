@@ -86,10 +86,20 @@ Focused CPU controls:
 python3 -B test-analysis.py
 ```
 
-Six groups cover hand-computed finite/nonfinite/signed-zero/cross-dtype metrics,
+Seven groups cover hand-computed finite/nonfinite/signed-zero/cross-dtype metrics,
 all253 positions and first divergence, raw hash/extent/dtype/shape corruption,
 actual nested tool/chunk/health completion gates, unbound and protected-output
 refusal, and semantic joins using the existing adapter's actual92-snapshot CPU
 fixture. That last group stubs the numeric comparison only to exercise joins;
 the numerical kernel is independently exercised by the hand-computed controls.
+The actual `assess` entrypoint also checks all four producer identity selections
+from the strict reader's `{schema,ranks}` wrapper. The initial saved v2 analysis
+stopped before numerical reads because it looked up numeric rank keys at the
+top level; the correction uses `identities['ranks'][str(rank)]`, matching the
+unchanged strict capture reader. No native or frozen bytes changed.
+The first complete numerical pass then exceeded the unchanged 128 MiB output
+bound when pretty-printed. Publication now uses compact JSON without dropping
+positions, producer metrics or losses; the same bound and exclusive-write guard
+remain. The actual CLI CPU control re-parses its compact output and verifies
+the unchanged limit. Those failed attempts created no numerical result file.
 No actual native replay or numerical result is qualified by these tests.

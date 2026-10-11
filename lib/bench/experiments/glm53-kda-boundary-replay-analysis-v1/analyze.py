@@ -385,7 +385,7 @@ def assess(fixture, manifest_sha, run, completion_ref):
     ids=values['identities'];capture_plan=values['capture_plan'];reports=[]
     for rank in range(4):
         directory=data_root/f'rank-{rank}';report=json.loads((directory/'report.json').read_bytes())
-        data=reader.read_rank(fixture/'capture'/owned.HOSTS[rank],capture_plan,rank,ids[str(rank)])
+        data=reader.read_rank(fixture/'capture'/owned.HOSTS[rank],capture_plan,rank,ids['ranks'][str(rank)])
         need(reader.analyze_rank(data,capture_plan)['lifecycle_joins_exact'],'ORIGINAL_CAPTURE_JOIN_DRIFT')
         reports.append(rank_analysis((directory/'replay.bin').read_bytes(),report,data,component))
     return dict(schema=SCHEMA,status='COMPLETE_SAVED_NUMERICAL_DIAGNOSTIC_WITHOUT_NUMERICAL_PASS',
@@ -422,7 +422,7 @@ def main():
     need(all((args.fixture,args.manifest_sha256,args.run,args.root_receipt,args.root_receipt_sha256,args.out)), 'UNBOUND_SAVED_ANALYSIS')
     out=fresh_output(args.out,[args.fixture,args.run,HERE,HERE.parent/'glm53-kda-cache-boundary-reader-v1'])
     value=assess(args.fixture,args.manifest_sha256,args.run,dict(path=str(plain(args.root_receipt)),sha256=args.root_receipt_sha256))
-    raw=(json.dumps(value,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
+    raw=(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
     need(len(raw)<=OUTPUT_LIMIT,'ANALYSIS_OUTPUT_BOUND')
     with out.open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
     print(json.dumps(dict(status=value['status'],output=dict(path=str(out),sha256=sha(raw)),numerical_pass=False)))
