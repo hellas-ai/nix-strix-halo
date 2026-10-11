@@ -1,0 +1,77 @@
+{
+  "CPU_route_discovery": false,
+  "CPU_tensor_readback_or_sync": false,
+  "baseline_installed_source": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "dacd4b8492a6b7625a72d9f642eb0961c984f8d4259512ef63e16f49c5fe3d1f"
+  },
+  "baseline_module_AST_sha256": "c21398609c7d42e54d4c9251bd971ee22f56129308d335c45b1624774df722e6",
+  "baseline_route_source_sha256": "af29b9b32357b37c04f8c979eedc8de8c3ccaaece4fb83b3db20d4c6d96ae56e",
+  "current_stream_both_launches": true,
+  "flag": "SGLANG_GLM53_MOE_EXPERT_PAIR",
+  "flag_allowed": [
+    "0",
+    "1"
+  ],
+  "flag_default": "0",
+  "model_qualification": null,
+  "native_qualification": null,
+  "original_C1_down_other_shapes_preserved": true,
+  "original_nsr2_skip_false_compatibility": "UNQUALIFIED; same0wm-derived A/B skiptrue is independent from production compatibility",
+  "patch_sha256": "1702d4823f6b9b33194336a0e9c7fd8f7531ecde5d339656d1efd43a1a5e0d74",
+  "patched_source_sha256": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "a138b892ddd4453483d0e13b81587c3413e53224c727f8270eb9beb6acf1082b",
+    "kernels/ops/moe/glm53_moe_expert_pair_dispatch.py": "11b46a1dbfc2d7e1eb64599d0fcf20cdbd7e809319296179296827a8dbcd04b0",
+    "kernels/ops/moe/glm53_moe_expert_pair_kernels.py": "620705b6bb6711e47b148671560593cac49a63c36b641d69f4ab536c9826af02",
+    "kernels/ops/moe/glm53_moe_expert_pair_launch.py": "8b24da6f4d42601bcc0cef3be5cf8df5a3a326537ba14c1b094d86fa7dc8ea91"
+  },
+  "pool_limit": "longC4 sealed prompts137747 exceed restored131072 pool before outputs; both A/B need jointly declared/qualified196608/.83 or smaller matched workload",
+  "prototype_source_sha256": {
+    "launch.py": "8b24da6f4d42601bcc0cef3be5cf8df5a3a326537ba14c1b094d86fa7dc8ea91",
+    "pair-kernel.py": "620705b6bb6711e47b148671560593cac49a63c36b641d69f4ab536c9826af02"
+  },
+  "restored_API_metadata": {
+    "chunk": 1024,
+    "context": 131072,
+    "graph_buckets": [
+      1,
+      2,
+      4
+    ],
+    "max_requests": 4,
+    "memory_fraction": 0.75,
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/restored-production-config-readback-root-v1.json",
+    "pool": 131072,
+    "prefill_decode_interval": 0,
+    "scope": "Root-observed selected API metadata, not retained kernels/handles or process identity.",
+    "sha256": "439b3bc29e6f550d650c1566cc67162b3a26e2f455e89aec3376719162415692",
+    "spec_algorithm": null
+  },
+  "schema": "GLM53_MOE_EXPERT_PAIR_RUNTIME_SOURCE_V1",
+  "scope": {
+    "BLOCK_N": 2,
+    "K": 4096,
+    "KG": 16,
+    "M": 4,
+    "MUL_ROUTE": false,
+    "N": 1024,
+    "SKIP_ZERO_ROUTE": true,
+    "TOP_K": 8,
+    "metadata_grid": [
+      1
+    ],
+    "num_stages": 1,
+    "num_warps": 4,
+    "observer_enabled": false,
+    "paired_grid": [
+      512,
+      32
+    ],
+    "workspace_bytes": 256,
+    "workspace_dtype": "int32",
+    "workspace_shape": [
+      32,
+      2
+    ]
+  },
+  "status": "UNPROMOTED_NATIVE_AND_MODEL_UNTESTED"
+}

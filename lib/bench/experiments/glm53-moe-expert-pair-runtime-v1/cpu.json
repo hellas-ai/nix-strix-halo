@@ -1,0 +1,23 @@
+{
+  "GPU_or_native_imports": false,
+  "groups": [
+    "patch_AST_only_import_and_kernel_call_guard",
+    "prototype_kernel_and_API_byte_identity",
+    "strict_default_off_flag",
+    "actual_M4_allocation_launch_order_grid_scalars_same_stream",
+    "actual_baseline_fallback_C1_otherM_down_TOPK_mul_skip_observer",
+    "strided_scales_storage_scope_and_fresh_nonalias_workspace"
+  ],
+  "native_numerical_or_model_qualification": false,
+  "patched_source_hashes_checked": true,
+  "plan_sha256": "c06fbd8a1b60d26f216649f1a1614cbea3a63f547aaf43073b49c0fc3f06e21f",
+  "schema": "GLM53_MOE_EXPERT_PAIR_RUNTIME_CPU_V1",
+  "source_sha256": {
+    "kernels/ops/moe/fused_moe_triton_kernels.py": "a138b892ddd4453483d0e13b81587c3413e53224c727f8270eb9beb6acf1082b",
+    "kernels/ops/moe/glm53_moe_expert_pair_dispatch.py": "11b46a1dbfc2d7e1eb64599d0fcf20cdbd7e809319296179296827a8dbcd04b0",
+    "kernels/ops/moe/glm53_moe_expert_pair_kernels.py": "620705b6bb6711e47b148671560593cac49a63c36b641d69f4ab536c9826af02",
+    "kernels/ops/moe/glm53_moe_expert_pair_launch.py": "8b24da6f4d42601bcc0cef3be5cf8df5a3a326537ba14c1b094d86fa7dc8ea91"
+  },
+  "status": "PASS_SOURCE_FLAG_ACTUAL_DISPATCH_AND_API_ONLY",
+  "test_source_sha256": "208c7ccdf4e48828f31c459705f5dd6693bcae9e64bbaa70bc6d6ca6f20731c5"
+}
