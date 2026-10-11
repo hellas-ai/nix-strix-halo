@@ -39,8 +39,12 @@ independent source review passed. The [actual custom-provider replay](../../resu
 completed in session78452/exit0 with 304 snapshots and 908,722,176 raw bytes.
 Independent closure verified exclusive provider readbacks before/after,
 unchanged production identities, exact42/stop, seven idle zeros and owned/EX
-cleanup. Its saved numerical analysis is pending; the completed wheel replay
-retains its original scope. Grad/inference,
+cleanup. The [completed saved provider comparison](../../results/glm53-nsr2-kda-provider-snapshot-comparison-actual-v1.json)
+joins all 304 snapshots by rank and full semantic descriptor: every pair is
+byte-exact, with zero differences across all 128 role/case/field groups. Changing
+the bootstrap/HIP/HSA bundle together did not change these replay outputs or
+states. The existing full saved numerical analysis is still running; the completed
+wheel analysis retains its losses and original scope. Grad/inference,
 autocast/TF32 context and loaded gate-parameter bytes remain unobserved.
 
 ## Current NSR2 packed replay

@@ -189,7 +189,13 @@ The [reviewed collector correction](../../results/glm53-nsr2-original-ordinary-f
 retains an explicitly unqualified partial trace and safe phase/counter failure
 evidence, including hashed monitor errors. Two focused tests and independent
 source review passed; strict idle, requests and restoration remain unchanged.
-No successful reference retry has run. Numerical
+The [second actual attempt](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v2.json)
+retained validated scores as `PARTIAL_UNQUALIFIED`: the post-collection published
+load snapshot had one running request and 4224 used/total/active tokens, with
+all seven fields typed as integers. It independently closed restoration,
+16 owned pairs, 66 recorded process births and retained EX. No final reference
+or shared seal exists. Published cleanup can lag HTTP completion; this does not
+establish the cause or exclude requests outside the campaign lease. Numerical
 assessment requires separate qualification. Default cold measurement remains unchanged.
 
 Root prints the plan with `parent.py --ordinary-seal-plan-template`, freezes

@@ -1,0 +1,91 @@
+{
+  "actual_terminal_chunk": "294737",
+  "actual_tool_exit": 0,
+  "actual_tool_session": 6777,
+  "all_storage_bytes_exact": true,
+  "analyzer_source": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-kda-boundary-replay-analysis-v1/analyze.py",
+    "sha256": "202f92ac5ce68dda4ab614cf669e3e280cb9e5a7cb55908dbf42a53c97a1b19e"
+  },
+  "causal_attribution": "UNASSIGNED",
+  "comparison_control_source_sha256": "4f36d2c7949301a7f48779917917b2eafc65391d5be01fabbec5ec909b6b81a8",
+  "counts": {
+    "bit_exact_pairs": 304,
+    "bytes_per_provider": 908722176,
+    "differing_pairs": 0,
+    "ranks": 4,
+    "semantic_snapshot_pairs": 304
+  },
+  "limits": [
+    "Provider bootstrap/HIP/HSA configuration is changed together, not one library independently.",
+    "Original-serving observation established provider presence, not exclusive original mappings.",
+    "Four TP source shards are sequential isolated replays on one GPU, not a TP model execution.",
+    "Same capture/checkpoint bytes do not attest original model-loaded parameters, original Grad/inference/autocast/TF32 context, or physical pool replication.",
+    "Both genuine completed native control closures are rechecked; this CPU work makes no new process, hardware, lease or health observation.",
+    "Equal storage bytes include identical signed-zero and NaN/Inf payloads; no finite-value or mathematical oracle is asserted for skipped exact comparisons."
+  ],
+  "model_numerical_failure": "RETAINED",
+  "model_quality": "UNASSESSED",
+  "native_receipts": [
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-packed-replay-actual-v1.json",
+      "sha256": "af11bb585fca92ed75026e62fe73a2203ac9c52052949dab84d2768afde2c9da"
+    },
+    {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-original-serving-provider-native-actual-v1.json",
+      "sha256": "c88cd236217b4f275dc9d1ecf0a29e2c9a00086ed29d97fa1952232766b86587"
+    }
+  ],
+  "per_rank": [
+    {
+      "bit_exact_pairs": 76,
+      "bytes_per_provider": 227180544,
+      "differing_pairs": 0,
+      "rank": 0,
+      "snapshot_pairs": 76
+    },
+    {
+      "bit_exact_pairs": 76,
+      "bytes_per_provider": 227180544,
+      "differing_pairs": 0,
+      "rank": 1,
+      "snapshot_pairs": 76
+    },
+    {
+      "bit_exact_pairs": 76,
+      "bytes_per_provider": 227180544,
+      "differing_pairs": 0,
+      "rank": 2,
+      "snapshot_pairs": 76
+    },
+    {
+      "bit_exact_pairs": 76,
+      "bytes_per_provider": 227180544,
+      "differing_pairs": 0,
+      "rank": 3,
+      "snapshot_pairs": 76
+    }
+  ],
+  "performance": "NOT_COLLECTED",
+  "physical_roofline": "UNASSESSED",
+  "production_promotion": false,
+  "role_case_field_groups": 128,
+  "saved_comparison": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-provider-snapshot-comparison-v1.json",
+    "sha256": "ddb1e61382bbe665a6f6113c6b1eafa882ccbc18ca0e26cf37d64e3cf3c4201d"
+  },
+  "schema": "GLM53_NSR2_KDA_PROVIDER_SNAPSHOT_COMPARISON_ROOT_ACTUAL_V1",
+  "source_and_input_checks": {
+    "arithmetic_runtime": true,
+    "closed_capture_references": true,
+    "component_plan": true,
+    "component_source": true,
+    "output_envelope": true,
+    "packed_replay_specifications": true,
+    "reference_source": true,
+    "saved_reader_source": true,
+    "trained_parameter_bytes": true,
+    "trained_parameter_references": true
+  },
+  "status": "COMPLETE_SAVED_CROSS_PROVIDER_COMPARISON_WITHOUT_MODEL_OR_NUMERICAL_QUALIFICATION"
+}

@@ -31,8 +31,8 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); original reference failed post-collection strict idle and restored, quality pending |
-| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Wheel replay and saved analysis complete; original-provider control collected and independently closed, numerical analysis pending; model numerical FAIL retained |
+| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); two reference attempts failed post-collection idle and restored, quality pending |
+| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay closed; all 304 wheel/provider snapshots byte-exact; full saved analysis running, model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
@@ -89,6 +89,13 @@ Independent closure passed restoration, exact42/stop, seven idle counters,
 The [reviewed failure-retention correction](../lib/bench/results/glm53-nsr2-original-ordinary-failure-observability-source-actual-v1.json)
 passed focused CPU checks and independent review through the same collector;
 shared-reference import and numerical controls remain pending.
+The [second reference attempt](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v2.json)
+retained validated scores as unqualified partial evidence. Its published
+post-collection load snapshot showed one running request and 4224 active tokens;
+all seven counter types were integers. Restoration, 16 owned pairs, 66 recorded
+process births and retained EX independently closed. A successful reference
+seal remains absent; the snapshot does not assign the cause or exclude external
+requests. The current prefill guide owns the bounded idle-wait correction.
 The default cold path and restored production stay intact.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
@@ -145,7 +152,12 @@ extends the same preparer/guardian/helper and requires explicit custom library
 readbacks; its focused CPU and independent source review passed. The
 [actual original-provider control](../lib/bench/results/glm53-nsr2-kda-original-serving-provider-native-actual-v1.json)
 completed all four shards and independently closed raw/source/provider,
-production-health and owned/EX gates. Saved numerical analysis remains pending.
+production-health and owned/EX gates. The
+[completed saved provider comparison](../lib/bench/results/glm53-nsr2-kda-provider-snapshot-comparison-actual-v1.json)
+found all 304 snapshot pairs byte-exact across 128 role/case/field groups.
+Changing the bootstrap/HIP/HSA bundle together did not change these replay
+outputs or states; it does not isolate either library independently. Full saved
+numerical analysis is still running, and the original model FAIL remains.
 Original mapping exclusivity,
 Torch execution context and loaded gate-parameter bytes remain unobserved.
 No quality or performance qualification follows.
