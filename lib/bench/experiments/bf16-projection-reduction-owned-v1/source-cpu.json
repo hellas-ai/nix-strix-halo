@@ -1,0 +1,48 @@
+{
+  "GPU_or_library_or_network_or_lease_execution": false,
+  "bindings": "UNBOUND_NONE",
+  "byte_identical_reuse": {
+    "bf16-reference.py": "845fc61b2aa1c6b89daaece718540de70496f33981c21cf9e907fc33d7f1f774",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "provider-evidence.json": "eab1625f33e11f4edf55825b21f6c7346e97509c4293877ff76889feb2cb70e0",
+    "remote-guardian.py": "e2142cbf3e4e268f9f324f33c4a8205920d8ae9856ad3bd5f464d644c4654a2b"
+  },
+  "fixture_seconds": 600,
+  "full_output_matrix_hash_and_special_value_counts": "PRODUCER_ONLY_UNARCHIVED_ALL_CHANNEL_MATRIX",
+  "guardian_seconds": 630,
+  "model_BLAS_solution": "UNOBSERVED",
+  "model_quality": "UNASSESSED",
+  "native_calls": 24,
+  "numerical_outcomes_retained_without_PASS": true,
+  "outer_parent_seconds": 2100,
+  "parent_SSH_seconds": 660,
+  "preserved_AST_function_counts": {
+    "parent-arm.py": 13,
+    "supervisor.py": 3
+  },
+  "raw_snapshot_bytes": 1316352,
+  "raw_snapshots": 72,
+  "schema": "GLM53_BF16_PROJECTION_REDUCTION_OWNED_SOURCE_CPU_V1",
+  "source_inventory": {
+    "README.md": "99fd9bf22766e8dbd891eb85887a8854247c4af7dd142b8ed04a4afa1f9f7082",
+    "base-projection.py": "3fcf1e418a213d3b5f4aef94f446cb5a9eb0a0626698c6c3c348a38ffbe9cff5",
+    "bf16-reference.py": "845fc61b2aa1c6b89daaece718540de70496f33981c21cf9e907fc33d7f1f774",
+    "channel-references.json": "2fe897649c38ce1994e27a0fc51eacc20b46b0e25cf3cc6b5cb42da5a7f89d4e",
+    "component-cpu.json": "b0ea13d897be311f14141e6aac99ee6f9c493876b29ac37cd649b3c62c908fec",
+    "component.py": "ad0d8e78fac1fd92c472334a58eec8821c5f4fc9d483de9085c5e5841a2f1da8",
+    "data/input-row-bf16.bin": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "parent-arm.py": "c17932613cc9d944bc7bfddedf17df8fc2f8e180f7cac2c44e38387154513b98",
+    "plan-unbound.json": "e4ac176cdc64be65b920853158fd1f163ff4734a402cdc9cfcbece6484438436",
+    "provenance.json": "e6083db95576900071294c8de4f04baabc2271f478fb7c6793b0afb9a3a36b8e",
+    "provider-evidence.json": "eab1625f33e11f4edf55825b21f6c7346e97509c4293877ff76889feb2cb70e0",
+    "remote-guardian.py": "e2142cbf3e4e268f9f324f33c4a8205920d8ae9856ad3bd5f464d644c4654a2b",
+    "remote-helper.py": "03c9f16065fd7c6d10f1ff6a347a28f9e2afacfcd283fbe1dbc8113386330a52",
+    "supervisor.py": "b922e2ed4234d1925f8b3d64a2cd4a023bedc981d186427ceb9566c917f78a48",
+    "test-adapter.py": "83073b39210e1c03445787372098ca63576128a7272c53452ff9966b7e80b4b9"
+  },
+  "status": "SOURCE_ADAPTER_CPU_PROTOCOL_PASS_NATIVE_UNBOUND",
+  "tensor_protocol": "CPU byte stubs through actual leaf/collector/writer/validator; no GEMM or native identity qualification",
+  "test_source_sha256": "83073b39210e1c03445787372098ca63576128a7272c53452ff9966b7e80b4b9",
+  "tests": 5
+}

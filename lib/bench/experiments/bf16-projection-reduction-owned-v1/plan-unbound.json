@@ -1,0 +1,46 @@
+{
+  "bindings": {
+    "HIP_library": null,
+    "native_environment": null
+  },
+  "bounds": {
+    "fixture_seconds": 600,
+    "guardian_seconds": 630,
+    "max_allocated_bytes_exclusive": 1073741824,
+    "max_reserved_bytes_exclusive": 1073741824,
+    "parent_seconds": 660
+  },
+  "candidate_runtime_source_only": "/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20",
+  "hardware_counters": false,
+  "model_requests": false,
+  "modules": {
+    "base-projection.py": "3fcf1e418a213d3b5f4aef94f446cb5a9eb0a0626698c6c3c348a38ffbe9cff5",
+    "bf16-reference.py": "845fc61b2aa1c6b89daaece718540de70496f33981c21cf9e907fc33d7f1f774",
+    "channel-references.json": "2fe897649c38ce1994e27a0fc51eacc20b46b0e25cf3cc6b5cb42da5a7f89d4e",
+    "component-cpu.json": "b0ea13d897be311f14141e6aac99ee6f9c493876b29ac37cd649b3c62c908fec",
+    "component.py": "ad0d8e78fac1fd92c472334a58eec8821c5f4fc9d483de9085c5e5841a2f1da8",
+    "data/input-row-bf16.bin": "f28c8f14e396240e3d9beb0d8bfcaf1ca54c6a1c26630f05cb2a2ac705aced67",
+    "native-v5-helper.py": "5c4219338680d4880fa64fa7a73b48d2743ee6582e61745afa3d190dd6a30821",
+    "provenance.json": "e6083db95576900071294c8de4f04baabc2271f478fb7c6793b0afb9a3a36b8e",
+    "provider-evidence.json": "eab1625f33e11f4edf55825b21f6c7346e97509c4293877ff76889feb2cb70e0"
+  },
+  "output": {
+    "bytes": 1316352,
+    "numerical_calls": 24,
+    "raw_file": "phase-rows.bin",
+    "snapshots": 72
+  },
+  "remote_helper_sha256": "03c9f16065fd7c6d10f1ff6a347a28f9e2afacfcd283fbe1dbc8113386330a52",
+  "runtime": null,
+  "schema": "GLM53_BF16_PROJECTION_REDUCTION_OWNED_PLAN_V1",
+  "scope": "Original-layout projection reduction/row-placement numerical control; original temporal input rows are not reconstructed; no timing, quality, physical roofline or BLAS solution attestation",
+  "source_provider_evidence": {
+    "candidate_provider_compatibility": "Candidate ixij wrapper source references same wheel/Python; new process provider checked at run. Not a new fleet observation.",
+    "native_environment_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/native-environment.json",
+    "native_environment_sha256": "eab1625f33e11f4edf55825b21f6c7346e97509c4293877ff76889feb2cb70e0",
+    "observation_runtime": "/nix/store/0wm0d9hfnj9fz6kkr3l18a6hir5h5z47-sglang-rocm-gfx1151-moe-operands-0.5.20",
+    "resolution_receipt_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/moe-observer-build-v2/native-module-resolution-actual.json",
+    "resolution_receipt_sha256": "bd0cf476172dcbea3ce93c78bd600c78acca87e347f713a813b1d1d785b3eae8"
+  },
+  "timings": false
+}
