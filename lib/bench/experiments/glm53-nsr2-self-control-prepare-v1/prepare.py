@@ -81,10 +81,28 @@ def checkpoint_binding(runtime, proof):
     return checkpoint
 
 
+def cache_depth_binding(runtime, proof):
+    diagnostic = proof.get('cache_depth_diagnostic')
+    check(runtime.get('cache_depth_diagnostic') == diagnostic, 'CACHE_DEPTH_VARIANT_NOT_BOUND')
+    if diagnostic is not None:
+        profile = read(REFERENCE / 'profile.json')
+        selected = profile['cache_depth_diagnostic']
+        expected = {'enabled': True, **{name: selected[name] for name in
+            ('patch_sha256', 'baseline_sources_sha256', 'patched_sources_sha256')}}
+        check(type(diagnostic) is dict and diagnostic.get('enabled') is True
+              and diagnostic == expected
+              and proof.get('schema') == 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1'
+              and proof.get('status') == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+              and proof.get('candidate_runtime') == runtime['runtime']
+              and proof.get('baseline_runtime') == profile['baseline_runtime'],
+              'CACHE_DEPTH_VARIANT_NOT_BOUND')
+    return diagnostic
+
+
 def sources():
     adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
     check(sha(REFERENCE / 'bridge-rebinding.py') ==
-          'e2893dc36d713be4d3edb344b682c82d82b8cb731d59c73fa5d7652c957f4ac6', 'BRIDGE_ADAPTER_CHANGED')
+          '26529cd5aec8b0546a2457782008d937f1742f58fd8501fe4ee7177645117110', 'BRIDGE_ADAPTER_CHANGED')
     plan = adapter.contract()
     stage = read(PLAN); binding = stage['bindings']
     check(binding['stage_receipt'] is None, 'PROPOSAL_STAGE_MUST_REMAIN_NULL')
@@ -114,9 +132,11 @@ def sources():
     if admission is not None:
         check(type(admission) is dict and admission.get('enabled') is True, 'ADMISSION_VARIANT_NOT_BOUND')
     checkpoint = checkpoint_binding(runtime, proof)
+    diagnostic = cache_depth_binding(runtime, proof)
     pins = dict(evidence['file_pins'])
     pins[launcher['launcher_source']['path']] = launcher['launcher_source']['sha256']
-    check(len(pins) == 36 + int(admission is not None) + int(checkpoint is not None), 'WRONG_STAGE_PIN_COUNT')
+    check(len(pins) == 36 + int(admission is not None) + int(checkpoint is not None)
+          + 3 * int(diagnostic is not None), 'WRONG_STAGE_PIN_COUNT')
     return adapter, plan, stage, pins, runtime
 
 
@@ -125,7 +145,10 @@ def launch_environment(expected, runtime):
     admission = proof.get('admission_fix')
     check(runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
     checkpoint_binding(runtime, proof)
+    diagnostic = cache_depth_binding(runtime, proof)
     result = dict(expected)
+    if diagnostic is not None:
+        result['SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'] = '1'
     if admission is None:
         return result, {}
     profile = read(REFERENCE / 'profile.json')
@@ -139,7 +162,9 @@ def launch_environment(expected, runtime):
           and proof.get('candidate_runtime') == runtime['runtime']
           and proof.get('baseline_runtime') == profile['baseline_runtime'], 'ADMISSION_VARIANT_NOT_BOUND')
     check(UNSUPPORTED_NSR2_ENV <= expected.keys(), 'UNSUPPORTED_ENV_SET_CHANGED')
-    removed = {name: result.pop(name) for name in sorted(UNSUPPORTED_NSR2_ENV)}
+    unsupported = UNSUPPORTED_NSR2_ENV - ({'SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'}
+                                        if diagnostic is not None else set())
+    removed = {name: result.pop(name) for name in sorted(unsupported)}
     return result, removed
 
 
@@ -210,6 +235,7 @@ def prepare(stage_path, stage_sha):
     for name in manifest['files']:
         target = BUNDLE / name; target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(old / name, target)
+    adapter.prepare_diagnostic_assets(BUNDLE, plan)
     arm = BUNDLE / 'guards/glm_arm.sh'
     needle = 'G=' + str(old / 'guards')
     check(arm.read_text().count(needle) == 1, 'PRIVATE_GUARD_NEEDLE_CHANGED')
@@ -224,6 +250,8 @@ def prepare(stage_path, stage_sha):
     manifest.update(runtime=plan['bindings']['runtime'], serve=plan['bindings']['launcher'],
                     source_contract=plan, bridge_protocol=adapter.prospective_protocol(plan))
     manifest['experimental_changes'].update(runtime=manifest['runtime'], serve=manifest['serve'])
+    if runtime.get('cache_depth_diagnostic') is not None:
+        manifest['experimental_changes']['SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'] = '1'
     if removed_environment:
         manifest['launch_policy_cleanup'] = {
             'scope': 'Remove only fixed unsupported NSR2 flags in a fresh proven admission variant.',

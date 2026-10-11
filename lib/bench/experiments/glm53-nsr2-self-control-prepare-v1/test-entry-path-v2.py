@@ -164,6 +164,41 @@ def main():
             saved=runtime['checkpoint_grid_fix'];runtime['checkpoint_grid_fix']=dict(checkpoint,patch_sha256='b'*64)
             checkpoint_refuses(lambda:prepare.launch_environment(historical,runtime))
             runtime['checkpoint_grid_fix']=saved
+            selected_depth = profile['cache_depth_diagnostic']
+            diagnostic = json.loads(json.dumps({'enabled': True, **{key:selected_depth[key] for key in
+                ('patch_sha256','baseline_sources_sha256','patched_sources_sha256')}}))
+            runtime['cache_depth_diagnostic'] = diagnostic
+            def depth_refuses(fn):
+                try: fn()
+                except ValueError as error:
+                    assert str(error) == 'CACHE_DEPTH_VARIANT_NOT_BOUND'
+                else: raise AssertionError('UNPROVEN_CACHE_DEPTH_ACCEPTED')
+            depth_refuses(lambda:prepare.launch_environment(historical,runtime))
+            proof['cache_depth_diagnostic'] = diagnostic
+            diagnostic_clean, diagnostic_removed = prepare.launch_environment(historical,runtime)
+            diagnostic_flag = 'SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'
+            assert diagnostic_clean == dict(clean, **{diagnostic_flag:'1'})
+            assert diagnostic_removed == {key:value for key,value in removed.items() if key!=diagnostic_flag}
+            assert len(diagnostic_removed)==21 and historical[diagnostic_flag]=='0'
+            for key,bad in (('enabled',1),('patch_sha256','0'*64),
+                            ('baseline_sources_sha256',{}),('patched_sources_sha256',{})):
+                saved=diagnostic[key];diagnostic[key]=bad
+                depth_refuses(lambda:prepare.launch_environment(historical,runtime));diagnostic[key]=saved
+            for map_key in ('baseline_sources_sha256','patched_sources_sha256'):
+                source_key=next(iter(diagnostic[map_key]));saved=diagnostic[map_key][source_key]
+                diagnostic[map_key][source_key]='0'*64
+                depth_refuses(lambda:prepare.launch_environment(historical,runtime))
+                diagnostic[map_key][source_key]=saved
+            diagnostic['unexpected']=True
+            depth_refuses(lambda:prepare.launch_environment(historical,runtime));diagnostic.pop('unexpected')
+            for key,bad in (('schema','wrong'),('status','FAILED'),('candidate_runtime','wrong'),
+                            ('baseline_runtime','wrong')):
+                saved=proof[key];proof[key]=bad
+                depth_refuses(lambda:prepare.cache_depth_binding(runtime,proof));proof[key]=saved
+            for owner in (runtime,proof):
+                saved=owner.pop('cache_depth_diagnostic')
+                depth_refuses(lambda:prepare.launch_environment(historical,runtime))
+                owner['cache_depth_diagnostic']=saved
             # Actual sources() body: only source readers/qualifier readbacks
             # are fake. All schemas, optional fields and pin counts execute.
             stage={'bindings':{'stage_receipt':None,'runtime':'CPU-candidate','launcher':'CPU-launcher',
@@ -192,18 +227,26 @@ def main():
             counts=[]
             with patch.object(prepare,'load',fixture_load),patch.object(prepare,'read',fixture_read), \
                  patch.object(prepare,'pinned',fixture_pinned):
-                for has_admission,has_checkpoint in ((False,False),(True,False),(False,True),(True,True)):
+                for has_admission,has_checkpoint,has_depth in (
+                    (False,False,False),(True,False,False),(False,True,False),(True,True,False),
+                    (False,False,True),(True,False,True),(False,True,True),(True,True,True)):
                     for field,value,enabled in (('admission_fix',admission,has_admission),
-                                                ('checkpoint_grid_fix',checkpoint,has_checkpoint)):
+                                                ('checkpoint_grid_fix',checkpoint,has_checkpoint),
+                                                ('cache_depth_diagnostic',diagnostic,has_depth)):
                         for owner in (bound_runtime,proof):
                             if enabled:owner[field]=value
                             else:owner.pop(field,None)
-                    count=36+int(has_admission)+int(has_checkpoint)
+                    count=36+int(has_admission)+int(has_checkpoint)+3*int(has_depth)
                     evidence['file_pins']={f'CPU-pin-{i}':'d'*64 for i in range(count-1)}
                     assert len(prepare.sources()[3])==count
                     actual_env=prepare.launch_environment(historical,bound_runtime)
-                    assert actual_env == ((clean,removed) if has_admission else (historical,{}))
-                    counts.append({'admission':has_admission,'checkpoint':has_checkpoint,'stage_pins':count})
+                    expected_env,expected_removed = ((clean,removed) if has_admission else (historical,{}))
+                    if has_depth:
+                        expected_env=dict(expected_env,**{diagnostic_flag:'1'})
+                        expected_removed={key:value for key,value in expected_removed.items() if key!=diagnostic_flag}
+                    assert actual_env == (expected_env,expected_removed)
+                    counts.append({'admission':has_admission,'checkpoint':has_checkpoint,
+                                   'cache_depth_diagnostic':has_depth,'stage_pins':count})
                 for owner in (bound_runtime,proof):
                     saved=owner.pop('checkpoint_grid_fix')
                     checkpoint_refuses(prepare.sources);owner['checkpoint_grid_fix']=saved
@@ -212,6 +255,12 @@ def main():
                 checkpoint_refuses(prepare.sources);bound_runtime['checkpoint_grid_fix']=saved
                 saved=checkpoint['original0039_intent_sha256'];checkpoint['original0039_intent_sha256']='f'*64
                 checkpoint_refuses(prepare.sources);checkpoint['original0039_intent_sha256']=saved
+                for owner in (bound_runtime,proof):
+                    saved=owner.pop('cache_depth_diagnostic')
+                    depth_refuses(prepare.sources);owner['cache_depth_diagnostic']=saved
+                saved=bound_runtime['cache_depth_diagnostic']
+                bound_runtime['cache_depth_diagnostic']=dict(diagnostic,patch_sha256='e'*64)
+                depth_refuses(prepare.sources);bound_runtime['cache_depth_diagnostic']=saved
                 evidence['file_pins'].pop('CPU-pin-0')
                 try:prepare.sources()
                 except ValueError as error:assert str(error)=='WRONG_STAGE_PIN_COUNT'
@@ -226,7 +275,7 @@ def main():
                 trees[str(path.relative_to(baseline))] = ast.parse(path.read_text())
         strings = {node.value for tree in trees.values() for node in ast.walk(tree)
                    if isinstance(node, ast.Constant) and isinstance(node.value,str)}
-        assert not any(any(name in value for name in removed) for value in strings)
+        assert not any(any(name in value for name in prepare.UNSUPPORTED_NSR2_ENV) for value in strings)
         env_tree = trees['srt/environ.py']
         env_class = next(node for node in env_tree.body if isinstance(node,ast.ClassDef) and node.name=='Envs')
         fields = sorted({target.id for node in env_class.body if isinstance(node,ast.Assign)
@@ -251,7 +300,7 @@ def main():
                     called = node.func.id if isinstance(node.func,ast.Name) else node.func.attr
                     if called in ('get_bool_env_var','get_int_env_var','_env_enabled','_get_env'):
                         if node.args and isinstance(node.args[0],ast.Constant) and isinstance(node.args[0].value,str):
-                            assert node.args[0].value not in removed
+                            assert node.args[0].value not in prepare.UNSUPPORTED_NSR2_ENV
                             helper_calls += 1
                         else:
                             dynamic_calls.append((name,ast.unparse(node)))
@@ -297,6 +346,7 @@ def main():
                          'new package resolves its own sibling binding and matched bundle/output paths',
                          'default environment unchanged; exact22 removal and supported-value preservation only with proven admission',
                          'actual sources body binds optional checkpoint pins and36/37/38 counts; missing/mismatch refusals',
+                         'actual sources binds optional0060 exact proof and+3 pins; only proven diagnostic retains flag1',
                          'actual descriptor key resolution, constant-key helper callers and dynamic debug prefix'],
               'optional_variant_stage_pin_counts':counts,
               'environment_source_resolution':resolution,
