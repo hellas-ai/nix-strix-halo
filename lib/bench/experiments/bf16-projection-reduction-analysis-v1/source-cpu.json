@@ -1,0 +1,47 @@
+{
+  "HIP_BLAS_mechanism": "UNASSIGNED",
+  "Torch_or_Triton_import": false,
+  "actual_model_loaded_weights_or_BLAS": "UNOBSERVED",
+  "actual_native_terminal_evidence": "Hash-bound root packet and independent closure; no agent native execution",
+  "actual_saved_analysis": {
+    "calls": 24,
+    "exit": 0,
+    "raw_bytes": 1316352,
+    "snapshots": 72,
+    "tool_session": 84150
+  },
+  "analysis_report": {
+    "path": "lib/bench/results/glm53-bf16-projection-reduction-saved-analysis-v1.json",
+    "sha256": "7e2ac0f113f4bdc4ce5a8b07c3a402b299d4b59b8b46b204d764b37403509bec",
+    "status": "SAVED_NUMERICAL_OBSERVATIONS_WITHOUT_PASS"
+  },
+  "historical_sources_fixtures_and_run_untouched": true,
+  "model_quality": "UNASSESSED",
+  "native_or_library_load": false,
+  "network_or_fleet_or_lease_action": false,
+  "python": {
+    "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+    "sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489"
+  },
+  "schema": "GLM53_BF16_PROJECTION_REDUCTION_SAVED_ANALYSIS_CPU_V1",
+  "source_inventory": {
+    "README.md": "73113d761727cacd12e294b4487886564c4251cbcf12a19d12c72d6b18c8c0ea",
+    "analyze.py": "8ea00bb284832d80e2d5f88d7c579e5b51b2b3c67cff3bb15780da5430e0ef7d",
+    "test-analysis.py": "a63697a6776c4fd235c443a502b08baef64a38f6201f962fce8c64553f398931"
+  },
+  "status": "PASS_SCOPED_CPU_SOURCE_AND_SAVED_DATA_CONTROLS",
+  "tests": {
+    "captured_chunks": [
+      "3f35a4",
+      "1fce06"
+    ],
+    "command": "python3.13 -B lib/bench/experiments/bf16-projection-reduction-analysis-v1/test-analysis.py",
+    "exit": 0,
+    "groups": 3,
+    "scope": [
+      "finite_exact_classes_and_rational_residuals_signed_zero_nonfinite",
+      "actual_root_packet_refused_before_numerical_reads",
+      "unchanged_actual_validator_raw_and_backend_corruption_negatives"
+    ]
+  }
+}
