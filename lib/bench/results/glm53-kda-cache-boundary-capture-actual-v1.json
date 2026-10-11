@@ -1,0 +1,841 @@
+{
+  "actual_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/actual-tool-terminal.json",
+    "sha256": "565fbc8fa06dc401f5e904cd7d4d3e2c0c4c6b6fcfdfdce9bd8d9302e0c2c1cb"
+  },
+  "actual_tool_exit": 0,
+  "actual_tool_session": 74830,
+  "bound_manifest": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-bound-parent-v1/manifest.json",
+    "sha256": "9ebaef1e7701509cffa4600ffc6d5de8bef55f8236a064491b28f7730e8f591d"
+  },
+  "capture_plan": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-plan.json",
+    "sha256": "3edeb937371752d10cdc922255c0ca7639edb89cda9693b6d26c65cafde373b1"
+  },
+  "causal_attribution": "UNASSIGNED",
+  "checks": {
+    "actual_terminal_correspondence": true,
+    "all_required_lifecycle_joins_exact": true,
+    "independent_candidate_scheduler_birth_absence": true,
+    "independent_complete_typed_saved_reader": true,
+    "independent_restored_health_and_declarative_configuration": true,
+    "original_collection_and_restoration_success": true,
+    "original_source_and_installed_package_pins": true,
+    "owned_cleanup_and_independent_original_birth_absence": true,
+    "same_EX_retained_and_closed_after_cleanup": true
+  },
+  "closure": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/independent-closure.json",
+    "sha256": "ba4e65687ee9c17954da21351a3b91243c92f0f661f2a1d0b0aa46061befd943"
+  },
+  "details": {
+    "actual_terminal_correspondence": {
+      "actual_exit": 0,
+      "outer_status": "COMPLETE_LAYER_INPUT_CAPTURE",
+      "parent_checks": {
+        "owned_cleanup_zero": true,
+        "restored_exact42_stop": true,
+        "restored_strict_idle": true,
+        "same_four_boots_and_dropins": true,
+        "session_completed": true
+      },
+      "parent_exit": 0,
+      "parent_failures": []
+    },
+    "all_required_lifecycle_joins_exact": {
+      "mathematical_or_model_quality_equivalence": false,
+      "required_lifecycle_joins_exact": true,
+      "total_joins": 104
+    },
+    "independent_candidate_scheduler_birth_absence": [
+      {
+        "exit_code": 0,
+        "host": "strix-3",
+        "stderr": "",
+        "stdout": "{\"pid\": 1326062, \"birth\": 2780671, \"current_birth\": null, \"boot\": \"6644418a-dffd-4404-a192-d4a44c98336a\", \"recorded_birth_absent\": true}\n"
+      },
+      {
+        "exit_code": 0,
+        "host": "strix-4",
+        "stderr": "",
+        "stdout": "{\"pid\": 1777679, \"birth\": 3325560, \"current_birth\": null, \"boot\": \"649ebe47-91ad-4aea-89d9-57c20ecf3f83\", \"recorded_birth_absent\": true}\n"
+      },
+      {
+        "exit_code": 0,
+        "host": "strix-2",
+        "stderr": "",
+        "stdout": "{\"pid\": 1425549, \"birth\": 3164029, \"current_birth\": null, \"boot\": \"b19dca34-a3e1-474e-8abe-cb937d7cdd40\", \"recorded_birth_absent\": true}\n"
+      },
+      {
+        "exit_code": 0,
+        "host": "strix-1",
+        "stderr": "",
+        "stdout": "{\"pid\": 1503492, \"birth\": 3333484, \"current_birth\": null, \"boot\": \"3c709408-de1e-4d4e-a30f-31c0b1fa287a\", \"recorded_birth_absent\": true}\n"
+      }
+    ],
+    "independent_complete_typed_saved_reader": {
+      "causal_attribution": "UNASSIGNED",
+      "exit_code": 0,
+      "model_quality": "UNASSESSED",
+      "rank_summaries": [
+        {
+          "lifecycle_join_count": 26,
+          "lifecycle_joins_exact": true,
+          "rank": 0,
+          "summary": {
+            "fetch": {
+              "files": {
+                "samples.bin": {
+                  "bytes": 56893040,
+                  "sha256": "fa3b72748c347472d35d2b08a5a5abc7fedee84795a98c2602c40c44ca801734",
+                  "source_identity": [
+                    74,
+                    115137908,
+                    56893040,
+                    1791680342833608300
+                  ]
+                },
+                "samples.jsonl": {
+                  "bytes": 77898,
+                  "sha256": "8323225f2bdfd44ca45d6519089653ef3d04f74869db21c9e662a30e6a7649db",
+                  "source_identity": [
+                    74,
+                    115137910,
+                    77898,
+                    1791680342639609040
+                  ]
+                }
+              },
+              "rank": 0,
+              "scope": "Bounded file snapshot; producer PID identity is not attested by file contents.",
+              "source_stable_during_copy": true
+            },
+            "fetch_sha256": "a8746868e62453450b3110a976a3a76968b96f15950435efc2b105156792e9ea",
+            "index_payload_bytes": 176,
+            "nonfinite_fields": 0,
+            "packet_count": 42,
+            "payload_bytes": 56893040,
+            "positive_packet_count": 27,
+            "positive_payload_bytes": 56892864,
+            "raw_sha256": "fa3b72748c347472d35d2b08a5a5abc7fedee84795a98c2602c40c44ca801734",
+            "record_count": 44,
+            "records_sha256": "8323225f2bdfd44ca45d6519089653ef3d04f74869db21c9e662a30e6a7649db"
+          }
+        },
+        {
+          "lifecycle_join_count": 26,
+          "lifecycle_joins_exact": true,
+          "rank": 1,
+          "summary": {
+            "fetch": {
+              "files": {
+                "samples.bin": {
+                  "bytes": 56893040,
+                  "sha256": "46aff93e7b6d19167f84c3c049fcad0e875f148966d5bb4a1fd5cec9d603a0ee",
+                  "source_identity": [
+                    73,
+                    115137907,
+                    56893040,
+                    1791680345328598782
+                  ]
+                },
+                "samples.jsonl": {
+                  "bytes": 77898,
+                  "sha256": "d36f4d9df90ff65fc6ad9782d897093a70a691ba881a47d0c4ebfef4be61da0d",
+                  "source_identity": [
+                    73,
+                    115137909,
+                    77898,
+                    1791680345134599522
+                  ]
+                }
+              },
+              "rank": 1,
+              "scope": "Bounded file snapshot; producer PID identity is not attested by file contents.",
+              "source_stable_during_copy": true
+            },
+            "fetch_sha256": "d3ad67776b6c6862a0661084e1b3c95ca87c40e20b2820c28034a4d4e2d093c7",
+            "index_payload_bytes": 176,
+            "nonfinite_fields": 0,
+            "packet_count": 42,
+            "payload_bytes": 56893040,
+            "positive_packet_count": 27,
+            "positive_payload_bytes": 56892864,
+            "raw_sha256": "46aff93e7b6d19167f84c3c049fcad0e875f148966d5bb4a1fd5cec9d603a0ee",
+            "record_count": 44,
+            "records_sha256": "d36f4d9df90ff65fc6ad9782d897093a70a691ba881a47d0c4ebfef4be61da0d"
+          }
+        },
+        {
+          "lifecycle_join_count": 26,
+          "lifecycle_joins_exact": true,
+          "rank": 2,
+          "summary": {
+            "fetch": {
+              "files": {
+                "samples.bin": {
+                  "bytes": 56893040,
+                  "sha256": "db49efa2a623253242e179d8c58561739d7051386e350634c8bca8ebf98bdec4",
+                  "source_identity": [
+                    75,
+                    115137903,
+                    56893040,
+                    1791680345431598389
+                  ]
+                },
+                "samples.jsonl": {
+                  "bytes": 77898,
+                  "sha256": "f6a590465d982ea641692c30c6a25cdcea1dd7f2a6e7686ca4c96633d64b7686",
+                  "source_identity": [
+                    75,
+                    115137904,
+                    77898,
+                    1791680345238599125
+                  ]
+                }
+              },
+              "rank": 2,
+              "scope": "Bounded file snapshot; producer PID identity is not attested by file contents.",
+              "source_stable_during_copy": true
+            },
+            "fetch_sha256": "f23fd74fa592301c207216a486af5cfc422065813280a391db089d4ff80d094c",
+            "index_payload_bytes": 176,
+            "nonfinite_fields": 0,
+            "packet_count": 42,
+            "payload_bytes": 56893040,
+            "positive_packet_count": 27,
+            "positive_payload_bytes": 56892864,
+            "raw_sha256": "db49efa2a623253242e179d8c58561739d7051386e350634c8bca8ebf98bdec4",
+            "record_count": 44,
+            "records_sha256": "f6a590465d982ea641692c30c6a25cdcea1dd7f2a6e7686ca4c96633d64b7686"
+          }
+        },
+        {
+          "lifecycle_join_count": 26,
+          "lifecycle_joins_exact": true,
+          "rank": 3,
+          "summary": {
+            "fetch": {
+              "files": {
+                "samples.bin": {
+                  "bytes": 56893040,
+                  "sha256": "4a7d5908802129a57f8efc9a891b54e6fd5cccd438afba6b2e8a8893e3945072",
+                  "source_identity": [
+                    75,
+                    115137900,
+                    56893040,
+                    1791680341415613709
+                  ]
+                },
+                "samples.jsonl": {
+                  "bytes": 77898,
+                  "sha256": "4a25b6579dcf181089d35244d1dbf1ce8cf6d4f7a14d048af65590d0063bccf2",
+                  "source_identity": [
+                    75,
+                    115137902,
+                    77898,
+                    1791680341221614449
+                  ]
+                }
+              },
+              "rank": 3,
+              "scope": "Bounded file snapshot; producer PID identity is not attested by file contents.",
+              "source_stable_during_copy": true
+            },
+            "fetch_sha256": "119e5f83d9b9b3aae568f386700424926d6ee9c8e85b3febdea96fea3b2f8183",
+            "index_payload_bytes": 176,
+            "nonfinite_fields": 0,
+            "packet_count": 42,
+            "payload_bytes": 56893040,
+            "positive_packet_count": 27,
+            "positive_payload_bytes": 56892864,
+            "raw_sha256": "4a7d5908802129a57f8efc9a891b54e6fd5cccd438afba6b2e8a8893e3945072",
+            "record_count": 44,
+            "records_sha256": "4a25b6579dcf181089d35244d1dbf1ce8cf6d4f7a14d048af65590d0063bccf2"
+          }
+        }
+      ],
+      "report": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/saved-localization-independent.json",
+        "sha256": "3209e7e736ef8ce15776cd2652f0bb494a9672803a5ea313fc87df7b1005d67f"
+      },
+      "required_lifecycle_joins_exact": true,
+      "status": "COMPLETE_TYPED_COLLECTION_AND_EXACT_REQUIRED_JOINS",
+      "timing": "UNASSESSED"
+    },
+    "independent_restored_health_and_declarative_configuration": {
+      "after": {
+        "strix-1": {
+          "birth": 3376323,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "dropins": [],
+          "pid": 1522393
+        },
+        "strix-2": {
+          "birth": 3215614,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "dropins": [],
+          "pid": 1448124
+        },
+        "strix-3": {
+          "birth": 2831925,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "dropins": [],
+          "pid": 1349219
+        },
+        "strix-4": {
+          "birth": 3376804,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "dropins": [],
+          "pid": 1800786
+        }
+      },
+      "before": {
+        "strix-1": {
+          "birth": 2556104,
+          "boot": "3c709408-de1e-4d4e-a30f-31c0b1fa287a",
+          "dropins": [],
+          "pid": 1152068
+        },
+        "strix-2": {
+          "birth": 2395395,
+          "boot": "b19dca34-a3e1-474e-8abe-cb937d7cdd40",
+          "dropins": [],
+          "pid": 1042687
+        },
+        "strix-3": {
+          "birth": 2011707,
+          "boot": "6644418a-dffd-4404-a192-d4a44c98336a",
+          "dropins": [],
+          "pid": 911352
+        },
+        "strix-4": {
+          "birth": 2556586,
+          "boot": "649ebe47-91ad-4aea-89d9-57c20ecf3f83",
+          "dropins": [],
+          "pid": 1278755
+        }
+      },
+      "exact42_stop": true,
+      "production_processes_may_change_due_to_candidate_restart": true,
+      "seven_idle_counters_integer_zero": true
+    },
+    "original_collection_and_restoration_success": {
+      "original_parent_checks": {
+        "owned_cleanup_zero": true,
+        "restored_exact42_stop": true,
+        "restored_strict_idle": true,
+        "same_four_boots_and_dropins": true,
+        "session_completed": true
+      },
+      "parent_exit": 0
+    },
+    "original_source_and_installed_package_pins": {
+      "bound_manifest": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-bound-parent-v1/manifest.json",
+        "sha256": "9ebaef1e7701509cffa4600ffc6d5de8bef55f8236a064491b28f7730e8f591d"
+      },
+      "bound_source_files": 3,
+      "installed_source_files": 26,
+      "run_source_files": 20
+    },
+    "owned_cleanup_and_independent_original_birth_absence": {
+      "aggregate": {
+        "anchor_reservation_claim": "NOT_ASSERTED",
+        "remaining_owned_descendants": [],
+        "scope": "aggregate prior birth identities and this controllers adopted children",
+        "status": "PASS"
+      },
+      "independent_local_births": [
+        {
+          "birth": 172668790,
+          "current_birth": null,
+          "pid": 1422272,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172668804,
+          "current_birth": null,
+          "pid": 1422427,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172668831,
+          "current_birth": null,
+          "pid": 1422684,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172668876,
+          "current_birth": null,
+          "pid": 1423058,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172668922,
+          "current_birth": null,
+          "pid": 1423580,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172668959,
+          "current_birth": null,
+          "pid": 1424119,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172668994,
+          "current_birth": null,
+          "pid": 1424709,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172694716,
+          "current_birth": null,
+          "pid": 1594150,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172694756,
+          "current_birth": null,
+          "pid": 1594403,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172694787,
+          "current_birth": null,
+          "pid": 1594508,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172694825,
+          "current_birth": null,
+          "pid": 1594656,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172694859,
+          "current_birth": null,
+          "pid": 1594812,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703708,
+          "current_birth": null,
+          "pid": 1638594,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703740,
+          "current_birth": null,
+          "pid": 1638714,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703772,
+          "current_birth": null,
+          "pid": 1638859,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703805,
+          "current_birth": null,
+          "pid": 1638922,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703838,
+          "current_birth": null,
+          "pid": 1639094,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703869,
+          "current_birth": null,
+          "pid": 1639332,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703901,
+          "current_birth": null,
+          "pid": 1639664,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703934,
+          "current_birth": null,
+          "pid": 1639872,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703967,
+          "current_birth": null,
+          "pid": 1640003,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172703998,
+          "current_birth": null,
+          "pid": 1640244,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172704029,
+          "current_birth": null,
+          "pid": 1640361,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172704060,
+          "current_birth": null,
+          "pid": 1640534,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172704100,
+          "current_birth": null,
+          "pid": 1641005,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172704160,
+          "current_birth": null,
+          "pid": 1641667,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172704221,
+          "current_birth": null,
+          "pid": 1642096,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172704275,
+          "current_birth": null,
+          "pid": 1642637,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172704336,
+          "current_birth": null,
+          "pid": 1644102,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172714849,
+          "current_birth": null,
+          "pid": 1687479,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172743815,
+          "current_birth": null,
+          "pid": 1809546,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172743852,
+          "current_birth": null,
+          "pid": 1809675,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172743884,
+          "current_birth": null,
+          "pid": 1809758,
+          "recorded_birth_absent": true
+        },
+        {
+          "birth": 172743916,
+          "current_birth": null,
+          "pid": 1809878,
+          "recorded_birth_absent": true
+        }
+      ],
+      "normal_cleanup_pairs": 32,
+      "outer_cleanup_pairs": 1
+    },
+    "same_EX_retained_and_closed_after_cleanup": {
+      "device": 41,
+      "inherited_fd": 4,
+      "inode": 114051952,
+      "same_open_description_EX": true,
+      "separate_shared_and_exclusive_opens_blocked": true
+    }
+  },
+  "evidence_file_sha256": {
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-bound-parent-v1/bindings.json": "3a22d05b0233ed1e25cd067adf57a01243c318bcc01bcc1bd7aa86c3d95db2b3",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-bound-parent-v1/manifest.json": "9ebaef1e7701509cffa4600ffc6d5de8bef55f8236a064491b28f7730e8f591d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-bound-parent-v1/parent.py": "8a8c2353e26f8e98c52d904b85abc3e411e6f8d41cdf772d76746ced3be85a31",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-bound-parent-v1/supervisor.py": "994d738d7b1f57e75873f6f5052898006685919e242c7b083dc442fbaafaedbf",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/actual-tool-chunks.json": "bb8dc17d1662c916bbdf7721b772cb355f6a7d6f29cf0ca6da1ab7ae19f88c5a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/actual-tool-terminal.json": "565fbc8fa06dc401f5e904cd7d4d3e2c0c4c6b6fcfdfdce9bd8d9302e0c2c1cb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/independent-reader-terminal.json": "e00184959b5862ccced787afa4049f78611c15320a1e6941cd0761c98a55fd22",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/saved-localization-independent.json": "3209e7e736ef8ce15776cd2652f0bb494a9672803a5ea313fc87df7b1005d67f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/source-actual-tools.json": "65438109c07d637460bba2c8e5a03d753d117da422b5ba2ba2c50b4e466ba569",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/strix-1-candidate-birth-absence.json": "f0303ea350ebb6fd429b3c189065b48704b4e32ba7b3b0dafe6512831433c200",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/strix-2-candidate-birth-absence.json": "e1eb8ccc23e207a920daae0be27824489dc88744d024e3afd297971d05144e25",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/strix-3-candidate-birth-absence.json": "91ef26af700a1b83dcd3d2c7f1fff831fdd2c1e0130068abb09fdf948d6863d5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-capture-root-v1/strix-4-candidate-birth-absence.json": "8108703d154901e5e7faf2fefa7b08c0ebc0743c14b7a2b90842156896b73912",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/controller-owner.json": "1ac03faec79258bc525b085f1a51c23da01bfb9f8644f1b7e9d0a922f37166f0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/lease-acquired.json": "55e4fcb12e624b6ba2aea3117c76e8cd827751489e2f5ed09735191722774912",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/off-parent-completion.json": "e1b632b32186f7e58906aefe95ecf249cb26384df39c3fbb1499ab1a793b6e9d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/off-parent-lease.json": "55e4fcb12e624b6ba2aea3117c76e8cd827751489e2f5ed09735191722774912",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/off-parent-stdout-summary.json": "aca5b2c03cf1ae2865555834be93417eed73fe39d5b5faa6bf7e5db2fd286cd5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/owned-zero-and-retained-lease.json": "934e67f3778cd54396d1dadc893e0b9d879cebf11f3749a7317f3b431c450eef",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/owned/off-parent-cleanup.json": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/owned/off-parent-descendants.json": "8fbea2db22cd08842dacdc999133519a4390d5d10d7d23f3854f8a4859b56d13",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/owned/off-parent-owner.json": "07351c263d9b1cca47ee2e9730eedf49c306cda7242b6044b84b86e11641893c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/owned/off-parent-stderr-summary.json": "2d5be3df47dd7695de363b6c6ca9997485658247256281e99deff3762064e8b9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/result.json": "a5ac2dc10762109818a5549c2325abaa5835cf500c4bc831c224fb555687f586",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor/source-plan.json": "d708f002d9dea34a909f5a91ca58112eb3ab3b1bd3ec9feb1eb0ed8219c357ea",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-1.jsonl": "f54cd92f4e694bd0a53860dc8a98baca1f2d25e4830f948b19bf8bb9b5dfa0c8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-1.jsonl.owner.json": "29fb1362a09805975b4de693857c9ec93bb7fa1eea195828de8f1aaf3aafca11",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-2.jsonl": "06f4c33e72192f871551b5d3471ea2928f66aaad3566cf85bb24f94238425872",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-2.jsonl.owner.json": "5f092b3e608df9487d13a57a4777ffb0d39c86a7eba92a60af3628097898bb78",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-3.jsonl": "7b3f8270f5f2af95d88b99b2066a0b5aeb2c8ac32f275586cf08e28235479f6a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-3.jsonl.owner.json": "3d009c6bff34a85fb0ee67b6ef83b32aa601b2d6c9fdafeb591aae62b0d78519",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-4.jsonl": "1d087d1cefd78abeaaa346f360b8b7af132dfb9e2b0e7a5eb22efc71f68d560b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after-strix-4.jsonl.owner.json": "8e2b7213c7c1d4525986a32ffe76f6b01012d274c01eaf7b240771b5af6f1853",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/after.json": "fd43cf49ee56a9bb35ba065eccc86b5891900cbe594031e93f224098bac74761",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-1.jsonl": "f732b87d5b57f03bccf68fae608d2fffdd893ab3b381ca320e041534fc02d2d7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-1.jsonl.owner.json": "2add245269853e7f37c9f64714d6af64525530aec564bfa76be1406f3a4cb098",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-2.jsonl": "13a99b9d633124a9eedaa359d26c32c2e9724845b0df8e74ff440c01cd2f04d5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-2.jsonl.owner.json": "c80412e5279dc2bbf7afa6a19452f7de823c455bc8209ca2f469bb9d09bb9e1d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-3.jsonl": "17812aafa462c1bb494920fd307b813bfd1d4dc5a136ddc6a744423e7d57c8c4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-3.jsonl.owner.json": "edd927e80c93dc6109458ab432bad45d5622dcd6fd1a7904f7e1e01c469d8d6c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-4.jsonl": "aa8a71b88fbed9dffcaf7d8699cebe99d8790cb782a463d358a86ab549647557",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before-strix-4.jsonl.owner.json": "a0a79635bfa58896241f83144f33fa56e1c1fb0a5d416e28f2cb07a99fa4f780",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/before.json": "0c226c04355ffc8564bf7fb7dc3f77755e495ea0eca2ff72c2b00837866b7928",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/caller-lock.json": "e2d6726990028526dd91de516704f7fbda949f762cf32b4629fd42309b9d5d03",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-1.json": "978724add6c54bc2b2af9e9d401232a7b56f5df3549b86fc5d3f436b130bd196",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-1.jsonl": "b9b5ceb6782aaf4270bfbdbe1a8bea837c506a4d44b8b8e63ea4611097f21fb1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-1.jsonl.owner.json": "1766c8ab5058ed1c14840ea107f4a5c41bcc40ee37ca187d26a7cfa1eb7d6148",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-2.json": "455ead7a9ef26196e79aa9799bcd12e0362bae99c9e9b7c11a795f0c6b66172f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-2.jsonl": "bbbd170d83a38023da75a94a6bde51bb586587292ae0422b06f5d91761057c49",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-2.jsonl.owner.json": "9fa0d861511b55dc9ec13dfc88b88b9dc31cbedb70af2ce1ec1eee374fc40fb5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-3.json": "89cd8f374145bbeacd10b151663a050c3c5997d8e8f25a6d22c12eb6277640c8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-3.jsonl": "72cfcdf240142b128ad480705fdcdf4279441212e629f9be50833415b568f084",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-3.jsonl.owner.json": "48d291e9961d8c58b993b644e554203ffff8d1d3601e925d1637d86a8fd52718",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-4.json": "06f8efed9ff1cc7b09aa93eabed3e91a33f6b624d1eaa5456e5b68fce816a05a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-4.jsonl": "689fb0f2fa372b6699d8a21a344b4a2edd04c2525b9a1b3e11d5a3ed6e275498",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-after-strix-4.jsonl.owner.json": "cec989c59ec1724b8da5559dbb70249fa55e502eb684c10bc95de9e0662933c8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-1.json": "978724add6c54bc2b2af9e9d401232a7b56f5df3549b86fc5d3f436b130bd196",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-1.jsonl": "b9b5ceb6782aaf4270bfbdbe1a8bea837c506a4d44b8b8e63ea4611097f21fb1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-1.jsonl.owner.json": "57289f9a769b21d68c0063a6745026402c858d466c15260a9d5b441cf29fcb34",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-2.json": "455ead7a9ef26196e79aa9799bcd12e0362bae99c9e9b7c11a795f0c6b66172f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-2.jsonl": "bbbd170d83a38023da75a94a6bde51bb586587292ae0422b06f5d91761057c49",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-2.jsonl.owner.json": "608b57c074d71889a2198a768708acab8da51b545c46c629b91ac7c86402a509",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-3.json": "89cd8f374145bbeacd10b151663a050c3c5997d8e8f25a6d22c12eb6277640c8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-3.jsonl": "72cfcdf240142b128ad480705fdcdf4279441212e629f9be50833415b568f084",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-3.jsonl.owner.json": "e4a469dbc8e02d2f9eb61eeafa3c16741eb18089b8d3bd0a1d334d5da06f537a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-4.json": "06f8efed9ff1cc7b09aa93eabed3e91a33f6b624d1eaa5456e5b68fce816a05a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-4.jsonl": "689fb0f2fa372b6699d8a21a344b4a2edd04c2525b9a1b3e11d5a3ed6e275498",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/candidate-before-strix-4.jsonl.owner.json": "c0d31c7c8c3b7ab15db2dd771dfecffc40c9bbfd50192278c925b6a8485994c0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-collection.json": "a50e00abc1b5ed20913bed2475cf244f612f6997a4733832d945544dfd1c8b8c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-1.jsonl": "174144ddbc2d491f8a4da7fca23ff0f7cfabdaebac377176cd8016731fae0661",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-1.jsonl.owner.json": "52f167aadcdde25cb64962ad448ff1a0f6bc670ea88cbe7b491293b09e285f68",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-2.jsonl": "aa82480698cfc06e0fb8b4004f3d77d7c16148d389d6aac83a16d902b7e0f50a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-2.jsonl.owner.json": "4ad5766ffbaea9443c1d5d92626a8cb5d029d90adfb61a29b7d645937e3e32e2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-3.jsonl": "00efab3d45f4ed2fea1df4d8bc4415b1a4461ed4a61d648656173ada5d2806e1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-3.jsonl.owner.json": "3b61a028387eb18b926a07ff121e2280c49bec5b1bcbd902eac80a81e63dc81c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-4.jsonl": "47e526a0e57df26f300e16be476b64640a586c8629110da088ceb82b13ccaa30",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-fetch-strix-4.jsonl.owner.json": "6bef29d5f7141b459393eeaa3637a8789a06025629dd5ade8ff99b519227c18e",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-localization.json": "3209e7e736ef8ce15776cd2652f0bb494a9672803a5ea313fc87df7b1005d67f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-plan.json": "3edeb937371752d10cdc922255c0ca7639edb89cda9693b6d26c65cafde373b1",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-read.jsonl": "b7d46e54100e735b24716ee49fc479d79035c0d12170806141951d531d90511f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-read.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/capture-read.jsonl.owner.json": "9a08daec8ab60f27d75b6691c17779e4205aa74275696449c65fcbf4f95a2195",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-1/fetch.json": "119e5f83d9b9b3aae568f386700424926d6ee9c8e85b3febdea96fea3b2f8183",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-1/samples.bin": "4a7d5908802129a57f8efc9a891b54e6fd5cccd438afba6b2e8a8893e3945072",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-1/samples.jsonl": "4a25b6579dcf181089d35244d1dbf1ce8cf6d4f7a14d048af65590d0063bccf2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-2/fetch.json": "f23fd74fa592301c207216a486af5cfc422065813280a391db089d4ff80d094c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-2/samples.bin": "db49efa2a623253242e179d8c58561739d7051386e350634c8bca8ebf98bdec4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-2/samples.jsonl": "f6a590465d982ea641692c30c6a25cdcea1dd7f2a6e7686ca4c96633d64b7686",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-3/fetch.json": "a8746868e62453450b3110a976a3a76968b96f15950435efc2b105156792e9ea",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-3/samples.bin": "fa3b72748c347472d35d2b08a5a5abc7fedee84795a98c2602c40c44ca801734",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-3/samples.jsonl": "8323225f2bdfd44ca45d6519089653ef3d04f74869db21c9e662a30e6a7649db",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-4/fetch.json": "d3ad67776b6c6862a0661084e1b3c95ca87c40e20b2820c28034a4d4e2d093c7",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-4/samples.bin": "46aff93e7b6d19167f84c3c049fcad0e875f148966d5bb4a1fd5cec9d603a0ee",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/captures/strix-4/samples.jsonl": "d36f4d9df90ff65fc6ad9782d897093a70a691ba881a47d0c4ebfef4be61da0d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-1.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-1.jsonl.owner.json": "05241dba9aa4a983644b998288f539729360c2625cf831b9e769301636837878",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-2.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-2.jsonl.owner.json": "311ee15d383e5c5468a466bb96a35adf7075a226a240f495c828f399f7bd1706",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-3.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-3.jsonl.owner.json": "e1e48b7dd9e4f9629d11b66571241653b7e424efa037dc28cc7cdb20f24d7304",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-4.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-collect-strix-4.jsonl.owner.json": "c5416e8791014c4afc09b68d04e6bc1970a6ab260d7c5c4036487a12e5676d4f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-records-strix-1.jsonl": "6739b71b64611eabab249b7fc5325e8bd57ab277537ab971d118c57881a7bf8d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-records-strix-2.jsonl": "5f2809d737d1d0c8aac682d45a18425887ae1b3c53bfd1f014690363981651d4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-records-strix-3.jsonl": "98a9d336250f016a48a5d85a435bcb0f792478422d8d4a7e5c0712e12442a6c2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/depth-records-strix-4.jsonl": "355e9b9e66fbfa722fed3b4287911ae1574b950a6502357d2b49012cc1019756",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/expected-env.json": "bf0272d36db64ce0f1479aec4574238af372275a658294334dd6acd15db921a9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-coverage.json": "5ebabcb061f9b7bcf7e9503e74ed598d7cdba9f818d8cbda93376f3b850c904a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-1.json": "4ee3ceeba98903d0b11f4e596268b3dc15c28b1c876c21738bf08c619ca689bf",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-1.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-1.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-1.jsonl.owner.json": "cfd484ebe06308cd07447ea2527f2719a999a380a0c1ab9c56b5cb1afd4b351d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-2.json": "9da88cbd301c42c0d77ebccf25754f45f8c532fe9d49456341a823b46afd9d1a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-2.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-2.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-2.jsonl.owner.json": "4a90275550189ae34b16e3368bcb63e25e2b923a6c3316de0c093d106d205f23",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-3.json": "1478162bfaff271e94830ea20a1be4710398044b0333052d2d20f53694c5cf0a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-3.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-3.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-3.jsonl.owner.json": "45b09b080423d300aec007296fb8631a09978daaf99f654af3623dc2daca143b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-4.json": "7b4f73a9fb816b338c05d6b14f169a1d357c83a4d2ce8828d5ff2c6f731bfb7c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-4.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-4.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/forced-strix-4.jsonl.owner.json": "9128d456ddf1652928ccf939f9220369504b1dc56ded330085a93d42e8a993bc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/host-geometry.json": "27a2e25c5b0138b3fdd31e30f387a99a5e8fa83c275cef36fb2ce11dd3c7fc87",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-after-restored-chat-sample-01.json": "cbc0aaabe75d43b5c13766809151881448b762ee5c9a80be3a3019e5daf8e6af",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-after-restored-chat.json": "cbc0aaabe75d43b5c13766809151881448b762ee5c9a80be3a3019e5daf8e6af",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-after-restored-chat.samples.jsonl": "6036489e58fef97c1ea94806b88662e08875b3a7bc83100a154ec61ed7d99fcc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-after-session-sample-01.json": "3cf88bbe7be84ac15c03d146148a772d5ffe1385c7d7bb2c19fb02a4bef38f08",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-after-session.json": "3cf88bbe7be84ac15c03d146148a772d5ffe1385c7d7bb2c19fb02a4bef38f08",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-after-session.samples.jsonl": "3405906f75012480fb2b20c73634738dd5f0603be8d5db7533cb4e174ecf1d92",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-before.json": "2f9011a9a17c463ce0123a946ecaf10ed8656ef1ad5e8295246a7926ce605d25",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-candidate-sample-01.json": "a5b1c4a72ee2b4078ee037a522fc832fe21cc6beaa406aa9f0f36a9c0aeadeec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-candidate.json": "a5b1c4a72ee2b4078ee037a522fc832fe21cc6beaa406aa9f0f36a9c0aeadeec",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/idle-candidate.samples.jsonl": "d5caf9ee427d02db2cfaf494ba464c99ae87146a22054370c243821f15e40d9c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/launch.jsonl": "2d58793a650dc846bb651a2ed722d49a953463da591d130309abdae73c789538",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/launch.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/launch.jsonl.owner.json": "5b919be7c4d1b71145547ff05a246383888f6016c02fece17b2db4191d07d05c",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/numeric/A-full.json": "f0588469712b2376eea9274377e27e03a15cf0affd1c001e005769329e548e8f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/numeric/A-scores.json": "e29cd16eabd59aa403f527a0bb293a7407b8dbe695918cc4c72b47e3ae8807e2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/numeric/B-full.json": "4b85675a552359ce5602ab1397d8ab0e57e0e6ec8d78976511965ae4f3d56854",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/numeric/B-scores.json": "52c8add025cc887267d8308708db4366df7be981c7b25490ee2ad5a4673235c9",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/numeric/assessment.json": "c3c25b92570c99423c659e2ba4bd40068ca5b48cae50d51f83f438ded0377332",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/numeric/expected-hook.json": "235d7af58a3986e121955b5bca87d12ed08f304a0a6ffa73b66a00cb79f6cabb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/numeric/plan.json": "9ae2bfaa23dcfb7945c080091b724466b160fca7337642fc18acd4fcd1a26064",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/numeric/sealed-ids.json": "3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/numeric/server.json": "a92e6280a98118bd1b5e6284634496eb70177f167248fc85790262c262385516",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/parent-arm.py": "8a8c2353e26f8e98c52d904b85abc3e411e6f8d41cdf772d76746ced3be85a31",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/parent-result.json": "cdd4c8ece806e50e94c756c9e44d7ad05cecc23a8e9a1351c70a9ac6fde95635",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/producer-identities.json": "5d83f61c9c08f72d038473bb2be201d9b73211636b05e757f5164c2c2efa33d2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/production-chat.json": "927a93bb23ee54aa072c9da87e7515988fe7f9f499234aa9f9e514955d0606d0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/raw-capture/rank-0/samples.bin": "fa3b72748c347472d35d2b08a5a5abc7fedee84795a98c2602c40c44ca801734",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/raw-capture/rank-0/samples.jsonl": "8323225f2bdfd44ca45d6519089653ef3d04f74869db21c9e662a30e6a7649db",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/raw-capture/rank-1/samples.bin": "46aff93e7b6d19167f84c3c049fcad0e875f148966d5bb4a1fd5cec9d603a0ee",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/raw-capture/rank-1/samples.jsonl": "d36f4d9df90ff65fc6ad9782d897093a70a691ba881a47d0c4ebfef4be61da0d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/raw-capture/rank-2/samples.bin": "db49efa2a623253242e179d8c58561739d7051386e350634c8bca8ebf98bdec4",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/raw-capture/rank-2/samples.jsonl": "f6a590465d982ea641692c30c6a25cdcea1dd7f2a6e7686ca4c96633d64b7686",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/raw-capture/rank-3/samples.bin": "4a7d5908802129a57f8efc9a891b54e6fd5cccd438afba6b2e8a8893e3945072",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/raw-capture/rank-3/samples.jsonl": "4a25b6579dcf181089d35244d1dbf1ce8cf6d4f7a14d048af65590d0063bccf2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/restore.jsonl": "d14787c741aeb1c6d44f674bc6dd8f697b8001f81723430b7d17e6630f57f9cb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/restore.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/restore.jsonl.owner.json": "3afabb2dd4f2eb4e623176d1afcfa145d0d42293994d5f94c5cbef8b077a7080",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/session-long.json": "84696e5b47bd48db1ddc710a9f212cdb5c3dd193931f3367abf145cffda3abcf",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/session.jsonl": "ceaa194f3a7ac384c9ab6eae4c538650563f16073fe7c67db6a62a99ef9e6dae",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/session.jsonl.cleanup.json": "8d2503e95f83727ff40c68462750b66cf81a067fdfd016ef8f0329b32cb09c3a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/session.jsonl.owner.json": "1e32f842ee6c3ca0ac5ed3057d265f011189e4abb0915efdea5764f83f3c5ffc",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/source-sha256.json": "f9825022e6d5425aed9268634bbfc1e707b592ecabec0256f82178c755412611",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/cache-plan-original.json": "3a2c4d46ba3c0791dcdadbfc167d41bd24c1befeb0f169ff7aa28612c23c24a2",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/checkpoint-support.py": "c8b17d407f0741dbf9c201a4d04ca690dda2518461817d285309f297b2772beb",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/glm53-forced-reference-arm-v2.py": "77ece94d155cdd1ba53eb9566403562f07551ef54b1d9e8cc7131605cf1df951",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/glm53-generated-prefix-check.py": "33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/glm53-kda-cache-boundary-nix-build-actual-v1.json": "e9f8d20bf8aee272421fc442507985b1b83aba59a41965c211f44848da4acf92",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/glm53-layer-input-capture-arm-v4.py": "9b198f561debd73cf3b3b8d4ae1d185633a8a7845dbbccdf147e9c899b7c02af",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/glm53-layer-input-capture-arm.py": "4ed6c31dfee2c901000f966fc67cad078eb906f8a7b97e161577756936013ac0",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/glm53-moe-operand-capture-arm-v2.py": "93a8a199074d025669cc504de4d363efd5117c3b84a70040a73f3a5d47044799",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/glm_arm.sh": "c4e5a4d66e2c551d3fb97afdc36fe3c59999e99c3eb40474aefd4ba6b643963f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/glm_rank.sh": "22759ae97f0d4b26273454a6f05ea8de9f446e60e8f5e38f8b5141080cf2ca30",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/numeric-check.py": "5daadf4eada5bbe240b0c2f58dd8a136ee2fe040ce6aee04b4453f855929762d",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/owned-process.py": "4b62cd7dabd86e6a2d3f3a330e76ddc194482d1ae6e849e29fc8976b3b83829f",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/packed1024-construction-arm-v1.py": "22b5eb409bdad337da73ab3ca65922f16b2835df8782a15b962c8c26414dc9d8",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/plan.json": "23355aad7e094c0ba1f770900c1005362ed20392d7c9e82987737fbd205d43e5",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/read.py": "7df89e2daa11dddbe6db4a30763c3eae5feb1805490bc7dcf68771748bfb2411",
+    "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1/src/runtime-stage-result.json": "06030eda505aa994cae69a1cbb3156bb0e6c7bb59ab71f4687ec45b71fd40a35"
+  },
+  "model_quality": "UNASSESSED",
+  "original_results": {
+    "outer": {
+      "cleanup": {
+        "aggregate": {
+          "anchor_reservation_claim": "NOT_ASSERTED",
+          "remaining_owned_descendants": [],
+          "scope": "aggregate prior birth identities and this controllers adopted children",
+          "status": "PASS"
+        },
+        "individual_children": [
+          "off-parent"
+        ],
+        "lease_id": "5ce544a2-09a9-4506-b0a3-0384d937bf35",
+        "retained_lease": {
+          "device": 41,
+          "inherited_fd": 4,
+          "inode": 114051952,
+          "same_open_description_EX": true,
+          "separate_shared_and_exclusive_opens_blocked": true
+        }
+      },
+      "completed_lanes": [
+        {
+          "adaptive": "0",
+          "child_pid": 1422427,
+          "cleanup_sha256": "f5c921989bdd38a4ef9fbe421a11d1e4734d527eaa1911e10f95826e101d76e8",
+          "exit": 0,
+          "label": "codex-layer-input-capture-focused-kda-v1",
+          "owner_sha256": "07351c263d9b1cca47ee2e9730eedf49c306cda7242b6044b84b86e11641893c",
+          "parent_result_sha256": "cdd4c8ece806e50e94c756c9e44d7ad05cecc23a8e9a1351c70a9ac6fde95635",
+          "session_sha256": "84696e5b47bd48db1ddc710a9f212cdb5c3dd193931f3367abf145cffda3abcf"
+        }
+      ],
+      "explicit_unlock_performed": false,
+      "failures": [],
+      "fd_closed_after_cleanup_attempts": true,
+      "fleet_exclusive": false,
+      "numerical_equivalence": "UNASSESSED",
+      "status": "COMPLETE_LAYER_INPUT_CAPTURE"
+    },
+    "parent": {
+      "adaptive": "0",
+      "caller_lock_required_until_return": true,
+      "checks": {
+        "owned_cleanup_zero": true,
+        "restored_exact42_stop": true,
+        "restored_strict_idle": true,
+        "same_four_boots_and_dropins": true,
+        "session_completed": true
+      },
+      "exit": 0,
+      "failures": [],
+      "fleet_exclusive": false,
+      "numerical_equivalence": "UNASSESSED",
+      "production_PIDs_may_change_due_to_arm_restart": true
+    }
+  },
+  "outer": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1-supervisor",
+  "root_launch_commit": "28b15ff1",
+  "run": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-layer-input-capture-focused-kda-v1",
+  "schema": "GLM53_KDA_CACHE_BOUNDARY_ROOT_ACTUAL_V1",
+  "source_scope": "Focused layer0 four-construction suffix capture; D2H copies perturb execution. Lifecycle joins do not prove GPU happens-before or mathematical equivalence.",
+  "status": "PASS_INDEPENDENT_CAPTURE_AND_RESTORATION_AUDIT",
+  "timing": "UNASSESSED"
+}

@@ -170,8 +170,8 @@ Rank1 exact-rounding exceptions3691/5415/5962 are1/5/3 BF16 value steps away.
 It therefore cannot be promoted as a bit-preserving replacement. All12
 same-lane repeats are exact in the archived values; producer hashes agree.
 
-To discriminate the cached-core mechanisms, a separate focused layer0 capture
-would need all253 suffix QKV/gate/beta rows, conv history and FP32 selected
+To discriminate the cached-core mechanisms, the focused follow-up was designed
+to capture all253 suffix QKV/gate/beta rows, conv history and FP32 selected
 initial state *before mutation*, plus tracked-depth1024 state before donation
 and the addressed restored state. One FP32 state is16×128×128×4=1MiB;
 conv history is3×6144×2=36KiB; raw suffix operands are about4MiB/case. The old
@@ -179,5 +179,52 @@ conv history is3×6144×2=36KiB; raw suffix operands are about4MiB/case. The old
 focused budget, not extra fields appended to v4. Cloned operands/state and the
 existing Extend-versus-Generic/FP64 component distinguish arithmetic from state
 content; the KDA output path reuses V storage (`kda.py:1184`), so each replay
-must get independent Q/K/V storage. Such collection/execution remains a
-prospective root-owned measurement. No live work or causal PASS is implied.
+must get independent Q/K/V storage. The capture is completed below; controlled
+component replay remains prospective, with no causal PASS implied.
+
+The focused follow-up completed actual root session74830, exit0, on October11.
+The independent root audit also completed, with an identical full saved-reader
+result. Its [actual receipt](../lib/bench/results/glm53-kda-cache-boundary-capture-actual-v1.json)
+has SHA256 `ff77528b76c3c35fa0f08c5aa1edb4b08ed1b78fa7faae043e5340a87f82a939`;
+the [compact localization](../lib/bench/results/glm53-kda-cache-boundary-localization-actual-v1.json)
+has SHA256 `3593f1e3b43c831918bf2be753c1a058044a3dd894ec5b242420242984d39478`.
+Each rank retains56,893,040 raw bytes:27 positive packets and15 index packets,
+with44 typed records including source/completion markers. Independent scheduler
+PID/birth/boot queries match the writers before and after collection. All26
+mandatory lifecycle joins per rank,104 total, match exact bytes and required
+original view addresses through tracking, donation, copy and initial suffix use.
+
+All253 rows at positions1024–1276 have identical input IDs, positions, QKV,
+beta, forget and norm-gate projections across all four constructions. Cold and
+aligned-cache cases match at every captured boundary. The original packed
+branch and the truncated packed1024 construction also match each other at
+every boundary. Relative to cold, both packed cases already enter the suffix
+with different FP32 recurrent state and BF16 convolution history:
+
+| TP rank | Initial state elements | History elements | Conv output elements | Core output elements |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 54,984 | 12 | 4 | 34,808 |
+| 1 | 67,997 | 25 | 3 | 26,107 |
+| 2 | 76,582 | 21 | 2 | 29,951 |
+| 3 | 48,199 | 14 | 1 | 11,629 |
+
+Counts are elements with different raw words, not individual flipped bits.
+The state has262,144 FP32 elements; each full core suffix has518,144 BF16
+elements. These full-suffix counts expand the old final-row observation and
+remove the previously missing suffix-input/state/history evidence. The copies
+faithfully preserve the observed donor values; this localizes the discrepancy
+before suffix state use. It does not prove which prefix arithmetic produced
+those values, the relative contribution of history versus recurrent state,
+or GPU happens-before from slot/address/byte equality alone. The prepared
+independent-clone Extend/Generic/FP64 replay will separate operand/state effects.
+Original packed peers' operands and final actual-model suffix state are absent.
+
+All32 normal cleanup pairs and the one outer pair pass. Root independently
+observed absence of34 local original births and all four candidate scheduler
+births, retained the same EX through cleanup, and observed the actual outer
+terminal after descriptor close. Production returned exact42/stop and seven
+idle integer zeros with original four boots/dropins restored; service PIDs
+changed through the expected restart. There are207 pinned evidence files.
+The numerical assessment remains `FAIL_BOUNDED_CHOSEN_ID_CHECK`; D2H capture
+perturbs execution, so no timing, quality, candidate promotion or hardware
+roofline conclusion follows from successful collection.
