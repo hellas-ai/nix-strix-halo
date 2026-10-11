@@ -168,6 +168,12 @@ ON model quality, executing kernel roles, compiler-cache effects and a full
 multi-turn OMP improvement remain unqualified. Actual WMMA invocation was not
 recorded. These timings do not establish a physical roofline or promotion.
 
+Future invocation collection belongs in the existing opt-in kernel module and
+quality-arm journal. Require both gate/up and down roles on every rank, joined to
+an eager window and a normal return from the exact kernel call: Triton's AMD exit
+callback runs before its launch-error check, and graph capture callbacks do not
+observe replay. Such records establish successful host submission only.
+
 Use fixed OFF/ON/ON/OFF order in four separate existing
 single-lane outers; keep `adaptive=0` and retain both OFF drift and every loss.
 Derivatives retain the same control/restore functions, 4200-second
@@ -190,23 +196,18 @@ uses this existing parent and outer for one original NSR2/y217 scores/full
 token seal in the current envelope. It preserves the original checker, fixtures,
 sampling, warmups and groups: 320 score outputs and 24 full outputs. Two bounded
 300-second owned children replace the cold measurement block; both attest the
-same inherited EX before HTTP. The [first actual attempt](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v1.json)
-failed post-collection strict idle after scores collection and fixture validation
-returned. Exact traceback digests identify the gate; its failing load counter or
-type was not saved. Neither final trace nor shared seal exists. Production
-restoration and all 15 inner/one outer owned cleanup pairs independently passed.
-The [reviewed collector correction](../../results/glm53-nsr2-original-ordinary-failure-observability-source-actual-v1.json)
-retains an explicitly unqualified partial trace and safe phase/counter failure
-evidence, including hashed monitor errors. Two focused tests and independent
-source review passed; strict idle, requests and restoration remain unchanged.
-The [second actual attempt](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v2.json)
-retained validated scores as `PARTIAL_UNQUALIFIED`: the post-collection published
-load snapshot had one running request and 4224 used/total/active tokens, with
-all seven fields typed as integers. It independently closed restoration,
-16 owned pairs, 66 recorded process births and retained EX. That attempt produced
-no final reference or shared seal. Published cleanup can lag HTTP completion; this does not
-establish the cause or exclude requests outside the campaign lease. Numerical
-assessment requires separate qualification. Default cold measurement remains unchanged.
+same inherited EX before HTTP. Default cold measurement remains unchanged.
+
+| Preserved attempt | Collection outcome | Independent closure |
+| --- | --- | --- |
+| [First](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v1.json) | Failed strict idle after scores collection and fixture validation returned. Traceback digests identify the gate; failing counter/type was not retained. No final trace or seal. | Production restored; 15 inner/one outer owned pairs closed. |
+| [Second](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-failed-actual-v2.json) | Validated scores retained as `PARTIAL_UNQUALIFIED`. Published loads had running=1 and used/total/active=4224; all seven fields were integers. No final reference or seal. | Production restored; 16 owned pairs, 66 recorded births and retained EX closed. |
+
+The [reviewed observability correction](../../results/glm53-nsr2-original-ordinary-failure-observability-source-actual-v1.json)
+retains unqualified partials and safe phase/counter evidence, including hashed
+monitor errors. Two focused tests and independent source review passed. Published
+cleanup can lag HTTP completion; the observed snapshot does not establish the
+cause or exclude requests outside the campaign lease.
 
 The [reviewed bounded-idle correction](../../results/glm53-nsr2-original-ordinary-bounded-idle-source-actual-v1.json)
 reuses the pinned 15-second wait before/after each collector, with fresh sample
@@ -229,9 +230,11 @@ Completion records `ordinary-scores.json`, `ordinary-full.json` and
 `ordinary-token-seal.json`, with original restoration and cleanup gates.
 It reports collection only; cold timing/metric files are not produced.
 
-Shared-reference import into OFF/ON quality arms, common-OFF ordinary neutrality,
-position0 and 114,990-token cold-prefix qualification remain separate work. The
-short reference fixtures do not qualify full OMP chat/EOS/tool behavior.
+The [NSR2 bridge guide](../glm53-nsr2-forced-reference-v2/README.md) owns the
+reviewed shared-reference import and fixed first-token checks for OFF/ON quality
+arms. Actual model controls, common-OFF ordinary neutrality and the 114,990-token
+cold prefix remain unqualified. These short fixtures do not qualify full OMP
+chat/EOS/tool behavior.
 
 ## Historical entrypoints and preserved evidence
 

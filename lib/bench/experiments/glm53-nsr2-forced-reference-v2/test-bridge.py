@@ -362,10 +362,230 @@ def quality_envelope_controls(adapter, plan, old):
             'fixture_transport_calls_are_not_live_observations':True}
 
 
+def shared_reference_controls(adapter, plan, old):
+    """Closed originals, actual source-view loop, and first-token loss controls."""
+    from copy import deepcopy
+    import math
+    root = HERE.parents[1] / 'results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-actual-v3.json'
+    reference = {'path': str(root), 'sha256': 'c400246e66df4e5baa8193f3aa1f07b2ec55be80dcfbf6ee87ff8801b0a8be0b'}
+    viewed=[];source_view=adapter.view
+    def required_view(text,path,name):
+        assert name not in ('closed_ordinary_snapshot','closed_ordinary_lock')
+        viewed.append(name);return source_view(text,path,name)
+    with patch.object(adapter,'view',required_view):
+        artifacts = adapter.shared_reference(reference)
+    assert set(viewed)=={'closed_original_ordinary_validator','closed_ordinary_checker',
+                         'closed_ordinary_bridge','closed_ordinary_envelope_view'}
+    assert len(artifacts) == 18
+    original_view = artifacts['source_envelope_view']
+    assert original_view['original']['path'] == str(HERE / 'bridge-rebinding.py')
+    assert original_view['source']['path'] != original_view['original']['path']
+    assert original_view['source']['sha256'] == original_view['original']['sha256'] == \
+        'ecb6af7efc8a4d62bc07ff31c1b5ab6e6b81cd396031e9abf5d0763fb57cdc43'
+    assert adapter.sha(original_view['original']['path']) != original_view['original']['sha256']
+    frozen = adapter.view(Path(original_view['source']['path']).read_text(),
+                          original_view['source']['path'], 'pre_shared_reference_immutable')
+    for factory in ('bridge_source', 'outer_source', 'prospective_protocol'):
+        assert getattr(adapter, factory)(plan) == getattr(frozen, factory)(plan)
+    with tempfile.TemporaryDirectory(prefix='shared-original-reference-CPU-') as tmp:
+        directory = Path(tmp); bundle = directory / 'bundle'; bundle.mkdir()
+        selected = deepcopy(plan)
+        selected['bindings']['bundle_path'] = str(bundle)
+        selected['quality_envelope'] = adapter.quality_envelope_selection(plan, 'current-nsr2')
+        adapter.prepare_shared_reference_assets(bundle, selected, reference, artifacts)
+        selected['reference_flag'] = adapter.SHARED_REFERENCE_SWITCH
+        assert adapter.validate_shared_reference_assets(selected) == selected['ordinary_prefix_reference']
+        for bad in ({'path': str(root), 'sha256': '0'*64}, {'path': str(root), 'sha256': True},
+                    {'path': 'relative.json', 'sha256': reference['sha256']}):
+            fails(lambda: adapter.shared_reference(bad))
+        actual_root = json.loads(root.read_bytes())
+        for change in (lambda v:v.update(actual_tool_exit=1), lambda v:v.update(actual_tool_exit=False),
+                       lambda v:v['checks'].update(exact42_stop=False),
+                       lambda v:v['seal_collection']['seal'].update(sha256='0'*64)):
+            wrong = deepcopy(actual_root); change(wrong)
+            path = directory / 'wrong.json'; path.write_text(json.dumps(wrong))
+            fails(lambda:adapter.shared_reference({'path':str(path),'sha256':adapter.sha(path)}))
+        source = adapter.bridge_source(selected); outer_source = adapter.outer_source(selected)
+        compile(source, 'imported-bridge-CPU', 'exec'); compile(outer_source, 'imported-outer-CPU', 'exec')
+        for factory, entry in ((adapter.bridge_source, 'live'), (adapter.outer_source, 'main')):
+            changed = factory(selected)
+            if entry == 'main':
+                changed = changed.replace(
+                    'Imported original ordinary NSR2 versus prescribed A/B, including fixed position0; no ordinary common-OFF neutrality, sampled-law, NEXTN, performance or exclusive-fleet claim',
+                    'Same-hook-enabled ordinary versus prescribed DECODE numerical bridge; no flag-off, old-package, sampled-law, NEXTN, performance or exclusive-fleet claim')
+            assert finally_body(functions(changed)[entry]) == finally_body(functions(factory(plan))[entry])
+        # Execute the actual emitted pass loop, with only owned transport calls
+        # mocked. NORMAL imports locally; derive really seals all original IDs.
+        bridge = adapter.driver(bundle, selected)
+        quality = load(old / 'src/lib/bench/glm53-generated-prefix-check.py', 'shared_quality_CPU')
+        for name in ('normal', 'fixtures'):
+            (bundle / name).mkdir()
+            for kind in ('scores', 'full'):
+                file = kind + ('-ids.json' if name == 'normal' else '-requests.json')
+                (bundle / name / file).write_bytes((old / name / file).read_bytes())
+        bridge.verify = lambda _: None
+        bridge.modules = lambda _: (N(load_module=lambda *args:quality), None, None, None)
+        out = directory / 'out'; out.mkdir(); dest = out / 'plain-arm'; dest.mkdir()
+        for phase in ('NORMAL', 'A', 'B'): (out / 'plain' / phase).mkdir(parents=True)
+        calls, events = [], []
+        def command(name, extra): return [name, *extra]
+        def run(argv, label, seconds):
+            calls.append((argv[0], label, seconds))
+            if argv[0] == 'derive': bridge.derive(bundle, out)
+        import time
+        live = functions(source)['live']
+        loop = next(n for n in ast.walk(live) if isinstance(n, ast.For)
+                    and isinstance(n.target, ast.Name) and n.target.id == 'pass_name'
+                    and any(isinstance(v, ast.Constant) and v.value == 'reset-cache' for v in ast.walk(n)))
+        namespace = dict(time=time, deadline=time.monotonic()+2130, check=adapter.check,
+            manifest={'cache_reset_seconds':30,'phase_seconds':300,'bridge_protocol':{'derive_seconds':45}},
+            args=N(url='CPU-no-network'), out=out, dest=dest, KINDS=('scores','full'), PASSES=('A','B'),
+            command=command, run=run, event=events.append, import_normal_trace=bridge.import_normal_trace)
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[loop], type_ignores=[])),
+                     '<actual-shared-pass-loop-CPU>', 'exec'), namespace)
+        assert [v[1] for v in calls] == ['reset-NORMAL','seal-generated-IDs','reset-A','collect-A-scores',
+                                       'collect-A-full','reset-B','collect-B-scores','collect-B-full']
+        assert events == [{'event':'saved-ordinary-trace-import','kind':kind,'model_submission_performed':False}
+                          for kind in ('scores','full')]
+        for kind in ('scores','full'):
+            original = artifacts['trace_'+kind]['source']
+            assert (out/'plain/NORMAL'/(kind+'.json')).read_bytes() == Path(original['path']).read_bytes()
+            trace = json.loads((out/'plain/NORMAL'/(kind+'.json')).read_bytes())
+            assert trace['kind'] == 'exact-id-generated-trace-v1' and trace['ordinary_collection']['kind'] == kind
+            for phase in ('A','B'):
+                derived = bridge.derived_fixture(bundle,out,phase,kind)
+                assert [row['expected_output_ids'] for row in quality.load_rows(derived)] == \
+                       [row['output_ids'] for row in quality.load_rows(trace)]
+        assert not list(out.rglob('*.owner.json')) and not list(out.rglob('*.cleanup.json'))
+        fails(lambda:bridge.import_normal_trace('scores',out/'plain/NORMAL/scores.json'))
+        # Exact copied bytes are sealed independently of original-path proof.
+        item = Path(selected['ordinary_prefix_reference']['files']['trace_scores']['copy']['path'])
+        item.write_bytes(item.read_bytes()+b'\n')
+        fails(lambda:adapter.validate_shared_reference_assets(selected))
+    # Small parser tensors exercise actual assessment arithmetic, not model
+    # equality or a synthetic successful live receipt.
+    with tempfile.TemporaryDirectory(prefix='shared-position0-CPU-') as tmp:
+        bundle = Path(tmp); (bundle/'bridge-dependency.json').write_text(json.dumps({'calibrated_limits':plan['numerical_limits']}))
+        out=bundle/'out'; out.mkdir()
+        selected=dict(plan, ordinary_prefix_reference={})
+        bridge=adapter.driver(bundle,selected); bridge.verify=lambda _:None
+        quality=load(old/'src/lib/bench/glm53-generated-prefix-check.py','p0_actual_math_CPU')
+        bridge.modules=lambda _:(N(load_module=lambda *args:quality),None,None,None)
+        bridge.validate_normal=lambda bundle,kind,trace,quality:trace
+        bridge.reference_function=lambda *args:lambda bundle,kind,phase,trace,quality:trace
+        traces={}
+        for kind,count,length in (('scores',10,32),('full',6,4)):
+            traces[kind]={'groups':[[dict(label=str(i), input_ids=[1,2], output_ids=[0]*length,
+                output_logprobs=[-math.log(2)]*length, output_vocab_logprobs=[[-math.log(2)]*2 for _ in range(length)])
+                for i in range(count)]]}
+        def assess(delta,all_rows=False):
+            for phase in ('NORMAL','A','B'):
+                (out/'plain'/phase).mkdir(parents=True,exist_ok=True)
+                for kind,trace in traces.items():
+                    value=deepcopy(trace)
+                    if phase=='A':
+                        for row in quality.load_rows(value) if all_rows else quality.load_rows(value)[:1]:
+                            row['output_logprobs'][0]+=delta
+                            row['output_vocab_logprobs'][0][0]+=delta
+                    (out/'plain'/phase/(kind+'.json')).write_text(json.dumps(value))
+            value=bridge.assess(bundle,out);adapter.validate_position_zero(value);return value
+        baseline=assess(0)
+        assert baseline['status']=='PASS_NORMAL_FORCED_BRIDGE'
+        assert baseline['same_hook_enabled_normal_forced_bridge_assessed'] is False
+        for value in (assess(.003),assess(.001,True)):
+            assert value['status']=='FAIL_NORMAL_FORCED_BRIDGE'
+            for kind in ('scores','full'):
+                assert value['numerical_bridge'][kind]['comparisons']['A']['NORMAL_minus_forced']['max_abs_delta']==0
+                assert value['numerical_bridge'][kind]['position_zero']['NORMAL-A']['within_fixed_limits'] is False
+        wrong=deepcopy(baseline);wrong['numerical_bridge']['scores']['position_zero']['NORMAL-A']['limits']['max_abs_logprob']=.02
+        fails(lambda:adapter.validate_position_zero(wrong))
+        wrong=deepcopy(baseline);wrong['status']='FAIL_NORMAL_FORCED_BRIDGE'
+        fails(lambda:adapter.validate_position_zero(wrong))
+        bad=deepcopy(traces['scores']);bad['groups'][0][0]['output_logprobs'][0]=float('nan')
+        fails(lambda:adapter.position_zero(traces['scores'],bad,'scores',quality))
+        # Exercise the emitted outer completion predicate with parser fixtures,
+        # exact imported originals and mocked independent cleanup. This is a
+        # temporary CPU contract test, never a saved live control receipt.
+        selected=deepcopy(plan);selected['bindings']['bundle_path']=str(bundle)
+        selected['bindings']['bundle_sha256']='a'*64
+        selected['quality_envelope']=adapter.quality_envelope_selection(plan,'current-nsr2')
+        adapter.prepare_shared_reference_assets(bundle,selected,reference,artifacts)
+        selected['reference_flag']=adapter.SHARED_REFERENCE_SWITCH
+        outer=adapter.outer(bundle,selected)
+        controls=bundle/'outer-contract';controls.mkdir();(controls/'plain-arm').mkdir()
+        control=functions(adapter.outer_source(selected))['control_receipt']
+        required=next(n for n in control.body if isinstance(n,ast.Assign)
+                      and any(isinstance(t,ast.Name) and t.id=='required' for t in n.targets))
+        names={}
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[required],type_ignores=[])),
+                     '<actual-outer-required-files-CPU>','exec'),names)
+        for relative in names['required']:
+            path=controls/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('{}')
+        def write(relative,value):
+            (controls/relative).write_text(json.dumps(value))
+        for kind in ('scores','full'):
+            path=controls/'plain/NORMAL'/(kind+'.json');path.unlink()
+            adapter.import_normal_trace(selected,kind,path)
+        nodes={host:{} for host in ('strix-1','strix-2','strix-3','strix-4')}
+        for side in ('configuration.json','configuration-after.json'):
+            write('plain-arm/'+side,{'nodes':nodes})
+        write('normal-c4-coverage.json',{'status':'UNASSESSED_0038_ABSENT_IN_NSR2',
+            'normal_every_position_c4_assessed':False,'full_normal_c4_assessed':False,
+            'scope':'No ordinary graph C4 proof. All-rank forced C4 positions remain mandatory.'})
+        write('forced-coverage.json',{'status':'PASS_DUPLICATE_DECODE_COVERAGE',
+            'per_rank':{host:{'forced_positions':688,'decode_positions':656,
+                'passes':{phase:{'forced_positions':344,'decode_positions':328,
+                    'c4_score_decode_records':[1,1]} for phase in ('A','B')}} for host in nodes}})
+        outer.cleanup_zero=lambda _:True
+        flags=('sampling_distribution_tested','thresholds_widened',
+            'normal_unforced_hook_preservation_assessed','candidate_quality_tested','extend_recollected',
+            'reference_flag_off_equivalence_assessed','old_package_equivalence_assessed',
+            'normal_every_position_c4_assessed','exclusive_fleet_assessed')
+        def outer_receipt(value):
+            write('normal-forced-bridge.json',value)
+            receipt=dict(bundle_sha256='a'*64,restored=True,status=value['status'],
+                reference_switch=adapter.SHARED_REFERENCE_SWITCH,
+                same_hook_enabled_normal_forced_bridge_assessed=False,original_ordinary_reference_imported=True,
+                **{name:False for name in flags})
+            receipt['files']={str(path.relative_to(controls)):adapter.sha(path)
+                for path in controls.rglob('*') if path.is_file() and path.name!=outer.RECEIPT}
+            write(outer.RECEIPT,receipt)
+            return receipt
+        for value in (baseline,assess(.003)):
+            outer_receipt(value)
+            checked=outer.control_receipt(controls,0 if value['status']=='PASS_NORMAL_FORCED_BRIDGE' else 1)
+            assert checked['valid_completed_control'] is True
+            assert checked['same_hook_enabled_normal_forced_bridge_assessed'] is False
+            assert checked['original_ordinary_reference_imported'] is True
+        def rejected_outer():
+            try:outer.control_receipt(controls,0)
+            except (AssertionError,ValueError):return
+            raise AssertionError('OUTER_IMPORTED_CONTRACT_NEGATIVE_ACCEPTED')
+        receipt=outer_receipt(baseline);receipt['same_hook_enabled_normal_forced_bridge_assessed']=True
+        write(outer.RECEIPT,receipt);rejected_outer()
+        outer_receipt(baseline)
+        import_receipt=controls/'plain/NORMAL/scores-import.json'
+        saved=import_receipt.read_bytes();import_receipt.write_text('{}')
+        # Reseal the inventory so the actual import-receipt check is exercised.
+        outer_receipt(baseline);rejected_outer();import_receipt.write_bytes(saved)
+        outer_receipt(baseline);outer.cleanup_zero=lambda _:False;rejected_outer()
+    return {'actual_closed_root_receipt':reference,'original_closure_files_rehashed':130,
+        'authenticated_archive_used_instead_of_changed_W_source':True,'immutable_original_G_dependency_retained':True,
+        'all_source_refs_authenticated_only_consumed_three_modules_executed':True,
+        'default_source_views_and_protocol_exact':True,'unchanged_owned_restoration_finally_AST':True,
+        'actual_emitted_loop_imports_two_exact_traces_and_derives_all320_24_IDs':True,
+        'no_fictional_model_submission_or_owner_records_for_import':True,
+        'position0_only_max_and_mean_losses_fail_while_positive_positions_exact':True,
+        'all_three_fixed_comparisons_and_six_full_position0_diagnostics':True,
+        'actual_outer_control_receipt_accepts_both_numerical_statuses_and_rejects_false_scope_import_cleanup':True,
+        'wrong_proof_types_hashes_and_copied_bytes_refused':True,'native_or_model_quality_qualification':False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--quality-envelope-only', action='store_true')
+    parser.add_argument('--shared-reference-only', action='store_true')
     args = parser.parse_args()
     adapter = load(HERE / 'bridge-rebinding.py', 'nsr2_bridge_CPU_adapter')
     plan = adapter.contract()
@@ -375,6 +595,15 @@ def main():
         raise AssertionError('CHILD_LEASE_NETWORK_FORBIDDEN')
     with patch.object(subprocess, 'Popen', forbidden), \
          patch.object(urllib.request, 'urlopen', forbidden):
+        if args.shared_reference_only:
+            checks=shared_reference_controls(adapter,plan,Path(plan['historical_bundle']))
+            value={'schema':'GLM53_NSR2_SHARED_ORDINARY_REFERENCE_ADAPTER_CPU_V1',
+                'status':'PASS_CLOSED_REFERENCE_IMPORT_AND_FIXED_POSITION0_CPU_ONLY',
+                'source_sha256':{name:adapter.sha(HERE/name) for name in ('bridge-rebinding.py','test-bridge.py')},
+                'checks':checks,'child_network_lease_model_calls':0}
+            with args.out.open('x') as stream:
+                json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+            print(json.dumps({'status':value['status'],'sha256':adapter.sha(args.out)}));return
         if args.quality_envelope_only:
             checks=quality_envelope_controls(adapter,plan,Path(plan['historical_bundle']))
             value={'schema':'GLM53_NSR2_CURRENT_QUALITY_ENVELOPE_ADAPTER_CPU_V1',

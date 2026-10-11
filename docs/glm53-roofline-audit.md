@@ -80,8 +80,9 @@ requires all seven exact integer-zero counters within 15 seconds and retains saf
 samples. The final scores gate reached zero on its second sample. The seal
 qualifies original unforced-token collection only.
 The [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md)
-owns the reviewed WMMA/current-envelope preparation options. Shared-seal import,
-model quality and full OMP qualification remain pending.
+owns the reviewed WMMA/current-envelope preparation options, authenticated
+shared-reference import and fixed first-token checks. Actual OFF/ON model quality,
+ordinary compatibility and full OMP qualification remain pending.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
 binds the completed grid-OFF control and the incomplete grid-ON control.

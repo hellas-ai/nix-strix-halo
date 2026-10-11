@@ -1,0 +1,88 @@
+{
+  "API": "prepare(stage_receipt, stage_receipt_sha256, *, moe_wmma=None, quality_envelope=None, ordinary_prefix_reference=None, ordinary_prefix_reference_sha256=None)",
+  "CLI_pair": [
+    "--ordinary-prefix-reference",
+    "--ordinary-prefix-reference-sha256"
+  ],
+  "actual_source_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-shared-reference-source-cpu-v2.json",
+    "sha256": "5deda5d2f8dba5db70a8eff80ea4371bd1ca0320b81e0da8ee7d5f4f831de12e"
+  },
+  "authenticated_original": {
+    "archive_resolution_key": [
+      "original_path",
+      "original_sha256"
+    ],
+    "changed_W_source_not_falsely_rehashed_as_original": true,
+    "copied_bundle_claimed_self_contained": false,
+    "immutable_original_G_dependency_retained": true,
+    "immutable_original_evidence_files": 130,
+    "independent_closure": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-original-ordinary-seal-independent-closure-v3.json",
+      "sha256": "441d21ef44874ec07db5362387bf0f32f11c4832ab919b4b012125878dc6f627"
+    },
+    "root_packet": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-actual-v3.json",
+      "sha256": "c400246e66df4e5baa8193f3aa1f07b2ec55be80dcfbf6ee87ff8801b0a8be0b"
+    }
+  },
+  "cold114990_first_token_and_full_OMP_quality": "UNASSESSED",
+  "completed_stage_unchanged": {
+    "accepted_for_independent_flag_choices": [
+      "0",
+      "1"
+    ],
+    "plan": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-stage-plan-v2.json",
+      "sha256": "4cd069a3329e5df3dbbe59b818ef1f21210b3856bfbc85b4fdf1346acdea8b37"
+    },
+    "raw_result": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json",
+      "sha256": "d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d"
+    }
+  },
+  "consolidation": "Reuse existing preparer/adapter/outer; no wrapper; authenticate five original source refs, execute only three consumed helpers.",
+  "default_behavior": "Marker-free NORMAL collection, source views and stdout unchanged; WMMA default OFF.",
+  "immutable_pre_change_commit": "131d78208cf058f993e0eaf332f9df7c0c6db156",
+  "independent_source_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-shared-reference-independent-source-review-v1.json",
+    "sha256": "c93372856a13efc8042f2ebea72b234214d2c45ab7fbbaefe0ce119fcb57c452"
+  },
+  "model_quality": "UNASSESSED",
+  "new_build_stage_bundle_or_model_actions": false,
+  "ordinary_common_OFF_sampling_compatibility": "UNASSESSED",
+  "performance": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "schema": "GLM53_NSR2_SHARED_ORDINARY_REFERENCE_SOURCE_ROOT_ACTUAL_V1",
+  "scope": {
+    "NORMAL_model_submissions_in_import_mode": 0,
+    "NORMAL_owner_records_fabricated": 0,
+    "default_NORMAL_HTTP_path_unchanged": true,
+    "existing_packed_C4_failures_superseded": false,
+    "numerical_failure_preserved_as_completed_diagnostic": true,
+    "numerical_quality_or_performance_qualified": false,
+    "original_full_vectors": 24,
+    "original_scores_positions": 320,
+    "position_zero": {
+      "abs_mean_nll": 0.0005,
+      "comparisons": [
+        "NORMAL-A",
+        "NORMAL-B",
+        "A-B"
+      ],
+      "full_first_tokens": 6,
+      "full_vectors_diagnostic_only": true,
+      "max_abs_logprob": 0.002,
+      "score_first_tokens": 10
+    },
+    "positive_DECODE_limits_unchanged": true,
+    "same_hook_enabled_normal_forced_bridge_assessed": false
+  },
+  "source_pins": {
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/bridge-rebinding.py": "029b88e251881f6ea82f54b257753a2a9a771114c66d7c925539bbe8b8e5d6b7",
+    "lib/bench/experiments/glm53-nsr2-forced-reference-v2/test-bridge.py": "82452813d5e3eda3cd9dfe5a48243eb01baeacb4b6ff28655a8287c29d467566",
+    "lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/prepare.py": "633060b994d546921d6d3c830a71182af3bc8b6058368eca409d6a73809bdfcc",
+    "lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/test-source.py": "1725c32925a7a26b7c8b14e8943167755a56f9488a7ad48aa74c3be85aa622a2"
+  },
+  "status": "PASS_REVIEWED_SHARED_REFERENCE_IMPORT_AND_FIXED_POSITION_ZERO_CPU_ONLY"
+}

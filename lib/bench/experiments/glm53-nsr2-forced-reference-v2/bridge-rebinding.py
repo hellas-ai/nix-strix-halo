@@ -5,9 +5,11 @@ import hashlib
 import importlib.util
 import inspect
 import json
+import math
 import os
 from pathlib import Path
 import shlex
+import re
 import sys
 from types import ModuleType
 
@@ -52,6 +54,10 @@ QUALITY_VIEW_PINS = {
     'glm53-quality-arm.py': '2e3e18967151a820e8088d6e9f88ea3d5a65b9d0fa187790ce02bd4c24d4c59d',
     'glm53-generated-prefix-check.py': '33f2b302d9dace617df1600131e2d7e89ac7eb756a58d9b3c43426a05ecaec5a',
     'glm53-indexer-boundary-smoke.py': '5835ba9d1bef7d601d7cbed0864317dac90367a182695511d6f256305fefd6ef'}
+SHARED_REFERENCE_SCHEMA = 'GLM53_ORIGINAL_NSR2_ORDINARY_SEAL_ROOT_ACTUAL_V1'
+SHARED_IMPORT_SCHEMA = 'GLM53_NSR2_SHARED_ORDINARY_PREFIX_IMPORT_V1'
+SHARED_REFERENCE_SWITCH = 'Imported original ordinary NSR2; reference1 only for prescribed A/B IDs.'
+POSITION_ZERO_LIMITS = {'max_abs_logprob': .002, 'abs_mean_nll': .0005}
 CACHE_DEPTH_PROOF = {
     'enabled': True,
     'patch_sha256': '71f92514318697b95b2480110e3356947c1c8e1220e5f9147e0bc52f1269f08e',
@@ -78,6 +84,220 @@ def check(value, code):
         raise ValueError(code)
 
 
+def shared_reference(row, copies=None):
+    """Authenticate a closed original collection; never contact a server."""
+    copies = {} if copies is None else copies
+    artifacts = {}
+    def resolved(ref):
+        check(type(ref) is dict and set(ref) == {'path', 'sha256'}
+              and type(ref['path']) is str and Path(ref['path']).is_absolute()
+              and '..' not in Path(ref['path']).parts and type(ref['sha256']) is str
+              and re.fullmatch('[0-9a-f]{64}', ref['sha256']), 'SHARED_REFERENCE_PIN')
+        actual = copies.get((ref['path'], ref['sha256']), ref)
+        path = Path(actual['path'])
+        check(not path.is_symlink() and sha(path) == ref['sha256'], 'SHARED_REFERENCE_CHANGED')
+        return path
+    def read(ref): return json.loads(resolved(ref).read_bytes())
+    def asset(name, ref, source=None):
+        source = ref if source is None else source
+        resolved(source)
+        artifacts[name] = {'original': dict(ref), 'source': dict(source)}
+        return None if Path(source['path']).suffix == '.py' else read(source)
+    root = asset('reference', row)
+    check(type(root) is dict and root.get('schema') == SHARED_REFERENCE_SCHEMA, 'SHARED_REFERENCE_SCHEMA')
+    packet = {name: root['seal_collection'][name] for name in ('collection_plan', 'seal')}
+    packet['independent_closure'] = root['independent_closure']
+    closure = asset('independent_closure', packet['independent_closure'])
+    checks = {'actual_successful_terminal_correspondence', 'all_four_typed_idle_ledgers_and_final_zero_verified',
+        'all_owned_and_aggregate_zero', 'candidate_identity_and_configuration_unchanged', 'exact42_stop',
+        'frozen_sources_and_fixtures_unchanged', 'independent_original_local_births_absent',
+        'original_four_boots_and_dropins_restored', 'original_runtime_candidate_readback',
+        'original_unforced_scores320_full24_seal_verified', 'root_live_controller_EX_proof_verified',
+        'same_EX_through_cleanup_closed', 'seven_restored_idle_integer_zero'}
+    check(root['schema'] == 'GLM53_ORIGINAL_NSR2_ORDINARY_SEAL_ROOT_ACTUAL_V1'
+          and closure['schema'] == 'GLM53_ORIGINAL_NSR2_ORDINARY_SEAL_ROOT_CLOSURE_V1'
+          and root['status'] == closure['status'] == 'ORIGINAL_UNFORCED_COLLECTION_RESTORATION_AND_OWNED_CLEANUP_PASS'
+          and type(root['actual_tool_exit']) is int and root['actual_tool_exit'] == 0
+          and all(set(value['checks']) == checks and all(value['checks'][key] is True for key in checks)
+                  for value in (root, closure)), 'SHARED_REFERENCE_NOT_CLOSED')
+    check(root['independent_closure'] == packet['independent_closure']
+          and root['seal_collection'] == closure['seal_collection']
+          and root['source_bindings'] == closure['source_bindings']
+          and root['actual_tool_input'] == closure['actual_tool_input'], 'SHARED_REFERENCE_CLOSURE_CHANGED')
+    inventory = closure['evidence_file_sha256']
+    check(type(inventory) is dict and inventory, 'SHARED_REFERENCE_INVENTORY')
+    for path, pin in inventory.items():
+        resolved({'path': path, 'sha256': pin})
+        check(not Path(path).is_symlink() and sha(path) == pin, 'SHARED_REFERENCE_CHANGED')
+    collection = root['seal_collection']
+    check(collection['collection_plan'] == packet['collection_plan'] and collection['seal'] == packet['seal'],
+          'SHARED_REFERENCE_SEAL_CHANGED')
+    for ref in (root['parent_result'], root['outer_result'], packet['collection_plan'], packet['seal'],
+                *collection['traces'].values()):
+        check(inventory.get(ref['path']) == ref['sha256'], 'SHARED_REFERENCE_INVENTORY')
+    parent = asset('parent_result', root['parent_result']); outer = asset('outer_result', root['outer_result'])
+    check(type(parent['exit']) is int and parent['exit'] == 0 and parent['failures'] == []
+          and set(parent['checks']) == {'ordinary_seal_complete', 'owned_cleanup_zero', 'restored_exact42_stop',
+              'restored_strict_idle', 'same_four_boots_and_dropins', 'session_completed'}
+          and all(v is True for v in parent['checks'].values())
+          and outer['status'] == 'COMPLETE_ORIGINAL_NSR2_ORDINARY_SEAL' and outer['failures'] == []
+          and outer['fd_closed_after_cleanup_attempts'] is True
+          and outer['cleanup']['aggregate']['status'] == 'PASS'
+          and outer['cleanup']['aggregate']['remaining_owned_descendants'] == [], 'SHARED_REFERENCE_NOT_CLOSED')
+    tool = asset('actual_tool_input', root['actual_tool_input'])
+    check(type(root['actual_tool_session']) is int and root['actual_tool_session'] > 0
+          and tool['actual_tool_session'] == root['actual_tool_session']
+          and tool['terminal'] == tool['chunks'][-1]
+          and type(tool['terminal']['exit_code']) is int and tool['terminal']['exit_code'] == 0
+          and tool['terminal']['chunk_id'] == root['actual_terminal_chunk']
+          and json.loads(tool['terminal']['output']) == outer, 'SHARED_REFERENCE_TERMINAL')
+    observations = closure['original_local_birth_observations']
+    check(type(root['independent_local_births']) is int and root['independent_local_births'] > 0
+          and len(observations) == root['independent_local_births'] and all(
+              type(v['pid']) is int and v['pid'] > 0 and type(v['birth']) is int and v['birth'] > 0
+              and v['recorded_birth_absent'] is True and v['current_birth'] is None for v in observations),
+          'SHARED_REFERENCE_NOT_CLOSED')
+    binding = asset('source_bindings', root['source_bindings'])
+    check(binding['collection_plan'] == packet['collection_plan']
+          and binding['archived_configuration_source'] == collection['original_archived_source'],
+          'SHARED_REFERENCE_SOURCE_CHANGED')
+    original_parent = binding['parent']
+    check(inventory.get(original_parent['path']) == original_parent['sha256'], 'SHARED_REFERENCE_INVENTORY')
+    asset('original_parent', original_parent)
+    plan = asset('collection_plan', packet['collection_plan']); seal = asset('seal', packet['seal'])
+    frozen = view(resolved(original_parent).read_text(), original_parent['path'], 'closed_original_ordinary_validator')
+    check(json.dumps(plan, sort_keys=True, allow_nan=False) ==
+          json.dumps(frozen.ordinary_source_plan(), sort_keys=True, allow_nan=False), 'SHARED_REFERENCE_PLAN_CHANGED')
+    check(collection['original_runtime'] == plan['runtime'] and collection['original_serve'] == plan['serve']
+          and collection['original_unforced'] is True and collection['outputs'] == plan['outputs']
+          and collection['numerical_quality_or_performance_qualified'] is False
+          and root['model_quality'] == root['numerical_equivalence'] == 'UNASSESSED'
+          and root['production_promotion'] is False, 'SHARED_REFERENCE_ORIGINAL_SCOPE')
+    archived = collection['original_archived_source']
+    original = plan['source_refs']['envelope_view']
+    check(archived['original_path'] == original['path'] and archived['sha256'] == original['sha256']
+          and inventory.get(archived['path']) == archived['sha256'], 'SHARED_REFERENCE_SOURCE_CHANGED')
+    modules = {}
+    for name, ref in plan['source_refs'].items():
+        source = {'path': archived['path'], 'sha256': archived['sha256']} if name == 'envelope_view' else ref
+        asset('source_' + name, ref, source)
+        # Only these three modules are consumed by the frozen seal validator.
+        # Snapshot/lock remain authenticated source evidence, without execution.
+        if name in ('checker', 'bridge', 'envelope_view'):
+            modules[name] = view(resolved(source).read_text(), source['path'], 'closed_ordinary_' + name)
+    for kind, ref in plan['fixtures'].items(): asset('fixture_' + kind, ref)
+    for kind, ref in collection['traces'].items(): asset('trace_' + kind, ref)
+    frozen.ordinary_plan = lambda: plan
+    frozen.ordinary_modules = lambda _: (modules['checker'], modules['bridge'], modules['envelope_view'])
+    frozen.COLLECTION_PLAN_SHA = packet['collection_plan']['sha256']
+    expected = frozen.ordinary_seal(Path(collection['traces']['scores']['path']).parent)
+    check(expected == seal, 'SHARED_REFERENCE_SEAL_CHANGED')
+    lane = outer['completed_lanes']
+    check(len(lane) == 1 and lane[0]['exit'] == 0 and lane[0]['original_unforced_token_seal_only'] is True
+          and lane[0]['parent_result_sha256'] == root['parent_result']['sha256']
+          and lane[0]['ordinary_plan_sha256'] == packet['collection_plan']['sha256']
+          and lane[0]['ordinary_seal_sha256'] == packet['seal']['sha256'] and all(
+              lane[0]['ordinary_' + kind + '_sha256'] == collection['traces'][kind]['sha256']
+              for kind in ('scores', 'full')), 'SHARED_REFERENCE_SEAL_CHANGED')
+    return artifacts
+
+
+def prepare_shared_reference_assets(bundle, plan, row, artifacts):
+    destination = bundle / 'ordinary-reference'; destination.mkdir()
+    files = {}
+    for name, entry in artifacts.items():
+        target = destination / (name + ('.py' if name.startswith('source_') or name == 'original_parent' else '.json'))
+        with target.open('xb') as stream: stream.write(Path(entry['source']['path']).read_bytes())
+        check(sha(target) == entry['original']['sha256'], 'SHARED_REFERENCE_CHANGED')
+        files[name] = dict(entry, copy={'path': str(target), 'sha256': sha(target)})
+    plan['ordinary_prefix_reference'] = {'schema': SHARED_IMPORT_SCHEMA, 'reference': dict(row), 'files': files}
+
+
+def validate_shared_reference_assets(plan):
+    marker = plan.get('ordinary_prefix_reference')
+    if marker is None:
+        check('ordinary_prefix_reference' not in plan, 'SHARED_REFERENCE_MARKER')
+        return None
+    check(type(marker) is dict and set(marker) == {'schema', 'reference', 'files'}
+          and marker['schema'] == SHARED_IMPORT_SCHEMA and type(marker['files']) is dict,
+          'SHARED_REFERENCE_MARKER')
+    validate_quality_envelope(plan)
+    check('quality_envelope' in plan, 'SHARED_REFERENCE_CURRENT_ENVELOPE_REQUIRED')
+    copies = {}
+    for name, entry in marker['files'].items():
+        check(type(entry) is dict and set(entry) == {'original', 'source', 'copy'}, 'SHARED_REFERENCE_MARKER')
+        path = Path(entry['copy']['path'])
+        expected = Path(plan['bindings']['bundle_path']) / 'ordinary-reference' / (
+            name + ('.py' if name.startswith('source_') or name == 'original_parent' else '.json'))
+        check(path == expected and not path.is_symlink() and sha(path) == entry['original']['sha256']
+              == entry['source']['sha256'] == entry['copy']['sha256'], 'SHARED_REFERENCE_CHANGED')
+        for ref in (entry['original'], entry['source']): copies[(ref['path'], ref['sha256'])] = entry['copy']
+    artifacts = shared_reference(marker['reference'], copies)
+    check({name: {'original': entry['original'], 'source': entry['source']} for name, entry in marker['files'].items()}
+          == artifacts, 'SHARED_REFERENCE_MARKER')
+    return marker
+
+
+def import_normal_trace(plan, kind, destination):
+    marker = validate_shared_reference_assets(plan)
+    check(marker is not None and kind in ('scores', 'full') and not os.path.lexists(destination),
+          'SHARED_REFERENCE_IMPORT_DESTINATION')
+    entry = marker['files']['trace_' + kind]['copy']
+    with Path(destination).open('xb') as stream: stream.write(Path(entry['path']).read_bytes())
+    check(sha(destination) == entry['sha256'], 'SHARED_REFERENCE_CHANGED')
+    receipt = Path(destination).parent / (kind + '-import.json')
+    with receipt.open('x') as stream:
+        json.dump({'schema': SHARED_IMPORT_SCHEMA, 'reference': marker['reference'], 'kind': kind,
+            'source': entry, 'destination': {'path': str(destination), 'sha256': sha(destination)},
+            'model_submission_performed': False, 'owned_child_created_for_import': False}, stream, sort_keys=True)
+        stream.write('\n')
+
+
+def position_zero(first, second, kind, quality):
+    errors, rows, points = [], [], []
+    for a, b in zip(quality.load_rows(first), quality.load_rows(second), strict=True):
+        check(a['label'] == b['label'] and a['input_ids'] == b['input_ids'] and a['output_ids'] == b['output_ids'],
+              'POSITION_ZERO_CONDITIONAL_PREFIX_CHANGED')
+        one, two = a['output_logprobs'][0], b['output_logprobs'][0]
+        check(all(type(v) in (int, float) and math.isfinite(v) for v in (one, two)), 'POSITION_ZERO_NONFINITE')
+        delta = one - two; errors.append(delta); rows.append({'label': a['label'], 'delta': delta})
+        if kind == 'full':
+            points.append({'label': a['label'], 'position': 0, 'committed_id': a['output_ids'][0],
+                **quality.vector_metrics(a['output_vocab_logprobs'][0], b['output_vocab_logprobs'][0])})
+    check(len(errors) == (10 if kind == 'scores' else 6) and len({v['label'] for v in rows}) == len(rows),
+          'POSITION_ZERO_COUNT')
+    maximum, mean = max(abs(x) for x in errors), -math.fsum(errors) / len(errors)
+    return {'outputs': len(errors), 'rows': rows, 'max_abs_delta': maximum, 'mean_nll_delta': mean,
+        'limits': dict(POSITION_ZERO_LIMITS), 'within_fixed_limits': maximum <= .002 and abs(mean) <= .0005,
+        'full_points': points, 'full_vector_metrics_are_diagnostic_only': True}
+
+
+def validate_position_zero(assessment):
+    passed = True
+    for kind, count in (('scores', 10), ('full', 6)):
+        comparisons = assessment['numerical_bridge'][kind]['position_zero']
+        check(set(comparisons) == {'NORMAL-A', 'NORMAL-B', 'A-B'}, 'POSITION_ZERO_COMPARISONS')
+        for row in comparisons.values():
+            check(type(row['outputs']) is int and row['outputs'] == count and len(row['rows']) == count
+                  and len({v['label'] for v in row['rows']}) == count
+                  and row['limits'] == POSITION_ZERO_LIMITS
+                  and row['full_vector_metrics_are_diagnostic_only'] is True
+                  and len(row['full_points']) == (6 if kind == 'full' else 0), 'POSITION_ZERO_COUNT_OR_LIMITS')
+            errors = [v['delta'] for v in row['rows']]
+            check(all(type(v) in (int, float) and math.isfinite(v) for v in errors)
+                  and row['max_abs_delta'] == max(abs(v) for v in errors)
+                  and row['mean_nll_delta'] == -math.fsum(errors) / count
+                  and row['within_fixed_limits'] is (row['max_abs_delta'] <= .002 and abs(row['mean_nll_delta']) <= .0005),
+                  'POSITION_ZERO_RESULT_CHANGED')
+            check(all(v['position'] == 0 for v in row['full_points']), 'POSITION_ZERO_VECTOR_POSITION')
+            passed &= row['within_fixed_limits']
+        positive = assessment['numerical_bridge'][kind]
+        passed &= positive['new_A_B_within_existing_limits'] and all(
+            v['status'] == 'PASS_NORMAL_FORCED_BRIDGE' for v in positive['comparisons'].values())
+    check(assessment['status'] == ('PASS_NORMAL_FORCED_BRIDGE' if passed else 'FAIL_NORMAL_FORCED_BRIDGE'),
+          'POSITION_ZERO_COMPLETION_STATUS')
+
+
 def contract(path=CONTRACT, bound=False):
     plan = json.loads(path.read_bytes())
     check(plan['schema'] == 'GLM53_NSR2_DIAGNOSTIC_BRIDGE_REBINDING_V1', 'WRONG_BRIDGE_SCHEMA')
@@ -90,7 +310,8 @@ def contract(path=CONTRACT, bound=False):
     check(plan['numerical_limits'] == {'scores': limits, 'full': limits}, 'NUMERICAL_LIMITS_CHANGED')
     check(plan['ordinary_sampling'] == {'temperature': 1, 'top_p': .95, 'top_k': 'ALL',
         'seed': None, 'custom_params': None}, 'ORDINARY_SAMPLING_CHANGED')
-    check(plan['reference_flag'] == '1 throughout ordinary/no-key and forced A/B', 'REFERENCE_SWITCH_CHANGED')
+    reference_switch = SHARED_REFERENCE_SWITCH if 'ordinary_prefix_reference' in plan else '1 throughout ordinary/no-key and forced A/B'
+    check(plan['reference_flag'] == reference_switch, 'REFERENCE_SWITCH_CHANGED')
     if bound:
         binding = plan['bindings']
         check(all(binding.get(name) is not None for name in
@@ -109,6 +330,7 @@ def contract(path=CONTRACT, bound=False):
     validate_observer_assets(plan)
     validate_diagnostic_assets(plan)
     validate_quality_envelope(plan)
+    validate_shared_reference_assets(plan)
     return plan
 
 
@@ -568,6 +790,34 @@ def bridge_source(plan):
     text = edited(text,
         "'Normal C4 proof is sampled phase-aggregate timing, without request/position attribution.',",
         "'Normal graph C4 coverage is unassessed: nsr2 has no0038 timing hook.',")
+    if 'ordinary_prefix_reference' in plan:
+        text = edited(text,
+            "                run(command(command_name, extra), 'collect-' + pass_name + '-' + kind, min(manifest['phase_seconds'], remaining))\n",
+            """                if pass_name == 'NORMAL':
+                    import_normal_trace(kind, out / 'plain' / pass_name / (kind + '.json'))
+                    event({'event': 'saved-ordinary-trace-import', 'kind': kind, 'model_submission_performed': False})
+                else:
+                    run(command(command_name, extra), 'collect-' + pass_name + '-' + kind, min(manifest['phase_seconds'], remaining))
+""")
+        text = edited(text, "        numeric[kind] = {'comparisons': comparisons, 'new_A_minus_B_diagnostic': duplicate,\n",
+            """        first = {'NORMAL-A': position_zero(normal, forced['A'], kind, quality),
+                 'NORMAL-B': position_zero(normal, forced['B'], kind, quality),
+                 'A-B': position_zero(forced['A'], forced['B'], kind, quality)}
+        passed &= all(row['within_fixed_limits'] for row in first.values())
+        numeric[kind] = {'position_zero': first, 'comparisons': comparisons, 'new_A_minus_B_diagnostic': duplicate,
+""")
+        text = edited(text, "'same_hook_enabled_normal_forced_bridge_assessed': True,",
+            "'same_hook_enabled_normal_forced_bridge_assessed': False, 'original_ordinary_reference_imported': True,")
+        text = edited(text,
+            "'The reference flag is1 throughout; flag-off and old-package numerical equivalence remain unassessed.',",
+            "'Original ordinary NSR2 is imported; only forced A/B run on this package. Ordinary package-OFF neutrality remains unassessed.',")
+        text = edited(text,
+            "'Numerical comparison only on the newly sealed 320/24 ordinary traces and their exact prefixes.',",
+            "'Numerical comparison only on the imported original 320/24 ordinary traces and their exact prefixes; no new ordinary collection.',")
+        text = edited(text, "same_hook_enabled_normal_forced_bridge_assessed=(out / 'normal-forced-bridge.json').is_file(),",
+            "same_hook_enabled_normal_forced_bridge_assessed=False, original_ordinary_reference_imported=True,")
+        text = edited(text, "reference_switch='1 throughout; ordinary no-custom-key requests versus prescribed A/B IDs.',",
+            'reference_switch=' + repr(SHARED_REFERENCE_SWITCH) + ',')
     if 'kda_observer' in plan:
         text = edited(text, "    before, initial, collected, start_epoch = None, None, False, int(time.time())\n",
                       "    before, initial, collected, start_epoch = None, None, False, int(time.time())\n    observer_state = None\n")
@@ -601,6 +851,21 @@ def outer_source(plan):
     text = edited(text,
         "    limits = json.loads((G / 'codex/normal-forced-bridge-arm-v1/bridge-dependency.json').read_bytes())['calibrated_limits']",
         "    limits = source_contract['numerical_limits']")
+    if 'ordinary_prefix_reference' in plan:
+        for prefix in ('receipt', 'assessment'):
+            text = edited(text, "    assert " + prefix + "['same_hook_enabled_normal_forced_bridge_assessed'] is True\n",
+                "    assert " + prefix + "['same_hook_enabled_normal_forced_bridge_assessed'] is False\n"
+                "    assert " + prefix + "['original_ordinary_reference_imported'] is True\n")
+        text = edited(text,
+            "    assert receipt['reference_switch'] == '1 throughout; ordinary no-custom-key requests versus prescribed A/B IDs.'\n",
+            '    assert receipt[\'reference_switch\'] == ' + repr(SHARED_REFERENCE_SWITCH) + '\n')
+        text = edited(text, "    assessment = json.loads((out / 'normal-forced-bridge.json').read_bytes())\n",
+            "    validate_imported_normal(out)\n    assessment = json.loads((out / 'normal-forced-bridge.json').read_bytes())\n    validate_position_zero(assessment)\n")
+        text = edited(text, "            'same_hook_enabled_normal_forced_bridge_assessed': True,\n",
+            "            'same_hook_enabled_normal_forced_bridge_assessed': False, 'original_ordinary_reference_imported': True,\n")
+        text = edited(text,
+            "'scope': 'Same-hook-enabled ordinary versus prescribed DECODE numerical bridge; no flag-off, old-package, sampled-law, NEXTN, performance or exclusive-fleet claim'",
+            "'scope': 'Imported original ordinary NSR2 versus prescribed A/B, including fixed position0; no ordinary common-OFF neutrality, sampled-law, NEXTN, performance or exclusive-fleet claim'")
     if 'kda_observer' in plan:
         text = edited(text, "    assert cleanup_zero(out / 'plain-arm'), 'Exact inner owner/cleanup bijection failed'\n",
                       "    assert cleanup_zero(out / 'plain-arm'), 'Exact inner owner/cleanup bijection failed'\n"
@@ -633,10 +898,14 @@ def verify_bundle(bundle, plan):
     validate_diagnostic_assets(plan)
     validate_observer_assets(plan)
     envelope = validate_quality_envelope(plan)
+    imported = validate_shared_reference_assets(plan)
     binding = plan['bindings']
     check(str(bundle) == binding['bundle_path'] and sha(bundle / 'bundle.json') == binding['bundle_sha256'],
           'WRONG_FRESH_BRIDGE_BUNDLE')
     manifest = json.loads((bundle / 'bundle.json').read_bytes())
+    if imported is not None:
+        check(manifest['experimental_changes'].get('ordinary_prefix_reference') == imported['reference'],
+              'SHARED_REFERENCE_MARKER')
     if envelope is not None:
         expected = json.loads((bundle / 'expected-env.json').read_bytes())['plain']
         check(all(expected.get(k) == v for k, v in envelope['launch_environment'].items()),
@@ -709,6 +978,9 @@ def driver(bundle, plan):
     bridge.verify = lambda actual: verify_bundle(actual, plan)
     bridge.validate_current_reference_flags = validate_current_reference_flags
     bridge.protocol = lambda: prospective_protocol(plan)
+    if 'ordinary_prefix_reference' in plan:
+        bridge.import_normal_trace = lambda kind, destination: import_normal_trace(plan, kind, destination)
+        bridge.position_zero = position_zero
     if 'kda_observer' in plan:
         bridge.observer_setup = lambda out, dest, manifest, q, run: observer_setup(plan, out, dest, manifest, q, run)
         bridge.observer_before = observer_before
@@ -723,6 +995,11 @@ def prospective_protocol(plan):
     protocol.update(runtime_changed=True,
         normal_c4_coverage='UNASSESSED: exact nsr2 has no0038 timing hook; forced coverage remains mandatory.',
         threshold_policy='Fixed .002/.0005 limits with unchanged .02/.005 caps; historical control is provenance only.')
+    if 'ordinary_prefix_reference' in plan:
+        protocol.update(reference_switch=SHARED_REFERENCE_SWITCH,
+            ordinary_prefix_reference={'reference': plan['ordinary_prefix_reference']['reference'],
+                'normal_collection': 'Exact saved original ordinary traces; no new NORMAL model submission.',
+                'position_zero_limits': dict(POSITION_ZERO_LIMITS)})
     if 'kda_observer' in plan:
         protocol['kda_observer'] = {'identity_seconds_per_rank_each': 15, 'identity_snapshots': 2,
             'fetch_seconds_per_rank': 90, 'reader_seconds': 180, 'binary_cap_bytes': 134217728,
@@ -735,6 +1012,20 @@ def outer(bundle, plan):
     source = view(outer_source(plan), HERE / 'bridge-outer.py', 'nsr2_bridge_health_view')
     source.source_contract = plan
     source.BUNDLE_SHA = plan['bindings']['bundle_sha256']
+    if 'ordinary_prefix_reference' in plan:
+        source.validate_position_zero = validate_position_zero
+        def validate_imported(out):
+            marker = validate_shared_reference_assets(plan)
+            for kind in ('scores', 'full'):
+                path = out / 'plain/NORMAL' / (kind + '.json')
+                entry = marker['files']['trace_' + kind]['copy']
+                check(sha(path) == entry['sha256'], 'SHARED_REFERENCE_CHANGED')
+                receipt = json.loads(path.with_name(kind + '-import.json').read_bytes())
+                check(receipt == {'schema': SHARED_IMPORT_SCHEMA, 'reference': marker['reference'], 'kind': kind,
+                    'source': entry, 'destination': {'path': str(path), 'sha256': entry['sha256']},
+                    'model_submission_performed': False, 'owned_child_created_for_import': False},
+                    'SHARED_REFERENCE_IMPORT_RECEIPT')
+        source.validate_imported_normal = validate_imported
     original_load = source.load
     def load(path, name):
         if name == 'frozen_normal_forced_bridge_driver':

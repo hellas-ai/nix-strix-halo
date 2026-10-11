@@ -145,7 +145,7 @@ def moe_wmma_binding(runtime, proof):
 def sources():
     adapter = load(REFERENCE / 'bridge-rebinding.py', 'nsr2_prepare_reviewed_bridge')
     check(sha(REFERENCE / 'bridge-rebinding.py') ==
-          'ecb6af7efc8a4d62bc07ff31c1b5ab6e6b81cd396031e9abf5d0763fb57cdc43', 'BRIDGE_ADAPTER_CHANGED')
+          '029b88e251881f6ea82f54b257753a2a9a771114c66d7c925539bbe8b8e5d6b7', 'BRIDGE_ADAPTER_CHANGED')
     plan = adapter.contract()
     stage = read(PLAN); binding = stage['bindings']
     check(binding['stage_receipt'] is None, 'PROPOSAL_STAGE_MUST_REMAIN_NULL')
@@ -327,12 +327,20 @@ def rebinding_source():
     return text
 
 
-def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None):
+def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None,
+            ordinary_prefix_reference=None, ordinary_prefix_reference_sha256=None):
+    check((ordinary_prefix_reference is None) == (ordinary_prefix_reference_sha256 is None),
+          'SHARED_REFERENCE_ALL_OR_NONE')
     check(quality_envelope is None or (type(quality_envelope) is str
           and quality_envelope == 'current-nsr2'), 'QUALITY_ENVELOPE_SELECTION')
     check(moe_wmma is None or (type(moe_wmma) is str and moe_wmma in ('0', '1')),
           'MOE_WMMA_RUNTIME_FLAG')
     adapter, plan, stage, pins, runtime = sources()
+    reference = None
+    if ordinary_prefix_reference is not None:
+        check(quality_envelope == 'current-nsr2', 'SHARED_REFERENCE_CURRENT_ENVELOPE_REQUIRED')
+        reference = {'path': str(ordinary_prefix_reference), 'sha256': ordinary_prefix_reference_sha256}
+        shared = adapter.shared_reference(reference)
     envelope = adapter.quality_envelope_selection(plan, quality_envelope)
     selection = moe_wmma_preparation(runtime, stage, moe_wmma)
     receipt = stage_receipt(stage_path, stage_sha, stage, pins)
@@ -364,6 +372,9 @@ def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None):
         adapter.prepare_observer_assets(BUNDLE, plan, stage)
     adapter.prepare_reset_cache_asset(BUNDLE, plan)
     adapter.prepare_diagnostic_assets(BUNDLE, plan)
+    if reference is not None:
+        adapter.prepare_shared_reference_assets(BUNDLE, plan, reference, shared)
+        plan['reference_flag'] = adapter.SHARED_REFERENCE_SWITCH
     arm = BUNDLE / 'guards/glm_arm.sh'
     needle = 'G=' + str(old / 'guards')
     check(arm.read_text().count(needle) == 1, 'PRIVATE_GUARD_NEEDLE_CHANGED')
@@ -385,6 +396,8 @@ def prepare(stage_path, stage_sha, *, moe_wmma=None, quality_envelope=None):
         manifest['experimental_changes']['SGLANG_GLM53_MOE_WMMA'] = selection['runtime_flag']
     if envelope is not None:
         manifest['experimental_changes']['quality_envelope'] = envelope
+    if reference is not None:
+        manifest['experimental_changes']['ordinary_prefix_reference'] = reference
     if runtime.get('cache_depth_diagnostic') is not None or (observer and
             expected['plain'].get('SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC') == '1'):
         manifest['experimental_changes']['SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'] = '1'
@@ -444,7 +457,12 @@ def main():
                         help='Fresh preparation flag; requires the exact0016 package proof, default OFF')
     parser.add_argument('--quality-envelope', choices=('current-nsr2',),
                         help='Fresh current-production envelope; default retains historical controls')
+    parser.add_argument('--ordinary-prefix-reference', type=Path,
+                        help='Actual closed original ordinary NSR2 root packet; requires current-nsr2 envelope')
+    parser.add_argument('--ordinary-prefix-reference-sha256')
     args = parser.parse_args()
+    check((args.ordinary_prefix_reference is None) == (args.ordinary_prefix_reference_sha256 is None),
+          'SHARED_REFERENCE_ALL_OR_NONE')
     if args.bundle_name is not None:
         if re.fullmatch(r'nsr2-[a-z0-9][a-z0-9_-]{0,55}', args.bundle_name) is None:
             raise ValueError('INVALID_BRIDGE_BUNDLE_NAME')
@@ -454,7 +472,8 @@ def main():
         PLAN = args.stage_plan.resolve()
     if args.prepare:
         value = prepare(args.stage_receipt, args.stage_receipt_sha256, moe_wmma=args.moe_wmma,
-                        quality_envelope=args.quality_envelope)
+                        quality_envelope=args.quality_envelope, ordinary_prefix_reference=args.ordinary_prefix_reference,
+                        ordinary_prefix_reference_sha256=args.ordinary_prefix_reference_sha256)
     else:
         adapter, plan, stage, pins, runtime = sources()
         value = {'status': 'SOURCE_ONLY_ACTUAL_BUILDS_BOUND_STAGE_PENDING',
@@ -469,6 +488,11 @@ def main():
         envelope = adapter.quality_envelope_selection(plan, args.quality_envelope)
         if envelope is not None:
             value['quality_envelope'] = envelope
+        if args.ordinary_prefix_reference is not None:
+            check(args.quality_envelope == 'current-nsr2', 'SHARED_REFERENCE_CURRENT_ENVELOPE_REQUIRED')
+            reference = {'path': str(args.ordinary_prefix_reference), 'sha256': args.ordinary_prefix_reference_sha256}
+            adapter.shared_reference(reference)
+            value['ordinary_prefix_reference'] = reference
     print(json.dumps(value, sort_keys=True, indent=2))
 
 

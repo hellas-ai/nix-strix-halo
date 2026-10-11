@@ -334,10 +334,84 @@ def current_envelope_preparation(module):
             'private_bundle_preparation_and_live_actions':False,'local_git_source_reads':1}
 
 
+def shared_reference_preparation(module):
+    """Actual closed evidence and constructor/CLI barriers; no bundle writes."""
+    import io
+    import subprocess
+    from contextlib import redirect_stdout
+    relative = str((HERE/'prepare.py').relative_to(HERE.parents[3]))
+    baseline = subprocess.check_output(['git','show','131d7820:'+relative],cwd=HERE.parents[3],text=True)
+    assert hashlib.sha256(baseline.encode()).hexdigest() == '7c13ea9775e2ac1fb0dd94ad8d080c56f167302af184c2e643e8ffe04c03083d'
+    original=ModuleType('pre_shared_reference_preparation');original.__file__=str(HERE/'prepare.py')
+    exec(compile(baseline,original.__file__,'exec'),original.__dict__)
+    actual=(HERE/'prepare.py').read_text().replace(module.sha(module.REFERENCE/'bridge-rebinding.py'),
+        'ecb6af7efc8a4d62bc07ff31c1b5ab6e6b81cd396031e9abf5d0763fb57cdc43')
+    defs=lambda text:{n.name:ast.dump(n,include_attributes=False) for n in ast.parse(text).body
+                     if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+    before,after=defs(baseline),defs(actual)
+    assert set(before)==set(after)
+    assert {n for n in before if before[n]!=after[n]}=={'prepare','main'}
+    stage_path=module.G/'codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-stage-plan-v2.json'
+    stage_result=module.G/'runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json'
+    stage_pin='d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d'
+    reference=HERE.parents[1]/'results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-actual-v3.json'
+    reference_pin='c400246e66df4e5baa8193f3aa1f07b2ec55be80dcfbf6ee87ff8801b0a8be0b'
+    with patch.object(module,'sources',side_effect=AssertionError('SOURCE_OR_WRITE_BARRIER')):
+        for kwargs in ({'ordinary_prefix_reference':reference},
+                       {'ordinary_prefix_reference_sha256':reference_pin}):
+            refused(lambda:module.prepare(None,None,**kwargs),'SHARED_REFERENCE_ALL_OR_NONE')
+        for argv in (['prepare.py','--ordinary-prefix-reference',str(reference)],
+                     ['prepare.py','--ordinary-prefix-reference-sha256',reference_pin]):
+            with patch.object(sys,'argv',argv):
+                refused(module.main,'SHARED_REFERENCE_ALL_OR_NONE')
+    with patch.object(module,'PLAN',stage_path):
+        adapter,plan,stage,pins,runtime=module.sources()
+        assert len(pins)==40 and module.sha(stage_result)==stage_pin
+        before_stage=stage_path.read_bytes(),stage_result.read_bytes()
+        for flag in ('0','1'):
+            copied_plan=deepcopy(plan)
+            with patch.object(module,'sources',return_value=(adapter,copied_plan,stage,pins,runtime)), \
+                 patch.object(module.os.path,'lexists',return_value=False):
+                try:
+                    module.prepare(stage_result,stage_pin,moe_wmma=flag,quality_envelope='current-nsr2',
+                        ordinary_prefix_reference=reference,ordinary_prefix_reference_sha256=reference_pin)
+                except AssertionError as error:
+                    assert str(error)=='CHILD_LEASE_NETWORK_OR_PREPARATION_FORBIDDEN'
+                else: raise AssertionError('MISSING_BUNDLE_WRITE_BARRIER')
+            assert copied_plan['moe_wmma_preparation']['runtime_flag']==flag
+            assert copied_plan['bindings']['stage_receipt']=={'path':str(stage_result),'sha256':stage_pin}
+            assert copied_plan['quality_envelope']==adapter.quality_envelope_selection(plan,'current-nsr2')
+        with patch.object(module,'sources',return_value=(adapter,deepcopy(plan),stage,pins,runtime)):
+            refused(lambda:module.prepare(stage_result,stage_pin,ordinary_prefix_reference=reference,
+                ordinary_prefix_reference_sha256=reference_pin),'SHARED_REFERENCE_CURRENT_ENVELOPE_REQUIRED')
+            refused(lambda:module.prepare(stage_result,stage_pin,quality_envelope='current-nsr2',
+                ordinary_prefix_reference=reference,ordinary_prefix_reference_sha256='0'*64),'SHARED_REFERENCE_CHANGED')
+        outputs=[]
+        for m in (original,module):
+            with patch.object(m,'PLAN',stage_path), \
+                 patch.object(m,'sources',return_value=(adapter,deepcopy(plan),stage,pins,runtime)), \
+                 patch.object(sys,'argv',['prepare.py']),redirect_stdout(stream:=io.StringIO()):m.main()
+            outputs.append(stream.getvalue())
+        assert outputs[0]==outputs[1]
+        with patch.object(module,'sources',return_value=(adapter,deepcopy(plan),stage,pins,runtime)), \
+             patch.object(sys,'argv',['prepare.py','--quality-envelope','current-nsr2',
+                '--ordinary-prefix-reference',str(reference),'--ordinary-prefix-reference-sha256',reference_pin]), \
+             redirect_stdout(stream:=io.StringIO()):module.main()
+        assert json.loads(stream.getvalue())['ordinary_prefix_reference']=={'path':str(reference),'sha256':reference_pin}
+        assert before_stage==(stage_path.read_bytes(),stage_result.read_bytes())
+    return {'actual_closed_reference':{'path':str(reference),'sha256':reference_pin},
+        'default_stdout_exact_against_immutable131d7820':True,'stage_receipt_and_other_functions_AST_exact':True,
+        'all_or_none_wrong_hash_and_missing_current_envelope_refuse_before_bundle_write':True,
+        'actual_closed_stage_proof_unchanged_for_both_flags':True,
+        'actual_constructor_prefix_and_optional_CLI_exercised':True,'campaign_bundle_generation':False,
+        'network_native_lease_model_actions':0}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--wmma-flag-only', action='store_true')
     parser.add_argument('--quality-envelope-only', action='store_true')
+    parser.add_argument('--shared-reference-only', action='store_true')
     args = parser.parse_args()
     module = load(HERE / 'prepare.py', 'nsr2_prepare_CPU')
     import fcntl
@@ -345,7 +419,7 @@ def main():
     import urllib.request
     def forbidden(*args, **kwargs):
         raise AssertionError('CHILD_LEASE_NETWORK_OR_PREPARATION_FORBIDDEN')
-    if args.wmma_flag_only or args.quality_envelope_only:
+    if args.wmma_flag_only or args.quality_envelope_only or args.shared_reference_only:
         # Source-only git retrieval is explicitly scoped; all campaign child,
         # write, network and lease operations below remain prohibited.
         original_popen = subprocess.Popen
@@ -355,7 +429,16 @@ def main():
         with patch.object(subprocess, 'Popen', source_popen), patch.object(fcntl, 'flock', forbidden), \
              patch.object(urllib.request, 'urlopen', forbidden), patch.object(module.shutil, 'copyfile', forbidden), \
              patch.object(Path, 'mkdir', forbidden):
-            result = current_envelope_preparation(module) if args.quality_envelope_only else wmma_flag_preparation(module)
+            result = (shared_reference_preparation(module) if args.shared_reference_only else
+                      current_envelope_preparation(module) if args.quality_envelope_only else wmma_flag_preparation(module))
+        if args.shared_reference_only:
+            value={'schema':'GLM53_NSR2_SHARED_ORDINARY_REFERENCE_PREPARATION_CPU_V1',
+                'status':'PASS_CLOSED_REFERENCE_SELECTION_AND_PRE_WRITE_REFUSALS_CPU_ONLY',
+                'source_sha256':{name:module.sha(HERE/name) for name in ('prepare.py','test-source.py')},
+                'checks':result,'private_fixture_generation_performed':False,'quality_or_performance_qualification':False}
+            with args.out.open('x') as stream:
+                json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+            print(json.dumps({'status':value['status'],'sha256':module.sha(args.out)}));return
         value = {'schema':('GLM53_NSR2_CURRENT_QUALITY_ENVELOPE_PREPARATION_CPU_V1' if args.quality_envelope_only
                           else 'GLM53_NSR2_MOE_WMMA_FLAG_PREPARATION_CPU_V1'),
                  'status':('PASS_CURRENT_ENVELOPE_SOURCE_SELECTION_AND_UNCHANGED_STAGE_CPU_ONLY' if args.quality_envelope_only
