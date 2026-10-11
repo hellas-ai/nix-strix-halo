@@ -1,0 +1,112 @@
+{
+  "actual_GPU_capture": "PENDING",
+  "actual_build_chunks": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-build-root-v1/actual-tool-chunks.json",
+    "sha256": "89c7d38b623f74f4a873d8cae02190c546b287e12de9323966b86a7053be0e2f"
+  },
+  "actual_build_exit": 0,
+  "actual_build_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-build-root-v1/actual-tool-terminal.json",
+    "sha256": "312b248646b40928ba4734b2ab12b12102fc1a2594b1a657d51c0a67d61edb53"
+  },
+  "actual_build_tool_session_id": 39451,
+  "actual_runtime_build_log": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-build-root-v1/actual-runtime-build-log.txt",
+    "sha256": "149cc5848306b3cb0a647eb820ab330b4fdd47700ee906320ca7d692e3740bb2"
+  },
+  "capture_enabled_by_default": false,
+  "fleet_staging_or_activation_performed": false,
+  "installed_CPU_check": {
+    "gpu_execution": false,
+    "native_imports": false,
+    "source_pins": 26,
+    "status": "PASS_INSTALLED_SOURCE_DEFAULT_OFF_CPU_ONLY"
+  },
+  "launcher": "/nix/store/499vzf62jvl7bcza2wayalc2skcrdvw5-glm53-serve",
+  "launcher_derivation": {
+    "path": "/nix/store/wspdw0zik7244fmi003klzq4px66ybmc-glm53-serve.drv",
+    "sha256": "4bb796f9c7937967d88c79220bb1b93820c54d063caa58b1d1e2ed09b99255de"
+  },
+  "launcher_script": {
+    "path": "/nix/store/499vzf62jvl7bcza2wayalc2skcrdvw5-glm53-serve/bin/glm53-serve",
+    "sha256": "9163d25ec63c3140501a2b641b1d07507e98cc29bf7d6291ec25082eb037bbd1"
+  },
+  "model_equivalence": "UNASSESSED",
+  "native_msar": {
+    "path": "/nix/store/9ffm10babqis2nc1kiazn7yql7126jvr-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/libdsv41_msar.so",
+    "sha256": "123b94af304a9f4e1f49e63bc1ca7fdeaaeb47ff68bcc51074a32a15be12e0d5"
+  },
+  "native_msar_source": {
+    "path": "/nix/store/9ffm10babqis2nc1kiazn7yql7126jvr-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20/lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/dsv41_msar.hip.cpp",
+    "sha256": "fbfc86e322dd0c2a09b3ae7ed56ddea7af93b6ff2fb815ec9869788fe288fb09"
+  },
+  "native_msar_source_identical_to_h6": true,
+  "old_all_layer_capture_enabled_by_default": false,
+  "patch": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-kda-cache-boundary-v1/capture.patch",
+    "sha256": "188f999f3c340ac775262118e0adaf9ce55afd104e6bcd90a3b7312b9dc53871"
+  },
+  "plan": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-kda-cache-boundary-v1/plan.json",
+    "sha256": "23355aad7e094c0ba1f770900c1005362ed20392d7c9e82987737fbd205d43e5"
+  },
+  "root_commit_at_launch": "c2033c0e",
+  "root_source_cpu_actual_tools": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-cache-boundary-build-root-v1/source-cpu-actual-tools.json",
+    "sha256": "02a885632386e83e936826348d10a837849ff811c94d47c2eb1d88acc48a856b"
+  },
+  "runtime": "/nix/store/9ffm10babqis2nc1kiazn7yql7126jvr-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20",
+  "runtime_derivation": {
+    "path": "/nix/store/l3fkd5mhh8d3iq4kg07ldcpap5jb9yrm-sglang-rocm-gfx1151-kda-cache-boundary-0.5.20.drv",
+    "sha256": "a8d7d6e8d9c82f31653d17d0074695c9885ede6fe6e46be243594f1120169c2d"
+  },
+  "schema": "GLM53_KDA_CACHE_BOUNDARY_BUILD_V1",
+  "source_CPU_checks": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-kda-cache-boundary-v1/cpu.json",
+    "sha256": "80bb6b330dcfd4785973882e62e1cacab304dbc2554801d69cc175f43ec4d18a"
+  },
+  "source_correspondence": {
+    "added": [
+      "srt/managers/glm53_kda_cache_boundary.py"
+    ],
+    "changed": [
+      "srt/layers/attention/linear/kda_backend.py",
+      "srt/mem_cache/unified_cache/components/mamba.py",
+      "srt/model_executor/forward_batch_info.py",
+      "srt/model_executor/model_runner.py",
+      "srt/models/glm5_next.py"
+    ],
+    "compared_new_python_files": 3740,
+    "compared_original_python_files": 3739,
+    "installed_source_pins": {
+      "kernels/ops/attention/fla/chunk_delta_h.py": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+      "kernels/ops/attention/fla/kda.py": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+      "kernels/ops/layernorm/mhc.py": "48bd2b8a5629ae60576fcd7b1441efd4fdfdeb5a263aa882915c7ba0aeea4727",
+      "srt/distributed/parallel_state_wrapper.py": "910ac5af01eb34f2c2a5abf4699f5a40f637989d727bb3beb657e68e7ed72e8b",
+      "srt/layers/attention/hybrid_linear_attn_backend.py": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+      "srt/layers/attention/linear/kda_backend.py": "79d41bcfc72a64746b330cd76988be7a6d3cfffeb6b0b8731b3bc4164c529dae",
+      "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+      "srt/layers/attention/mamba/causal_conv1d.py": "dd73f433700978066cee0ccc2acc0bb49a3b222ca854d1e6c2cf1fdac60248ec",
+      "srt/layers/attention/mamba/mamba2_metadata.py": "fa39011b6539be7c4f174515d193472a68b58f8b409556d78b110ab1023e2369",
+      "srt/layers/communicator_mhc.py": "d1b8b711df8e486fa9fd6a0028ddcb0d2a863bb23300337b5d3cc2407d168fcf",
+      "srt/layers/linear.py": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47",
+      "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+      "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+      "srt/managers/glm53_kda_cache_boundary.py": "8a8ee1e95c85b89e948a30508b4918e1e4e87382c9b273364ba9a643eccfb91a",
+      "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+      "srt/mem_cache/glm53_cache_depth_diagnostic.py": "df27aff75590bd629d92ae1af68c76fe53635e9326e94e36dbe1b8aa0f73ad07",
+      "srt/mem_cache/memory_pool.py": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+      "srt/mem_cache/unified_cache/components/mamba.py": "6656285bdd6e3cf2468f8b0b0dd879fab4d85203efdc3ca69e232efa1346d614",
+      "srt/mem_cache/unified_radix_cache.py": "4f2ea48f6db04b835b3e0994f5f7aebd05d49841cca744a74798d7ea2876fe76",
+      "srt/model_executor/cuda_graph_buffer_registry.py": "585bdcbff8153ea7d48650843095fdfa3f8c9a57d9e933001240302763a58995",
+      "srt/model_executor/forward_batch_info.py": "b1a766560b4d3233de272b51f0c9b185f678669b58d72e45ef038a977ddaf7f9",
+      "srt/model_executor/model_runner.py": "21294d7250e753fef62fa2167e3d66e64587c78ef7d64d6700062380991f169f",
+      "srt/model_executor/runner/eager_runner.py": "9868a79ab6c7f637a88659caa6beba50006dba557ce916e65b940b13daf37683",
+      "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+      "srt/models/glm5_next.py": "9a8f1fe7ef1504538d652bd4bd6de442688c9e086cb6dc56d054a4c478e0b24f",
+      "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+    },
+    "removed": []
+  },
+  "status": "PASS_CPU_PACKAGE_BUILD_AND_SOURCE_PINS"
+}
