@@ -62,6 +62,10 @@ numerical checks and matched cold OMP measurements remain pending. The earlier
 four-lane historical-runtime proposal is superseded.
 The [source integration receipt](../lib/bench/results/glm53-nsr2-moe-wmma-source-integration-actual-v1.json)
 binds the frozen source, CPU checks, independent reviews and completed stages.
+The [quality flag preparation receipt](../lib/bench/results/glm53-nsr2-moe-wmma-quality-flag-source-actual-v1.json)
+binds the reviewed `--moe-wmma 0|1` API in the existing preparer. It preserves
+the completed stage plan and default OFF; shared token seals and current-envelope
+model quality remain outstanding.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
 binds the completed grid-OFF control and the incomplete grid-ON control.

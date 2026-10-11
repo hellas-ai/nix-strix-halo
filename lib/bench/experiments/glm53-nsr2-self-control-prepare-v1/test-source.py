@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from types import ModuleType
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
@@ -104,8 +105,153 @@ def wmma_environment(module):
             'old_plain_environment_exactly_preserved':True,'native_numerical_or_build_qualification':False}
 
 
+def wmma_flag_preparation(module):
+    """Actual common package/stage inputs; no fresh bundle or live operations."""
+    import io
+    import subprocess
+    from contextlib import redirect_stdout
+    baseline_commit = '1e6f841982b9428ffd8725502ae791815a285d29'
+    relative = str((HERE / 'prepare.py').relative_to(HERE.parents[3]))
+    original_source = subprocess.check_output(['git', 'show', baseline_commit + ':' + relative],
+                                             cwd=HERE.parents[3], text=True)
+    assert hashlib.sha256(original_source.encode()).hexdigest() == \
+        '413877f34f81d31c07337ee10c8ae9d7e9237a45900a75d55a6e9bc6259926ec'
+    original = ModuleType('immutable_pre_flag_selection'); original.__file__ = str(HERE / 'prepare.py')
+    exec(compile(original_source, original.__file__, 'exec'), original.__dict__)
+    before, after = ast.parse(original_source), ast.parse((HERE / 'prepare.py').read_text())
+    defs = lambda tree: {n.name: ast.dump(n, include_attributes=False) for n in tree.body
+                         if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
+    old_defs, new_defs = defs(before), defs(after)
+    changed = {name for name in old_defs if old_defs[name] != new_defs[name]}
+    assert changed == {'launch_environment', 'prepare', 'main'}
+    assert set(new_defs) - set(old_defs) == {'moe_wmma_preparation'}
+    path = module.G / 'codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-stage-plan-v2.json'
+    raw = module.G / 'runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json'
+    plan_pin = '4cd069a3329e5df3dbbe59b818ef1f21210b3856bfbc85b4fdf1346acdea8b37'
+    raw_pin = 'd88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d'
+    assert module.sha(path) == plan_pin and module.sha(raw) == raw_pin
+    with patch.object(module, 'PLAN', path), patch.object(original, 'PLAN', path):
+        adapter, plan, stage, pins, runtime = module.sources()
+        assert len(pins) == 40 and 'moe_wmma' not in stage
+        expected = module.read(Path(plan['historical_bundle']) / 'expected-env.json')['plain']
+        assert module.launch_environment(expected, runtime, stage) == \
+               original.launch_environment(expected, runtime, stage)
+        assert module.launch_environment(expected, runtime, stage)[0]['SGLANG_GLM53_MOE_WMMA'] == '0'
+        for flag in ('0', '1'):
+            legacy = dict(stage, moe_wmma={'runtime_flag': flag})
+            assert module.launch_environment(expected, runtime, legacy) == \
+                   original.launch_environment(expected, runtime, legacy)
+            selected = module.moe_wmma_preparation(runtime, stage, flag)
+            actual, _ = module.launch_environment(expected, runtime, stage, moe_wmma=flag)
+            assert actual['SGLANG_GLM53_MOE_WMMA'] == flag and selected == {
+                'schema': 'GLM53_NSR2_MOE_WMMA_PREPARATION_SELECTION_V1', 'runtime_flag': flag,
+                'runtime': runtime['runtime'],
+                'construction_correspondence': runtime['construction_correspondence'],
+                'stage_plan_sha256': plan_pin}
+            assert module.stage_receipt(raw, raw_pin, stage, pins) == {'path':str(raw),'sha256':raw_pin}
+            # Run the actual prepare prefix through the write barrier. Source,
+            # stage and marker construction run; no namespace is created.
+            fresh_plan = deepcopy(plan)
+            with patch.object(module, 'sources', return_value=(adapter, fresh_plan, stage, pins, runtime)), \
+                 patch.object(module.os.path, 'lexists', return_value=False):
+                try:
+                    module.prepare(raw, raw_pin, moe_wmma=flag)
+                except AssertionError as error:
+                    assert str(error) == 'CHILD_LEASE_NETWORK_OR_PREPARATION_FORBIDDEN'
+                else:
+                    raise AssertionError('BUNDLE_WRITE_BARRIER_NOT_REACHED')
+            assert fresh_plan['moe_wmma_preparation'] == selected
+            # The existing adapter accepts the fresh marker without changing
+            # any reviewed source, threshold or completed stage reference.
+            source_plan = deepcopy(plan); source_plan['moe_wmma_preparation'] = selected
+            source_plan_path = Path('/CPU-only-quality-source-plan.json')
+            old_read = Path.read_bytes
+            def read_plan(actual):
+                return json.dumps(source_plan).encode() if actual == source_plan_path else old_read(actual)
+            with patch.object(Path, 'read_bytes', read_plan):
+                assert adapter.contract(source_plan_path) == source_plan
+            environment_readback(plan, actual)
+            with patch.object(module, 'sources', return_value=(adapter, plan, stage, pins, runtime)), \
+                 patch.object(sys, 'argv', ['prepare.py', '--moe-wmma', flag]), \
+                 redirect_stdout(stream := io.StringIO()):
+                module.main()
+            assert json.loads(stream.getvalue())['moe_wmma_preparation'] == selected
+        # None keeps the exact old no-argument source-plan stdout.
+        outputs = []
+        for m in (original, module):
+            with patch.object(m, 'sources', return_value=(adapter, plan, stage, pins, runtime)), \
+                 patch.object(sys, 'argv', ['prepare.py']), redirect_stdout(stream := io.StringIO()):
+                m.main()
+            outputs.append(stream.getvalue())
+        assert outputs[0] == outputs[1]
+        for bad in (True, False, 0, 1, '', '2', 'true', [], {}):
+            refused(lambda:module.moe_wmma_preparation(runtime, stage, bad), 'MOE_WMMA_RUNTIME_FLAG')
+            with patch.object(module, 'sources', side_effect=AssertionError('SOURCES_BEFORE_VALIDATION')):
+                refused(lambda:module.prepare(raw, raw_pin, moe_wmma=bad), 'MOE_WMMA_RUNTIME_FLAG')
+        wrong_runtime = deepcopy(runtime); wrong_runtime['runtime'] = '/wrong-runtime'
+        refused(lambda:module.moe_wmma_preparation(wrong_runtime, stage, '1'),
+                'MOE_WMMA_PREPARATION_RUNTIME_CHANGED')
+        wrong = deepcopy(runtime); wrong['moe_wmma']['patch_sha256'] = '0'*64
+        refused(lambda:module.moe_wmma_preparation(wrong, stage, '1'), 'MOE_WMMA_VARIANT_NOT_BOUND')
+        refused(lambda:module.moe_wmma_preparation(runtime, dict(stage, moe_wmma={'runtime_flag':'0'}), '1'),
+                'MOE_WMMA_PREPARATION_CONFLICT')
+        proof = module.pinned(runtime['construction_correspondence']); proof.pop('moe_wmma')
+        plain = {k:v for k,v in runtime.items() if k != 'moe_wmma'}
+        with patch.object(module, 'pinned', return_value=proof):
+            refused(lambda:module.moe_wmma_preparation(plain, stage, '0'), 'MOE_WMMA_VARIANT_NOT_BOUND')
+    assert module.sha(path) == plan_pin and module.sha(raw) == raw_pin
+    return {'baseline_commit':baseline_commit,'baseline_prepare_sha256':hashlib.sha256(original_source.encode()).hexdigest(),
+            'actual_stage_plan':{'path':str(path),'sha256':plan_pin},
+            'actual_stage_result':{'path':str(raw),'sha256':raw_pin},
+            'package_and_launcher_source_gate':True,'same40_source_pins_for_both_flags':True,
+            'explicit0_and1_reuse_unchanged_completed_stage':True,'adapter_contract_marker_accepted':True,
+            'actual_CLI_source_plan_selects_both_flags':True,
+            'actual_prepare_prefix_marker_before_write_barrier':True,'actual_scheduler_readback_body_exercised':True,
+            'default_environment_and_stdout_equal_immutable_baseline':True,
+            'unchanged_functions':sorted(set(old_defs)-changed),'changed_functions':sorted(changed),
+            'bad_flag_missing_or_changed_proof_runtime_and_conflict_refused':True,
+            'historical_full_test_not_rerun':'Existing stale original-builder refusal remains separate.',
+            'bundle_preparation_or_live_model_actions':False,'local_git_source_reads':1}
+
+
+def environment_readback(plan, expected):
+    """Execute the existing remote environment body against CPU proc fixtures."""
+    import io
+    import subprocess
+    from contextlib import redirect_stdout
+    path = Path(plan['historical_bundle']) / 'src/lib/bench/glm53-quality-arm.py'
+    tree = ast.parse(path.read_text())
+    method = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'configuration')
+    code = next(n.value for n in ast.walk(method) if isinstance(n, ast.Constant)
+                and isinstance(n.value, str) and "bad=[key for key,value in expected.items()" in n.value)
+    fake = {'/sys/fs/cgroup/CPU/cgroup.procs':'123', '/proc/123/stat':'123 (CPU) '+' '.join(['0']*19+['456']),
+            '/proc/123/task/123/comm':'CPU'}
+    old_text, old_bytes, old_rglob, old_iterdir = Path.read_text, Path.read_bytes, Path.rglob, Path.iterdir
+    def text(p, *a, **k): return fake[str(p)] if str(p) in fake else old_text(p,*a,**k)
+    def bytes_(p):
+        if str(p) == '/proc/123/cmdline': return b'sglang::scheduler_TP0\0'
+        if str(p) == '/proc/123/environ': return '\0'.join(k+'='+v for k,v in observed.items()).encode()
+        return old_bytes(p)
+    def rglob(p, pattern):
+        return iter([Path('/sys/fs/cgroup/CPU/cgroup.procs')]) if str(p)=='/sys/fs/cgroup/CPU' else old_rglob(p,pattern)
+    def iterdir(p): return iter([Path('/proc/123/task/123')]) if str(p)=='/proc/123/task' else old_iterdir(p)
+    code = code.replace('EXPECTED', repr(expected)).replace('RANK', '0')
+    with patch.object(Path,'read_text',text), patch.object(Path,'read_bytes',bytes_), \
+         patch.object(Path,'rglob',rglob), patch.object(Path,'iterdir',iterdir), \
+         patch.object(subprocess,'check_output',return_value='/CPU'):
+        observed = dict(expected)
+        with redirect_stdout(stream := io.StringIO()): exec(compile(code,'<actual-readback-CPU>','exec'),{})
+        result = json.loads(stream.getvalue())
+        assert result['environment_matches'] is True and 'SGLANG_GLM53_MOE_WMMA' in result['matched_keys']
+        observed['SGLANG_GLM53_MOE_WMMA'] = '1' if expected['SGLANG_GLM53_MOE_WMMA']=='0' else '0'
+        try: exec(compile(code,'<actual-readback-CPU>','exec'),{})
+        except AssertionError as error: assert str(error)=='Whitelisted environment mismatch keys: SGLANG_GLM53_MOE_WMMA'
+        else: raise AssertionError('WRONG_READBACK_FLAG_ACCEPTED')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__); parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--wmma-flag-only', action='store_true')
     args = parser.parse_args()
     module = load(HERE / 'prepare.py', 'nsr2_prepare_CPU')
     import fcntl
@@ -113,6 +259,26 @@ def main():
     import urllib.request
     def forbidden(*args, **kwargs):
         raise AssertionError('CHILD_LEASE_NETWORK_OR_PREPARATION_FORBIDDEN')
+    if args.wmma_flag_only:
+        # Source-only git retrieval is explicitly scoped; all campaign child,
+        # write, network and lease operations below remain prohibited.
+        original_popen = subprocess.Popen
+        def source_popen(argv, *a, **k):
+            assert argv[:2] == ['git','show'] and len(argv) == 3
+            return original_popen(argv,*a,**k)
+        with patch.object(subprocess, 'Popen', source_popen), patch.object(fcntl, 'flock', forbidden), \
+             patch.object(urllib.request, 'urlopen', forbidden), patch.object(module.shutil, 'copyfile', forbidden), \
+             patch.object(Path, 'mkdir', forbidden):
+            result = wmma_flag_preparation(module)
+        value = {'schema':'GLM53_NSR2_MOE_WMMA_FLAG_PREPARATION_CPU_V1',
+                 'status':'PASS_SOURCE_FLAG_SELECTION_AND_UNCHANGED_STAGE_CPU_ONLY',
+                 'source_sha256':{name:module.sha(HERE/name) for name in ('prepare.py','test-source.py')},
+                 'checks':result,'private_fixture_generation_performed':False,
+                 'quality_or_performance_qualification':False}
+        with args.out.open('x') as stream:
+            json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+        print(json.dumps({'status':value['status'],'sha256':module.sha(args.out)}))
+        return
     with patch.object(subprocess, 'Popen', forbidden), patch.object(fcntl, 'flock', forbidden), \
          patch.object(urllib.request, 'urlopen', forbidden), patch.object(shutil := module.shutil, 'copyfile', forbidden), \
          patch.object(Path, 'mkdir', forbidden):

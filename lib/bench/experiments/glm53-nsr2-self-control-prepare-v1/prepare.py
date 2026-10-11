@@ -198,7 +198,29 @@ def sources():
     return adapter, plan, stage, pins, runtime
 
 
-def launch_environment(expected, runtime, stage=None):
+def moe_wmma_preparation(runtime, stage, flag):
+    """Select a fresh arm's flag without changing the completed stage plan."""
+    check(flag is None or (type(flag) is str and flag in ('0', '1')), 'MOE_WMMA_RUNTIME_FLAG')
+    if flag is None:
+        return None
+    check(type(stage) is dict and stage.get('bindings', {}).get('runtime') == runtime['runtime']
+          and stage.get('kda_observer') is None, 'MOE_WMMA_PREPARATION_RUNTIME_CHANGED')
+    proof = pinned(runtime['construction_correspondence'])
+    check(moe_wmma_binding(runtime, proof) is not None, 'MOE_WMMA_VARIANT_NOT_BOUND')
+    marker = stage.get('moe_wmma')
+    if marker is not None:
+        check(type(marker) is dict and set(marker) == {'runtime_flag'}
+              and type(marker['runtime_flag']) is str and marker['runtime_flag'] in ('0', '1'),
+              'MOE_WMMA_RUNTIME_FLAG')
+        check(marker['runtime_flag'] == flag, 'MOE_WMMA_PREPARATION_CONFLICT')
+    return {'schema': 'GLM53_NSR2_MOE_WMMA_PREPARATION_SELECTION_V1',
+            'runtime_flag': flag, 'runtime': runtime['runtime'],
+            'construction_correspondence': dict(runtime['construction_correspondence']),
+            'stage_plan_sha256': sha(PLAN)}
+
+
+def launch_environment(expected, runtime, stage=None, *, moe_wmma=None):
+    selection = moe_wmma_preparation(runtime, stage, moe_wmma)
     if stage is not None and stage.get('kda_observer') is not None:
         reader = load(LAUNCH / 'launcher-source.py', 'nsr2_prepare_policy_chain')
         _, runtime, _ = observer_build(runtime, stage, reader)
@@ -214,7 +236,8 @@ def launch_environment(expected, runtime, stage=None):
     if wmma is not None:
         # Historical expected-env contains WMMA1. Do not inherit that opt-in:
         # absent fresh selection means OFF even when0016 is installed.
-        marker = (stage or {}).get('moe_wmma', {'runtime_flag': '0'})
+        marker = ({'runtime_flag': selection['runtime_flag']} if selection is not None else
+                  (stage or {}).get('moe_wmma', {'runtime_flag': '0'}))
         check(type(marker) is dict and set(marker) == {'runtime_flag'} and
               type(marker['runtime_flag']) is str and marker['runtime_flag'] in ('0', '1'),
               'MOE_WMMA_RUNTIME_FLAG')
@@ -299,8 +322,11 @@ def rebinding_source():
     return text
 
 
-def prepare(stage_path, stage_sha):
+def prepare(stage_path, stage_sha, *, moe_wmma=None):
+    check(moe_wmma is None or (type(moe_wmma) is str and moe_wmma in ('0', '1')),
+          'MOE_WMMA_RUNTIME_FLAG')
     adapter, plan, stage, pins, runtime = sources()
+    selection = moe_wmma_preparation(runtime, stage, moe_wmma)
     receipt = stage_receipt(stage_path, stage_sha, stage, pins)
     check(not os.path.lexists(BUNDLE) and not os.path.lexists(BINDING), 'FRESH_NAMESPACE_REQUIRED')
     old = Path(plan['historical_bundle']); manifest = read(old / 'bundle.json')
@@ -315,6 +341,8 @@ def prepare(stage_path, stage_sha):
         build_receipt=stage['bindings']['runtime_build_receipt'], stage_receipt=receipt,
         package_correspondence=correspondence, bundle_path=str(BUNDLE))
     plan['status'] = 'ROOT_PREPARED_NOT_LIVE_ACTUAL_BUILD_AND_STAGE_BOUND'
+    if selection is not None:
+        plan['moe_wmma_preparation'] = selection
     # No fixture generation: copy precisely the existing reviewed manifest files.
     BUNDLE.mkdir()
     for name in manifest['files']:
@@ -329,7 +357,8 @@ def prepare(stage_path, stage_sha):
     check(arm.read_text().count(needle) == 1, 'PRIVATE_GUARD_NEEDLE_CHANGED')
     arm.write_text(arm.read_text().replace(needle, 'G=' + str(BUNDLE / 'guards')))
     expected = read(old / 'expected-env.json')
-    expected['plain'], removed_environment = launch_environment(expected['plain'], runtime, stage)
+    expected['plain'], removed_environment = launch_environment(expected['plain'], runtime, stage,
+                                                               moe_wmma=moe_wmma)
     expected['plain'].update(GLM_RUNTIME=plan['bindings']['runtime'],
                              GLM_SERVE_BIN=plan['bindings']['launcher'] + '/bin/glm53-serve')
     if observer:
@@ -340,6 +369,8 @@ def prepare(stage_path, stage_sha):
     manifest.update(runtime=plan['bindings']['runtime'], serve=plan['bindings']['launcher'],
                     source_contract=plan, bridge_protocol=adapter.prospective_protocol(plan))
     manifest['experimental_changes'].update(runtime=manifest['runtime'], serve=manifest['serve'])
+    if selection is not None:
+        manifest['experimental_changes']['SGLANG_GLM53_MOE_WMMA'] = selection['runtime_flag']
     if runtime.get('cache_depth_diagnostic') is not None or (observer and
             expected['plain'].get('SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC') == '1'):
         manifest['experimental_changes']['SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC'] = '1'
@@ -395,6 +426,8 @@ def main():
     parser.add_argument('--stage-receipt-sha256')
     parser.add_argument('--stage-plan', type=Path, help='Fresh plan bound to actual runtime and launcher builds')
     parser.add_argument('--bundle-name', help='Fresh nsr2- bundle and matched output names')
+    parser.add_argument('--moe-wmma', choices=('0', '1'),
+                        help='Fresh preparation flag; requires the exact0016 package proof, default OFF')
     args = parser.parse_args()
     if args.bundle_name is not None:
         if re.fullmatch(r'nsr2-[a-z0-9][a-z0-9_-]{0,55}', args.bundle_name) is None:
@@ -404,15 +437,18 @@ def main():
     if args.stage_plan is not None:
         PLAN = args.stage_plan.resolve()
     if args.prepare:
-        value = prepare(args.stage_receipt, args.stage_receipt_sha256)
+        value = prepare(args.stage_receipt, args.stage_receipt_sha256, moe_wmma=args.moe_wmma)
     else:
-        _, plan, stage, pins, _ = sources()
+        _, plan, stage, pins, runtime = sources()
         value = {'status': 'SOURCE_ONLY_ACTUAL_BUILDS_BOUND_STAGE_PENDING',
                  'stage_plan_sha256': sha(PLAN), 'file_pins': len(pins),
                  'stage_receipt': stage['bindings']['stage_receipt'],
                  'bundle_target': str(BUNDLE), 'binding_target': str(BINDING),
                  'runtime': stage['bindings']['runtime'], 'launcher': stage['bindings']['launcher'],
                  'numerical_limits': plan['numerical_limits'], 'lease_child_network_model_actions': 0}
+        selection = moe_wmma_preparation(runtime, stage, args.moe_wmma)
+        if selection is not None:
+            value['moe_wmma_preparation'] = selection
     print(json.dumps(value, sort_keys=True, indent=2))
 
 

@@ -1,0 +1,59 @@
+{
+  "actual_source_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-flag-preparation-source-cpu-v1.json",
+    "sha256": "9827ca283bf74059327e9cf34f6b8300c1d80615dd9cf32a6524f0d3864e07ee"
+  },
+  "controls": {
+    "API": "prepare(stage_path, stage_sha, *, moe_wmma=None)",
+    "CLI": "--moe-wmma 0|1",
+    "allowed_explicit_flags": [
+      "0",
+      "1"
+    ],
+    "chosen_flag_sealed_in": [
+      "fresh source_contract.moe_wmma_preparation",
+      "expected-env",
+      "experimental_changes"
+    ],
+    "completed_raw_stage_unchanged": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-moe-wmma-runtime-stage-v1/result.json",
+      "sha256": "d88a041d71826eaabdb5247340bf2321896fa9bd7699dbc88ad94825a04f6e6d"
+    },
+    "default_behavior": "unchanged; proven0016 without explicit choice remainsOFF",
+    "downstream_adapter_and_scheduler_readback_controls": "PASS_CPU_ONLY",
+    "lifecycle_sources_and_fourteen_function_ASTs": "UNCHANGED",
+    "required_variant": "exact same-runtime0016 construction correspondence",
+    "sealed_selection_fields": [
+      "runtime_flag",
+      "runtime",
+      "construction_correspondence",
+      "stage_plan_sha256"
+    ],
+    "stage_plan_unchanged": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-stage-plan-v2.json",
+      "sha256": "4cd069a3329e5df3dbbe59b818ef1f21210b3856bfbc85b4fdf1346acdea8b37"
+    }
+  },
+  "immutable_pre_change_commit": "1e6f841982b9428ffd8725502ae791815a285d29",
+  "independent_source_review": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-quality-flag-independent-source-review-v1.json",
+    "sha256": "9922a7ec79bc76fde635ec3c3841adc69420a549e20ea39c389d6da778e1b723"
+  },
+  "model_quality": "UNASSESSED",
+  "no_package_build_stage_model_or_prepared_bundle_actions": true,
+  "pending_quality_work": [
+    "current131072/.75/cadence0 envelope",
+    "one shared original output-token seal across package and flags",
+    "ordinaryNSR2/commonOFF compatibility",
+    "cold114990-prefix and position0 qualification",
+    "unchanged C4 positiveDECODE and full-vector gates"
+  ],
+  "performance": "UNASSESSED",
+  "physical_roofline": "UNASSESSED",
+  "schema": "GLM53_NSR2_MOE_WMMA_QUALITY_FLAG_SOURCE_ROOT_ACTUAL_V1",
+  "source_pins": {
+    "lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/prepare.py": "8ee85b95f0400dc562f70e8a23768702bde2d00d181d5fd649d9dc5181078fcb",
+    "lib/bench/experiments/glm53-nsr2-self-control-prepare-v1/test-source.py": "c08966560e83a7ce47ef52439ac012628ee68fbf4060c16951301cb92761b49d"
+  },
+  "status": "PASS_REVIEWED_SOURCE_CPU_FLAG_SELECTION_ONLY"
+}
