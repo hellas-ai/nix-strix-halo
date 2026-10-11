@@ -65,12 +65,16 @@ def journal_controls(adapter, plan, old):
                               ({'effective_cache_depth':float('nan')}, {}),
                               ({'effective_cache_depth':float('inf')}, {}),
                               ({'unknown_secret':'discard-this-value'}, {}),
-                              ({}, {'_PID':'bad'}), ({}, {'_BOOT_ID':'bad'})]:
+                              ({}, {'_PID':'bad'}), ({}, {'_BOOT_ID':'bad'}),
+                              ({}, {'__REALTIME_TIMESTAMP':'bad'})]:
         entries.append(dict(MESSAGE='[TP0] GLM53_CACHE_DEPTH '+json.dumps(dict(depth, **changes)),
             **dict({'_PID':'99', '_BOOT_ID':'b'*32}, **identity)))
     entries.append(dict(MESSAGE='[TP9] GLM53_CACHE_DEPTH '+json.dumps(depth), _PID='99', _BOOT_ID='b'*32))
     entries.append(dict(MESSAGE='GLM53_FORCED_DECODE malformed discarded-secret', _PID='99'))
     entries.append(dict(MESSAGE='GLM53_FORCED_DECODE '+json.dumps(forced), _PID='99'))
+    for entry in entries[:-1]:
+        entry.setdefault('__REALTIME_TIMESTAMP','123000001')
+        entry.setdefault('__MONOTONIC_TIMESTAMP','100')
     raw = '\n'.join(json.dumps(entry) for entry in entries)
     import subprocess
     def capture(text):
@@ -87,12 +91,15 @@ def journal_controls(adapter, plan, old):
         return json.loads(stream.getvalue())
     prior, current = capture(original), capture(augmented)
     assert {key:current[key] for key in prior} == prior
-    assert set(current) - set(prior) == {'cache_depth_records','forced_journal_indices','forced_journal_boot_ids'}
-    assert current['forced_journal_indices'] == [3,12]
-    assert current['forced_journal_boot_ids'] == ['b'*32,None]
+    assert set(current) - set(prior) == {'cache_depth_records','forced_journal_identity','journal_since_utc_seconds'}
+    assert current['journal_since_utc_seconds'] == 123
+    assert current['forced_journal_identity'] == [
+        dict(journal_index=3,boot_id='b'*32,journal_realtime_us=123000001,journal_monotonic_us=100),
+        dict(journal_index=13,boot_id=None,journal_realtime_us=None,journal_monotonic_us=None)]
     rows = current['cache_depth_records']
-    assert rows[0] == dict(kind='depth', tp_rank=0, row=depth, pid=99, boot_id='b'*32, journal_index=2)
-    assert len(rows) == 8 and all(set(row) == {'kind','line_sha256','journal_index'} for row in rows[1:])
+    assert rows[0] == dict(kind='depth', tp_rank=0, row=depth, pid=99, boot_id='b'*32, journal_index=2,
+                          journal_realtime_us=123000001,journal_monotonic_us=100)
+    assert len(rows) == 9 and all(set(row) == {'kind','line_sha256','journal_index'} for row in rows[1:])
     assert 'discard-this-value' not in json.dumps(current) and 'discarded-secret' not in json.dumps(current)
     assert adapter.driver(Path('/unused-CPU-only'), plan).base(None).journal_source(123) == original
     with tempfile.TemporaryDirectory(prefix='nsr2-cache-parser-CPU-') as tmp:

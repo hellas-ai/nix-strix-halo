@@ -137,33 +137,49 @@ def diagnostic_journal_source(original, parser_source):
         if name in names:
             selected.append(node); found.add(name)
     check(found == names and len(selected) == len(names), 'CACHE_DEPTH_PARSER_BODY_CHANGED')
-    definitions = ast.unparse(ast.Module(body=selected, type_ignores=[])) + '\n'
+    query = [node.value for node in ast.parse(original).body if isinstance(node, ast.Assign)
+             and any(isinstance(target, ast.Name) and target.id == 'raw' for target in node.targets)]
+    check(len(query) == 1 and isinstance(query[0], ast.Call), 'JOURNAL_QUERY_CHANGED')
+    argv = ast.literal_eval(query[0].args[0])
+    check(argv[:-1] == ['journalctl','-u','glm53-serve','--no-pager','-o','json','--since']
+          and isinstance(argv[-1], str) and argv[-1].startswith('@') and argv[-1][1:].isdigit(),
+          'JOURNAL_QUERY_CHANGED')
+    since = int(argv[-1][1:])
+    definitions = ast.unparse(ast.Module(body=selected, type_ignores=[])) + '''
+def journal_identity(entry,index):
+ result={'journal_index':index,'boot_id':None,'journal_realtime_us':None,'journal_monotonic_us':None}
+ boot=entry.get('_BOOT_ID')
+ if isinstance(boot,str) and re.fullmatch('[0-9a-f]{32}',boot):result['boot_id']=boot
+ for target,source in (('journal_realtime_us','__REALTIME_TIMESTAMP'),('journal_monotonic_us','__MONOTONIC_TIMESTAMP')):
+  value=entry.get(source)
+  if str(value).isdigit() and int(value)>0:result[target]=int(value)
+ return result
+'''
     text = edited(original, 'rows=[];invalid=[];warnings=errors=0\n', definitions +
-        'rows=[];invalid=[];warnings=errors=0\ncache_depth_records=[];forced_journal_indices=[];forced_journal_boot_ids=[]\n')
+        'rows=[];invalid=[];warnings=errors=0\ncache_depth_records=[];forced_journal_identity=[]\n'
+        f'journal_since_utc_seconds={since}\n')
     text = edited(text, 'for line in raw.splitlines():\n',
                   'for journal_index,line in enumerate(raw.splitlines(),1):\n')
     text = edited(text, " if 'GLM53_FORCED_DECODE ' not in message: continue\n", """ if 'GLM53_CACHE_DEPTH ' in message:
   depth=journal_record(message)
-  pid=entry.get('_PID');boot=entry.get('_BOOT_ID')
+  pid=entry.get('_PID');identity=journal_identity(entry,journal_index)
   if (depth.get('kind')!='depth' or type(depth.get('tp_rank')) is not int or not 0<=depth['tp_rank']<4
-      or not str(pid).isdigit() or int(pid)<=0 or not isinstance(boot,str) or not re.fullmatch('[0-9a-f]{32}',boot)):
+      or not str(pid).isdigit() or int(pid)<=0 or any(value is None for value in identity.values())):
    depth={'kind':'invalid_depth','line_sha256':hashlib.sha256(message.encode()).hexdigest()}
   else:
-   depth.update(pid=int(pid),boot_id=boot)
+   depth.update(pid=int(pid),**identity)
   depth['journal_index']=journal_index
   cache_depth_records.append(depth)
  if 'GLM53_FORCED_DECODE ' not in message: continue
 """)
     text = edited(text, '  rows.append(row)\n', """  rows.append(row)
-  forced_journal_indices.append(journal_index)
-  boot=entry.get('_BOOT_ID')
-  forced_journal_boot_ids.append(boot if isinstance(boot,str) and re.fullmatch('[0-9a-f]{32}',boot) else None)
+  forced_journal_identity.append(journal_identity(entry,journal_index))
 """)
     text = edited(text,
         "print(json.dumps({'records':rows,'invalid_hook_sha256':invalid,'warning_lines':warnings,'error_lines':errors}))",
         "print(json.dumps({'records':rows,'invalid_hook_sha256':invalid,'warning_lines':warnings,'error_lines':errors,"
-        "'cache_depth_records':cache_depth_records,'forced_journal_indices':forced_journal_indices,"
-        "'forced_journal_boot_ids':forced_journal_boot_ids}))")
+        "'cache_depth_records':cache_depth_records,'forced_journal_identity':forced_journal_identity,"
+        "'journal_since_utc_seconds':journal_since_utc_seconds}))")
     return text
 
 
