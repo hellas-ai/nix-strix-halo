@@ -1,0 +1,48 @@
+{
+  "CPU_tests": {
+    "actual_exit": 0,
+    "actual_terminal_chunk": "78b627",
+    "command": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13 -B lib/bench/experiments/glm53-kda-boundary-replay-analysis-v1/test-analysis.py",
+    "groups": 6,
+    "interpreter_sha256": "8b1577236d1a77db304db9fa3515423c3edf836b20ef8102215d77e8f35b3489",
+    "reported_seconds": 0.508,
+    "scope": "Hand-computed numeric errors/nonfinite/sign zero/first253-row divergence; raw corruption; nested actual-tool/chunk gate; source92 snapshot join controls with numeric stub; unbound/output refusal"
+  },
+  "actual_native_run_analysis": false,
+  "causal_attribution": "UNASSIGNED",
+  "default_cli": {
+    "actual_exit": 0,
+    "actual_terminal_chunk": "f7e4db",
+    "status": "LOCAL_SOURCE_ONLY_UNBOUND"
+  },
+  "dependencies": {
+    "lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/owned.py": "579d98b25e519e1933a07a5b31db6f315f0122d16ae61d97dd5fb754b966fb26",
+    "lib/bench/experiments/glm53-kda-boundary-replay-owned-v1/test-adapter.py": "4edab37a4db05ed4a08067aabb6aad70b2dd6aedcbd4ee9c1487f4d74751b737",
+    "lib/bench/experiments/glm53-kda-boundary-replay-v1/component.py": "9d4b045a2313d7a7c84af294f2862bac01b0cd88f091be05c1168017c22573b8",
+    "lib/bench/experiments/glm53-kda-cache-boundary-reader-v1/read.py": "7df89e2daa11dddbe6db4a30763c3eae5feb1805490bc7dcf68771748bfb2411"
+  },
+  "final253": "RAW_STATE_AVAILABLE_FOR_INDEPENDENT_COMPARISON",
+  "model_quality": "UNASSESSED",
+  "no_live_output_reads": true,
+  "no_native_import_or_library_load": true,
+  "no_network_or_lease_or_service_actions": true,
+  "numerical_pass": false,
+  "per_position_rows": 253,
+  "prefix64_128_192": "PRODUCER_METRICS_ONLY_RAW_ARRAYS_ABSENT",
+  "required_output": {
+    "bytes_per_rank": 137822208,
+    "output_json_bound": 134217728,
+    "ranks": 4,
+    "raw_bytes_total": 551288832,
+    "raw_snapshots_per_rank": 92
+  },
+  "root_completion_receipt": null,
+  "schema": "GLM53_KDA_BOUNDARY_REPLAY_SAVED_ANALYSIS_SOURCE_CPU_V1",
+  "source_files": {
+    "lib/bench/experiments/glm53-kda-boundary-replay-analysis-v1/README.md": "765de3b57b5a0fdba712ee448c5f20211662024f3275c166e013874cc469a587",
+    "lib/bench/experiments/glm53-kda-boundary-replay-analysis-v1/analyze.py": "8011a6789bce6c4519a5d67dd175eefa80d6642d5501ca7bb143ba47c18c5ce7",
+    "lib/bench/experiments/glm53-kda-boundary-replay-analysis-v1/completion-binding-unbound.json": "38aeaf159bdff0718c3ac718a5df4d9d1a988f11c9d293f67f4def529f81bcdd",
+    "lib/bench/experiments/glm53-kda-boundary-replay-analysis-v1/test-analysis.py": "19c99bba0dc357443c23ba2cdae7e828aa0c5005a3d33f067fa7faaa5f510e64"
+  },
+  "status": "SOURCE_CPU_PASS_NATIVE_REPLAY_UNBOUND"
+}
