@@ -3,6 +3,13 @@ Current execution guidance is consolidated in the
 This folder contains its reusable source adapter and validation contracts.
 The failed private v1 fixture is historical and must remain unchanged.
 
+## Historical V1 h6 contract
+
+The details below describe the preserved h6/253-row V1 path and its 92-snapshot
+inventory. Current packed V2 mode is documented in the entrypoint above; its
+captured all-peer inputs, runtime and dynamic snapshot counts have separate
+bindings. V1's absent-peer and h6-only limits do not describe that mode.
+
 This is a source-only, default-unbound adapter for the four-shard captured KDA
 suffix component. It preserves the historical KDA recompute parent/guardian's
 owned command, inherited EX lease, cancellation, 600-second helper,

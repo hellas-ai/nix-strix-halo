@@ -75,9 +75,9 @@ receipt/closure references and source comparison pins are in
 The [current entrypoint/status guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 identifies the completed run and fresh-run requirements.
 
-Matched-control source anchors (source-only, not new measurements):
+Historical ixij source anchors (source-only, not new measurements):
 
-The exact B/C/D runtime is
+The exact runtime examined for the superseded four-lane proposal is
 `/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20`;
 its launcher is `/nix/store/jf8bjmfcrhx743nf38cphzl0ady67cm7-glm53-serve`.
 Launcher executable SHA256 is
@@ -86,6 +86,11 @@ y217's is `f444b04aae87fd95e7442ef0d223a390a904bbbaa4b7dcd16c66a213b59f97ec`.
 Their executable bytes differ only by NSR2 versus ixij's runtime store hash.
 Both use the same frozen node script and default retained-PM4 provider. This
 source comparison does not attest a future process or its loaded modules.
+
+The [current prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
+instead specifies a common NSR2-derived patch0016 runtime for two OFF/ON lanes.
+The historical anchors below explain old source differences; they do not bind
+that candidate or replace its source, numerical and performance qualification.
 
 Future fresh derivatives should use a small explicit environment rather than
 copy the old all-opt-ins map. Removing an unsupported variable from NSR2 is
@@ -126,6 +131,8 @@ and rebinding of the remaining ixij request/cache/result source dependencies.
 Root commit `d81e4dca296563d51b8eb81e0d9d929f1a796fdc` records the later
 NSR2 bridge-v2 failure: no required real-C4 forced score groups, numerical losses
 above unchanged limits, and the actual-source pre0053 admission regression.
-The existing 0053 overlay is only a corrective source proposal until root binds
-and qualifies a fresh bridge. These anchors do not prescribe an effective new
-baseline or establish numerical/performance compatibility.
+Later 0053 controls completed real-C4 coverage and retained numerical FAIL; the
+[current NSR2 guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md)
+binds those actual outcomes and restoration. This earlier admission failure
+remains historical. These anchors do not prescribe an effective new baseline
+or establish numerical/performance compatibility.

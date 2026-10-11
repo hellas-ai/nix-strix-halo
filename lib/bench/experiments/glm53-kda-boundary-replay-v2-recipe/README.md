@@ -10,6 +10,17 @@ records actual preparation session38628/exit0, the complete 53-path inventory,
 final source and CPU controls, and the generated supervisor's local plan.
 Native execution and numerical analysis are separate qualifications.
 
+The [actual NSR2 replay receipt](../../results/glm53-nsr2-kda-packed-replay-actual-v1.json)
+records session65902/exit0 and independent source, raw-output, production-health,
+owned-process and original EX closure checks. All four shards completed: 76
+snapshots and 227,180,544 bytes per shard, 304 snapshots and 908,722,176 bytes
+total. The same production PID/birth/boot/dropins, exact42/stop and seven idle
+zeros were preserved. This is completed diagnostic collection; saved numerical
+analysis remains pending. Original physical padding/cache bookkeeping and model
+dispatch remain outside its scope. No quality or performance promotion follows.
+
+## Historical h6 replay
+
 The earlier focused h6 **v2** replay completed in root session 16026 with exit 0;
 root independently archived it in session 24821 with exit 0. Its completed supervisor remains
 `G/codex/kda-boundary-replay-supervisor-root-v2.py`, where
@@ -130,7 +141,9 @@ numerical and sampling-law controls plus a measured OMP benefit; the completed
 capture's 104 exact lifecycle byte/address joins do not replace those gates or
 prove GPU happens-before.
 
-The next focused case comes from the [NSR2 paired control](../../results/glm53-nsr2-cache-depth-matched-control-actual.json):
+## Current NSR2 packed replay
+
+The current focused case comes from the [NSR2 paired control](../../results/glm53-nsr2-cache-depth-matched-control-actual.json):
 cache-operation ranges show a suffix of 797 tokens at positions 3072–3869 with
 one span of 797 versus two spans of 256 and 541. The [completed NSR2 capture](../../results/glm53-nsr2-kda-packed-bridge-actual-v1.json)
 now observes all peers in these three forwards. The existing [producer and hooks](../glm53-kda-cache-boundary-v1/README.md)

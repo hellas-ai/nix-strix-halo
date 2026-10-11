@@ -75,24 +75,24 @@ The exact metric/export/cache predicates live in the
 
 ## Minimum matched cold-prefill control (not executed)
 
-Reuse this parent/outer for four fresh sequential lanes. Keep the current
+Reuse this parent/outer for two fresh sequential OFF/ON lanes. Keep the current
 131072/.75/chunk1024/cadence0 C1 envelope, eager prefill, full decode [1,2,4],
 ordinary T1/top-p .95, output reserve 1024, overlap and default PM4 in every lane.
 The historical 196608/.83/cadence4 result is not the matched control.
 
-| Lane | Runtime/launcher | MoE WMMA | mHC prefill / single-part | Supported comparison |
-|---|---|---:|---:|---|
-| A | NSR2 / y217 | absent | absent | Fresh current-source baseline. |
-| B | ixij / jf8 | 0 | 0 / 0 | B−A: runtime bundle; no isolated kernel attribution. |
-| C | ixij / jf8 | 1 | 0 / 0 | C−B: MoE WMMA increment at fixed runtime. |
-| D | ixij / jf8 | 1 | 1 / 1 | D−C: mHC bundle increment conditional on MoE. |
+| Lane | Runtime/launcher | MoE WMMA | Supported comparison |
+|---|---|---:|---|
+| OFF | Common NSR2-derived 0016 candidate and launcher | 0 | Candidate control. |
+| ON | Exact same package and launcher | 1 | MoE WMMA increment at fixed runtime. |
 
-The variables are `SGLANG_GLM53_MOE_WMMA`, `SGLANG_GLM53_MHC_PREFILL` and
-`SGLANG_GLM53_MHC_SINGLE_PART`. This is not a factorial or standalone single-part
-control. Leave COMBINE_NORM off (only M<=32), MoE AUTO tiles and mHC defaults
-`32,32,64,4`; do not add other historical opt-ins. Exact runtime/launcher hashes,
-source predicates and the supported-variable inventory are in the
-[existing saved-rate note](../../../../docs/glm53-prefill-rate-saved-2026-10-11.md).
+The sole changed variable is `SGLANG_GLM53_MOE_WMMA`. Existing patch0016 changes
+both gate/up and down; its rounding remains subject to numerical qualification.
+The [source feasibility finding](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-moe-wmma-source-feasibility-v1.json)
+shows that this patch applies exactly to NSR2 without the historical mHC patches.
+It is source/CPU evidence only: candidate Nix build, source/stage/helper binding,
+numerical checks and the cold runs remain pending. Keep MoE AUTO tiles and all
+other kernel opt-ins unchanged. The earlier four-lane ixij/mHC proposal is
+superseded; historical runtime/results retain their original scope.
 
 Fix the semantic nonce to `codex-prefill-current-nsr2-v3`, while fresh run labels,
 RIDs, salts and output namespaces remain distinct. Set the existing parent's
@@ -137,8 +137,8 @@ qualify the matched 131072/.75/cadence0 envelope. Preserve .002/.0005 floors,
 Known packed-prefix losses remain independent; exact conversion/native controls
 and equal greedy outputs do not qualify changed reductions.
 
-Runtime allowlisting and ixij source-plan/stage bindings remain pending;
-the helper still requires NSR2/
+Candidate overlay/source-plan/stage bindings remain pending;
+the helper still requires the original NSR2/
 y217. Future derivatives retain the same control/restore functions, 4200-second
 lane bound and original y217 restoration. Root alone binds and runs fresh lanes.
 

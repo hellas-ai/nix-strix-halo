@@ -19,6 +19,12 @@ found no consistent small-message latency improvement from TC106. That result
 does not justify removing PFC. A source traffic-class setting also needs a
 compatible running library before it can establish packet marking.
 
+The declarative reconciler in nixos-config commit523004e now repairs DSCP26→3,
+global pause drift and PFC3 after shared-port resets. Seven maintained mocked
+policy/lifecycle checks passed; healthy cycles make no writes and unrelated
+DSCP entries remain intact. This source change has not been activated and does
+not establish packet marking or a throughput gain.
+
 There are three current investigation entrypoints. Each guide owns its
 current procedure, status and acceptance gates; older frozen sources and saved
 receipts retain their historical scope.
@@ -26,7 +32,7 @@ receipts retain their historical scope.
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
 | Current-production prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | V3 completed: 293.47 tok/s through first output, 294.49 tok/s over the host prefill window; production restored |
-| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | NSR2 packed capture complete on four ranks; exact state joins, projection operands already differ; numerical FAIL retained, production restored |
+| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Packed capture and four-shard component replay complete; projection operands already differ; saved replay numerical analysis pending, capture numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
@@ -44,6 +50,10 @@ productive output). Its ixij/jf8 runtime and 196608/.83/cadence4 settings differ
 from current NSR2/y217 and 131072/.75/cadence0. It enabled later custom MoE WMMA
 and mHC prefill paths absent in NSR2. These are confirmed differences; their
 individual contributions to the rate difference require a matched control.
+The current prefill guide uses one common NSR2-derived patch0016 runtime for
+OFF/ON, with only the MoE WMMA flag changed. Exact source feasibility passed
+without historical mHC patches; build, numerical and OMP qualification remain
+pending. The earlier four-lane historical-runtime proposal is superseded.
 
 The [latest paired outcome](../lib/bench/results/glm53-nsr2-cache-depth-matched-control-actual.json)
 binds the completed grid-OFF control and the incomplete grid-ON control.
@@ -80,8 +90,12 @@ selector, whose original execution remains unobserved. The existing replay
 now supports identical-operand whole/split controls through the
 [current replay procedure](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md).
 Its explicit packed mode preserves the existing owned lifecycle and derives
-the output inventory from saved geometry. The new native path remains
-unqualified until its actual run and independent saved analysis close.
+the output inventory from saved geometry. The
+[actual component replay](../lib/bench/results/glm53-nsr2-kda-packed-replay-actual-v1.json)
+completed session65902/exit0: 304 snapshots, 908,722,176 raw bytes and independent
+source/raw/provider, production-health, owned-process and original EX closure
+checks. Independent saved numerical analysis remains pending; collection does
+not establish arithmetic equivalence, model quality or performance.
 The [completed source/preparation receipt](../lib/bench/results/glm53-nsr2-kda-packed-replay-source-preparation-actual-v1.json)
 binds final implementation bytes and all 53 private files without a production
 promotion.
