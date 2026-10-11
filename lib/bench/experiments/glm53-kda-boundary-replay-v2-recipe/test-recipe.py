@@ -2,6 +2,8 @@
 """Pure CPU rebind of reviewed source; no fixture creation or parent execution."""
 import ast
 import importlib.util
+import copy
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -14,6 +16,24 @@ R=importlib.util.module_from_spec(spec);spec.loader.exec_module(R)
 
 
 class Recipe(unittest.TestCase):
+    def test_actual_original_and_prepared_v2_inventory_no_magic_count(self):
+        original=json.loads(R.OLD_MANIFEST.read_bytes())
+        current=json.loads((R.FIXTURE/'manifest.json').read_bytes())
+        self.assertEqual(R.validate_inventory(current),len(original['files']))
+        self.assertEqual(len(original['files']),53)
+        self.assertEqual(set(current['files']),R.expected_inventory())
+        self.assertEqual(sum(k.startswith('capture/') for k in current['files']),12)
+        self.assertEqual(sum(k.startswith('closed/') for k in current['files']),8)
+        self.assertEqual(sum(k.startswith('component/') for k in current['files']),3)
+        self.assertEqual(sum(k.startswith('trained/') for k in current['files']),20)
+        self.assertEqual(sum('/' not in k for k in current['files']),10)
+        bad=copy.deepcopy(current);bad['files'].pop('cpu.json')
+        with self.assertRaisesRegex(ValueError,'COMPLETE_PRIVATE_INVENTORY'):R.validate_inventory(bad)
+        bad=copy.deepcopy(current);bad['files']['extra.py']='a'*64
+        with self.assertRaisesRegex(ValueError,'COMPLETE_PRIVATE_INVENTORY'):R.validate_inventory(bad)
+        bad=copy.deepcopy(current);bad['files'].pop('cpu.json');bad['files']['extra.py']='a'*64
+        with self.assertRaisesRegex(ValueError,'COMPLETE_PRIVATE_INVENTORY'):R.validate_inventory(bad)
+
     def test_actual_supervisor_pin_only_delta_and_no_stale_session(self):
         self.assertEqual(R.sha(R.OLD),R.OLD_SHA)
         constants=dict(FIXTURE=str(R.FIXTURE),MANIFEST_SHA='a'*64,PARENT_SHA='b'*64,PLAN_SHA='c'*64,

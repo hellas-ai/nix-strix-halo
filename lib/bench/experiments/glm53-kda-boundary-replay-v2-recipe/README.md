@@ -39,7 +39,8 @@ python3 -B recipe.py --preparation-sha256 ACTUAL_NEW_RECEIPT_SHA \
   --out /mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/kda-boundary-replay-supervisor-root-v2.py
 ```
 
-It checks the actual prepared output/pins, full57-file private inventory and
+It checks the actual prepared output/pins, the complete exact path inventory
+derived from the pinned original manifest, and
 corrected component. It changes exactly seven top-level constant values from
 the reviewed supervisor (`24efdeceb8adbd8883917a39946de78e33df6f7cb1671c55ae80b298fc37d2a6`):
 `FIXTURE`, `MANIFEST_SHA`, `PARENT_SHA`, `PLAN_SHA`, `LABEL`,
@@ -73,9 +74,16 @@ required interpreter (its source checks executable identity):
 Arithmetic12-file pins and all clones/slot1/canaries are unchanged. None of the
 fresh v2 native timing, arithmetic or quality outcomes is claimed here.
 
-`python3 -B test-recipe.py` runs two focused CPU groups: actual reviewed-source
+The original and actual v2 manifests both contain53 paths: capture12, closed8,
+component3, trained20 and10 root files. The earlier emitter incorrectly guessed57;
+that refusal generated no source and altered neither manifest. Validation now
+requires the exact original path set rather than a guessed count; fresh file
+bijection and all53 hashes remain mandatory.
+
+`python3 -B test-recipe.py` runs three focused CPU groups: actual reviewed-source
 pin-only rebinding/full AST restoration and dynamic preparation/current source
-hash/default-unbound checks. It creates no private fixture or supervisor file.
+hash/default-unbound checks, plus the actual original/prepared-v2 inventory and
+missing/extra/same-count-wrong-path controls. It creates no private fixture or supervisor file.
 The adjacent frontend evidence remains the two targeted installed9ff groups in
 `../glm53-kda-boundary-replay-v1/test-api-fix.py` (actual exit0/chunkfe05e8):
 conv validation accepts the added matching index; Generic's complete Python

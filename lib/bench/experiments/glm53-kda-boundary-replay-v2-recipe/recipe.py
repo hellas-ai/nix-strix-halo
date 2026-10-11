@@ -15,6 +15,8 @@ HERE=Path(__file__).resolve().parent
 EXPERIMENTS=HERE.parent
 OLD=G/'codex/kda-boundary-replay-supervisor-root-v1.py'
 OLD_SHA='24efdeceb8adbd8883917a39946de78e33df6f7cb1671c55ae80b298fc37d2a6'
+OLD_MANIFEST=G/'codex/kda-boundary-replay-root-fixture-v1/manifest.json'
+OLD_MANIFEST_SHA='e831f734cebee55d91c12a48337cb7c62c98748e2db6a9e8407e59682c628834'
 NEW_COMPONENT_SHA='f3ff5a07dcf650a9d2a7766cbebc564bce784b9c7808bc2ac41ff44a8b949835'
 PREPARE_SHA='706b8e39c57b2c2f599855f37d0946cbdcd97824161799ba30a96eb831cbebe3'
 FIXTURE=G/'codex/kda-boundary-replay-root-fixture-v2'
@@ -44,6 +46,21 @@ def sha(path):
 
 
 def pin(value):return isinstance(value,str) and re.fullmatch('[0-9a-f]{64}',value) is not None
+
+
+def expected_inventory():
+    need(sha(OLD_MANIFEST)==OLD_MANIFEST_SHA,'ACTUAL_ORIGINAL_MANIFEST_PIN')
+    original=json.loads(OLD_MANIFEST.read_bytes())
+    need(original['schema']=='GLM53_KDA_BOUNDARY_REPLAY_PRIVATE_MANIFEST_V1'
+         and isinstance(original['files'],dict) and original['files'],'ACTUAL_ORIGINAL_MANIFEST_SCHEMA')
+    return set(original['files'])
+
+
+def validate_inventory(manifest):
+    need(manifest['schema']=='GLM53_KDA_BOUNDARY_REPLAY_PRIVATE_MANIFEST_V1'
+         and isinstance(manifest['files'],dict) and set(manifest['files'])==expected_inventory(),
+         'V2_COMPLETE_PRIVATE_INVENTORY')
+    return len(manifest['files'])
 
 
 def rebind(source,constants,session):
@@ -106,7 +123,7 @@ def emit(preparation_pin,out):
     need(proof['status']=='PREPARED_LOCAL_ONLY_NATIVE_UNQUALIFIED' and proof['native_or_network_or_lease_actions'] is False
          and proof['bundle']==str(FIXTURE),'ACTUAL_V2_PREPARATION_OUTPUT')
     manifest=json.loads((FIXTURE/'manifest.json').read_bytes())
-    need(manifest['schema']=='GLM53_KDA_BOUNDARY_REPLAY_PRIVATE_MANIFEST_V1' and len(manifest['files'])==57,'V2_COMPLETE_PRIVATE_INVENTORY')
+    validate_inventory(manifest)
     actual={str(p.relative_to(FIXTURE)) for p in FIXTURE.rglob('*') if p.is_file()}-{'manifest.json'}
     need(actual==set(manifest['files']) and all(pin(h) and sha(FIXTURE/p)==h for p,h in manifest['files'].items()),'V2_PRIVATE_FILE_BIJECTION_AND_PINS')
     need(manifest['files']['component/component.py']==NEW_COMPONENT_SHA,'CORRECTED_COMPONENT_REQUIRED')
