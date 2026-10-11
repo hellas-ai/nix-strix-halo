@@ -10,6 +10,12 @@ See the [saved-rate note](../../../../docs/glm53-prefill-rate-saved-2026-10-11.m
 and [existing evidence JSON](../../results/glm53-prefill-rate-saved-2026-10-11.json)
 for all unrounded values and scope.
 
+The historical ixij/jf8 stack already measured **505.671195 tok/s** with later
+MoE/mHC paths and 196608/.83/cadence4. The matched common-package ON result below
+is **437.437946 tok/s**, still 13.5% lower. Its 49.0% gain is recovery against
+common OFF, while the historical runtime/configuration differences remain
+unisolated. These rates retain their separate numerical qualification scopes.
+
 This is the single operational guide for this measurement. The six CPU groups
 remain source/lock/request controls, separate from the actual completed result.
 Root's successful v3 invocation is retained for provenance, not repeated:

@@ -31,7 +31,7 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); both short shared-reference controls fail numerically; cold-prefix native distribution remains unqualified |
+| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched 293.59→437.44 tok/s (+49.0%); still 13.5% below historical 505.67; both short shared-reference controls fail numerically; cold-prefix native distribution remains unqualified |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay and full saved analysis closed; 304 snapshots and all numerical rank results equal wheel; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Current-envelope WMMA OFF and ON complete with real C4 coverage and numerical FAIL; both independently restored and closed; cause unassigned |
 
@@ -53,7 +53,11 @@ and ON variation 1.41%. All four arms closed metrics, restoration and owned/EX
 cleanup. The [prefill guide](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md)
 owns build/stage provenance, the original ordinary seal and earlier attempts.
 The [older 506 tok/s result](glm53-prefill-rate-saved-2026-10-11.md) used different
-runtime/configuration/mHC paths and is not a matched baseline.
+runtime/configuration/mHC paths and is not a matched baseline. Its exact rate is
+505.671195 tok/s: the current 437.438 candidate remains 13.5% below that historical
+performance reference. The 49.0% figure describes recovery from common OFF,
+not recovery of the previous performance level. No individual mHC/configuration
+contribution has yet been isolated.
 
 The current-envelope shared-reference controls for
 [WMMA OFF](../lib/bench/results/glm53-nsr2-moe-wmma-quality-off-shared-actual-v1.json)
