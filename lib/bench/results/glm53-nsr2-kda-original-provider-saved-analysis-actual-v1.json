@@ -1,0 +1,117 @@
+{
+  "actual_launch_chunk": "f21f37",
+  "actual_terminal_chunk": "569031",
+  "actual_tool_archive": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-replay-original-provider-saved-analysis-tool-v1.json",
+    "sha256": "b0dfcd5b51640320f655ffeb23508b5020a4fad30b85d0d18bde35b7797405a6"
+  },
+  "actual_tool_exit": 0,
+  "actual_tool_session": 78517,
+  "all_four_complete_numerical_rank_objects_equal_to_wheel": true,
+  "analyzer": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-kda-boundary-replay-analysis-v1/analyze.py",
+    "sha256": "202f92ac5ce68dda4ab614cf669e3e280cb9e5a7cb55908dbf42a53c97a1b19e"
+  },
+  "causal_attribution": "UNASSIGNED",
+  "component_replay": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-original-serving-provider-native-actual-v1.json",
+    "sha256": "c88cd236217b4f275dc9d1ecf0a29e2c9a00086ed29d97fa1952232766b86587"
+  },
+  "conclusions": [
+    "Identical-input whole797 versus carried256+541 remains bit-exact for all16 isolated controls and all four fields.",
+    "All152 repeat snapshot pairs match; captured convolution24/24 and histories48/48 reproduce exactly.",
+    "Captured core24/24 and final-state44/48 losses persist unchanged.",
+    "Matching the bootstrap/HIP/HSA bundle together changed no replay storage bytes or numerical rank results; it does not isolate either library independently."
+  ],
+  "independent_saved_summary": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-replay-original-provider-saved-numerical-summary-review-v1.json",
+    "sha256": "bd8bc245c05242d895273378b76165e02ce451df2fb2908b31ada7323f4b6f8b"
+  },
+  "limits": [
+    "Full-peer replays reset from each invocation's own captured initial state/history.",
+    "Only the selected target has the required captured A1-final to A2-initial chain.",
+    "Whole797 versus carried256+541 is a separately declared identical-input isolated-target control.",
+    "Actual replay argument/parameter/provider qualification belongs to the pinned owned validator; original model dispatch remains separately scoped.",
+    "Every numeric/bit/nonfinite loss is retained; collection completion is not model quality, timing or causality PASS.",
+    "Original execution-context readbacks and actual model-loaded gate-parameter bytes remain unobserved."
+  ],
+  "model_quality": "UNASSESSED",
+  "numerical_pass": false,
+  "original_capture_numerical_status": "FAIL",
+  "original_capture_refs": {
+    "bound_manifest": {
+      "original_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-kda-packed-bridge-v1/bundle.json",
+      "path": "closed/bound_manifest.json",
+      "sha256": "898e7d37d3c7bbec9516a16a2d0ef024d0375a75c7faf510836c3118ee1bd4a2"
+    },
+    "capture_plan": {
+      "original_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-kda-packed-bridge-v1/kda-observer-capture-plan.json",
+      "path": "closed/capture_plan.json",
+      "sha256": "ecc78ac38d9fff6f0500cd40ce57511db97bbf8d071b3c323e82afd4d3a12d87"
+    },
+    "chunks": {
+      "original_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-bridge-actual-tool-v1.json",
+      "path": "closed/chunks.json",
+      "sha256": "33b53d988be081f92271b46b742fb7b6c1f39add2f0f45374d80715af531e880"
+    },
+    "closure": {
+      "original_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-independent-closure-v1.json",
+      "path": "closed/closure.json",
+      "sha256": "1967cff6d1e5b6d670a457e630a0a58ed6df73afc4594544a2022065da1c10ce"
+    },
+    "identities": {
+      "original_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-kda-packed-bridge-v1/producer-identities.json",
+      "path": "closed/identities.json",
+      "sha256": "8cc3f2075856925a3e7d5e3829398ff6f438e83b9a19ba9864bfdf1e40ff1923"
+    },
+    "packet": {
+      "original_path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-packed-bridge-actual-v1.json",
+      "path": "closed/packet.json",
+      "sha256": "b140e143ba711f49571c9c4fedcbdca7326c584b385cbd7bc896cc499723ffe9"
+    },
+    "reader_report": {
+      "original_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-nsr2-kda-packed-bridge-v1/capture-localization.json",
+      "path": "closed/reader_report.json",
+      "sha256": "a1006f2e8ea59cdbf8b3fd62883f34d62e6a9d822ae40a14242264f50c2d7c14"
+    },
+    "terminal": {
+      "original_path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-bridge-terminal-v1.json",
+      "path": "closed/terminal.json",
+      "sha256": "d0dfc364680ef067ff763b05140259dc18aedb2e7b5b1c9042e4d041bd807d8c"
+    }
+  },
+  "performance": "NOT_COLLECTED",
+  "physical_roofline": "UNASSESSED",
+  "production_promotion": false,
+  "provider_snapshot_comparison": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-provider-snapshot-comparison-actual-v1.json",
+    "sha256": "78e12dcb67e4edb5a2fd77f68e8fa2773e4ef9a7ce65215b9cc5c6afb67e7589"
+  },
+  "raw_bytes": 908722176,
+  "raw_snapshots": 304,
+  "saved_analysis": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-kda-packed-replay-original-provider-saved-analysis-v1.json",
+    "sha256": "bc35ccffa91defc69c7819aaed62055b6e4b0016a6957cfc9105a21f99cf6676"
+  },
+  "saved_analysis_bytes": 63985090,
+  "schema": "GLM53_KDA_PACKED_REPLAY_SAVED_NUMERICAL_ROOT_ACTUAL_V1",
+  "status": "COMPLETE_PACKED_SAVED_NUMERICAL_DIAGNOSTIC_WITHOUT_NUMERICAL_PASS",
+  "summary_counts": {
+    "captured_conv_comparisons_exact": 24,
+    "captured_conv_comparisons_total": 24,
+    "captured_core_comparisons_nonexact": 24,
+    "captured_core_comparisons_total": 24,
+    "captured_peer_final_history_comparisons_exact": 48,
+    "captured_peer_final_history_comparisons_total": 48,
+    "captured_peer_final_state_comparisons_nonexact": 44,
+    "captured_peer_final_state_comparisons_total": 48,
+    "identical_target_controls_total": 16,
+    "identical_target_whole_vs_split_all_four_fields_exact": 16,
+    "repeat_snapshot_pairs_hash_exact": 152,
+    "repeat_snapshot_pairs_total": 152
+  },
+  "wheel_saved_analysis": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-nsr2-kda-packed-replay-saved-analysis-actual-v1.json",
+    "sha256": "1ca1cbea703e77568b5d01901c145cca3191686847bfdefae71b91c7825ec7de"
+  }
+}

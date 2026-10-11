@@ -43,8 +43,11 @@ cleanup. The [completed saved provider comparison](../../results/glm53-nsr2-kda-
 joins all 304 snapshots by rank and full semantic descriptor: every pair is
 byte-exact, with zero differences across all 128 role/case/field groups. Changing
 the bootstrap/HIP/HSA bundle together did not change these replay outputs or
-states. The existing full saved numerical analysis is still running; the completed
-wheel analysis retains its losses and original scope. Grad/inference,
+states. The [completed full saved analysis](../../results/glm53-nsr2-kda-original-provider-saved-analysis-actual-v1.json)
+also has all four numerical rank objects identical to the wheel analysis:
+16/16 isolated controls and 152/152 repeats exact; core24/24 and final-state44/48
+losses retained. Model numerical FAIL and causal uncertainty remain.
+Grad/inference,
 autocast/TF32 context and loaded gate-parameter bytes remain unobserved.
 
 ## Current NSR2 packed replay

@@ -175,6 +175,16 @@ lane bound and original y217 restoration. Root alone binds and runs fresh lanes.
 
 ## Original ordinary reference collection
 
+The [completed original reference](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-actual-v3.json)
+retains 320 scores, 24 full outputs and the shared token seal in the current
+envelope. Actual session10183 exited0. Independent root closure verified the
+original fixtures/configuration, candidate identities, all four safe idle
+ledgers, original boots/drop-ins, restored exact42/stop, seven integer-zero
+loads, 20 inner/one outer owned pairs, 74 recorded process births and retained
+EX. The final scores idle check took two samples; the other three took one.
+This qualifies original unforced-token collection, with model quality and
+performance still unassessed. Its consumed namespace must not be reused.
+
 The [reviewed optional collector](../../results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-source-actual-v1.json)
 uses this existing parent and outer for one original NSR2/y217 scores/full
 token seal in the current envelope. It preserves the original checker, fixtures,
@@ -193,8 +203,8 @@ The [second actual attempt](../../results/glm53-nsr2-moe-wmma-quality-original-o
 retained validated scores as `PARTIAL_UNQUALIFIED`: the post-collection published
 load snapshot had one running request and 4224 used/total/active tokens, with
 all seven fields typed as integers. It independently closed restoration,
-16 owned pairs, 66 recorded process births and retained EX. No final reference
-or shared seal exists. Published cleanup can lag HTTP completion; this does not
+16 owned pairs, 66 recorded process births and retained EX. That attempt produced
+no final reference or shared seal. Published cleanup can lag HTTP completion; this does not
 establish the cause or exclude requests outside the campaign lease. Numerical
 assessment requires separate qualification. Default cold measurement remains unchanged.
 

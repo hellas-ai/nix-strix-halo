@@ -31,8 +31,8 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); two reference attempts failed post-collection idle and restored, quality pending |
-| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay closed; all 304 wheel/provider snapshots byte-exact; full saved analysis running, model numerical FAIL retained |
+| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched OFF/ON/ON/OFF complete and restored; combined 293.59→437.44 tok/s (+49.0%); original shared reference closed, OFF/ON quality pending |
+| KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay and full saved analysis closed; 304 snapshots and all numerical rank results equal wheel; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Grid OFF completed with real C4 coverage but failed numerical agreement; grid ON stopped at reset-B HTTP 400; both independently restored and closed |
 
 The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
@@ -70,13 +70,15 @@ four-lane historical-runtime proposal is superseded.
 The [source integration receipt](../lib/bench/results/glm53-nsr2-moe-wmma-source-integration-actual-v1.json)
 binds the frozen source, CPU checks, independent reviews and completed stages.
 The [current prefill procedure](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md#original-ordinary-reference-collection)
-owns original NSR2/y217 reference collection, both failed attempts and their
-successful restoration/cleanup evidence. The latest failure retained validated
-scores as unqualified partial evidence, with one running request and 4224 active
-tokens in the published snapshot; it does not assign the cause. The
+owns original NSR2/y217 reference collection and both earlier failed attempts.
+The [completed shared reference](../lib/bench/results/glm53-nsr2-moe-wmma-quality-original-ordinary-seal-actual-v3.json)
+closed actual exit0, 320 scores/24 full outputs, exact configuration and candidate
+identities, four idle ledgers, original boots/drop-ins, restored exact42/stop,
+seven integer-zero loads and 21 owned pairs/74 recorded births. The
 [reviewed bounded idle wait](../lib/bench/results/glm53-nsr2-original-ordinary-bounded-idle-source-actual-v1.json)
 requires all seven exact integer-zero counters within 15 seconds and retains safe
-samples. Source/CPU checks passed; a successful reference seal is outstanding.
+samples. The final scores gate reached zero on its second sample. The seal
+qualifies original unforced-token collection only.
 The [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md)
 owns the reviewed WMMA/current-envelope preparation options. Shared-seal import,
 model quality and full OMP qualification remain pending.
@@ -139,8 +141,10 @@ production-health and owned/EX gates. The
 [completed saved provider comparison](../lib/bench/results/glm53-nsr2-kda-provider-snapshot-comparison-actual-v1.json)
 found all 304 snapshot pairs byte-exact across 128 role/case/field groups.
 Changing the bootstrap/HIP/HSA bundle together did not change these replay
-outputs or states; it does not isolate either library independently. Full saved
-numerical analysis is still running, and the original model FAIL remains.
+outputs or states; it does not isolate either library independently. The
+[completed full saved analysis](../lib/bench/results/glm53-nsr2-kda-original-provider-saved-analysis-actual-v1.json)
+has all numerical rank objects identical to the wheel analysis, including the
+same core/state losses. The original model FAIL remains.
 Original mapping exclusivity,
 Torch execution context and loaded gate-parameter bytes remain unobserved.
 No quality or performance qualification follows.
