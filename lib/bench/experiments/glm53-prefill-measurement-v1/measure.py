@@ -934,6 +934,9 @@ def omp_session(client, profile, prompts):
             need(key not in tools and len(tools)<profile['max_tool_calls'], 'REAL_OMP_TOOL_BOUND')
             need(event.tool_name in ('read','edit','task'), 'REAL_OMP_TOOL_ALLOWLIST')
             args=getattr(event,'args',None)
+            argument_shape=('HASHLINE_INPUT_STRING' if event.tool_name=='edit' and type(args) is dict
+                            and type(args.get('input')) is str else
+                            'OBJECT' if type(args) is dict else 'OTHER')
             path=args.get('path') if type(args) is dict and event.tool_name in ('read','edit') else None
             path_class='UNOBSERVED'
             if type(path) is str:
@@ -956,13 +959,38 @@ def omp_session(client, profile, prompts):
                             path_class=('TARGET_BASENAME' if name=='update-python-wheels.py' else
                                         'OTHER_FIXTURE_BASENAME') if valid else 'UNPARSED_SELECTOR'
                             break
-            tools[key]=dict(name=event.tool_name,path_class=path_class,
+            tools[key]=dict(name=event.tool_name,path_class=path_class,argument_shape=argument_shape,
                            started_s=time.monotonic()-started,ended_s=None,error=None)
     def tool_end(event):
         with guard:
             key=identifier(event.tool_call_id);need(key in tools,'REAL_OMP_TOOL_JOIN')
             need(type(event.is_error) is bool,'REAL_OMP_TOOL_ERROR_DOMAIN')
             tools[key].update(ended_s=time.monotonic()-started,error=event.is_error)
+            if event.is_error:
+                value=getattr(event,'result',None)
+                blocks=value.get('content') if type(value) is dict else None
+                texts=[b['text'] for b in blocks if type(b) is dict and b.get('type')=='text'
+                       and type(b.get('text')) is str] if type(blocks) is list else []
+                raw='\n'.join(texts).encode()
+                headline=texts[0].split('\n',1)[0] if texts else ''
+                if headline.startswith('Error: '):headline=headline[len('Error: '):]
+                category='OTHER_TOOL_ERROR' if texts else 'UNOBSERVED_ERROR'
+                if tools[key]['name']=='edit':
+                    # Match installed rejection headlines only; the remaining
+                    # error body may quote arguments and is never retained.
+                    if headline.startswith('Validation failed for tool "edit":'):
+                        category='EDIT_ARGUMENT_VALIDATION'
+                    elif headline=='No hashline sections found in input.' or re.match(r'^line [0-9]+: ',headline):
+                        category='HASHLINE_GRAMMAR'
+                    elif headline.startswith('Missing hashline snapshot tag for '):
+                        category='HASHLINE_MISSING_TAG'
+                    elif headline.startswith('Edit rejected') and (headline.endswith(': file changed between read and edit.')
+                            or re.search(r': hash #[0-9a-fA-F]+ is not from this session\.$',headline)):
+                        category='HASHLINE_SNAPSHOT_MISMATCH'
+                    elif headline.startswith('This edit anchors to lines '):
+                        category='HASHLINE_UNSEEN_ANCHORS'
+                tools[key]['error_diagnostic']=dict(category=category,text_utf8_bytes=len(raw),
+                    text_sha256=hashlib.sha256(raw).hexdigest() if texts else None)
     def prompt_result(event):
         with guard:
             key=identifier(event.id);need(key not in results,'REAL_OMP_PROMPT_DUPLICATE')
@@ -1224,6 +1252,11 @@ def real_omp_request(out):
               'common wheel versions, query/fragment distribution names and gfx1151 device-wheel closure. '
               'Use the task tool once for an independent bounded read-only review before editing; '
               'the task call blocks until the review completes; use its returned review before editing. '
+              'Use the completed review returned by the blocking task call; do not reopen agent:// '
+              'or history:// artifacts. Apply the repair during this first turn. The edit tool takes '
+              'one input string containing the hashline patch described in its tool contract, with '
+              'the exact [update-python-wheels.py#TAG] header from your latest target read. '
+              'Reuse existing source views; obtain any missing anchors with narrow target-file reads. '
               'No web/network/package installs or shell commands. '
               'This is one task attempt; do not change tests or obtain oracle feedback.')
         reference=Path(profile['context']['path']).read_text()

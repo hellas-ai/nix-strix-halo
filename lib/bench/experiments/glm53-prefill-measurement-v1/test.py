@@ -591,6 +591,13 @@ class RealOmpControls(unittest.TestCase):
         absent=dict(complete);absent.pop('skipped');self.assertFalse(M.omp_oracle_pass(absent))
 
     def test_actual_session_body_settled_tools_tasks_and_usage(self):
+        edit_errors={
+            'edit_validation':('Validation failed for tool "edit":\nNOT_RETAINED No hashline sections found in input.','EDIT_ARGUMENT_VALIDATION'),
+            'edit_grammar':('Error: line 3: NOT_RETAINED','HASHLINE_GRAMMAR'),
+            'edit_missing_tag':('Missing hashline snapshot tag for NOT_RETAINED','HASHLINE_MISSING_TAG'),
+            'edit_snapshot':('Edit rejected NOT_RETAINED: hash #abcd is not from this session.','HASHLINE_SNAPSHOT_MISMATCH'),
+            'edit_unseen':('This edit anchors to lines NOT_RETAINED','HASHLINE_UNSEEN_ANCHORS'),
+            'edit_other':('NOT_RETAINED\nMissing hashline snapshot tag for something','OTHER_TOOL_ERROR')}
         class FakeClient:
             def __init__(self,case):
                 self.case=case;self.listeners={};self.protocol_errors=[];self.listener_errors=[];self.n=0
@@ -626,11 +633,16 @@ class RealOmpControls(unittest.TestCase):
                 self.n+=1;i=str(self.n)
                 for name in (() if self.case=='length_no_tools' else ('read','edit','task')):
                     args={'private':'NOT_RETAINED'}
-                    if self.case=='selector_telemetry':args['path']='update-python-wheels.py:50-200:raw'
-                    if self.case=='proc_telemetry':args['path']='proc://NOT_RETAINED/live'
-                    if self.case=='invalid_selector_telemetry':args['path']='update-python-wheels.py:NOT_RETAINED'
+                    if name=='edit':args={'input':'NOT_RETAINED'}
+                    if name=='read' and self.case=='selector_telemetry':args['path']='update-python-wheels.py:50-200:raw'
+                    if name=='read' and self.case=='proc_telemetry':args['path']='proc://NOT_RETAINED/live'
+                    if name=='read' and self.case=='invalid_selector_telemetry':args['path']='update-python-wheels.py:NOT_RETAINED'
                     key=i+name;self.listeners['start'](NS(tool_call_id=key,tool_name=name,args=args))
-                    self.listeners['end'](NS(tool_call_id=key,tool_name=name,result={'private':'NOT_RETAINED'},is_error=self.case=='tool_error'))
+                    result={'private':'NOT_RETAINED'}
+                    if name=='edit' and self.case in edit_errors:
+                        result={'content':[{'type':'text','text':edit_errors[self.case][0]}]}
+                    self.listeners['end'](NS(tool_call_id=key,tool_name=name,result=result,
+                        is_error=self.case=='tool_error' or (name=='edit' and self.case in edit_errors)))
                 if ((self.n==1 and self.case not in ('no_task','late_task','length_no_tools')) or
                     (self.n==2 and self.case=='late_task')):
                     self.listeners['unknown'](NS(payload={'type':'subagent_lifecycle','payload':{'id':'child','status':'started','description':'NOT_RETAINED'}},parse_error=None))
@@ -681,7 +693,7 @@ class RealOmpControls(unittest.TestCase):
                       'missing_budget':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
                       'wrong_budget_count':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN',
                       'budget_refused':'REAL_OMP_REQUEST_USAGE_INPUT_JOIN'}
-        for case in (*successes,'unsettled','no_task','late_task','tool_error','prompt_error','listener_failure',*limit_errors):
+        for case in (*successes,'unsettled','no_task','late_task','tool_error','prompt_error','listener_failure',*limit_errors,*edit_errors):
             client=FakeClient(case);result=M.omp_session(client,profile,['CPU_PRIVATE']*3)
             self.assertEqual(result['completed'],case in successes);self.assertEqual(client.listeners,{})
             self.assertNotIn('NOT_RETAINED',json.dumps(result));self.assertNotIn('CPU_PRIVATE',json.dumps(result))
@@ -697,6 +709,8 @@ class RealOmpControls(unittest.TestCase):
                 self.assertEqual(sizes['toolCall'],{'blocks':1,'arguments_json_utf8_bytes':29})
                 self.assertEqual(sizes['text'],{'blocks':1,'utf8_bytes':2})
                 self.assertEqual(sizes['thinking'],{'blocks':1,'utf8_bytes':12})
+                self.assertTrue(all(t['argument_shape']=='HASHLINE_INPUT_STRING' and t['path_class']=='UNOBSERVED'
+                                    for t in result['tool_calls'] if t['name']=='edit'))
             if case in ('late_task','no_task','length_no_tools'):
                 self.assertEqual(client.n,1);self.assertEqual(result['turns'],[])
             if case=='listener_failure':
@@ -719,6 +733,12 @@ class RealOmpControls(unittest.TestCase):
                 expected={'selector_telemetry':'TARGET_BASENAME','proc_telemetry':'PROC_URI',
                           'invalid_selector_telemetry':'UNPARSED_SELECTOR'}[case]
                 self.assertTrue(all(t['path_class']==expected for t in result['tool_calls'] if t['name']=='read'))
+            if case in edit_errors:
+                text,category=edit_errors[case]
+                for tool in result['tool_calls']:
+                    if tool['name']=='edit':
+                        self.assertEqual(tool['error_diagnostic'],dict(category=category,text_utf8_bytes=len(text.encode()),
+                            text_sha256=hashlib.sha256(text.encode()).hexdigest()))
             self.assertEqual(result['configured_output_budget'],4096)
             self.assertEqual(result['context_guard_scope'],
                              'TOKENIZE_PRE_DISPATCH_AND_MAIN_USAGE_JOIN; FREE_POOL_AND_CHILD_COMPLETENESS_UNATTESTED')

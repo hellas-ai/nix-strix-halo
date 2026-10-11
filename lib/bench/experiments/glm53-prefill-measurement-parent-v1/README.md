@@ -92,6 +92,37 @@ The fake provider/tokenizer validates installed control flow only; it is not
 a coding oracle, real model, numerical or performance result. V9 retains the
 full fixture, three prompts, existing task gates and context/pool limits.
 
+V9 completed one low-effort child in 403.6 seconds, with its completion inside
+the blocking task interval and no main request budgets or read/edit starts
+during that interval. All three prompts completed and settled. It nevertheless
+failed qualification: six tool errors, including its final edit, left every
+file unchanged and the oracle at its original failure/error. Fifteen main
+budget joins were valid, with no listener errors; the final output allowance
+was 63 tokens. Owned cleanup passed. These results verify observed review
+ordering, not coding success or model numerics.
+
+Installed hashline edits take an `input` string, not a `path` field. Therefore
+V9's edit `path_class=UNOBSERVED` does not identify an invalid argument shape;
+future metadata records that shape separately. Synchronous temporary task
+artifacts are removed on return, which is compatible with its failed `agent://`
+reads. V10 adds one procedural reminder: use the returned review, apply the
+first-turn repair with the documented hashline input/snapshot header, and use
+narrow target reads for missing anchors. No solution or oracle feedback is
+supplied. Run this clarification once; if editing fails again, stop prompt
+adjustments and inspect bounded error categories/argument shape before another
+full attempt. The full fixture, three prompts and every existing gate remain.
+Failed tools now retain only a rejection category, error-text hash/byte count
+and argument shape. Hashline categories distinguish argument validation,
+grammar, missing/stale snapshot tags and unseen anchors; they do not attest
+repair correctness. Raw tool contents remain excluded.
+
+On October 12, canonical closures were missing from the controller and three
+nodes. The surviving strix-2 copies restored the exact store paths; all 29 file
+pins were reverified on four hosts. The [fresh stage receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/canonical-runtime-restage-20261012-v2.json)
+supersedes the old availability observation for new candidate bindings. GC
+roots now retain the active closures and controller sources. All 62 CPU checks
+pass after restoration; services were unchanged during this staging recovery.
+
 The latest original-runtime self-repeat does not reproduce the saved original
 at the unchanged .002/.0005 limits. Across all154880 output logprobs, original
 equals old WMMA-ON exactly, while original-repeat equals old WMMA-OFF exactly.

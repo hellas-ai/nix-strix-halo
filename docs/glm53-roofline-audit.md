@@ -189,6 +189,18 @@ identifies the separate low-effort task-label request. This verifies client
 selection/control flow with a fake provider, not real model/task quality.
 V9 repeats the complete original task with corrected low-role selectors and
 effort ceiling; the narrower reading prompt has not been applied.
+V9 completed its low-effort child with observed blocking order, and all three
+prompts settled. It still failed with six tool errors and unchanged files;
+the oracle retained one failure and one error. Fifteen main budget joins were
+valid, no listener errors occurred, and owned cleanup passed. The final edit's
+unobserved path metadata does not establish malformed arguments: installed
+hashline calls carry an `input` string. V10 makes one tool-contract reminder
+explicit and avoids reopening temporary child artifacts. If editing fails
+again, stop prompt adjustments and inspect bounded diagnostic metadata first.
+The canonical closures were restored from strix-2 after disappearing from the
+controller and three nodes. All 29 file pins match on all four hosts again;
+active closures now have GC roots. New candidate sources bind the October 12
+restaging receipt. This remains source availability, not loaded/model proof.
 REAL requests allow up to4096 output tokens with session1500/request1560 seconds;
 each experiment cleans up its processes and leaves services as-is.
 
