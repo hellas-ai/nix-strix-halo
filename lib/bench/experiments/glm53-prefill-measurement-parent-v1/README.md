@@ -332,9 +332,15 @@ restoration and owned/EX cleanup, with respective input/TTFT rates
 TTFT gives 432.40 OFF / 491.99 ON tok/s (+13.8%). OFF and ON second-run
 variation was 2.07% and 1.52%; instrumentation and JIT effects have not
 been separated. The [saved-rate note](../../../../docs/glm53-prefill-rate-saved-2026-10-11.md)
-owns the summary, unrounded values and all four root closure pins. Actual mHC
-invocation, numerical compatibility, full OMP, physical roofline and promotion
-remain unqualified; the historical 505.67 rate remains an unmatched reference.
+owns the summary, unrounded values and all four root closure pins. The subsequent
+native114990 first-output comparison failed the existing .002/.0005 limits in
+all three pairs. Original-to-OFF/ON selected-position absolute differences are
+.051375/.023645, with full-vector TV .059969/.029866. Both diagnostic arms
+restored production and closed owned/EX cleanup. The current qualification
+receipt pins the comparison and closures. OFF also differs from original, so
+the loss is not assigned to enabling mHC alone. Actual mHC invocation, full
+OMP, physical roofline and promotion remain unqualified; historical505.67 is
+an unmatched performance reference.
 
 Saved four-rank phase counters locate the mHC gain in EXTEND: each rank's mean
 model-event span falls about 32.24 seconds. All arms have 114990 uncached input
@@ -349,7 +355,12 @@ only integers1024/4096. The parent seals scheduler environment hashes and the
 helper checks typed server and saved-result readback. Cold/native counts become
 113/29 for 114990 inputs. Ordinary collection remains fixed1024 and real OMP
 cumulative requests use no single-cold ceiling. The selector passed CPU
-controls; 4096 numerical quality and performance remain unqualified.
+controls; 4096 numerical quality and performance remain unqualified. Installed
+source uses top8 of288 experts: automatic1024→4096 selects M32→64 and K128→64,
+with N64 unchanged. Balanced-routing estimates predict more weight reuse and
+113→29 prefill calls; actual routing, traffic, occupancy and gains need measurement.
+Dense BF16 projections, mHC, attention and KDA also change batch geometry, so
+quality must be checked before interpreting a larger-chunk speed result.
 
 ## Synthetic mHC component checks
 

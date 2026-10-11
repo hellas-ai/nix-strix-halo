@@ -102,7 +102,11 @@
     ],
     "measurement_scope": "Identical114990 uncached input IDs divided by cold TTFT; not full multi-turn OMP",
     "moe_wmma": "1",
-    "numerical_compatibility": "UNASSESSED",
+    "native_numerical_check": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-mhc-saved-comparison-v1.json",
+      "sha256": "f246fb4ff04e3508af0909b5933e5d59923786a810def86f780626f4da826d07"
+    },
+    "numerical_compatibility": "FAIL_NATIVE_COLD_FIRST_OUTPUT_FIXED_LIMITS_BOTH_ARMS",
     "order": [
       "off-1",
       "on-1",
@@ -185,10 +189,28 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "21ce86e7917abf215ed5c9c584acf8ce0795c81832ad65de4c53736eec096b1f"
+      "sha256": "d49a8c4a15d95d2eef0de8d95c20be71fa72aaf29b50991f4182842d1ed257a0"
     },
     "status": "COMPLETE_SYNTHETIC_MHC_NUMERICS_RESTORATION_AND_OWNED_EX_CLOSED",
     "synthetic_numerics_qualified": true
+  },
+  "latest_native_mhc_first_distribution": {
+    "lifecycle_restoration_and_owned_EX_closed": true,
+    "performance_or_promotion_qualified": false,
+    "qualification_receipt": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
+      "sha256": "d49a8c4a15d95d2eef0de8d95c20be71fa72aaf29b50991f4182842d1ed257a0"
+    },
+    "root_actual_tools": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-mhc-root-tools-v1.json",
+      "sha256": "9627f75974b70c071dc4fce678ae4f4909a38f0018eebffffc2611d93dc15422"
+    },
+    "saved_comparison": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-mhc-saved-comparison-v1.json",
+      "sha256": "f246fb4ff04e3508af0909b5933e5d59923786a810def86f780626f4da826d07"
+    },
+    "scope": "One cold native first-output distribution on identical114990 input IDs; both candidate arms fail the existing original selected-position limits.",
+    "status": "FIXED_ORIGINAL_SELECTED_POSITION_LIMITS_FAIL"
   },
   "latest_real_omp_attempt": {
     "closure": {
@@ -201,7 +223,7 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "21ce86e7917abf215ed5c9c584acf8ce0795c81832ad65de4c53736eec096b1f"
+      "sha256": "d49a8c4a15d95d2eef0de8d95c20be71fa72aaf29b50991f4182842d1ed257a0"
     },
     "status": "FIRST_OMP_RESPONSE_LENGTH_FAILED_TASK_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
     "task_quality_or_performance_qualified": false,
@@ -270,7 +292,7 @@
     },
     "source_qualification": {
       "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json",
-      "sha256": "36544bc0265f4d1663f0402b25ce202deb4150c26d52718932f54291ec94acd4"
+      "sha256": "d49a8c4a15d95d2eef0de8d95c20be71fa72aaf29b50991f4182842d1ed257a0"
     },
     "status": "FAILED_BEFORE_MODEL_REQUEST_RESTORATION_AND_OWNED_EX_CLOSURE_PASS",
     "task_oracle_or_model_request_executed": false,

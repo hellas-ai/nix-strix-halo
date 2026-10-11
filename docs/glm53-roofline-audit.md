@@ -12,6 +12,11 @@ It reports speculation disabled (`speculative_algorithm=null`), adaptive
 speculation disabled, and EPLB disabled. This metadata does not qualify model
 numerics or identify every executing kernel.
 
+Latest measured candidate cold prefill is **491.99 tok/s**; the historical
+reference is **505.67 tok/s**, and plain NSR2 production measured **293.47 tok/s**.
+The candidate's native first-output numerical check failed. These rates have
+separate configuration and numerical scopes, detailed below.
+
 Keep the declarative fabric policy: PFC priority3, DSCP26 mapped to priority3,
 and global RX/TX pause disabled. The
 [matched TC control](glm53-msar-tc-abba-saved-control-v1.md)
@@ -35,7 +40,7 @@ receipts retain their historical scope.
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay and full saved analysis closed; 304 snapshots and all numerical rank results equal wheel; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Current-envelope WMMA OFF and ON complete with real C4 coverage and numerical FAIL; both independently restored and closed; cause unassigned |
 
-The [current cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
+The [plain NSR2 baseline cold OMP result](../lib/bench/results/glm53-current-nsr2-prefill-actual-v3.json)
 measured 114990 uncached input tokens in 391.826 seconds to first productive
 output: **293.47 tok/s**, including request overhead and TP waits. All four
 ranks' counters match 113 eager chunks and zero cache hits; stable scheduler
@@ -71,8 +76,13 @@ measured 428.01/488.30/495.73/436.88 tok/s. Pooled input/TTFT gives
 **432.40 OFF / 491.99 ON tok/s**, a descriptive **13.8%** gain and
 2.7% below the historical 505.67 result. All four arms restored and closed
 owned/EX cleanup. OFF and ON second-run variation was 2.07% and 1.52%;
-instrumentation and JIT contributions remain unseparated. Actual mHC invocation,
-numerical compatibility, full OMP, roofline and promotion remain unqualified. The
+instrumentation and JIT contributions remain unseparated. The subsequent native
+cold first-output check fails the fixed .002/.0005 limits for both arms against
+original NSR2: selected-position absolute differences .051375 OFF/.023645 ON,
+full-vector TV .059969/.029866. OFF-to-ON also fails. Both arms restored and
+closed owned/EX cleanup; this does not assign the original-runtime loss to
+enabling mHC alone. The current qualification receipt pins all three pairwise
+results. Actual mHC invocation, full OMP, roofline and promotion remain unqualified. The
 [saved-rate note](glm53-prefill-rate-saved-2026-10-11.md) consolidates the current
 rates and all four completed root closure references.
 

@@ -95,6 +95,89 @@
     "sha256": "7f9aca486f89e4aaa1437c1ce86239080e4b861fa6d4c93504468cd94c96734c"
   },
   "model_distribution_quality": "UNASSESSED",
+  "native_cold_first_distribution": {
+    "actual_kernel_invocation": "UNOBSERVED",
+    "closures": {
+      "off": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-mhc-off-lifecycle-closure-v1.json",
+        "sha256": "b9a3da777e236e3581dd4c337ed6318268c6005f31d387e0d9026207596d59cc"
+      },
+      "on": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-mhc-on-lifecycle-closure-v1.json",
+        "sha256": "6d0addbb349c3dc9dea66f0956bd4242af0b623b8408101ad7556ec7cddcbf8a"
+      },
+      "original": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-original-lifecycle-closure-v1.json",
+        "sha256": "610b224174c596eac1f939e5698bb6241b5967575d56c267ed23429c6fa90b41"
+      }
+    },
+    "comparisons": {
+      "off-on": {
+        "candidate_arm": "on",
+        "candidate_top_p_support": 3,
+        "full_vocabulary_max_abs_logprob_delta": 3.737895965576172,
+        "max_abs_logprob_delta": 0.027729559689760208,
+        "mean_nll_delta": 0.027729559689760208,
+        "outputs": 1,
+        "raw_tv": 0.031596837297426246,
+        "reference_arm": "off",
+        "reference_top_p_support": 1,
+        "selected_position": 0,
+        "top_p_tv": 0.029529223501818202,
+        "within_fixed_limits": false
+      },
+      "original-off": {
+        "candidate_arm": "off",
+        "candidate_top_p_support": 1,
+        "full_vocabulary_max_abs_logprob_delta": 3.5316333770751953,
+        "max_abs_logprob_delta": 0.051374856382608414,
+        "mean_nll_delta": -0.051374856382608414,
+        "outputs": 1,
+        "raw_tv": 0.059968720886214535,
+        "reference_arm": "original",
+        "reference_top_p_support": 4,
+        "selected_position": 0,
+        "top_p_tv": 0.05861355528329429,
+        "within_fixed_limits": false
+      },
+      "original-on": {
+        "candidate_arm": "on",
+        "candidate_top_p_support": 3,
+        "full_vocabulary_max_abs_logprob_delta": 1.9611444473266602,
+        "max_abs_logprob_delta": 0.023645296692848206,
+        "mean_nll_delta": -0.023645296692848206,
+        "outputs": 1,
+        "raw_tv": 0.02986621806530885,
+        "reference_arm": "original",
+        "reference_top_p_support": 4,
+        "selected_position": 0,
+        "top_p_tv": 0.044770532094090536,
+        "within_fixed_limits": false
+      }
+    },
+    "fixed_limits": {
+      "abs_mean_nll": 0.0005,
+      "max_abs_logprob": 0.002
+    },
+    "lifecycle_restoration_and_owned_EX_closed": true,
+    "performance_or_promotion_qualified": false,
+    "positive_DECODE_C4_or_full_OMP_qualified": false,
+    "root_actual_tools": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-mhc-root-tools-v1.json",
+      "sha256": "9627f75974b70c071dc4fce678ae4f4909a38f0018eebffffc2611d93dc15422"
+    },
+    "saved_comparison": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-mhc-saved-comparison-v1.json",
+      "sha256": "f246fb4ff04e3508af0909b5933e5d59923786a810def86f780626f4da826d07"
+    },
+    "schema": "GLM53_NATIVE_MHC_FIRST_OUTPUT_QUALITY_SUMMARY_V1",
+    "scope": "One cold native first-output distribution on identical114990 input IDs; both candidate arms fail the existing original selected-position limits.",
+    "source_inventory": {
+      "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-native-first-mhc-source-v1/binding-inventory.json",
+      "sha256": "5cf638d79a90b1dca6687703fdc1dea6248c0eb8feb937e505d31b24b4fa7fdd"
+    },
+    "status": "FIXED_ORIGINAL_SELECTED_POSITION_LIMITS_FAIL"
+  },
   "node_metrics_source_scope": "Runtime/base/context/task semantic checks retained; controller-only OMP client source bytes validated by local plans and real requests.",
   "parser_fix_helper_CPU": {
     "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-maintained-prefill-helper-parser-width-cpu-v1.log",

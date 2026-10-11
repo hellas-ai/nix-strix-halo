@@ -6,7 +6,7 @@ remains pending.
 | Stack / observation | Cold input tok/s | Status |
 |---|---:|---|
 | Historical ixij/jf8 | 505.67 | Different runtime and configuration |
-| Current candidate, MoE WMMA1 / mHC1 | 491.99 | Pooled two-run result; all four arms closed |
+| Current candidate, MoE WMMA1 / mHC1 | 491.99 | Timing closed; native first-output numerical FAIL |
 | Same package, MoE WMMA1 / mHC0 | 432.40 | Pooled two-run result; all four arms closed |
 | Earlier common package, MoE WMMA1 | 437.44 | Pooled two-run result |
 | Original NSR2/y217 production | 293.47 | Closed baseline |
@@ -24,7 +24,13 @@ uncached tokens in 113 eager chunks and 13 graph decode forwards. Decode
 remained about 44.3–44.6 ms per forward; these short runs establish no decode
 gain. Model-event spans include peer waits and host gaps, so they do not measure
 physical DRAM traffic or establish a roofline.
-Numerical compatibility, actual mHC invocation, full OMP, physical roofline and
+The native cold first-output check now fails the existing .002/.0005 limits
+for both mHC arms against original NSR2. Selected-position absolute logprob
+differences are .051375 OFF and .023645 ON; full-vector TV is .059969 and
+.029866. OFF-to-ON also fails, so this does not assign the original-runtime
+difference to enabling mHC alone. Both arms restored production and closed
+owned/EX cleanup. The [current qualification receipt](../lib/bench/results/glm53-real-omp-maintained-source-cpu-actual-v1.json)
+pins this comparison. Actual invocation, full OMP, physical roofline and
 promotion remain unqualified. The
 [existing evidence JSON](../lib/bench/results/glm53-prefill-rate-saved-2026-10-11.json)
 includes all four completed root closures and unrounded values. Historical
