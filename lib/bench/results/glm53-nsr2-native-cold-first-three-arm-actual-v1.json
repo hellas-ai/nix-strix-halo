@@ -1,0 +1,205 @@
+{
+  "actual_CPU_tool_input": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-saved-comparison-tool-v1.json",
+    "sha256": "4eb11e62121091e6eb32f5d0a646661f92e59bf37a758edd84bcfeed59b43269"
+  },
+  "actual_WMMA_invocation": "UNOBSERVED",
+  "all_request_and_configuration_policy_identical": true,
+  "cached_tokens": 0,
+  "comparisons": {
+    "off-on": {
+      "candidate_arm": "on",
+      "full_vector_diagnostics": {
+        "max_abs_logprob_delta": 1.9610214233398438,
+        "plain_boundary": {
+          "cutoff_margin": 0.005634126441532272,
+          "cutoff_tie": false,
+          "support": 2
+        },
+        "plain_top1_logprob_margin": 4.125000447034836,
+        "raw_kl_plain_to_trace": 0.01153823302965595,
+        "raw_kl_underflow": false,
+        "raw_tv": 0.03684610528788334,
+        "top1_equal": true,
+        "top_p_support_equal": false,
+        "top_p_tv": 0.042707170569083505,
+        "trace_boundary": {
+          "cutoff_margin": 0.007976346101280951,
+          "cutoff_tie": false,
+          "support": 4
+        }
+      },
+      "max_abs_delta": 0.03898090124130249,
+      "mean_nll_delta": 0.03898090124130249,
+      "original_selected_position": 0,
+      "outputs": 1,
+      "reference_arm": "off",
+      "within_fixed_limits": false
+    },
+    "original-off": {
+      "candidate_arm": "off",
+      "full_vector_diagnostics": {
+        "max_abs_logprob_delta": 1.9610214233398438,
+        "plain_boundary": {
+          "cutoff_margin": 0.007976346101280951,
+          "cutoff_tie": false,
+          "support": 4
+        },
+        "plain_top1_logprob_margin": 3.8750000298023224,
+        "raw_kl_plain_to_trace": 0.014265905090393305,
+        "raw_kl_underflow": false,
+        "raw_tv": 0.03684610528788334,
+        "top1_equal": true,
+        "top_p_support_equal": false,
+        "top_p_tv": 0.042707170569083505,
+        "trace_boundary": {
+          "cutoff_margin": 0.005634126441532272,
+          "cutoff_tie": false,
+          "support": 2
+        }
+      },
+      "max_abs_delta": 0.03898090124130249,
+      "mean_nll_delta": -0.03898090124130249,
+      "original_selected_position": 0,
+      "outputs": 1,
+      "reference_arm": "original",
+      "within_fixed_limits": false
+    },
+    "original-on": {
+      "candidate_arm": "on",
+      "full_vector_diagnostics": {
+        "max_abs_logprob_delta": 0.0,
+        "plain_boundary": {
+          "cutoff_margin": 0.007976346101280951,
+          "cutoff_tie": false,
+          "support": 4
+        },
+        "plain_top1_logprob_margin": 3.8750000298023224,
+        "raw_kl_plain_to_trace": 0.0,
+        "raw_kl_underflow": false,
+        "raw_tv": 0.0,
+        "top1_equal": true,
+        "top_p_support_equal": true,
+        "top_p_tv": 0.0,
+        "trace_boundary": {
+          "cutoff_margin": 0.007976346101280951,
+          "cutoff_tie": false,
+          "support": 4
+        }
+      },
+      "max_abs_delta": 0.0,
+      "mean_nll_delta": -0.0,
+      "original_selected_position": 0,
+      "outputs": 1,
+      "reference_arm": "original",
+      "within_fixed_limits": true
+    }
+  },
+  "eager_chunks_each_rank": 113,
+  "fixed_limits": {
+    "abs_mean_nll": 0.0005,
+    "max_abs_logprob": 0.002
+  },
+  "lanes": {
+    "off": {
+      "actual_tool_input": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-off-tool-input-v1.json",
+        "sha256": "90b784c9b1a16c7241f5b73acf8356aa095445bbe0335be8fb4a07574daf8dc9"
+      },
+      "cold_request": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-first-off-v1/cold.json",
+        "sha256": "15a221bd211740d8c42c546eacc729a0982cae3e37044935307d422918f14df9"
+      },
+      "completion": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-first-off-v1/prefill-metrics.json",
+        "sha256": "0f1c06160c71a14698425ed502dc814e9d3b836adab669d869e01234efd78bca"
+      },
+      "evidence_files": 168,
+      "lifecycle_closure": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-off-lifecycle-closure-v1.json",
+        "sha256": "333dda0754244ff956467339694b48985179bd77dd981a89f75950825f9ec037"
+      },
+      "outer_result": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-first-off-v1-supervisor/result.json",
+        "sha256": "90f8b0fdc10657a5370cdc6dca190279e94a19673dff788e480cb38e813db5ef"
+      },
+      "owned_pairs": {
+        "outer": 1,
+        "parent": 31
+      },
+      "recorded_local_births_absent": 83
+    },
+    "on": {
+      "actual_tool_input": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-on-tool-input-v1.json",
+        "sha256": "534f5e03c72aa961c7570db0d8e71e131a00fee65d816d8e315c40f093da6fc6"
+      },
+      "cold_request": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-first-on-v1/cold.json",
+        "sha256": "5fedac6c81c9086ccc42cbd4bc66ddb5b940cd66f8fe68336443d9746df0630e"
+      },
+      "completion": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-first-on-v1/prefill-metrics.json",
+        "sha256": "0f1c06160c71a14698425ed502dc814e9d3b836adab669d869e01234efd78bca"
+      },
+      "evidence_files": 168,
+      "lifecycle_closure": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-on-lifecycle-closure-v1.json",
+        "sha256": "c79712a21d41b691ddb7f9b34d1155fcb1a3766d25cac44d5da31b3005169f26"
+      },
+      "outer_result": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-first-on-v1-supervisor/result.json",
+        "sha256": "06e385136e6fa3eff5a2e959d0e8f886ead00800fa4f07090a40f562b6a6a216"
+      },
+      "owned_pairs": {
+        "outer": 1,
+        "parent": 31
+      },
+      "recorded_local_births_absent": 82
+    },
+    "original": {
+      "actual_tool_input": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-original-tool-input-v1.json",
+        "sha256": "7f104e0356567b451ce365da4283486981162a1426d7901c3d3743c7104de201"
+      },
+      "cold_request": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-first-original-v1/cold.json",
+        "sha256": "5fedac6c81c9086ccc42cbd4bc66ddb5b940cd66f8fe68336443d9746df0630e"
+      },
+      "completion": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-first-original-v1/prefill-metrics.json",
+        "sha256": "0f1c06160c71a14698425ed502dc814e9d3b836adab669d869e01234efd78bca"
+      },
+      "evidence_files": 168,
+      "lifecycle_closure": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-original-lifecycle-closure-v1.json",
+        "sha256": "610b224174c596eac1f939e5698bb6241b5967575d56c267ed23429c6fa90b41"
+      },
+      "outer_result": {
+        "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-first-original-v1-supervisor/result.json",
+        "sha256": "1b96f411bfeeb2717c7845a3d2dbf4fa617d302ca44891c9e1f366d25d98fac8"
+      },
+      "owned_pairs": {
+        "outer": 1,
+        "parent": 31
+      },
+      "recorded_local_births_absent": 80
+    }
+  },
+  "model_quality": "UNASSESSED",
+  "physical_roofline_qualified": false,
+  "positive_DECODE_C4_or_full_OMP_qualification": false,
+  "qualification_limits": "Fixed selected-position result and full-vector diagnostics only. No repeat calibration or new vector gates. Existing short-fixture numerical failures remain.",
+  "root_launch_commit": "bd3e191ee7e839fa2b0cec80db9bc7d04c7b0cb0",
+  "same_exact_input_tokens": 114990,
+  "sampling_law_qualified": false,
+  "saved_CPU_comparison": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-saved-comparison-v1.json",
+    "sha256": "110013025c363689def4e369d293b094c358d4f26321c9a56693f802ffd29c25"
+  },
+  "schema": "GLM53_NATIVE_COLD_FIRST_OUTPUT_THREE_ARM_ACTUAL_V1",
+  "selected_position_scope": "One output position, indexed at the original arm selected ID; independently sampled IDs remain only in original external reports.",
+  "status": "FIXED_ORIGINAL_SELECTED_POSITION_LIMITS_FAIL",
+  "timing_qualification": false,
+  "vocabulary": 154880
+}

@@ -31,7 +31,7 @@ receipts retain their historical scope.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched 293.59→437.44 tok/s (+49.0%); still 13.5% below historical 505.67; both short shared-reference controls fail numerically; cold-prefix native distribution remains unqualified |
+| Matched NSR2+0016 prefill | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Matched 293.59→437.44 tok/s (+49.0%); still 13.5% below historical 505.67; cold first vector ON=original exactly, OFF fails; both short controls still fail |
 | KDA cache-boundary difference | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Original-provider replay and full saved analysis closed; 304 snapshots and all numerical rank results equal wheel; model numerical FAIL retained |
 | NSR2 numerical self-control | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Current-envelope WMMA OFF and ON complete with real C4 coverage and numerical FAIL; both independently restored and closed; cause unassigned |
 
@@ -68,9 +68,15 @@ both lanes restored exact42/stop, seven integer-zero loads, original boots/drop-
 and owned/EX closure. OFF's failure prevents assigning these losses to WMMA.
 The [NSR2 guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md)
 owns the current gates and the historical grid-OFF numerical failure/grid-ON
-reset-B failure. Native cold114990 distribution compatibility, actual WMMA
-invocation, ordinary sampling law and full multi-turn OMP qualification remain
-unassessed. Neither candidate is qualified for promotion.
+reset-B failure. The
+[completed native cold114990 comparison](../lib/bench/results/glm53-nsr2-native-cold-first-three-arm-actual-v1.json)
+found all 154880 first-output logprobs exactly equal between original and WMMA
+ON. OFF differs at the original selected token by .0389809012 and fails the
+existing .002/.0005 limits; raw TV is .0368461053 and top-p support changes
+from four tokens to two. All three arms restored and closed owned/EX cleanup.
+This one-output long-prefix result does not supersede the short-fixture losses
+or qualify positive decode, actual WMMA invocation, ordinary sampling law,
+full multi-turn OMP or timing. Neither candidate is qualified for promotion.
 
 The [KDA replay guide](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md)
 owns the captured model difference and completed whole/split controls. All16

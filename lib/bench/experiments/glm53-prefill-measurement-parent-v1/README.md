@@ -288,13 +288,26 @@ The unchanged outer closes source/identity/ownership, unconditional restoration,
 exact42/stop, seven integer-zero loads and EX. Its generic historical completion
 label must be interpreted with the saved diagnostic report.
 
-Future numerical comparison must index all three vectors at the original arm's
-selected token, because unseeded sampled IDs may differ. A one-output native
-request differs from the ordinary 1024-token output budget: it can establish
-only cold-prefix first-distribution compatibility. It does not qualify positive
+The [completed three-arm receipt](../../results/glm53-nsr2-native-cold-first-three-arm-actual-v1.json)
+records original NSR2, common WMMA OFF and common WMMA ON with identical input
+IDs, request body, RID/salt and sampling policy. All three collected 113 eager
+chunks per rank with zero cache hits, then restored production and closed
+owned/EX cleanup. Saved-only CPU comparison indexed each vector at the original
+arm's selected token; independently sampled IDs remain in the external reports.
+
+| Comparison | Selected-token absolute logprob difference | Fixed .002/.0005 limits | Full-vector observation |
+|---|---:|---|---|
+| Original → OFF | .0389809012 | FAIL | Raw TV .0368461053; top-p TV .0427071706; top-p support 4 → 2. |
+| Original → ON | 0 | PASS at this position | All 154880 returned logprobs match exactly. |
+| OFF → ON | .0389809012 | FAIL | Same absolute difference and TV; top-p support 2 → 4. |
+
+The three-pair result is FAIL because OFF differs. ON's exact first-distribution
+match is a useful long-prefix result and does not supersede either short-fixture
+numerical failure. TV, KL and full-vector maxima are diagnostics, with no new
+acceptance gates or repeat calibration. A one-output native request differs
+from the ordinary 1024-token output budget. It does not qualify positive
 DECODE/C4, ordinary full sampling behavior, chat/EOS/tools, full OMP, timing,
-actual WMMA invocation or physical roofline. No native diagnostic run is yet
-qualified.
+actual WMMA invocation or physical roofline.
 
 ## Historical entrypoints and preserved evidence
 
