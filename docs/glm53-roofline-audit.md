@@ -61,12 +61,15 @@ batch widths differ despite identical reported cache-hit counts. Full-vector
 A/B raw TV reaches .244226. These observations narrow the onset to prefill;
 they do not identify a state or arithmetic cause.
 
-The next source correction addresses a separately reproduced NSR2 checkpoint
+The checkpoint correction addresses a separately reproduced NSR2 checkpoint
 metadata defect: an off-grid prefix can donate state at depth1600 under a
-depth1024 cache key. Its rebase passes the actual-method CPU controls and
-independent review; its occurrence in the saved model run is unproven. It is
-now packaged as an explicit option in the existing builder. Kernel
-arithmetic, production selection and numerical thresholds remain unchanged.
+depth1024 cache key. Its [actual Nix package build](../lib/bench/results/glm53-nsr2-checkpoint-grid-nix-build-actual.json)
+passes the installed CPU controls, full source inventory and independent
+review. It uses an explicit option in the existing builder, with five declared
+Python sources changed and all 1018 kernel sources/five native libraries
+byte-identical. It has not been staged or model-qualified; occurrence of the
+metadata defect in the saved model run remains unproven. Kernel arithmetic,
+production selection and numerical thresholds remain unchanged.
 
 Consolidation uses these three guides and the existing Nix build, staging and
 bridge entrypoints. Two duplicate adaptive-session scripts have been retired
