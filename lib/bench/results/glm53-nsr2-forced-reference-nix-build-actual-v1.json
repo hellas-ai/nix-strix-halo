@@ -1,0 +1,383 @@
+{
+  "actual_chunks": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-forced-reference-build-root-v1/actual-tool-chunks.json",
+    "sha256": "b07aa96d4ff2e2c8b3c26b786076b188896a37237d653ccf4f80e66e410953fe"
+  },
+  "actual_derivation": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-forced-reference-build-root-v1/actual-runtime-derivation.json",
+    "sha256": "8de595cc441d1883c152e33eaf38ceba398bf7b5b6996e682ae5b546cefcfc6e"
+  },
+  "actual_terminal": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-forced-reference-build-root-v1/actual-tool-terminal.json",
+    "sha256": "a9bf5f8420ae4e8fb37dbb0ee0fd17c0f84abee6a44ca6a6c20e25ad11ea592f"
+  },
+  "actual_tool_exit": 0,
+  "actual_tool_session": 77311,
+  "build_log": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-forced-reference-build-root-v1/actual-runtime-build-log.txt",
+    "sha256": "820dfb68f5dfea4fc8094a2a2eef3ae1ff56c98ece25023520313cda51cc6883"
+  },
+  "common_pair_OFF_compatibility": "UNASSESSED",
+  "construction_correspondence": {
+    "path": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20/share/nsr2-forced-reference/correspondence.json",
+    "sha256": "db7385bb240c6a0fcb49145d0c9f3851c75fae6ec27a14ef4a3b282cc555e032"
+  },
+  "default_reference_flag": "OFF",
+  "derivation": "/nix/store/pi5l9pqnfzj61d8vxjr5s7zllrrvdqzd-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20.drv",
+  "final_correspondence": {
+    "added_python_files": [
+      "lib/python3.13/site-packages/sglang/srt/sampling/glm53_forced_decode_reference.py"
+    ],
+    "additional_receipts": [
+      "share/nsr2-forced-reference/correspondence.json",
+      "share/nsr2-forced-reference/installed-cpu.json"
+    ],
+    "baseline_files": 12088,
+    "baseline_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+    "baseline_tree_sha256": "7dcceaf60b38421129f8fe5abdf2676d33b7c4c98331c48b685a0409e5119f68",
+    "candidate_files": 12085,
+    "candidate_runtime": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20",
+    "candidate_tree_sha256": "c7a766d14dac6b0de369060003cd452adbd11fe0b57863d25e16837ee622bd25",
+    "changed_python_files": [
+      "lib/python3.13/site-packages/sglang/srt/layers/sampler.py",
+      "lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py",
+      "lib/python3.13/site-packages/sglang/srt/sampling/sampling_batch_info.py"
+    ],
+    "kernel_source_files_byte_identical": 1018,
+    "library_bytes_identical": {
+      "lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/libdsv41_msar.so": "b0db1d7d872b24b600de389f0873fc9a49b48ffa3e665fa138a84e06eb402592",
+      "lib/python3.13/site-packages/sglang/srt/mem_cache/rust_tree_core/mem_cache.cpython-313-x86_64-linux-gnu.so": "81af1f4474a6d5fc5b9acede68f815d96e8595bc43975bd5424df4fbfea1c6b5",
+      "lib/python3.13/site-packages/sglang/srt/rust_extensions/_grpc.cpython-313-x86_64-linux-gnu.so": "e667854342595d9eb304d5336a18a9f194069263f9142cddcbee8a5bc57bc8d4",
+      "lib/python3.13/site-packages/sglang/srt/rust_extensions/_multimodal.cpython-313-x86_64-linux-gnu.so": "f5b18166b693c3602460d251c35eb0e639d454025e77c7a5ac7466677ff1844d",
+      "lib/python3.13/site-packages/sglang/srt/rust_extensions/_server.cpython-313-x86_64-linux-gnu.so": "38a754264b3fbd1df84e96683afb55df4110d7fc89f65d8d5c57729e761851ab"
+    },
+    "loaded_runtime_model_numerical_equivalence_assessed": false,
+    "other_python_files_byte_identical": 3726,
+    "removed_stale_hook_bytecode": [
+      "lib/python3.13/site-packages/sglang/srt/layers/__pycache__/sampler.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/srt/layers/__pycache__/sampler.cpython-313.pyc",
+      "lib/python3.13/site-packages/sglang/srt/model_executor/__pycache__/model_runner.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/srt/model_executor/__pycache__/model_runner.cpython-313.pyc",
+      "lib/python3.13/site-packages/sglang/srt/sampling/__pycache__/sampling_batch_info.cpython-313.opt-1.pyc",
+      "lib/python3.13/site-packages/sglang/srt/sampling/__pycache__/sampling_batch_info.cpython-313.pyc"
+    ],
+    "schema": "GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1",
+    "status": "PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE",
+    "unchanged_other_bytecode_retains_historical_co_filename": true,
+    "wrapper_rebase_only": {
+      "bin/..killall_sglang-wrapped-wrapped": {
+        "new_sha256": "5308d1bacf5467b1dd33a63d1ca73e8d4f34579970716319968a4428d70e0af4",
+        "old_root_occurrences": 4,
+        "old_sha256": "11ce8b3df479f573fac2017f82cabc00c71be2fac762850d8fe51eea0c41c0d0",
+        "sha256": "11ce8b3df479f573fac2017f82cabc00c71be2fac762850d8fe51eea0c41c0d0"
+      },
+      "bin/..sglang-python-wrapped-wrapped": {
+        "new_sha256": "f24c3aad96f0122bfa42882f46f17e6f188d2ba30089fef414212aed0ed7fc9d",
+        "old_root_occurrences": 4,
+        "old_sha256": "b95c69c5f5a66a88f7a6a05202296600c23cb04e1ef1757db9c9eefa31ef502e",
+        "sha256": "b95c69c5f5a66a88f7a6a05202296600c23cb04e1ef1757db9c9eefa31ef502e"
+      },
+      "bin/..sglang-wrapped-wrapped": {
+        "new_sha256": "7ad02137f78aa33b0d64342b359fcaf13b6ba7b11812078d682b435093d7a4a4",
+        "old_root_occurrences": 4,
+        "old_sha256": "6235a9a44e369cda668e326293afc8e9ddcd65afbea8e6fd69cf99d50b17aadb",
+        "sha256": "6235a9a44e369cda668e326293afc8e9ddcd65afbea8e6fd69cf99d50b17aadb"
+      },
+      "bin/.killall_sglang-wrapped": {
+        "new_sha256": "d671691a07da416f5969444288877103e226c3631d42061081311d0b33480fef",
+        "old_root_occurrences": 3,
+        "old_sha256": "a7e450adb51c572ec6c34f9d822cc800a07be7f6568ca0138b2180f301340ae9",
+        "sha256": "a7e450adb51c572ec6c34f9d822cc800a07be7f6568ca0138b2180f301340ae9"
+      },
+      "bin/.killall_sglang-wrapped_": {
+        "new_sha256": "f847ddb5436a3d0e6e358adaf515f21dd6ed1b59917f8981a54a35a10b26240f",
+        "old_root_occurrences": 3,
+        "old_sha256": "67673a52bdd743e1778a356c9ca79e286adf5a790177c903047733690bf567ff",
+        "sha256": "67673a52bdd743e1778a356c9ca79e286adf5a790177c903047733690bf567ff"
+      },
+      "bin/.sglang-python-wrapped": {
+        "new_sha256": "201594c0d48bbca7de85e4b292ce0a29d688e7228c5d9ec993bd1506d28f8c16",
+        "old_root_occurrences": 3,
+        "old_sha256": "c1e8c50cb47c52f3bbc1527f5c01e08e9cc3ab211090494c0e2e2ff93bd6c5b9",
+        "sha256": "c1e8c50cb47c52f3bbc1527f5c01e08e9cc3ab211090494c0e2e2ff93bd6c5b9"
+      },
+      "bin/.sglang-python-wrapped_": {
+        "new_sha256": "ca65293cb4fd3fe01f5d70016299648ca0048dde3a710c0072fa5f6f0306eb6c",
+        "old_root_occurrences": 3,
+        "old_sha256": "348b5c12e762fe581436e2ae169cea6fb3e1116208a6d9b893fdf4c4f17830af",
+        "sha256": "348b5c12e762fe581436e2ae169cea6fb3e1116208a6d9b893fdf4c4f17830af"
+      },
+      "bin/.sglang-wrapped": {
+        "new_sha256": "90b96d7ac04b092c617bece845ceabb314a4dc9d81dc7c1cfece2c03a52671d2",
+        "old_root_occurrences": 3,
+        "old_sha256": "891bafd3dcd773d70269bfa1b2fde95de2bc3021c08dcfa4add8ec10530f90d9",
+        "sha256": "891bafd3dcd773d70269bfa1b2fde95de2bc3021c08dcfa4add8ec10530f90d9"
+      },
+      "bin/.sglang-wrapped_": {
+        "new_sha256": "4146bcc196c2ac058545ffeff7ab893937af084dda3d0b3aa72f82999a340963",
+        "old_root_occurrences": 3,
+        "old_sha256": "b455b2247203ea05cc6542bad3af3930bc650555378d0e16436280cd073b67fd",
+        "sha256": "b455b2247203ea05cc6542bad3af3930bc650555378d0e16436280cd073b67fd"
+      },
+      "bin/killall_sglang": {
+        "new_sha256": "81ad792182a3f9a343cec63d1928e0c5ab258cc66260715f5910a8e0639994c8",
+        "old_root_occurrences": 2,
+        "old_sha256": "be01899d4753e7361dc495da3e65bd387a914ecdd874a04e15c9b5e48f175da2",
+        "sha256": "be01899d4753e7361dc495da3e65bd387a914ecdd874a04e15c9b5e48f175da2"
+      },
+      "bin/sglang": {
+        "new_sha256": "dd4b62d87313bf692269d838c8fd37c13fbcdb9d95bd1f1435b413aaafdd299e",
+        "old_root_occurrences": 2,
+        "old_sha256": "7b4c5a87d997530bacc88a3200b301669c3008a461085b762b5061f6956e1e9d",
+        "sha256": "7b4c5a87d997530bacc88a3200b301669c3008a461085b762b5061f6956e1e9d"
+      },
+      "bin/sglang-python": {
+        "new_sha256": "55f8cf93712d9e6cc04df31340541d0487455923ea4d67920081e9236722ddef",
+        "old_root_occurrences": 2,
+        "old_sha256": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52",
+        "sha256": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52"
+      }
+    }
+  },
+  "first_archive_attempt": {
+    "actual_observed_exit": 1,
+    "actual_observed_tool_chunk": "7c243d",
+    "cause": "Archive expected old Nix JSON layout; schema4 inspected and corrected before creating a receipt."
+  },
+  "flag_zero_ordinary_model_equivalence": "UNASSESSED",
+  "fleet_staging_or_activation_performed": false,
+  "immutable_baseline_declared_input": true,
+  "installed_CPU": {
+    "GPU_initialization_selection_sync_forbidden": true,
+    "baseline": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+    "correspondence": {
+      "added_python_files": [
+        "lib/python3.13/site-packages/sglang/srt/sampling/glm53_forced_decode_reference.py"
+      ],
+      "additional_receipts": [],
+      "baseline_files": 12088,
+      "baseline_runtime": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+      "baseline_tree_sha256": "7dcceaf60b38421129f8fe5abdf2676d33b7c4c98331c48b685a0409e5119f68",
+      "candidate_files": 12083,
+      "candidate_runtime": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20",
+      "candidate_tree_sha256": "39c0c248d4ebb28fe9dd45fcfc655673cd9fa723d6ad8a6b0ddc743f0628bd9b",
+      "changed_python_files": [
+        "lib/python3.13/site-packages/sglang/srt/layers/sampler.py",
+        "lib/python3.13/site-packages/sglang/srt/model_executor/model_runner.py",
+        "lib/python3.13/site-packages/sglang/srt/sampling/sampling_batch_info.py"
+      ],
+      "kernel_source_files_byte_identical": 1018,
+      "library_bytes_identical": {
+        "lib/python3.13/site-packages/sglang/srt/distributed/device_communicators/libdsv41_msar.so": "b0db1d7d872b24b600de389f0873fc9a49b48ffa3e665fa138a84e06eb402592",
+        "lib/python3.13/site-packages/sglang/srt/mem_cache/rust_tree_core/mem_cache.cpython-313-x86_64-linux-gnu.so": "81af1f4474a6d5fc5b9acede68f815d96e8595bc43975bd5424df4fbfea1c6b5",
+        "lib/python3.13/site-packages/sglang/srt/rust_extensions/_grpc.cpython-313-x86_64-linux-gnu.so": "e667854342595d9eb304d5336a18a9f194069263f9142cddcbee8a5bc57bc8d4",
+        "lib/python3.13/site-packages/sglang/srt/rust_extensions/_multimodal.cpython-313-x86_64-linux-gnu.so": "f5b18166b693c3602460d251c35eb0e639d454025e77c7a5ac7466677ff1844d",
+        "lib/python3.13/site-packages/sglang/srt/rust_extensions/_server.cpython-313-x86_64-linux-gnu.so": "38a754264b3fbd1df84e96683afb55df4110d7fc89f65d8d5c57729e761851ab"
+      },
+      "loaded_runtime_model_numerical_equivalence_assessed": false,
+      "other_python_files_byte_identical": 3726,
+      "removed_stale_hook_bytecode": [
+        "lib/python3.13/site-packages/sglang/srt/layers/__pycache__/sampler.cpython-313.opt-1.pyc",
+        "lib/python3.13/site-packages/sglang/srt/layers/__pycache__/sampler.cpython-313.pyc",
+        "lib/python3.13/site-packages/sglang/srt/model_executor/__pycache__/model_runner.cpython-313.opt-1.pyc",
+        "lib/python3.13/site-packages/sglang/srt/model_executor/__pycache__/model_runner.cpython-313.pyc",
+        "lib/python3.13/site-packages/sglang/srt/sampling/__pycache__/sampling_batch_info.cpython-313.opt-1.pyc",
+        "lib/python3.13/site-packages/sglang/srt/sampling/__pycache__/sampling_batch_info.cpython-313.pyc"
+      ],
+      "schema": "GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1",
+      "status": "PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE",
+      "unchanged_other_bytecode_retains_historical_co_filename": true,
+      "wrapper_rebase_only": {
+        "bin/..killall_sglang-wrapped-wrapped": {
+          "new_sha256": "5308d1bacf5467b1dd33a63d1ca73e8d4f34579970716319968a4428d70e0af4",
+          "old_root_occurrences": 4,
+          "old_sha256": "11ce8b3df479f573fac2017f82cabc00c71be2fac762850d8fe51eea0c41c0d0",
+          "sha256": "11ce8b3df479f573fac2017f82cabc00c71be2fac762850d8fe51eea0c41c0d0"
+        },
+        "bin/..sglang-python-wrapped-wrapped": {
+          "new_sha256": "f24c3aad96f0122bfa42882f46f17e6f188d2ba30089fef414212aed0ed7fc9d",
+          "old_root_occurrences": 4,
+          "old_sha256": "b95c69c5f5a66a88f7a6a05202296600c23cb04e1ef1757db9c9eefa31ef502e",
+          "sha256": "b95c69c5f5a66a88f7a6a05202296600c23cb04e1ef1757db9c9eefa31ef502e"
+        },
+        "bin/..sglang-wrapped-wrapped": {
+          "new_sha256": "7ad02137f78aa33b0d64342b359fcaf13b6ba7b11812078d682b435093d7a4a4",
+          "old_root_occurrences": 4,
+          "old_sha256": "6235a9a44e369cda668e326293afc8e9ddcd65afbea8e6fd69cf99d50b17aadb",
+          "sha256": "6235a9a44e369cda668e326293afc8e9ddcd65afbea8e6fd69cf99d50b17aadb"
+        },
+        "bin/.killall_sglang-wrapped": {
+          "new_sha256": "d671691a07da416f5969444288877103e226c3631d42061081311d0b33480fef",
+          "old_root_occurrences": 3,
+          "old_sha256": "a7e450adb51c572ec6c34f9d822cc800a07be7f6568ca0138b2180f301340ae9",
+          "sha256": "a7e450adb51c572ec6c34f9d822cc800a07be7f6568ca0138b2180f301340ae9"
+        },
+        "bin/.killall_sglang-wrapped_": {
+          "new_sha256": "f847ddb5436a3d0e6e358adaf515f21dd6ed1b59917f8981a54a35a10b26240f",
+          "old_root_occurrences": 3,
+          "old_sha256": "67673a52bdd743e1778a356c9ca79e286adf5a790177c903047733690bf567ff",
+          "sha256": "67673a52bdd743e1778a356c9ca79e286adf5a790177c903047733690bf567ff"
+        },
+        "bin/.sglang-python-wrapped": {
+          "new_sha256": "201594c0d48bbca7de85e4b292ce0a29d688e7228c5d9ec993bd1506d28f8c16",
+          "old_root_occurrences": 3,
+          "old_sha256": "c1e8c50cb47c52f3bbc1527f5c01e08e9cc3ab211090494c0e2e2ff93bd6c5b9",
+          "sha256": "c1e8c50cb47c52f3bbc1527f5c01e08e9cc3ab211090494c0e2e2ff93bd6c5b9"
+        },
+        "bin/.sglang-python-wrapped_": {
+          "new_sha256": "ca65293cb4fd3fe01f5d70016299648ca0048dde3a710c0072fa5f6f0306eb6c",
+          "old_root_occurrences": 3,
+          "old_sha256": "348b5c12e762fe581436e2ae169cea6fb3e1116208a6d9b893fdf4c4f17830af",
+          "sha256": "348b5c12e762fe581436e2ae169cea6fb3e1116208a6d9b893fdf4c4f17830af"
+        },
+        "bin/.sglang-wrapped": {
+          "new_sha256": "90b96d7ac04b092c617bece845ceabb314a4dc9d81dc7c1cfece2c03a52671d2",
+          "old_root_occurrences": 3,
+          "old_sha256": "891bafd3dcd773d70269bfa1b2fde95de2bc3021c08dcfa4add8ec10530f90d9",
+          "sha256": "891bafd3dcd773d70269bfa1b2fde95de2bc3021c08dcfa4add8ec10530f90d9"
+        },
+        "bin/.sglang-wrapped_": {
+          "new_sha256": "4146bcc196c2ac058545ffeff7ab893937af084dda3d0b3aa72f82999a340963",
+          "old_root_occurrences": 3,
+          "old_sha256": "b455b2247203ea05cc6542bad3af3930bc650555378d0e16436280cd073b67fd",
+          "sha256": "b455b2247203ea05cc6542bad3af3930bc650555378d0e16436280cd073b67fd"
+        },
+        "bin/killall_sglang": {
+          "new_sha256": "81ad792182a3f9a343cec63d1928e0c5ab258cc66260715f5910a8e0639994c8",
+          "old_root_occurrences": 2,
+          "old_sha256": "be01899d4753e7361dc495da3e65bd387a914ecdd874a04e15c9b5e48f175da2",
+          "sha256": "be01899d4753e7361dc495da3e65bd387a914ecdd874a04e15c9b5e48f175da2"
+        },
+        "bin/sglang": {
+          "new_sha256": "dd4b62d87313bf692269d838c8fd37c13fbcdb9d95bd1f1435b413aaafdd299e",
+          "old_root_occurrences": 2,
+          "old_sha256": "7b4c5a87d997530bacc88a3200b301669c3008a461085b762b5061f6956e1e9d",
+          "sha256": "7b4c5a87d997530bacc88a3200b301669c3008a461085b762b5061f6956e1e9d"
+        },
+        "bin/sglang-python": {
+          "new_sha256": "55f8cf93712d9e6cc04df31340541d0487455923ea4d67920081e9236722ddef",
+          "old_root_occurrences": 2,
+          "old_sha256": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52",
+          "sha256": "f26fc843f939a6e87a8062b0e4abde262d37400c627d282292d0d9f259a00d52"
+        }
+      }
+    },
+    "groups": [
+      "complete baseline/package source, binary and wrapper byte closure",
+      "actual wrapper module origin, interpreter and cache identity",
+      "exact installed hooks reversed to production nsr2",
+      "actual constructor/filter/merge/copy and sampler raw/ordinary/force/gather/sync order",
+      "actual runner CPU positions and inactive legacy API",
+      "real three-array-origin rows and speculative/padded-logits refusals"
+    ],
+    "interpreter": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3.13",
+    "no_model_graph_padding_numerical_or_sampling_law_qualification": true,
+    "runtime": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20",
+    "schema": "GLM53_NSR2_FORCED_REFERENCE_INSTALLED_CPU_V1",
+    "source_mode": "installed store-overlay candidate",
+    "source_sha256": {
+      "auditor": "88cc102753f027c9b09bf7067474f8105af0cdd0b4b0c30edf26f00fc56af90d",
+      "patch": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
+      "profile": "98345293ab11a9b9ba7f6b3ec2e928b578ed3eb92f5b3405c8c0d7400f27d8cb",
+      "reviewed_test": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+      "test": "5fea3f520ad04c536e56c3993bd1875023593bdc14972a610287dbfe14f418c1"
+    },
+    "status": "PASS_INSTALLED_ACTUAL_METHOD_AND_EXACT_NSR2_SOURCE_CPU",
+    "wrapper_cache_numerics_id": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20",
+    "wrapper_module_origin": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20/lib/python3.13/site-packages/sglang/__init__.py"
+  },
+  "installed_CPU_receipt": {
+    "path": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20/share/nsr2-forced-reference/installed-cpu.json",
+    "sha256": "1ce3bcf02bd81342f744ae702fae781138073351c2ccf20bbadf526b3b74f2b8"
+  },
+  "launcher": "PENDING",
+  "model_quality": "UNASSESSED",
+  "native_library_recompilation": false,
+  "ordinary_C4_clock_marker_coverage": "UNASSESSED",
+  "production_baseline": "/nix/store/nsr2b0ff9ddc2zsgkgj0pyrf8i4jmz68-sglang-rocm-gfx1151-0.5.20",
+  "profile": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/profile.json",
+    "sha256": "98345293ab11a9b9ba7f6b3ec2e928b578ed3eb92f5b3405c8c0d7400f27d8cb"
+  },
+  "recipe": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/default.nix",
+    "sha256": "ae4a0f7a07407d86c27c0a3cbaea55fb0c0054c31c0c2db38ec8fcf8fc66dc73"
+  },
+  "root_archive_source": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-forced-reference-build-root-v1/archive-build.py",
+    "sha256": "955e9d82d24428189da01c36cda31978676c1e26534c5c0173c1c56a4e2ebab9"
+  },
+  "root_final_installed_correspondence": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-forced-reference-build-root-v1/final-installed-correspondence.json",
+    "sha256": "becb7dad5c39233b9c6ebc0ddc232bfe8ac6b524ef759bb7d6f2ceba73de0c38"
+  },
+  "root_launch_commit": "822c6351",
+  "root_source_CPU": {
+    "path": "/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-forced-reference-build-root-v1/source-cpu-actual-tools.json",
+    "sha256": "f6829763a83b68923cf96de003744a9f90c2337aeb5dc942a0b87125e59e4c58"
+  },
+  "runtime": "/nix/store/ajv2h3162fr88r4cwp15hhfszk18g00l-sglang-rocm-gfx1151-nsr2-forced-reference-0.5.20",
+  "runtime_stage": "PENDING",
+  "same_package_normal_forced_DECODE_equivalence": "UNASSESSED",
+  "schema": "GLM53_NSR2_FORCED_REFERENCE_ROOT_BUILD_ACTUAL_V1",
+  "second_archive_attempt": {
+    "actual_observed_exit": 1,
+    "actual_observed_tool_chunk": "44a530",
+    "cause": "Archive expected string schema version; actual integer4 corrected before creating a receipt."
+  },
+  "source_pins": {
+    "auditor": "88cc102753f027c9b09bf7067474f8105af0cdd0b4b0c30edf26f00fc56af90d",
+    "patch": "12902655f08310796b28583a1e1ac2f8c89cefbd5cb9da6aa9b3eb5db9646350",
+    "profile": "98345293ab11a9b9ba7f6b3ec2e928b578ed3eb92f5b3405c8c0d7400f27d8cb",
+    "reviewed_test": "c3e0dc61d3a898b88d42da6264e4d128e668a98b3b7eebc1945dcf1c1ea15597",
+    "test": "5fea3f520ad04c536e56c3993bd1875023593bdc14972a610287dbfe14f418c1"
+  },
+  "source_refs": {
+    "README.md": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md",
+      "sha256": "7ea5bfe5e7e490a9a20ab74cf7c6f8e54045a3ebda880540b4bdb827eb4d0206"
+    },
+    "bridge-driver.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/bridge-driver.py",
+      "sha256": "51758c6322a9ea6472187ed4225b0b2d20ce4994d0e439a3b51df5b09906b755"
+    },
+    "bridge-outer.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/bridge-outer.py",
+      "sha256": "f1d2b87ea2bf96eb922b0e12adfd116083030a80c28ba33e074b4c8b8f22b6fe"
+    },
+    "bridge-plan-unbound.json": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/bridge-plan-unbound.json",
+      "sha256": "c9b5d9cfc64c6bbb3c24b4c5e7c6ab28709298286de82049e12f025cc749482a"
+    },
+    "bridge-rebinding.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/bridge-rebinding.py",
+      "sha256": "e2893dc36d713be4d3edb344b682c82d82b8cb731d59c73fa5d7652c957f4ac6"
+    },
+    "default.nix": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/default.nix",
+      "sha256": "ae4a0f7a07407d86c27c0a3cbaea55fb0c0054c31c0c2db38ec8fcf8fc66dc73"
+    },
+    "package-source.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/package-source.py",
+      "sha256": "88cc102753f027c9b09bf7067474f8105af0cdd0b4b0c30edf26f00fc56af90d"
+    },
+    "profile.json": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/profile.json",
+      "sha256": "98345293ab11a9b9ba7f6b3ec2e928b578ed3eb92f5b3405c8c0d7400f27d8cb"
+    },
+    "test-bridge.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/test-bridge.py",
+      "sha256": "6ca95e36e5b054bd1d829e93576027086e545f27ad86ff3d3930b12e83263406"
+    },
+    "test-installed.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/test-installed.py",
+      "sha256": "5fea3f520ad04c536e56c3993bd1875023593bdc14972a610287dbfe14f418c1"
+    },
+    "test-package-source.py": {
+      "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-nsr2-forced-reference-v2/test-package-source.py",
+      "sha256": "e0c3760e4817b18175943a86a153d469a5554453c46b2c4af3cfcb1b71969aea"
+    }
+  },
+  "status": "PASS_CPU_NIX_BUILD_AND_EXACT_NSR2_PACKAGE_CLOSURE",
+  "timing": "UNASSESSED"
+}
