@@ -12,7 +12,7 @@ def controller():
     source = HERE.parent / 'glm53-nsr2-diagnostic-launcher-v1/stage.py'
     spec = importlib.util.spec_from_file_location('nsr2_completed_build_stage', source)
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
-    assert module.sha(source) == '1f1ebcee38cc48f243b676caeed22eed873ac1879b8b964b866f30646fbc1ea2'
+    assert module.sha(source) == 'ae10d59dbbc9db5455869fefe4e2e61230686d25d471ec967482ca6afc8c3444'
     module.CONTRACT = HERE / 'stage-plan-proposal.json'
     module.__file__ = __file__
     return module

@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace as N
 from unittest.mock import patch
 
@@ -63,19 +64,46 @@ def main():
         assert "G / 'codex/nsr2-normal-forced-bridge-v2'" in outer
         assert "'codex-nsr2-normal-forced-bridge-v2' if label is None" in outer
         prior = scope['view'](scope['outer_source'](plan), Path(module.__file__), 'CPU_outer')
-        out, checks = prior.output_paths()
-        assert out == prepare.G / 'runs/codex-nsr2-normal-forced-bridge-v2'
+        with tempfile.TemporaryDirectory(prefix='nsr2-entry-CPU-') as temporary:
+            prior.G = Path(temporary)
+            out, checks = prior.output_paths()
+        assert out == prior.G / 'runs/codex-nsr2-normal-forced-bridge-v2'
         assert checks == out.with_name(out.name + '-root-checks')
         original_ast = ast.parse(old); actual_ast = ast.parse(fresh)
         for node in ast.walk(actual_ast):
             if isinstance(node, ast.Constant) and isinstance(node.value, str):
                 node.value = node.value.replace('nsr2-normal-forced-bridge-v2', 'nsr2-normal-forced-bridge-v1')
         assert ast.dump(original_ast) == ast.dump(actual_ast)
+        # A new package uses the same entrypoints and owned lifecycle. Resolve
+        # its sibling binding and matched bundle/output paths independently.
+        fresh_bundle = prepare.G / 'codex/nsr2-admission-bridge-cpu'
+        fresh_binding = fresh_bundle.with_name(fresh_bundle.name + '-bindings.json')
+        calls.clear()
+        with patch.object(prepare, 'BUNDLE', fresh_bundle), patch.object(prepare, 'BINDING', fresh_binding):
+            for name in ('bridge-driver.py', 'bridge-outer.py'):
+                path = fresh_bundle / 'src/lib/bench' / name
+                with patch.object(importlib.util, 'spec_from_file_location', lambda *a: N(loader=loader)), \
+                     patch.object(importlib.util, 'module_from_spec', lambda *a: fake), \
+                     patch.object(sys, 'argv', [str(path)]), contextlib.redirect_stdout(io.StringIO()):
+                    entry = {'__file__': str(path), '__name__': 'CPU_fresh_entry'}
+                    exec(compile(prepare.entry_source(name), str(path), 'exec'), entry)
+                    entry['main']()
+            assert calls == [('contract', str(fresh_binding), True), ('driver', str(fresh_bundle)),
+                             ('contract', str(fresh_binding), False)]
+            scope = {'__file__': str(fresh_bundle / 'src/lib/bench/bridge-rebinding.py'), '__name__': 'CPU_fresh_rebinding'}
+            exec(compile(prepare.rebinding_source(), scope['__file__'], 'exec'), scope)
+            fresh_outer = scope['view'](scope['outer_source'](plan), Path(scope['__file__']), 'CPU_fresh_outer')
+            with tempfile.TemporaryDirectory(prefix='nsr2-fresh-entry-CPU-') as temporary:
+                fresh_outer.G = Path(temporary)
+                out, checks = fresh_outer.output_paths()
+            assert out == fresh_outer.G / 'runs/codex-nsr2-admission-bridge-cpu'
+            assert checks == out.with_name(out.name + '-root-checks')
     result = {'schema': 'GLM53_NSR2_FRESH_BRIDGE_PATH_CPU_V2',
               'status': 'PASS_ACTUAL_ENTRY_PATH_AND_MATCHED_NAMESPACE',
               'groups': ['actual driver and default outer bodies resolve sibling binding with fake handles',
                          'original path mistake reproduced; corrected path exact',
-                         'exact two metadata substitutions and actual fresh outer output/checks paths'],
+                         'exact two metadata substitutions and actual fresh outer output/checks paths',
+                         'new package resolves its own sibling binding and matched bundle/output paths'],
               'source_sha256': {name: prepare.sha(HERE/name) for name in ('prepare.py','test-entry-path-v2.py')},
               'no_bundle_generation_or_child_lease_network_model_calls': True}
     with args.out.open('x') as stream:

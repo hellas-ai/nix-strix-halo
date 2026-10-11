@@ -78,11 +78,15 @@ def sources():
     stored = pinned(launcher['launcher_source'])
     check(stored['file_pins'] == evidence['file_pins'] and stored['status'] == evidence['status'],
           'BUILT_LAUNCHER_SOURCE_CHANGED')
-    check(pinned(runtime['construction_correspondence'])['status'] ==
-          'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE', 'PACKAGE_CLOSURE_CHANGED')
+    proof = pinned(runtime['construction_correspondence'])
+    check(proof['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE', 'PACKAGE_CLOSURE_CHANGED')
+    admission = proof.get('admission_fix')
+    if admission is not None:
+        check(type(admission) is dict and admission.get('enabled') is True
+              and runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
     pins = dict(evidence['file_pins'])
     pins[launcher['launcher_source']['path']] = launcher['launcher_source']['sha256']
-    check(len(pins) == 36, 'WRONG_STAGE_PIN_COUNT')
+    check(len(pins) == 36 + int(admission is not None), 'WRONG_STAGE_PIN_COUNT')
     return adapter, plan, stage, pins, runtime
 
 
@@ -120,7 +124,7 @@ def stage_receipt(path, digest, stage, pins):
 def entry_source(name):
     text = (REFERENCE / name).read_text()
     old = 'adapter.contract(bound=True)' if name == 'bridge-driver.py' else 'adapter.contract(bound=args.run)'
-    new = "adapter.contract(Path(__file__).resolve().parents[4] / 'nsr2-normal-forced-bridge-v2-bindings.json', "
+    new = "adapter.contract(Path(__file__).resolve().parents[4] / " + repr(BINDING.name) + ", "
     new += 'bound=True)' if name == 'bridge-driver.py' else 'bound=args.run)'
     check(text.count(old) == 1, 'ENTRYPOINT_SOURCE_CHANGED')
     return text.replace(old, new)
@@ -131,9 +135,9 @@ def rebinding_source():
     # Never substitute a version substring across unrelated source or hashes.
     text = (REFERENCE / 'bridge-rebinding.py').read_text()
     for old, new in (
-        ("G / 'codex/nsr2-normal-forced-bridge-v1'", "G / 'codex/nsr2-normal-forced-bridge-v2'"),
+        ("G / 'codex/nsr2-normal-forced-bridge-v1'", "G / " + repr('codex/' + BUNDLE.name)),
         ("'codex-nsr2-normal-forced-bridge-v1' if label is None",
-         "'codex-nsr2-normal-forced-bridge-v2' if label is None")):
+         repr('codex-' + BUNDLE.name) + ' if label is None')):
         check(text.count(old) == 1, 'REBINDING_LABEL_NEEDLE_CHANGED')
         text = text.replace(old, new)
     return text
@@ -203,11 +207,21 @@ def prepare(stage_path, stage_sha):
 
 
 def main():
+    global PLAN, BUNDLE, BINDING
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prepare', action='store_true')
     parser.add_argument('--stage-receipt', type=Path)
     parser.add_argument('--stage-receipt-sha256')
+    parser.add_argument('--stage-plan', type=Path, help='Fresh plan bound to actual runtime and launcher builds')
+    parser.add_argument('--bundle-name', help='Fresh nsr2- bundle and matched output names')
     args = parser.parse_args()
+    if args.bundle_name is not None:
+        if re.fullmatch(r'nsr2-[a-z0-9][a-z0-9_-]{0,55}', args.bundle_name) is None:
+            raise ValueError('INVALID_BRIDGE_BUNDLE_NAME')
+        BUNDLE = G / 'codex' / args.bundle_name
+        BINDING = BUNDLE.with_name(BUNDLE.name + '-bindings.json')
+    if args.stage_plan is not None:
+        PLAN = args.stage_plan.resolve()
     if args.prepare:
         value = prepare(args.stage_receipt, args.stage_receipt_sha256)
     else:

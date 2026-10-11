@@ -1,4 +1,4 @@
-{ callPackage, python3, diagnosticRuntime ? null }:
+{ callPackage, python3, diagnosticRuntime ? null, sourcePlan ? ./plan-unbound.json }:
 
 # Root supplies the completed exact NSR2 overlay. No current SGLang package
 # default or newly selected ROCm/PM4 dependency enters this experiment.
@@ -49,7 +49,7 @@ in serving.overrideAttrs (old: {
       test -e "$proof"
     done
     PYTHONDONTWRITEBYTECODE=1 ${python3}/bin/python3 ${./launcher-source.py} \
-      --runtime ${diagnosticRuntime} --launcher "$out" --plan ${./plan-unbound.json} \
+      --runtime ${diagnosticRuntime} --launcher "$out" --plan ${sourcePlan} \
       --builder ${../../../../pkgs/sglang/glm53/serve.nix} \
       --node-source ${../../../../lib/bench/glm53-node.sh} \
       --out "$TMPDIR/launcher-source.json"

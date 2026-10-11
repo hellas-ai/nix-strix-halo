@@ -6,6 +6,7 @@ import importlib.util
 import inspect
 import json
 from pathlib import Path
+import re
 import sys
 
 sys.dont_write_bytecode = True
@@ -118,9 +119,19 @@ def controller():
 
 
 def main():
+    global CONTRACT, LABEL
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true')
-    args = parser.parse_args(); module = controller()
+    parser.add_argument('--plan', type=Path, help='Fresh source-bound launcher/stage plan')
+    parser.add_argument('--label', help='Fresh codex- stage namespace')
+    args = parser.parse_args()
+    if args.label is not None:
+        if re.fullmatch(r'codex-[a-z0-9][a-z0-9_-]{0,63}', args.label) is None:
+            raise ValueError('INVALID_STAGE_LABEL')
+        LABEL = args.label
+    if args.plan is not None:
+        CONTRACT = args.plan.resolve()
+    module = controller()
     if args.run:
         return module.run()
     print(json.dumps(module.plan(), sort_keys=True, indent=2)); return 0
