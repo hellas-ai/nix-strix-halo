@@ -998,8 +998,16 @@ def omp_session(client, profile, prompts):
             if type(content) is list:
                 for kind in ('thinking','text','toolCall'):
                     blocks=[b for b in content if type(b) is dict and b.get('type')==kind]
-                    content_sizes[kind]=dict(blocks=len(blocks),utf8_bytes=sum(
-                        len(b[kind].encode()) for b in blocks if type(b.get(kind)) is str))
+                    content_sizes[kind]=dict(blocks=len(blocks))
+                    if kind=='toolCall':
+                        # OMP stores structured arguments, not a toolCall string.
+                        # Count our compact JSON encoding without saving arguments.
+                        content_sizes[kind]['arguments_json_utf8_bytes']=sum(
+                            len(json.dumps(b['arguments'],ensure_ascii=False,separators=(',',':')).encode())
+                            for b in blocks if type(b.get('arguments')) is dict)
+                    else:
+                        content_sizes[kind]['utf8_bytes']=sum(
+                            len(b[kind].encode()) for b in blocks if type(b.get(kind)) is str)
             messages.append(dict(usage=fields,stop_reason=value.get('stopReason'),
                 observed_full_input_tokens=full_input,page_reserved_tokens=page_reserved,
                 applied_output_cap=budget['applied_cap'],

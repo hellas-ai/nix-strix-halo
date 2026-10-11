@@ -170,6 +170,10 @@ has a 30-second bound and retains stage/status/timing on refusal. Budget
 notifications retain host timestamps. Child completion before task return,
 absence of main request budgets or read/edit starts during that interval,
 and edits after review are checked separately from qualification.
+The earlier tool-call size field looked for a string that OMP does not emit;
+its zeros do not mean empty arguments. The maintained helper now counts
+compact JSON argument bytes without saving argument content. This metadata
+change does not affect the frozen V8 run or any task/qualification gate.
 REAL requests allow up to4096 output tokens with session1500/request1560 seconds;
 each experiment cleans up its processes and leaves services as-is.
 

@@ -660,7 +660,9 @@ class RealOmpControls(unittest.TestCase):
                         tokenize_http_status=None,exact_input_tokens=None,tokenize_elapsed_ms=30000)
                 if self.case!='missing_budget' and self.case not in ('cached_overflow','output_overflow'):
                     self.listeners['ui'](NS(method='notify',message='GLM53_REAL_OMP_BUDGET '+json.dumps(row)))
-                self.listeners['message'](NS(message={'role':'assistant','provider':'glm53-local','model':'glm-5.3-flash','usage':usage,'stopReason':'length' if self.case=='length_no_tools' else 'stop','content':'NOT_RETAINED'}))
+                content=[dict(type='toolCall',name='read',arguments={'path':'NOT_RETAINED/é.py'}),
+                         dict(type='thinking',thinking='NOT_RETAINED'),dict(type='text',text='é')]
+                self.listeners['message'](NS(message={'role':'assistant','provider':'glm53-local','model':'glm-5.3-flash','usage':usage,'stopReason':'length' if self.case=='length_no_tools' else 'stop','content':content}))
                 self.listeners['result'](NS(id=i,agent_invoked=True,status='error' if self.case=='prompt_error' else 'completed',error=None))
                 return i
         profile=dict(maximum_session_seconds=1500,max_tool_calls=96,turns=3,provider='glm53-local',model='glm-5.3-flash',api='openai-completions',base_url='http://192.168.23.25:31041/v1',max_output_tokens=4096,context_limit=131072)
@@ -691,6 +693,10 @@ class RealOmpControls(unittest.TestCase):
                 observed=[row['observed_s'] for row in result['request_budget_observations']]
                 self.assertTrue(all(type(value) is float and 0<=value<=result['wall_s'] for value in observed))
                 self.assertEqual(observed,sorted(observed))
+                sizes=result['main_messages'][0]['response_content_sizes']
+                self.assertEqual(sizes['toolCall'],{'blocks':1,'arguments_json_utf8_bytes':29})
+                self.assertEqual(sizes['text'],{'blocks':1,'utf8_bytes':2})
+                self.assertEqual(sizes['thinking'],{'blocks':1,'utf8_bytes':12})
             if case in ('late_task','no_task','length_no_tools'):
                 self.assertEqual(client.n,1);self.assertEqual(result['turns'],[])
             if case=='listener_failure':
