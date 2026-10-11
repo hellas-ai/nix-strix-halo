@@ -8,6 +8,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+import tempfile
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
@@ -47,7 +48,11 @@ def main():
         # The actual stage controller still uses the exact prior owned body;
         # only its bound input file and source identity differ.
         controller = load(HERE / 'stage.py', 'nsr2_preparation_stage_CPU').controller().controller()
-        result = controller.plan()
+        # Isolate only the prospective output namespace; completed campaign
+        # archives and all source/receipt/helper paths remain untouched.
+        with tempfile.TemporaryDirectory(prefix='nsr2-stage-plan-CPU-') as temporary, \
+             patch.object(controller, 'G', Path(temporary)):
+            result = controller.plan()
         assert result['file_pins'] == pins and result['source_sha256'] == module.sha(HERE / 'stage.py')
         assert result['whole_root_outer_bound_seconds'] == 1000
         assert result['lease_or_child_opened'] is False
