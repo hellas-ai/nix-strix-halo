@@ -1,0 +1,59 @@
+{
+  "environment_source_resolution": {
+    "constant_key_helper_calls": 172,
+    "descriptor_actual_key_reads": 624,
+    "dynamic_backend_actual_key_reads": [
+      "SGLANG_FLASHINFER_PREFILL_SPLIT_TILE_SIZE",
+      "SGLANG_TRITON_PREFILL_TRUNCATION_ALIGN_SIZE"
+    ],
+    "dynamic_dumper_prefix": "DUMPER_",
+    "python_sources_parsed": 3729,
+    "removed_values": {
+      "SGLANG_GLM53_ADAPTIVE_PREFILL": "0",
+      "SGLANG_GLM53_CACHE_DEPTH_DIAGNOSTIC": "0",
+      "SGLANG_GLM53_GRAPH_TIMING": "1",
+      "SGLANG_GLM53_GRAPH_TIMING_EVERY": "32",
+      "SGLANG_GLM53_GRAPH_TIMING_SLOTS": "8",
+      "SGLANG_GLM53_HIP_PARALLEL_SPEC_SAMPLING": "0",
+      "SGLANG_GLM53_HIP_SPEC_SAMPLING": "1",
+      "SGLANG_GLM53_INDEXER_16K_GRAPH": "0",
+      "SGLANG_GLM53_LIVE_ROWS": "1",
+      "SGLANG_GLM53_MHC_COMBINE_NORM": "1",
+      "SGLANG_GLM53_MHC_PREFILL": "1",
+      "SGLANG_GLM53_MHC_SINGLE_PART": "1",
+      "SGLANG_GLM53_MOE_GROUPED": "1",
+      "SGLANG_GLM53_MOE_SKIP_ZERO_ROUTES": "1",
+      "SGLANG_GLM53_MOE_WMMA": "1",
+      "SGLANG_GLM53_MTP_VERIFY_WIDTHS": "4,4,2,2",
+      "SGLANG_GLM53_ROUTER_GEMV_MAX_ROWS": "32",
+      "SGLANG_GLM53_SPARSE_MLA_RDNA": "1",
+      "SGLANG_GLM53_WMMA_GEMV_MAX_ROWS": "32",
+      "SGLANG_GLM53_WMMA_GEMV_MIN_ROWS": "1",
+      "SGLANG_GLM53_WMMA_GEMV_TUNED": "1",
+      "SGLANG_GLM53_WMMA_PAD_WEIGHTS": "1"
+    },
+    "scope": "Pinned NSR2 standard serving sources; no arbitrary external hooks.",
+    "source_sha256": {
+      "kernels/kernel_api_logging.py": "d3cfbaa939422f47b84b96a8878a98b178a7182a79656440c08938804517c4f7",
+      "srt/debug_utils/dumper.py": "43299d9e1ae7adda0112b1ca5bbb328c39ff3a31815a212bdd028134e350f1c3",
+      "srt/environ.py": "06e9fc8d2a3290bebc64b1567ba991735d4945078c5e6e6797e84bcfc26c7ac8",
+      "srt/managers/scheduler.py": "8835e607c8e2fd9b00f1e3a97d2e96d5e058cc839621c5ca56d2eb47da001c7a",
+      "srt/utils/common.py": "52eedc9338c5d2565434d265858b5d47bcc67156d38353a5b218e91df7620e45"
+    }
+  },
+  "groups": [
+    "actual driver and default outer bodies resolve sibling binding with fake handles",
+    "original path mistake reproduced; corrected path exact",
+    "exact two metadata substitutions and actual fresh outer output/checks paths",
+    "new package resolves its own sibling binding and matched bundle/output paths",
+    "default environment unchanged; exact22 removal and supported-value preservation only with proven admission",
+    "actual descriptor key resolution, constant-key helper callers and dynamic debug prefix"
+  ],
+  "no_bundle_generation_or_child_lease_network_model_calls": true,
+  "schema": "GLM53_NSR2_FRESH_BRIDGE_PATH_CPU_V2",
+  "source_sha256": {
+    "prepare.py": "60d5b1351594aec2d969989c5c12099ab0d93f4e17663b7737c439b4cd026ae3",
+    "test-entry-path-v2.py": "186fad34d3cab60ae5ac4ce072871764246be05b3190832d415056be3035420c"
+  },
+  "status": "PASS_ACTUAL_ENTRY_PATH_MATCHED_NAMESPACE_AND_SUPPORTED_ENV"
+}

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import warnings
 from types import SimpleNamespace as N
 from unittest.mock import patch
 
@@ -98,12 +99,125 @@ def main():
                 out, checks = fresh_outer.output_paths()
             assert out == fresh_outer.G / 'runs/codex-nsr2-admission-bridge-cpu'
             assert checks == out.with_name(out.name + '-root-checks')
+        # Historical/default environment is unchanged. Cleanup requires the
+        # exact optional source proof, not a caller's enabled flag alone.
+        historical = json.loads((Path(plan['historical_bundle']) / 'expected-env.json').read_bytes())['plain']
+        profile = json.loads((prepare.REFERENCE / 'profile.json').read_bytes())
+        baseline = Path(profile['baseline_runtime']) / 'lib/python3.13/site-packages/sglang'
+        selected = profile['admission_fix']
+        proof = {'schema':'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1',
+                 'status':'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE',
+                 'baseline_runtime':profile['baseline_runtime'], 'candidate_runtime':'CPU-candidate'}
+        runtime = {'runtime':'CPU-candidate', 'construction_correspondence':{'path':'CPU-proof','sha256':'a'*64}}
+        with patch.object(prepare, 'pinned', lambda _:proof):
+            unchanged, removed = prepare.launch_environment(historical, runtime)
+            assert unchanged == historical and removed == {} and unchanged is not historical
+            admission = {'enabled':True, **{key:selected[key] for key in
+                         ('source','baseline_source_sha256','patched_source_sha256','patch_sha256')}}
+            runtime['admission_fix'] = admission
+            def refuses():
+                try: prepare.launch_environment(historical, runtime)
+                except ValueError as error:
+                    assert str(error) == 'ADMISSION_VARIANT_NOT_BOUND'
+                else: raise AssertionError('UNPROVEN_CLEANUP_ACCEPTED')
+            refuses()  # Runtime flag without a matching package receipt.
+            proof['admission_fix'] = admission
+            clean, removed = prepare.launch_environment(historical, runtime)
+            assert len(removed) == 22 and set(removed) == prepare.UNSUPPORTED_NSR2_ENV
+            assert clean == {key:value for key,value in historical.items() if key not in removed}
+            assert removed == {key:historical[key] for key in sorted(prepare.UNSUPPORTED_NSR2_ENV)}
+            assert historical == unchanged
+            for key in ('GLM_EXTRA_ARGS', 'GLM_PM4', 'NCCL_MIN_NCHANNELS', 'SPT_NOENV',
+                        'SGLANG_GLM53_FORCE_DECODE_REFERENCE','SGLANG_GLM53_BF16_SHADOW_MIN_M',
+                        'SGLANG_GLM53_FUSED_QKVBFG','SGLANG_GLM53_WMMA_GEMV',
+                        'SGLANG_GLM53_MOE_GEMV_MAX_ROWS','SGLANG_GLM53_KDA_NOSYNC',
+                        'SGLANG_GLM53_ROUTER_GEMV','SGLANG_ROCM_TRITON_RMSNORM',
+                        'SGLANG_DSV41_MSAR','SGLANG_DSV41_MSAR_PROXY_CPU'):
+                assert clean[key] == historical[key]
+            for key, bad in (('enabled',1), ('patched_source_sha256','0'*64)):
+                saved = admission[key]; admission[key] = bad; refuses(); admission[key] = saved
+            saved = proof['status']; proof['status'] = 'FAILED'; refuses(); proof['status'] = saved
+        # Resolve registry-derived names and generic boolean/integer helper
+        # callers as well as literals. No serving/native module is imported.
+        trees = {}
+        for path in baseline.rglob('*.py'):
+            with warnings.catch_warnings():
+                warnings.simplefilter('ignore', SyntaxWarning)
+                trees[str(path.relative_to(baseline))] = ast.parse(path.read_text())
+        strings = {node.value for tree in trees.values() for node in ast.walk(tree)
+                   if isinstance(node, ast.Constant) and isinstance(node.value,str)}
+        assert not any(any(name in value for name in removed) for value in strings)
+        env_tree = trees['srt/environ.py']
+        env_class = next(node for node in env_tree.body if isinstance(node,ast.ClassDef) and node.name=='Envs')
+        fields = sorted({target.id for node in env_class.body if isinstance(node,ast.Assign)
+                         for target in node.targets if isinstance(target,ast.Name)})
+        env_field = next(node for node in env_tree.body if isinstance(node,ast.ClassDef) and node.name=='EnvField')
+        methods = [node for node in env_field.body if isinstance(node,ast.FunctionDef)
+                   and node.name in ('__set_name__','get')]
+        actual_reads = []
+        space = {'os':N(getenv=lambda name:actual_reads.append(name)), 'EnvField':N(_allow_set_name=True)}
+        header = ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0)
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[header,*methods],type_ignores=[])),
+                     str(baseline/'srt/environ.py'),'exec'),space)
+        for name in fields:
+            field = N(_set_to_none=False,_resolve_default=lambda:False)
+            space['__set_name__'](field,None,name); space['get'](field)
+        assert actual_reads == fields and prepare.UNSUPPORTED_NSR2_ENV.isdisjoint(fields)
+        helper_calls = 0; dynamic_calls = []
+        for name, tree in trees.items():
+            if not name.startswith(('srt/','kernels/')): continue
+            for node in ast.walk(tree):
+                if isinstance(node,ast.Call) and isinstance(node.func,(ast.Name,ast.Attribute)):
+                    called = node.func.id if isinstance(node.func,ast.Name) else node.func.attr
+                    if called in ('get_bool_env_var','get_int_env_var','_env_enabled','_get_env'):
+                        if node.args and isinstance(node.args[0],ast.Constant) and isinstance(node.args[0].value,str):
+                            assert node.args[0].value not in removed
+                            helper_calls += 1
+                        else:
+                            dynamic_calls.append((name,ast.unparse(node)))
+        assert dynamic_calls == [('srt/managers/scheduler.py','get_int_env_var(env_var, default_size)')]
+        # Execute the actual backend-key selector for every branch, including
+        # its disabled path. Its variable key is not an arbitrary GLM knob.
+        selector = next(node for node in ast.walk(trees['srt/managers/scheduler.py'])
+                        if isinstance(node,ast.FunctionDef) and node.name=='init_deterministic_inference_config')
+        backend_keys=[]; deterministic=N(enable_deterministic_inference=True)
+        scope={'get_exec':lambda:N(deterministic=deterministic),
+               'get_int_env_var':lambda name,default:backend_keys.append(name) or default}
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[selector],type_ignores=[])),
+                     str(baseline/'srt/managers/scheduler.py'),'exec'),scope)
+        for backend in ('flashinfer','triton','other'):
+            scope['attention_backends']=lambda:(backend,None)
+            scope['init_deterministic_inference_config'](N())
+        deterministic.enable_deterministic_inference=False
+        scope['init_deterministic_inference_config'](N())
+        assert backend_keys == ['SGLANG_FLASHINFER_PREFILL_SPLIT_TILE_SIZE',
+                                'SGLANG_TRITON_PREFILL_TRUNCATION_ALIGN_SIZE']
+        assert prepare.UNSUPPORTED_NSR2_ENV.isdisjoint(backend_keys)
+        dumper = trees['srt/debug_utils/dumper.py']
+        prefix = next(node for node in ast.walk(dumper) if isinstance(node,ast.FunctionDef)
+                      and node.name=='_env_prefix' and any(isinstance(n,ast.Return) and
+                      isinstance(n.value,ast.Constant) and n.value.value=='DUMPER_' for n in node.body))
+        prefix.decorator_list=[]
+        scope={}; exec(compile(ast.fix_missing_locations(ast.Module(body=[prefix],type_ignores=[])),
+                              str(baseline/'srt/debug_utils/dumper.py'),'exec'),scope)
+        assert scope['_env_prefix'](None)=='DUMPER_'
+        resolution = {'scope':'Pinned NSR2 standard serving sources; no arbitrary external hooks.',
+            'python_sources_parsed':len(trees), 'descriptor_actual_key_reads':len(actual_reads),
+            'constant_key_helper_calls':helper_calls, 'dynamic_backend_actual_key_reads':backend_keys,
+            'dynamic_dumper_prefix':'DUMPER_',
+            'removed_values':removed,
+            'source_sha256':{name:prepare.sha(baseline/name) for name in
+                ('srt/environ.py','srt/utils/common.py','srt/managers/scheduler.py',
+                 'srt/debug_utils/dumper.py','kernels/kernel_api_logging.py')}}
     result = {'schema': 'GLM53_NSR2_FRESH_BRIDGE_PATH_CPU_V2',
-              'status': 'PASS_ACTUAL_ENTRY_PATH_AND_MATCHED_NAMESPACE',
+              'status': 'PASS_ACTUAL_ENTRY_PATH_MATCHED_NAMESPACE_AND_SUPPORTED_ENV',
               'groups': ['actual driver and default outer bodies resolve sibling binding with fake handles',
                          'original path mistake reproduced; corrected path exact',
                          'exact two metadata substitutions and actual fresh outer output/checks paths',
-                         'new package resolves its own sibling binding and matched bundle/output paths'],
+                         'new package resolves its own sibling binding and matched bundle/output paths',
+                         'default environment unchanged; exact22 removal and supported-value preservation only with proven admission',
+                         'actual descriptor key resolution, constant-key helper callers and dynamic debug prefix'],
+              'environment_source_resolution':resolution,
               'source_sha256': {name: prepare.sha(HERE/name) for name in ('prepare.py','test-entry-path-v2.py')},
               'no_bundle_generation_or_child_lease_network_model_calls': True}
     with args.out.open('x') as stream:

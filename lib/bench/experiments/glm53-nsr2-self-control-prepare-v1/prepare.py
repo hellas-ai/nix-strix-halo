@@ -19,6 +19,16 @@ REFERENCE = HERE.parent / 'glm53-nsr2-forced-reference-v2'
 LAUNCH = HERE.parent / 'glm53-nsr2-diagnostic-launcher-v1'
 PLAN = HERE / 'stage-plan-proposal.json'
 HOSTS = {'strix-1', 'strix-2', 'strix-3', 'strix-4'}
+# Later campaign flags with no consumer in the exact NSR2 +0061 +0053
+# closure. Strip only from a freshly proven admission variant, never history.
+UNSUPPORTED_NSR2_ENV = frozenset('SGLANG_GLM53_' + suffix for suffix in (
+    'ADAPTIVE_PREFILL', 'CACHE_DEPTH_DIAGNOSTIC',
+    'GRAPH_TIMING', 'GRAPH_TIMING_EVERY', 'GRAPH_TIMING_SLOTS',
+    'HIP_PARALLEL_SPEC_SAMPLING', 'HIP_SPEC_SAMPLING', 'INDEXER_16K_GRAPH',
+    'LIVE_ROWS', 'MHC_COMBINE_NORM', 'MHC_PREFILL', 'MHC_SINGLE_PART',
+    'MOE_GROUPED', 'MOE_SKIP_ZERO_ROUTES', 'MOE_WMMA', 'MTP_VERIFY_WIDTHS',
+    'ROUTER_GEMV_MAX_ROWS', 'SPARSE_MLA_RDNA', 'WMMA_GEMV_MAX_ROWS',
+    'WMMA_GEMV_MIN_ROWS', 'WMMA_GEMV_TUNED', 'WMMA_PAD_WEIGHTS'))
 
 
 def sha(path):
@@ -81,13 +91,35 @@ def sources():
     proof = pinned(runtime['construction_correspondence'])
     check(proof['status'] == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE', 'PACKAGE_CLOSURE_CHANGED')
     admission = proof.get('admission_fix')
+    check(runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
     if admission is not None:
-        check(type(admission) is dict and admission.get('enabled') is True
-              and runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
+        check(type(admission) is dict and admission.get('enabled') is True, 'ADMISSION_VARIANT_NOT_BOUND')
     pins = dict(evidence['file_pins'])
     pins[launcher['launcher_source']['path']] = launcher['launcher_source']['sha256']
     check(len(pins) == 36 + int(admission is not None), 'WRONG_STAGE_PIN_COUNT')
     return adapter, plan, stage, pins, runtime
+
+
+def launch_environment(expected, runtime):
+    proof = pinned(runtime['construction_correspondence'])
+    admission = proof.get('admission_fix')
+    check(runtime.get('admission_fix') == admission, 'ADMISSION_VARIANT_NOT_BOUND')
+    result = dict(expected)
+    if admission is None:
+        return result, {}
+    profile = read(REFERENCE / 'profile.json')
+    selected = profile['admission_fix']
+    exact_admission = {'enabled': True, **{name: selected[name] for name in
+        ('source', 'baseline_source_sha256', 'patched_source_sha256', 'patch_sha256')}}
+    check(type(admission) is dict and admission.get('enabled') is True
+          and admission == exact_admission
+          and proof.get('schema') == 'GLM53_NSR2_FORCED_REFERENCE_PACKAGE_CORRESPONDENCE_V1'
+          and proof.get('status') == 'PASS_EXACT_STORE_OVERLAY_SOURCE_AND_BYTE_CLOSURE'
+          and proof.get('candidate_runtime') == runtime['runtime']
+          and proof.get('baseline_runtime') == profile['baseline_runtime'], 'ADMISSION_VARIANT_NOT_BOUND')
+    check(UNSUPPORTED_NSR2_ENV <= expected.keys(), 'UNSUPPORTED_ENV_SET_CHANGED')
+    removed = {name: result.pop(name) for name in sorted(UNSUPPORTED_NSR2_ENV)}
+    return result, removed
 
 
 def stage_receipt(path, digest, stage, pins):
@@ -162,6 +194,7 @@ def prepare(stage_path, stage_sha):
     check(arm.read_text().count(needle) == 1, 'PRIVATE_GUARD_NEEDLE_CHANGED')
     arm.write_text(arm.read_text().replace(needle, 'G=' + str(BUNDLE / 'guards')))
     expected = read(old / 'expected-env.json')
+    expected['plain'], removed_environment = launch_environment(expected['plain'], runtime)
     expected['plain'].update(GLM_RUNTIME=plan['bindings']['runtime'],
                              GLM_SERVE_BIN=plan['bindings']['launcher'] + '/bin/glm53-serve')
     def replace_json(name, value):
@@ -170,6 +203,12 @@ def prepare(stage_path, stage_sha):
     manifest.update(runtime=plan['bindings']['runtime'], serve=plan['bindings']['launcher'],
                     source_contract=plan, bridge_protocol=adapter.prospective_protocol(plan))
     manifest['experimental_changes'].update(runtime=manifest['runtime'], serve=manifest['serve'])
+    if removed_environment:
+        manifest['launch_policy_cleanup'] = {
+            'scope': 'Remove only fixed unsupported NSR2 flags in a fresh proven admission variant.',
+            'removed_values': removed_environment,
+            'package_correspondence': runtime['construction_correspondence'],
+            'running_environment_assessed_by_preparation': False}
     numeric = load(old / 'src/lib/bench/glm53-numeric-control-arm.py', 'nsr2_prepare_unchanged_provenance')
     provenance = numeric.launcher_provenance(manifest)
     replace_json('launcher-provenance.json', provenance)
