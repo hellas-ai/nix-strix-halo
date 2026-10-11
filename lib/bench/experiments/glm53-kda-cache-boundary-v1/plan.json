@@ -1,0 +1,162 @@
+{
+  "applied_source_sha256": {
+    "srt/layers/attention/linear/kda_backend.py": "79d41bcfc72a64746b330cd76988be7a6d3cfffeb6b0b8731b3bc4164c529dae",
+    "srt/managers/glm53_kda_cache_boundary.py": "8a8ee1e95c85b89e948a30508b4918e1e4e87382c9b273364ba9a643eccfb91a",
+    "srt/mem_cache/unified_cache/components/mamba.py": "6656285bdd6e3cf2468f8b0b0dd879fab4d85203efdc3ca69e232efa1346d614",
+    "srt/model_executor/forward_batch_info.py": "b1a766560b4d3233de272b51f0c9b185f678669b58d72e45ef038a977ddaf7f9",
+    "srt/model_executor/model_runner.py": "21294d7250e753fef62fa2167e3d66e64587c78ef7d64d6700062380991f169f",
+    "srt/models/glm5_next.py": "9a8f1fe7ef1504538d652bd4bd6de442688c9e086cb6dc56d054a4c478e0b24f"
+  },
+  "budgets": {
+    "expected_total_blocking_packets": 42,
+    "extra_device_scratch_upper_estimate": 33554432,
+    "fixed_positive_payload_bytes": 56892864,
+    "index_metadata_upper_bytes": 65536,
+    "note": "Scratch bound is source-derived incremental tensor bytes; actual allocator peak and stream behavior remain unmeasured.",
+    "required_positive_packets": 27,
+    "total_payload_upper_bytes": 56958400
+  },
+  "build": null,
+  "capture_root": null,
+  "cases": [
+    {
+      "cache_salt_sha256": "194daf3763e8f96a309839818f53af7e0f33f140bba51d3c0797438f3b411876",
+      "donor": true,
+      "label": "partial-fresh-a",
+      "origin_input_ids_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+      "origin_tokens": 1277,
+      "rid_sha256": "5fb156f0522287b12321e0e40af3f174a8db3d44346f6e236c1a83ca0ee71131",
+      "role": "target"
+    },
+    {
+      "cache_salt_sha256": "ada1777d60aa9f51375d159806bff3fbeaec56f3d1df4cf0a56209e88cce8639",
+      "donor": true,
+      "label": "partial-seed",
+      "origin_input_ids_sha256": "e6fb4323bfae40f392e6ad0436bb7c1a626957b355e1c8d7adf2748b8bb797df",
+      "origin_tokens": 1600,
+      "rid_sha256": "e5c9087f40b2c8138d52cd6ad484ae852d74feaf56f38634646330de305cf682",
+      "role": "seed"
+    },
+    {
+      "cache_salt_sha256": "b662f5e0ff6b88d17c0a379efb8b9eebe1147cb1f0fe636763104681ca5271cb",
+      "donor": true,
+      "label": "partial-aligned-seed1024",
+      "origin_input_ids_sha256": "a20175b9ce4a8d3efdc0ee13feddd948d75de638385d83957b41b8a0146ad05a",
+      "origin_tokens": 1024,
+      "rid_sha256": "cbb5f1a669a47b4d4987b914b33165de7711d2b0314b0a10ea5ac2eefeeca6e0",
+      "role": "seed"
+    },
+    {
+      "cache_salt_sha256": "bca08a772f0e06ace44f29297a93ef7ee2ee574007091339e76ad578c379e28b",
+      "donor": true,
+      "label": "partial-packed1024-seed",
+      "origin_input_ids_sha256": "a20175b9ce4a8d3efdc0ee13feddd948d75de638385d83957b41b8a0146ad05a",
+      "origin_tokens": 1024,
+      "rid_sha256": "f94267b1364abf830fe9e7774b80054673317badc0ca734cd1d15a32629a4793",
+      "role": "seed"
+    },
+    {
+      "cache_salt_sha256": "ada1777d60aa9f51375d159806bff3fbeaec56f3d1df4cf0a56209e88cce8639",
+      "donor": false,
+      "label": "partial-cached-branch",
+      "origin_input_ids_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+      "origin_tokens": 1277,
+      "rid_sha256": "540624189abf5ae36a706e05fbff2e68f6469052747feb4db1a84759b64f1e4e",
+      "role": "target"
+    },
+    {
+      "cache_salt_sha256": "b662f5e0ff6b88d17c0a379efb8b9eebe1147cb1f0fe636763104681ca5271cb",
+      "donor": false,
+      "label": "partial-aligned-cached",
+      "origin_input_ids_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+      "origin_tokens": 1277,
+      "rid_sha256": "789f2e5b6fbc04067951790d00183c44b983d9adcb1e65ed27a919102803358b",
+      "role": "target"
+    },
+    {
+      "cache_salt_sha256": "bca08a772f0e06ace44f29297a93ef7ee2ee574007091339e76ad578c379e28b",
+      "donor": false,
+      "label": "partial-packed1024-cached",
+      "origin_input_ids_sha256": "46897a5a31939f93a00dc336a0cb9dd1e5b45cda976d5eace279cd5821a6e24a",
+      "origin_tokens": 1277,
+      "rid_sha256": "fd0833b65d438f784bd20be5aa3dd323842e3f05d8ae9e94827d02ed4a2d7381",
+      "role": "target"
+    }
+  ],
+  "context_source_sha256": {
+    "kernels/ops/attention/fla/chunk_delta_h.py": "c78a670b0240dac410e9f045ccc39cd8a2791f9fb2d98936ac1deb478b7dfebd",
+    "kernels/ops/attention/fla/kda.py": "5d0e0922583c158634cd8093c987c4a73aa0d28fcd52fd9d244de1956b55ceeb",
+    "kernels/ops/layernorm/mhc.py": "48bd2b8a5629ae60576fcd7b1441efd4fdfdeb5a263aa882915c7ba0aeea4727",
+    "srt/distributed/parallel_state_wrapper.py": "910ac5af01eb34f2c2a5abf4699f5a40f637989d727bb3beb657e68e7ed72e8b",
+    "srt/layers/attention/hybrid_linear_attn_backend.py": "59c07e19bc63f7300f5aea03cef348ad956cfa24cbcb79a7e274c479384e6e13",
+    "srt/layers/attention/linear/kernels/kda_triton.py": "250b1f196a24acdcdaccedad6f8c367c05f88bde2370c93e8b57810a83fd7e89",
+    "srt/layers/attention/mamba/causal_conv1d.py": "dd73f433700978066cee0ccc2acc0bb49a3b222ca854d1e6c2cf1fdac60248ec",
+    "srt/layers/attention/mamba/mamba2_metadata.py": "fa39011b6539be7c4f174515d193472a68b58f8b409556d78b110ab1023e2369",
+    "srt/layers/communicator_mhc.py": "d1b8b711df8e486fa9fd6a0028ddcb0d2a863bb23300337b5d3cc2407d168fcf",
+    "srt/layers/linear.py": "4d6cda3bf7b69403c3a4d11d6884eb825e474b4bc49277cf02f42b79f0f4cc47",
+    "srt/layers/moe/fused_moe_triton/layer.py": "77db84d73ba480a48701db635e61ce3425143146b6bc9239b0fbfaf566d93932",
+    "srt/layers/quantization/fp8.py": "5fac00543fd99aad8eb001e1b77381743c2bda764bcdabf82374a0b4abf6310c",
+    "srt/managers/schedule_batch.py": "4fea828f701a98c90817b567064a5722f9c6833c6e920bcdf27610da7b2f42aa",
+    "srt/mem_cache/glm53_cache_depth_diagnostic.py": "df27aff75590bd629d92ae1af68c76fe53635e9326e94e36dbe1b8aa0f73ad07",
+    "srt/mem_cache/memory_pool.py": "842e654fdf13bfe5f305f8be770d507058cbb83296130f46e28a39013cc49713",
+    "srt/mem_cache/unified_radix_cache.py": "4f2ea48f6db04b835b3e0994f5f7aebd05d49841cca744a74798d7ea2876fe76",
+    "srt/model_executor/cuda_graph_buffer_registry.py": "585bdcbff8153ea7d48650843095fdfa3f8c9a57d9e933001240302763a58995",
+    "srt/model_executor/runner/eager_runner.py": "9868a79ab6c7f637a88659caa6beba50006dba557ce916e65b940b13daf37683",
+    "srt/models/deepseek_v2.py": "164fe1fa438925a1568772051779af3aed988bb2ab75ab57423f3976730fd533",
+    "srt/runtime_context.py": "434d4440b57362361881a921e6c33924c02a1d8dc3f03af08e99cc043aa5ee00"
+  },
+  "kind": "scores",
+  "launcher": null,
+  "max_blocking_D2H": 64,
+  "max_packet_bytes": 8388608,
+  "max_payload_bytes": 67108864,
+  "model_config_path": "/models/GLM-5.3-Flash-FP8/config.json",
+  "model_config_sha256": "bb8f01c42cb92a52ca72e65afb4d5bd8d11aef083cd210e8de25dfb904f23e9f",
+  "old_plan": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/lib/bench/experiments/glm53-layer-input-capture-plan-v4.json",
+    "sha256": "7cd1d844cd4f9f58146f9077a279b1fb2db62b717444f376c7034e264acda2d7"
+  },
+  "original_source_ast_sha256": {
+    "srt/layers/attention/linear/kda_backend.py": "3e8d2bf5b3a8e4911e19c5149b0f988a3c9132978201d83bd94de3d9c4a5554b",
+    "srt/mem_cache/unified_cache/components/mamba.py": "71cf33d1a1cc86d341f47f8d608b2b1d694d30d018ce7a2611ac7e2db0e065ab",
+    "srt/model_executor/forward_batch_info.py": "147a718c8d628241cc4d655de9ea574c11599b0417ef30cf1f2e70a46c9c27b1",
+    "srt/model_executor/model_runner.py": "1db155ff2eecc068256c849c04f98aadcab66559e32680877d522d1f7d8b24d5",
+    "srt/models/glm5_next.py": "8a8dd5e33bf94db46c1db15f1780fa06a92a69b2341a815eb7f6be57b756dd24"
+  },
+  "original_source_sha256": {
+    "srt/layers/attention/linear/kda_backend.py": "314aea6fa5b845db41aa91e953fc848c4d7427b3fe749083fba9a3f0a44241e6",
+    "srt/mem_cache/unified_cache/components/mamba.py": "ae6410f0a801537ed912f0da7744bf9820b97a003022e7e2945f8c885608191e",
+    "srt/model_executor/forward_batch_info.py": "94165d7ee974180efc2a845e9847b8387fcb1c017564c54403fee58de6b1bc53",
+    "srt/model_executor/model_runner.py": "d2d5902585e755bf3509a7f44ebdff8f169edbf4dda705c46338a860119e553a",
+    "srt/models/glm5_next.py": "51ad45d9fd873ea16f1d0f3f9877bfd1b5a343dce9894bc6197d7df477ba14c8"
+  },
+  "patch_sha256": "188f999f3c340ac775262118e0adaf9ce55afd104e6bcd90a3b7312b9dc53871",
+  "phase": "A",
+  "request_helper_sha256": "a307f65afda19ef26942a81de59422fd4e32e0f9044bd5892137fafcfcc0d46a",
+  "run_readiness": {
+    "actual_capture": false,
+    "capture_memory_peak_unmeasured": true,
+    "four_independent_expected_producer_identities": false,
+    "old_all_layer_capture_must_be_off": true,
+    "old_moe_capture_must_be_off": true,
+    "owned_parent_rebinding": false,
+    "runtime_build_and_installed_cpu_gate": false,
+    "stage": false
+  },
+  "runtime": null,
+  "schema": "GLM53_KDA_CACHE_BOUNDARY_PLAN_V1",
+  "scope": "Layer0 exact operand/state collection only. No causal, model-quality, timing or full-prefix-replay pass.",
+  "sealed_output_ids_sha256": "3604f9da8192d140aeb88dc16e7bf1717a1191d486e51bbcd1bd3009b9a16b0b",
+  "semantic_prefix1024_sha256": "a20175b9ce4a8d3efdc0ee13feddd948d75de638385d83957b41b8a0146ad05a",
+  "source_doc": {
+    "path": "/mnt/Home/src/nix-strix-halo-glm53-roofline/docs/glm53-layer-capture-projection-diagnosis-v4.md",
+    "sha256": "5eb0c159601cddb145d415f242c845686bd672220962096177cf84a793169888"
+  },
+  "source_package": "/nix/store/h6wrps3l5p3syz9jikv7v4wa6mykldcv-sglang-rocm-gfx1151-0.5.20/lib/python3.13/site-packages/sglang",
+  "stage": null,
+  "suffix_input_ids_sha256": "7663d492cd791cd90a00ef1a7e89696d9b2e6a9b81a29ebb562ac885f9f06137",
+  "suffix_semantic_range": [
+    1024,
+    1277
+  ]
+}
