@@ -2,6 +2,22 @@
 
 ## Current stack — 2026-10-12
 
+The user subsequently reported hallucinated answers and failure to use tools on
+the selected configuration. Functional readiness is **unqualified**. The tests
+below establish numerical agreement with the current FP8 baseline and a measured
+prefill gain; they do not establish that the baseline itself answers correctly
+or uses tools reliably. Calling the selected configuration generally validated
+overstated that evidence. The speed and numerical receipts remain unchanged.
+Read-only inspection confirms the live defaults are `reasoning_effort=low`,
+`clear_thinking=true`, `reasoning_parser=glm45` and `tool_call_parser=glm47`.
+The [official model card](https://huggingface.co/zai-org/GLM-5.3-Flash)
+recommends `max` effort for benchmark reproduction. This setting difference is
+a hypothesis to test, not an assigned cause. AMD's
+[MXFP4 deployment](https://huggingface.co/amd/GLM-5.3-Flash-Quark-MXFP4)
+is validated on MI350/MI355 `gfx950`; compatibility and behavioral quality on
+this `gfx1151` stack have not been established. No service setting or checkpoint
+was changed in response to the report.
+
 This is a development cluster. Experiments run sequentially, set up what they
 need, clean up owned processes and leave the cluster as-is. The active work is
 an isolated MoE prefill optimization on original NSR2 with fixed, verified BN16

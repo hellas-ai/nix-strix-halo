@@ -1,5 +1,12 @@
 # Current NSR2 prefill measurement
 
+The user reported hallucinations and missed tool use after selecting MoE ON.
+Functional model/tool readiness remains unqualified: matching the FP8 baseline
+does not establish that it is a healthy behavioral reference. Keep the numerical
+and speed receipts below within that scope. Further promotion needs concrete
+answer and tool-use checks against a trusted reference, including the reported
+failure, before attributing it to FP8 or selecting MXFP4.
+
 The cluster is for development. Run experiments sequentially: each sets up
 what it needs, cleans up its owned processes, and leaves the cluster as-is.
 The maintained parent and outer leave services as-is; they require neither
