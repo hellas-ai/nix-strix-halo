@@ -78,7 +78,7 @@ export OMP_NUM_THREADS=${GLM_CPU_THREADS:-8}
 export SGLANG_UNBALANCED_MODEL_LOADING_TIMEOUT_S=${GLM_LOAD_TIMEOUT:-1800}
 
 options=(
-  --model-path "$model" --served-model-name glm-5.3-flash
+  --model-path "$model" --served-model-name "${GLM_SERVED_MODEL_NAME:-glm-5.3-flash}"
   --tp-size "$nodes" --nnodes "$nodes" --node-rank "$rank"
   --dist-init-addr "${GLM_DIST_ADDR:-192.168.25.101:50000}"
   --dist-timeout "${GLM_LOAD_TIMEOUT:-1800}"
