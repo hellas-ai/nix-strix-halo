@@ -1,6 +1,6 @@
-diff --git a/python/sglang/srt/entrypoints/openai/serving_chat.py b/python/sglang/srt/entrypoints/openai/serving_chat.py
---- a/python/sglang/srt/entrypoints/openai/serving_chat.py
-+++ b/python/sglang/srt/entrypoints/openai/serving_chat.py
+diff --git a/sglang/srt/entrypoints/openai/serving_chat.py b/sglang/srt/entrypoints/openai/serving_chat.py
+--- a/sglang/srt/entrypoints/openai/serving_chat.py
++++ b/sglang/srt/entrypoints/openai/serving_chat.py
 @@ -1210,6 +1210,10 @@ class OpenAIServingChat(OpenAIServingBase):
          if self.default_chat_template_kwargs:
              ctk = dict(request.chat_template_kwargs or {})

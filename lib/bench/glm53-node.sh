@@ -21,6 +21,7 @@ model=${GLM_MODEL_PATH:-/mnt/glm53-fabric/$model_name}
 context_length=${GLM_CONTEXT_LENGTH:-32768}
 "${GLM_PYTHON:-python3}" - "$model" "$variant" <<'PY'
 import json
+import os
 from pathlib import Path
 import sys
 root = Path(sys.argv[1])
@@ -29,6 +30,10 @@ revision, size, files = {
     "awq": ("abd7b07719111f137e1de8a0c1b7e01c11b74d1a", 190843146350, 24),
     "fp8": ("eb9eb208eb0d988989d07a6a12d0fdeb5f52574a", 328366173469, 73),
 }[sys.argv[2]]
+# A deployment can pin another verified checkpoint of the same architecture.
+revision = os.environ.get("GLM_MODEL_REVISION", revision)
+size = int(os.environ.get("GLM_MODEL_BYTES", size))
+files = int(os.environ.get("GLM_MODEL_FILES", files))
 assert verified["revision"] == revision
 assert verified["bytes"] == size
 assert len(verified["files"]) == files

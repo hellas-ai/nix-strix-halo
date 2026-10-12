@@ -1,6 +1,6 @@
-diff --git a/python/sglang/srt/entrypoints/openai/serving_chat.py b/python/sglang/srt/entrypoints/openai/serving_chat.py
---- a/python/sglang/srt/entrypoints/openai/serving_chat.py
-+++ b/python/sglang/srt/entrypoints/openai/serving_chat.py
+diff --git a/sglang/srt/entrypoints/openai/serving_chat.py b/sglang/srt/entrypoints/openai/serving_chat.py
+--- a/sglang/srt/entrypoints/openai/serving_chat.py
++++ b/sglang/srt/entrypoints/openai/serving_chat.py
 @@ -1238,6 +1238,15 @@ class OpenAIServingChat(OpenAIServingBase):
              enable_thinking = (request.chat_template_kwargs or {}).get(
                  "enable_thinking"

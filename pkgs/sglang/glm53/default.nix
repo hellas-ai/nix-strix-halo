@@ -41,6 +41,7 @@ let
       ./patches/0053-glm53-chunked-owned-row-admission.patch
       ./patches/0066-glm53-always-think-tool-grammar.patch
       ./patches/0067-glm53-explicit-reasoning-effort-default.patch
+      ./patches/0068-glm53-qualified-fixed-attention-configs.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
@@ -57,6 +58,12 @@ base.overrideAttrs (old: {
       -Wl,-rpath,${mscclpp-rocm}/lib -Wl,-rpath,${rocmSdk}/lib -Wl,-rpath,${numactl}/lib -Wl,-rpath,${rdma-core}/lib
   '';
   postFixup = (old.postFixup or "") + ''
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${../../../lib/bench/test-glm53-always-think-tool-grammar.py} \
+      "$out/${sitePackages}/sglang/srt/entrypoints/openai/serving_chat.py"
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${../../../lib/bench/test-glm53-explicit-reasoning-effort.py} \
+      "$out/${sitePackages}/sglang/srt/entrypoints/openai/serving_chat.py"
     ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 \
       PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${../../../lib/bench/test-glm53-chunked-admission.py} \
