@@ -81,9 +81,19 @@ including the analytic witness, differ by .001953125 between tile outputs.
 The [GPU receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-dsa-block-n-gpu-reference-root-v1.json)
 and [cleanup receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-dsa-block-n-gpu-reference-cleanup-v1.json)
 establish tested component approximation and process absence, not native-model
-causation or functional accuracy. The next native diagnostic will compare two
+causation or functional accuracy. The next native diagnostic compares two
 immutable attention-tile choices with the other active prefill configurations
-held fixed; it remains unbuilt. Kernel autotuning is not yet an established
+held fixed. Both packages have built and passed installed CPU source/wrapper
+checks, and their31 file pins have been verified on all four ranks. The
+[BN16 binding](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-native-correctness-dsa-bn16-source-v1/binding-inventory.json)
+reuses the existing native runner with unchanged function bodies, fixed input
+IDs and sampling. Its baseline control is running; BN32 requires that control
+to reproduce class B first. Three kernel modules change only their configuration
+expressions and append import-only PID/path/hash/configuration metadata. The
+existing runner's MOE_WMMA0 binding is inert in original NSR2. This is source and
+staging evidence, with native numerical and functional quality still unassessed.
+Saved whole-model vectors came from the same serving engine and are not an
+independent accuracy reference. Kernel autotuning is not yet an established
 cause or qualified repair. The extra decode-graph
 pass observed in each native window is explained by overlap lookahead: the
 already-finished request's result is discarded after limit processing. The
