@@ -186,6 +186,45 @@ class StateTests(unittest.TestCase):
         self.assertEqual(frees,[])
 
 
+class ProducerFenceTests(unittest.TestCase):
+    def run_stash(self, *, overlap=True, external=True, mamba=True):
+        events = []
+        state = {'checkpoint': 'old'}
+        class Stream:
+            def __init__(self): self.pending = []
+            def synchronize(self):
+                while self.pending: self.pending.pop(0)()
+            def wait_stream(self, other):
+                events.append('fence')
+                self.pending.append(other.synchronize)
+        producer, schedule = Stream(), Stream()
+        producer.pending.append(lambda: state.update(checkpoint='completed'))
+        scheduler = NS(enable_overlap=overlap, enable_unified_cache_external_linker=external,
+                       schedule_stream=schedule, forward_stream=producer, tree_cache=object())
+        req = NS(kv=NS(holds_mamba=mamba))
+        def cache(request, tree, *, chunked):
+            self.assertIs(request, req)
+            self.assertIs(tree, scheduler.tree_cache)
+            self.assertTrue(chunked)
+            events.append('stash')
+            # Existing offload ready_event fences the schedule stream only.
+            # Its worker must inherit a dependency on the producer's writes.
+            schedule.synchronize()
+            events.append(state['checkpoint'])
+        namespace = {'maybe_cache_unfinished_req': cache}
+        definitions(SRT/'managers/scheduler.py', {'stash_chunked_request'}, namespace, 'Scheduler')
+        namespace['stash_chunked_request'](scheduler, req)
+        return events
+
+    def test_external_kda_stash_fences_before_offload_event(self):
+        self.assertEqual(self.run_stash(), ['fence', 'stash', 'completed'])
+
+    def test_unrelated_stash_paths_do_not_add_a_fence(self):
+        for kwargs in ({'overlap': False}, {'external': False}, {'mamba': False}):
+            with self.subTest(kwargs=kwargs):
+                self.assertEqual(self.run_stash(**kwargs), ['stash', 'old'])
+
+
 # Exercise the actual wrapper with KDA allocations, including every-rank failure
 # agreement and an already-present canonical checkpoint. No GPU/model import.
 Comp = Enum('Comp', 'FULL MAMBA')

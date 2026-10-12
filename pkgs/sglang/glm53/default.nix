@@ -47,6 +47,7 @@ let
       ./patches/0070-glm53-mooncake-chunk-checkpoint-write-through.patch
       ./patches/0071-glm53-mooncake-single-kda-restore-destination.patch
       ./patches/0072-glm53-mooncake-byte-diagnostics.patch
+      ./patches/0073-glm53-mooncake-kda-producer-fence.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
