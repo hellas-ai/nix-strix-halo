@@ -364,4 +364,46 @@ class BackendTests(unittest.TestCase):
             device.current_stream = original
 
 
+trigger_ns=dict(ComponentType=Comp)
+definitions(SRT/'mem_cache/unified_cache/unified_tree_core.py',
+            {'_should_backup_after_insert'},trigger_ns,'UnifiedTreeCore')
+
+
+class ChunkCheckpointTests(unittest.TestCase):
+    def fixture(self, *, complete=True, stored=False, pending=None, restored=False):
+        node=NS(component_data={Comp.MAMBA:NS(value=torch.tensor([3]) if complete else None)},
+                external_cache_stored=stored,write_through_pending_id=pending,evicted=False)
+        core=NS(enable_external_cache_linker=True,enable_hicache=False,is_write_back=False,root_node=object(),
+                components_by_type={Comp.FULL:object(),Comp.MAMBA:object()},
+                _needs_external_linker_offload=lambda n:not n.external_cache_stored and n.write_through_pending_id is None,
+                _inc_hit_count_and_check=lambda node,chunked:not chunked)
+        state=NS(is_new_leaf=True,target_node=node,
+                 params=NS(chunked=True,track_adopted_ranges=restored))
+        return core,state
+
+    def test_donated_chunk_checkpoint_is_backed_up_without_second_hit(self):
+        core,state=self.fixture()
+        self.assertFalse(core._inc_hit_count_and_check(state.target_node,True))
+        self.assertTrue(trigger_ns['_should_backup_after_insert'](core,state))
+
+    def test_incomplete_pending_stored_and_restored_checkpoints_do_not_duplicate(self):
+        for kwargs in ({'complete':False},{'stored':True},{'pending':7},{'restored':True}):
+            core,state=self.fixture(**kwargs)
+            self.assertFalse(trigger_ns['_should_backup_after_insert'](core,state))
+
+    def test_root_evicted_and_writeback_do_not_enqueue(self):
+        for kind in ('root','evicted','writeback'):
+            core,state=self.fixture()
+            if kind=='root':core.root_node=state.target_node
+            elif kind=='evicted':state.target_node.evicted=True
+            else:core.is_write_back=True
+            self.assertFalse(trigger_ns['_should_backup_after_insert'](core,state))
+
+    def test_plain_kv_and_normal_insert_trigger_unchanged(self):
+        core,state=self.fixture();core.components_by_type={Comp.FULL:object()}
+        self.assertFalse(trigger_ns['_should_backup_after_insert'](core,state))
+        state.params.chunked=False
+        self.assertTrue(trigger_ns['_should_backup_after_insert'](core,state))
+
+
 if __name__ == '__main__': unittest.main()

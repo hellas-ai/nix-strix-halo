@@ -44,6 +44,7 @@ let
       ./patches/0067-glm53-explicit-reasoning-effort-default.patch
       ./patches/0068-glm53-qualified-fixed-attention-configs.patch
       ./patches/0069-glm53-mooncake-complete-hybrid-state.patch
+      ./patches/0070-glm53-mooncake-chunk-checkpoint-write-through.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
