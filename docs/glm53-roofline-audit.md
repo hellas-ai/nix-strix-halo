@@ -55,10 +55,25 @@ exactly the original-repeat/OFF class; the saved-original difference remains.
 The [independent dispatch synthesis](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-original-diagnostic-dispatch-scope-astra-v1.json)
 records all-rank KDA choices and the exact112×91 full-chunk plus91 tail RCCL
 reductions. DSA choices were retained on ranks0/2 only; ranks1/3 lost startup
-journal coverage. The next native request retains the same scheduler births,
-input IDs and sampling while changing only RID/cache salt; its before-request
-generation join passed and the request is running. Kernel autotuning remains a
-source-backed hypothesis, not an established cause or qualified repair.
+journal coverage. The same-generation native repeat retained scheduler births,
+input IDs and sampling while changing only RID/cache salt. Its before/after
+generation joins passed, its own113-chunk window was clean, and all154880 logprobs
+matched exactly. Ten one-token background requests occurred between the two
+long requests; this is repeatability within one initialized runtime, not an
+untouched-state or accuracy proof. The
+[independent repeat receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-same-generation-vector-join-astra-v1.json)
+preserves those limits.
+
+A second fresh original generation is now running the identical native request
+with the same logging. Early all-rank capture retained all three uncached kernel
+choices. DSA selected BLOCK_N16/warps4/stages1 everywhere; the rank0 KDA gate
+changed from BS16/warps8 to BS32/warps4, and output-kernel stages also varied.
+The distribution result is pending. Kernel autotuning remains a source-backed
+hypothesis, not an established cause or qualified repair. The extra decode-graph
+pass observed in each native window is explained by overlap lookahead: the
+already-finished request's result is discarded after limit processing. The
+[source trace](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-overlap-source-trace-astra-v1.json)
+also records separate first-vector D2H copies and the limits on state attribution.
 
 The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
 contains the 24 generic patches, GLM0001–0016 and the independent0053 admission
