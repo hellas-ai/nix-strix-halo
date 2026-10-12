@@ -49,7 +49,15 @@ IDs and one output token, adding only Triton autotune/RCCL logging and unbuffere
 output. It records startup-selected KDA tiles and collective configuration; no
 arithmetic or numerical limits change. Its
 [frozen source binding](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-native-correctness-autotune-original-source-v1/binding-inventory.json)
-is a diagnostic, with its model result still pending. Kernel autotuning is a
+is a diagnostic. It completed with identical114990 input IDs, zero cache hits,
+113 eager chunks per rank and owned/EX cleanup. Its full154880-entry vector is
+exactly the original-repeat/OFF class; the saved-original difference remains.
+The [independent dispatch synthesis](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-original-diagnostic-dispatch-scope-astra-v1.json)
+records all-rank KDA choices and the exact112×91 full-chunk plus91 tail RCCL
+reductions. DSA choices were retained on ranks0/2 only; ranks1/3 lost startup
+journal coverage. The next native request retains the same scheduler births,
+input IDs and sampling while changing only RID/cache salt; its before-request
+generation join passed and the request is running. Kernel autotuning remains a
 source-backed hypothesis, not an established cause or qualified repair.
 
 The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
