@@ -45,6 +45,7 @@ let
       ./patches/0068-glm53-qualified-fixed-attention-configs.patch
       ./patches/0069-glm53-mooncake-complete-hybrid-state.patch
       ./patches/0070-glm53-mooncake-chunk-checkpoint-write-through.patch
+      ./patches/0071-glm53-mooncake-single-kda-restore-destination.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;

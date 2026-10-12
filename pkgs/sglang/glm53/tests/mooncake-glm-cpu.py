@@ -161,7 +161,7 @@ class StateTests(unittest.TestCase):
     def test_allocation_and_abort_preserve_request(self):
         comp,req,frees=self.component()
         x=ns['build_external_linker_transfer'](comp,LinkPhase.LOAD,None,['a','b'])
-        self.assertEqual(x.keys,['b','b'])
+        self.assertEqual(x.keys,['b'])
         self.assertEqual(x.device_indices.tolist(),[3,4])
         ns['update_external_linker_load'](comp,Phase.ABORT,req,None,x,512)
         self.assertEqual(frees,[3,4]);self.assertIsNone(req.kv.mamba_pool_idx)
@@ -326,6 +326,86 @@ def backend(results):
 
 
 class BackendTests(unittest.TestCase):
+    def test_duplicate_remote_keys_fail_before_io(self):
+        b, calls = backend([[16]])
+        b.storage._get_hybrid_page_component_keys = lambda keys, transfer: (["same", "same"], 1)
+        self.assertFalse(b.restore("r", []))
+        self.assertEqual(calls, [])
+
+    def test_one_remote_checkpoint_then_private_cow_with_keyed_backend(self):
+        # Model Mooncake RealClient::batch_get_into_multi_buffers_internal:
+        # destinations are an unordered_map keyed by object name. Duplicate
+        # keys overwrite the first destination but both byte counts succeed.
+        buffers = [torch.full((2, 8, width), -1, dtype=dtype)
+                   for width, dtype in ((13, torch.float32), (5, torch.bfloat16),
+                                        (7, torch.bfloat16))]
+        for i, buf in enumerate(buffers):
+            buf[:, 1] = torch.arange(buf[:, 1].numel()).reshape_as(buf[:, 1]) + i * 100
+        state = Entry(name='mamba', indices_from_pool='mamba', device_pool=None,
+                      components=[[buf[i] for i in range(2)] for buf in buffers],
+                      layer_mapping={1: 0, 2: 1}, page_size=1, rows_are_pages=True,
+                      packed=False)
+        full = LayoutTests().pool()
+        group = Group([full, state], 3, 256, rank_replicated=False)
+        objects = gather(state, torch.tensor([1]))
+        suffixes = ['temporal', 'conv0', 'conv1']
+        saved = {'a_' + suffix: b''.join(objects[i * 2:i * 2 + 2])
+                 for i, suffix in enumerate(suffixes)}
+        calls = []
+        def get(keys, pointers, sizes):
+            calls.append(list(keys))
+            by_key = dict(zip(keys, zip(pointers, sizes)))
+            for key, (ptrs, lens) in by_key.items():
+                offset = 0
+                for ptr, size in zip(ptrs, lens):
+                    ctypes.memmove(ptr, saved[key][offset:offset + size], size)
+                    offset += size
+            return [sum(lens) for lens in sizes]
+        def pack(keys, pointers, sizes):
+            n = len(pointers) // len(keys)
+            return ([pointers[i:i+n] for i in range(0, len(pointers), n)],
+                    [sizes[i:i+n] for i in range(0, len(sizes), n)])
+        def keys(page_keys, transfer):
+            return ([key + '_' + suffix for key in page_keys for suffix in suffixes], 3)
+
+        # The formerly used two identical endpoints produce successful byte
+        # receipts while leaving the first checkpoint stale.
+        duplicate_keys, _ = keys(['a', 'a'], None)
+        pointers, sizes = state.get_page_buffer_meta(torch.tensor([3, 4]))
+        pointers, sizes = pack(duplicate_keys, pointers, sizes)
+        self.assertEqual(get(duplicate_keys, pointers, sizes), [sum(x) for x in sizes])
+        self.assertTrue(all(torch.all(buf[:, 3] == -1) for buf in buffers))
+        self.assertTrue(all(torch.equal(buf[:, 4], buf[:, 1]) for buf in buffers))
+        for buf in buffers: buf[:, 4] = -1
+        calls.clear()
+
+        comp, req, frees = StateTests().component()
+        transfer = ns['build_external_linker_transfer'](comp, LinkPhase.LOAD, None, ['a'])
+        self.assertEqual(transfer.device_indices.tolist(), [3, 4])
+        expanded = group.resolve_transfers([Transfer('kv', ['a'], physical_indices([1, 2, 3, 4])), transfer])
+        remote = next(t for t in expanded if t.name == 'mamba')
+        self.assertEqual(remote.keys, ['a'])
+        self.assertEqual(remote.host_indices.tolist(), [3])
+        b = Mooncake.__new__(Mooncake)
+        b.stats = {'load': 0}
+        b.pool_group = NS(resolve_transfers=lambda _: [remote])
+        b.pools = {'mamba': state}
+        b.storage = NS(_get_hybrid_page_component_keys=keys, _tag_keys=lambda x: x,
+                       _pack_multi_buffer_meta=pack, _get_batch_zero_copy_impl=get)
+        self.assertTrue(b.restore('r', [transfer]))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(len(calls[0]), len(set(calls[0])))
+        self.assertTrue(all(torch.equal(buf[:, 3], buf[:, 1]) for buf in buffers))
+        self.assertTrue(all(torch.all(buf[:, 4] == -1) for buf in buffers))
+        ns['update_external_linker_load'](comp, Phase.COMMIT, req, None, transfer, 256,
+                                        insert_result=NS(last_device_node=8))
+        self.assertEqual(req.kv.mamba_cow_src_index.tolist(), [3])
+        self.assertEqual(int(req.kv.mamba_pool_idx), 4)
+        for buf in buffers:
+            buf[:, req.kv.mamba_pool_idx] = buf[:, req.kv.mamba_cow_src_index[0]]
+            self.assertTrue(torch.equal(buf[:, 4], buf[:, 1]))
+        self.assertEqual(frees, [])
+
     def test_exact_byte_counts_all_pools(self):
         b, calls = backend([[16], [16], [16]])
         self.assertTrue(b.restore("r", []))
