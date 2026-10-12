@@ -87,14 +87,38 @@ held fixed. Both packages have built and passed installed CPU source/wrapper
 checks, and their31 file pins have been verified on all four ranks. The
 [BN16 binding](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-native-correctness-dsa-bn16-source-v1/binding-inventory.json)
 reuses the existing native runner with unchanged function bodies, fixed input
-IDs and sampling. Its baseline control is running; BN32 requires that control
-to reproduce class B first. Three kernel modules change only their configuration
+IDs and sampling. Its completed baseline control reproduced all154880 class-B
+logprobs exactly, with114990 input IDs, zero cache hits,113 chunks per rank,
+stable scheduler identities and owned/EX cleanup. The
+[control receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-correctness-dsa-bn16-v1/class-b-control-root-v1.json)
+preserves that result. BN32 returned a third vector, matching neither historical
+class: selected-token delta versus B is .00350566, above the unchanged .002/.0005
+limits, and full-vector raw TV is .0100112. Its metric gate failed because a
+separate one-token request crossed the sequential before snapshots. The retained
+rank0 journal places that extra prefill before the long request, whose112 full
+chunks plus302-token tail are present, but the failed counter gate is preserved.
+The existing same-generation repeat completed with exactly114990 uncached tokens,
+113 eager chunks and one prefill request per rank, stable scheduler identities,
+owned/EX cleanup and an exact reproduction of all154880 class-C values. Three
+one-token background prefills occurred between the requests, outside the clean
+repeat window. The
+[repeat control](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-correctness-dsa-bn32-repeat-v1/native-repeat-control-root-v1.json)
+establishes native tile sensitivity under the fixed common KDA configurations;
+it does not explain historical class A or select an accuracy winner.
+The [BN32 diagnostic](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-native-correctness-dsa-bn32-v1/native-classification-root-v1.json)
+records the numerical result and scope failure separately. Three kernel modules
+change only their configuration
 expressions and append import-only PID/path/hash/configuration metadata. The
-existing runner's MOE_WMMA0 binding is inert in original NSR2. This is source and
-staging evidence, with native numerical and functional quality still unassessed.
+existing runner's MOE_WMMA0 binding is inert in original NSR2. Source, staging and
+limited native repeatability pass; numerical compatibility between the two tiles
+fails, and functional quality remains unassessed. All seven post-run load counters
+returned to integer zero and the exclusive lock was available after outer exit.
 Saved whole-model vectors came from the same serving engine and are not an
-independent accuracy reference. Kernel autotuning is not yet an established
-cause or qualified repair. The extra decode-graph
+independent accuracy reference. The13 frozen known-text passages now have
+[fixed token IDs](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-passages-nll-input-ids-root-v1.json):
+17584 inputs and17571 scoreable positions. This preparation used tokenization
+only; fresh paired likelihood scores are still required. Kernel autotuning's
+historical A/B cause and a qualified repair remain unresolved. The extra decode-graph
 pass observed in each native window is explained by overlap lookahead: the
 already-finished request's result is discarded after limit processing. The
 [source trace](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-overlap-source-trace-astra-v1.json)
