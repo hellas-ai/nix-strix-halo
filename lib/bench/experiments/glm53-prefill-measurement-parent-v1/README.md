@@ -7,18 +7,30 @@ an old-runtime restore nor a restored `42` response or drop-in equality.
 Within-run runtime/rank identities, counter deltas, cancellation and request
 cleanup still determine whether a measurement is valid.
 
-The immediate deliverable is an inference correctness investigation: explain
-why the unchanged baseline produces two different numerical output classes and
-establish a sound reference before more candidate speed comparisons. A second
-Astra agent at xhigh is reviewing saved provenance and inference code paths.
-The canonical MoE OFF1 timing arm was cancelled during prefill following the
+The active comparison uses original NSR2 plus only MoE patch0016 and fixed,
+verified BN16 attention configurations. Same-package OFF/ON now match exactly
+in the114990-input first-output test, all17571 fixed known-target scores, and
+ordinary cap4 continuation on six frozen code cases plus six derived128-token
+prefixes, each repeated. All96 corresponding continuation vocabulary vectors,
+generated IDs and finish types agree; the fixed .002/.0005 limits are unchanged.
+The short prefixes exercise actual four-request graph decode; the original long
+four-request submissions execute as three then one. Ordinary EOS remains enabled.
+The [independent continuation audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-off-on-continuation-and-c4-independent-audit-astra-v1.json)
+and [joined numerical qualification](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-numerical-qualification-root-v1.json)
+record source, identity, alignment, geometry and cleanup scope. This establishes
+these numerical checks, not global task accuracy or speed. The historical
+saved output class is not an accuracy gold; its original cause remains unresolved.
+The earlier canonical MoE OFF1 timing arm was cancelled during prefill following the
 user's correctness-first direction. No cold timing report was produced; owned
 cleanup and all seven integer-zero load counters passed. The remaining three
 arms never started. The cancellation receipt is
 [retained outside Git](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/direct-canonical-prefill-cancelled-for-correctness-v1.json).
 
-The deferred performance comparison is direct cold-prefill MoE WMMA OFF/ON/ON/OFF
-on the already-built canonical inference package. Reuse the default
+The active performance comparison is direct cold-prefill MoE WMMA OFF/ON/ON/OFF
+on that same minimal package. The [package recipe](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-original-fixed-bn16-moe0016-overlay-v1/default.nix)
+and [four source bindings](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-prefill-four-arm-source-root-v1.json)
+are frozen outside Git. OFF1 is running; the other three arms are unstarted.
+Reuse the default
 single-request mode (`REAL_OMP=False`, `NATIVE_FIRST_OUTPUT=False`), a common
 semantic nonce, and fresh labels/cache salts. Preserve the fixed original
 request, its 1024 output cap, TP4, context/pool131072, chunk1024 and memory .75.
