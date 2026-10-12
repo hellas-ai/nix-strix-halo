@@ -140,10 +140,29 @@ five existing Python files change, one WMMA module is added,12 wrappers are
 rebased and ten stale pycs are removed. Every other original file retains its
 bytes. The launcher only replaces y217's runtime path. All32 pins are verified
 on four nodes. This isolates MoE OFF/ON from attention autotuning and unrelated
-canonical-package changes. The unchanged native runner's OFF control is running;
-it must reproduce class B before ON numerical or performance qualification.
+canonical-package changes. Both completed native OFF/ON controls reproduce
+class B byte-for-byte across all154880 vocabulary logprobs, with zero selected
+or full-vector difference. The sole flag change is verified in all four actual
+schedulers; source bindings, imported attention configurations,113 chunks per
+rank and owned/EX cleanup also pass the
+[independent native audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-off-on-native-independent-audit-astra-v1.json).
+This establishes first-output compatibility for the frozen long input, not
+individual WMMA invocation, global accuracy or performance.
+The minimal package's OFF known-text control also reproduces all17571 prior
+BN16 scores exactly, with pooled NLL1.4344088752414057; its
+[independent audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-off-fixed-target-nll-independent-audit-astra-v1.json)
+verifies fresh setup, frozen input alignment and cleanup. The matched ON
+likelihood run also completes with byte-identical scores and alignment: every
+position delta and pooled NLL delta is zero. The
+[independent paired audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-off-on-fixed-target-nll-independent-audit-astra-v1.json)
+joins both fresh flag0/1 generations, cleanup and all12 completed ON attention
+imports. This remains a fixed known-text accuracy check. Ordinary positive-position
+continuation and observed four-request decode geometry remain pending.
 The [stage receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe0016-runtime-stage-root-v1.json)
-establishes source/staging only. No optimized candidate is qualified yet.
+establishes source/staging only. Four normal cold timing sources are prepared
+in OFF/ON/ON/OFF order with unchanged measurement functions and fixed attention
+configurations; they remain unstarted behind the remaining correctness gates.
+No optimized candidate has qualified performance yet.
 
 The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
 contains the 24 generic patches, GLM0001–0016 and the independent0053 admission
