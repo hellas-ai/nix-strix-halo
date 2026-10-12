@@ -2,21 +2,129 @@
 
 ## Current stack — 2026-10-12
 
-The user subsequently reported hallucinated answers and failure to use tools on
-the selected configuration. Functional readiness is **unqualified**. The tests
-below establish numerical agreement with the current FP8 baseline and a measured
-prefill gain; they do not establish that the baseline itself answers correctly
-or uses tools reliably. Calling the selected configuration generally validated
-overstated that evidence. The speed and numerical receipts remain unchanged.
-Read-only inspection confirms the live defaults are `reasoning_effort=low`,
-`clear_thinking=true`, `reasoning_parser=glm45` and `tool_call_parser=glm47`.
+The user subsequently reported nonsense and a reasoning loop in the latest
+workstation OMP session. General answer and task accuracy remains **unqualified**:
+the tests below establish numerical agreement with the current FP8 baseline and
+a measured prefill gain. Calling that evidence general correctness overstated
+what was tested. The speed and numerical receipts retain their original scope.
+
+The October 12 investigation identified a concrete inference constraint defect.
+The captured `trex` OMP request from its stale DeepSeek profile sent
+`reasoning_effort=none`; protocol normalization
+then set `enable_thinking=false`. GLM's checkpoint template always opens a
+reasoning block, but the tool grammar used the raw false toggle and prohibited
+the actual closing token. Installed XGrammar with the actual checkpoint
+tokenizer confirmed that rejection. The full 8,111-token OMP request reproduced
+the loop directly on SGLang. Changing only the thinking toggle allowed a normal
+stop and visible reply, with all messages and tools preserved. Patch 0066 makes
+the grammar respect always-thinking templates; patch 0067 stops the default
+effort from overriding explicit request effort. The migrated OMP profile names
+GLM, uses the served 131,072-token context, and maps Off to its lowest supported
+effort. Its compaction threshold now reserves space within that context.
+
+The first overlay deployment was rejected: nested executable wrappers still
+imported the old frontend. Corrected builds rebase all twelve wrapper scripts,
+and both actual launcher chains resolve the patched module. The isolated 0066
+replay subsequently closed the original reasoning loop in 18.736 seconds with
+a relevant greeting reply. With both patches installed, real OMP checks on
+`trex` passed three greetings, an actual read of a fresh unknown nonce, exact
+objective answers and explicit high effort. Two maximum-effort greetings
+passed behavior but failed their strict post-request global-idle checks during
+concurrent workstation traffic; those lifecycle failures are retained. CPU
+checks execute the installed serving blocks and official template, confirming
+Off→low, high→high and max→max. These are bounded functional checks, not a
+qualification of general task accuracy. The final frontend package preserves
+all 12,066 other original files/symlinks, including the arithmetic kernels and
+numeric cache identity. FP8 and the selected MoE-ON settings are retained.
+
+The user had named workstation `fuckup`; the initial investigation incorrectly
+read `trex`'s client session. The actual workstation's live profile was also
+stale: DeepSeek ID, a 1M context limit, unsupported effort labels and an
+immutable settings symlink. Its profile has now been migrated to GLM, supported
+low/high/max effort, Off→low, context131072 and compaction98304; settings are a
+regular writable file, with unrelated provider text and user preferences
+preserved. The already-running OMP process was preserved and still holds its
+old profile. In its actual four-child SVG task, one child yielded valid SVG,
+and the parent read that result and wrote it successfully after an incorrect
+attempt to consume an `agent://` result through the shell. A wait interruption
+was caused by a queued background completion. Neither event establishes a
+failed inference tool parser or an EROFS failure in that run. The other three
+children were aborted together, without their final SVGs. This controller did
+not cancel them, and the cancellation source is unproven. One child generated
+9,453 tokens before a successful eval call; partial reasoning in the other two
+was also long. Saved twelve-word windows repeat at most twice, so an exact
+repetition loop is not established. The four-output task is incomplete and
+remains unqualified. Updated-profile tests on `fuckup` pass two greetings,
+an actual read of an initially unknown nonce and exact objective answers.
+A third greeting stopped normally and was appropriate, but missed the narrow
+greeting matcher; its original failed receipt and a supplemental semantic
+classification are both retained. The first actual low-effort delegated SVG pipeline
+check failed its240-second session bound: the child repaired an initial syntax
+error and generated a valid627-character SVG in eval, then unnecessarily ran
+a shell command and never yielded before cancellation. No final SVG file was
+produced. Parent instructions also omitted the requested no-shell constraint
+when delegating. These are real planning/instruction-propagation errors.
+All six captured main-turn requests used GLM/low/16384, but each had a different
+cache salt, defeating prefix reuse. The salt affects execution cost even though
+this does not change messages or tool schemas. A single auxiliary title request
+was outside those six hook captures. Cleanup and strict idle passed. One final
+control keeps the same prompt logic/tools/time limits and a single salt across
+turns, with unique RIDs retained; the original failed result remains immutable.
+That control completed the actual task/yield/read/write/read pipeline in206.62
+seconds with8,192–10,240 cached tokens on six parent follow-ups. Its SVG has
+explicit512 width/height, a512-coordinate viewBox,15 XML elements and identical
+child-result/written-file hashes. It recovered an initial missing-context task
+preflight error. However, the SVG is892 ASCII characters, exceeding the
+requested800 limit, and the final response falsely claimed570 characters and
+compliance. Even removing all whitespace leaves812 characters. The generic
+runner's PASS qualifies the core pipeline only; the independent full-contract
+audit is **FAIL_FULL_CONTRACT_WITH_CORE_PIPELINE_COMPLETED**. Prefix reuse and
+completion do not explain away syntax/planning/counting errors, nor prove that
+caching alone caused the first timeout: the unseeded tool chains also differ.
+This is a concrete false-verification result under the corrected profile.
+General task correctness remains unqualified; the inference constraint repair
+must not be described as resolving all hallucinations or agent reliability.
+Final settings readback matches the deployed profile. The original user OMP
+process has exited independently; no controller stopped it. An independent
+final closure records all seven load counters as integer zero, empty owned
+cleanup and a closed EX lease.
+
+The final0067 original-request regression also passes: unchanged8,111-token
+prompt, normal stop,122 completion tokens including71 reasoning tokens and
+162 visible bytes. Its measured provider-stream time is81.453 seconds, with
+15.647-second time to first output. Idle passed before and after. No per-event
+latency or concurrent-load samples establish the cause of that longer duration;
+it cannot be attributed to effort, quantization or a kernel regression here.
+
+Read-only final rank snapshots exactly match the final activation's four-rank
+generation while the workstation is busy. That receipt claims no global idle.
+The live service fix uses runtime overrides on the netbooted development
+nodes. The maintained package patches are committed, but they must be included
+in the next normal netboot image build to survive a node reboot.
+The source, CPU mask proof, causal comparisons, deployment and cleanup receipts
+are under `artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/`, including
+`glm53-functional-grammar-causal-evidence-astra-v1.json`,
+`glm53-functional-final-package-correspondence-root-v2.json`,
+`glm53-functional-trex-acceptance-audit-astra-v1.json` and
+`glm53-functional-fuckup-client-root-v1/deployment.json`,
+`glm53-functional-fuckup-delegated-svg-cold-failure-audit-astra-v1.json` and
+`glm53-functional-fuckup-delegated-svg-stable-cache-audit-astra-v2.json`.
+
 The [official model card](https://huggingface.co/zai-org/GLM-5.3-Flash)
-recommends `max` effort for benchmark reproduction. This setting difference is
-a hypothesis to test, not an assigned cause. AMD's
+recommends `max` effort for benchmark reproduction. AMD's
 [MXFP4 deployment](https://huggingface.co/amd/GLM-5.3-Flash-Quark-MXFP4)
 is validated on MI350/MI355 `gfx950`; compatibility and behavioral quality on
-this `gfx1151` stack have not been established. No service setting or checkpoint
-was changed in response to the report.
+this `gfx1151` stack have not been established. No quantization change was needed
+to identify the closing-token constraint defect.
+Neither the existing BF16-shadow path nor MoE OFF supplies an independent
+accuracy reference: the shadow reconstructs selected dense weights from the
+same quantized FP8 values/scales and does not replace all expert/graph-decode
+arithmetic; MoE OFF changes GEMM implementation with FP8 weights and activation
+quantization retained. A frozen failed-prefix ON/OFF control would test the
+optimization's conditional distribution only. The additional preparation was
+stopped before a comparison was run, to avoid expanding the harness. An
+independent model execution reference is still needed to attribute the shared
+runtime/FP8/base-model quality failure.
 
 This is a development cluster. Experiments run sequentially, set up what they
 need, clean up owned processes and leave the cluster as-is. The active work is
@@ -32,9 +140,10 @@ MoE OFF1 timing arm was cancelled during
 prefill; no timing result was produced, owned cleanup passed, and all seven load
 counters returned to integer zero. The other three arms never started.
 The fixed request and existing metrics remain available for later comparisons.
-OMP client and task-workflow engineering is parked following the user's October
-12 scope correction; successful coding-task completion is not an inference
-measurement prerequisite.
+General OMP client and task-workflow engineering remains parked following the
+user's October 12 scope correction. The bounded OMP checks above validate the
+reported inference failure; coding-task completion is not a prefill measurement
+prerequisite.
 The existing runner's old-runtime restore and restored42 requirements have
 been removed. Further mHC, static4096, adaptive, speculation, KDA and fabric
 experiments are on hold. Physical roofline measurement is not a prerequisite

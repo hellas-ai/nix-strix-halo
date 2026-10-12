@@ -1,11 +1,21 @@
 # Current NSR2 prefill measurement
 
 The user reported hallucinations and missed tool use after selecting MoE ON.
-Functional model/tool readiness remains unqualified: matching the FP8 baseline
-does not establish that it is a healthy behavioral reference. Keep the numerical
-and speed receipts below within that scope. Further promotion needs concrete
-answer and tool-use checks against a trusted reference, including the reported
-failure, before attributing it to FP8 or selecting MXFP4.
+The subsequent inference investigation proved an always-thinking/template
+versus tool-grammar mismatch that rejected GLM's reasoning closing token for
+OMP's stale `reasoning_effort=none` request. Serving patches0066/0067 repair the
+constraint and explicit-effort precedence without changing the measured
+arithmetic kernels. The original failing request now closes; bounded real OMP
+greeting, read-tool and objective-answer checks passed on `trex`. The actual
+workstation is `fuckup`; its stale client profile is corrected. Fresh-client
+greeting/read/arithmetic checks pass there. A low-effort delegated SVG
+control completes the actual tool/file pipeline with prefix reuse, but exceeds
+its requested character limit and falsely claims compliance. Three children
+in the original four-output task were cancelled without final results. These
+failures are retained. General answer/task accuracy remains unqualified, and numerical agreement with the FP8
+baseline does not establish it. See the [current stack audit](../../../../docs/glm53-roofline-audit.md)
+for the source, deployment, functional-check and failure scopes. Quantization
+has not changed.
 
 The cluster is for development. Run experiments sequentially: each sets up
 what it needs, cleans up its owned processes, and leaves the cluster as-is.
@@ -83,8 +93,9 @@ ordinary/native requests retain 900 seconds and the prefill chunk remains1024.
 The larger output allowance is distinct from a 4096-token prefill chunk.
 The inference comparison changes MoE WMMA alone. mHC, static4096,
 adaptive scheduling, speculation, KDA replays and fabric tuning are on hold.
-The canonical Nix recipe now keeps generic24 + GLM0001–0016 +0053, preserves
-MSAR and defaults MoE WMMA off. Campaign-only patches/checks and observer exports
+The canonical Nix recipe keeps generic24 + GLM0001–0016 +0053, plus the
+serving-only0066/0067 repairs described above. It preserves MSAR and defaults
+MoE WMMA off. Campaign-only patches/checks and observer exports
 are removed. The package and launcher build succeeded; all 29 pinned files
 were verified on each of the four nodes. Model/task qualification remains
 pending. Historical original-runtime task attempts used NSR2/y217.
