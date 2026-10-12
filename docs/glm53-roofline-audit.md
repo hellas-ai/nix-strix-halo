@@ -116,13 +116,34 @@ returned to integer zero and the exclusive lock was available after outer exit.
 Saved whole-model vectors came from the same serving engine and are not an
 independent accuracy reference. The13 frozen known-text passages now have
 [fixed token IDs](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-passages-nll-input-ids-root-v1.json):
-17584 inputs and17571 scoreable positions. This preparation used tokenization
-only; fresh paired likelihood scores are still required. Kernel autotuning's
-historical A/B cause and a qualified repair remain unresolved. The extra decode-graph
+17584 inputs and17571 scoreable positions. Both arms completed fresh scoring of
+all13 passages with identical explicit/returned token-order and position hashes,
+zero cache hits, stable within-arm rank identities and owned/EX cleanup. Pooled
+NLL is1.434408875 for BN16 and1.434236192 for BN32, a .0120% decrease for BN32.
+Seven passages favour BN32 and six favour BN16; maximum per-position logprob
+difference is6.30487 and mean absolute difference is .125915. The small pooled
+change is cancellation, not numerical equivalence or an accuracy winner.
+BN32 reused its verified generation after the long controls; BN16 used fresh
+setup. The [independent paired audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-dsa-bn16-bn32-fixed-target-nll-independent-audit-astra-v1.json)
+preserves that difference and limits the claim to the frozen short passages.
+Native .002/.0005 limits are unchanged. Kernel autotuning's historical A/B cause
+and a qualified repair remain unresolved. The extra decode-graph
 pass observed in each native window is explained by overlap lookahead: the
 already-finished request's result is discarded after limit processing. The
 [source trace](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-overlap-source-trace-astra-v1.json)
 also records separate first-vector D2H copies and the limits on state attribution.
+
+The [minimal MoE recipe](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-original-fixed-bn16-moe0016-overlay-v1/default.nix)
+now builds original NSR2 plus only existing patch0016 and the three byte-identical
+verified BN16 attention modules. Its combined source/wrapper CPU checks pass;
+five existing Python files change, one WMMA module is added,12 wrappers are
+rebased and ten stale pycs are removed. Every other original file retains its
+bytes. The launcher only replaces y217's runtime path. All32 pins are verified
+on four nodes. This isolates MoE OFF/ON from attention autotuning and unrelated
+canonical-package changes. The unchanged native runner's OFF control is running;
+it must reproduce class B before ON numerical or performance qualification.
+The [stage receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe0016-runtime-stage-root-v1.json)
+establishes source/staging only. No optimized candidate is qualified yet.
 
 The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
 contains the 24 generic patches, GLM0001–0016 and the independent0053 admission
