@@ -4,9 +4,13 @@
 
 This is a development cluster. Experiments run sequentially, set up what they
 need, clean up owned processes and leave the cluster as-is. The active work is
-the inference correctness investigation: establish why the unchanged baseline
-does not reproduce its saved numerical output before collecting more candidate
-speed comparisons. The direct canonical MoE OFF1 timing arm was cancelled during
+an isolated MoE prefill optimization on original NSR2 with fixed, verified BN16
+attention configurations. Same-package OFF/ON now reproduce the current baseline
+exactly in the long-input first-output and13-passage known-target tests, and
+ordinary continuation distributions also match exactly, including observed
+four-request graph decode. The matched OFF/ON/ON/OFF speed comparison is active.
+Historical saved output is not an accuracy gold. The earlier direct canonical
+MoE OFF1 timing arm was cancelled during
 prefill; no timing result was produced, owned cleanup passed, and all seven load
 counters returned to integer zero. The other three arms never started.
 The fixed request and existing metrics remain available for later comparisons.
@@ -28,10 +32,11 @@ It reports speculation disabled (`speculative_algorithm=null`), adaptive
 speculation disabled, and EPLB disabled. This metadata does not qualify model
 numerics or identify every executing kernel.
 
-Latest measured candidate cold prefill is **491.99 tok/s**; the historical
+Historical candidate cold prefill reached **491.99 tok/s**; the historical
 reference is **505.67 tok/s**, and plain NSR2 measured **293.47 tok/s**.
-The candidate's native first-output numerical check failed. These rates have
-separate configuration and numerical scopes, detailed below.
+That candidate's native first-output numerical check failed. These rates have
+separate configuration and numerical scopes, detailed below; the newly isolated
+MoE package has no qualified timing result yet.
 
 The fresh original-runtime self-repeat also fails its saved reference. Its
 entire154880-logprob vector equals the old WMMA-OFF vector; the saved original
@@ -156,12 +161,27 @@ likelihood run also completes with byte-identical scores and alignment: every
 position delta and pooled NLL delta is zero. The
 [independent paired audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-off-on-fixed-target-nll-independent-audit-astra-v1.json)
 joins both fresh flag0/1 generations, cleanup and all12 completed ON attention
-imports. This remains a fixed known-text accuracy check. Ordinary positive-position
-continuation and observed four-request decode geometry remain pending.
+imports. This remains a fixed known-text accuracy check.
+Ordinary greedy continuation also completes for both arms on six frozen code
+inputs and six derived128-token prefixes, each repeated. All requested four
+output IDs, finish types and full154880-entry distributions match exactly
+within and across arms:18 positive positions per cohort/repeat, with unchanged
+.002/.0005 gates. Ordinary EOS remains enabled. The long four-request
+submissions execute as decode batches of three then one; only the short-prefix
+cohort supplies observed four-request graph decode. Each of its two windows per
+arm contains four width4 graph events, including a possible discarded overlap
+lookahead. Saved numeric journal rows independently reconstruct those events;
+all allowed sampled clock offsets place them inside their group windows,
+assuming clocks remained stable since collection. The
+[numerical qualification](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-numerical-qualification-root-v1.json)
+joins frozen sources, identities, all comparisons and owned/EX cleanup. This
+qualifies these numerical inputs and derived greedy checks, not global task
+accuracy, individual WMMA invocation or speed.
 The [stage receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe0016-runtime-stage-root-v1.json)
 establishes source/staging only. Four normal cold timing sources are prepared
 in OFF/ON/ON/OFF order with unchanged measurement functions and fixed attention
-configurations; they remain unstarted behind the remaining correctness gates.
+configurations; OFF1 is active after the numerical gates passed, and the other
+three arms remain unstarted.
 No optimized candidate has qualified performance yet.
 
 The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
