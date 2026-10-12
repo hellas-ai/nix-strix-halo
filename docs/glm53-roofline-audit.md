@@ -40,6 +40,18 @@ cause unresolved, and prevents attributing that reference difference to WMMA.
 The [repeat record](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-original-repeat-root-tools-v1.json)
 preserves both the fixed-limit failure and saved-only equality check.
 
+Independent checker review confirms a real returned-distribution difference:
+sampled-token/vector joins and token/position mapping agree; subtracting a common
+token's logprob leaves a maximum relative-log-odds difference of2.0000023, so
+normalization does not explain it. Neither class is a demonstrated accuracy
+reference. The active original-runtime native diagnostic retains all114990 input
+IDs and one output token, adding only Triton autotune/RCCL logging and unbuffered
+output. It records startup-selected KDA tiles and collective configuration; no
+arithmetic or numerical limits change. Its
+[frozen source binding](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/prefill-native-correctness-autotune-original-source-v1/binding-inventory.json)
+is a diagnostic, with its model result still pending. Kernel autotuning is a
+source-backed hypothesis, not an established cause or qualified repair.
+
 The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
 contains the 24 generic patches, GLM0001–0016 and the independent0053 admission
 fix. Campaign-only patches/checks and observer exports are removed; MSAR stays.
