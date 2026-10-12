@@ -498,6 +498,38 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(calls, ["kv", "indexer", "mamba"])
         self.assertEqual(b.stats["load"], 1)
 
+    def test_long_disk_restore_is_bounded_and_failure_never_publishes(self):
+        # The real failed workload had 65 packed DSA objects of 11 MiB per
+        # rank. Four simultaneous requests exceed the shared 1 GiB arena.
+        for fail_batch in (None, 2):
+            b, _ = backend([[16], [16], [16]])
+            keys = [f"page-{i}" for i in range(65)]
+            sizes = [[5 * 1024 * 1024, 6 * 1024 * 1024] for _ in keys]
+            pointers = [[100 + i, 200 + i] for i in range(len(keys))]
+            transfer = NS(name="kv", keys=keys, host_indices=torch.arange(65))
+            b.pool_group.resolve_transfers = lambda _: [transfer]
+            b.pools["kv"].get_page_buffer_meta = lambda _: (pointers, sizes)
+            calls = []
+
+            def get(batch_keys, batch_ptrs, batch_sizes):
+                calls.append(list(batch_keys))
+                self.assertEqual(len(batch_keys), len(batch_ptrs))
+                self.assertEqual(len(batch_keys), len(batch_sizes))
+                expected = [sum(size) for size in batch_sizes]
+                self.assertLessEqual(sum(expected), 128 * 1024 * 1024)
+                if len(calls) == fail_batch:
+                    expected[-1] -= 1
+                return expected
+
+            b.storage._get_batch_zero_copy_impl = get
+            self.assertEqual(b.restore("r", [transfer]), fail_batch is None)
+            self.assertEqual(b.stats["load"], int(fail_batch is None))
+            if fail_batch is None:
+                self.assertEqual([key for batch in calls for key in batch], keys)
+                self.assertGreater(len(calls), 1)
+            else:
+                self.assertEqual(len(calls), fail_batch)
+
     def test_partial_restore_and_all_error_forms_are_misses(self):
         for result in (
             [-600],

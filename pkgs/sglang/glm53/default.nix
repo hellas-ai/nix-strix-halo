@@ -48,6 +48,7 @@ let
       ./patches/0071-glm53-mooncake-single-kda-restore-destination.patch
       ./patches/0072-glm53-mooncake-byte-diagnostics.patch
       ./patches/0073-glm53-mooncake-kda-producer-fence.patch
+      ./patches/0074-glm53-mooncake-bounded-disk-restore.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
