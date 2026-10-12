@@ -29,7 +29,28 @@ arms never started. The cancellation receipt is
 The active performance comparison is direct cold-prefill MoE WMMA OFF/ON/ON/OFF
 on that same minimal package. The [package recipe](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-original-fixed-bn16-moe0016-overlay-v1/default.nix)
 and [four source bindings](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-prefill-four-arm-source-root-v1.json)
-are frozen outside Git. OFF1 is running; the other three arms are unstarted.
+are frozen outside Git. All four arms complete with matching114990 input IDs,
+zero cache hits,113 eager chunks per rank and owned/EX cleanup. Pooled cold input
+rate rises from297.540 to459.842 tokens/s (+54.55%); mean TTFT falls from386.469
+to250.064 seconds (−35.30%). OFF rates range286.833–309.078 and ON459.079–460.607:
+baseline variation is7.76%, so preserve the four measurements and their scope.
+The [comparison source](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-prefill-four-arm-compare-root-v1.py)
+reuses the frozen assessor against all three counter snapshots per arm; its
+[result](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-prefill-four-arm-paired-root-v1.json)
+links the numerical qualification separately and retains raw quality fields.
+The final [selection driver](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-selected-fixed-bn16-moe-on-setup-root-v1.py)
+requires both completed qualifications before selecting the unchanged measured
+ON environment, checking stable four-rank identity and closing owned/EX cleanup.
+It does no additional model scoring and leaves services as-is.
+The selected ON setup now completes with the same measured package/launcher
+and environment on all four ranks, nine child cleanup pairs and closed EX.
+The [final result](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-selected-fixed-bn16-moe-on-v1/result.json)
+and [independent four-run audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-prefill-four-arm-independent-audit-astra-v1.json)
+retain the source and active-configuration evidence. The
+[independent final-selection audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-selected-fixed-bn16-moe-on-independent-final-audit-astra-v1.json)
+also verifies all four actual ON settings,12 imports and complete cleanup.
+Future invocations need a
+new source-bound namespace; completed results remain immutable.
 Reuse the default
 single-request mode (`REAL_OMP=False`, `NATIVE_FIRST_OUTPUT=False`), a common
 semantic nonce, and fresh labels/cache salts. Preserve the fixed original

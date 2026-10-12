@@ -8,7 +8,9 @@ an isolated MoE prefill optimization on original NSR2 with fixed, verified BN16
 attention configurations. Same-package OFF/ON now reproduce the current baseline
 exactly in the long-input first-output and13-passage known-target tests, and
 ordinary continuation distributions also match exactly, including observed
-four-request graph decode. The matched OFF/ON/ON/OFF speed comparison is active.
+four-request graph decode. The matched OFF/ON/ON/OFF speed comparison completes
+with a54.55% pooled cold-prefill gain. The final MoE-ON configuration is active
+on all four hosts, with verified stable identities and owned/EX cleanup.
 Historical saved output is not an accuracy gold. The earlier direct canonical
 MoE OFF1 timing arm was cancelled during
 prefill; no timing result was produced, owned cleanup passed, and all seven load
@@ -32,11 +34,36 @@ It reports speculation disabled (`speculative_algorithm=null`), adaptive
 speculation disabled, and EPLB disabled. This metadata does not qualify model
 numerics or identify every executing kernel.
 
+The newly isolated MoE package measures **459.84 uncached input tokens/s** versus
+**297.54** with MoE off, pooled across two runs each. Mean first-output time falls
+from386.469 to250.064 seconds, a35.30% reduction, for the identical114990-token
+request. All four runs have zero cache hits,113 eager chunks per rank, stable
+within-run identities, unchanged sources and complete owned/EX cleanup.
+
+| Run | MoE flag | Input tokens/s by TTFT | TTFT seconds |
+| --- | --- | ---: | ---: |
+| OFF1 | 0 | 286.833 | 400.896 |
+| ON1 | 1 | 460.607 | 249.649 |
+| ON2 | 1 | 459.079 | 250.480 |
+| OFF2 | 0 | 309.078 | 372.042 |
+
+The baseline rate rises7.76% between controls; ON repeats differ by−.33%.
+Both ON runs exceed both OFF runs. Pooled rates divide total input tokens by
+summed TTFT; this is a measured frozen-request result without a confidence
+interval or universal54.55% claim. The
+[four-run comparison](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-prefill-four-arm-paired-root-v1.json)
+recomputes each report from its three all-rank counter snapshots and joins the
+separate numerical qualification. The
+[independent four-run audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe-prefill-four-arm-independent-audit-astra-v1.json)
+rechecks all48 imports and120 inner plus four outer cleanup pairs. Raw helper quality fields remain
+`UNASSESSED`; global task accuracy, decode speed gains and physical roofline are
+outside this measured scope.
+
 Historical candidate cold prefill reached **491.99 tok/s**; the historical
 reference is **505.67 tok/s**, and plain NSR2 measured **293.47 tok/s**.
 That candidate's native first-output numerical check failed. These rates have
-separate configuration and numerical scopes, detailed below; the newly isolated
-MoE package has no qualified timing result yet.
+separate configuration and numerical scopes, detailed below. They do not
+supersede the controlled minimal-package comparison above.
 
 The fresh original-runtime self-repeat also fails its saved reference. Its
 entire154880-logprob vector equals the old WMMA-OFF vector; the saved original
@@ -180,9 +207,22 @@ accuracy, individual WMMA invocation or speed.
 The [stage receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-fixed-bn16-moe0016-runtime-stage-root-v1.json)
 establishes source/staging only. Four normal cold timing sources are prepared
 in OFF/ON/ON/OFF order with unchanged measurement functions and fixed attention
-configurations; OFF1 is active after the numerical gates passed, and the other
-three arms remain unstarted.
-No optimized candidate has qualified performance yet.
+configurations; all four arms complete after the numerical gates pass. Their
+positive cold-prefill gain is qualified for this frozen request. The final
+selected MoE-ON setup reuses the measured environment and launcher, without
+another redundant model-scoring request or old-runtime restoration.
+Its [completed result](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/runs/codex-prefill-selected-fixed-bn16-moe-on-v1/result.json)
+joins flag1, the same runtime/launcher and normal measured environment,
+stable four-rank configuration, nine owner/cleanup pairs, aggregate zero and
+closed EX. The selected environment retains TP4, context/pool131072, memory .75,
+page64, chunk1024, max requests4, cadence0, eager prefill and full decode
+graphs1/2/4 with speculation disabled. The package and source recipe remain
+pinned by the stage and qualification receipts. The
+[independent final audit](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-selected-fixed-bn16-moe-on-independent-final-audit-astra-v1.json)
+verifies all95 source/evidence pins, final flag1 readbacks,12 loaded attention
+imports and cleanup against the completed qualifications. No new scoring request
+ran during selection; ordinary launcher startup warmups were preserved. Future
+experiments must use fresh namespaces.
 
 The source-declarative [package recipe](../pkgs/sglang/glm53/default.nix) now
 contains the 24 generic patches, GLM0001–0016 and the independent0053 admission
