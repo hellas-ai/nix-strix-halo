@@ -7,21 +7,37 @@ an old-runtime restore nor a restored `42` response or drop-in equality.
 Within-run runtime/rank identities, counter deltas, cancellation and request
 cleanup still determine whether a measurement is valid.
 
-The immediate deliverable is one complete original-runtime three-turn OMP
-coding task with its child and passing independent 11-case oracle. The REAL
+The immediate deliverable is a direct cold-prefill MoE WMMA OFF/ON/ON/OFF
+comparison on the already-built canonical inference package. Reuse the default
+single-request mode (`REAL_OMP=False`, `NATIVE_FIRST_OUTPUT=False`), a common
+semantic nonce, and fresh labels/cache salts. Preserve the fixed original
+request, its 1024 output cap, TP4, context/pool131072, chunk1024 and memory .75.
+Compare TTFT and existing all-rank prefill spans; require identical input-ID
+hashes, zero cache hits and 113 eager chunks per rank. No OMP client session,
+child task or coding oracle executes in this mode. Numerical consistency and
+decode performance remain separate from the measured cold-prefill difference.
+
+Following the user's October 12 scope correction, OMP engineering is parked.
+V12 returned one completed review and successfully edited the target after it,
+then refused a request with131301 input tokens before completing turn one.
+Its independent oracle returned five errors; owned cleanup passed and no
+ephemeral session trees remain. This failed task does not gate the direct
+inference comparison.
+
+The retained REAL
 mode allows up to 4096 output tokens per provider request using the supported
 SDK hook and final-wire SGLang tokenization. The hook fits the cap to the
 remaining pages with64 tokens of headway, with a 1500-second session and
 1560-second request allowance. Child600 and outer4200 remain hard limits;
 ordinary/native requests retain 900 seconds and the prefill chunk remains1024.
 The larger output allowance is distinct from a 4096-token prefill chunk.
-Compare MoE WMMA alone only after the baseline task completes. mHC, static4096,
+The inference comparison changes MoE WMMA alone. mHC, static4096,
 adaptive scheduling, speculation, KDA replays and fabric tuning are on hold.
 The canonical Nix recipe now keeps generic24 + GLM0001–0016 +0053, preserves
 MSAR and defaults MoE WMMA off. Campaign-only patches/checks and observer exports
 are removed. The package and launcher build succeeded; all 29 pinned files
 were verified on each of the four nodes. Model/task qualification remains
-pending. The original-runtime task still uses NSR2/y217.
+pending. Historical original-runtime task attempts used NSR2/y217.
 
 Focused [canonical-package source and binding checks](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-canonical-direct-package-source-root-tools-v1.json)
 pass. MoE OFF/ON will use the same package, launcher and staged files. V3 was

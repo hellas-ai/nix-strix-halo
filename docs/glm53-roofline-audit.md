@@ -1,14 +1,18 @@
 # GLM-5.3 stack status and roofline audit
 
-## Current stack — 2026-10-11
+## Current stack — 2026-10-12
 
 This is a development cluster. Experiments run sequentially, set up what they
 need, clean up owned processes and leave the cluster as-is. The active work is
-one complete original-runtime coding task, then one MoE WMMA-only comparison.
+a direct cold-prefill MoE WMMA OFF/ON/ON/OFF comparison on the already-built
+canonical inference package. The fixed request and existing TTFT/rank metrics
+are reused without executing an OMP agent session. OMP client and task-workflow
+engineering is parked following the user's October 12 scope correction;
+successful coding-task completion is not a gate for this inference experiment.
 The existing runner's old-runtime restore and restored42 requirements have
 been removed. Further mHC, static4096, adaptive, speculation, KDA and fabric
 experiments are on hold. Physical roofline measurement is not a prerequisite
-for a useful measured task improvement.
+for a useful measured inference improvement.
 
 The last saved baseline configuration uses pinned NSR2 SGLang 0.5.20,
 the y217 launcher and official FP8 checkpoint. The
@@ -54,12 +58,13 @@ policy/lifecycle checks passed; healthy cycles make no writes and unrelated
 DSCP entries remain intact. This source change has not been activated and does
 not establish packet marking or a throughput gain.
 
-The prefill guide owns the active task workflow. The other guides retain
+The prefill guide owns the active inference comparison. The other guides retain
 historical results; their investigation lanes are on hold.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Original OMP task, then MoE-only comparison | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Complete three turns, child and11-case oracle; output fits1..4096 with1500/1560s limits |
+| Direct canonical MoE comparison | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Fixed cold input, only MoE flag changed; TTFT and all-rank prefill metrics |
+| OMP task/client engineering — parked | Existing REAL_OMP mode | V12 made an edit after one completed review, then exhausted context; independent oracle returned five errors |
 | KDA cache-boundary difference — on hold | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Historical provider replay and saved numerical losses retained |
 | Forced-reference controls — on hold | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Historical C4 differences retained; native original self-repeat now also differs |
 
