@@ -49,14 +49,12 @@ let
   sitePackages = pythonPackages.python.sitePackages;
 in
 base.overrideAttrs (old: {
-  postPatch = (old.postPatch or "") + ''
+  postInstall = old.postInstall + ''
     # Native radix-page hashing is a CPU JIT. Pin both its headers and runtime
     # libcrypto instead of relying on the service host's compiler search path.
-    substituteInPlace sglang/srt/mem_cache/cpp_utils/native_hash.py \
+    substituteInPlace "$out/${sitePackages}/sglang/srt/mem_cache/cpp_utils/native_hash.py" \
       --replace-fail 'extra_cflags = ["-O3"' 'extra_cflags = ["-I${lib.getDev openssl}/include", "-O3"' \
       --replace-fail 'extra_ldflags=["-lcrypto"]' 'extra_ldflags=["${lib.getLib openssl}/lib/libcrypto.so"]'
-  '';
-  postInstall = old.postInstall + ''
     # Prebuild the opt-in MSCCL++ small-message all-reduce (0005). libibverbs is dlopen'ed by MSCCL++; the path is pinned.
     ${rocmSdk}/bin/therock-hip-clang++ -x hip --offload-arch=gfx1151 \
       -std=c++17 -O2 -fPIC -shared -I${mscclpp-rocm}/include \
