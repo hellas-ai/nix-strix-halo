@@ -1,7 +1,10 @@
 """Real pointer-layout round trips and KDA lifecycle checks, CPU tensors only."""
 import ast
 import ctypes
+import hashlib
+import json
 import logging
+import os
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
@@ -285,7 +288,8 @@ log=logging.getLogger("glm-mooncake-backend-test")
 log.addHandler(logging.NullHandler());log.propagate=False
 device = NS(current_stream=lambda: NS(synchronize=lambda: None))
 backend_ns = dict(
-    torch=torch, logger=log, UnifiedCacheLinker=object, device_module=device
+    torch=torch, logger=log, UnifiedCacheLinker=object, device_module=device,
+    hashlib=hashlib, json=json, os=os,
 )
 definitions(
     SRT / "mem_cache/storage/mooncake_store/mooncake_direct_linker.py",
@@ -326,6 +330,49 @@ def backend(results):
 
 
 class BackendTests(unittest.TestCase):
+    def test_byte_diagnostic_hashes_exact_strided_substorage_spans(self):
+        backing = torch.arange(2 * 8 * 5, dtype=torch.int32).reshape(2, 8, 5)
+        entry = Entry(name='mamba', indices_from_pool='mamba', device_pool=None,
+                      components=[[backing[i, :, 1:4] for i in range(2)]],
+                      layer_mapping={1: 0, 2: 1}, page_size=1, rows_are_pages=True)
+        ids = torch.tensor([3])
+        transfer = Transfer('mamba', ['opaque-key'], host_indices=ids)
+        b = Mooncake.__new__(Mooncake)
+        b.verify_bytes = True
+        b.pools = {'mamba': entry}
+        b.storage = NS(_get_hybrid_page_component_keys=lambda keys, _: (keys, 1),
+                       _tag_keys=lambda keys: keys,
+                       _pack_multi_buffer_meta=lambda keys, ptrs, sizes: ([ptrs], [sizes]))
+        expected = hashlib.sha256(b''.join(gather(entry, ids))).hexdigest()
+        with self.assertLogs(log, level='INFO') as capture:
+            b._diagnostic_transfer_bytes('restore_after', transfer)
+        record = json.loads(capture.records[0].getMessage().split(': ', 1)[1])
+        self.assertEqual(record['sha256'], expected)
+        self.assertEqual(record['bytes'], 24)
+        self.assertEqual(record['segments'], 2)
+        self.assertEqual(record['indices'], 1)
+        self.assertEqual(record['key_sha256'], hashlib.sha256(b'opaque-key').hexdigest())
+        self.assertNotIn('opaque-key', capture.records[0].getMessage())
+        b.verify_bytes = False
+        b._diagnostic_transfer_bytes('unused', None)
+
+    def test_byte_diagnostic_rejects_outside_registered_storage(self):
+        b, _ = backend([])
+        b.verify_bytes = True
+        buffer = torch.zeros(8, dtype=torch.uint8)
+        b.pools['kv'] = NS(get_hybrid_pool_buffer=lambda: [buffer],
+                          get_page_buffer_meta=lambda _: ([buffer.data_ptr() + 7], [2]))
+        with self.assertRaisesRegex(ValueError, 'outside registered storage'):
+            b._diagnostic_transfer_bytes('restore_after', Transfer('kv', ['a'], host_indices=torch.tensor([0])))
+
+    def test_byte_diagnostic_rejects_incomplete_metadata(self):
+        b, _ = backend([])
+        b.verify_bytes = True
+        b.pools['kv'].get_hybrid_pool_buffer = lambda: []
+        b.pools['kv'].get_page_buffer_meta = lambda _: ([100], [])
+        with self.assertRaisesRegex(ValueError, 'object metadata cardinality'):
+            b._diagnostic_transfer_bytes('restore_after', Transfer('kv', ['a'], host_indices=torch.tensor([0])))
+
     def test_duplicate_remote_keys_fail_before_io(self):
         b, calls = backend([[16]])
         b.storage._get_hybrid_page_component_keys = lambda keys, transfer: (["same", "same"], 1)
