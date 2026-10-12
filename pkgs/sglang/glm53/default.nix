@@ -39,6 +39,8 @@ let
       ./patches/0015-glm53-bf16-shadow-prefill.patch
       ./patches/0016-glm53-moe-wmma-prefill.patch
       ./patches/0053-glm53-chunked-owned-row-admission.patch
+      ./patches/0066-glm53-always-think-tool-grammar.patch
+      ./patches/0067-glm53-explicit-reasoning-effort-default.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
