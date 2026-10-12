@@ -4,11 +4,15 @@
 
 This is a development cluster. Experiments run sequentially, set up what they
 need, clean up owned processes and leave the cluster as-is. The active work is
-a direct cold-prefill MoE WMMA OFF/ON/ON/OFF comparison on the already-built
-canonical inference package. The fixed request and existing TTFT/rank metrics
-are reused without executing an OMP agent session. OMP client and task-workflow
-engineering is parked following the user's October 12 scope correction;
-successful coding-task completion is not a gate for this inference experiment.
+the inference correctness investigation: establish why the unchanged baseline
+does not reproduce its saved numerical output before collecting more candidate
+speed comparisons. The direct canonical MoE OFF1 timing arm was cancelled during
+prefill; no timing result was produced, owned cleanup passed, and all seven load
+counters returned to integer zero. The other three arms never started.
+The fixed request and existing metrics remain available for later comparisons.
+OMP client and task-workflow engineering is parked following the user's October
+12 scope correction; successful coding-task completion is not an inference
+measurement prerequisite.
 The existing runner's old-runtime restore and restored42 requirements have
 been removed. Further mHC, static4096, adaptive, speculation, KDA and fabric
 experiments are on hold. Physical roofline measurement is not a prerequisite
@@ -58,12 +62,13 @@ policy/lifecycle checks passed; healthy cycles make no writes and unrelated
 DSCP entries remain intact. This source change has not been activated and does
 not establish packet marking or a throughput gain.
 
-The prefill guide owns the active inference comparison. The other guides retain
+The prefill guide records the current correctness-first sequence. The other guides retain
 historical results; their investigation lanes are on hold.
 
 | Work | Current entrypoint | Outstanding result |
 |---|---|---|
-| Direct canonical MoE comparison | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | Fixed cold input, only MoE flag changed; TTFT and all-rank prefill metrics |
+| Inference correctness investigation | Existing native cold-prefix controls | Explain the baseline's two numerical output classes; establish a sound reference |
+| Direct canonical MoE comparison — deferred | [Prefill arm](../lib/bench/experiments/glm53-prefill-measurement-parent-v1/README.md) | OFF1 cancelled with complete cleanup; remaining three arms unstarted |
 | OMP task/client engineering — parked | Existing REAL_OMP mode | V12 made an edit after one completed review, then exhausted context; independent oracle returned five errors |
 | KDA cache-boundary difference — on hold | [Corrected replay recipe](../lib/bench/experiments/glm53-kda-boundary-replay-v2-recipe/README.md) | Historical provider replay and saved numerical losses retained |
 | Forced-reference controls — on hold | [NSR2 bridge guide](../lib/bench/experiments/glm53-nsr2-forced-reference-v2/README.md) | Historical C4 differences retained; native original self-repeat now also differs |

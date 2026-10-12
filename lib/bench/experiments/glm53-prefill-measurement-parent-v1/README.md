@@ -7,8 +7,18 @@ an old-runtime restore nor a restored `42` response or drop-in equality.
 Within-run runtime/rank identities, counter deltas, cancellation and request
 cleanup still determine whether a measurement is valid.
 
-The immediate deliverable is a direct cold-prefill MoE WMMA OFF/ON/ON/OFF
-comparison on the already-built canonical inference package. Reuse the default
+The immediate deliverable is an inference correctness investigation: explain
+why the unchanged baseline produces two different numerical output classes and
+establish a sound reference before more candidate speed comparisons. A second
+Astra agent at xhigh is reviewing saved provenance and inference code paths.
+The canonical MoE OFF1 timing arm was cancelled during prefill following the
+user's correctness-first direction. No cold timing report was produced; owned
+cleanup and all seven integer-zero load counters passed. The remaining three
+arms never started. The cancellation receipt is
+[retained outside Git](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/direct-canonical-prefill-cancelled-for-correctness-v1.json).
+
+The deferred performance comparison is direct cold-prefill MoE WMMA OFF/ON/ON/OFF
+on the already-built canonical inference package. Reuse the default
 single-request mode (`REAL_OMP=False`, `NATIVE_FIRST_OUTPUT=False`), a common
 semantic nonce, and fresh labels/cache salts. Preserve the fixed original
 request, its 1024 output cap, TP4, context/pool131072, chunk1024 and memory .75.
