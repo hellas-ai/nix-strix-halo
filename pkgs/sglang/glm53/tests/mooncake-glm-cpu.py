@@ -1,0 +1,367 @@
+"""Real pointer-layout round trips and KDA lifecycle checks, CPU tensors only."""
+import ast
+import ctypes
+import logging
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
+from enum import Enum
+from typing import NamedTuple
+from pathlib import Path
+import sys
+from types import SimpleNamespace as NS, MethodType
+import unittest
+
+import torch
+
+ROOT = Path(sys.argv.pop(1))
+SRT = ROOT / 'sglang/srt'
+if not SRT.exists():
+    SRT = next(ROOT.glob('lib/python*/site-packages/sglang/srt'))
+
+
+def definitions(path, names, namespace, class_name=None):
+    tree = ast.parse(path.read_text())
+    body = tree.body if class_name is None else next(
+        x.body for x in tree.body if getattr(x, 'name', '') == class_name)
+    selected = [x for x in body if getattr(x, 'name', '') in names]
+    assert len(selected) == len(names)
+    unit = ast.Module(body=[ast.ImportFrom(module='__future__',
+        names=[ast.alias(name='annotations')], level=0), *selected], type_ignores=[])
+    exec(compile(ast.fix_missing_locations(unit), str(path), 'exec'), namespace)
+
+
+PoolName = NS(KV='kv', INDEXER='indexer', MAMBA='mamba')
+Policy = NS(ALL_PAGES='all', TRAILING_PAGES='trailing')
+Phase = Enum('Phase', 'ABORT PREPARE COMMIT')
+LinkPhase = Enum('LinkPhase', 'LOOKUP LOAD OFFLOAD')
+
+@dataclass
+class Transfer:
+    name: str
+    keys: object = None
+    device_indices: object = None
+    host_indices: object = None
+    hit_policy: object = None
+    indices_from_pool: object = None
+
+ns = dict(torch=torch, replace=replace, PoolName=PoolName, PoolHitPolicy=Policy,
+          PoolTransfer=Transfer, ExternalLinkerLoadPhase=Phase,
+          LinkerTransferPhase=LinkPhase, EvictParams=lambda **kw: NS(**kw))
+definitions(SRT/'mem_cache/hybrid_cache/linker_pool_assembler.py',
+            {'DevicePoolEntry', 'DevicePoolGroup', 'PackedDSADevicePoolEntry'}, ns)
+Entry, Packed, Group = (ns[x] for x in ('DevicePoolEntry', 'PackedDSADevicePoolEntry', 'DevicePoolGroup'))
+definitions(SRT/'mem_cache/unified_cache/components/mamba.py',
+            {'build_external_linker_transfer', 'update_external_linker_load'}, ns,
+            'MambaComponent')
+
+
+def physical_indices(pages):
+    return (torch.tensor(pages)[:, None]*64+torch.arange(64)).flatten()
+
+
+def gather(entry, indices):
+    ptrs, sizes = entry.get_page_buffer_meta(indices)
+    return [ctypes.string_at(p, n) for p, n in zip(ptrs, sizes)]
+
+
+def scatter(entry, indices, objects):
+    ptrs, sizes = entry.get_page_buffer_meta(indices)
+    assert list(map(len, objects)) == sizes
+    for p, n, value in zip(ptrs, sizes, objects):
+        ctypes.memmove(p, value, n)
+
+
+class LayoutTests(unittest.TestCase):
+    def pool(self, *, indexer=False, logical=256, capacity=40):
+        buffers = [torch.arange(capacity*(64 if not indexer else 1)*12,
+                               dtype=torch.int32).reshape(-1, 12) + i*100000
+                   for i in range(2)]
+        return Packed(name='indexer' if indexer else 'kv', indices_from_pool='kv',
+                      device_pool=None, components=[buffers], layer_mapping={0:0, 4:1},
+                      logical_page_size=logical, physical_page_size=64,
+                      index_kpool=4, indexer=indexer)
+
+    def test_noncontiguous_pages_round_trip_both_logical_grids(self):
+        for logical in (256, 1024):
+            n=logical//64
+            src=physical_indices(list(range(1,n+1))[::-1])
+            dst=physical_indices(list(range(n+2,2*n+2)))
+            for indexer in (False, True):
+                with self.subTest(logical=logical, indexer=indexer):
+                    source=self.pool(indexer=indexer, logical=logical)
+                    target=self.pool(indexer=indexer, logical=logical)
+                    for b in target.kv_buffer: b.fill_(-1)
+                    blobs=gather(source, src)
+                    scatter(target, dst, blobs)
+                    self.assertEqual(gather(target,dst), blobs)
+                    self.assertEqual(len(blobs), 2*(n//4 if indexer else n))
+                    selected = dst.reshape(-1,64)[::4,0]//64 if indexer else dst
+                    for original, restored in zip(source.kv_buffer,target.kv_buffer):
+                        mask=torch.ones(restored.shape[0],dtype=torch.bool)
+                        mask[selected]=False
+                        self.assertTrue(torch.all(restored[mask] == -1))
+
+    def test_index_anchors_follow_first_physical_page_in_each_group(self):
+        entry=self.pool(indexer=True, logical=1024)
+        ids=physical_indices([7,2,8,1, 13,5,6,3, 21,9,10,11, 30,15,16,17])
+        ptrs,sizes=entry.get_page_buffer_meta(ids)
+        for layer in range(2):
+            self.assertEqual(ptrs[layer*4:layer*4+4],
+                [entry.kv_buffer[layer][i].data_ptr() for i in (7,13,21,30)])
+        self.assertEqual(len(sizes),8)
+
+    def test_mamba_temporal_and_all_conv_fields_round_trip(self):
+        tensors=[torch.arange(2*8*width,dtype=dtype).reshape(2,8,width)
+                 for width,dtype in ((13,torch.float32),(5,torch.bfloat16),(7,torch.bfloat16))]
+        def entry(buffers):
+            return Entry(name='mamba',indices_from_pool='mamba',device_pool=None,
+                         components=[[b[i] for i in range(2)] for b in buffers],
+                         layer_mapping={1:0,2:1},page_size=1,rows_are_pages=True,packed=False)
+        dest=[torch.zeros_like(x) for x in tensors]
+        blobs=gather(entry(tensors),torch.tensor([3]))
+        scatter(entry(dest),torch.tensor([6]),blobs)
+        for a,b in zip(tensors,dest):
+            self.assertTrue(torch.equal(a[:,3],b[:,6]))
+            self.assertTrue(torch.all(b[:,0]==0))
+        self.assertEqual(len(blobs),6)
+
+    def test_invalid_partial_or_misaligned_pages_fail_closed(self):
+        entry=self.pool()
+        for ids in (torch.arange(255),torch.arange(1,257),torch.arange(4096,4352)):
+            with self.assertRaises(ValueError): entry.get_page_buffer_meta(ids)
+        with self.assertRaises(ValueError): self.pool(logical=64)
+        with self.assertRaises(RuntimeError): entry.prepare_locations(torch.arange(256))
+
+    def test_expansion_requires_kda_for_lookup_and_preserves_rank_sharding(self):
+        kv=self.pool(); ix=self.pool(indexer=True)
+        state=Entry(name='mamba',indices_from_pool='mamba',device_pool=None,
+                    components=[[torch.zeros(8,3)]],layer_mapping={1:0},
+                    page_size=1,rows_are_pages=True)
+        group=Group([kv,ix,state],2,256,rank_replicated=False)
+        full=Transfer('kv',keys=['a'],device_indices=physical_indices([1,3,2,4]))
+        self.assertEqual(group.resolve_transfers([full]),[])
+        transfers=group.resolve_transfers([full,Transfer('mamba',keys=['a'],device_indices=torch.tensor([2]))])
+        self.assertEqual([t.name for t in transfers],['kv','indexer','mamba'])
+        self.assertFalse(group.rank_replicated)
+
+
+class StateTests(unittest.TestCase):
+    def component(self, holds=False, fail=False):
+        frees=[]
+        allocator=NS(alloc=lambda n: None if fail else torch.tensor([3,4]),
+                     free=lambda x:frees.extend(x.tolist()))
+        tree=NS(get_component_device_value=lambda *args:torch.tensor([3]))
+        comp=NS(cache=NS(req_to_token_pool=NS(mamba_allocator=allocator),
+                        evict_for_alloc=lambda x:None), tree_core=tree,component_type='mamba')
+        req=NS(kv=NS(holds_mamba=holds,mamba_pool_idx=7 if holds else None,
+                     mamba_cow_src_index=None,mamba_needs_clear=True))
+        return comp,req,frees
+
+    def test_allocation_and_abort_preserve_request(self):
+        comp,req,frees=self.component()
+        x=ns['build_external_linker_transfer'](comp,LinkPhase.LOAD,None,['a','b'])
+        self.assertEqual(x.keys,['b','b'])
+        self.assertEqual(x.device_indices.tolist(),[3,4])
+        ns['update_external_linker_load'](comp,Phase.ABORT,req,None,x,512)
+        self.assertEqual(frees,[3,4]);self.assertIsNone(req.kv.mamba_pool_idx)
+
+    def test_commit_private_state_or_canonical_cow(self):
+        for holds in (False,True):
+            comp,req,frees=self.component(holds)
+            x=ns['build_external_linker_transfer'](comp,LinkPhase.LOAD,None,['a'])
+            ns['update_external_linker_load'](comp,Phase.COMMIT,req,None,x,256,
+                                             insert_result=NS(last_device_node=8))
+            self.assertEqual(req.kv.mamba_pool_idx,7 if holds else 4)
+            self.assertEqual(frees,[4] if holds else [])
+            self.assertFalse(req.kv.mamba_needs_clear)
+            if holds:self.assertEqual(req.kv.mamba_cow_src_index.tolist(),[3])
+
+    def test_failed_allocation_returns_miss(self):
+        comp,req,frees=self.component(fail=True)
+        self.assertIsNone(ns['build_external_linker_transfer'](comp,LinkPhase.LOAD,None,['a']))
+        self.assertEqual(frees,[])
+
+
+# Exercise the actual wrapper with KDA allocations, including every-rank failure
+# agreement and an already-present canonical checkpoint. No GPU/model import.
+Comp = Enum('Comp', 'FULL MAMBA')
+wns = dict(ns, NamedTuple=NamedTuple, ComponentType=Comp,
+           logger=logging.getLogger('glm-mooncake-test'),
+           InsertParams=lambda **kw:NS(**kw))
+definitions(SRT/'mem_cache/unified_cache/unified_cache_linker.py',
+            {'ExternalCacheHitMarker','UnifiedCacheLinkerWrapper'},wns)
+Wrapper=wns['UnifiedCacheLinkerWrapper']
+Marker=wns['ExternalCacheHitMarker']
+definitions(SRT/'mem_cache/unified_cache/components/full.py',
+            {'update_external_linker_load'},wns,'FullComponent')
+
+
+class Votes:
+    def __init__(self):
+        self.barrier=threading.Barrier(4,timeout=10); self.values=[None]*4
+    def rank(self,rank):
+        def reduce(state,op):
+            self.values[rank]=state.item(); self.barrier.wait()
+            state.fill_(min(self.values)); self.barrier.wait()
+        return reduce
+
+
+def wrapper_fixture(*, success=True, duplicate=False, holds=False, vote=None, allocation=True):
+    events=[]; live=set(); freed=[]
+    def alloc(n):
+        if not allocation:return None
+        ids=torch.tensor([3,4]);live.update(ids.tolist());return ids
+    def free(ids):
+        for i in ids.tolist():
+            assert i in live, 'KDA double free'
+            live.remove(i);freed.append(i)
+    allocator=NS(alloc=alloc,free=free)
+    tree=NS(empty_match_result=NS(device_indices=torch.empty(0,dtype=torch.int64)),
+            get_component_device_value=lambda *args:torch.tensor([9 if duplicate else 3]),
+            collect_full_device_indices=lambda *args:torch.arange(64,320),
+            mark_external_cache_stored_path=lambda *args:events.append('stored'))
+    cache=NS(page_size=256,tree_core=tree,req_to_token_pool=NS(mamba_allocator=allocator),
+             _all_reduce_attn_groups=vote or (lambda *args:None),evict_for_alloc=lambda x:None)
+    def insert(params):
+        events.append('publish')
+        assert params.mamba_value.tolist()==[3]
+        return NS(last_device_node=8,mamba_exist=duplicate,adopted_ranges={Comp.FULL:[(0,256)]})
+    cache.insert=insert
+    full_alloc=NS(free=lambda ids:events.append('free_full'))
+    full=NS(component_type=Comp.FULL,_full_allocator=lambda:full_alloc,
+            build_external_linker_transfer=lambda *args:Transfer('kv',['a'],torch.arange(64,320)))
+    full.update_external_linker_load=MethodType(wns['update_external_linker_load'],full)
+    mamba=NS(cache=cache,tree_core=tree,component_type=Comp.MAMBA)
+    for method in ('build_external_linker_transfer','update_external_linker_load'):
+        setattr(mamba,method,MethodType(ns[method],mamba))
+    def restore(rid,transfers):
+        events.append('restored');return success
+    backend=NS(restores_before_publish=True,restore=restore)
+    wrapper=Wrapper.__new__(Wrapper)
+    wrapper.cache=cache;wrapper.cache_linker=backend
+    wrapper._components=(full,mamba);wrapper._skip_swa=False
+    wrapper.hit_markers={'r':Marker(list(range(256)),['a'],0)}
+    wrapper.failed_loads=set();wrapper.pending_loads={};wrapper.pending_offloads=[]
+    req=NS(rid='r',last_node=0,prefix_indices=torch.empty(0,dtype=torch.int64),priority=0,
+           host_hit_length=256,swa_host_hit_length=0,mamba_host_hit_length=1,
+           kv=NS(holds_mamba=holds,mamba_pool_idx=7 if holds else None,
+                 mamba_cow_src_index=None,mamba_needs_clear=True,swa_evicted_seqlen=0))
+    return NS(wrapper=wrapper,req=req,events=events,live=live,freed=freed)
+
+
+class PublicationTests(unittest.TestCase):
+    def test_checkpoint_duplicate_and_existing_request_ownership(self):
+        for duplicate in (False,True):
+            for holds in (False,True):
+                f=wrapper_fixture(duplicate=duplicate,holds=holds)
+                result=f.wrapper.load_back(f.req)
+                self.assertEqual(result[0].numel(),256)
+                self.assertLess(f.events.index('restored'),f.events.index('publish'))
+                self.assertEqual(f.freed,([3] if duplicate else [])+([4] if holds else []))
+                self.assertEqual(f.req.kv.mamba_pool_idx,7 if holds else 4)
+                self.assertEqual(f.req.kv.mamba_cow_src_index.tolist(),[9 if duplicate else 3])
+                self.assertFalse(f.wrapper.pending_loads)
+
+    def test_failure_on_one_rank_rolls_back_all_checkpoints_before_publication(self):
+        for failure in ('storage','allocation'):
+            votes=Votes()
+            ranks=[wrapper_fixture(success=not(failure=='storage' and rank==2),
+                                   allocation=not(failure=='allocation' and rank==2),
+                                   vote=votes.rank(rank)) for rank in range(4)]
+            with ThreadPoolExecutor(max_workers=4) as workers:
+                results=list(workers.map(lambda f:f.wrapper.load_back(f.req),ranks))
+            for f,result in zip(ranks,results):
+                self.assertEqual(result[0].numel(),0)
+                self.assertFalse(f.live)
+                self.assertNotIn('publish',f.events)
+                self.assertIsNone(f.req.kv.mamba_pool_idx)
+                self.assertEqual(f.req.host_hit_length,0)
+                self.assertIn('r',f.wrapper.failed_loads)
+                if failure=='allocation':self.assertNotIn('restored',f.events)
+
+
+log=logging.getLogger("glm-mooncake-backend-test")
+log.addHandler(logging.NullHandler());log.propagate=False
+device = NS(current_stream=lambda: NS(synchronize=lambda: None))
+backend_ns = dict(
+    torch=torch, logger=log, UnifiedCacheLinker=object, device_module=device
+)
+definitions(
+    SRT / "mem_cache/storage/mooncake_store/mooncake_direct_linker.py",
+    {"MooncakeDirectLinker"},
+    backend_ns,
+)
+Mooncake = backend_ns["MooncakeDirectLinker"]
+
+
+def backend(results):
+    instance = Mooncake.__new__(Mooncake)
+    instance.stats = {"load": 0}
+    transfers = [
+        NS(name=name, keys=[name], host_indices=torch.arange(2))
+        for name in ("kv", "indexer", "mamba")
+    ]
+    instance.pool_group = NS(resolve_transfers=lambda _: transfers)
+    instance.pools = {
+        name: NS(get_page_buffer_meta=lambda _: ([100, 200], [8, 8]))
+        for name in ("kv", "indexer", "mamba")
+    }
+    calls = []
+
+    def get(keys, pointers, sizes):
+        calls.append(keys[0])
+        result = results[len(calls) - 1]
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+    instance.storage = NS(
+        _get_hybrid_page_component_keys=lambda keys, transfer: (keys, 1),
+        _tag_keys=lambda keys: keys,
+        _pack_multi_buffer_meta=lambda keys, pointers, sizes: ([pointers], [sizes]),
+        _get_batch_zero_copy_impl=get,
+    )
+    return instance, calls
+
+
+class BackendTests(unittest.TestCase):
+    def test_exact_byte_counts_all_pools(self):
+        b, calls = backend([[16], [16], [16]])
+        self.assertTrue(b.restore("r", []))
+        self.assertEqual(calls, ["kv", "indexer", "mamba"])
+        self.assertEqual(b.stats["load"], 1)
+
+    def test_partial_restore_and_all_error_forms_are_misses(self):
+        for result in (
+            [-600],
+            [8],
+            [32],
+            [],
+            None,
+            -600,
+            RuntimeError("transport failed"),
+        ):
+            with self.subTest(result=result):
+                b, calls = backend([[16], [16], result])
+                self.assertFalse(b.restore("r", []))
+                self.assertEqual(calls, ["kv", "indexer", "mamba"])
+                self.assertEqual(b.stats["load"], 0)
+
+    def test_device_error_is_not_swallowed_as_storage_miss(self):
+        original = device.current_stream
+
+        def sync_error():
+            raise RuntimeError("device failure")
+
+        device.current_stream = lambda: NS(synchronize=sync_error)
+        try:
+            b, calls = backend([[16], [16], [16]])
+            with self.assertRaisesRegex(RuntimeError, "device failure"):
+                b.restore("r", [])
+            self.assertEqual(calls, [])
+        finally:
+            device.current_stream = original
+
+
+if __name__ == '__main__': unittest.main()

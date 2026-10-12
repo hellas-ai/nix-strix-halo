@@ -6,6 +6,7 @@
   mscclpp-rocm,
   numactl,
   rdma-core,
+  openssl,
 }:
 
 # GLM-5.3-Flash compatibility patches and the opt-in MoE prefill implementation.
@@ -42,11 +43,19 @@ let
       ./patches/0066-glm53-always-think-tool-grammar.patch
       ./patches/0067-glm53-explicit-reasoning-effort-default.patch
       ./patches/0068-glm53-qualified-fixed-attention-configs.patch
+      ./patches/0069-glm53-mooncake-complete-hybrid-state.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
 in
 base.overrideAttrs (old: {
+  postPatch = (old.postPatch or "") + ''
+    # Native radix-page hashing is a CPU JIT. Pin both its headers and runtime
+    # libcrypto instead of relying on the service host's compiler search path.
+    substituteInPlace sglang/srt/mem_cache/cpp_utils/native_hash.py \
+      --replace-fail 'extra_cflags = ["-O3"' 'extra_cflags = ["-I${lib.getDev openssl}/include", "-O3"' \
+      --replace-fail 'extra_ldflags=["-lcrypto"]' 'extra_ldflags=["${lib.getLib openssl}/lib/libcrypto.so"]'
+  '';
   postInstall = old.postInstall + ''
     # Prebuild the opt-in MSCCL++ small-message all-reduce (0005). libibverbs is dlopen'ed by MSCCL++; the path is pinned.
     ${rocmSdk}/bin/therock-hip-clang++ -x hip --offload-arch=gfx1151 \
@@ -58,6 +67,8 @@ base.overrideAttrs (old: {
       -Wl,-rpath,${mscclpp-rocm}/lib -Wl,-rpath,${rocmSdk}/lib -Wl,-rpath,${numactl}/lib -Wl,-rpath,${rdma-core}/lib
   '';
   postFixup = (old.postFixup or "") + ''
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${./tests/mooncake-glm-cpu.py} "$out"
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${../../../lib/bench/test-glm53-always-think-tool-grammar.py} \
       "$out/${sitePackages}/sglang/srt/entrypoints/openai/serving_chat.py"
