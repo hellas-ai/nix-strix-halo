@@ -64,12 +64,27 @@ untouched-state or accuracy proof. The
 [independent repeat receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-same-generation-vector-join-astra-v1.json)
 preserves those limits.
 
-A second fresh original generation is now running the identical native request
+A second fresh original generation completed the identical native request
 with the same logging. Early all-rank capture retained all three uncached kernel
 choices. DSA selected BLOCK_N16/warps4/stages1 everywhere; the rank0 KDA gate
 changed from BS16/warps8 to BS32/warps4, and output-kernel stages also varied.
-The distribution result is pending. Kernel autotuning remains a source-backed
-hypothesis, not an established cause or qualified repair. The extra decode-graph
+All154880 logprobs again matched class B exactly, with all-rank113-chunk scope
+and owned/EX cleanup. Pinned cached-IR analysis also finds identical64-row FP32
+gate scan association for the two observed gate configurations. This narrows
+that specific hypothesis; historical class A's selected tiles are unknown.
+
+The actual original sparse-attention GPU component control now passes all seven
+CPU FP64-reference cases at both fixed BLOCK_N16 and32 (14 direct JIT launches).
+Masked rows remain zero, live2051-column tails and head-major strides pass, and
+maximum relative L2 is .00190695 against the existing .006 limit. Six cases,
+including the analytic witness, differ by .001953125 between tile outputs.
+The [GPU receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-dsa-block-n-gpu-reference-root-v1.json)
+and [cleanup receipt](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-dsa-block-n-gpu-reference-cleanup-v1.json)
+establish tested component approximation and process absence, not native-model
+causation or functional accuracy. The next native diagnostic will compare two
+immutable attention-tile choices with the other active prefill configurations
+held fixed; it remains unbuilt. Kernel autotuning is not yet an established
+cause or qualified repair. The extra decode-graph
 pass observed in each native window is explained by overlap lookahead: the
 already-finished request's result is discarded after limit processing. The
 [source trace](/mnt/Home/src/nixos-config/artifacts/glm53-campaign/codex/nsr2-cache-depth-bridge-root/nsr2-native-first-output-overlap-source-trace-astra-v1.json)
