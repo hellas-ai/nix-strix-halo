@@ -70,7 +70,9 @@ before graph capture. Production restoration, boot/source/configuration
 and owned-cleanup checks remain required. No existing component result or
 adaptive control is a model-quality PASS for this layout.
 
-CPU entrypoint (the wrapper takes a script path, not Python `-B`):
+Historical CPU entrypoint at commit `27c5578f` (the wrapper takes a script path,
+not Python `-B`). The failed layout patch and its test were subsequently removed
+from the production-defaults integration branch:
 
 ```sh
 ROCP_TOOL_LIBRARIES='' \

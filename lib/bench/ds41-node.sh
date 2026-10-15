@@ -2,21 +2,6 @@
 # Run one candidate DeepSeek V4.1 Flash TP4 rank on an already configured Strix.
 set -euo pipefail
 
-# Keep the new runtime opt-in until its packaged model comparison is complete.
-# The package supplies immutable matching HIP/HSA libraries and a bootstrap.
-DS41_PM4=${DS41_PM4:-0}
-case "$DS41_PM4" in
-  0) ;;
-  1)
-    [[ -n "${DS41_PM4_ENV:-}" && -r "$DS41_PM4_ENV" ]] || {
-      echo 'DS41_PM4=1 requires the packaged PM4 environment' >&2; exit 2;
-    }
-    # shellcheck source=/dev/null
-    source "$DS41_PM4_ENV"
-    ;;
-  *) echo 'DS41_PM4 must be 0 or 1' >&2; exit 2 ;;
-esac
-
 : "${DS41_NODE_RANK:?set node rank: strix-3=0, strix-4=1, strix-2=2, strix-1=3}"
 : "${DS41_BINARY:?set the built sglang executable, e.g. /nix/store/.../bin/sglang}"
 DS41_HEAD_ADDR=${DS41_HEAD_ADDR:-192.168.25.103:51041}

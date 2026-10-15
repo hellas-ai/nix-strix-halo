@@ -16,8 +16,8 @@
 }:
 
 # One GLM-5.3-Flash TP4 rank. GLM_* and SGLANG_* environment overrides remain
-# available; MoE WMMA is explicitly default-off. Numerical qualification belongs
-# to each measured closure, not the launcher defaults. GLM_PM4=0 disables PM4.
+# available. Defaults match the deployed, numerically qualified fixed-BN16 MoE
+# profile (docs/glm53-roofline-audit.md). GLM_PM4=0 disables PM4.
 #
 #   glm53-serve RANK [extra SGLang arguments]
 let
@@ -33,7 +33,13 @@ writeShellApplication {
   name = "glm53-serve";
   # The launcher and SGLang's ROCm capacity query must work with a minimal
   # systemd PATH, without relying on the host's interactive environment.
-  runtimeInputs = [ bash coreutils gawk gnugrep hostname ];
+  runtimeInputs = [
+    bash
+    coreutils
+    gawk
+    gnugrep
+    hostname
+  ];
   derivationArgs.wheelsCheck = wheelsCheck;
   text = ''
     rank=''${1:?usage: glm53-serve RANK [extra SGLang arguments]}
@@ -53,7 +59,10 @@ writeShellApplication {
     export SGLANG_DSV41_MSAR_PROXY_CPU=''${SGLANG_DSV41_MSAR_PROXY_CPU:-auto}
     export SGLANG_GLM53_WMMA_GEMV=''${SGLANG_GLM53_WMMA_GEMV:-1}
     export SGLANG_GLM53_MOE_GEMV_MAX_ROWS=''${SGLANG_GLM53_MOE_GEMV_MAX_ROWS:-16}
-    export SGLANG_GLM53_MOE_WMMA=''${SGLANG_GLM53_MOE_WMMA:-0}
+    export SGLANG_GLM53_MOE_WMMA=''${SGLANG_GLM53_MOE_WMMA:-1}
+    export SGLANG_GLM53_MOE_WMMA_BLOCK_M=''${SGLANG_GLM53_MOE_WMMA_BLOCK_M:-auto}
+    export SGLANG_GLM53_MOE_WMMA_GROUP_M=''${SGLANG_GLM53_MOE_WMMA_GROUP_M:-8}
+    export SGLANG_GLM53_MOE_WMMA_STAGES=''${SGLANG_GLM53_MOE_WMMA_STAGES:-1}
     export SGLANG_GLM53_KDA_NOSYNC=''${SGLANG_GLM53_KDA_NOSYNC:-1}
     export SGLANG_GLM53_ROUTER_GEMV=''${SGLANG_GLM53_ROUTER_GEMV:-1}
     # Prefill chunks of 16+ rows run the dense FP8 projections as BF16 GEMMs (0015, ~1.4 GB per rank).
@@ -67,7 +76,7 @@ writeShellApplication {
       export DEBUG_HIP_GRAPH_PM4=1 DEBUG_HIP_GRAPH_PM4_UNQUALIFIED=0 DEBUG_HIP_GRAPH_PM4_SPLIT=1
     fi
     exec bash ${../../../lib/bench/glm53-node.sh} "$rank" \
-      --max-mamba-cache-size 128 --cuda-graph-max-bs-decode 4 "$@"
+      --max-mamba-cache-size 32 --prefill-decode-interval 0 --cuda-graph-bs-decode 1 2 4 "$@"
   '';
   meta.description = "GLM-5.3-Flash TP4 rank on Strix Halo";
 }

@@ -78,30 +78,6 @@ grep -Fq 'ds41-model-check.py' "$preflight_log" || fail "preflight did not run t
 grep -Fq "$model" "$preflight_log" || fail "preflight did not receive the model path"
 [[ ! -e "$served_log" ]] || fail "serving started after a failed model preflight"
 
-# Reject a missing PM4 closure before even the CPU model preflight. Opting out
-# must still work with no PM4 environment available.
-for setting in DS41_PM4=1 DS41_PM4=invalid; do
-  : > "$preflight_log"
-  rc=0
-  run_launcher "$setting" >"$harness/pm4.log" 2>&1 || rc=$?
-  [[ $rc == 2 && ! -s "$preflight_log" ]] || fail "invalid PM4 setup reached preflight"
-done
-cat > "$harness/pm4-env.sh" <<'EOF'
-export DEBUG_HIP_GRAPH_PM4=1
-export DEBUG_HIP_GRAPH_PM4_SPLIT=1
-export PYTHONPATH=pm4:${PYTHONPATH:-}
-EOF
-cat > "$runtime_bin/sglang-python" <<EOF
-#!$bash_bin
-printf '%s\n' "\${DEBUG_HIP_GRAPH_PM4:-unset}" "\${DEBUG_HIP_GRAPH_PM4_SPLIT:-unset}" "\${PYTHONPATH:-unset}" > "$harness/pm4-preflight.log"
-exit 1
-EOF
-run_launcher DS41_PM4=1 DS41_PM4_ENV="$harness/pm4-env.sh" PYTHONPATH=existing >/dev/null 2>&1 && fail "failed preflight served"
-[[ $(cat "$harness/pm4-preflight.log") == $'1\n1\npm4:existing' ]] || fail "PM4 environment was not inherited by runtime preflight"
-run_launcher DS41_PM4=0 DS41_PM4_ENV="$harness/pm4-env.sh" PYTHONPATH=existing >/dev/null 2>&1 && fail "failed preflight served"
-[[ $(cat "$harness/pm4-preflight.log") == $'unset\nunset\nexisting' ]] || fail "PM4 opt-out modified the runtime environment"
-write_preflight 1
-
 # Valid draft profiles reach the pinned runtime preflight with their gamma.
 # Invalid profiles fail before metadata reads, caches or host/GPU operations.
 for gamma in 1 3; do

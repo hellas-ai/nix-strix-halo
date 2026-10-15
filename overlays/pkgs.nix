@@ -366,13 +366,7 @@ let
         inherit (final) sglang-rocm mscclpp-rocm;
       };
       ds41-node = prev.callPackage ../pkgs/ds41-node {
-        inherit (final)
-          sglang-v41-rocm
-          rocm-pm4-bootstrap
-          rocm-pm4-clr-split
-          rocm-pm4-rocr-split
-          therock-python-wheels
-          ;
+        inherit (final) sglang-v41-rocm;
       };
       mscclpp-rocm = prev.callPackage ../pkgs/mscclpp {
         rocmSdk = final."therock-rocm-${suffix}";
