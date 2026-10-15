@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""CPU execution of the 0065 methods from the actual ixij sources; no GPU."""
+"""CPU checks of KDA weight placement and checkpoint loading; no GPU.
+
+The default preserves the historical ixij patch check. Package builds set
+GLM53_KDA_INSTALLED_SOURCE to test the methods they actually install.
+"""
 import ast
 import copy
 import hashlib
@@ -17,6 +21,9 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = Path('/nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20')
 SITE = RUNTIME / 'lib/python3.13/site-packages'
+INSTALLED_SOURCE = os.environ.get('GLM53_KDA_INSTALLED_SOURCE')
+if INSTALLED_SOURCE:
+    SITE = Path(INSTALLED_SOURCE).parent
 PATCH = ROOT / 'pkgs/sglang/glm53/patches/0065-glm53-target-kda-column-weight.patch'
 FLAG = 'SGLANG_GLM53_KDA_COLUMN_WEIGHT'
 PINS = {
@@ -40,6 +47,9 @@ def execute(node, namespace):
 
 
 def patched_sources():
+    if INSTALLED_SOURCE:
+        return {name: (SITE / name).read_text() for name in
+                ('sglang/srt/models/glm5_next.py', 'sglang/srt/layers/quantization/unquant.py')}
     for name, expected in PINS.items():
         assert hashlib.sha256((SITE / name).read_bytes()).hexdigest() == expected
     with tempfile.TemporaryDirectory(prefix='glm53-kda-column-cpu-') as temporary:
@@ -91,6 +101,7 @@ class KDAColumnCPU(unittest.TestCase):
 
     def process(self, layer, hip=True, aiter=False, flag='1', cutedsl=False):
         ns = dict(torch=self.torch, _is_hip=hip, _is_cpu=False,
+                  logger=SimpleNamespace(info=lambda *args: None),
                   _is_cpu_amx_available=False, _use_aiter=aiter,
                   get_bf16_gemm_backend=lambda: SimpleNamespace(is_cutedsl=lambda: cutedsl),
                   get_bool_env_var=lambda name: os.environ.get(name) == '1')
@@ -123,6 +134,7 @@ class KDAColumnCPU(unittest.TestCase):
             self.assertFalse(hasattr(self.mark(**arguments), '_glm53_kda_target_column_layout'))
         self.assertIsNone(self.mark(linear=False))
 
+    @unittest.skipIf(INSTALLED_SOURCE, 'historical before/after source comparison; installed behavior checked below')
     def test_source_only_delta_and_draft_constructor(self):
         old = method((SITE / 'sglang/srt/models/glm5_next.py').read_text(),
                      'Glm5NextDecoderLayer', '__init__')
@@ -225,6 +237,7 @@ class KDAColumnCPU(unittest.TestCase):
             self.process(layer)
             self.assertEqual((weight.data_ptr(), weight.stride()), (pointer, stride))
 
+    @unittest.skipIf(INSTALLED_SOURCE, 'historical model snapshot is not a package build input')
     def test_source_configuration_count(self):
         path = Path('/models/GLM-5.3-Flash-FP8/config.json')
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),

@@ -18,7 +18,7 @@
                  config=config,
 --- a/sglang/srt/layers/quantization/unquant.py
 +++ b/sglang/srt/layers/quantization/unquant.py
-@@ -456,6 +456,24 @@
+@@ -456,6 +456,29 @@
      def process_weights_after_loading(self, layer: torch.nn.Module) -> None:
          if _is_cpu and _is_cpu_amx_available:
              _amx_process_weight_after_loading(layer, ["weight"])
@@ -40,6 +40,11 @@
 +                # No shadow weight is retained; an already-repacked reload
 +                # keeps its storage and graph pointer on subsequent calls.
 +                weight.data = weight.data.t().contiguous().t()
++                logger.info(
++                    "GLM53_KDA_COLUMN_WEIGHT shape=%s stride=%s bytes=%d",
++                    tuple(weight.shape), weight.stride(),
++                    weight.numel() * weight.element_size(),
++                )
  
      def apply(
          self,

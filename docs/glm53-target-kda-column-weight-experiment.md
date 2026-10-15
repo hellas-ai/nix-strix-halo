@@ -1,7 +1,8 @@
 `0065-glm53-target-kda-column-weight.patch` adds the experimental flag
-`SGLANG_GLM53_KDA_COLUMN_WEIGHT=1`. It is off by default. The patch has not
-been built, deployed or run in a model. It is based on installed ixij source;
-the current worktree's older Nix patch list is intentionally not modified.
+`SGLANG_GLM53_KDA_COLUMN_WEIGHT=1`. It is off by default. On 2026-10-15 it was
+added to the current GLM package for the next model trial. The package builds
+and runs the functional CPU checks against its installed source. Historical
+component results below remain separate from current model qualification.
 
 The ownership marker is assigned inside `Glm5NextDecoderLayer.__init__` only
 for `glm5_next_text`, a KDA layer, `is_nextn=False`, and an existing fused
@@ -12,6 +13,8 @@ excluded. The installed GLM NextN class inherits the separate Deepseek
 NextN model, whose decoder is constructed with `is_nextn=True`; both that
 actual constructor path and the explicit marker exclusion are CPU checked.
 EAGLE/NextN draft weights are not repacked by this flag.
+Each successful repack logs its actual shape, stride and byte count before
+graph capture, allowing the trial to verify all 34 target projections per rank.
 
 `UnquantizedLinearMethod.process_weights_after_loading` repacks a marked
 module only on HIP, with AITER off, cuTeDSL not selected, BF16 weight shape
@@ -74,3 +77,25 @@ ROCP_TOOL_LIBRARIES='' \
   /nix/store/ixij0z28hx9j656rk2vw6l71aj4hi94d-sglang-rocm-gfx1151-0.5.20/bin/sglang-python \
   lib/bench/test-glm53-kda-column-weight.py -v
 ```
+
+For a newly built package, set `GLM53_KDA_INSTALLED_SOURCE` to its installed
+`lib/python3.13/site-packages/sglang` directory. This runs the five functional
+checks on actual packaged methods; two historical checks requiring the old
+source/checkpoint snapshot are skipped in that mode. The original invocation
+above keeps those historical checks.
+
+The October 15 trial uses the fleet's uncensored checkpoint revision
+`150bd5e3a957db747db1224cc4f8891bcfa7a7f0`, static 1M context/pool, PM4, MSAR
+and the existing MoE settings. The prospective order is plain/KDA/plain/native
+MTP/plain using one diagnostic package. MTP is a separate opt-in profile with
+the existing HIP sampling, rank synchronization and width-accounting fixes.
+Its CPU sampling, live-row, width-metric and forced-reference checks pass;
+they do not establish model equivalence or throughput.
+
+The current protocol and immutable build links are under `artifacts/perf-round2/`.
+It reuses the original 320-score/24-vector input corpus, collects fresh current
+model traces, and replays all committed IDs through actual plain DECODE. Score
+limits remain 0.002 maximum positive-position logprob delta and 0.0005 absolute
+mean NLL delta. Full-vector diagnostics and sampled-law qualification are
+separate. No feature is promoted by throughput alone. Current live results
+have not yet been collected.
