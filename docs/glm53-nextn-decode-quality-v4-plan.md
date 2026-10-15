@@ -254,3 +254,77 @@ The current-package candidate numerical collection is feasible with aggregate
 coverage scope. The stronger per-round C4/commit law gate needs reviewed source
 instrumentation and fresh controls before a v4 driver can be frozen. This file
 does not authorize or implement that package change.
+
+## October 15 current-model diagnostic
+
+The later performance round runs a separate diagnostic on the fleet's
+uncensored checkpoint revision `150bd5e3a957db747db1224cc4f8891bcfa7a7f0`.
+It is not a PASS of the v4 qualification above. It uses static 1M context and
+token pool, memory fraction .85, mamba capacity32, cadence0, graphs1/2/4,
+PM4 requested, MSAR and the deployed MoE settings. The same diagnostic package
+runs plain and NEXTN arms; KDA column layout is off in both. NEXTN uses the
+single native draft head, three draft steps, top-k1, sampled-q rejection and
+widths4/4/2/2. The reported algorithm name is `EAGLE`, its native alias.
+
+Startup succeeds without reducing context or cache capacity. The HTTP smoke
+passes sampled C1, mixed C2, padded C3 and staggered C4-to-C1 requests, including
+committed token/logprob alignment and actual-width proposal accounting. The
+320-token score capture exercises width4 at C1 and width2 at C4 with accepted
+and rejected drafts. These are functional and aggregate coverage checks, not
+proof of every state rollback or the end-to-end sampling law.
+
+The candidate fails the fixed C1 score limits. Two plain DECODE references on
+its prescribed C1 output prefixes agree exactly, including the short full-vector
+corpus's chosen scores. Compared with either reference, the 31 positive positions
+of the C1 greedy case have maximum logprob delta .245086 and mean NLL delta
+-.005589; the C1 sampled case reaches .392525 and +.054156. The initial prefill
+scores match exactly or within 4e-7. Divergence appears after prefill and needs
+investigation in speculative verification/state handling and its arithmetic.
+This evidence does not identify a particular incorrect kernel or state commit.
+
+C4 controls remain separately inconclusive: plain reference A/B on the
+candidate score corpus reaches .945527. The earlier normal-plain bridge also
+fails at C4. Limits remain .002 maximum positive-position delta and .0005
+absolute mean NLL delta; no observed error is used to widen them. NEXTN remains
+experimental despite faster sampled C1 timing in the longer-prompt case.
+
+The matched T1/top-p .95 timing means are below, in tokens/s per request. Plain
+is the mean of the adjacent controls; no slow repeat is removed.
+
+| Input tokens / concurrency | Plain | NEXTN | Change |
+| --- | ---: | ---: | ---: |
+| 4,627 / C1 | 18.31 | 23.19 | +26.7% |
+| 4,627 / C4 | 7.69 | 8.14 | +5.8% |
+| 14,575 / C1 | 18.77 | 28.66 | +52.7% |
+| 14,575 / C4 | 7.94 | 7.83 | -1.4% |
+
+Greedy C1 changes range from -11.5% to +38.2%, and greedy C4 regresses
+15.3–21.2%. These are small workload-specific samples with intermittent stalls,
+different continuations and varying acceptance, not a universal MTP speedup.
+The long-prompt sampled C1 repeats are 26.58–30.37 tok/s, while its six adjacent
+plain repeats are 13.59–20.42. Source-level performance work should focus on
+the C1 opportunity and verification/draft overhead rather than assume a C4 win.
+
+All four ranks attest all 688 forced-reference positions on the candidate
+corpora, with exact token IDs, sequence lengths and EXTEND/DECODE modes. There
+are no missing or duplicate positions. KDA repacking is absent on every MTP
+rank. This validates the reference execution path, not numerical equivalence.
+
+Raw data and the sealed protocol are in
+`artifacts/perf-round2/glm-abaca-20261015-v2/`. The final timing comparison uses
+both adjacent plain arms and retains slow repeats. Numerical agreement and
+sampled-law qualification remain prerequisites to changing the default.
+
+The [round-two summary](../lib/bench/results/glm53-perf-round2-2026-10-15.json)
+contains the complete timing matrix, numeric comparisons, smoke counters and
+reference-coverage checks. The five-arm run completed and restored the original
+GLM service; it did not promote NEXTN or KDA column layout.
+
+The subsequent read-only clock diagnostic on restored production completed
+four 256-token C1 requests at 20.57–20.60 tok/s, with no token gap above the
+predeclared 100ms threshold. The trial's intermittent stalls remain unexplained;
+this short trace establishes no thermal or clock-related cause. It is a
+separate production health observation, not a matched candidate control.
+Production service identities were unchanged, the final chat response was
+exactly `42`, and the scheduler returned to idle. Diagnostic data and receipt
+hashes are included in the round-two summary.
