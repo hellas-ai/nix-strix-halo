@@ -38,5 +38,47 @@ Initial attempts produced no timing evidence: SSH user/multiplexing setup,
 the stale snapshot pin, and a missing transient-unit memory-lock limit were
 corrected before collecting measurements. Their failed receipts are retained.
 
-Artifacts and the experiment controller are in `artifacts/perf-round2/` in this
-worktree. No new throughput or model-quality claim has been established yet.
+The four-arm run completed and restored GLM on all four hosts. Boot identities
+remained unchanged. The [result](../lib/bench/results/ds41-pm4-round2-2026-10-15.json)
+is **INCONCLUSIVE_NUMERICAL_CONTROL**, so PM4 remains off by default.
+
+The 16K prompt used matching cold-prefill geometry in all four arms. These are
+arithmetic means of the retained per-repeat rates, in tokens/s per request:
+
+| Requests / sampling | Stock | PM4 requested | Change |
+| --- | ---: | ---: | ---: |
+| C1 greedy | 45.05 | 49.14 | +9.1% |
+| C4 greedy | 21.98 | 21.33 | -2.9% |
+| C1 T1/top-p .95 | 41.32 | 44.35 | +7.3% |
+| C4 T1/top-p .95 | 18.62 | 19.55 | +5.0% |
+
+The slow 16.64 tok/s PM4 C4 greedy repeat remains in the result. Excluding it
+after seeing the data would overstate the gain. Different continuations and
+DSpark acceptance lengths also contribute to timing; this experiment does not
+isolate submission overhead.
+
+The first PM4 arm's 5K prompt overlapped SGLang's automatic startup chat. That
+changed its cold-prefill chunks and cached state; all its 5K results are excluded
+from a matched comparison. A successful HTTP readiness response alone is not a
+sufficient startup barrier. Future runs must wait for the automatic warmup to
+finish before resetting or warming the measured prompts.
+
+Even with matching 16K chunks, stock/stock greedy C1 continuations diverged after
+30 common tokens, with maximum common-prefix logprob delta 0.3451. PM4/PM4
+diverged after 14, delta 0.2884. Stock/PM4 shared only six initial tokens in the
+first comparison. Comparing these different-length shared prefixes cannot qualify
+the entire continuation or attribute the difference to PM4. Server random seeds
+also differed between starts and are recorded. A prospective fixed-prefix
+comparison with repeatable controls is needed before promotion; the predeclared
+gate has not been relaxed to accommodate these observations.
+
+Historical bit-identical evidence applied to the 8.1%- and 98.3%-retained PM4
+variants, not PM4 versus stock HIP. This run verifies the requested flag and
+mapped HIP/HSA pair, but does not independently measure retained submission
+coverage. The packaged gateway builds, while live Mooncake/gRPC compatibility
+remains untested.
+
+Raw responses, token counts, journals, source seal, service receipts and the
+experiment controller are in `artifacts/perf-round2/pm4-abba-20261015-v5/`.
+The result supports retaining a usable opt-in package and doing a stronger
+numerical comparison next; it does not support changing the deployed default.

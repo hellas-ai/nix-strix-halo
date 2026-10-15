@@ -22,8 +22,9 @@
 # cross-stream barrier-AND, which fails CreateGraphPm4Batch's "every packet is a kernel dispatch"
 # gate, and torch kernels request the dispatch pointer (kernel_code_properties 0x040a), which the
 # gfx11 encoder rejected. clrSplit/rocrSplit fix those two gates and log every remaining rejection
-# as "[hipGraph][PM4-WHY]". With both, 98.3% of packets are retained and logprobs are bit-identical.
-# The end-to-end timing A/B is pending; no speedup is claimed.
+# as "[hipGraph][PM4-WHY]". The historical run retained 98.3% of packets; its logprobs were
+# bit-identical to the 8.1%-retained PM4 run, not to the stock HIP runtime. That historical
+# coverage and numerical comparison do not qualify another model run; see docs/ds41-pm4-round2.md.
 #
 # Equivalence with Codex's derivations (clr-sdk10-pm4-7.15.26333-pm4-7dda3ac-kpack, out 9g40fnkc;
 # rocr-sdk10-pm4-scratchless-tmpring-diagnostic-hypothesis-1, out k69q8hw3): the prepared source is
