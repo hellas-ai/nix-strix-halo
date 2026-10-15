@@ -1,0 +1,49 @@
+{
+  "status": "PASS_LOCALIZATION_TRACE_NOT_FULL_QUALIFICATION",
+  "promoted": false,
+  "first_cause": "Dense FP8 GEMV at one decode row vs WMMA at four verification rows.",
+  "second_cause": "DSA used decode split-K for plain generation but prefill attention for target verification.",
+  "fixes": [
+    "Independent per-row FP8 decode reduction for single-request verification.",
+    "Decode-equivalent DSA kernel and split geometry for verification."
+  ],
+  "eight_output_ids_exact": true,
+  "eight_output_logprobs_exact": true,
+  "all_captured_target_tensors_exact": true,
+  "independent_old_plain_controls_exact": true,
+  "additional_internal_control": "The diagnostic controller stopped after collecting 16 additional draft-layer packets. All 1528 target packets are present. Full forced-reference numerical qualification is running separately.",
+  "spec": {
+    "spec_accept_rate": 1.0,
+    "spec_accept_length": 4.0,
+    "spec_num_correct_drafts": 6,
+    "spec_num_proposed_drafts": 6,
+    "spec_verify_ct": 2,
+    "spec_cap_length": 4.0,
+    "spec_accepted_drafts": 6,
+    "spec_proposed_drafts": 6,
+    "spec_correct_drafts_histogram": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "spec_accept_histogram": [
+      0,
+      0,
+      0,
+      2
+    ],
+    "spec_cap_lens_histogram": [
+      0,
+      0,
+      0,
+      0,
+      2
+    ]
+  },
+  "artifacts": {
+    "artifacts/mtp-numerics/dsa-fix-campaign/dsa-first-token-v2/plain-a-response.json": "dcadfe2b168e3271ad51e519111e9df45ee59f0409185c7ea04f949dda8db8bf",
+    "artifacts/mtp-numerics/dsa-fix-campaign/dsa-first-token-v2/mtp-response.json": "aee982534f1b9be5f0d464a1e358582a3fec60839d244b7020828ed831732c9e",
+    "artifacts/mtp-numerics/dsa-fix-campaign/dsa-first-token-v2/preliminary-pair-analysis.json": "77b347f6cf803cf33f3b3e56b1c6c9641495ddf4a8c929174ff01f198cbadbba"
+  }
+}

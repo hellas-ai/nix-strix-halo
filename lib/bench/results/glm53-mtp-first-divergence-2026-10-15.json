@@ -1,0 +1,72 @@
+{
+  "kind": "eager-first-target-token-layer-localization",
+  "controls_exact": true,
+  "first_different": [
+    {
+      "rank": 0,
+      "layer": 2,
+      "site": "mlp_output",
+      "tensor": "hidden",
+      "shape": [
+        4096
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 1,
+      "max_abs": 0.0001220703125,
+      "mean_abs": 2.9802322387695312e-08
+    },
+    {
+      "rank": 1,
+      "layer": 2,
+      "site": "mlp_output",
+      "tensor": "hidden",
+      "shape": [
+        4096
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 1,
+      "max_abs": 0.0001220703125,
+      "mean_abs": 2.9802322387695312e-08
+    },
+    {
+      "rank": 2,
+      "layer": 2,
+      "site": "mlp_output",
+      "tensor": "hidden",
+      "shape": [
+        4096
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 1,
+      "max_abs": 0.0001220703125,
+      "mean_abs": 2.9802322387695312e-08
+    },
+    {
+      "rank": 3,
+      "layer": 2,
+      "site": "mlp_output",
+      "tensor": "hidden",
+      "shape": [
+        4096
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 1,
+      "max_abs": 0.0001220703125,
+      "mean_abs": 2.9802322387695312e-08
+    }
+  ],
+  "numerical_gate_pass": false,
+  "performance_qualification": false,
+  "source_runtime": "/nix/store/9hh69r83vmjpxcncl91hwd3jyjzi1d99-sglang-rocm-gfx1151-0.5.20",
+  "artifact_root": "/mnt/Home/src/nix-strix-halo-glm53-mtp-numerics/artifacts/mtp-numerics/eager-first-token-v1",
+  "analysis_sha256": "671fe913eae44236919775cc1a4f664da614ec886fb80c65e9e031e32ff82d98",
+  "captured_files_per_arm": 1352,
+  "position": 3869,
+  "ordinary_decode_scores_match_saved_reference": true,
+  "mtp_scores_match_saved_failure": true,
+  "proposed_fix": "Preserve the production single-row FP8 reduction for each verify row; qualification pending."
+}
