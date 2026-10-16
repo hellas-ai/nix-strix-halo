@@ -65,6 +65,11 @@ writeShellApplication {
     export SGLANG_GLM53_MOE_WMMA_STAGES=''${SGLANG_GLM53_MOE_WMMA_STAGES:-1}
     export SGLANG_GLM53_KDA_NOSYNC=''${SGLANG_GLM53_KDA_NOSYNC:-1}
     export SGLANG_GLM53_ROUTER_GEMV=''${SGLANG_GLM53_ROUTER_GEMV:-1}
+    # Preserve ordinary-DECODE math when native MTP is explicitly selected.
+    # The checks inside these paths restrict them to target verification.
+    export SGLANG_GLM53_ROW_INVARIANT_FP8_GEMV=''${SGLANG_GLM53_ROW_INVARIANT_FP8_GEMV:-1}
+    export SGLANG_GLM53_VERIFY_DECODE_MATH=''${SGLANG_GLM53_VERIFY_DECODE_MATH:-1}
+    export SGLANG_GLM53_MTP_VERIFY_WIDTHS=''${SGLANG_GLM53_MTP_VERIFY_WIDTHS:-4,4,2,2}
     # Prefill chunks of 16+ rows run the dense FP8 projections as BF16 GEMMs (0015, ~1.4 GB per rank).
     export SGLANG_GLM53_BF16_SHADOW_MIN_M=''${SGLANG_GLM53_BF16_SHADOW_MIN_M:-16}
     if [[ ''${GLM_PM4:-1} == 1 ]]; then

@@ -1,0 +1,27 @@
+{
+  "status": "PASS_BUILD_AND_SOURCE_EQUIVALENCE",
+  "created_at": "2026-10-16T09:07:20.725626+00:00",
+  "qualification_runtime": "/nix/store/1bgw549pz5nissxaqz235jnxcg0yikd2-sglang-rocm-gfx1151-0.5.20",
+  "maintained_runtime": "/nix/store/1fdiz7bwfk4477vlzjpwf7xd223dac5a-sglang-rocm-gfx1151-0.5.20",
+  "maintained_launcher": "/nix/store/4r8dlq612w82fld9djiaaypi6s9rmm63-glm53-serve",
+  "python_modules_checked": 3732,
+  "only_difference_from_qualified_runtime": "0061 forced-DECODE diagnostic removed; reverse patch restores exact bytes",
+  "build_checks": [
+    "Ran 25 tests in 0.081s",
+    "OK",
+    "PASS: 6 actual serving-block grammar cases",
+    "PASS: 8 actual rendering precedence cases",
+    "PASS: actual scheduler/continuation/allocator/filter/merge C3->C4; pool, PP, pending beam, beam, split-prefill and full-chunk bounds",
+    "PASS 8 CPU MSCCL++ all-reduce dispatch cases; library present and linked",
+    "{\"both_projections\": true, \"default_disabled\": true, \"native_or_numerical_qualification\": false, \"negative_dispatch_controls\": 10, \"no_Torch_Triton_or_native_module_import\": true, \"prequantized_API\": true, \"status\": \"PASS_ACTUAL_SOURCE_DISPATCH_CPU_STUBS_ONLY\"}",
+    "PASS: capture devices, mixed greedy rows, HIP TP sync, NEXTN/DFlash filters, exact rejection mass, widths 1/2/4/8, parallel tiles, seed fallback, committed target logprobs",
+    "PASS C1-C4 request-major gate ordering, contiguous decode-sized calls, widths 1/2/4, disabled and non-HIP paths"
+  ],
+  "mtp_default_enabled": false,
+  "fleet_deployed": false,
+  "remaining": [
+    "Complete repeated throughput and natural-stop coding measurements",
+    "Qualify MTP with Mooncake draft state and cache boundary semantics",
+    "Fleet and gateway validation after default selection"
+  ]
+}

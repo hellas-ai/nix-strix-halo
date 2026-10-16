@@ -10,8 +10,9 @@
 }:
 
 # GLM-5.3-Flash compatibility patches and the qualified fixed-BN16 MoE prefill
-# implementation. The serving launcher selects the measured production profile.
-# Failed KDA layout and speculative candidates are not applied here.
+# implementation, plus numerically qualified native MTP support. The serving
+# launcher selects the measured production profile. KDA column layout remains
+# excluded; the shared speculative infrastructure does not qualify DFlash.
 let
   basePatches =
     let
@@ -49,6 +50,19 @@ let
       ./patches/0072-glm53-mooncake-byte-diagnostics.patch
       ./patches/0073-glm53-mooncake-kda-producer-fence.patch
       ./patches/0074-glm53-mooncake-bounded-disk-restore.patch
+      ./patches/0040-glm53-mtp-verify-widths.patch
+      ./patches/0041-glm53-hip-spec-sampling.patch
+      ./patches/0042-glm53-dflash-verify-widths.patch
+      ./patches/0043-glm53-sampled-draft-graph-tp.patch
+      ./patches/0044-glm53-dflash-hip-sampling-tp.patch
+      ./patches/0045-glm53-parallel-spec-final-sampling.patch
+      ./patches/0046-glm53-live-graph-rows.patch
+      ./patches/0047-glm53-live-mtp-draft-rows.patch
+      ./patches/0048-glm53-actual-width-metrics.patch
+      ./patches/0049-glm53-point-mass-draft-tp.patch
+      ./patches/0075-glm53-row-invariant-fp8-gemv.patch
+      ./patches/0076-glm53-verify-decode-math.patch
+      ./patches/0077-glm53-verify-indexer-decode-math.patch
     ];
   };
   sitePackages = pythonPackages.python.sitePackages;
@@ -87,5 +101,11 @@ base.overrideAttrs (old: {
     ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${./tests/moe-wmma-dispatch-cpu.py} \
       --source "$out/${sitePackages}/sglang"
+    ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 \
+      PYTHONDONTWRITEBYTECODE=1 TRITON_INTERPRET=1 \
+      "$out/bin/sglang-python" ${./tests/spec-sampling-cpu.py}
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      "$out/bin/sglang-python" ${./tests/test-verify-indexer-decode-math.py} \
+      --source "$out/${sitePackages}/sglang/srt/layers/attention/dsa/dsa_indexer_kpool.py"
   '';
 })
