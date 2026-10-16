@@ -1,0 +1,942 @@
+{
+  "kind": "glm53-output28-sparse-indexer-localization",
+  "controls_exact": true,
+  "first_different": [
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "weights",
+      "shape": [
+        32
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 15,
+      "max_abs": 8.381903171539307e-09,
+      "mean_abs": 9.390532795805484e-10
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "weights",
+      "shape": [
+        32
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 15,
+      "max_abs": 8.381903171539307e-09,
+      "mean_abs": 9.390532795805484e-10
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "weights",
+      "shape": [
+        32
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 15,
+      "max_abs": 8.381903171539307e-09,
+      "mean_abs": 9.390532795805484e-10
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "weights",
+      "shape": [
+        32
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 15,
+      "max_abs": 8.381903171539307e-09,
+      "mean_abs": 9.390532795805484e-10
+    }
+  ],
+  "numerical_gate_pass": false,
+  "performance_qualification": false,
+  "artifact_root": "/mnt/Home/src/nix-strix-halo-glm53-mtp-numerics/artifacts/mtp-numerics/indexer-campaign/output28-v3",
+  "analysis_sha256": "62e9b3471370847df572d2ddc0ff3c72a2f1dc875e7b2d0ac6583971e7638f1d",
+  "capture_files_per_arm": 1548,
+  "indexer_and_selection": [
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "x",
+      "shape": [
+        4096
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "q_lora",
+      "shape": [
+        1536
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "query",
+      "shape": [
+        32,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "key",
+      "shape": [
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_compress_gate",
+      "tensor": "value",
+      "shape": [
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "q",
+      "shape": [
+        1,
+        32,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "weights",
+      "shape": [
+        32
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 15,
+      "max_abs": 8.381903171539307e-09,
+      "mean_abs": 9.390532795805484e-10
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "cache.0",
+      "shape": [
+        974,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "cache.1",
+      "shape": [
+        974
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "indexer_logits",
+      "tensor": "logits",
+      "shape": [
+        1024
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 652,
+      "max_abs": 3.0517578125e-05,
+      "mean_abs": 7.535330951213837e-06
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "q",
+      "shape": [
+        16,
+        512
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "q_rope",
+      "shape": [
+        16,
+        0
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "k",
+      "shape": [
+        1,
+        512
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "k_rope",
+      "shape": [
+        1,
+        0
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "topk",
+      "shape": [
+        2051
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 1244,
+      "max_abs": 92.0,
+      "mean_abs": 5.226718902587891
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "x",
+      "shape": [
+        4096
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "q_lora",
+      "shape": [
+        1536
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "query",
+      "shape": [
+        32,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "key",
+      "shape": [
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_compress_gate",
+      "tensor": "value",
+      "shape": [
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "q",
+      "shape": [
+        1,
+        32,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "weights",
+      "shape": [
+        32
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 15,
+      "max_abs": 8.381903171539307e-09,
+      "mean_abs": 9.390532795805484e-10
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "cache.0",
+      "shape": [
+        974,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "cache.1",
+      "shape": [
+        974
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "indexer_logits",
+      "tensor": "logits",
+      "shape": [
+        1024
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 652,
+      "max_abs": 3.0517578125e-05,
+      "mean_abs": 7.535330951213837e-06
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "q",
+      "shape": [
+        16,
+        512
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "q_rope",
+      "shape": [
+        16,
+        0
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "k",
+      "shape": [
+        1,
+        512
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "k_rope",
+      "shape": [
+        1,
+        0
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "topk",
+      "shape": [
+        2051
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 1244,
+      "max_abs": 92.0,
+      "mean_abs": 5.226718902587891
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "x",
+      "shape": [
+        4096
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "q_lora",
+      "shape": [
+        1536
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "query",
+      "shape": [
+        32,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "key",
+      "shape": [
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_compress_gate",
+      "tensor": "value",
+      "shape": [
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "q",
+      "shape": [
+        1,
+        32,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "weights",
+      "shape": [
+        32
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 15,
+      "max_abs": 8.381903171539307e-09,
+      "mean_abs": 9.390532795805484e-10
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "cache.0",
+      "shape": [
+        974,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "cache.1",
+      "shape": [
+        974
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "indexer_logits",
+      "tensor": "logits",
+      "shape": [
+        1024
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 652,
+      "max_abs": 3.0517578125e-05,
+      "mean_abs": 7.535330951213837e-06
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "q",
+      "shape": [
+        16,
+        512
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "q_rope",
+      "shape": [
+        16,
+        0
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "k",
+      "shape": [
+        1,
+        512
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "k_rope",
+      "shape": [
+        1,
+        0
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "topk",
+      "shape": [
+        2051
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 1244,
+      "max_abs": 92.0,
+      "mean_abs": 5.226718902587891
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "x",
+      "shape": [
+        4096
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "q_lora",
+      "shape": [
+        1536
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "query",
+      "shape": [
+        32,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_projections",
+      "tensor": "key",
+      "shape": [
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_compress_gate",
+      "tensor": "value",
+      "shape": [
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "q",
+      "shape": [
+        1,
+        32,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "weights",
+      "shape": [
+        32
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 15,
+      "max_abs": 8.381903171539307e-09,
+      "mean_abs": 9.390532795805484e-10
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "cache.0",
+      "shape": [
+        974,
+        128
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_scoring",
+      "tensor": "cache.1",
+      "shape": [
+        974
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "indexer_logits",
+      "tensor": "logits",
+      "shape": [
+        1024
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 652,
+      "max_abs": 3.0517578125e-05,
+      "mean_abs": 7.535330951213837e-06
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "q",
+      "shape": [
+        16,
+        512
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "q_rope",
+      "shape": [
+        16,
+        0
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "k",
+      "shape": [
+        1,
+        512
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "k_rope",
+      "shape": [
+        1,
+        0
+      ],
+      "control_exact": true,
+      "candidate_exact": true,
+      "different_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "site": "dsa_prepared",
+      "tensor": "topk",
+      "shape": [
+        2051
+      ],
+      "control_exact": true,
+      "candidate_exact": false,
+      "different_elements": 1244,
+      "max_abs": 92.0,
+      "mean_abs": 5.226718902587891
+    }
+  ],
+  "candidate_fix": "0077-glm53-verify-indexer-decode-math.patch; built, CPU dispatch checks pass; model qualification pending"
+}
