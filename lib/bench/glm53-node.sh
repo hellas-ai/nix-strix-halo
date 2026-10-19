@@ -53,8 +53,8 @@ export SGLANG_DSA_PREFILL_DENSE_ATTN_KV_LEN_THRESHOLD=0
 # Share complete packed-index pages and complete prefill chunks. Partial
 # chunks can carry different hybrid-state rounding from an earlier request.
 export SGLANG_DSA_PREFIX_SHARING_CHUNK=1
-export NCCL_SOCKET_IFNAME=cx5fabric0
-export GLOO_SOCKET_IFNAME=cx5fabric0
+export NCCL_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME:-cx5fabric0}
+export GLOO_SOCKET_IFNAME=${GLOO_SOCKET_IFNAME:-cx5fabric0}
 # RoCE must use the addressed fabric NIC and the switch's lossless DSCP 26
 # queue (106 = DSCP 26 + ECT(0)). Require IB so a missing verbs library cannot
 # silently turn a RoCE deployment into TCP. TCP remains an explicit control.
