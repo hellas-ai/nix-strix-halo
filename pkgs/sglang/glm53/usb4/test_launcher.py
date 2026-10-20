@@ -34,8 +34,10 @@ with tempfile.TemporaryDirectory() as temp:
         env["GLM_TRANSPORT"] = mode
         # An inherited override must not leak into WORLD.
         env["RCCL_COMM_IB_HCA"] = "bad"
-        output = subprocess.check_output(["bash", str(node_script), "0"], env=env, text=True)
-        result = json.loads(output)
+        output = subprocess.run(["bash", str(node_script), "0"], env=env, text=True,
+                                capture_output=True, check=True)
+        assert output.stderr == "", output.stderr
+        result = json.loads(output.stdout)
         args = result["args"]
         values = result["env"]
         assert args[0] == "serve"

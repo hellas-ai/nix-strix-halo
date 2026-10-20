@@ -3,6 +3,7 @@
   writeShellApplication,
   runCommand,
   python3,
+  hostname,
   glm53-serve,
   sglang-glm53-rocm,
   therock-python-wheels,
@@ -21,7 +22,7 @@ let
   bootstrap = runCommand "glm53-usb4-bootstrap" { } ''
     install -Dm444 ${./sitecustomize.py} $out/sitecustomize.py
   '';
-  routingCheck = runCommand "glm53-usb4-routing-check" { } ''
+  routingCheck = runCommand "glm53-usb4-routing-check" { nativeBuildInputs = [ hostname ]; } ''
     cp ${./test_cpu.py} test_cpu.py
     cp ${./group_env.py} group_env.py
     cp ${./preflight.py} preflight.py
