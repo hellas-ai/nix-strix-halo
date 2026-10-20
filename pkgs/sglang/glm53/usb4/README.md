@@ -53,6 +53,9 @@ The bootstrap preloads the serving wheel's HIP/HSA and the candidate RCCL,
 including its handle in `rocm_sdk`'s cache, before torch imports. PyNccl gets the
 same explicit RCCL path. This avoids mixing HIP/HSA installations or leaving
 torch's PP sends on the stock RCCL.
+The candidate disables ROCm profiling-tool autoload: preloading HIP while the
+default tool points at `libtorch_cpu.so` recursively loads torch and aborts.
+The build checks the actual bootstrap/library combination with GPUs hidden.
 
 Initial settings follow the conservative July run: TP2, PP2, EP2, eager mode,
 no custom all-reduce, Ring, four channels, one QP per connection, no NIC merge,

@@ -29,17 +29,28 @@ let
     ${python3}/bin/python3 ${./test_launcher.py} ${../../../../lib/bench/glm53-node.sh}
     touch "$out"
   '';
-in
-writeShellApplication {
-  name = "glm53-usb4-serve";
-  derivationArgs.routingCheck = routingCheck;
-  text = ''
+  bootstrapEnvironment = ''
     export GLM_TRANSPORT=usb4-tp2pp2
     export GLM_PM4=0 GLM_CUDA_GRAPH=0 SGLANG_DSV41_MSAR=0
+    # Loading HIP before torch must not recursively autoload libtorch_cpu as
+    # a ROCm profiling tool. The normal SGLang wrapper honors an explicit "".
+    export ROCP_TOOL_LIBRARIES="" ROCPROFILER_REGISTER_FORCE_LOAD=0
     export GLM_USB4_PREFLIGHT=${./preflight.py}
     export GLM_USB4_WHEEL_SITE=${therock-python-wheels}/${python3.sitePackages}
     export SGLANG_NCCL_SO_PATH=${rccl-usb4-topology}/lib/librccl.so.1
     export PYTHONPATH=${bootstrap}''${PYTHONPATH:+:$PYTHONPATH}
+  '';
+  libraryCheck = runCommand "glm53-usb4-library-check" { } ''
+    ${bootstrapEnvironment}
+    HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" CUDA_VISIBLE_DEVICES="" \
+      OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
+      ${runtime}/bin/sglang-python ${./test_libraries.py} > "$out"
+  '';
+in
+writeShellApplication {
+  name = "glm53-usb4-serve";
+  derivationArgs = { inherit routingCheck libraryCheck; };
+  text = bootstrapEnvironment + ''
     exec ${serve}/bin/glm53-serve "$@"
   '';
   passthru = { inherit runtime bootstrap serve; };

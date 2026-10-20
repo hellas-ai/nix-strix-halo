@@ -19,7 +19,9 @@ if os.environ.get("GLM_TRANSPORT") == "usb4-tp2pp2":
         site.addsitedir(os.environ["GLM_USB4_WHEEL_SITE"])
         import rocm_sdk
 
-        rocm_sdk.preload_libraries("hsa-runtime64", "amd_comgr", "amdhip64")
+        # HSA is a dependency of the wheel's HIP library, not an SDK
+        # preload shortname. Loading HIP first resolves both from the wheel.
+        rocm_sdk.preload_libraries("amd_comgr", "amdhip64")
         rocm_sdk._ALL_CDLLS["rccl"] = ctypes.CDLL(
             os.environ["SGLANG_NCCL_SO_PATH"], mode=ctypes.RTLD_GLOBAL
         )
