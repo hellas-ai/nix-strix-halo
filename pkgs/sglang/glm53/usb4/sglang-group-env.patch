@@ -1,0 +1,57 @@
+--- a/sglang/srt/distributed/parallel_state.py
++++ b/sglang/srt/distributed/parallel_state.py
+@@ -297,6 +297,8 @@
+     ):
+         # Set group info
+         group_name = group_name or "anonymous"
++        from sglang.srt.distributed.usb4_group_env import nccl_env_for_group
++
+         self.unique_name = _get_unique_name(group_name)
+         _register_group(self)
+ 
+@@ -388,14 +390,19 @@
+                 )
+                 active_ranks_cpu = torch.ones(len(ranks), dtype=torch.int32)
+                 pg_options = get_torch_distributed_pg_options(group_name)
+-                device_group = torch.distributed.new_group(
+-                    ranks,
+-                    backend=torch_distributed_backend,
+-                    pg_options=pg_options,
+-                    timeout=subgroup_timeout,
+-                    group_desc=f"{group_name}:device",
+-                    use_local_synchronization=use_local_synchronization,
+-                )
++                # device_id forces eager NCCL initialization and binds P2P to
++                # this communicator too. A lazy PG would capture restored env
++                # on first use and could select the wrong cable (or Socket).
++                with nccl_env_for_group(group_name, ranks) as usb4_group:
++                    device_group = torch.distributed.new_group(
++                        ranks,
++                        backend=torch_distributed_backend,
++                        pg_options=pg_options,
++                        timeout=subgroup_timeout,
++                        group_desc=f"{group_name}:device",
++                        use_local_synchronization=use_local_synchronization,
++                        **({"device_id": self.device} if usb4_group else {}),
++                    )
+                 # a group with `gloo` backend, to allow direct coordination
+                 # between processes through the CPU.
+                 cpu_group = torch.distributed.new_group(
+@@ -459,11 +466,12 @@
+ 
+         self.pynccl_comm: Optional[PyNcclCommunicator] = None
+         if use_pynccl and self.world_size > 1:
+-            self.pynccl_comm = PyNcclCommunicator(
+-                group=self.cpu_group,
+-                device=self.device,
+-                is_symmetric_memory_enabled=self.is_symmetric_memory_enabled(),
+-            )
++            with nccl_env_for_group(group_name, self.ranks):
++                self.pynccl_comm = PyNcclCommunicator(
++                    group=self.cpu_group,
++                    device=self.device,
++                    is_symmetric_memory_enabled=self.is_symmetric_memory_enabled(),
++                )
+ 
+         self.pymscclpp_comm: Optional[PyMscclppCommunicator] = None
+         if use_pymscclpp and self.world_size > 1:

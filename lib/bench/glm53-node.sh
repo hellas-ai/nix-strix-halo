@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One TP rank per Strix host. Put this flake's sglang-rocm on PATH or set
+# One GPU rank per Strix host. Put this flake's sglang-rocm on PATH or set
 # GLM_SGLANG_BIN. This starts inference; staging alone never invokes it.
 set -euo pipefail
 
@@ -55,6 +55,7 @@ export SGLANG_DSA_PREFILL_DENSE_ATTN_KV_LEN_THRESHOLD=0
 export SGLANG_DSA_PREFIX_SHARING_CHUNK=1
 export NCCL_SOCKET_IFNAME=${NCCL_SOCKET_IFNAME:-cx5fabric0}
 export GLOO_SOCKET_IFNAME=${GLOO_SOCKET_IFNAME:-cx5fabric0}
+parallel_options=(--tp-size "$nodes")
 # RoCE must use the addressed fabric NIC and the switch's lossless DSCP 26
 # queue (106 = DSCP 26 + ECT(0)). Require IB so a missing verbs library cannot
 # silently turn a RoCE deployment into TCP. TCP remains an explicit control.
@@ -69,7 +70,30 @@ case ${GLM_TRANSPORT:-roce} in
     export NCCL_IB_HCA="=${fabric_hcas[0]##*/}:1"
     ;;
   tcp) export NCCL_IB_DISABLE=1 NCCL_NET=Socket ;;
-  *) echo "GLM_TRANSPORT must be roce or tcp" >&2; exit 2 ;;
+  usb4-tp2pp2)
+    [[ $nodes == 4 ]] || { echo "USB4 TP2 x PP2 requires four nodes" >&2; exit 2; }
+    export SGLANG_NCCL_ENV_BY_GROUP
+    SGLANG_NCCL_ENV_BY_GROUP=$("${GLM_PYTHON:-python3}" "${GLM_USB4_PREFLIGHT:?}" "$rank")
+    # WORLD/control can span uncabled peers, so retain LAN sockets there.
+    # The runtime eagerly initializes each TP/EP/PP communicator with NET=IB
+    # and its own RCCL_COMM_IB_HCA map, then restores this process default.
+    export NCCL_SOCKET_IFNAME=eno1 GLOO_SOCKET_IFNAME=eno1
+    export NCCL_IB_DISABLE=0 NCCL_NET=Socket
+    # Finish communicator initialization before restoring its HCA environment.
+    export NCCL_COMM_BLOCKING=1 TORCH_NCCL_USE_COMM_NONBLOCKING=0
+    unset RCCL_COMM_IB_HCA NCCL_COMM_IB_HCA
+    export NCCL_IB_HCA="=usb4_rdma0:1,usb4_rdma1:1,usb4_rdma5:1,usb4_rdma6:1"
+    export NCCL_IB_GID_INDEX=0 NCCL_IB_MERGE_NICS=0 NCCL_NET_MERGE_LEVEL=LOC
+    export NCCL_MIN_NCHANNELS=4 NCCL_MAX_NCHANNELS=4
+    export NCCL_IB_QPS_PER_CONNECTION=1 NCCL_IB_SPLIT_DATA_ON_QPS=0
+    export NCCL_ALGO=Ring NCCL_NET_GDR_LEVEL=0 NCCL_NET_GDR_READ=0
+    export NCCL_DMABUF_ENABLE=0 RCCL_FORCE_ENABLE_DMABUF=0 HSA_ENABLE_DMABUF=0
+    export NCCL_CUMEM_ENABLE=0 NCCL_CUMEM_HOST_ENABLE=0
+    export SGLANG_DSV41_MSAR=0
+    export GLM_CUDA_GRAPH=0
+    parallel_options=(--tp-size 2 --pp-size 2 --ep-size 2 --disable-overlap-schedule)
+    ;;
+  *) echo "GLM_TRANSPORT must be roce, tcp or usb4-tp2pp2" >&2; exit 2 ;;
 esac
 export SGLANG_CACHE_DIR="${SGLANG_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/glm53/$(hostname)/sglang}"
 export AITER_JIT_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/glm53/$(hostname)/aiter/jit"
@@ -79,7 +103,7 @@ export SGLANG_UNBALANCED_MODEL_LOADING_TIMEOUT_S=${GLM_LOAD_TIMEOUT:-1800}
 
 options=(
   --model-path "$model" --served-model-name "${GLM_SERVED_MODEL_NAME:-glm-5.3-flash}"
-  --tp-size "$nodes" --nnodes "$nodes" --node-rank "$rank"
+  "${parallel_options[@]}" --nnodes "$nodes" --node-rank "$rank"
   --dist-init-addr "${GLM_DIST_ADDR:-192.168.25.101:50000}"
   --dist-timeout "${GLM_LOAD_TIMEOUT:-1800}"
   --weight-loader-disable-mmap

@@ -360,6 +360,19 @@ let
         rocmSdk = final."therock-rocm-${suffix}";
         inherit (final) sglang-rocm mscclpp-rocm;
       };
+      rccl-usb4-topology = prev.callPackage ../pkgs/therock/rccl-usb4-topology {
+        rocmSdk = final."therock-rocm-${suffix}";
+        therockSource = final."therock-rocm-source-${suffix}";
+      };
+      glm53-usb4-serve = prev.callPackage ../pkgs/sglang/glm53/usb4 {
+        inherit (final)
+          glm53-serve
+          sglang-glm53-rocm
+          therock-python-wheels
+          rccl-usb4-topology
+          ;
+        python3 = final.${therockPythonConfig.packagesAttr}.python;
+      };
       sglang-v41-rocm = prev.callPackage ../pkgs/sglang/v41 {
         pythonPackages = final.${therockPythonConfig.packagesAttr};
         rocmSdk = final."therock-rocm-${suffix}";
