@@ -95,7 +95,7 @@ writeShellApplication {
       export DEBUG_HIP_GRAPH_PM4=1 DEBUG_HIP_GRAPH_PM4_UNQUALIFIED=0 DEBUG_HIP_GRAPH_PM4_SPLIT=1
     fi
     exec bash ${../../../lib/bench/glm53-node.sh} "$rank" \
-      --max-mamba-cache-size 32 --prefill-decode-interval 0 --cuda-graph-bs-decode 1 2 4 8 "$@"
+      --max-mamba-cache-size 40 --prefill-decode-interval 0 --cuda-graph-bs-decode 1 2 4 8 "$@"
   '';
   meta.description = "GLM-5.3-Flash TP4 rank on Strix Halo";
 }

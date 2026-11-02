@@ -56,7 +56,9 @@ Fleet pin integration and final effective-configuration checks are in progress.
 integrates only the corrected MTP math and its maintained-package wiring.
 The checkpoint remains `GLM-5.3-Flash-Uncensored-FP8` revision
 `150bd5e3a957db747db1224cc4f8891bcfa7a7f0`. Ordinary decode remains the default;
-GLM_MAX_REQUESTS defaults to 8 and graph batches are 1/2/4/8. The fleet retains
+GLM_MAX_REQUESTS defaults to 8 and graph batches are 1/2/4/8.
+The recurrent-state pool is 40 slots: runtime readback showed that the old
+32-slot pool capped capacity at six because each request needs five slots. The fleet retains
 its 1M context/token pool, BF16 KV and Mooncake configuration.
 
 `qualification/c8/test_kernels.py` passed all 30 synthetic same-arithmetic
