@@ -1,10 +1,13 @@
 import importlib.util
+import errno
+import os
 import json
 import subprocess
 import sys
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location('seed', Path(__file__).with_name('seed.py'))
 seed = importlib.util.module_from_spec(spec)
@@ -30,6 +33,53 @@ class SeedTest(unittest.TestCase):
 
     def export(self):
         seed.export(self.cache, self.seed, self.ident)
+
+    def test_unsupported_publish_rejects_existing_and_symlink(self):
+        for code in (errno.EINVAL, errno.ENOSYS, errno.EOPNOTSUPP):
+            with self.subTest(code=code), mock.patch.object(seed, '_rename_noreplace', side_effect=OSError(code, 'unsupported')):
+                stage = self.root / f'stage-{code}'
+                stage.mkdir()
+                dest = self.root / f'dest-{code}'
+                dest.mkdir()
+                with self.assertRaises(FileExistsError): seed.publish(stage, dest)
+                dest.rmdir()
+                dest.symlink_to(self.root / 'missing')
+                with self.assertRaises(FileExistsError): seed.publish(stage, dest)
+                dest.unlink()
+                seed.publish(stage, dest)
+                self.assertTrue(dest.is_dir())
+        stage = self.root / 'permission-stage'
+        stage.mkdir()
+        with mock.patch.object(seed, '_rename_noreplace', side_effect=OSError(errno.EPERM, 'denied')):
+            with self.assertRaises(PermissionError): seed.publish(stage, self.root / 'permission-dest')
+
+    def test_unsupported_concurrent_subprocess_publish(self):
+        script = Path(__file__).with_name('seed.py').resolve()
+        dest = self.root / 'winner'
+        runner = """import errno,importlib.util,sys
+from pathlib import Path
+spec=importlib.util.spec_from_file_location('seed',sys.argv[1])
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+def unsupported(*args): raise OSError(errno.EINVAL,'unsupported')
+m._rename_noreplace=unsupported
+try: m.publish(Path(sys.argv[2]),Path(sys.argv[3]))
+except FileExistsError: sys.exit(17)
+"""
+        children = []
+        for i in range(8):
+            stage = self.root / f'candidate-{i}'
+            stage.mkdir()
+            (stage / 'marker').write_text(str(i))
+            children.append(subprocess.Popen([sys.executable, '-c', runner, str(script), str(stage), str(dest)],
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE))
+        statuses = []
+        for child in children:
+            _, err = child.communicate(timeout=10)
+            statuses.append(child.returncode)
+            self.assertIn(child.returncode, (0, 17), err.decode())
+        self.assertEqual(statuses.count(0), 1)
+        self.assertEqual(statuses.count(17), 7)
+        self.assertIn((dest / 'marker').read_text(), {str(i) for i in range(8)})
 
     def test_cli_roundtrip(self):
         identity_path = self.root / 'identity.json'

@@ -26,7 +26,9 @@ glm53-triton-cache-seed install --identity identity.json --seed ./seed --dest ./
 ```
 
 Both outputs must be absent, with an existing parent directory. Install publishes
-one complete directory by an atomic no-replace rename; select that directory as
+one complete directory by an atomic rename. When no-replace rename is unsupported,
+publishers use a persistent per-destination advisory lock; unrelated writers must
+cooperate with that lock to prevent clobbering. Select the directory as
 `TRITON_CACHE_DIR` before starting the process. Runtime misses can write there
 normally. This intentionally does not merge into a live cache. The seed manifest
 hashes the complete regular-file payload and rejects symlinks, foreign group

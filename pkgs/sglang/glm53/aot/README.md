@@ -18,7 +18,8 @@ this seed was loaded. Seeded GPU replay, cache-hit evidence, startup savings and
 full-model qualification remain separate tests.
 
 `stage.nix` packages a small staging command. It verifies the seed and exact
-runtime identity and installs to a new directory atomically. If the directory
+runtime identity and installs to a new directory atomically. On filesystems without
+no-replace rename, an advisory lock protects cooperating publishers. If the directory
 already exists it preserves it, including later JIT additions. The caller must
 choose a namespace keyed by the seed's Nix store name; never point the command at
 a shared unversioned cache. The namespace must be writable by the service. The

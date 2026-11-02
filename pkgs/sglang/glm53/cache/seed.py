@@ -2,6 +2,8 @@
 """Export, verify and relocate a pinned Triton warm cache; does not compile kernels."""
 import argparse
 import ctypes
+import errno
+import fcntl
 import hashlib
 import json
 import os
@@ -110,13 +112,40 @@ class staging:
             shutil.rmtree(self.path)
 
 
-def publish(stage, dest):
+def _rename_noreplace(stage, dest):
     # Linux renameat2 prevents replacing even an empty directory in a race.
     libc = ctypes.CDLL(None, use_errno=True)
-    result = libc.renameat2(-100, os.fsencode(stage), -100, os.fsencode(dest), 1)
-    if result:
+    try:
+        rename = libc.renameat2
+    except AttributeError:
+        raise OSError(errno.ENOSYS, 'renameat2 unavailable')
+    if rename(-100, os.fsencode(stage), -100, os.fsencode(dest), 1):
         code = ctypes.get_errno()
         raise OSError(code, os.strerror(code), str(dest))
+
+
+def publish(stage, dest):
+    try:
+        _rename_noreplace(stage, dest)
+        return
+    except OSError as exc:
+        if exc.errno not in {errno.EINVAL, errno.ENOSYS, errno.EOPNOTSUPP}:
+            raise
+    # Some NFS servers reject RENAME_NOREPLACE. All cooperating publishers
+    # lock the same persistent sibling before testing and renaming. Do not
+    # unlink the lock: waiters could otherwise lock different inodes. This
+    # is advisory and cannot prevent replacement by non-cooperating writers.
+    dest = Path(dest).absolute()
+    lock_name = '.triton-seed-publish-' + hashlib.sha256(os.fsencode(dest.name)).hexdigest() + '.lock'
+    flags = os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW
+    fd = os.open(dest.parent / lock_name, flags, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        if os.path.lexists(dest):
+            raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST), str(dest))
+        os.rename(stage, dest)
+    finally:
+        os.close(fd)
 
 
 def verify(seed, ident):
