@@ -45,13 +45,15 @@ writeShellApplication {
     rank=''${1:?usage: glm53-serve RANK [extra SGLang arguments]}
     shift
     export GLM_SGLANG_BIN=${sglang-glm53-rocm}/bin/sglang
+    export GLM_RUNTIME_ID=${builtins.baseNameOf (toString sglang-glm53-rocm)}
     export GLM_PYTHON=${python3}/bin/python3
     export GLM_MODEL_PATH=''${GLM_MODEL_PATH:-/models/GLM-5.3-Flash-FP8}
     export GLM_CONTEXT_LENGTH=''${GLM_CONTEXT_LENGTH:-131072}
     export GLM_MAX_TOTAL_TOKENS=''${GLM_MAX_TOTAL_TOKENS:-131072}
     export GLM_RADIX_CACHE=''${GLM_RADIX_CACHE:-1}
-    # Up to four requests decode together (graphs for batches 1-4); a lone request still replays the batch-1 graph.
-    export GLM_MAX_REQUESTS=''${GLM_MAX_REQUESTS:-4}
+    # Admission and graph capture cover eight independent decoding requests.
+    # Smaller batches replay the next captured shape; MTP remains opt-in.
+    export GLM_MAX_REQUESTS=''${GLM_MAX_REQUESTS:-8}
     export GLM_CUDA_GRAPH=''${GLM_CUDA_GRAPH:-1}
     export SGLANG_ROCM_TRITON_RMSNORM=''${SGLANG_ROCM_TRITON_RMSNORM:-1}
     export SGLANG_GLM53_FUSED_QKVBFG=''${SGLANG_GLM53_FUSED_QKVBFG:-1}
@@ -81,7 +83,7 @@ writeShellApplication {
       export DEBUG_HIP_GRAPH_PM4=1 DEBUG_HIP_GRAPH_PM4_UNQUALIFIED=0 DEBUG_HIP_GRAPH_PM4_SPLIT=1
     fi
     exec bash ${../../../lib/bench/glm53-node.sh} "$rank" \
-      --max-mamba-cache-size 32 --prefill-decode-interval 0 --cuda-graph-bs-decode 1 2 4 "$@"
+      --max-mamba-cache-size 32 --prefill-decode-interval 0 --cuda-graph-bs-decode 1 2 4 8 "$@"
   '';
   meta.description = "GLM-5.3-Flash TP4 rank on Strix Halo";
 }

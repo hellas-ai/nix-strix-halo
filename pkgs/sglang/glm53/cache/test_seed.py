@@ -1,0 +1,82 @@
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+spec = importlib.util.spec_from_file_location('seed', Path(__file__).with_name('seed.py'))
+seed = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(seed)
+
+
+class SeedTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.ident = {'runtime': '/nix/store/abc-sglang', 'target': 'gfx1151',
+                      'configuration': {'graphs': [1, 2, 4, 8]}}
+        self.cache = self.root / 'cache'
+        self.d = self.cache / ('A' * 52)
+        self.d.mkdir(parents=True)
+        (self.d / 'kernel.hsaco').write_bytes(b'compiled')
+        (self.d / 'kernel.json').write_text('{}')
+        self.grp = self.d / '__grp__kernel.json'
+        self.grp.write_text(json.dumps({'child_paths': {
+            'kernel.hsaco': str(self.d / 'kernel.hsaco'), 'kernel.json': str(self.d / 'kernel.json')}}))
+        self.seed = self.root / 'seed'
+
+    def export(self):
+        seed.export(self.cache, self.seed, self.ident)
+
+    def test_relocation_and_verify(self):
+        self.export()
+        seed.verify(self.seed, self.ident)
+        dest = self.root / 'new-cache'
+        seed.install(self.seed, dest, self.ident)
+        values = json.loads((dest / self.d.name / self.grp.name).read_text())['child_paths']
+        self.assertEqual(values['kernel.hsaco'], str(dest / self.d.name / 'kernel.hsaco'))
+        self.assertEqual(Path(values['kernel.hsaco']).read_bytes(), b'compiled')
+        with self.assertRaises((ValueError, OSError)):
+            seed.install(self.seed, dest, self.ident)
+
+    def test_identity_and_corruption_rejected_without_destination(self):
+        self.export()
+        with self.assertRaises(ValueError):
+            seed.verify(self.seed, {**self.ident, 'target': 'gfx000'})
+        (self.seed / 'payload' / self.d.name / 'kernel.hsaco').write_bytes(b'corrupt')
+        dest = self.root / 'new-cache'
+        with self.assertRaises(ValueError):
+            seed.install(self.seed, dest, self.ident)
+        self.assertFalse(dest.exists())
+
+    def test_foreign_group_and_symlink_rejected(self):
+        self.grp.write_text(json.dumps({'child_paths': {'kernel.hsaco': '/tmp/kernel.hsaco'}}))
+        with self.assertRaises(ValueError):
+            self.export()
+        self.assertFalse(self.seed.exists())
+        self.grp.write_text(json.dumps({'child_paths': {'kernel.hsaco': str(self.d / 'kernel.hsaco')}}))
+        (self.d / 'kernel.hsaco').unlink()
+        (self.d / 'kernel.hsaco').symlink_to(self.root / 'foreign')
+        with self.assertRaises(ValueError):
+            self.export()
+
+    def test_unlisted_missing_and_traversal_rejected(self):
+        self.export()
+        extra = self.seed / 'payload' / self.d.name / 'extra'
+        extra.write_bytes(b'x')
+        with self.assertRaises(ValueError): seed.verify(self.seed, self.ident)
+        extra.unlink()
+        (self.seed / 'payload' / self.d.name / 'kernel.hsaco').unlink()
+        with self.assertRaises(ValueError): seed.verify(self.seed, self.ident)
+        with self.assertRaises(ValueError): seed.group(b'{"child_paths":{"../x":"../x"}}', self.d, source=False)
+
+    def test_incomplete_cache_ignored_and_no_overwrite(self):
+        (self.cache / ('B' * 52)).mkdir()
+        self.export()
+        self.assertFalse((self.seed / 'payload' / ('B' * 52)).exists())
+        with self.assertRaises(ValueError): self.export()
+
+
+if __name__ == '__main__':
+    unittest.main()

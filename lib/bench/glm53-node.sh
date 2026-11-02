@@ -95,9 +95,12 @@ case ${GLM_TRANSPORT:-roce} in
     ;;
   *) echo "GLM_TRANSPORT must be roce, tcp or usb4-tp2pp2" >&2; exit 2 ;;
 esac
-export SGLANG_CACHE_DIR="${SGLANG_CACHE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/glm53/$(hostname)/sglang}"
-export AITER_JIT_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/glm53/$(hostname)/aiter/jit"
-export TRITON_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/glm53/$(hostname)/triton"
+# Isolate native/JIT artifacts by the pinned runtime; an explicitly verified
+# writable Triton seed may be selected by the operator through TRITON_CACHE_DIR.
+cache_root="${XDG_CACHE_HOME:-$HOME/.cache}/glm53/$(hostname)/${GLM_RUNTIME_ID:-unversioned}"
+export SGLANG_CACHE_DIR="${SGLANG_CACHE_DIR:-$cache_root/sglang}"
+export AITER_JIT_DIR="${AITER_JIT_DIR:-$cache_root/aiter/jit}"
+export TRITON_CACHE_DIR="${TRITON_CACHE_DIR:-$cache_root/triton}"
 export OMP_NUM_THREADS=${GLM_CPU_THREADS:-8}
 export SGLANG_UNBALANCED_MODEL_LOADING_TIMEOUT_S=${GLM_LOAD_TIMEOUT:-1800}
 

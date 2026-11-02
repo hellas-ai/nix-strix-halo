@@ -364,6 +364,7 @@ let
         rocmSdk = final."therock-rocm-${suffix}";
         therockSource = final."therock-rocm-source-${suffix}";
       };
+      glm53-cache-seed = prev.callPackage ../pkgs/sglang/glm53/cache { };
       glm53-usb4-serve = prev.callPackage ../pkgs/sglang/glm53/usb4 {
         inherit (final)
           glm53-serve

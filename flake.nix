@@ -687,6 +687,7 @@
             "llama-cpp-master-vulkan"
             "llama-cpp-rocm"
             "llama-cpp-vulkan"
+            "glm53-cache-seed"
             "glm53-serve"
             "glm53-usb4-serve"
             "rccl-usb4-topology"
