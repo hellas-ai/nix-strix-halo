@@ -687,6 +687,8 @@
             "llama-cpp-master-vulkan"
             "llama-cpp-rocm"
             "llama-cpp-vulkan"
+            "glm53-wmma-aot"
+            "glm53-aot-stage"
             "glm53-cache-seed"
             "glm53-serve"
             "glm53-usb4-serve"

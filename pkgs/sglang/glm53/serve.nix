@@ -9,6 +9,8 @@
   hostname,
   python3,
   sglang-glm53-rocm,
+  glm53-wmma-aot,
+  glm53-aot-stage,
   therock-python-wheels,
   rocm-pm4-clr-split,
   rocm-pm4-rocr-split,
@@ -46,6 +48,16 @@ writeShellApplication {
     shift
     export GLM_SGLANG_BIN=${sglang-glm53-rocm}/bin/sglang
     export GLM_RUNTIME_ID=${builtins.baseNameOf (toString sglang-glm53-rocm)}
+    # Only the validated fixed WMMA specializations are precompiled. Other
+    # kernels still JIT; graphs remain process-local. An explicit cache or
+    # GLM_AOT=0 keeps the normal writable runtime namespace as a fallback.
+    if [[ ''${GLM_AOT:-1} == 1 && -z ''${TRITON_CACHE_DIR:-} ]]; then
+      export TRITON_CACHE_DIR
+      TRITON_CACHE_DIR="''${XDG_CACHE_HOME:-$HOME/.cache}/glm53/$(hostname)/triton-aot/${builtins.baseNameOf (toString glm53-wmma-aot)}"
+      ${glm53-aot-stage}/bin/glm53-aot-stage \
+        --seed ${glm53-wmma-aot}/seed --identity ${glm53-wmma-aot}/identity.json \
+        --runtime ${sglang-glm53-rocm} --dest "$TRITON_CACHE_DIR"
+    fi
     export GLM_PYTHON=${python3}/bin/python3
     export GLM_MODEL_PATH=''${GLM_MODEL_PATH:-/models/GLM-5.3-Flash-FP8}
     export GLM_CONTEXT_LENGTH=''${GLM_CONTEXT_LENGTH:-131072}

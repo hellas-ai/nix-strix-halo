@@ -1,5 +1,7 @@
 import importlib.util
 import json
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -28,6 +30,21 @@ class SeedTest(unittest.TestCase):
 
     def export(self):
         seed.export(self.cache, self.seed, self.ident)
+
+    def test_cli_roundtrip(self):
+        identity_path = self.root / 'identity.json'
+        identity_path.write_text(json.dumps(self.ident))
+        script = Path(__file__).with_name('seed.py')
+        def invoke(command, *args):
+            return subprocess.run([sys.executable, str(script), command, '--identity', str(identity_path),
+                                   '--seed', str(self.seed), *map(str, args)],
+                                  check=True, capture_output=True, text=True)
+        invoke('export', '--cache', self.cache)
+        invoke('verify')
+        dest = self.root / 'cli-dest'
+        invoke('install', '--dest', dest)
+        paths = json.loads((dest / self.d.name / self.grp.name).read_text())['child_paths']
+        self.assertEqual(Path(paths['kernel.hsaco']).read_bytes(), b'compiled')
 
     def test_relocation_and_verify(self):
         self.export()

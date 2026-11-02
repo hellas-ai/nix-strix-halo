@@ -184,7 +184,7 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     for name in ('export', 'verify', 'install'):
         p = sub.add_parser(name)
-        p.add_argument('--identity', required=True)
+        p.add_argument('--identity', required=True, type=Path)
         p.add_argument('--seed', required=True)
         if name == 'export': p.add_argument('--cache', required=True)
         if name == 'install': p.add_argument('--dest', required=True)

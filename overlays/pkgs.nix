@@ -364,6 +364,8 @@ let
         rocmSdk = final."therock-rocm-${suffix}";
         therockSource = final."therock-rocm-source-${suffix}";
       };
+      glm53-wmma-aot = prev.callPackage ../pkgs/sglang/glm53/aot { inherit (final) sglang-glm53-rocm; };
+      glm53-aot-stage = prev.callPackage ../pkgs/sglang/glm53/aot/stage.nix { };
       glm53-cache-seed = prev.callPackage ../pkgs/sglang/glm53/cache { };
       glm53-usb4-serve = prev.callPackage ../pkgs/sglang/glm53/usb4 {
         inherit (final)
@@ -410,7 +412,7 @@ let
         rocm-pm4-rocr-tmpring = rocmPm4.rocrTmpring;
         # Launcher for this checkout's GLM runtime, with optional PM4 replay.
         glm53-serve = prev.callPackage ../pkgs/sglang/glm53/serve.nix {
-          inherit (final) sglang-glm53-rocm therock-python-wheels;
+          inherit (final) sglang-glm53-rocm therock-python-wheels glm53-wmma-aot glm53-aot-stage;
           rocm-pm4-clr-split = rocmPm4.clrSplit;
           rocm-pm4-rocr-split = rocmPm4.rocrSplit;
           rocm-pm4-bootstrap = rocmPm4.bootstrap;
