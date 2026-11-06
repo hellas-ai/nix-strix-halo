@@ -1,8 +1,6 @@
 {
   lib,
   self,
-  pkgsFor,
-  defaultRocmTarget,
 }:
 
 let
@@ -75,19 +73,6 @@ let
           }) jobs
         );
 
-      mkPkgsForProvider =
-        {
-          rocmProvider,
-          pythonProvider ? "therock-wheels",
-        }:
-        pkgsFor {
-          inherit system rocmProvider pythonProvider;
-        };
-
-      nixpkgsRocmPkgs = lib.optionalAttrs isGateSystem (mkPkgsForProvider {
-        rocmProvider = "nixpkgs";
-      });
-
       checkJobs = lib.optionalAttrs isGateSystem (
         self.checks.x86_64-linux // { vllm-metal-module = self.checks.aarch64-darwin.vllm-metal-module; }
       );
@@ -95,44 +80,36 @@ let
       buildJobs = lib.optionalAttrs isGateSystem ({
         inherit (x86Packages)
           default
-          jaccl
+          glm53-serve
+          sglang-glm53-rocm
+          sglang-rocm-h3
           ec-su-axb35-monitor
           fastflowlm
           kerf-multikernel
           llama-cpp-rocm
           llama-cpp-vulkan
-          llama-cpp-master
           linux-multikernel
-          mlx-rocm
           multikernel-demo-initrd
-          strix-halo-mes-firmware
           therock-rocm
           tokenizers-cpp
-          vllm-rocm
           xrt-amdxdna
           live-iso
           ;
 
         darwin-default = darwinPackages.default;
         darwin-jaccl = darwinPackages.jaccl;
-        darwin-llama-cpp-master-rdma = darwinPackages.llama-cpp-master-rdma;
         inherit (darwinPackages)
           mlx
           mlx-metal
           vllm-metal
           ;
 
-        llama-cpp-rocm-nixpkgs = nixpkgsRocmPkgs.llama-cpp-rocm;
-
         # V620 builders consume these binary gfx1030 artifacts. Keep runtime
         # smoke tests on gfx1151 until the Hydra fleet has V620 hardware.
         gfx1030-llama-cpp-rocm = gfx1030Packages.llama-cpp-rocm;
-        gfx1030-llama-cpp-master-rocm = gfx1030Packages.llama-cpp-master-rocm;
         gfx1030-sglang-rocm = gfx1030Packages.sglang-rocm;
-        gfx1030-therock-python = gfx1030Packages.therock-python;
         gfx1030-therock-python-wheels = gfx1030Packages.therock-python-wheels;
         gfx1030-therock-rocm = gfx1030Packages.therock-rocm;
-        gfx1030-vllm-rocm = gfx1030Packages.vllm-rocm;
       });
 
       smokeJobs = lib.optionalAttrs isGateSystem {
@@ -140,11 +117,8 @@ let
         vllm-metal = darwinPackages.vllm-metal.tests.metal;
         vllm-metal-imports = darwinPackages.vllm-metal.tests.imports;
         vllm-metal-server = darwinPackages.vllm-metal.tests.server;
-        mlx-rocm = x86Benchmarks."bench-mlx-rocm-${defaultRocmTarget.packageSuffix}-gemm-smoke";
         fastflowlm-npu = x86Benchmarks.bench-llama3-2-1b-fastflowlm-short;
-        vllm-rocm =
-          x86Benchmarks."bench-qwen3-0-6b-vllm-rocm-${defaultRocmTarget.packageSuffix}-throughput-smoke";
-        cuda-rtx4090 = x86Benchmarks.bench-cuda-rtx4090-llama-cpp-master-device-smoke;
+
       };
     in
     lib.optionalAttrs isGateSystem {

@@ -629,42 +629,37 @@ pythonPackages.buildPythonApplication (
       platforms = [ "x86_64-linux" ];
     };
   }
-  // lib.optionalAttrs (!buildFromSource) (
-    let
-      version = "0.5.20";
-    in
-    {
-      format = "wheel";
-      buildInputs = [
-        stdenv.cc.cc.lib
-      ];
-      dontUseNinjaBuild = true;
-      postInstall = ''
-        ${lib.concatMapStringsSep "\n" (patch: ''
-          patch --batch --fuzz=0 -p1 -d "$out/${pythonSitePackages}" < ${patch}
-        '') runtimePatches}
-        # Keep component checks in the same Python/ROCm environment as serving.
-        cat > "$out/bin/sglang-python" <<'PY'
-        #!${pythonPackages.python.interpreter}
-        import os
-        import runpy
-        import sys
+  // lib.optionalAttrs (!buildFromSource) ({
+    format = "wheel";
+    buildInputs = [
+      stdenv.cc.cc.lib
+    ];
+    dontUseNinjaBuild = true;
+    postInstall = ''
+      ${lib.concatMapStringsSep "\n" (patch: ''
+        patch --batch --fuzz=0 -p1 -d "$out/${pythonSitePackages}" < ${patch}
+      '') runtimePatches}
+      # Keep component checks in the same Python/ROCm environment as serving.
+      cat > "$out/bin/sglang-python" <<'PY'
+      #!${pythonPackages.python.interpreter}
+      import os
+      import runpy
+      import sys
 
-        if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
-            print("Usage: sglang-python SCRIPT [ARGS...]")
-            raise SystemExit(0 if len(sys.argv) > 1 else 2)
-        sys.argv = sys.argv[1:]
-        sys.path.insert(0, os.path.dirname(os.path.realpath(sys.argv[0])))
-        runpy.run_path(sys.argv[0], run_name="__main__")
-        PY
-        chmod +x "$out/bin/sglang-python"
-      '';
-      preFixup = ''
-        # The Rust radix-tree extension links against libtorch from the wheel.
-        addAutoPatchelfSearchPath ${lib.escapeShellArg "${rocmSitePackages}/torch/lib"}
-      '';
-    }
-  )
+      if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+          print("Usage: sglang-python SCRIPT [ARGS...]")
+          raise SystemExit(0 if len(sys.argv) > 1 else 2)
+      sys.argv = sys.argv[1:]
+      sys.path.insert(0, os.path.dirname(os.path.realpath(sys.argv[0])))
+      runpy.run_path(sys.argv[0], run_name="__main__")
+      PY
+      chmod +x "$out/bin/sglang-python"
+    '';
+    preFixup = ''
+      # The Rust radix-tree extension links against libtorch from the wheel.
+      addAutoPatchelfSearchPath ${lib.escapeShellArg "${rocmSitePackages}/torch/lib"}
+    '';
+  })
   // lib.optionalAttrs buildFromSource (
     let
       version = packageVersion;

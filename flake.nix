@@ -43,39 +43,13 @@
       flake = false;
     };
 
-    llama-cpp-master = {
-      url = "github:ggml-org/llama.cpp";
-      flake = false;
-    };
-
     llama-cpp-spacemit = {
       url = "github:spacemit-com/llama.cpp/v0.1.5";
       flake = false;
     };
 
-    spine-triton = {
-      url = "git+https://github.com/spacemit-com/spine-triton.git?ref=refs/tags/0.5.5&submodules=1";
-      flake = false;
-    };
-
     fastflowlm = {
       url = "github:FastFlowLM/FastFlowLM";
-      flake = false;
-    };
-
-    vllm-src = {
-      url = "github:vllm-project/vllm/v0.30.0";
-      flake = false;
-    };
-
-    vllm-src-legacy = {
-      # kimi-k3 branch: adds KimiK3ForConditionalGeneration (vllm/models/kimi_k3)
-      url = "github:vllm-project/vllm/658f2f56e557e8141f8726b4626c51496d78d914";
-      flake = false;
-    };
-
-    mlx-src = {
-      url = "github:NripeshN/mlx/rocm-support";
       flake = false;
     };
 
@@ -271,11 +245,8 @@
         flake = false;
       };
 
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-d76a29fa" =
-      {
-        url = "github:jrmadsen/pybind11/1a917f1852eb7819b671fc3fa862840f4c491a07";
-        flake = false;
-      };
+    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-d76a29fa".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d";
 
     "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-1cc6846c" =
       {
@@ -299,15 +270,11 @@
       flake = false;
     };
 
-    "therock-src-7-15-gfx1151-base-half-011b45bd" = {
-      url = "github:ROCm/half/207ee58595a64b5c4a70df221f1e6e704b807811";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-base-half-011b45bd".follows =
+      "therock-src-10-0-gfx1151-base-half-011b45bd";
 
-    "therock-src-7-15-gfx1151-base-rocm-cmake-ec512d84" = {
-      url = "github:ROCm/rocm-cmake/10155d7272ea1bf79f6b5a9dbc339657af1aa372";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-base-rocm-cmake-ec512d84".follows =
+      "therock-src-10-0-gfx1151-base-rocm-cmake-ec512d84";
 
     "therock-src-7-15-gfx1151-compiler-amd-llvm-1e702164" = {
       url = "github:ROCm/llvm-project/92fe31231dd83aedaedd822daa2079ca8a445547";
@@ -319,10 +286,8 @@
       flake = false;
     };
 
-    "therock-src-7-15-gfx1151-compiler-spirv-llvm-translator-b9250448" = {
-      url = "github:ROCm/SPIRV-LLVM-Translator/ddeda6468d45cf1e888a0e81e50bc170756a335b";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-compiler-spirv-llvm-translator-b9250448".follows =
+      "therock-src-10-0-gfx1151-compiler-spirv-llvm-translator-b9250448";
 
     "therock-src-7-15-gfx1151-math-libs-libhipcxx-10b48ff4" = {
       url = "github:ROCm/libhipcxx/3ea4c70920e0cdd1bab79d1897043090a93372b6";
@@ -334,132 +299,81 @@
       flake = false;
     };
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-abseil-cpp-471579c4" = {
-      url = "github:abseil/abseil-cpp/255c84dadd029fd8ad25c5efb5933e47beaa00c7";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-abseil-cpp-471579c4".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-abseil-cpp-471579c4";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-cereal-7f708e93" = {
-      url = "github:jrmadsen/cereal/40a30defcb8874270a04836d316502b08904b2bc";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-cereal-7f708e93".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-cereal-7f708e93";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-elfio-cf38c296" = {
-      url = "github:serge1/ELFIO/575bfdb12cd90fa8913660295103549f151d116a";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-elfio-cf38c296".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-elfio-cf38c296";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-filesystem-807165f4" = {
-      url = "github:gulrak/filesystem/8a2edd6d92ed820521d42c94d179462bf06b5ed3";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-filesystem-807165f4".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-filesystem-807165f4";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-gotcha-10fa2c98" = {
-      url = "github:ROCm/GOTCHA/b944da10ff9b3364ef2e4b12e02cb2464e05dd48";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-gotcha-10fa2c98".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-gotcha-10fa2c98";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-json-a3f85fd2" = {
-      url = "github:nlohmann/json/e41905fcb0938a7502d25ea5242c6b41396e21b0";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-json-a3f85fd2".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-json-a3f85fd2";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-perfetto-9d309359" = {
-      url = "github:google/perfetto/eb5ef24c58d13cec289d733d03f0f3f0ed321b12";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-perfetto-9d309359".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-perfetto-9d309359";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-ptl-db721fa0" = {
-      url = "github:jrmadsen/PTL/48df41625430d27ce43cf197fd467a8dda87cb45";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-ptl-db721fa0".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-ptl-db721fa0";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-pybind11-6da66437" = {
-      url = "github:pybind/pybind11/914c06fb252b6cc3727d0eedab6736e88a3fcb01";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-pybind11-6da66437".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-pybind11-6da66437";
 
     "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-dyninst-5f477976" = {
       url = "github:ROCm/dyninst/5dff47bf6fb53e51cdc5e98c8ef6656080931ede";
       flake = false;
     };
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-json-ef3d2b7e" = {
-      url = "github:nlohmann/json/55f93686c01528224f448c19128836e7df245f72";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-json-ef3d2b7e".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-json-ef3d2b7e";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-onetbb-9159eae3" = {
-      url = "github:uxlfoundation/oneTBB/f1862f38f83568d96e814e469ab61f88336cc595";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-onetbb-9159eae3".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-onetbb-9159eae3";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-papi-ae8ec169" = {
-      url = "github:icl-utk-edu/papi/c27003e1642f1c151c9b18ef9e7610072b3c852d";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-papi-ae8ec169".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-papi-ae8ec169";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-perfetto-c27c4344" = {
-      url = "github:google/perfetto/35b3d9845c2f4017865c4dc93fafcf6d202f1651";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-perfetto-c27c4344".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-perfetto-c27c4344";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d" = {
-      url = "github:jrmadsen/pybind11/1a917f1852eb7819b671fc3fa862840f4c491a07";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-fb6426bf" = {
-      url = "github:ROCm/timemory/54ae9d214a63132da22c7cab21c5fb4b7b5049f8";
-      flake = false;
-    };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-fb6426bf".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-fb6426bf";
 
     "therock-src-7-15-gfx1151-third-party-sysdeps-linux-amd-mesa-mesa-fork-a692c85c" = {
       url = "github:ROCm/mesa-fork/22abfc06d7cf4c115ca2e368505d75ba4af174b4";
       flake = false;
     };
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-compute-src-vendored-pyyaml-b64e5974" =
-      {
-        url = "github:yaml/pyyaml/49790e73684bebad1df05ef8d828fa12f685bffb";
-        flake = false;
-      };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-compute-src-vendored-pyyaml-b64e5974".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-compute-src-vendored-pyyaml-b64e5974";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-fmt-db1fc275" =
-      {
-        url = "github:fmtlib/fmt/407c905e45ad75fc29bf0f9bb7c5c2fd3475976f";
-        flake = false;
-      };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-fmt-db1fc275".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-fmt-db1fc275";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-json-c887b002" =
-      {
-        url = "github:nlohmann/json/98386eb08b609c172f9f4bf3e74c8d18c5ad583c";
-        flake = false;
-      };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-json-c887b002".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-json-c887b002";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-811a2531" =
-      {
-        url = "github:ROCm/GOTCHA/6ef1232a0acc99f3340c2ca4c5d23890e9b8a459";
-        flake = false;
-      };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-811a2531".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-811a2531";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-742cff1f" =
-      {
-        url = "github:libunwind/libunwind/24947191d61dda869e039e0414fe97e9f594acd5";
-        flake = false;
-      };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-742cff1f".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-742cff1f";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-d76a29fa" =
-      {
-        url = "github:jrmadsen/pybind11/1a917f1852eb7819b671fc3fa862840f4c491a07";
-        flake = false;
-      };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-d76a29fa".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d";
 
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-1cc6846c" =
-      {
-        url = "github:jrmadsen/yaml-cpp/1b50109f7bea60bd382d8ea7befce3d2bd67da5f";
-        flake = false;
-      };
+    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-1cc6846c".follows =
+      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-1cc6846c";
 
     # END generated TheRock source inputs
   };
@@ -553,22 +467,6 @@
         }:
         let
           sources = if legacyRuntime then legacyTherockSources else defaultTherockSources;
-          suffix = rocmTarget.packageSuffix;
-          hasTherockRocmSource = lib.hasAttrByPath [
-            "rocm"
-            "linux"
-            suffix
-          ] sources;
-          hasTherockPythonSource = lib.hasAttrByPath [
-            "pythonWheels"
-            "targets"
-            suffix
-          ] sources;
-          enableTherockVllm =
-            rocmProvider != "nixpkgs"
-            && pythonProvider == "therock-wheels"
-            && hasTherockRocmSource
-            && hasTherockPythonSource;
         in
         [
           (thunderboltFor legacyRuntime).overlays.default
@@ -584,13 +482,6 @@
             inherit lib therockPythonConfig legacyRuntime;
             provider = pythonProvider;
             inherit rocmTarget;
-          })
-          (import ./overlays/therock-vllm.nix {
-            inherit lib therockPythonConfig;
-            target = rocmTarget;
-            vllmSrc = if legacyRuntime then inputs.vllm-src-legacy else inputs.vllm-src;
-            vllmVersion = if legacyRuntime then "0.26.0.dev0+kimik3" else "0.30.0";
-            enabled = enableTherockVllm;
           })
           (import ./overlays/pkgs.nix {
             inherit
@@ -619,16 +510,11 @@
           pythonProvider ? "therock-wheels",
           cpu ? null,
           legacyRuntime ? false,
-          cudaSupport ? false,
         }:
         import (if legacyRuntime then inputs.nixpkgs-legacy else nixpkgs) {
           inherit system;
           config = {
             allowUnfree = true;
-          }
-          // lib.optionalAttrs cudaSupport {
-            cudaSupport = true;
-            cudaCapabilities = [ "8.9" ];
           };
           overlays = mkOverlays {
             inherit
@@ -642,13 +528,6 @@
         };
 
       defaultPkgsFor = system: pkgsFor { inherit system; };
-      cudaPkgsFor =
-        system:
-        pkgsFor {
-          inherit system;
-          cudaSupport = true;
-        };
-
       perSystem = f: forAllSystems (system: f (defaultPkgsFor system));
 
       mkBenchmarkSuites = import ./lib/bench {
@@ -656,7 +535,6 @@
           lib
           self
           defaultRocmTarget
-          cudaPkgsFor
           benchLib
           ;
       };
@@ -665,8 +543,6 @@
         inherit
           lib
           self
-          pkgsFor
-          defaultRocmTarget
           ;
       };
 
@@ -758,7 +634,6 @@
         npu-exporter = import ./modules/npu-exporter.nix;
         multikernel = import ./modules/multikernel.nix;
         ryzenadj = import ./modules/ryzenadj.nix;
-        tuning = import ./modules/tuning.nix;
         thunderbolt-ibverbs = inputs.thunderbolt-ibverbs.nixosModules.default;
       };
 
@@ -799,26 +674,12 @@
         pkgs:
         let
           system = pkgs.stdenv.hostPlatform.system;
-          s = defaultRocmTarget.packageSuffix;
           aiTools = inputs.nix-ai-tools.packages.${system};
-          piPackage =
-            if pkgs.stdenv.hostPlatform.isDarwin then
-              aiTools.pi.overrideAttrs (old: {
-                nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.darwin.signingUtils ];
-                # Bun's compiled executable retains an invalid linker signature.
-                # Re-sign after fixup so macOS can launch the packaged Pi client.
-                postFixup = (old.postFixup or "") + ''
-                  sign "$out/libexec/pi/pi"
-                '';
-              })
-            else
-              aiTools.pi;
-          cudaPkgs = cudaPkgsFor system;
           packageRuntimeEnv = import ./lib/runtime-env.nix { inherit lib; };
           inherit (packageRuntimeEnv) wrapRuntimeEnv;
           jacclPackage = pkgs.callPackage ./pkgs/jaccl (
             {
-              mlx-src = if pkgs.stdenv.hostPlatform.isDarwin then inputs.mlx-metal-src else inputs.mlx-src;
+              mlx-src = inputs.mlx-metal-src;
             }
             // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
               rdma-core = pkgs.rdma-core-usb4;
@@ -873,47 +734,33 @@
           linuxLocalPackageNames = [
             "amd-npu-exporter"
             "amdgpu-smu-exporter"
-            "amdtop"
             "ec-su-axb35"
             "ec-su-axb35-monitor"
             "fastflowlm"
             "kerf-init"
             "kerf-multikernel"
-            "llama-cpp-master-rocm"
-            "llama-cpp-master-vulkan"
             "llama-cpp-rocm"
             "llama-cpp-vulkan"
             "glm53-wmma-aot"
             "glm53-aot-stage"
-            "glm53-cache-seed"
             "glm53-serve"
-            "glm53-usb4-serve"
-            "rccl-usb4-topology"
             "llvm-aie"
             "mlir-aie"
             "mlir-aie-env"
             "linux-multikernel"
-            "mlx-rocm"
             "mscclpp-rocm"
             "multikernel-demo-initrd"
             "rocm-pm4-bootstrap"
-            "rocm-pm4-clr"
             "rocm-pm4-clr-split"
             "rocm-pm4-prepared-source"
             "rocm-pm4-rocr"
             "rocm-pm4-rocr-split"
-            "rocm-pm4-rocr-tmpring"
             "sglang-glm53-rocm"
             "sglang-rocm"
-            "strix-halo-mes-firmware"
-            "therock-amdsmi"
-            "therock-python"
             "therock-python-wheels"
             "therock-rocm"
-            "therock-rocm-env"
             "tokenizers-cpp"
             "torch-rocm"
-            "vllm-rocm"
             "xrt"
             "xrt-amdxdna"
           ];
@@ -929,18 +776,14 @@
                 {
                   inherit (aiTools) pi;
                 };
-            pi = piPackage;
-            glm53-pi = pkgs.callPackage ./pkgs/glm53-pi {
-              pi = piPackage;
-            };
+            pi = aiTools.pi;
             inherit (pkgs)
               llama-cpp
-              llama-cpp-master
               thunderbolt-ibverbs-bench-tools
               thunderbolt-ibverbs-perftest
               ;
-            jaccl = jacclPackage;
-          };
+          }
+          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin { jaccl = jacclPackage; };
 
           spacemitK3Packages = lib.optionalAttrs (system == "x86_64-linux") (
             let
@@ -954,29 +797,12 @@
               inherit (spacemitPkgs)
                 llama-cpp-spacemit
                 spacemit-k3-runtime
-                spacemit-k3-spine-mlir
                 spacemit-k3-toolchain
-                spine-triton-source
                 ;
             }
           );
 
-          # Two-host vLLM transport-matrix driver. The driver only needs the
-          # vLLM closure to expose both `vllm` and `ray`, so join the default
-          # ROCm vLLM package with ray rather than baking ray into vllm-rocm.
-          vllmPairBenchEnv = pkgs.symlinkJoin {
-            name = "vllm-rocm-${s}-ray-env";
-            paths = [
-              pkgs.vllm-rocm
-              pkgs.${therockPythonConfig.packagesAttr}.ray
-            ];
-          };
-
           linuxPackages =
-            let
-              mlxRocm = pkgs.mlx-rocm;
-              mlxLmRocm = mkMlxLm { mlxPackage = mlxRocm; };
-            in
             lib.genAttrs (availableDerivationNames linuxLocalPackageNames) (name: pkgs.${name})
             // {
               inherit (pkgs)
@@ -987,15 +813,9 @@
                 thunderbolt-ibverbs
                 thunderbolt-ibverbs-linux-thunderbolt
                 ;
-              inherit (cudaPkgs) llama-cpp-cuda llama-cpp-master-cuda;
               live-iso = self.nixosConfigurations.live-iso.config.system.build.isoImage;
-              mlx = mlxRocm;
-              mlx-lm = mlxLmRocm;
               npu-toolchain = pkgs.mlir-aie-env;
-              "strix-halo-vllm-pair-bench-${s}" = pkgs.callPackage ./pkgs/strix-halo-vllm-pair-bench {
-                vllmPackage = vllmPairBenchEnv;
-                packageSuffix = s;
-              };
+
             };
 
           darwinPackages =
@@ -1046,7 +866,6 @@
               };
             in
             {
-              inherit (pkgs) llama-cpp-master-rdma;
               mlx = mlxMetal;
               mlx-lm = mlxLm;
               mlx-metal = mlxMetalBackend;
@@ -1066,9 +885,8 @@
         pkgs:
         let
           system = pkgs.stdenv.hostPlatform.system;
-          s = defaultRocmTarget.packageSuffix;
           runtimeEnv = import ./lib/runtime-env.nix { inherit lib; };
-          inherit (runtimeEnv) mkApp wrapRuntimeEnv;
+          inherit (runtimeEnv) mkApp;
 
           # Positional helper. `mkApp` is the structured form; this is
           # the inline version for entries where the structure adds no
@@ -1077,68 +895,14 @@
             package: binary: description:
             mkApp { inherit package binary description; };
 
-          # Wrap the default-target llama-cpp-rocm with the target's HSA
-          # env once; the -rocm apps point at that wrapped package. For
-          # non-default targets, consumers use legacyPackages directly.
-          llamaRocmRuntime = wrapRuntimeEnv {
-            inherit pkgs;
-            package = pkgs.llama-cpp-rocm;
-            name = "llama-cpp-rocm-${s}-runtime";
-            env = lib.optionalAttrs (defaultRocmTarget.hsaOverride != null) {
-              HSA_OVERRIDE_GFX_VERSION = defaultRocmTarget.hsaOverride;
-            };
-          };
-
           genericApps = {
-            glm53-pi =
-              ap self.packages.${system}.glm53-pi "glm53-pi"
-                "Run Pi against GLM-5.3-Flash on the Strix cluster";
             pi-wrap =
               ap self.packages.${system}.pi-wrap "pi-wrap"
                 "Run pi with provider settings from environment";
-            llama-cli = ap pkgs.llama-cpp "llama-cli" "Run llama-cli";
-            llama-server = ap pkgs.llama-cpp "llama-server" "Run llama-server";
-            llama-rpc-server = ap pkgs.llama-cpp "llama-rpc-server" "Run the llama.cpp RPC server";
-            llama-cli-master = ap pkgs.llama-cpp-master "llama-cli" "Run llama-cli from llama.cpp HEAD";
-            llama-server-master =
-              ap pkgs.llama-cpp-master "llama-server"
-                "Run llama-server from llama.cpp HEAD";
-            llama-rpc-server-master =
-              ap pkgs.llama-cpp-master "llama-rpc-server"
-                "Run the llama.cpp HEAD RPC server";
           };
 
           linuxApps = {
-            llama-cli-rocm =
-              ap llamaRocmRuntime "llama-cli"
-                "Run llama-cli with ROCm (default target ${defaultRocmTarget.description})";
-            llama-server-rocm =
-              ap llamaRocmRuntime "llama-server"
-                "Run llama-server with ROCm (default target ${defaultRocmTarget.description})";
-            llama-rpc-server-rocm =
-              ap llamaRocmRuntime "llama-rpc-server"
-                "Run the llama.cpp RPC server with ROCm (default target ${defaultRocmTarget.description})";
             flm = ap pkgs.fastflowlm "flm" "Run the FastFlowLM CLI on AMD Ryzen AI NPUs";
-            "strix-halo-vllm-pair-bench-${s}" =
-              ap self.packages.${system}."strix-halo-vllm-pair-bench-${s}" "strix-halo-vllm-pair-bench-${s}"
-                "Run vLLM transport-matrix scenarios across a Strix Halo pair";
-            therock-rocm-env =
-              ap pkgs.therock-rocm-env "therock-rocm-${s}-env"
-                "Run a command in the pinned TheRock ROCm ${s} environment";
-            therock-python =
-              ap pkgs.therock-python "therock-python"
-                "Run Python in the pinned TheRock ROCm/PyTorch wheel environment";
-            therock-python-env =
-              ap pkgs.therock-python "therock-python-env"
-                "Run a command in the pinned TheRock ROCm/PyTorch wheel environment";
-            mlx-lm = ap self.packages.${system}.mlx-lm "mlx_lm" "Run the MLX LM CLI with ROCm";
-            mlx-lm-generate =
-              ap self.packages.${system}.mlx-lm "mlx_lm.generate"
-                "Generate text with MLX LM on ROCm";
-            mlx-lm-chat = ap self.packages.${system}.mlx-lm "mlx_lm.chat" "Run the MLX LM chat CLI on ROCm";
-            mlx-lm-server =
-              ap self.packages.${system}.mlx-lm "mlx_lm.server"
-                "Run the MLX LM HTTP server on ROCm";
             sglang-rocm = ap pkgs.sglang-rocm "sglang" "Run SGLang with ROCm";
 
             live-iso-vm =
@@ -1178,12 +942,6 @@
               vllmMetal = self.packages.${system}.vllm-metal;
             in
             {
-              llama-cli-master-rdma =
-                ap pkgs.llama-cpp-master-rdma "llama-cli"
-                  "Run llama-cli from llama.cpp HEAD with Apple RDMA support";
-              llama-rpc-server-master-rdma =
-                ap pkgs.llama-cpp-master-rdma "llama-rpc-server"
-                  "Run the llama.cpp HEAD RPC server with Apple RDMA support";
               mlx-lm = ap mlxLm "mlx_lm" "Run the MLX LM CLI";
               mlx-lm-generate = ap mlxLm "mlx_lm.generate" "Generate text with MLX LM";
               mlx-lm-chat = ap mlxLm "mlx_lm.chat" "Run the MLX LM chat CLI";
@@ -1219,140 +977,6 @@
                   ${command}
                   touch "$out"
                 '';
-
-            packageSurface =
-              let
-                plain = builtins.unsafeDiscardStringContext;
-              in
-              assert
-                self.packages.${system}.llama-cpp-rocm.drvPath == (pkgsFor { inherit system; })
-                .llama-cpp-rocm.drvPath;
-              assert self.packages.${system}.vllm-rocm.drvPath == (pkgsFor { inherit system; }).vllm-rocm.drvPath;
-              assert !(self.packages.${system} ? llama-cpp-rocm-gfx1151);
-              assert !(self.packages.${system} ? vllm-rocm-therock-gfx1151);
-              assert !(self.legacyPackages.${system}.gfx1103 ? vllm-rocm);
-              assert self.legacyPackages.${system}.gfx1030 ? vllm-rocm;
-              pkgs.runCommandLocal "ci-package-surface"
-                {
-                  meta.maintainers = with lib.maintainers; [ georgewhewell ];
-                }
-                ''
-                  cat > "$out" <<'EOF'
-                  default llama-cpp-rocm: ${plain self.packages.${system}.llama-cpp-rocm.drvPath}
-                  legacy gfx1151 llama-cpp-rocm: ${plain self.legacyPackages.${system}.gfx1151.llama-cpp-rocm.drvPath}
-                  legacy gfx1103 llama-cpp-rocm: ${plain self.legacyPackages.${system}.gfx1103.llama-cpp-rocm.drvPath}
-                  legacy gfx1030 vllm-rocm: ${plain self.legacyPackages.${system}.gfx1030.vllm-rocm.drvPath}
-                  default vllm-rocm: ${plain self.packages.${system}.vllm-rocm.drvPath}
-                  EOF
-                '';
-
-            cudaHostDriverRuntime =
-              let
-                cudaBenchmark = self.benchmarks.${system}.bench-cuda-rtx4090-llama-cpp-master-device-smoke;
-                cudaBenchmarkMetadata = builtins.toJSON (
-                  removeAttrs cudaBenchmark.passthru.benchmark [ "command" ]
-                );
-                runnerConfig =
-                  (lib.nixosSystem {
-                    inherit system;
-                    modules = [
-                      self.nixosModules.benchmark-runner
-                      (
-                        { config, ... }:
-                        {
-                          nixpkgs.config.allowUnfree = true;
-                          boot.kernelParams = [ "iommu=off" ];
-                          hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.latest;
-                          benchmark.runners.cuda-rtx4090.gpus = [
-                            {
-                              type = "nvidia";
-                              arch = "rtx4090";
-                            }
-                          ];
-                        }
-                      )
-                    ];
-                  }).config;
-                runnerMetadata = builtins.toJSON {
-                  features = runnerConfig.nix.settings.system-features;
-                  sandboxPaths = runnerConfig.nix.settings.extra-sandbox-paths;
-                };
-              in
-              pkgs.runCommandLocal "ci-cuda-host-driver-runtime"
-                {
-                  nativeBuildInputs = [ pkgs.jq ];
-                  meta.maintainers = with lib.maintainers; [ georgewhewell ];
-                }
-                ''
-                  cat > benchmark.json <<'JSON'
-                  ${cudaBenchmarkMetadata}
-                  JSON
-
-                  cat > runner.json <<'JSON'
-                  ${runnerMetadata}
-                  JSON
-
-                  jq -e '
-                    .env.LD_LIBRARY_PATH == "/run/opengl-driver-lib"
-                    and (.requirements.sandboxPaths | index("/run/opengl-driver") != null)
-                    and (.requirements.sandboxPaths | index("/run/opengl-driver-lib") != null)
-                    and .target.runtimeDriver.libraryPath == "/run/opengl-driver-lib"
-                    and (.target.runtimeDriver | has("binPath") | not)
-                    and .tool.packageRole == "llama-cpp-master-cuda"
-                    and (.packages | index("nvidia-x11") == null)
-                  ' benchmark.json
-
-                  jq -e '
-                    (.features | index("benchmark") != null)
-                    and (.features | index("rtx4090") != null)
-                    and (.sandboxPaths | index("/dev/nvidia0?") != null)
-                    and (.sandboxPaths | index("/run/opengl-driver") != null)
-                    and (.sandboxPaths | index("/run/opengl-driver-lib=/run/opengl-driver/lib") != null)
-                    and (.sandboxPaths | map(select(test("^/nix/store/.*nvidia-x11"))) | length) == 1
-                    and (.sandboxPaths | map(select(test("benchmark-nvidia-driver"))) | length) == 0
-                  ' runner.json
-
-                  touch "$out"
-                '';
-
-            # Build the pair-bench driver against stub vLLM/RDMA/GCC closures so
-            # CI validates the wrapper, matrix script, and client without the
-            # heavy ROCm closure or a real two-host lab.
-            fakeVllmEnv = pkgs.runCommandLocal "ci-fake-vllm-env" { } ''
-              mkdir -p "$out/bin"
-              for exe in vllm ray python python3; do
-                printf '%s\n' \
-                  '#!/bin/sh' \
-                  'echo "fake $(basename "$0") $*"' \
-                  > "$out/bin/$exe"
-                chmod +x "$out/bin/$exe"
-              done
-            '';
-            fakeRdmaCore = pkgs.runCommandLocal "ci-fake-rdma-core" { } ''
-              mkdir -p "$out/bin" "$out/lib"
-              touch "$out/lib/libibverbs.so.1"
-              printf '%s\n' \
-                '#!/bin/sh' \
-                'echo "device"' \
-                'echo "------"' \
-                'echo "usb4_rdma0"' \
-                > "$out/bin/ibv_devices"
-              chmod +x "$out/bin/ibv_devices"
-            '';
-            fakeGcc = pkgs.runCommandLocal "ci-fake-gcc-prefix" { } ''
-              mkdir -p "$out/bin"
-              printf '%s\n' \
-                '#!/bin/sh' \
-                'echo "fake gcc $*"' \
-                > "$out/bin/gcc"
-              chmod +x "$out/bin/gcc"
-            '';
-            vllmPairBenchCheckPackage = pkgs.callPackage ./pkgs/strix-halo-vllm-pair-bench {
-              gcc = fakeGcc;
-              rdma-core = fakeRdmaCore;
-              vllmPackage = fakeVllmEnv;
-              packageSuffix = "ci";
-            };
 
             multikernelEval = lib.nixosSystem {
               inherit system;
@@ -1479,28 +1103,11 @@
             nixfmt = runSourceCheck "nixfmt" [
               pkgs.nixfmt-tree
             ] "treefmt --tree-root . --walk filesystem --fail-on-change .";
-            cuda-host-driver-runtime = cudaHostDriverRuntime;
             multikernel-demo-initrd = multikernelInitrd;
             multikernel-kerf = multikernelKerf;
             multikernel-kernel-config = multikernelKernelConfig;
             multikernel-module = multikernelModule;
-            package-surface = packageSurface;
-            vllm-pair-bench-dry-run =
-              pkgs.runCommandLocal "ci-vllm-pair-bench-dry-run"
-                {
-                  nativeBuildInputs = [
-                    pkgs.gnugrep
-                    pkgs.python3
-                    vllmPairBenchCheckPackage
-                  ];
-                  meta.maintainers = with lib.maintainers; [ georgewhewell ];
-                }
-                ''
-                  bash -n ${./lib/bench/vllm-transport-matrix.sh}
-                  python3 -m py_compile ${./lib/bench/vllm-stream-client.py}
-                  strix-halo-vllm-pair-bench-ci --scenario qwen-peak --dry-run | tee "$out"
-                  grep -q "dry-run: not invoking" "$out"
-                '';
+
           }
         )
         // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "aarch64-darwin") {

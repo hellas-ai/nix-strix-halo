@@ -24,7 +24,7 @@
 # gfx11 encoder rejected. clrSplit/rocrSplit fix those two gates and log every remaining rejection
 # as "[hipGraph][PM4-WHY]". The historical run retained 98.3% of packets; its logprobs were
 # bit-identical to the 8.1%-retained PM4 run, not to the stock HIP runtime. That historical
-# coverage and numerical comparison do not qualify another model run; see docs/ds41-pm4-round2.md.
+# coverage and numerical comparison do not qualify another model run.
 #
 # Equivalence with Codex's derivations (clr-sdk10-pm4-7.15.26333-pm4-7dda3ac-kpack, out 9g40fnkc;
 # rocr-sdk10-pm4-scratchless-tmpring-diagnostic-hypothesis-1, out k69q8hw3): the prepared source is

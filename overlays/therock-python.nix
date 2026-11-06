@@ -51,7 +51,6 @@ final: prev: {
             };
         in
         {
-          amdsmi = final."therock-amdsmi-${s}";
           torch = wheels;
           torchvision = wheels;
           triton = wheels;

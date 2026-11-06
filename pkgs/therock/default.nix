@@ -13,22 +13,6 @@ let
   therockPython = prev.${therockPythonConfig.packageAttr};
   therockPythonPackages = prev.${therockPythonConfig.packagesAttr};
 
-  targetBySuffix = lib.listToAttrs (
-    map (rocmTarget: {
-      name = rocmTarget.packageSuffix;
-      value = rocmTarget;
-    }) rocmTargets
-  );
-
-  targetFor =
-    suffix:
-    if builtins.hasAttr suffix targetBySuffix then
-      targetBySuffix.${suffix}
-    else
-      throw "missing TheRock target config for ${suffix}";
-
-  hsaOverrideFor = rocmTarget: rocmTarget.hsaOverride or null;
-
   sourcePinsByTarget = therockRocmSourcePins.targets;
 
   sourceFor =
@@ -69,27 +53,13 @@ let
   mkTherockRocmSdkAttrs =
     suffix: source:
     let
-      rocmTarget = targetFor suffix;
       sdk = prev.callPackage ./rocm-sdk {
         target = suffix;
         inherit (source) version url hash;
       };
-      env = prev.callPackage ./rocm-env {
-        therockRocmSdk = sdk;
-        rdmaCore = final.rdma-core;
-        packageSuffix = suffix;
-        hsaOverrideGfxVersion = hsaOverrideFor rocmTarget;
-      };
-      rocshmemEnv = prev.callPackage ./rocm-rocshmem-env {
-        therockRocmSdk = sdk;
-        therockRocmEnv = env;
-        packageSuffix = suffix;
-      };
     in
     {
       "therock-rocm-${suffix}" = sdk;
-      "therock-rocm-${suffix}-env" = env;
-      "therock-rocm-${suffix}-rocshmem-env" = rocshmemEnv;
     };
 
   therockRocmSdkPerArch = lib.foldl' lib.recursiveUpdate { } (
@@ -108,17 +78,7 @@ let
     assert lib.assertMsg (wheelSources.pythonTag == therockPythonConfig.pythonTag)
       "TheRock wheel pin for ${suffix} uses ${wheelSources.pythonTag}, but Python config expects ${therockPythonConfig.pythonTag}";
     {
-      "therock-python-${suffix}" = prev.callPackage ./python-env {
-        inherit
-          therockPython
-          wheels
-          wheelSources
-          ;
-      };
       "therock-python-wheels-${suffix}" = wheels;
-      "therock-amdsmi-${suffix}" = therockPythonPackages.callPackage ./amdsmi {
-        wheels = final."therock-python-wheels-${suffix}";
-      };
       "torch-rocm-${suffix}" = final."therock-python-wheels-${suffix}";
     };
 
