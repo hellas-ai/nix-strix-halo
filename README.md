@@ -180,7 +180,7 @@ The package set is parameterised over three axes:
 
 | axis | tag/value source | default |
 |---|---|---|
-| rocm provider | `lib.rocmProviders` (`therock-bin`, `therock-source`, `nixpkgs`) | `therock-bin` |
+| rocm provider | `lib.rocmProviders` (`therock-bin`, `nixpkgs`) | `therock-bin` |
 | python provider | `lib.pythonProviders` (`therock-wheels`; future stubs in `lib.pythonProviderStubs`) | `therock-wheels` |
 | GPU target | `pkgs/therock/targets.nix` | `gfx1151` |
 
@@ -250,13 +250,11 @@ Example RDMA RPC server instance:
 ## Hydra / CI
 
 Hydra reads the root flake's `hydraJobs` output. Required PR CI is split
-into four gates:
+into three gates:
 
 - `ci.checks` runs source/meta checks such as formatting and Nix linting.
 - `ci.build` builds the package surface, including cross-platform package
   outputs and provider variants.
-- `ci.source` builds the source-pinned TheRock SDK and every downstream
-  package affected by that pin or the `therock-source` provider.
 - `ci.smoke` runs one small real-hardware smoke per accelerated engine.
 
 The separate `hydraBenchmarkJobs` output is used by the background benchmark
@@ -266,7 +264,6 @@ required for PR merge.
 ```bash
 nix build .#hydraJobs.x86_64-linux.ci.checks
 nix build .#hydraJobs.x86_64-linux.ci.build
-nix build .#hydraJobs.x86_64-linux.ci.source
 nix build .#hydraJobs.x86_64-linux.ci.smoke
 nix build .#hydraBenchmarkJobs.x86_64-linux.bench-mlx-rocm-gfx1151-gemm-smoke
 ```

@@ -27,23 +27,7 @@ let
   suffix = rocmTarget.packageSuffix;
   firstBuildTarget = builtins.head rocmTarget.buildTargets;
 
-  # The monolithic source build exposes the same headers, libraries, and HIP
-  # compiler as the split ROCm packages expected by nixpkgs consumers. Present
-  # the three-package subset llama.cpp asks for as a small compatibility scope
-  # so selecting `therock-source` changes its actual derivation graph, not just
-  # the provider label used by Hydra.
-  therockSourceSdk = final."therock-rocm-${suffix}";
-  activeRocmPackages =
-    if rocmProvider == "therock-source" then
-      {
-        clr = therockSourceSdk // {
-          hipClangPath = "${therockSourceSdk}/lib/llvm/bin";
-        };
-        hipblas = therockSourceSdk;
-        rocblas = therockSourceSdk;
-      }
-    else
-      final.rocmPackages;
+  activeRocmPackages = final.rocmPackages;
 
   rocmOverride = {
     rocmSupport = true;
@@ -74,7 +58,7 @@ let
   mlxNanobind = final.python3Packages.callPackage ../pkgs/mlx/nanobind-2_13.nix { };
   finalHas = name: builtins.hasAttr name final;
 
-  rocmProviderHasTherockAttrs = rocmProvider == "therock-bin" || rocmProvider == "therock-source";
+  rocmProviderHasTherockAttrs = rocmProvider == "therock-bin";
   pythonProviderHasTherockAttrs = pythonProvider == "therock-wheels";
   supportsTherockRocm =
     rocmProviderHasTherockAttrs
@@ -212,11 +196,7 @@ let
     drv:
     drv.overrideAttrs (old: {
       env.ROCM_PATH = activeRocmPackages.clr;
-      cmakeFlags =
-        (old.cmakeFlags or [ ])
-        ++ lib.optionals (rocmProvider == "therock-source") [
-          (lib.cmakeFeature "CMAKE_HIP_COMPILER" "${therockSourceSdk}/bin/therock-hip-clang++")
-        ];
+
     });
 
   # macOS 26 exposes Apple Thunderbolt RDMA through the SDK's infiniband
