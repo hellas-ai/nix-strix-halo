@@ -1,5 +1,6 @@
 {
   lib,
+  mediaRuntime ? false,
   stdenv,
   fetchurl,
   therockPython,
@@ -25,7 +26,7 @@ let
   legacyRuntime = lib.hasPrefix "7.15" wheelSources.rocmVersion;
   dropAql =
     phase:
-    if legacyRuntime then
+    if legacyRuntime || mediaRuntime then
       lib.replaceStrings
         [
           "# HSA dlopens the unversioned AQL profiling extension. The wheel only\n# ships its versioned SONAME, so counter collection otherwise aborts.\naql_lib=\"$site/_rocm_sdk_core/lib\"\nif [ -f \"$aql_lib/libhsa-amd-aqlprofile64.so.1\" ] \\\n  && [ ! -e \"$aql_lib/libhsa-amd-aqlprofile64.so\" ] \\\n  && [ ! -L \"$aql_lib/libhsa-amd-aqlprofile64.so\" ]; then\n  ln -s libhsa-amd-aqlprofile64.so.1 \"$aql_lib/libhsa-amd-aqlprofile64.so\"\nfi\n\n"
@@ -47,7 +48,7 @@ let
     libxcrypt
     libdrm
   ]
-  ++ lib.optional legacyRuntime rdma-core
+  ++ lib.optional (legacyRuntime || mediaRuntime) rdma-core
   ++ [
     pciutils
     ocl-icd

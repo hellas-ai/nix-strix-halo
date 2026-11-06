@@ -1,5 +1,6 @@
 {
   lib,
+  mediaRuntime ? false,
   provider ? "therock-bin",
   rocmTarget,
   rocmTargets,
@@ -22,7 +23,7 @@ let
   assertionOk = providers.assertRocmProvider provider;
 
   therockBinOverlay = import ../pkgs/therock {
-    inherit lib rocmTargets;
+    inherit lib rocmTargets mediaRuntime;
     target = rocmTarget;
     therockRocmSources = sources.rocm;
     therockPythonWheelSources = sources.pythonWheels;

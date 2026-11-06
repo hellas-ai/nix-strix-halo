@@ -1,6 +1,7 @@
 {
   inputs,
   lib,
+  mediaRuntime ? false,
   inputVersion,
   rocmTarget,
   rocmProvider ? "therock-bin",
@@ -166,6 +167,7 @@ let
     }
     // lib.optionalAttrs (supportsTherockRocm && supportsTherockPython) {
       sglang-rocm = prev.callPackage ../pkgs/sglang {
+        inherit mediaRuntime;
         buildFromSource = legacyRuntime;
         pythonPackages = final.${therockPythonConfig.packagesAttr};
         rocmSdk = final."therock-rocm-${suffix}";
@@ -227,3 +229,17 @@ let
   );
 in
 linuxPackages
+// lib.optionalAttrs mediaRuntime {
+  # The video module's Vulkan runner retains ae37's RPC/no-UI package identity.
+  llama-cpp = (prev.llama-cpp.override { rpcSupport = true; }).overrideAttrs (old: {
+    npmDeps = null;
+    nativeBuildInputs = lib.filter (x: x.pname or "" != "npm-config-hook") (
+      old.nativeBuildInputs or [ ]
+    );
+    preConfigure = ''
+      prependToVar cmakeFlags "-DLLAMA_BUILD_COMMIT:STRING=$(cat COMMIT)"
+    '';
+    cmakeFlags = (old.cmakeFlags or [ ]) ++ [ (lib.cmakeBool "LLAMA_BUILD_UI" false) ];
+    postFixup = old.postFixup or "";
+  });
+}

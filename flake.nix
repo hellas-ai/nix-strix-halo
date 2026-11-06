@@ -464,22 +464,28 @@
           pythonProvider ? "therock-wheels",
           cpu ? null,
           legacyRuntime ? false,
+          mediaRuntime ? false,
         }:
         let
           sources = if legacyRuntime then legacyTherockSources else defaultTherockSources;
         in
         [
-          (thunderboltFor legacyRuntime).overlays.default
-          (thunderboltRenamesOverlay legacyRuntime)
+          (thunderboltFor (legacyRuntime || mediaRuntime)).overlays.default
+          (thunderboltRenamesOverlay (legacyRuntime || mediaRuntime))
           multikernelOverlay
           (import ./overlays/rocm.nix {
-            inherit lib therockPythonConfig;
+            inherit lib therockPythonConfig mediaRuntime;
             provider = rocmProvider;
             inherit rocmTarget rocmTargets;
             inherit sources;
           })
           (import ./overlays/python.nix {
-            inherit lib therockPythonConfig legacyRuntime;
+            inherit
+              lib
+              therockPythonConfig
+              legacyRuntime
+              mediaRuntime
+              ;
             provider = pythonProvider;
             inherit rocmTarget;
           })
@@ -492,6 +498,7 @@
               rocmProvider
               pythonProvider
               legacyRuntime
+              mediaRuntime
               ;
             inherit sources;
           })
@@ -510,6 +517,7 @@
           pythonProvider ? "therock-wheels",
           cpu ? null,
           legacyRuntime ? false,
+          mediaRuntime ? false,
         }:
         import (if legacyRuntime then inputs.nixpkgs-legacy else nixpkgs) {
           inherit system;
@@ -523,6 +531,7 @@
               pythonProvider
               cpu
               legacyRuntime
+              mediaRuntime
               ;
           };
         };
@@ -655,6 +664,19 @@
     // {
       # Per-target pkgs sets. Use to escape-hatch to a non-default rocm
       # target: `nix build .#legacyPackages.x86_64-linux.gfx1103.llama-cpp-rocm`.
+      mediaPackages = forAllSystems (
+        system:
+        lib.listToAttrs (
+          map (rocmTarget: {
+            name = rocmTarget.packageSuffix;
+            value = pkgsFor {
+              inherit system rocmTarget;
+              mediaRuntime = true;
+            };
+          }) rocmTargets
+        )
+      );
+
       legacyPackages = forAllSystems (
         system:
         lib.listToAttrs (

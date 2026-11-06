@@ -3,6 +3,7 @@
 # nixpkgs defaults.
 {
   lib,
+  mediaRuntime ? false,
   legacyRuntime ? false,
   target,
   pythonConfig ? import ../pkgs/therock/python-config.nix { inherit lib; },
@@ -64,7 +65,7 @@ final: prev: {
           # Package checks must not pick up an unrelated builder GPU.  The
           # architecture-specific hardware smokes remain separate derivations.
         }
-        // lib.optionalAttrs (!legacyRuntime) {
+        // lib.optionalAttrs (!legacyRuntime && !mediaRuntime) {
           safetensors = pyprev.safetensors.overridePythonAttrs (old: {
             preCheck = (old.preCheck or "") + ''
               export CUDA_VISIBLE_DEVICES=-1

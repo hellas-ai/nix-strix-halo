@@ -1,5 +1,6 @@
 {
   lib,
+  mediaRuntime ? false,
   target,
   rocmTargets,
   therockRocmSources,
@@ -70,9 +71,21 @@ let
     rocmTarget:
     let
       suffix = rocmTarget.packageSuffix;
-      wheelSources = pythonWheelSourcesFor rocmTarget;
+      baseWheelSources = pythonWheelSourcesFor rocmTarget;
+      wheelSources =
+        baseWheelSources
+        // lib.optionalAttrs mediaRuntime {
+          packages = baseWheelSources.packages // {
+            rocm-bootstrap = therockPythonWheelSources.mediaBootstrap;
+          };
+        };
       wheels = prev.callPackage ./python-wheels {
-        inherit therockPython therockPythonPackages wheelSources;
+        inherit
+          therockPython
+          therockPythonPackages
+          wheelSources
+          mediaRuntime
+          ;
       };
     in
     assert lib.assertMsg (wheelSources.pythonTag == therockPythonConfig.pythonTag)

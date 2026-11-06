@@ -1,5 +1,6 @@
 {
   lib,
+  mediaRuntime ? false,
   legacyRuntime ? false,
   provider ? "nixpkgs",
   rocmTarget ? null,
@@ -48,7 +49,7 @@ let
     else if provider == "therock-wheels" then
       assert lib.assertMsg (rocmTarget != null) "therock-wheels python provider requires rocmTarget";
       import ./therock-python.nix {
-        inherit lib legacyRuntime;
+        inherit lib legacyRuntime mediaRuntime;
         target = rocmTarget;
         pythonConfig = therockPythonConfig;
       } final prev
