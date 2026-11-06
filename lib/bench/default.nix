@@ -101,6 +101,11 @@ let
           package = pkgs.ds4-rocm;
           target = defaultTargetMetadata;
         }).benchmarks;
+      moeExpertBenchmarks =
+        (import ./moe-expert-microbench/benchmark.nix {
+          inherit pkgs;
+          target = defaultTargetMetadata;
+        }).benchmarks;
       vllmBenchmarks =
         (import ./vllm.nix {
           inherit pkgs modelsRoot;
@@ -117,6 +122,7 @@ let
     flattenBenchmarks acceleratedBenchmarks
     // flattenBenchmarks fastflowlmBenchmarks
     // flattenBenchmarks ds4Benchmarks
+    // flattenBenchmarks moeExpertBenchmarks
     // flattenBenchmarks vllmBenchmarks
     // flattenBenchmarks mlxRocmBenchmarks
   );

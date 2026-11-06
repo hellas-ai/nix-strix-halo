@@ -1,0 +1,115 @@
+--- a/sglang/kernels/ops/gemm/glm53_wmma_gemv.py
++++ b/sglang/kernels/ops/gemm/glm53_wmma_gemv.py
+@@ -16,6 +16,7 @@
+ """
+ import functools
+ import os
++import weakref
+ 
+ import torch
+ import triton
+@@ -68,6 +69,48 @@
+     return block_n, splits or max(1, k // 1024), ksub, warps, stages
+ 
+ 
++# 0035: 4 KiB FP8 row strides distribute poorly across this GPU's memory system.
++# A copy with 256 unused bytes between rows keeps every logical FP8 value and every scale unchanged.
++_PADDED_WEIGHTS = {}
++
++
++@functools.lru_cache(maxsize=None)
++def padded_weights_enabled():
++    return os.environ.get("SGLANG_GLM53_WMMA_PAD_WEIGHTS", "0") == "1"
++
++
++def prepare_padded_weight(weight, force_refresh=False):
++    if not padded_weights_enabled() or weight.ndim != 2 or weight.dtype != torch.float8_e4m3fn:
++        return weight
++    n, k = weight.shape
++    if k != 4096 or (n, k) not in SHAPES or not weight.is_contiguous():
++        return weight
++    key = id(weight)
++    geometry = (weight.data_ptr(), tuple(weight.shape), tuple(weight.stride()), weight.dtype, weight.device)
++    entry = _PADDED_WEIGHTS.get(key)
++    valid = entry is not None and entry[0]() is weight and entry[1] == geometry
++    version = weight._version
++    if valid and entry[2] == version and not force_refresh:
++        return entry[3]
++    capturing = weight.is_cuda and torch.cuda.is_current_stream_capturing()
++    if capturing:
++        # Allocation/copy inside capture would add an entire weight copy to every replay.
++        # A new or modified weight must be warmed outside capture; the contiguous fallback remains correct.
++        return weight
++    if valid:
++        padded = entry[3]  # preserve the pointer used by already captured graphs on hot reload
++    else:
++        storage = torch.empty((n, k + 256), dtype=weight.dtype, device=weight.device)
++        padded = storage[:, :k]
++    padded.copy_(weight)
++    def release(ref, cache_key=key):
++        current = _PADDED_WEIGHTS.get(cache_key)
++        if current is not None and current[0] is ref:
++            del _PADDED_WEIGHTS[cache_key]
++    _PADDED_WEIGHTS[key] = (weakref.ref(weight, release), geometry, version, padded)
++    return padded
++
++
+ @triton.jit
+ def _pin(x):
+     # Opaque identity (no instruction), the 0016 prefill kernel's trick: Triton cannot sink the FP8->FP16 conversion
+@@ -100,7 +143,7 @@
+ 
+ 
+ @triton.jit
+-def _wmma_fp8_gemv_partial(X, XS, W, WS, P, M, N: tl.constexpr, K: tl.constexpr, K_SPLIT: tl.constexpr,
++def _wmma_fp8_gemv_partial(X, XS, W, WS, P, M, W_STRIDE: tl.constexpr, N: tl.constexpr, K: tl.constexpr, K_SPLIT: tl.constexpr,
+                            BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, KSUB: tl.constexpr, A_F16: tl.constexpr,
+                            PIN: tl.constexpr):
+     pid_n = tl.program_id(0)
+@@ -125,7 +168,7 @@
+                 x = _e4m3_to_f16_scaled(x)
+                 if PIN:
+                     x = _pin(x)
+-            w = _e4m3_to_f16_scaled(tl.load(W + offs_n[:, None] * K + kk + offs_k[None, :]))
++            w = _e4m3_to_f16_scaled(tl.load(W + offs_n[:, None] * W_STRIDE + kk + offs_k[None, :]))
+             if PIN:
+                 w = _pin(w)
+             part += tl.dot(x, tl.trans(w), out_dtype=tl.float32)
+@@ -160,6 +203,7 @@
+             raise ValueError("glm53 WMMA GEMV does not serve this shape / row count")
+         config = policy(n, k)
+     block_n, splits, ksub, warps, stages = config
++    w = prepare_padded_weight(w)
+     block_m = 16 if m <= 16 else 32
+     a_f16 = x.dtype == torch.float16
+     xv = x if a_f16 else x.view(torch.int8)
+@@ -167,12 +211,12 @@
+     if splits == 1:
+         # One K split: the program writes BF16 rows directly (same fp32 sum, one rounding).
+         _wmma_fp8_gemv_partial[(n // block_n, 1)](
+-            xv, xs, w.view(torch.int8), ws, output, m, n, k, k, block_m, block_n, ksub, a_f16, stages == 1 and not _INTERPRET,
++            xv, xs, w.view(torch.int8), ws, output, m, w.stride(0), n, k, k, block_m, block_n, ksub, a_f16, stages == 1 and not _INTERPRET,
+             num_warps=warps, num_stages=stages)
+         return output
+     partial = torch.empty((splits, block_m, n), dtype=torch.float32, device=x.device)
+     _wmma_fp8_gemv_partial[(n // block_n, splits)](
+-        xv, xs, w.view(torch.int8), ws, partial, m, n, k, k // splits, block_m, block_n, ksub, a_f16, stages == 1 and not _INTERPRET,
++        xv, xs, w.view(torch.int8), ws, partial, m, w.stride(0), n, k, k // splits, block_m, block_n, ksub, a_f16, stages == 1 and not _INTERPRET,
+         num_warps=warps, num_stages=stages)
+     block = 1024
+     _sum_partials[(triton.cdiv(m * n, block),)](partial, output, m, n, splits, block_m, block, num_warps=4)
+--- a/sglang/srt/layers/quantization/fp8.py
++++ b/sglang/srt/layers/quantization/fp8.py
+@@ -799,6 +799,12 @@
+                 layer.aiter_bpreshuffled = True
+                 layer.weight.is_shuffled = True
+ 
++        # GLM-5.3 0035: materialise the opt-in padded FP8 copy after loading, before any graph capture.
++        if _is_hip and self.weight_block_size == [128, 128]:
++            from sglang.kernels.ops.gemm import glm53_wmma_gemv
++
++            glm53_wmma_gemv.prepare_padded_weight(layer.weight, force_refresh=True)
++
+     def _process_mxfp8_linear_weight_scale(self, layer: Module) -> None:
+         if not self.use_mxfp8:
+             return

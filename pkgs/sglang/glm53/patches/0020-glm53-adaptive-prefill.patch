@@ -1,0 +1,285 @@
+--- a/sglang/srt/arg_groups/glm53_adaptive_prefill.py
++++ b/sglang/srt/arg_groups/glm53_adaptive_prefill.py
+@@ -0,0 +1,35 @@
++"""Process-static, opt-in GLM-5.3 prefill budgets; no runtime dependencies.
++
++Cache pages and checkpoint depth use the immutable startup 1024 grid. A
++separate ceiling reserves 4096 rows before model/backend buffers are built.
++This policy preserves the scheduler's single unfinished request and ordering.
++"""
++
++import os
++
++ENABLED = os.environ.get("SGLANG_GLM53_ADAPTIVE_PREFILL", "0") == "1"
++CACHE_GRID = 1024
++COLD_BUDGET = 4096
++
++
++def buffer_ceiling(default: int) -> int:
++    return max(default, COLD_BUDGET) if ENABLED else default
++
++
++def batch_budget(default: int, running: int, waiting: int, continuing: bool) -> int:
++    if not ENABLED:
++        return default
++    # More than one prefill, or any decoder, keeps the smaller forward budget.
++    # An arrival during a 4K forward takes effect at the next scheduler poll.
++    pending = waiting + int(continuing)
++    return COLD_BUDGET if running == 0 and pending == 1 else CACHE_GRID
++
++
++def validate(conditions: dict[str, bool]) -> None:
++    if not ENABLED:
++        return
++    failed = [name for name, supported in conditions.items() if not supported]
++    if failed:
++        raise ValueError(
++            "SGLANG_GLM53_ADAPTIVE_PREFILL=1 requires " + "; ".join(failed)
++        )
+--- a/sglang/srt/arg_groups/overrides.py
++++ b/sglang/srt/arg_groups/overrides.py
+@@ -68,6 +68,7 @@
+     resolving_view,
+     use_mla_backend,
+ )
++from sglang.srt.arg_groups.glm53_adaptive_prefill import buffer_ceiling
+ from sglang.srt.arg_groups.prefill_buffer_ceiling import prefill_buffer_ceiling_of
+ 
+ logger = logging.getLogger(__name__)
+@@ -287,7 +288,7 @@
+             running_requests * (cfg.speculative_num_draft_tokens or 1), 2048
+         )
+     elif cfg.chunked_prefill_size > 0:
+-        activation_tokens = max(cfg.chunked_prefill_size, 2048)
++        activation_tokens = max(buffer_ceiling(cfg.chunked_prefill_size), 2048)
+     else:
+         activation_tokens = max(cfg.max_prefill_tokens, 2048)
+     reserved_mem = 512 + activation_tokens * 1.5 + cfg.tp_size * cfg.pp_size / 8 * 1024
+--- a/sglang/srt/arg_groups/prefill_buffer_ceiling.py
++++ b/sglang/srt/arg_groups/prefill_buffer_ceiling.py
+@@ -1,6 +1,8 @@
+ """Dependency-free hook shared by pre- and post-publish prefill-buffer sizing."""
+ 
+ from typing import Any, Callable, Optional
++
++from sglang.srt.arg_groups.glm53_adaptive_prefill import buffer_ceiling
+ 
+ _prefill_buffer_ceiling_fn: Optional[Callable[[Any, int], int]] = None
+ 
+@@ -30,6 +32,6 @@
+ 
+ def prefill_buffer_ceiling_of(record: Any, default_ceiling: int) -> int:
+     """Return the provider's ceiling, or the default when none is registered."""
+-    if _prefill_buffer_ceiling_fn is None:
+-        return default_ceiling
+-    return _prefill_buffer_ceiling_fn(record, default_ceiling)
++    if _prefill_buffer_ceiling_fn is not None:
++        default_ceiling = _prefill_buffer_ceiling_fn(record, default_ceiling)
++    return buffer_ceiling(default_ceiling)
+--- a/sglang/srt/managers/schedule_batch.py
++++ b/sglang/srt/managers/schedule_batch.py
+@@ -2,6 +2,7 @@
+ 
+ from sglang.srt.dllm.config import DllmConfig
+ from sglang.srt.model_executor.forward_batch_info import ForwardBatch
++from sglang.srt.arg_groups import glm53_adaptive_prefill
+ from sglang.srt.runtime_context import (
+     get_disagg,
+     get_exec,
+@@ -2901,6 +2902,10 @@
+         # Donated depth must land on the actual DCP-widened radix page, while
+         # kernel snapshots stay on the cache chunk grid.
+         checkpoint_grid = mamba_checkpoint_grid(self.tree_cache.page_size)
++        if glm53_adaptive_prefill.ENABLED:
++            assert checkpoint_grid == glm53_adaptive_prefill.CACHE_GRID
++            assert len(req.prefix_indices) % cache_chunk_size == 0
++            assert req.extend_range.length <= glm53_adaptive_prefill.COLD_BUDGET
+ 
+         def _force_track_h(i: int) -> int:
+             # h is indexed relative to the extend start, so check that offset.
+@@ -2920,6 +2925,14 @@
+             return i + 1
+ 
+         mask = req.extend_range.length >= checkpoint_grid
++        if glm53_adaptive_prefill.ENABLED:
++            # Tail packing can leave a physical-page-aligned continuation
++            # prefix inside a radix page. Save a real absolute 1K boundary,
++            # including when a short forward crosses the next boundary.
++            mask = (
++                (len(req.prefix_indices) + req.extend_range.length)
++                // checkpoint_grid * checkpoint_grid
++            ) > len(req.prefix_indices)
+         track_index = req.kv.mamba_ping_pong_track_buffer[
+             req.kv.mamba_next_track_idx
+         ].item()
+@@ -2940,6 +2953,12 @@
+                 len(req.prefix_indices)
+                 + (req.extend_range.length // checkpoint_grid) * checkpoint_grid
+             )
++
++            if glm53_adaptive_prefill.ENABLED:
++                mamba_track_seqlen_aligned = (
++                    (len(req.prefix_indices) + req.extend_range.length)
++                    // checkpoint_grid * checkpoint_grid
++                )
+ 
+             # A coarser checkpoint grid may not be a model-state boundary, so
+             # force retrieval from the intermediate h state in that case.
+@@ -2978,6 +2997,14 @@
+                     # See _force_track_h() for more details.
+                     mamba_track_seqlen = _force_track_h(req.mamba_branching_seqlen)
+                     mamba_track_seqlen_aligned = req.mamba_branching_seqlen
++            if glm53_adaptive_prefill.ENABLED:
++                # This slot contains one actual final or explicit FP32 KDA
++                # snapshot and the conv window at the same depth, not all
++                # interior 1K boundaries of a 4K forward.
++                assert mamba_track_seqlen_aligned % checkpoint_grid == 0
++                assert len(req.prefix_indices) < mamba_track_seqlen_aligned <= (
++                    len(req.prefix_indices) + req.extend_range.length
++                )
+             req.kv.mamba_last_track_seqlen = mamba_track_seqlen_aligned
+ 
+         return _MambaRadixCacheV2TrackEntry(
+--- a/sglang/srt/managers/scheduler.py
++++ b/sglang/srt/managers/scheduler.py
+@@ -28,6 +28,7 @@
+ from http import HTTPStatus
+ from typing import TYPE_CHECKING, Any, Deque, Dict, List, Optional, Set, Tuple, Union
+ 
++from sglang.srt.arg_groups import glm53_adaptive_prefill
+ from sglang.srt.runtime_context import (
+     attention_backends,
+     get_context,
+@@ -214,6 +215,7 @@
+ from sglang.srt.managers.schedule_policy import (
+     AddReqResult,
+     PrefillAdder,
++    TAIL_MERGE_ROWS,
+     SchedulePolicy,
+ )
+ from sglang.srt.managers.scheduler_components.batch_result_processor import (
+@@ -1316,6 +1318,53 @@
+         self.is_mixed_chunk = (
+             self.chunked_prefill_size is not None and get_schedule().enable_mixed_chunk
+         )
++        if glm53_adaptive_prefill.ENABLED:
++            mr = self.tp_worker.model_runner
++            glm53_adaptive_prefill.validate({
++                "GLM-5 Next text model": getattr(
++                    self.model_config.hf_text_config, "model_type", None
++                ) == "glm5_next_text",
++                "startup --chunked-prefill-size 1024": self.chunked_prefill_size == 1024,
++                "--max-prefill-tokens >= 4096": self.max_prefill_tokens >= 4096,
++                "TP4, PP1, DP1, CP1, DCP1, EP1": (
++                    self.ps.tp_size == 4 and self.ps.pp_size == 1
++                    and self.ps.dp_size == 1 and self.ps.attn_cp_size == 1
++                    and self.ps.attn_dcp_size == 1 and self.ps.moe_ep_size == 1
++                ),
++                "hybrid KDA without SWA": self.is_hybrid_ssm and not self.is_hybrid_swa,
++                "radix cache on a fixed 1024-token grid": (
++                    not self.disable_radix_cache and self.tree_cache.page_size == 1024
++                ),
++                "eager Triton KDA prefill": (
++                    mr.linear_attn_backends.prefill.is_triton()
++                    and get_exec().graph.cuda_graph_config.prefill.backend == "disabled"
++                ),
++                "non-lazy Mamba checkpoint buffers": (
++                    get_exec().mamba.enable_mamba_extra_buffer
++                    and not get_exec().mamba.enable_mamba_extra_buffer_lazy
++                ),
++                "plain decoding and non-mixed prefill": (
++                    self.spec_algorithm.is_none() and not self.is_mixed_chunk
++                ),
++                "no PP dynamic chunks, HiCache or disaggregation": (
++                    not get_schedule().enable_dynamic_chunking
++                    and not self.enable_hierarchical_cache
++                    and get_disagg().disaggregation_mode == "null"
++                ),
++                "no tail merge": TAIL_MERGE_ROWS == 0,
++                "Triton MoE without EPLB/recording": (
++                    get_exec().moe.moe_runner_backend == "triton"
++                    and not get_exec().moe.enable_eplb
++                    and get_exec().moe.expert_distribution_recorder_mode is None
++                ),
++                "64-token recurrent state chunks": getattr(
++                    self.model_config.hf_text_config, "mamba_chunk_size", 64
++                ) == 64,
++            })
++            logger.info(
++                "GLM adaptive prefill enabled: cache grid=1024, buffer ceiling=4096, "
++                "solitary prefill=4096, with decoders/peers=1024; continuation order preserved"
++            )
+ 
+     def maybe_init_dynamic_chunk_sizer(self) -> None:
+         """Profile a PP prefill latency model that sizes chunks per stage."""
+@@ -3815,7 +3864,10 @@
+             return None, running_batch
+ 
+         # Determine chunked_prefill_size for this batch
+-        chunked_prefill_size = self.chunked_prefill_size
++        chunked_prefill_size = glm53_adaptive_prefill.batch_budget(
++            self.chunked_prefill_size, running_bs, len(self.waiting_queue),
++            self.chunked_req is not None,
++        )
+         if self.chunked_req is not None and self.dynamic_chunk_sizer is not None:
+             history_len = len(self.chunked_req.prefix_indices)
+             dynamic_size = self.dynamic_chunk_sizer.predict(history_len)
+--- a/sglang/srt/runtime_context.py
++++ b/sglang/srt/runtime_context.py
+@@ -57,6 +57,7 @@
+ 
+ import msgspec
+ 
++from sglang.srt.arg_groups.glm53_adaptive_prefill import buffer_ceiling
+ from sglang.srt.arg_groups.prefill_buffer_ceiling import prefill_buffer_ceiling_of
+ 
+ if TYPE_CHECKING:
+@@ -1835,7 +1836,7 @@
+             running_requests * (get_spec().speculative_num_draft_tokens or 1), 2048
+         )
+     elif schedule.chunked_prefill_size > 0:
+-        activation_tokens = max(schedule.chunked_prefill_size, 2048)
++        activation_tokens = max(buffer_ceiling(schedule.chunked_prefill_size), 2048)
+     else:
+         activation_tokens = max(schedule.max_prefill_tokens, 2048)
+     parallel = get_parallel()
+--- a/sglang/srt/state_capturer/indexer_topk.py
++++ b/sglang/srt/state_capturer/indexer_topk.py
+@@ -10,7 +10,7 @@
+     get_exec,
+     get_parallel,
+     get_resources,
+-    get_schedule,
++    max_prefill_buffer_tokens,
+ )
+ from sglang.srt.state_capturer.base import BaseTopkCapturer
+ 
+@@ -34,7 +34,7 @@
+ 
+         # DP-attention capture is per-rank-local: each rank writes [:local_batch, ...]
+         # to its own device_cache, so the buffer only needs to fit one rank's batch.
+-        max_batch_size = max(get_schedule().chunked_prefill_size, max_running_requests)
++        max_batch_size = max(max_prefill_buffer_tokens(), max_running_requests)
+ 
+         super().__init__(
+             num_tokens=num_tokens,
+--- a/sglang/srt/state_capturer/routed_experts.py
++++ b/sglang/srt/state_capturer/routed_experts.py
+@@ -16,7 +16,7 @@
+     get_exec,
+     get_parallel,
+     get_resources,
+-    get_schedule,
++    max_prefill_buffer_tokens,
+ )
+ from sglang.srt.state_capturer.base import BaseTopkCapturer
+ 
+@@ -77,7 +77,7 @@
+         # chunked_prefill_size.
+         # FIXME: spec decoding's num_verify_tokens is still not accounted for.
+         max_batch_size = max(
+-            get_schedule().chunked_prefill_size * get_parallel().dp_size,
++            max_prefill_buffer_tokens() * get_parallel().dp_size,
+             max_running_requests * get_parallel().dp_size,
+         )
+ 

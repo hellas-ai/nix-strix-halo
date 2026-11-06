@@ -1,0 +1,62 @@
+--- a/csrc/include/aiter_opus_plus.h
++++ b/csrc/include/aiter_opus_plus.h
+@@ -3,6 +3,7 @@
+ #pragma once
+ 
+ #include "hip_reduce.h"
++#include "hip_float8_impl.h"
+ #include "opus/opus.hpp"
+ // todo: remove this to use aiterTensor dtype
+ #include <c10/util/BFloat16.h>
+@@ -17,6 +18,13 @@ using index_t = int;
+ // scaled type conversion: v_pk_mul_f32 + v_med3_f32 + v_cvt_pk_{fp8,bf8}_f32
+ // Identical ISA to ck_tile::vec_convert for performance parity
+ 
++// RDNA 3/3.5 has no v_cvt_pk_{fp8,bf8}_f32 instruction. Use AITER's
++// software OCP encoders for those targets so generic JIT modules containing
++// these helpers still compile, while CDNA and RDNA4 retain the packed ISA.
++#if defined(__gfx1100__) || defined(__gfx1101__) || defined(__gfx1102__) || \
++    defined(__gfx1103__) || defined(__gfx1150__) || defined(__gfx1151__)
++#define AITER_OPUS_RDNA3_NO_PK_FP8 1
++#endif
+ OPUS_D fp32x2_t pk_mul_f32(fp32x2_t a, fp32x2_t b)
+ {
+ #if defined(__gfx906__) || defined(__gfx908__) || defined(__gfx90a__) || \
+@@ -53,8 +61,18 @@ OPUS_D decltype(auto) fp32_to_fp8_scaled_x2(const S& s, float inverted_scale)
+     float a = tmp[0], b = tmp[1];
++#if defined(AITER_OPUS_RDNA3_NO_PK_FP8)
++    const unsigned short w =
++        static_cast<unsigned short>(
++            hip_fp8_impl::to_float8<4, 3, float, false, true>(a)) |
++        (static_cast<unsigned short>(
++             hip_fp8_impl::to_float8<4, 3, float, false, true>(b))
++         << 8);
++    return __builtin_bit_cast(fp8x2_t, static_cast<short>(w));
++#else
+     int w;
+     asm volatile("v_med3_f32 %1, %1, %3, %4\n"
+                  "v_med3_f32 %2, %2, %3, %4\n"
+                  "v_cvt_pk_fp8_f32 %0, %1, %2"
+                  : "=v"(w), "+v"(a), "+v"(b)
+                  : "v"(lo), "v"(hi));
+     return __builtin_bit_cast(fp8x2_t, static_cast<int16_t>(w));
++#endif
+@@ -78,8 +96,18 @@ OPUS_D decltype(auto) fp32_to_bf8_scaled_x2(const S& s, float inverted_scale)
+     float a = tmp[0], b = tmp[1];
++#if defined(AITER_OPUS_RDNA3_NO_PK_FP8)
++    const unsigned short w =
++        static_cast<unsigned short>(
++            hip_fp8_impl::to_float8<5, 2, float, false, true>(a)) |
++        (static_cast<unsigned short>(
++             hip_fp8_impl::to_float8<5, 2, float, false, true>(b))
++         << 8);
++    return __builtin_bit_cast(bf8x2_t, w);
++#else
+     int w;
+     asm volatile("v_med3_f32 %1, %1, %3, %4\n"
+                  "v_med3_f32 %2, %2, %3, %4\n"
+                  "v_cvt_pk_bf8_f32 %0, %1, %2"
+                  : "=v"(w), "+v"(a), "+v"(b)
+                  : "v"(lo), "v"(hi));
+     return __builtin_bit_cast(bf8x2_t, static_cast<int16_t>(w));
++#endif

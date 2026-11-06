@@ -153,6 +153,8 @@ let
       # Keep it in the per-build TMPDIR instead.
       export DS4_LOCK_FILE="$TMPDIR/ds4.lock"
 
+      ${lib.optionalString (!isMetal) (benchLib.hipArchGuard target.runtimeArch)}
+
       prompt="$TMPDIR/ds4-prompt.txt"
       for i in $(seq 1 ${toString promptRepeats}); do
         printf 'DwarfStar 4 ${promptBackend} benchmark prompt paragraph %05d. This text is intentionally repetitive and deterministic so the fixed token sequence is long enough for context frontier measurement. It discusses GPU memory bandwidth, attention prefill, routed experts, and decode throughput. ' "$i"

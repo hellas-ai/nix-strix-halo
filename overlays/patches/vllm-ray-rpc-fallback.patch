@@ -1,0 +1,244 @@
+From 1c9307aa920fb6e429d05a259c6a9eafbe252695 Mon Sep 17 00:00:00 2001
+From: George Whewell <georgewhewell@users.noreply.github.com>
+Date: Wed, 22 Jul 2026 12:00:00 +0200
+Subject: [PATCH] ray: allow execution without the compiled DAG
+
+Ray's compiled DAG transport is not reliable on every accelerator and Ray
+combination.  Keep it as the default, but provide an ordinary actor-RPC path
+which preserves both tensor- and pipeline-parallel execution.
+
+The fallback uses the same worker entry point as the compiled DAG.  For
+pipeline parallelism, each stage receives the object references returned by
+the preceding stage, so Ray resolves them before invoking that stage.
+---
+ tests/v1/executor/test_ray_executor.py | 102 ++++++++++++++++++++++++++
+ vllm/envs.py                           |  7 +++
+ vllm/v1/executor/ray_executor.py       | 54 ++++++++++++++--
+ 3 files changed, 160 insertions(+), 3 deletions(-)
+ create mode 100644 tests/v1/executor/test_ray_executor.py
+
+diff --git a/vllm/envs.py b/vllm/envs.py
+index 13a19b8..a644c04 100755
+--- a/vllm/envs.py
++++ b/vllm/envs.py
+@@ -58,6 +58,7 @@ if TYPE_CHECKING:
+     VLLM_XLA_CACHE_PATH: str = os.path.join(VLLM_CACHE_ROOT, "xla_cache")
+     VLLM_XLA_CHECK_RECOMPILATION: bool = False
+     VLLM_SPARSE_INDEXER_MAX_LOGITS_MB: int = 512
++    VLLM_USE_RAY_COMPILED_DAG: bool = True
+     VLLM_USE_RAY_COMPILED_DAG_CHANNEL_TYPE: Literal["auto", "nccl", "shm"] = "auto"
+     VLLM_USE_RAY_COMPILED_DAG_OVERLAP_COMM: bool = False
+     VLLM_USE_RAY_WRAPPED_PP_COMM: bool = True
+@@ -842,6 +843,12 @@ environment_variables: dict[str, Callable[[], Any]] = {
+     ),
+     # (CPU backend only) whether to use SGLang INT4 W4A8 kernels for AWQ.
+     "VLLM_CPU_INT4_W4A8": lambda: bool(int(os.getenv("VLLM_CPU_INT4_W4A8", "1"))),
++    # When False, execute Ray workers through ordinary actor RPCs instead of
++    # Ray's Compiled Graph. This is useful when the compiled transport is not
++    # supported reliably by an accelerator or Ray version.
++    "VLLM_USE_RAY_COMPILED_DAG": lambda: bool(
++        int(os.getenv("VLLM_USE_RAY_COMPILED_DAG", "1"))
++    ),
+     # If the env var is set, Ray Compiled Graph uses the specified
+     # channel type to communicate between workers belonging to
+     # different pipeline-parallel stages.
+diff --git a/vllm/v1/executor/ray_executor.py b/vllm/v1/executor/ray_executor.py
+index 39749ff..6f05a65 100644
+--- a/vllm/v1/executor/ray_executor.py
++++ b/vllm/v1/executor/ray_executor.py
+@@ -106,11 +106,13 @@ class RayDistributedExecutor(Executor):
+             )
+         if hasattr(self, "forward_dag") and self.forward_dag is not None:
+             self.forward_dag.teardown()
++            self.forward_dag = None
++
++        if hasattr(self, "workers"):
+             import ray
+ 
+             for worker in self.workers:
+                 ray.kill(worker)
+-            self.forward_dag = None
+ 
+     def _configure_ray_workers_use_nsight(self, ray_remote_kwargs) -> dict[str, Any]:
+         # If nsight profiling is enabled, we need to set the profiling
+@@ -400,7 +402,7 @@ class RayDistributedExecutor(Executor):
+ 
+         if not self.uses_sampler or not scheduler_output.total_num_scheduled_tokens:
+             # Model will not execute, call model runner immediately.
+-            return self._execute_dag(scheduler_output, None, non_block)
++            return self._execute_workers(scheduler_output, None, non_block)
+ 
+         # Model will execute, defer to sample_tokens() call.
+         self.scheduler_output = scheduler_output
+@@ -429,7 +431,18 @@ class RayDistributedExecutor(Executor):
+ 
+         self.scheduler_output = None
+ 
+-        return self._execute_dag(scheduler_output, grammar_output, non_block)
++        return self._execute_workers(scheduler_output, grammar_output, non_block)
++
++    def _execute_workers(
++        self,
++        scheduler_output: SchedulerOutput,
++        grammar_output: "GrammarOutput | None",
++        non_block: bool = False,
++    ) -> ModelRunnerOutput | None | Future[ModelRunnerOutput | None]:
++        if envs.VLLM_USE_RAY_COMPILED_DAG:
++            return self._execute_dag(scheduler_output, grammar_output, non_block)
++
++        return self._execute_rpc(scheduler_output, grammar_output, non_block)
+ 
+     def _execute_dag(
+         self,
+@@ -467,6 +480,41 @@ class RayDistributedExecutor(Executor):
+         # Return a future that will aggregate outputs from all workers
+         return FutureWrapper(refs, self.kv_output_aggregator)
+ 
++    def _execute_rpc(
++        self,
++        scheduler_output: SchedulerOutput,
++        grammar_output: "GrammarOutput | None",
++        non_block: bool = False,
++    ) -> ModelRunnerOutput | None | Future[ModelRunnerOutput | None]:
++        # Mirror the compiled graph's pipeline. Ray resolves an ObjectRef
++        # passed as a top-level actor argument before invoking the next stage.
++        outputs = [
++            (scheduler_output, grammar_output) for _ in self.pp_tp_workers[0]
++        ]
++        for tp_group in self.pp_tp_workers:
++            outputs = [
++                worker.execute_model_ray.remote(outputs[i])
++                for i, worker in enumerate(tp_group)
++            ]
++
++        refs = outputs
++        if not self.has_connector:
++            if not non_block:
++                output = ray.get(refs[0])
++                detach_zero_copy_from_model_runner_output(output)
++                return output
++
++            return FutureWrapper(refs[0])
++
++        assert self.kv_output_aggregator is not None
++        if not non_block:
++            rpc_outputs = ray.get(refs)
++            for output in rpc_outputs:
++                detach_zero_copy_from_model_runner_output(output)
++            return self.kv_output_aggregator.aggregate(rpc_outputs)
++
++        return FutureWrapper(refs, self.kv_output_aggregator)
++
+     def collective_rpc(  # type: ignore[override]
+         self,
+         method: str | Callable,
+diff --git a/tests/v1/executor/test_ray_executor.py b/tests/v1/executor/test_ray_executor.py
+new file mode 100644
+index 000000000..7057060d6
+--- /dev/null
++++ b/tests/v1/executor/test_ray_executor.py
+@@ -0,0 +1,102 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++
++from dataclasses import dataclass
++
++import pytest
++
++from vllm.v1.executor import ray_executor as ray_executor_module
++from vllm.v1.executor import ray_utils as ray_utils_module
++from vllm.v1.executor.ray_executor import RayDistributedExecutor
++
++
++@dataclass
++class _Output:
++    trace: tuple[str, ...]
++    logprobs: object | None = None
++
++
++class _RemoteMethod:
++    def __init__(self, fn):
++        self.fn = fn
++
++    def remote(self, value):
++        return self.fn(value)
++
++
++@dataclass
++class _Worker:
++    name: str
++
++    def __post_init__(self):
++        def execute(value):
++            trace = value.trace if isinstance(value, _Output) else value
++            return _Output((*trace, self.name))
++
++        self.execute_model_ray = _RemoteMethod(execute)
++
++
++class _Ray:
++    @staticmethod
++    def get(value, timeout=None):
++        return value
++
++
++@pytest.fixture
++def executor(monkeypatch):
++    monkeypatch.setattr(ray_executor_module, "ray", _Ray)
++    monkeypatch.setattr(ray_utils_module, "ray", _Ray)
++    executor = RayDistributedExecutor.__new__(RayDistributedExecutor)
++    executor.pp_tp_workers = [
++        [_Worker("pp0-tp0"), _Worker("pp0-tp1")],
++        [_Worker("pp1-tp0"), _Worker("pp1-tp1")],
++    ]
++    executor.has_connector = False
++    return executor
++
++
++def test_execute_rpc_preserves_pipeline_and_tensor_parallelism(executor):
++    output = executor._execute_rpc("scheduler", "grammar")
++
++    assert output.trace == ("scheduler", "grammar", "pp0-tp0", "pp1-tp0")
++
++
++def test_execute_rpc_nonblocking_returns_future(executor):
++    future = executor._execute_rpc("scheduler", "grammar", non_block=True)
++
++    assert future.result().trace == (
++        "scheduler",
++        "grammar",
++        "pp0-tp0",
++        "pp1-tp0",
++    )
++
++
++class _Aggregator:
++    def aggregate(self, outputs, output_rank=0):
++        return outputs[output_rank]
++
++
++@pytest.mark.parametrize("non_block", [False, True])
++def test_execute_rpc_aggregates_connector_outputs(executor, non_block):
++    executor.has_connector = True
++    executor.kv_output_aggregator = _Aggregator()
++
++    output = executor._execute_rpc("scheduler", "grammar", non_block=non_block)
++    if non_block:
++        output = output.result()
++
++    assert output.trace == ("scheduler", "grammar", "pp0-tp0", "pp1-tp0")
++
++
++@pytest.mark.parametrize(
++    ("value", "expected"),
++    [(None, True), ("1", True), ("0", False)],
++)
++def test_compiled_dag_environment_switch(monkeypatch, value, expected):
++    if value is None:
++        monkeypatch.delenv("VLLM_USE_RAY_COMPILED_DAG", raising=False)
++    else:
++        monkeypatch.setenv("VLLM_USE_RAY_COMPILED_DAG", value)
++
++    assert ray_executor_module.envs.VLLM_USE_RAY_COMPILED_DAG is expected
+-- 
+2.50.1

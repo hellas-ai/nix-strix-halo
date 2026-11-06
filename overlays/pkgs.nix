@@ -7,6 +7,7 @@
   pythonProvider ? "therock-wheels",
   therockPythonConfig ? import ../pkgs/therock/python-config.nix { inherit lib; },
   sources ? null,
+  legacyRuntime ? false,
 }:
 
 # Locally-defined packages. One overlay, one source of truth for "what
@@ -260,6 +261,13 @@ let
       };
     in
     {
+      amduprof = prev.callPackage ../pkgs/amduprof { };
+      amduprof-power-profiler =
+        { kernel }:
+        prev.callPackage ../pkgs/amduprof/power-profiler.nix {
+          inherit kernel;
+          inherit (final) amduprof;
+        };
       amdgpu-smu-exporter = prev.callPackage ../pkgs/amdgpu-smu-exporter { };
       amd-npu-exporter = prev.callPackage ../pkgs/amd-npu-exporter { };
 
@@ -306,6 +314,71 @@ let
       llama-cpp-master-vulkan = withRdmaRpc (llamaCppMaster.override vulkanOverride);
       llama-cpp-master-cuda = llamaCppMaster.override cudaOverride;
     }
+    // lib.optionalAttrs (legacyRuntime && supportsTherockRocm) {
+      libfabric = prev.libfabric.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ final.rdma-core ];
+        configureFlags = (old.configureFlags or [ ]) ++ [ "--enable-verbs=yes" ];
+      });
+
+      # nixpkgs configures aws-ofi-nccl for CUDA and the AWS/EFA platform,
+      # which makes the plugin try to initialize libcuda even when RCCL loads
+      # it. Build against the exact TheRock SDK used by torch/RCCL instead;
+      # mixing another ROCm's libamdhip64 here causes runtime symbol failures.
+      # The SDK also bundles RCCL's network-plugin headers under include/rccl.
+      aws-ofi-nccl =
+        let
+          rocmSdk = final."therock-rocm-${suffix}";
+        in
+        prev.aws-ofi-nccl.overrideAttrs (
+          old:
+          let
+            oldEnv = old.env or { };
+          in
+          {
+            configureFlags =
+              lib.filter (flag: flag != "--enable-platform-aws" && !(lib.hasPrefix "--with-cuda=" flag)) (
+                old.configureFlags or [ ]
+              )
+              ++ [ "--with-rocm=${rocmSdk}" ];
+
+            # Keep every non-CUDA dependency from the nixpkgs derivation, but
+            # replace cuda_cudart and CUDA NCCL with TheRock's combined ROCm +
+            # RCCL runtime/development SDK. libuuid is util-linux's dev output.
+            buildInputs = [
+              final.numactl
+              final.libuuid
+              final.rdma-core-usb4
+              final.libfabric
+              final.hwloc
+              rocmSdk
+            ];
+
+            # The CUDA package also carries a hook that adds the host GPU
+            # driver search path to every ELF. ROCm resolves its userspace
+            # runtime from rocmSdk, so retain only the autotools hook here.
+            nativeBuildInputs = [ final.autoreconfHook ];
+
+            # TheRock intentionally has split lib/ and lib64/ trees. Upstream's
+            # ROCm probe prefers lib64 when it exists, although libamdhip64 and
+            # libhsa-runtime64 live in lib, so make their real location explicit.
+            env = oldEnv // {
+              CPPFLAGS = lib.concatStringsSep " " (
+                lib.filter (value: value != "") [
+                  (oldEnv.CPPFLAGS or "")
+                  "-I${rocmSdk}/include/rccl"
+                ]
+              );
+              LDFLAGS = lib.concatStringsSep " " (
+                lib.filter (value: value != "") [
+                  (oldEnv.LDFLAGS or "")
+                  "-L${rocmSdk}/lib"
+                ]
+              );
+            };
+          }
+        );
+
+    }
     // lib.optionalAttrs supportsTherockRocm {
       mlx-rocm = bigParallel (
         final.python3Packages.callPackage ../pkgs/mlx/rocm.nix {
@@ -346,13 +419,89 @@ let
     }
     // lib.optionalAttrs (supportsTherockRocm && supportsTherockPython) {
       sglang-rocm = prev.callPackage ../pkgs/sglang {
+        buildFromSource = legacyRuntime;
         pythonPackages = final.${therockPythonConfig.packagesAttr};
         rocmSdk = final."therock-rocm-${suffix}";
         inherit (rocmTarget) packageSuffix;
         hsaOverrideGfxVersion = rocmTarget.hsaOverride or null;
       };
+      sglang-rocm-h3 = prev.callPackage ../pkgs/sglang-h3 {
+        pythonPackages = final.${therockPythonConfig.packagesAttr};
+        sglangRocm = final.sglang-rocm;
+      };
       vllm-rocm = final."vllm-rocm-therock-${suffix}";
     }
+    // lib.optionalAttrs (supportsTherockRocm && supportsTherockPython && suffix == "gfx1151") {
+      # GLM-5.3-Flash runtime with the retained compatibility patches and opt-in MoE prefill implementation.
+      sglang-glm53-rocm = prev.callPackage ../pkgs/sglang/glm53 {
+        pythonPackages = final.${therockPythonConfig.packagesAttr};
+        rocmSdk = final."therock-rocm-${suffix}";
+        inherit (final) sglang-rocm mscclpp-rocm;
+      };
+      rccl-usb4-topology = prev.callPackage ../pkgs/therock/rccl-usb4-topology {
+        rocmSdk = final."therock-rocm-${suffix}";
+        therockSource = final."therock-rocm-source-${suffix}";
+      };
+      glm53-wmma-aot = prev.callPackage ../pkgs/sglang/glm53/aot { inherit (final) sglang-glm53-rocm; };
+      glm53-aot-stage = prev.callPackage ../pkgs/sglang/glm53/aot/stage.nix { };
+      glm53-cache-seed = prev.callPackage ../pkgs/sglang/glm53/cache { };
+      glm53-usb4-serve = prev.callPackage ../pkgs/sglang/glm53/usb4 {
+        inherit (final)
+          glm53-serve
+          sglang-glm53-rocm
+          therock-python-wheels
+          rccl-usb4-topology
+          ;
+        python3 = final.${therockPythonConfig.packagesAttr}.python;
+      };
+      sglang-v41-rocm = prev.callPackage ../pkgs/sglang/v41 {
+        pythonPackages = final.${therockPythonConfig.packagesAttr};
+        rocmSdk = final."therock-rocm-${suffix}";
+        inherit (final) sglang-rocm mscclpp-rocm;
+      };
+      ds41-node = prev.callPackage ../pkgs/ds41-node {
+        inherit (final) sglang-v41-rocm;
+      };
+      mscclpp-rocm = prev.callPackage ../pkgs/mscclpp {
+        rocmSdk = final."therock-rocm-${suffix}";
+      };
+    }
+    // lib.optionalAttrs (supportsTherockRocm && suffix == "gfx1151") (
+      let
+        # Experimental retained-PM4 HIP/HSA runtimes (see pkgs/rocm-pm4-split). Nothing deployed
+        # references them; they only build when asked for by name.
+        therockSourceTree = import ../pkgs/therock/sources/source-tree.nix { inherit inputs; };
+        rocmSystems =
+          lib.findFirst (m: m.path == "rocm-systems")
+            (throw "rocm-pm4-split: no rocm-systems entry in pkgs/therock/sources/source-tree.nix")
+            therockSourceTree.${suffix}.submodules;
+        rocmPm4 = prev.callPackage ../pkgs/rocm-pm4-split {
+          rocmSdk = final."therock-rocm-${suffix}";
+          baseSource = rocmSystems.source;
+        };
+      in
+      {
+        rocm-pm4-bootstrap = rocmPm4.bootstrap;
+        rocm-pm4-clr = rocmPm4.clr;
+        rocm-pm4-clr-split = rocmPm4.clrSplit;
+        rocm-pm4-prepared-source = rocmPm4.prepared;
+        rocm-pm4-rocr = rocmPm4.rocr;
+        rocm-pm4-rocr-split = rocmPm4.rocrSplit;
+        rocm-pm4-rocr-tmpring = rocmPm4.rocrTmpring;
+        # Launcher for this checkout's GLM runtime, with optional PM4 replay.
+        glm53-serve = prev.callPackage ../pkgs/sglang/glm53/serve.nix {
+          inherit (final)
+            sglang-glm53-rocm
+            therock-python-wheels
+            glm53-wmma-aot
+            glm53-aot-stage
+            ;
+          rocm-pm4-clr-split = rocmPm4.clrSplit;
+          rocm-pm4-rocr-split = rocmPm4.rocrSplit;
+          rocm-pm4-bootstrap = rocmPm4.bootstrap;
+        };
+      }
+    )
   );
 in
 commonPackages // darwinPackages // linuxPackages

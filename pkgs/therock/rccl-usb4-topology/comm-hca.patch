@@ -1,0 +1,158 @@
+--- a/src/include/comm.h
++++ b/src/include/comm.h
+@@ -611,6 +611,8 @@
+   void* ginContext;
+   void* rmaGinContext;
+   int netPluginIndex;
++  int rcclNetDevMapSize;
++  int rcclNetDevMap[NCCL_TOPO_MAX_NODES];
+   int ginPluginIndex;
+   int ncclNetVer;
+   ncclNetDeviceType netDeviceType;
+--- a/src/plugin/net.cc
++++ b/src/plugin/net.cc
+@@ -215,6 +215,72 @@
+   goto exit;
+ }
+ 
++static ncclResult_t rcclCommNetDevMapInit(struct ncclComm* comm) {
++  comm->rcclNetDevMapSize = 0;
++  for (int d = 0; d < NCCL_TOPO_MAX_NODES; d++) comm->rcclNetDevMap[d] = d;
++
++  const char* envName = "RCCL_COMM_IB_HCA";
++  const char* env = ncclGetEnv(envName);
++  if (env == NULL || env[0] == '\0') {
++    envName = "NCCL_COMM_IB_HCA";
++    env = ncclGetEnv(envName);
++  }
++  if (env == NULL || env[0] == '\0') return ncclSuccess;
++
++  if (env[0] == '^') {
++    WARN("%s does not support exclusion lists; provide an ordered allow-list", envName);
++    return ncclInvalidUsage;
++  }
++
++  bool searchExact = env[0] == '=';
++  if (searchExact) env++;
++
++  struct netIf userIfs[NCCL_TOPO_MAX_NODES];
++  int nUserIfs = parseStringList(env, userIfs, NCCL_TOPO_MAX_NODES);
++  if (nUserIfs == 0) {
++    WARN("%s was set but no devices were parsed from '%s'", envName, env);
++    return ncclInvalidUsage;
++  }
++
++  int ndev = 0;
++  NCCLCHECK(comm->ncclNet->devices(&ndev));
++  if (ndev > NCCL_TOPO_MAX_NODES) {
++    WARN("%s cannot map %d NET devices; max supported is %d", envName, ndev, NCCL_TOPO_MAX_NODES);
++    return ncclInvalidUsage;
++  }
++
++  int used[NCCL_TOPO_MAX_NODES] = {0};
++  char line[2048];
++  line[0] = '\0';
++  for (int i = 0; i < nUserIfs; i++) {
++    int match = -1;
++    for (int d = 0; d < ndev; d++) {
++      if (used[d]) continue;
++      ncclNetProperties_t props;
++      NCCLCHECK(comm->ncclNet->getProperties(d, &props));
++      if (matchIfList(props.name, props.port, userIfs + i, 1, searchExact)) {
++        match = d;
++        break;
++      }
++    }
++    if (match < 0) {
++      WARN("%s requested '%s' but it was not found in the initialized NET device table", envName, userIfs[i].prefix);
++      return ncclInvalidUsage;
++    }
++
++    used[match] = 1;
++    comm->rcclNetDevMap[comm->rcclNetDevMapSize++] = match;
++
++    ncclNetProperties_t props;
++    NCCLCHECK(comm->ncclNet->getProperties(match, &props));
++    snprintf(line + strlen(line), sizeof(line) - strlen(line), " [%d]->[%d]%s:%d",
++        i, match, props.name, props.port);
++  }
++
++  INFO(NCCL_INIT|NCCL_NET, "%s set to %s; comm-local NET device map%s", envName, env, line);
++  return ncclSuccess;
++}
++
+ static ncclResult_t ncclNetPluginAssignToComm(struct ncclComm* comm, int pluginIndex, bool* isAssigned) {
+   *isAssigned = false;
+ 
+@@ -224,6 +290,7 @@
+     comm->ncclNet = netPluginLibs[pluginIndex].ncclNet;
+     comm->ncclNetVer = netPluginLibs[pluginIndex].ncclNetVer;
+     comm->netPluginIndex = pluginIndex;
++    NCCLCHECK(rcclCommNetDevMapInit(comm));
+     netPluginLibs[pluginIndex].ncclNetPluginRefCount++;
+     *isAssigned = true;
+     INFO(NCCL_INIT | NCCL_NET, "Assigned NET plugin %s to comm", netPluginLibs[pluginIndex].ncclNet->name);
+--- a/src/transport/net.cc
++++ b/src/transport/net.cc
+@@ -352,6 +352,45 @@
+ static_assert(sizeof(ncclNetHandle_t) + sizeof(int) <= CONNECT_SIZE,
+               "Not large enough ncclConnect to hold ncclNetHandle_t and useGdr flag");
+ 
++static ncclResult_t rcclCommSetMappedNetDev(struct ncclComm* comm, int channelId, int peerRank,
++    const char* envName, int mappedDev, int* netDev, int64_t* netId) {
++  if (mappedDev < 0) {
++    WARN("%s selected invalid NET/%s/%d for peer %d", envName, comm->ncclNet->name, mappedDev, peerRank);
++    return ncclInvalidUsage;
++  }
++
++  int64_t mappedId = -1;
++  if (comm->topo != NULL) {
++    for (int n = 0; n < comm->topo->nodes[NET].count; n++) {
++      if (comm->topo->nodes[NET].nodes[n].net.dev == mappedDev) {
++        mappedId = comm->topo->nodes[NET].nodes[n].id;
++        break;
++      }
++    }
++  }
++  if (mappedId == -1) {
++    WARN("%s selected NET/%s/%d for peer %d, but no matching topology node was found",
++        envName, comm->ncclNet->name, mappedDev, peerRank);
++    return ncclInvalidUsage;
++  }
++
++  if (mappedDev != *netDev) {
++    INFO(NCCL_INIT|NCCL_NET, "%s channel %02d peer %d: logical NET/%s/%d -> NET/%s/%d comm %p",
++        envName, channelId, peerRank, comm->ncclNet->name, *netDev, comm->ncclNet->name, mappedDev, comm);
++  }
++  *netDev = mappedDev;
++  if (netId != NULL) *netId = mappedId;
++  return ncclSuccess;
++}
++
++static ncclResult_t rcclCommMapNetDev(struct ncclComm* comm, int channelId, int peerRank,
++    int* netDev, int64_t* netId) {
++  if (comm->rcclNetDevMapSize <= 0) return ncclSuccess;
++  int mappedDev = comm->rcclNetDevMap[channelId % comm->rcclNetDevMapSize];
++  return rcclCommSetMappedNetDev(comm, channelId, peerRank, "RCCL_COMM_IB_HCA",
++      mappedDev, netDev, netId);
++}
++
+ // Common function to initialize network attributes from a ncclComm
+ static void populateCommNetAttrs(struct ncclComm* comm, struct ncclConnector* conn, ncclNetAttr_t* netAttr) {
+   *netAttr = NCCL_NET_ATTR_INIT;
+@@ -482,6 +521,7 @@
+     NCCLCHECK(ncclTopoGetIntraNetDev(comm->topo, myInfo->rank, graph, channelId, 1, &netId, &req.netDev));
+   if (req.netDev < 0)
+     NCCLCHECK(ncclTopoGetNetDev(comm, myInfo->rank, graph, channelId, peerInfo->rank, &netId, &req.netDev, &proxyRank));
++  NCCLCHECK(rcclCommMapNetDev(comm, channelId, peerInfo->rank, &req.netDev, &netId));
+   NCCLCHECK(ncclTopoCheckGdr(comm->topo, myInfo->rank, netId, 1, &req.useGdr));
+   send->conn.flags |= req.useGdr ? NCCL_DIRECT_NIC : 0;
+   if (!req.useGdr && connIndex == 0) comm->useGdr = 0;
+@@ -542,6 +582,7 @@
+   if (req.netDev < 0)
+     NCCLCHECK(ncclTopoGetNetDev(comm, myInfo->rank, graph, channelId, /*peerRank=*/myInfo->rank, &netId, &req.netDev,
+                                 &proxyRank));
++  NCCLCHECK(rcclCommMapNetDev(comm, channelId, peerInfo->rank, &req.netDev, &netId));
+   NCCLCHECK(ncclTopoCheckGdr(comm->topo, myInfo->rank, netId, 0, &req.useGdr));
+   recv->conn.flags |= req.useGdr ? NCCL_DIRECT_NIC : 0;
+   if (!req.useGdr && connIndex == 0) comm->useGdr = 0;

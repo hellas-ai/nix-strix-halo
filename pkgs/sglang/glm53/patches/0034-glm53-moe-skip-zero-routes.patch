@@ -1,0 +1,118 @@
+--- a/sglang/kernels/ops/moe/glm53_moe_grouped.py
++++ b/sglang/kernels/ops/moe/glm53_moe_grouped.py
+@@ -76,7 +76,7 @@
+ 
+ 
+ @triton.jit
+-def _route_groups(Ids, Counts, Slots, S, NUM_EXPERTS: tl.constexpr, S_PAD: tl.constexpr):
++def _route_groups(Ids, Route, Counts, Slots, S, NUM_EXPERTS: tl.constexpr, S_PAD: tl.constexpr, SKIP_ZERO: tl.constexpr):
+     # Build each expert's slot list once. The GEMV's hundreds of N tiles and K splits previously repeated the
+     # full slot scan, cumsum and 16xS_PAD row-selection reduction before loading a single byte of weight.
+     owner = tl.program_id(0)
+@@ -84,8 +84,13 @@
+     live = sl < S
+     ids = tl.load(Ids + sl, mask=live, other=-1)
+     e = tl.load(Ids + owner)
+-    gid = tl.where((ids >= 0) & (ids < NUM_EXPERTS), ids, -1)
+-    me = tl.where((e >= 0) & (e < NUM_EXPERTS), e, -1)
++    valid = (ids >= 0) & (ids < NUM_EXPERTS)
++    owner_valid = (e >= 0) & (e < NUM_EXPERTS)
++    if SKIP_ZERO:
++        valid = valid & (tl.load(Route + sl, mask=live, other=0.0) != 0.0)
++        owner_valid = owner_valid & (tl.load(Route + owner) != 0.0)
++    gid = tl.where(valid, ids, -1)
++    me = tl.where(owner_valid, e, -1)
+     match = (gid == me) & live
+     first = tl.min(tl.where(match, sl, S_PAD), axis=0)
+     leader = first == owner
+@@ -96,11 +101,17 @@
+         tl.store(Slots + owner * S_PAD + rank, sl, mask=match)
+ 
+ 
+-def route_groups(ids, num_experts):
++@functools.lru_cache(maxsize=None)
++def skip_zero_routes():
++    return os.environ.get("SGLANG_GLM53_MOE_SKIP_ZERO_ROUTES", "0") == "1"
++
++
++def route_groups(ids, num_experts, route=None):
+     s = ids.numel()
+     counts = torch.empty(s, device=ids.device, dtype=torch.int32)
+     slots = torch.empty((s, S_PAD), device=ids.device, dtype=torch.int32)
+-    _route_groups[(s,)](ids, counts, slots, s, num_experts, S_PAD, num_warps=4)
++    _route_groups[(s,)](ids, route if route is not None else ids, counts, slots, s, num_experts, S_PAD,
++                        skip_zero_routes() and route is not None, num_warps=4)
+     return counts, slots
+ 
+ 
+@@ -109,7 +120,7 @@
+                           N: tl.constexpr, K: tl.constexpr, NUM_EXPERTS: tl.constexpr, TOP_K: tl.constexpr,
+                           MUL_ROUTE: tl.constexpr, S_PAD: tl.constexpr, BLOCK_M: tl.constexpr,
+                           BLOCK_N: tl.constexpr, KSUB: tl.constexpr, A_F16: tl.constexpr,
+-                          PIN: tl.constexpr, SPLITS: tl.constexpr):
++                          PIN: tl.constexpr, SPLITS: tl.constexpr, SKIP_ZERO: tl.constexpr = False):
+     pid_n = tl.program_id(0)
+     slot = tl.program_id(1)
+     split = tl.program_id(2)
+@@ -118,6 +129,8 @@
+         return
+     e = tl.load(Ids + slot)
+     valid_e = (e >= 0) & (e < NUM_EXPERTS)
++    if SKIP_ZERO:
++        valid_e = valid_e & (tl.load(Route + slot) != 0.0)
+     me = tl.where(valid_e, e, -1)
+     offs_n = pid_n * BLOCK_N + tl.arange(0, BLOCK_N)
+     offs_k = tl.arange(0, KSUB)
+@@ -182,13 +195,13 @@
+     block_n, ksub, warps, stages, splits = config or POLICY.get((n, k), DEFAULT_POLICY)
+     if (k // 128) % splits:
+         raise ValueError("glm53 grouped MoE GEMV: K splits must divide the 128-wide K blocks")
+-    counts, slots = groups if groups is not None else route_groups(topk_ids, num_e)
++    counts, slots = groups if groups is not None else route_groups(topk_ids, num_e, topk_weights)
+     a_f16 = a.dtype == torch.float16
+     out = c if splits == 1 else torch.empty((splits, s, n), dtype=torch.float32, device=c.device)
+     _grouped_fp8_moe_gemv[(n // block_n, s, splits)](
+         a if a_f16 else a.view(torch.int8), w.view(torch.int8), out, a_scale, w_scale, topk_ids, topk_weights, counts, slots, s,
+         a_scale.stride(0), a_scale.stride(1), n, k, num_e, top_k, mul_routed_weight,
+-        S_PAD, 16, block_n, ksub, a_f16, stages == 1 and not _INTERPRET, splits, num_warps=warps, num_stages=stages)
++        S_PAD, 16, block_n, ksub, a_f16, stages == 1 and not _INTERPRET, splits, skip_zero_routes(), num_warps=warps, num_stages=stages)
+     if splits > 1:
+         _sum_splits[(triton.cdiv(s * n, 1024),)](out, c, topk_weights, s, n, splits, mul_routed_weight, 1024,
+                                                  num_warps=4)
+--- a/sglang/kernels/ops/moe/fused_moe_triton_kernels.py
++++ b/sglang/kernels/ops/moe/fused_moe_triton_kernels.py
+@@ -10,6 +10,7 @@
+ # Rows (tokens) served by the TP4 FP8 expert GEMV: one program column per (token, expert) pair, so the cost grows
+ # with rows, while the generic fused_moe kernel is ~0.9 s for a 12-token step on gfx1151. Default 4 (unchanged).
+ _GLM53_MOE_GEMV_MAX_ROWS = int(_os.environ.get("SGLANG_GLM53_MOE_GEMV_MAX_ROWS", "4"))
++_GLM53_MOE_SKIP_ZERO_ROUTES = _os.environ.get("SGLANG_GLM53_MOE_SKIP_ZERO_ROUTES", "0") == "1"
+ # sglang-glm53-rocm 0032: expert-grouped WMMA GEMV for verify-sized batches (SGLANG_GLM53_MOE_GROUPED=1): rows
+ # SGLANG_GLM53_MOE_GROUPED_MIN_ROWS..SGLANG_GLM53_MOE_GEMV_MAX_ROWS (at most 32) stream each chosen expert once.
+ from sglang.kernels.ops.moe import glm53_moe_grouped as _glm53_moe_grouped
+@@ -813,11 +814,17 @@
+     MUL_ROUTE: tl.constexpr,
+     BLOCK_N: tl.constexpr,
+     KG: tl.constexpr,
++    SKIP_ZERO_ROUTE: tl.constexpr = False,
+ ):
+     route = tl.program_id(1)
+     expert = tl.load(Ids + route)
+     rows = tl.program_id(0) * BLOCK_N + tl.arange(0, BLOCK_N)
+-    if expert < 0:
++    skip = expert < 0
++    if SKIP_ZERO_ROUTE:
++        # HIP uses valid expert zero with route weight zero for graph padding. The gate-up
++        # intermediate is unused, so neither projection needs to stream that expert.
++        skip = skip | (tl.load(Route + route) == 0.0)
++    if skip:
+         tl.store(C + route * N + rows, 0.0)
+         return
+     offsets = tl.arange(0, KG * 128)
+@@ -1064,6 +1071,7 @@
+             mul_routed_weight,
+             2,
+             kg,
++            _GLM53_MOE_SKIP_ZERO_ROUTES,
+             num_warps=4,
+             num_stages=1,
+         )

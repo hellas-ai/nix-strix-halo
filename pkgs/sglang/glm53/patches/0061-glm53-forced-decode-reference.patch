@@ -1,0 +1,264 @@
+--- /dev/null
++++ b/sglang/srt/sampling/glm53_forced_decode_reference.py
+@@ -0,0 +1,123 @@
++"""Default-off plain GLM exact-prefix reference; commits IDs after ordinary sampling.
++
++This diagnostic does not sample from the target law. It records unconstrained
++raw target logprobs while following a prescribed prefix through real DECODE.
++It never masks logits, changes temperature/top-p, or uses host output length.
++"""
++from dataclasses import dataclass
++import hashlib
++import json
++import logging
++import os
++
++import torch
++
++ENABLED = os.environ.get("SGLANG_GLM53_FORCE_DECODE_REFERENCE", "0") == "1"
++KEY = "glm53_forced_decode_ids"
++logger = logging.getLogger(__name__)
++
++
++@dataclass(frozen=True)
++class ForcedDecodeReference:
++    ids: tuple[int, ...]
++    prompt_length: int
++    request_sha256: str
++
++
++def refs_from_reqs(reqs, vocab_size, enabled=ENABLED):
++    if not enabled:
++        return None
++    references = []
++    for req in reqs:
++        params = req.sampling_params
++        custom = params.custom_params
++        if not isinstance(custom, dict) or KEY not in custom:
++            references.append(None)
++            continue
++        ids = custom[KEY]
++        # Req appends its internal __req__ key. Do not retain that mutable Req
++        # in the forward-only metadata or transport custom processors.
++        assert set(custom).issubset({KEY, "__req__"}), "Reference custom parameters must contain only fixed IDs"
++        assert isinstance(ids, list) and 1 <= len(ids) <= 1024
++        assert all(type(token) is int and 0 <= token < vocab_size for token in ids)
++        assert params.max_new_tokens == len(ids) and params.ignore_eos and params.n == 1
++        # Greedy input normalizes to temperature1/top_k1 in SamplingParams.
++        assert params.temperature == 1.0 and params.top_p == .95 and params.top_k in (1, 1 << 30)
++        assert params.min_p == params.frequency_penalty == params.presence_penalty == params.min_new_tokens == 0
++        assert params.repetition_penalty == 1.0 and params.logit_bias is None
++        assert not any(getattr(params, name, None) for name in
++            ("json_schema", "regex", "ebnf", "structural_tag", "stop", "stop_strs", "stop_token_ids", "stop_regex_strs", "beam_width"))
++        assert req.return_logprob and not req.return_sampling_mask
++        assert req.custom_logit_processor is None and req.grammar is None
++        prompt_length = len(req.origin_input_ids)
++        assert prompt_length > 0
++        references.append(ForcedDecodeReference(tuple(ids), prompt_length,
++            hashlib.sha256(str(req.rid).encode()).hexdigest()))
++    return references if any(ref is not None for ref in references) else None
++
++
++def prepare_reference(runner, forward_batch, enabled=ENABLED):
++    if not enabled:
++        return None
++    refs = forward_batch.sampling_info.glm53_forced_decode_references
++    if refs is None:
++        return None
++    assert not runner.is_draft_worker and runner.spec_algorithm.is_none()
++    assert runner.model_config.hf_text_config.model_type == "glm5_next_text"
++    assert runner.supports_sampling_observer()  # Includes the no-DLLM guard.
++    assert runner.sampling_observer is None, "Reference cannot share a sampling observer"
++    mode = forward_batch.forward_mode.name
++    assert mode in ("EXTEND", "DECODE"), "Reference supports plain prefill/decode only"
++    assert forward_batch.return_logprob and not forward_batch.sampling_info.has_custom_logit_processor
++    assert not forward_batch.sampling_info.grammars
++    assert forward_batch.sampling_info.sampling_mask_batch_indices is None
++    assert forward_batch.sampling_info.logit_bias is None
++    assert forward_batch.sampling_info.acc_additive_penalties is None
++    assert forward_batch.sampling_info.acc_scaling_penalties is None
++    penalizer = forward_batch.sampling_info.penalizer_orchestrator
++    assert penalizer is None or not penalizer.is_required
++    lengths = forward_batch.seq_lens_cpu
++    assert isinstance(lengths, torch.Tensor) and lengths.device.type == "cpu" and lengths.ndim == 1
++    assert len(refs) == forward_batch.batch_size == lengths.numel()
++    rows = []
++    for row, (ref, length) in enumerate(zip(refs, lengths.tolist(), strict=True)):
++        if ref is None:
++            continue
++        assert type(length) is int and length > 0
++        position = length - ref.prompt_length
++        # Chunked prefill can sample ignored intermediate outputs; overlap can
++        # also sample a lookahead after the prescribed maximum. Neither may
++        # consume a prescribed ID. Only the exact prompt end forces index0.
++        if position < 0:
++            assert mode == "EXTEND"
++            continue
++        if position >= len(ref.ids):
++            continue
++        assert (position == 0 and mode == "EXTEND") or (position > 0 and mode == "DECODE")
++        rows.append({"row": row, "position": position, "token_id": ref.ids[position],
++                     "seq_len": length, "request_sha256": ref.request_sha256})
++    return None if not rows else {"rows": rows, "forward_mode": mode,
++        "rank": runner.ps.tp_rank, "raw_batch_size": forward_batch.batch_size}
++
++
++def capture_raw_logprobs(logits, reference):
++    if reference is None:
++        return None
++    assert logits.ndim == 2 and logits.shape[0] == reference["raw_batch_size"]
++    # Called before the sampler's in-place temperature/softmax operations.
++    return torch.nn.functional.log_softmax(logits, dim=-1)
++
++
++def commit_reference(next_token_ids, raw_logprobs, reference):
++    if reference is None:
++        return
++    assert raw_logprobs is not None and next_token_ids.ndim == 1
++    assert next_token_ids.numel() == raw_logprobs.shape[0] == reference["raw_batch_size"]
++    rows = reference["rows"]
++    indices = torch.tensor([row["row"] for row in rows], dtype=torch.long, device=next_token_ids.device)
++    fixed_ids = torch.tensor([row["token_id"] for row in rows], dtype=next_token_ids.dtype, device=next_token_ids.device)
++    next_token_ids.index_copy_(0, indices, fixed_ids)
++    for row in rows:
++        logger.info("GLM53_FORCED_DECODE " + json.dumps({**row,
++            "forward_mode": reference["forward_mode"], "rank": reference["rank"],
++            "raw_batch_size": reference["raw_batch_size"], "raw_logprobs_before_forcing": True}, sort_keys=True))
+--- a/sglang/srt/sampling/sampling_batch_info.py
++++ b/sglang/srt/sampling/sampling_batch_info.py
+@@ -14,6 +14,9 @@
+ )
+ from sglang.srt.runtime_context import get_exec
+ from sglang.srt.sampling.custom_logit_processor import CustomLogitProcessor
++from sglang.srt.sampling.glm53_forced_decode_reference import (
++    ForcedDecodeReference, refs_from_reqs,
++)
+ from sglang.srt.sampling.penaltylib.repetition_penalty import apply_scaling_penalties
+ from sglang.srt.sampling.sampling_params import TOP_K_ALL
+ from sglang.srt.utils.common import is_pin_memory_available
+@@ -70,6 +73,9 @@
+     custom_logit_processor: Optional[
+         Dict[int, Tuple[CustomLogitProcessor, torch.Tensor]]
+     ] = None
++
++    # Default-off plain diagnostic: immutable IDs, independent of logit processors.
++    glm53_forced_decode_references: Optional[List[Optional[ForcedDecodeReference]]] = None
+ 
+     # Used for deterministic sampling
+     sampling_seed: Optional[torch.Tensor] = None
+@@ -196,6 +202,11 @@
+             },
+         )
+ 
++        glm53_references = refs_from_reqs(reqs, vocab_size)
++        if glm53_references is not None:
++            assert batch.spec_algorithm.is_none(), "Forced reference supports plain only"
++            assert get_exec().dllm.dllm_algorithm is None
++
+         ret = cls(
+             temperatures=temperatures,
+             top_ps=top_ps,
+@@ -211,6 +222,7 @@
+             penalizer_orchestrator=penalizer_orchestrator,
+             has_custom_logit_processor=has_custom_logit_processor,
+             custom_params=custom_params,
++            glm53_forced_decode_references=glm53_references,
+             custom_logit_processor=merged_custom_logit_processor,
+             device=device,
+             logit_bias=logit_bias,
+@@ -367,6 +379,11 @@
+                     )
+                 )
+ 
++        if self.glm53_forced_decode_references is not None:
++            self.glm53_forced_decode_references = [
++                self.glm53_forced_decode_references[i] for i in keep_indices
++            ]
++
+         self.adjusted_filter_batch(keep_indices, keep_indices_device)
+ 
+     def _filter_batch_custom_logit_processor(
+@@ -454,6 +471,12 @@
+ 
+         self_len = len(self)
+         other_len = len(other)
++
++        if (self.glm53_forced_decode_references is not None
++                or other.glm53_forced_decode_references is not None):
++            self.glm53_forced_decode_references = (
++                self.glm53_forced_decode_references or [None] * self_len
++            ) + (other.glm53_forced_decode_references or [None] * other_len)
+ 
+         # Merge logit bias - note this has to come before the temperatures tensor update! Otherwise will cause crashes.
+         # See note below on len(self) and len(other).
+--- a/sglang/srt/model_executor/model_runner.py
++++ b/sglang/srt/model_executor/model_runner.py
+@@ -1930,6 +1930,14 @@
+                 logits_output, forward_batch.sampling_info
+             )
+ 
++        # Reference metadata uses CPU sequence mirrors, never delayed host
++        # Req.output_ids under overlap. Inactive requests keep the sampler API.
++        from sglang.srt.sampling.glm53_forced_decode_reference import prepare_reference
++        glm53_reference = prepare_reference(self, forward_batch)
++        glm53_reference_kwargs = {} if glm53_reference is None else {
++            "glm53_reference": glm53_reference
++        }
++
+         # Sample the next tokens
+         next_token_ids = self.sampler(
+             logits_output,
+@@ -1943,6 +1951,7 @@
+                 if forward_batch.forward_mode.is_decode()
+                 else forward_batch.seq_lens - 1
+             ),
++            **glm53_reference_kwargs,
+         )
+         if observer_state is not None:
+             logits_output.auxiliary_device_output = observer.after_sample(
+--- a/sglang/srt/layers/sampler.py
++++ b/sglang/srt/layers/sampler.py
+@@ -23,6 +23,9 @@
+ from sglang.srt.runtime_context import get_exec, get_parallel, get_server_args
+ from sglang.srt.sampling.sampling_batch_info import SamplingBatchInfo
+ from sglang.srt.sampling.sampling_params import TOP_K_ALL
++from sglang.srt.sampling.glm53_forced_decode_reference import (
++    capture_raw_logprobs, commit_reference,
++)
+ from sglang.srt.utils.async_probe import sanitize_nan_logits
+ from sglang.srt.utils.common import (
+     get_bool_env_var,
+@@ -144,6 +147,7 @@
+         top_logprobs_nums: List[int],
+         token_ids_logprobs: List[List[int]],
+         positions: torch.Tensor,
++        glm53_reference=None,
+     ):
+         """Run a sampler & compute logprobs and update logits_output accordingly.
+ 
+@@ -173,6 +177,8 @@
+         _trace_e2e_sampler("preprocess_enter")
+         logits = self._preprocess_logits(logits, sampling_info)
+         _trace_e2e_sampler("preprocess_returned")
++        # Keep raw target logprobs before in-place temperature/softmax.
++        glm53_raw_logprobs = capture_raw_logprobs(logits, glm53_reference)
+         sampling_mask_batch_indices = sampling_info.sampling_mask_batch_indices
+         return_sampling_mask = sampling_mask_batch_indices is not None
+         sampling_mask_capture = None
+@@ -275,8 +281,15 @@
+                     )
+                 del probs
+ 
++        # Ordinary sampling still runs. Replace committed IDs only after it,
++        # before logprob gathering and existing TP synchronization.
++        if glm53_reference is not None:
++            assert return_logprob
++            commit_reference(batch_next_token_ids, glm53_raw_logprobs, glm53_reference)
++            logprobs = glm53_raw_logprobs
++
+         if return_logprob:
+-            if SGLANG_RETURN_ORIGINAL_LOGPROB:
++            if SGLANG_RETURN_ORIGINAL_LOGPROB and glm53_reference is None:
+                 logprobs = original_logprobs
+             logprob_result = self.output_logprob_processor.compute_logprobs(
+                 logprobs,
