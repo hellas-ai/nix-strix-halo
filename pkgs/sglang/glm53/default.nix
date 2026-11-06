@@ -97,7 +97,7 @@ base.overrideAttrs (old: {
       "$out/bin/sglang-python" ${../../../lib/bench/test-glm53-chunked-admission.py} \
       --source "$out/${sitePackages}/sglang"
     HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
-      "$out/bin/sglang-python" ${../v41/tests/msar-dispatch-cpu.py} "$out"
+      "$out/bin/sglang-python" ${./tests/msar-dispatch-cpu.py} "$out"
     ROCP_TOOL_LIBRARIES="" HIP_VISIBLE_DEVICES="" ROCR_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 \
       "$out/bin/sglang-python" ${./tests/moe-wmma-dispatch-cpu.py} \
       --source "$out/${sitePackages}/sglang"

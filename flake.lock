@@ -34,39 +34,6 @@
         "type": "github"
       }
     },
-    "ds4": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792604638,
-        "narHash": "sha256-t+OSpkuKRbj1dCgLk1uDe4CEn0HeV20etu4NR9y3IQA=",
-        "owner": "antirez",
-        "repo": "ds4",
-        "rev": "f5127dfc829723eb6d7617c12d0db97dd7643149",
-        "type": "github"
-      },
-      "original": {
-        "owner": "antirez",
-        "repo": "ds4",
-        "type": "github"
-      }
-    },
-    "ds4-hip": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1780562402,
-        "narHash": "sha256-W0PW0274eHM3nYDtpwiMNKk3y4R42f4VpWKY5Nx9b8A=",
-        "owner": "ejpir",
-        "repo": "ds4-hip",
-        "rev": "3490c2e46c91331323dc0f2bfb7d3018e227fdff",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ejpir",
-        "ref": "rocm-upstream-shape-cyberneurova",
-        "repo": "ds4-hip",
-        "type": "github"
-      }
-    },
     "ec-su-axb35": {
       "flake": false,
       "locked": {
@@ -347,8 +314,6 @@
     },
     "root": {
       "inputs": {
-        "ds4": "ds4",
-        "ds4-hip": "ds4-hip",
         "ec-su-axb35": "ec-su-axb35",
         "fastflowlm": "fastflowlm",
         "llama-cpp-master": "llama-cpp-master",
@@ -434,9 +399,9 @@
         "thunderbolt-ibverbs-glm": "thunderbolt-ibverbs-glm",
         "uv2nix": "uv2nix",
         "vllm-src": "vllm-src",
+        "vllm-src-legacy": "vllm-src-legacy",
         "xdna-driver-src": "xdna-driver-src",
-        "xrt-src": "xrt-src",
-        "vllm-src-legacy": "vllm-src-legacy"
+        "xrt-src": "xrt-src"
       }
     },
     "spine-triton": {
@@ -1732,6 +1697,23 @@
         "type": "github"
       }
     },
+    "vllm-src-legacy": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1785170764,
+        "narHash": "sha256-0vHaJUBe/ru8126tPwWXeefQ10jsnBLOeQ/gAGXqPI0=",
+        "owner": "vllm-project",
+        "repo": "vllm",
+        "rev": "658f2f56e557e8141f8726b4626c51496d78d914",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vllm-project",
+        "repo": "vllm",
+        "rev": "658f2f56e557e8141f8726b4626c51496d78d914",
+        "type": "github"
+      }
+    },
     "xdna-driver-src": {
       "flake": false,
       "locked": {
@@ -1768,23 +1750,6 @@
         "submodules": true,
         "type": "git",
         "url": "https://github.com/Xilinx/XRT"
-      }
-    },
-    "vllm-src-legacy": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1785170764,
-        "narHash": "sha256-0vHaJUBe/ru8126tPwWXeefQ10jsnBLOeQ/gAGXqPI0=",
-        "owner": "vllm-project",
-        "repo": "vllm",
-        "rev": "658f2f56e557e8141f8726b4626c51496d78d914",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vllm-project",
-        "repo": "vllm",
-        "rev": "658f2f56e557e8141f8726b4626c51496d78d914",
-        "type": "github"
       }
     }
   },

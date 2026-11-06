@@ -1,5 +1,0 @@
---- a/aiter/fused_moe.py
-+++ b/aiter/fused_moe.py
-@@ -841 +841 @@ def get_2stage_cfgs(
--        ) in fused_moe_1stage_dict[get_gfx()]:
-+        ) in fused_moe_1stage_dict.get(get_gfx(), {}):

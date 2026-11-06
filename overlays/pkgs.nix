@@ -15,7 +15,7 @@
 # `final.rocmPackages` / `final.python3Packages`, so the consumer
 # controls those via the rocm.nix / python.nix overlays applied earlier.
 #
-# Single output per logical package — `llama-cpp-rocm`, `ds4-rocm`,
+# Single output per logical package — `llama-cpp-rocm`, `sglang-rocm`,
 # etc. — narrowed to `rocmTarget`. Building for a different target is a
 # matter of composing this overlay with a different `rocmTarget`;
 # per-target suffix attrs fall out of `legacyPackages.<system>.<suffix>`
@@ -379,18 +379,6 @@ let
       therock-rocm = final."therock-rocm-${suffix}";
       therock-rocm-env = final."therock-rocm-${suffix}-env";
     }
-    // lib.optionalAttrs (supportsTherockRocm && rocmTarget.supportsRocWmma) {
-      ds4-rocm = bigParallel (
-        prev.callPackage ../pkgs/ds4-rocm {
-          src = inputs.ds4-hip;
-          rocmSdk = final."therock-rocm-${suffix}";
-          version = inputVersion "experimental" inputs.ds4-hip;
-          inherit (rocmTarget) packageSuffix;
-          offloadArch = firstBuildTarget;
-          hsaOverrideGfxVersion = rocmTarget.hsaOverride or null;
-        }
-      );
-    }
     // lib.optionalAttrs supportsTherockPython {
       therock-python = final."therock-python-${suffix}";
       therock-python-wheels = final."therock-python-wheels-${suffix}";
@@ -433,14 +421,6 @@ let
           rccl-usb4-topology
           ;
         python3 = final.${therockPythonConfig.packagesAttr}.python;
-      };
-      sglang-v41-rocm = prev.callPackage ../pkgs/sglang/v41 {
-        pythonPackages = final.${therockPythonConfig.packagesAttr};
-        rocmSdk = final."therock-rocm-${suffix}";
-        inherit (final) sglang-rocm mscclpp-rocm;
-      };
-      ds41-node = prev.callPackage ../pkgs/ds41-node {
-        inherit (final) sglang-v41-rocm;
       };
       mscclpp-rocm = prev.callPackage ../pkgs/mscclpp {
         rocmSdk = final."therock-rocm-${suffix}";

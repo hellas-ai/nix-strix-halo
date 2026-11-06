@@ -22,7 +22,6 @@ TheRock-published Python wheels.
 | `vllm-rocm` | source-built vLLM 0.23 against TheRock |
 | `sglang-rocm` | SGLang 0.5.20 against TheRock; [GLM-5.3-Flash bring-up plan](docs/glm53-flash-strix.md) |
 | `mlx-rocm` | MLX with the ROCm backend |
-| `ds4-rocm` | DwarfStar 4 HIP build |
 | `fastflowlm` | XDNA2 NPU CLI (`flm`) |
 | `strix-halo-vllm-pair-bench-gfx1151` | two-host vLLM transport-matrix bench driver |
 | `therock-rocm`, `therock-python`, `torch-rocm` | TheRock binary SDK + wheels |
@@ -31,7 +30,7 @@ TheRock-published Python wheels.
 | `multikernel-demo-initrd` | tiny interactive spawn initramfs for bare-metal isolation demos |
 | `xrt`, `xrt-amdxdna`, `tokenizers-cpp`, `strix-halo-mes-firmware`, `ec-su-axb35-monitor` | hardware support bits |
 | `live-iso` | USB-flashable strix-halo live system |
-| Darwin: `llama-cpp`, `llama-cpp-master`, `llama-cpp-master-rdma`, `mlx`, `mlx-metal`, `vllm-metal`, `ds4`, `jaccl` | cross-platform / Metal |
+| Darwin: `llama-cpp`, `llama-cpp-master`, `llama-cpp-master-rdma`, `mlx`, `mlx-metal`, `vllm-metal`, `jaccl` | cross-platform / Metal |
 
 Apps mirror the package names — `apps.x86_64-linux.llama-cli-rocm`,
 `llama-rpc-server`, `flm`, `therock-python`, `live-iso-vm`, etc.
@@ -193,10 +192,10 @@ nix build .#legacyPackages.x86_64-linux.gfx1030.vllm-rocm # Radeon Pro V620
 ```
 
 Only targets with matching TheRock binary/Python source pins expose
-TheRock-shaped packages such as `therock-rocm`, `ds4-rocm`, `mlx-rocm`, and
+TheRock-shaped packages such as `therock-rocm`, `mlx-rocm`, and
 `vllm-rocm`. At the moment those pins exist for `gfx1030` (Radeon Pro V620) and
 `gfx1151`. Package availability may be narrower where an architecture lacks a
-required feature: `ds4-rocm` requires rocWMMA and is not exposed for `gfx1030`.
+required feature.
 `llama-cpp-rocm` is available for every target listed in
 `pkgs/therock/targets.nix`.
 

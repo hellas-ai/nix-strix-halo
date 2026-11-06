@@ -63,16 +63,6 @@
       flake = false;
     };
 
-    ds4 = {
-      url = "github:antirez/ds4";
-      flake = false;
-    };
-
-    ds4-hip = {
-      url = "github:ejpir/ds4-hip/rocm-upstream-shape-cyberneurova";
-      flake = false;
-    };
-
     vllm-src = {
       url = "github:vllm-project/vllm/v0.30.0";
       flake = false;
@@ -489,7 +479,6 @@
       inputShortRev =
         input: input.shortRev or (if input ? rev then builtins.substring 0 7 input.rev else "unknown");
       inputVersion = prefix: input: "${prefix}-unstable-${inputShortRev input}";
-      unstableInputVersion = input: "unstable-${inputShortRev input}";
 
       rocmTargetLib = import ./lib/rocm-targets.nix;
       therockTargetConfig = import ./pkgs/therock/targets.nix {
@@ -885,7 +874,6 @@
             "amd-npu-exporter"
             "amdgpu-smu-exporter"
             "amdtop"
-            "ds4-rocm"
             "ec-su-axb35"
             "ec-su-axb35-monitor"
             "fastflowlm"
@@ -1058,10 +1046,6 @@
               };
             in
             {
-              ds4 = pkgs.callPackage ./pkgs/ds4 {
-                src = inputs.ds4;
-                version = unstableInputVersion inputs.ds4;
-              };
               inherit (pkgs) llama-cpp-master-rdma;
               mlx = mlxMetal;
               mlx-lm = mlxLm;
@@ -1190,17 +1174,10 @@
 
           darwinApps =
             let
-              ds4 = ap self.packages.${system}.ds4;
               mlxLm = self.packages.${system}.mlx-lm;
               vllmMetal = self.packages.${system}.vllm-metal;
             in
             {
-              ds4 = ds4 "ds4" "Run DwarfStar 4 with Metal";
-              ds4-server = ds4 "ds4-server" "Run the DwarfStar 4 HTTP server with Metal";
-              ds4-bench = ds4 "ds4-bench" "Run the DwarfStar 4 benchmark with Metal";
-              ds4-eval = ds4 "ds4-eval" "Run DwarfStar 4 eval with Metal";
-              ds4-agent = ds4 "ds4-agent" "Run the DwarfStar 4 agent with Metal";
-              ds4-download-model = ds4 "ds4-download-model" "Download DS4 DeepSeek V4 Flash GGUF weights";
               llama-cli-master-rdma =
                 ap pkgs.llama-cpp-master-rdma "llama-cli"
                   "Run llama-cli from llama.cpp HEAD with Apple RDMA support";
@@ -1253,9 +1230,7 @@
               assert self.packages.${system}.vllm-rocm.drvPath == (pkgsFor { inherit system; }).vllm-rocm.drvPath;
               assert !(self.packages.${system} ? llama-cpp-rocm-gfx1151);
               assert !(self.packages.${system} ? vllm-rocm-therock-gfx1151);
-              assert !(self.legacyPackages.${system}.gfx1103 ? ds4-rocm);
               assert !(self.legacyPackages.${system}.gfx1103 ? vllm-rocm);
-              assert !(self.legacyPackages.${system}.gfx1030 ? ds4-rocm);
               assert self.legacyPackages.${system}.gfx1030 ? vllm-rocm;
               pkgs.runCommandLocal "ci-package-surface"
                 {

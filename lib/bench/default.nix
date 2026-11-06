@@ -95,17 +95,6 @@ let
           inherit pkgs modelsRoot;
           package = pkgs.fastflowlm;
         }).benchmarks;
-      ds4Benchmarks =
-        (import ./ds4.nix {
-          inherit pkgs modelsRoot;
-          package = pkgs.ds4-rocm;
-          target = defaultTargetMetadata;
-        }).benchmarks;
-      moeExpertBenchmarks =
-        (import ./moe-expert-microbench/benchmark.nix {
-          inherit pkgs;
-          target = defaultTargetMetadata;
-        }).benchmarks;
       vllmBenchmarks =
         (import ./vllm.nix {
           inherit pkgs modelsRoot;
@@ -121,26 +110,12 @@ let
     in
     flattenBenchmarks acceleratedBenchmarks
     // flattenBenchmarks fastflowlmBenchmarks
-    // flattenBenchmarks ds4Benchmarks
-    // flattenBenchmarks moeExpertBenchmarks
     // flattenBenchmarks vllmBenchmarks
     // flattenBenchmarks mlxRocmBenchmarks
   );
 
   darwinBenchmarks = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin (
     let
-      ds4MetalBenchmarks =
-        (import ./ds4.nix {
-          inherit pkgs modelsRoot;
-          package = self.packages.${system}.ds4;
-          accelerator = "metal";
-        }).benchmarks;
-      ds4PiBenchmarks =
-        (import ./ds4-pi.nix {
-          inherit pkgs modelsRoot;
-          ds4Package = self.packages.${system}.ds4;
-          piWrapPackage = self.packages.${system}.pi-wrap;
-        }).benchmarks;
       mlxMetalBenchmarks =
         (import ./mlx.nix {
           inherit pkgs;
@@ -148,9 +123,7 @@ let
           accelerator = "metal";
         }).benchmarks;
     in
-    flattenBenchmarks ds4MetalBenchmarks
-    // flattenBenchmarks ds4PiBenchmarks
-    // flattenBenchmarks mlxMetalBenchmarks
+    flattenBenchmarks mlxMetalBenchmarks
   );
 
   cudaRtx4090Benchmarks = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (

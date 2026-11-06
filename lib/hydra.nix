@@ -96,7 +96,6 @@ let
         inherit (x86Packages)
           default
           jaccl
-          ds4-rocm
           ec-su-axb35-monitor
           fastflowlm
           kerf-multikernel
@@ -117,7 +116,6 @@ let
         darwin-default = darwinPackages.default;
         darwin-jaccl = darwinPackages.jaccl;
         darwin-llama-cpp-master-rdma = darwinPackages.llama-cpp-master-rdma;
-        ds4-metal = darwinPackages.ds4;
         inherit (darwinPackages)
           mlx
           mlx-metal
@@ -137,22 +135,7 @@ let
         gfx1030-vllm-rocm = gfx1030Packages.vllm-rocm;
       });
 
-      # Keep the PR gate hermetic: full DS4 model and Pi integration benchmarks
-      # remain in hydraBenchmarkJobs. The gate only proves that the ROCm
-      # runtime closure can load without an 81+ GiB external GGUF fixture.
-      ds4RocmRuntimeSmoke =
-        pkgs.runCommand "ds4-rocm-runtime-smoke"
-          {
-            nativeBuildInputs = [ x86Packages.ds4-rocm ];
-            meta = maintainerMeta;
-          }
-          ''
-            ds4-bench --help > "$out"
-            grep -Fq "Measure prefill, decode, context growth" "$out"
-          '';
-
       smokeJobs = lib.optionalAttrs isGateSystem {
-        ds4-rocm = ds4RocmRuntimeSmoke;
         mlx-metal = darwinBenchmarks.bench-mlx-metal-gemm-smoke;
         vllm-metal = darwinPackages.vllm-metal.tests.metal;
         vllm-metal-imports = darwinPackages.vllm-metal.tests.imports;
