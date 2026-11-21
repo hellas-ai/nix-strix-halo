@@ -765,6 +765,7 @@
             "llama-cpp-vulkan"
             "glm53-wmma-aot"
             "glm53-aot-stage"
+            "glm53-preshard"
             "glm53-serve"
             "llvm-aie"
             "mlir-aie"

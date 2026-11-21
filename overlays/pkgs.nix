@@ -188,6 +188,7 @@ let
       };
       glm53-wmma-aot = prev.callPackage ../pkgs/sglang/glm53/aot { inherit (final) sglang-glm53-rocm; };
       glm53-aot-stage = prev.callPackage ../pkgs/sglang/glm53/aot/stage.nix { };
+      glm53-preshard = prev.callPackage ../pkgs/sglang/glm53/preshard { inherit (final) sglang-glm53-rocm; };
       mscclpp-rocm = prev.callPackage ../pkgs/mscclpp {
         rocmSdk = final."therock-rocm-${suffix}";
       };
