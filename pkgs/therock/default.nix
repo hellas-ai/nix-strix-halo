@@ -39,12 +39,34 @@ let
 
   pythonWheelSourcesByTarget = therockPythonWheelSources.targets;
 
+  # Composed targets (e.g. gfx1151-gfx1030) merge the per-arch device wheels of
+  # their components. The arch-neutral host wheels are identical across
+  # components (same pins), so the first component's entries win.
+  composedPythonWheelSourcesFor =
+    rocmTarget:
+    let
+      components = map (c: pythonWheelSourcesByTarget.${c} or null) rocmTarget.composedOf;
+    in
+    if lib.any (c: c == null) components then
+      null
+    else
+      (builtins.head components)
+      // {
+        target = rocmTarget.packageSuffix;
+        packages = lib.foldl' (acc: c: c.packages // acc) { } components;
+      };
+
   pythonWheelSourcesFor =
     rocmTarget:
     let
       bySuffix = pythonWheelSourcesByTarget.${rocmTarget.packageSuffix} or null;
     in
-    if bySuffix != null then bySuffix else pythonWheelSourcesByTarget.${rocmTarget.runtimeArch} or null;
+    if rocmTarget.composedOf != [ ] then
+      composedPythonWheelSourcesFor rocmTarget
+    else if bySuffix != null then
+      bySuffix
+    else
+      pythonWheelSourcesByTarget.${rocmTarget.runtimeArch} or null;
 
   hasPythonWheelSources = rocmTarget: pythonWheelSourcesFor rocmTarget != null;
 
@@ -67,6 +89,43 @@ let
     lib.mapAttrsToList mkTherockRocmSdkAttrs therockRocmSources.linux
   );
 
+  # The active target may be a composition of per-arch SDK families: take the
+  # first component's SDK as primary and merge in the others' device payload.
+  composedTarget = target.composedOf != [ ];
+
+  # Stock CLR loads one kpack code object for all devices; the composed SDK and
+  # wheels ship a CLR with a per-device patch instead. Built against the stock
+  # single-arch SDK of the primary component (the composed SDK embeds this lib).
+  composedHipRuntime =
+    let
+      primaryTarget = builtins.head target.composedOf;
+      rocmSystemsSource =
+        (lib.findFirst (
+          m: m.path == "rocm-systems"
+        ) (throw "no rocm-systems entry in the locked TheRock source tree") (lockedSourceTreeFor target).submodules).source;
+    in
+    prev.callPackage ./clr-kpack-per-device {
+      rocmSdk = final."therock-rocm-${primaryTarget}";
+      source = rocmSystemsSource;
+    };
+
+  composedRocmSdk =
+    let
+      components = map (
+        c: therockRocmSources.linux.${c} or (throw "missing TheRock SDK pin for ${c}")
+      ) target.composedOf;
+      primary = builtins.head components;
+    in
+    {
+      "therock-rocm-${target.packageSuffix}" = prev.callPackage ./rocm-sdk {
+        target = target.packageSuffix;
+        inherit (primary) version;
+        inherit (primary) url hash;
+        extraDeviceSrcs = map (c: prev.fetchurl { inherit (c) url hash; }) (builtins.tail components);
+        hipRuntime = composedHipRuntime;
+      };
+    };
+
   mkTherockPythonStack =
     rocmTarget:
     let
@@ -79,14 +138,17 @@ let
             rocm-bootstrap = therockPythonWheelSources.mediaBootstrap;
           };
         };
-      wheels = prev.callPackage ./python-wheels {
-        inherit
-          therockPython
-          therockPythonPackages
-          wheelSources
-          mediaRuntime
-          ;
-      };
+      wheels = prev.callPackage ./python-wheels (
+        {
+          inherit
+            therockPython
+            therockPythonPackages
+            wheelSources
+            mediaRuntime
+            ;
+        }
+        // lib.optionalAttrs (rocmTarget.composedOf != [ ]) { hipRuntime = composedHipRuntime; }
+      );
     in
     assert lib.assertMsg (wheelSources.pythonTag == therockPythonConfig.pythonTag)
       "TheRock wheel pin for ${suffix} uses ${wheelSources.pythonTag}, but Python config expects ${therockPythonConfig.pythonTag}";
@@ -95,7 +157,9 @@ let
       "torch-rocm-${suffix}" = final."therock-python-wheels-${suffix}";
     };
 
-  therockPythonTargets = builtins.filter hasPythonWheelSources rocmTargets;
+  therockPythonTargets = builtins.filter hasPythonWheelSources (
+    rocmTargets ++ lib.optional composedTarget target
+  );
 
   therockPythonPerArch = lib.foldl' lib.recursiveUpdate { } (
     map mkTherockPythonStack therockPythonTargets
@@ -183,5 +247,12 @@ in
   );
 }
 // therockRocmSdkPerArch
+// lib.optionalAttrs composedTarget composedRocmSdk
 // therockPythonPerArch
 // therockSourcePerArch
+// lib.optionalAttrs composedTarget {
+  "clr-kpack-per-device-${target.packageSuffix}" = composedHipRuntime;
+  "torch-blas-per-device-${target.packageSuffix}" = prev.callPackage ./torch-blas-per-device { };
+  # Source checkout is architecture-independent; reuse the primary component's.
+  "therock-rocm-source-${target.packageSuffix}" = final."therock-rocm-source-${target.therockSourceTarget}";
+}

@@ -12,9 +12,18 @@
   version,
   url ? "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-${target}-${version}.tar.gz",
   hash,
+  # Further per-family SDK tarballs (fetchurl results) whose files absent from
+  # the primary tarball are merged in. TheRock 10.x keeps device code in
+  # per-arch .kpack files and rocblas/miopen data files with arch-specific
+  # names, so this adds those archs without touching the primary's files.
+  extraDeviceSrcs ? [ ],
+  # Replacement HIP runtime (a CLR build, e.g. clr-kpack-per-device) whose
+  # libamdhip64.so.7 is installed in place of the stock one.
+  hipRuntime ? null,
 }:
 
-stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation (
+{
   pname = "therock-rocm-sdk-${target}";
   inherit version;
 
@@ -64,7 +73,17 @@ stdenvNoCC.mkDerivation {
           fi
         fi
 
-        chmod -R u+w "$out"
+        ${lib.optionalString (extraDeviceSrcs != [ ]) (
+          lib.concatMapStringsSep "\n" (extra: ''
+            extra_dir="$(mktemp -d)"
+            tar -xzf ${extra} -C "$extra_dir"
+            if [ -d "$extra_dir/install" ]; then extra_dir="$extra_dir/install"; fi
+            chmod -R u+w "$extra_dir"
+            cp -a --no-clobber --reflink=auto "$extra_dir"/. "$out"/
+            rm -rf "$extra_dir"
+          '') extraDeviceSrcs
+          + "\n"
+        )}chmod -R u+w "$out"
         find "$out" -type f -name "*.so*" -exec chmod 755 {} \; 2>/dev/null || true
         find "$out/bin" "$out/llvm/bin" -type f -exec chmod 755 {} \; 2>/dev/null || true
 
@@ -202,3 +221,16 @@ stdenvNoCC.mkDerivation {
     platforms = [ "x86_64-linux" ];
   };
 }
+// lib.optionalAttrs (hipRuntime != null) {
+  postInstall = ''
+    # The stdenv env dump lands in $out via `cp -R ./*` and would keep the
+    # build-only inputs (HIP runtime build, extra tarballs) in the closure.
+    rm -f "$out/env-vars"
+    hip_real="$(readlink -f "$out/lib/libamdhip64.so.7")"
+    rm -f "$hip_real"
+    cp "$(readlink -f ${hipRuntime}/lib/libamdhip64.so.7)" "$hip_real"
+    chmod 755 "$hip_real"
+    strip --strip-debug "$hip_real"
+    patchelf --set-rpath "\$ORIGIN/rocm_sysdeps/lib:\$ORIGIN/llvm/lib:\$ORIGIN:$(IFS=:; echo "''${runtime_paths[*]}")" "$hip_real"
+  '';
+})

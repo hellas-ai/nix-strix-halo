@@ -20,6 +20,9 @@
   ocl-icd,
   wheelSources,
   packageNames ? null,
+  # Replacement HIP runtime (CLR build) installed over _rocm_sdk_core's libamdhip64.
+  hipRuntime ? null,
+  patchelf,
 }:
 
 let
@@ -110,7 +113,8 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
     therockPythonPackages.pip
     therockPythonPackages.setuptools
     therockPythonPackages.wheel
-  ];
+  ]
+  ++ lib.optional (hipRuntime != null) patchelf;
 
   buildInputs = runtimeLibraries;
 
@@ -214,4 +218,15 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [ georgewhewell ];
     platforms = [ "x86_64-linux" ];
   };
+}
+// lib.optionalAttrs (hipRuntime != null) {
+  postInstall = ''
+    hip_lib="$out/${therockPython.sitePackages}/_rocm_sdk_core/lib/libamdhip64.so.7"
+    hip_real="$(readlink -f "$hip_lib")"
+    rm -f "$hip_real"
+    cp "$(readlink -f ${hipRuntime}/lib/libamdhip64.so.7)" "$hip_real"
+    chmod 755 "$hip_real"
+    strip --strip-debug "$hip_real"
+    patchelf --set-rpath '$ORIGIN/rocm_sysdeps/lib:$ORIGIN/llvm/lib:$ORIGIN:$ORIGIN/../../_rocm_sdk_core/lib/llvm/lib:$ORIGIN/../../_rocm_sdk_core/lib/rocm_sysdeps/lib:${stdenv.cc.cc.lib}/lib' "$hip_real"
+  '';
 })
