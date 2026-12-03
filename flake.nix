@@ -878,7 +878,7 @@
                 pythonPackages = mlxPythonPackages;
               };
               vllmMlxStack = mkMlxMetalStack pkgs.python312Packages;
-              vllmMetal = pkgs.callPackage ./pkgs/vllm-metal {
+              vllmMetalArgs = {
                 inherit (inputs)
                   pyproject-build-systems
                   pyproject-nix
@@ -892,7 +892,13 @@
               mlx = mlxMetal;
               mlx-lm = mlxLm;
               mlx-metal = mlxMetalBackend;
-              vllm-metal = vllmMetal;
+              vllm-metal = pkgs.callPackage ./pkgs/vllm-metal vllmMetalArgs;
+              vllm-metal-inkling = pkgs.callPackage ./pkgs/vllm-metal (
+                vllmMetalArgs
+                // {
+                  inkling = true;
+                }
+              );
             };
         in
         genericPackages
