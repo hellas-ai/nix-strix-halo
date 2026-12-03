@@ -54,7 +54,7 @@
     };
 
     mlx-metal-src = {
-      url = "github:ml-explore/mlx/v0.32.1";
+      url = "github:ml-explore/mlx/v0.32.4";
       flake = false;
     };
 
@@ -846,7 +846,7 @@
               mkMlxMetalStack =
                 pythonPackages:
                 let
-                  mlxNanobind = pythonPackages.callPackage ./pkgs/mlx/nanobind-2_13.nix { };
+                  mlxNanobind = pythonPackages.callPackage ./pkgs/mlx/nanobind-3_1.nix { };
                   mlxMetalBackend = pythonPackages.callPackage ./pkgs/mlx/metal.nix {
                     mlx-src = inputs.mlx-metal-src;
                     jaccl = jacclPackage;

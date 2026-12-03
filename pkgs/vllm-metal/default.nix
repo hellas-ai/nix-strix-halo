@@ -47,7 +47,29 @@ let
       (workspace.mkPyprojectOverlay {
         sourcePreference = "wheel";
       })
-      (_: prev: {
+      (final: prev: {
+        # Git sources need explicit build backends in the offline wheel build.
+        mlx-lm = prev.mlx-lm.overrideAttrs (old: {
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ])
+            ++ final.resolveBuildSystem {
+              setuptools = [ ];
+              setuptools-scm = [ ];
+            };
+          env = (old.env or { }) // {
+            SETUPTOOLS_SCM_PRETEND_VERSION_FOR_MLX_LM = lockedVersion "mlx-lm";
+          };
+        });
+
+        mlx-vlm = prev.mlx-vlm.overrideAttrs (old: {
+          nativeBuildInputs =
+            (old.nativeBuildInputs or [ ])
+            ++ final.resolveBuildSystem {
+              setuptools = [ ];
+              wheel = [ ];
+            };
+        });
+
         mlx = useSourcePackage prev.mlx mlxPackage;
         mlx-metal = useSourcePackage prev.mlx-metal mlxMetalPackage;
 
@@ -56,6 +78,11 @@ let
             cctools
             darwin.sigtool
           ];
+          # Upstream #1227 (ecd0d98): strided state views can exceed MLX's
+          # 32-bit gather offsets even when the view has few elements.
+          postInstall = (old.postInstall or "") + ''
+            patch -d "$out/${python312.sitePackages}" -p1 < ${./patches/state-gather-int32-offsets.patch}
+          '';
           postFixup = (old.postFixup or "") + ''
             for extension in "$out/${python312.sitePackages}/vllm_metal/metal/"_paged_ops*.so; do
               # The release wheel records its CI runner's install name and an
