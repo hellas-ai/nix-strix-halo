@@ -147,7 +147,11 @@ let
             mediaRuntime
             ;
         }
-        // lib.optionalAttrs (rocmTarget.composedOf != [ ]) { hipRuntime = composedHipRuntime; }
+        # The composed SDK already embeds the per-device CLR, so the wheels drop
+        # their duplicate ROCm tree and resolve it from that one SDK instead.
+        // lib.optionalAttrs (rocmTarget.composedOf != [ ]) {
+          rocmSdk = final."therock-rocm-${suffix}";
+        }
       );
     in
     assert lib.assertMsg (wheelSources.pythonTag == therockPythonConfig.pythonTag)

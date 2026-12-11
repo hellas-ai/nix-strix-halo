@@ -22,6 +22,11 @@
   packageNames ? null,
   # Replacement HIP runtime (CLR build) installed over _rocm_sdk_core's libamdhip64.
   hipRuntime ? null,
+  # One-SDK mode: resolve _rocm_sdk_core/_rocm_sdk_libraries from this TheRock
+  # SDK tree instead of keeping the wheels' second copy of the same ROCm build.
+  # rocprofv3 --attach needs the profiler, its tool and the target's runtime to
+  # come from one tree (a mismatched librocprofiler-sdk path aborts the target).
+  rocmSdk ? null,
   patchelf,
 }:
 
@@ -219,7 +224,39 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
     platforms = [ "x86_64-linux" ];
   };
 }
-// lib.optionalAttrs (hipRuntime != null) {
+// lib.optionalAttrs (rocmSdk != null) {
+  # The wheel trees and the SDK are the same TheRock build: every file the
+  # wheels ship has a byte- or .text-identical counterpart at the same relative
+  # path in the SDK (only RPATH/RUNPATH and shebangs differ), so this changes
+  # packaging, not the code torch loads. Fail if a counterpart goes missing.
+  postInstall = ''
+    site="$out/${therockPython.sitePackages}"
+    for module in _rocm_sdk_core _rocm_sdk_libraries; do
+      (
+        cd "$site/$module"
+        missing=$(find . \( -type f -o -type l \) ! -name '*.py' ! -name '*.pyc' \
+          ! -path './.devel_links/*' ! -path './__pycache__/*' \
+          -exec sh -c 'for rel; do [ -e "$0/$rel" ] || [ -L "$0/$rel" ] || echo "$rel"; done' \
+          ${rocmSdk} {} +)
+        if [ -n "$missing" ]; then
+          echo "one-SDK: ${rocmSdk} lacks $module files:" >&2
+          echo "$missing" >&2
+          exit 1
+        fi
+        shopt -s dotglob nullglob
+        for entry in *; do
+          case "$entry" in __init__.py|__pycache__|.devel_links) continue ;; esac
+          rm -rf "$entry"
+          ln -s "${rocmSdk}/$entry" "$entry"
+        done
+      )
+    done
+    # The devel tarball is a third copy of the toolchain; ROCM_PATH points
+    # consumers at the SDK, and the store is read-only so it never expands.
+    rm -rf "$site/rocm_sdk_devel"
+  '';
+}
+// lib.optionalAttrs (rocmSdk == null && hipRuntime != null) {
   postInstall = ''
     hip_lib="$out/${therockPython.sitePackages}/_rocm_sdk_core/lib/libamdhip64.so.7"
     hip_real="$(readlink -f "$hip_lib")"
