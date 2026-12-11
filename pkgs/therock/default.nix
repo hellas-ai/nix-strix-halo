@@ -152,6 +152,19 @@ let
             mediaRuntime
             ;
         }
+        # triton 3.9 dropped gfx10 (RDNA1/2); swap in libtriton rebuilt from the
+        # same commit with it restored so gfx1030 (V620) kernels still compile.
+        // lib.optionalAttrs
+          (
+            wheelSources.packages ? triton
+            && lib.hasPrefix "3.9.0+git0a6e13e6." wheelSources.packages.triton.packageVersion
+          )
+          {
+            tritonLib = prev.callPackage ./triton-rdna2 {
+              python = therockPython;
+              tritonVersion = wheelSources.packages.triton.packageVersion;
+            };
+          }
         # The composed SDK already embeds the per-device CLR, so the wheels drop
         # their duplicate ROCm tree and resolve it from that one SDK instead.
         // lib.optionalAttrs (rocmTarget.composedOf != [ ]) {
