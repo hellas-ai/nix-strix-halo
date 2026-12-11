@@ -795,6 +795,7 @@
             "sglang-rocm"
             "therock-python-wheels"
             "therock-rocm"
+            "therock-rocprofv3"
             "tokenizers-cpp"
             "torch-rocm"
             "xrt"
@@ -924,6 +925,7 @@
               in
               {
                 "therock-rocm-${suffix}" = composedPkgs.therock-rocm;
+                "therock-rocprofv3-${suffix}" = composedPkgs.therock-rocprofv3;
                 "therock-python-wheels-${suffix}" = composedPkgs.therock-python-wheels;
                 "torch-rocm-${suffix}" = composedPkgs.torch-rocm;
                 "clr-kpack-per-device-${suffix}" = composedPkgs."clr-kpack-per-device-${suffix}";

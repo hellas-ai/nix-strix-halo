@@ -169,6 +169,9 @@ let
       # `pkgs.therock-rocm` instead of `pkgs.therock-rocm-gfx1151` once the
       # package set's target is fixed (which it is per pkgsFor invocation).
       therock-rocm = final."therock-rocm-${suffix}";
+      therock-rocprofv3 = prev.callPackage ../pkgs/therock/rocprofv3 {
+        rocmSdk = final."therock-rocm-${suffix}";
+      };
     }
     // lib.optionalAttrs supportsTherockPython {
       therock-python-wheels = final."therock-python-wheels-${suffix}";
