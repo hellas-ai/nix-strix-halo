@@ -221,6 +221,13 @@ stdenvNoCC.mkDerivation (
     platforms = [ "x86_64-linux" ];
   };
 }
+// lib.optionalAttrs (hipRuntime == null && extraDeviceSrcs != [ ]) {
+  # The stdenv env dump lands in $out via `cp -R ./*` and would keep the
+  # extra device tarballs in the closure.
+  postInstall = ''
+    rm -f "$out/env-vars"
+  '';
+}
 // lib.optionalAttrs (hipRuntime != null) {
   postInstall = ''
     # The stdenv env dump lands in $out via `cp -R ./*` and would keep the

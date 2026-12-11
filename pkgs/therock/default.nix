@@ -109,6 +109,8 @@ let
       source = rocmSystemsSource;
     };
 
+  composedNeedsPerDeviceClr = lib.versionOlder therockRocmSources.linux.${builtins.head target.composedOf}.version "10.2";
+
   composedRocmSdk =
     let
       components = map (
@@ -122,7 +124,10 @@ let
         inherit (primary) version;
         inherit (primary) url hash;
         extraDeviceSrcs = map (c: prev.fetchurl { inherit (c) url hash; }) (builtins.tail components);
-        hipRuntime = composedHipRuntime;
+        # TheRock 10.2 CLR resolves a kpack code object per device ISA itself
+        # (rocm-systems 43fa692e hip_fatbin.cpp: devices_by_isa), so only
+        # older SDKs need the patched per-device CLR.
+        hipRuntime = if composedNeedsPerDeviceClr then composedHipRuntime else null;
       };
     };
 
