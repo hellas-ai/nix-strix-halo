@@ -22,6 +22,9 @@
   hipRuntime ? null,
 }:
 
+let
+  extractInPlace = hipRuntime == null && extraDeviceSrcs != [ ];
+in
 stdenvNoCC.mkDerivation (
 {
   pname = "therock-rocm-sdk-${target}";
@@ -50,11 +53,20 @@ stdenvNoCC.mkDerivation (
   # move-lib64 hook cannot merge this split layout and leaves lib64 non-empty.
   dontMoveLib64 = true;
 
-  unpackPhase = ''
-    runHook preUnpack
-    tar -xzf "$src"
-    runHook postUnpack
-  '';
+  # A composed SDK (several device tarballs, stock CLR) extracts straight into
+  # $out: unpack-then-copy needs twice the ~11 GiB tree on the build host.
+  unpackPhase =
+    if extractInPlace then
+      ''
+        runHook preUnpack
+        runHook postUnpack
+      ''
+    else
+      ''
+        runHook preUnpack
+        tar -xzf "$src"
+        runHook postUnpack
+      '';
 
   installPhase = ''
         runHook preInstall
@@ -62,6 +74,22 @@ stdenvNoCC.mkDerivation (
         mkdir -p "$out"
         shopt -s dotglob nullglob
 
+        ${if extractInPlace then ''
+          extract_flat() {
+            local tarball="$1"; shift
+            local first
+            first="$( (tar -tzf "$tarball" 2>/dev/null || true) | head -n 1)"
+            case "$first" in
+              ./bin/*|./lib/*|./include/*|./share/*|./|bin/*|lib/*) tar -xzf "$tarball" -C "$out" "$@" ;;
+              *) echo "unexpected TheRock tarball layout: $first" >&2; exit 1 ;;
+            esac
+          }
+          extract_flat "$src"
+          ${lib.concatMapStringsSep "\n" (extra: ''
+            # Only files the primary tarball lacks (per-arch kpacks, arch-named data).
+            extract_flat ${extra} --skip-old-files
+          '') extraDeviceSrcs}
+        '' else ''
         if [ -d install ]; then
           cp -R install/* "$out/"
         else
@@ -83,7 +111,7 @@ stdenvNoCC.mkDerivation (
             rm -rf "$extra_dir"
           '') extraDeviceSrcs
           + "\n"
-        )}chmod -R u+w "$out"
+        )}''}chmod -R u+w "$out"
         find "$out" -type f -name "*.so*" -exec chmod 755 {} \; 2>/dev/null || true
         find "$out/bin" "$out/llvm/bin" -type f -exec chmod 755 {} \; 2>/dev/null || true
 
@@ -147,6 +175,20 @@ stdenvNoCC.mkDerivation (
             [ -f "$dir/$tool" ] || continue
             patch_elf "$dir/$tool"
           done
+        done
+
+        # TheRock 10.2's clang drives HIP compiles through the new offload driver,
+        # which spawns llvm-offload-binary / clang-linker-wrapper (and friends)
+        # from the same directory; leaving them on the FHS loader fails with
+        # "posix_spawn failed: No such file or directory".
+        for dir in "$out/lib/llvm/bin"; do
+          [ -d "$dir" ] || continue
+          while IFS= read -r -d "" elf; do
+            if [ "$(head -c 4 "$elf" | od -An -c | tr -d ' ')" = '177ELF' ] \
+              && [ "$(patchelf --print-interpreter "$elf" 2>/dev/null)" = /lib64/ld-linux-x86-64.so.2 ]; then
+              patch_elf "$elf"
+            fi
+          done < <(find "$dir" -maxdepth 1 -type f -print0)
         done
 
         for dir in \
