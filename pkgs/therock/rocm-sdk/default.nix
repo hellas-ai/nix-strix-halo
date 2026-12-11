@@ -24,6 +24,12 @@
 
 let
   extractInPlace = hipRuntime == null && extraDeviceSrcs != [ ];
+  # AMD clang 24 (TheRock >= 10.2) defaults to -frtlib-add-rpath for HIP links and
+  # bakes $out/lib, lib/llvm/lib and the clang resource dir into every .so's RUNPATH.
+  # Earlier SDKs did not; consumers link libamdhip64.so.7 by soname only so the
+  # process keeps torch's single HIP runtime. Restore that default (callers can
+  # still pass -frtlib-add-rpath after it).
+  rtlibRpathFlag = lib.optionalString (lib.versionAtLeast version "10.2") "-fno-rtlib-add-rpath";
 in
 stdenvNoCC.mkDerivation (
 {
@@ -224,6 +230,7 @@ stdenvNoCC.mkDerivation (
           $cc_cflags \\
           $libc_cflags \\
           $libc_crt1_cflags \\
+          ${rtlibRpathFlag} \\
           "\$@" \\
           -L$libc/lib \\
           -Wl,--dynamic-linker=$dynamic_linker \\
