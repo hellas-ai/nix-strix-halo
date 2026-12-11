@@ -187,14 +187,14 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
       done
     fi
 
-${lib.optionalString (tritonLib != null) ''
-    for f in _C/libtriton.so language/extra/hip/utils.py; do
-      [ -e "$site/triton/$f" ] || { echo "tritonLib: wheel lacks triton/$f" >&2; exit 1; }
-      rm -f "$site/triton/$f"
-      cp ${tritonLib}/triton/$f "$site/triton/$f"
-    done
-    rm -f "$site"/triton/language/extra/hip/__pycache__/utils.*.pyc
-''}
+    ${lib.optionalString (tritonLib != null) ''
+      for f in _C/libtriton.so language/extra/hip/utils.py; do
+        [ -e "$site/triton/$f" ] || { echo "tritonLib: wheel lacks triton/$f" >&2; exit 1; }
+        rm -f "$site/triton/$f"
+        cp ${tritonLib}/triton/$f "$site/triton/$f"
+      done
+      rm -f "$site"/triton/language/extra/hip/__pycache__/utils.*.pyc
+    ''}
     find "$site" -path "*/_rocm_sdk_core/bin/rocgdb-py3.*" \
       ! -name "rocgdb-py${lib.versions.majorMinor therockPython.version}" -delete
 
