@@ -301,9 +301,6 @@ let
     else
       packagePatches;
   tvmFfiLibDir = "${pythonPackages.apache-tvm-ffi}/${pythonSitePackages}/tvm_ffi/lib";
-  modelscopeWithCompatibleSetuptools = pythonPackages.modelscope.override {
-    setuptools = pythonPackages.setuptools_80;
-  };
   fromSource = packageSrc != null;
   version =
     if mediaRuntime then
@@ -463,7 +460,6 @@ pythonPackages.buildPythonApplication (
                 kernels
                 llguidance
                 pythonPackages."mistral-common"
-                modelscopeWithCompatibleSetuptools
                 msgspec
                 ninja
                 numba
@@ -614,6 +610,8 @@ pythonPackages.buildPythonApplication (
               "flashinfer_python"
               "helion"
               "humming-kernels"
+              # Local and Hugging Face downloads work without this optional model hub.
+              "modelscope"
               "nvidia-cutlass-dsl"
               "nvidia-mathdx"
               "py-spy"

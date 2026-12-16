@@ -25,31 +25,6 @@ final: prev: {
         let
           wheels = final."therock-python-wheels-${s}";
           rocmSdk = final."therock-rocm-${s}";
-          rocmSource = final."therock-rocm-source-${s}";
-          therockRocmPackages =
-            let
-              sdk = rocmSdk;
-            in
-            {
-              clr = sdk;
-              hipblas = sdk;
-              hipblas-common = sdk;
-              hipblaslt = sdk;
-              hipcub = sdk;
-              hipfft = sdk;
-              hipsolver = sdk;
-              hipsparse = sdk;
-              rocblas = sdk;
-              rocprim = sdk;
-              rocsolver = sdk;
-              rocsparse = sdk;
-              rocthrust = sdk;
-              hipcc = sdk;
-              composable_kernel = {
-                src = "${rocmSource}/rocm-libraries/projects/composablekernel";
-                composable_kernel_src = "${rocmSource}/rocm-libraries/projects/composablekernel";
-              };
-            };
         in
         {
           torch = wheels;
@@ -93,7 +68,7 @@ final: prev: {
           pydevd = disablePythonChecks pyprev.pydevd;
           amd-aiter = _pyfinal.callPackage ../pkgs/amd-aiter {
             amd-aiter = pyprev.amd-aiter.override {
-              rocmPackages = therockRocmPackages;
+              rocmPackages = final.therockRocmPackages;
               inherit (_pyfinal) torch;
             };
           };

@@ -13,7 +13,7 @@
 
 # Locally-defined packages. One overlay, one source of truth for "what
 # this flake adds on top of nixpkgs". rocm/python deps come from
-# `final.rocmPackages` / `final.python3Packages`, so the consumer
+# `final.therockRocmPackages` / `final.python3Packages`, so the consumer
 # controls those via the rocm.nix / python.nix overlays applied earlier.
 #
 # Single output per logical package — `llama-cpp-rocm`, `sglang-rocm`,
@@ -168,6 +168,12 @@ let
       # Unsuffixed aliases for the active rocmTarget. Lets consumers write
       # `pkgs.therock-rocm` instead of `pkgs.therock-rocm-gfx1151` once the
       # package set's target is fixed (which it is per pkgsFor invocation).
+      # The nixpkgs llama-cpp-rocm alias otherwise enables its own ROCm stack.
+      llama-cpp-rocm = final.llama-cpp.override {
+        rocmSupport = true;
+        rocmPackages = final.therockRocmPackages;
+        rocmGpuTargets = rocmTarget.buildTargets;
+      };
       therock-rocm = final."therock-rocm-${suffix}";
       therock-rocprofv3 = prev.callPackage ../pkgs/therock/rocprofv3 {
         rocmSdk = final."therock-rocm-${suffix}";
@@ -191,9 +197,6 @@ let
           # Native kernels for the primary arch; JIT extensions for every arch.
           gpuArch = rocmTarget.runtimeArch;
           jitGpuArchs = lib.concatStringsSep ";" rocmTarget.buildTargets;
-          # torch falls back to rocBLAS for every device when one lacks
-          # hipBLASLt (gfx1030); answer the backend query per device instead.
-          preloadLibs = [ "${final."torch-blas-per-device-${suffix}"}/lib/libtorch_blas_per_device.so" ];
         }
       );
       sglang-rocm-h3 = prev.callPackage ../pkgs/sglang-h3 {
@@ -201,54 +204,33 @@ let
         sglangRocm = final.sglang-rocm;
       };
     }
-    // lib.optionalAttrs (supportsTherockRocm && supportsTherockPython && rocmTarget.runtimeArch == "gfx1151") {
-      # GLM-5.3-Flash runtime with the retained compatibility patches and opt-in MoE prefill implementation.
-      sglang-glm53-rocm = prev.callPackage ../pkgs/sglang/glm53 {
-        pythonPackages = final.${therockPythonConfig.packagesAttr};
-        rocmSdk = final."therock-rocm-${suffix}";
-        inherit (final) sglang-rocm mscclpp-rocm;
-      };
-      glm53-wmma-aot = prev.callPackage ../pkgs/sglang/glm53/aot { inherit (final) sglang-glm53-rocm; };
-      glm53-aot-stage = prev.callPackage ../pkgs/sglang/glm53/aot/stage.nix { };
-      glm53-preshard = prev.callPackage ../pkgs/sglang/glm53/preshard { inherit (final) sglang-glm53-rocm; };
-      mscclpp-rocm = prev.callPackage ../pkgs/mscclpp {
-        rocmSdk = final."therock-rocm-${suffix}";
-      };
-    }
-    // lib.optionalAttrs (supportsTherockRocm && rocmTarget.runtimeArch == "gfx1151") (
-      let
-        # Experimental retained-PM4 HIP/HSA runtimes (see pkgs/rocm-pm4-split). Nothing deployed
-        # references them; they only build when asked for by name.
-        therockSourceTree = import ../pkgs/therock/sources/source-tree.nix { inherit inputs; };
-        rocmSystems =
-          lib.findFirst (m: m.path == "rocm-systems")
-            (throw "rocm-pm4-split: no rocm-systems entry in pkgs/therock/sources/source-tree.nix")
-            therockSourceTree.${rocmTarget.therockSourceTarget}.submodules;
-        rocmPm4 = prev.callPackage ../pkgs/rocm-pm4-split {
-          rocmSdk = final."therock-rocm-${suffix}";
-          baseSource = rocmSystems.source;
-        };
-      in
-      {
-        rocm-pm4-bootstrap = rocmPm4.bootstrap;
-        rocm-pm4-clr-split = rocmPm4.clrSplit;
-        rocm-pm4-prepared-source = rocmPm4.prepared;
-        rocm-pm4-rocr = rocmPm4.rocr;
-        rocm-pm4-rocr-split = rocmPm4.rocrSplit;
-        # Launcher for this checkout's GLM runtime, with optional PM4 replay.
-        glm53-serve = prev.callPackage ../pkgs/sglang/glm53/serve.nix {
-          inherit (final)
-            sglang-glm53-rocm
-            therock-python-wheels
-            glm53-wmma-aot
-            glm53-aot-stage
-            ;
-          rocm-pm4-clr-split = rocmPm4.clrSplit;
-          rocm-pm4-rocr-split = rocmPm4.rocrSplit;
-          rocm-pm4-bootstrap = rocmPm4.bootstrap;
-        };
-      }
-    )
+    //
+      lib.optionalAttrs
+        (supportsTherockRocm && supportsTherockPython && rocmTarget.runtimeArch == "gfx1151")
+        {
+          # GLM-5.3-Flash runtime with the retained compatibility patches and opt-in MoE prefill implementation.
+          sglang-glm53-rocm = prev.callPackage ../pkgs/sglang/glm53 {
+            pythonPackages = final.${therockPythonConfig.packagesAttr};
+            rocmSdk = final."therock-rocm-${suffix}";
+            inherit (final) sglang-rocm mscclpp-rocm;
+          };
+          glm53-wmma-aot = prev.callPackage ../pkgs/sglang/glm53/aot { inherit (final) sglang-glm53-rocm; };
+          glm53-aot-stage = prev.callPackage ../pkgs/sglang/glm53/aot/stage.nix { };
+          glm53-preshard = prev.callPackage ../pkgs/sglang/glm53/preshard {
+            inherit (final) sglang-glm53-rocm;
+          };
+          mscclpp-rocm = prev.callPackage ../pkgs/mscclpp {
+            rocmSdk = final."therock-rocm-${suffix}";
+          };
+          glm53-serve = prev.callPackage ../pkgs/sglang/glm53/serve.nix {
+            inherit (final)
+              sglang-glm53-rocm
+              therock-python-wheels
+              glm53-wmma-aot
+              glm53-aot-stage
+              ;
+          };
+        }
   );
 in
 linuxPackages

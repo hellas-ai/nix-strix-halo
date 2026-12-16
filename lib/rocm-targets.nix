@@ -8,7 +8,6 @@
       systemFeature ? runtimeArch,
       hsaOverride ? null,
       therockTarget ? packageSuffix,
-      therockSourceTarget ? packageSuffix,
       # Per-arch TheRock targets whose device code is merged into one SDK/wheel set.
       composedOf ? [ ],
       supportsRocWmma ? true,
@@ -23,7 +22,6 @@
         systemFeature
         hsaOverride
         therockTarget
-        therockSourceTarget
         composedOf
         supportsRocWmma
         description

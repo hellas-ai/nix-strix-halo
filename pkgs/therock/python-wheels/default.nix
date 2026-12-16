@@ -1,6 +1,5 @@
 {
   lib,
-  mediaRuntime ? false,
   stdenv,
   fetchurl,
   therockPython,
@@ -15,13 +14,10 @@
   expat,
   libxcrypt,
   libdrm,
-  rdma-core,
   pciutils,
   ocl-icd,
   wheelSources,
   packageNames ? null,
-  # Replacement HIP runtime (CLR build) installed over _rocm_sdk_core's libamdhip64.
-  hipRuntime ? null,
   # One-SDK mode: resolve _rocm_sdk_core/_rocm_sdk_libraries from this TheRock
   # SDK tree instead of keeping the wheels' second copy of the same ROCm build.
   # rocprofv3 --attach needs the profiler, its tool and the target's runtime to
@@ -29,22 +25,9 @@
   rocmSdk ? null,
   # ../triton-rdna2: libtriton.so (+ hip utils.py) rebuilt with gfx10 restored.
   tritonLib ? null,
-  patchelf,
 }:
 
 let
-  legacyRuntime = lib.hasPrefix "7.15" wheelSources.rocmVersion;
-  dropAql =
-    phase:
-    if legacyRuntime || mediaRuntime then
-      lib.replaceStrings
-        [
-          "# HSA dlopens the unversioned AQL profiling extension. The wheel only\n# ships its versioned SONAME, so counter collection otherwise aborts.\naql_lib=\"$site/_rocm_sdk_core/lib\"\nif [ -f \"$aql_lib/libhsa-amd-aqlprofile64.so.1\" ] \\\n  && [ ! -e \"$aql_lib/libhsa-amd-aqlprofile64.so\" ] \\\n  && [ ! -L \"$aql_lib/libhsa-amd-aqlprofile64.so\" ]; then\n  ln -s libhsa-amd-aqlprofile64.so.1 \"$aql_lib/libhsa-amd-aqlprofile64.so\"\nfi\n\n"
-        ]
-        [ "" ]
-        phase
-    else
-      phase;
   runtimeLibraries = [
     stdenv.cc.cc.lib
     zlib
@@ -57,9 +40,6 @@ let
     expat
     libxcrypt
     libdrm
-  ]
-  ++ lib.optional (legacyRuntime || mediaRuntime) rdma-core
-  ++ [
     pciutils
     ocl-icd
   ];
@@ -120,8 +100,7 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
     therockPythonPackages.pip
     therockPythonPackages.setuptools
     therockPythonPackages.wheel
-  ]
-  ++ lib.optional (hipRuntime != null) patchelf;
+  ];
 
   buildInputs = runtimeLibraries;
 
@@ -143,7 +122,7 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
     typing-extensions
   ];
 
-  installPhase = dropAql ''
+  installPhase = ''
     runHook preInstall
 
     site="$out/${therockPython.sitePackages}"
@@ -266,14 +245,4 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
     rm -rf "$site/rocm_sdk_devel"
   '';
 }
-// lib.optionalAttrs (rocmSdk == null && hipRuntime != null) {
-  postInstall = ''
-    hip_lib="$out/${therockPython.sitePackages}/_rocm_sdk_core/lib/libamdhip64.so.7"
-    hip_real="$(readlink -f "$hip_lib")"
-    rm -f "$hip_real"
-    cp "$(readlink -f ${hipRuntime}/lib/libamdhip64.so.7)" "$hip_real"
-    chmod 755 "$hip_real"
-    strip --strip-debug "$hip_real"
-    patchelf --set-rpath '$ORIGIN/rocm_sysdeps/lib:$ORIGIN/llvm/lib:$ORIGIN:$ORIGIN/../../_rocm_sdk_core/lib/llvm/lib:$ORIGIN/../../_rocm_sdk_core/lib/rocm_sysdeps/lib:${stdenv.cc.cc.lib}/lib' "$hip_real"
-  '';
-})
+)

@@ -17,13 +17,10 @@
   # per-arch .kpack files and rocblas/miopen data files with arch-specific
   # names, so this adds those archs without touching the primary's files.
   extraDeviceSrcs ? [ ],
-  # Replacement HIP runtime (a CLR build, e.g. clr-kpack-per-device) whose
-  # libamdhip64.so.7 is installed in place of the stock one.
-  hipRuntime ? null,
 }:
 
 let
-  extractInPlace = hipRuntime == null && extraDeviceSrcs != [ ];
+  extractInPlace = extraDeviceSrcs != [ ];
   # AMD clang 24 (TheRock >= 10.2) defaults to -frtlib-add-rpath for HIP links and
   # bakes $out/lib, lib/llvm/lib and the clang resource dir into every .so's RUNPATH.
   # Earlier SDKs did not; consumers link libamdhip64.so.7 by soname only so the
@@ -270,23 +267,11 @@ stdenvNoCC.mkDerivation (
     platforms = [ "x86_64-linux" ];
   };
 }
-// lib.optionalAttrs (hipRuntime == null && extraDeviceSrcs != [ ]) {
+// lib.optionalAttrs (extraDeviceSrcs != [ ]) {
   # The stdenv env dump lands in $out via `cp -R ./*` and would keep the
   # extra device tarballs in the closure.
   postInstall = ''
     rm -f "$out/env-vars"
   '';
 }
-// lib.optionalAttrs (hipRuntime != null) {
-  postInstall = ''
-    # The stdenv env dump lands in $out via `cp -R ./*` and would keep the
-    # build-only inputs (HIP runtime build, extra tarballs) in the closure.
-    rm -f "$out/env-vars"
-    hip_real="$(readlink -f "$out/lib/libamdhip64.so.7")"
-    rm -f "$hip_real"
-    cp "$(readlink -f ${hipRuntime}/lib/libamdhip64.so.7)" "$hip_real"
-    chmod 755 "$hip_real"
-    strip --strip-debug "$hip_real"
-    patchelf --set-rpath "\$ORIGIN/rocm_sysdeps/lib:\$ORIGIN/llvm/lib:\$ORIGIN:$(IFS=:; echo "''${runtime_paths[*]}")" "$hip_real"
-  '';
-})
+)

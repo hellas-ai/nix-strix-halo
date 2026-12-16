@@ -17,11 +17,6 @@ let
     # Binary TheRock SDK tarball + per-target rocm-libs + python wheel
     # narrowing. Default. Implemented in overlays/rocm.nix.
     "therock-bin"
-
-    # nixpkgs `rocmPackages.${suffix}` — the per-arch narrowed scope
-    # nixpkgs already publishes. Doesn't pull in any TheRock attrs.
-    "nixpkgs"
-
   ];
 
   pythonProviders = [

@@ -11,19 +11,14 @@
   glm53-wmma-aot,
   glm53-aot-stage,
   therock-python-wheels,
-  rocm-pm4-clr-split,
-  rocm-pm4-rocr-split,
-  rocm-pm4-bootstrap,
 }:
 
 # One GLM-5.3-Flash TP4 rank. GLM_* and SGLANG_* environment overrides remain
 # available. Defaults match the deployed, numerically qualified fixed-BN16 MoE
-# profile (docs/glm53-roofline-audit.md). GLM_PM4=0 disables PM4.
+# profile (docs/glm53-roofline-audit.md).
 #
 #   glm53-serve RANK [extra SGLang arguments]
 let
-  site = "${therock-python-wheels}/lib/python3.13/site-packages";
-  # The PM4 bootstrap preloads its HIP/HSA runtimes into this wheel set's rocm_sdk: it must be the runtime's own.
   wheelsCheck = runCommand "glm53-serve-wheels-check" { } ''
     ${gnugrep}/bin/grep -q ${therock-python-wheels} ${sglang-glm53-rocm}/bin/sglang-python || {
       echo "sglang-glm53-rocm does not use ${therock-python-wheels}" >&2; exit 1; }
@@ -85,13 +80,9 @@ writeShellApplication {
     export SGLANG_GLM53_MTP_VERIFY_WIDTHS=''${SGLANG_GLM53_MTP_VERIFY_WIDTHS:-4,4,2,2}
     # Prefill chunks of 16+ rows run the dense FP8 projections as BF16 GEMMs (0015, ~1.4 GB per rank).
     export SGLANG_GLM53_BF16_SHADOW_MIN_M=''${SGLANG_GLM53_BF16_SHADOW_MIN_M:-16}
-    if [[ ''${GLM_PM4:-1} == 1 ]]; then
-      # Retained-PM4 graph replay (pkgs/rocm-pm4-split): the bootstrap sitecustomize loads these runtimes first.
-      export PYTHONPATH=${rocm-pm4-bootstrap}''${PYTHONPATH:+:$PYTHONPATH}
-      export DS41_PM4_CLR=${rocm-pm4-clr-split}/lib/libamdhip64.so.7
-      export DS41_PM4_ROCR=${rocm-pm4-rocr-split}/lib/libhsa-runtime64.so.1
-      export DS41_PM4_SITE=${site}
-      export DEBUG_HIP_GRAPH_PM4=1 DEBUG_HIP_GRAPH_PM4_UNQUALIFIED=0 DEBUG_HIP_GRAPH_PM4_SPLIT=1
+    if [[ ''${GLM_PM4:-0} != 0 ]]; then
+      echo 'GLM_PM4 requires retired custom HIP/HSA runtimes. Unset it for stock ROCm 10.2.' >&2
+      exit 2
     fi
     exec bash ${../../../lib/bench/glm53-node.sh} "$rank" \
       --max-mamba-cache-size 40 --prefill-decode-interval 0 --cuda-graph-bs-decode 1 2 4 8 "$@"

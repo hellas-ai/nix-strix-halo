@@ -12,7 +12,7 @@ Workspace flake for Hellas- libraries and applications from ML ecosystem, packag
 
 ## What's in it
 
-Default outputs target gfx1151 with AMD's stable ROCm 10 TheRock SDK and
+Default outputs target gfx1151 with AMD's stable ROCm 10.2.0 TheRock SDK and
 TheRock-published Python wheels.
 
 | Output (under `packages.x86_64-linux.*`) | What |
@@ -80,7 +80,7 @@ The package set is parameterised over three axes:
 
 | axis | tag/value source | default |
 |---|---|---|
-| rocm provider | `lib.rocmProviders` (`therock-bin`, `nixpkgs`) | `therock-bin` |
+| rocm provider | `lib.rocmProviders` (`therock-bin`) | `therock-bin` |
 | python provider | `lib.pythonProviders` (`therock-wheels`; future stubs in `lib.pythonProviderStubs`) | `therock-wheels` |
 | GPU target | `pkgs/therock/targets.nix` | `gfx1151` |
 
@@ -88,9 +88,13 @@ Per-target packages (default providers) are available under
 `legacyPackages`:
 
 ```bash
-nix build .#legacyPackages.x86_64-linux.gfx1103.llama-cpp-rocm
+nix build .#legacyPackages.x86_64-linux.gfx1030.llama-cpp-rocm
 nix build .#legacyPackages.x86_64-linux.gfx1030.sglang-rocm # Radeon Pro V620
 ```
+
+Use `therock-rocm-gfx1151-gfx1030` and `therock-python-wheels-gfx1151-gfx1030`
+for both GPUs in one process. The launcher uses the stock HIP and HSA runtimes.
+Remove `GLM_PM4` from older launch configurations before starting `glm53-serve`.
 
 Only targets with matching TheRock binary/Python source pins expose
 TheRock-shaped packages such as `therock-rocm` and `sglang-rocm`. At the moment those pins exist for `gfx1030` (Radeon Pro V620) and

@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # H3 retains the qualified July Python/ROCm dependency graph until the coordinated bump.
+    # Keep the AI tools and USB4 inputs on their own nixpkgs pin.
     nixpkgs-legacy.url = "github:NixOS/nixpkgs/61b7c44c4073f0b827768aff0049561b5110ea5a";
 
     nix-ai-tools = {
@@ -77,305 +77,6 @@
       url = "git+https://github.com/amd/xdna-driver?ref=1.7&submodules=1";
       flake = false;
     };
-
-    # BEGIN generated TheRock source inputs
-    # Complete pinned trees are part of the qualified source-assembler identities.
-    "therock-src-10-0-gfx1151-root" = {
-      url = "github:ROCm/TheRock/16adc4d875fd4f65ea23c7c84e1c66706fde3047";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-libraries-36c771f3" = {
-      url = "github:ROCm/rocm-libraries/8d1ae90eff7d022f26019ec55b2ec6a7674b3112";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-9c0ec3e9" = {
-      url = "github:ROCm/rocm-systems/6b0e43f341195e203754e08f850e437ff2fc09f9";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-base-half-011b45bd" = {
-      url = "github:ROCm/half/207ee58595a64b5c4a70df221f1e6e704b807811";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-base-rocm-cmake-ec512d84" = {
-      url = "github:ROCm/rocm-cmake/10155d7272ea1bf79f6b5a9dbc339657af1aa372";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-compiler-amd-llvm-1e702164" = {
-      url = "github:ROCm/llvm-project/8f497e0992fb7513f7f78a6f6b6f1056c375e961";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-compiler-hipify-ea979a85" = {
-      url = "github:ROCm/HIPIFY/1c0fdf11502f06c4b4e978e35a1135240ea38e6f";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-compiler-spirv-llvm-translator-b9250448" = {
-      url = "github:ROCm/SPIRV-LLVM-Translator/ddeda6468d45cf1e888a0e81e50bc170756a335b";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-math-libs-libhipcxx-10b48ff4" = {
-      url = "github:ROCm/libhipcxx/8e336919711e1eb7fece0678a3d9e92bccfe6673";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-debug-tools-rocgdb-source-e3322990" = {
-      url = "github:ROCm/rocgdb/f37d75b6ce6163d0173cd38233b8011ee4fec50c";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-abseil-cpp-471579c4" = {
-      url = "github:abseil/abseil-cpp/255c84dadd029fd8ad25c5efb5933e47beaa00c7";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-cereal-7f708e93" = {
-      url = "github:jrmadsen/cereal/40a30defcb8874270a04836d316502b08904b2bc";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-elfio-cf38c296" = {
-      url = "github:serge1/ELFIO/575bfdb12cd90fa8913660295103549f151d116a";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-filesystem-807165f4" = {
-      url = "github:gulrak/filesystem/8a2edd6d92ed820521d42c94d179462bf06b5ed3";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-gotcha-10fa2c98" = {
-      url = "github:ROCm/GOTCHA/b944da10ff9b3364ef2e4b12e02cb2464e05dd48";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-json-a3f85fd2" = {
-      url = "github:nlohmann/json/e41905fcb0938a7502d25ea5242c6b41396e21b0";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-perfetto-9d309359" = {
-      url = "github:google/perfetto/eb5ef24c58d13cec289d733d03f0f3f0ed321b12";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-ptl-db721fa0" = {
-      url = "github:jrmadsen/PTL/48df41625430d27ce43cf197fd467a8dda87cb45";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-pybind11-6da66437" = {
-      url = "github:pybind/pybind11/914c06fb252b6cc3727d0eedab6736e88a3fcb01";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-dyninst-5f477976" = {
-      url = "github:ROCm/dyninst/81cd27fc9ae4984df307bc41d5cb8c1ce9bf761e";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-json-ef3d2b7e" = {
-      url = "github:nlohmann/json/55f93686c01528224f448c19128836e7df245f72";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-onetbb-9159eae3" = {
-      url = "github:uxlfoundation/oneTBB/f1862f38f83568d96e814e469ab61f88336cc595";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-papi-ae8ec169" = {
-      url = "github:icl-utk-edu/papi/c27003e1642f1c151c9b18ef9e7610072b3c852d";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-perfetto-c27c4344" = {
-      url = "github:google/perfetto/35b3d9845c2f4017865c4dc93fafcf6d202f1651";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d" = {
-      url = "github:jrmadsen/pybind11/1a917f1852eb7819b671fc3fa862840f4c491a07";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-fb6426bf" = {
-      url = "github:ROCm/timemory/54ae9d214a63132da22c7cab21c5fb4b7b5049f8";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-third-party-sysdeps-linux-amd-mesa-mesa-fork-a692c85c" = {
-      url = "github:ROCm/mesa-fork/f5302d0b394b20729b14da829389cb4203006676";
-      flake = false;
-    };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-compute-src-vendored-pyyaml-b64e5974" =
-      {
-        url = "github:yaml/pyyaml/49790e73684bebad1df05ef8d828fa12f685bffb";
-        flake = false;
-      };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-fmt-db1fc275" =
-      {
-        url = "github:fmtlib/fmt/407c905e45ad75fc29bf0f9bb7c5c2fd3475976f";
-        flake = false;
-      };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-json-c887b002" =
-      {
-        url = "github:nlohmann/json/98386eb08b609c172f9f4bf3e74c8d18c5ad583c";
-        flake = false;
-      };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-811a2531" =
-      {
-        url = "github:ROCm/GOTCHA/6ef1232a0acc99f3340c2ca4c5d23890e9b8a459";
-        flake = false;
-      };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-742cff1f" =
-      {
-        url = "github:libunwind/libunwind/24947191d61dda869e039e0414fe97e9f594acd5";
-        flake = false;
-      };
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-d76a29fa".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d";
-
-    "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-1cc6846c" =
-      {
-        url = "github:jrmadsen/yaml-cpp/1b50109f7bea60bd382d8ea7befce3d2bd67da5f";
-        flake = false;
-      };
-
-    # Complete pinned trees are part of the qualified source-assembler identities.
-    "therock-src-7-15-gfx1151-root" = {
-      url = "github:ROCm/TheRock/1de3171d00f6de55e9ed517dc6ca6e825d1e4b55";
-      flake = false;
-    };
-
-    "therock-src-7-15-gfx1151-rocm-libraries-36c771f3" = {
-      url = "github:ROCm/rocm-libraries/fa9cdd186b222f6449a6be1710038bdee4faa328";
-      flake = false;
-    };
-
-    "therock-src-7-15-gfx1151-rocm-systems-9c0ec3e9" = {
-      url = "github:ROCm/rocm-systems/8ceab8e581fbd0e191b1a0a56f9e59d8d1ca4e00";
-      flake = false;
-    };
-
-    "therock-src-7-15-gfx1151-base-half-011b45bd".follows =
-      "therock-src-10-0-gfx1151-base-half-011b45bd";
-
-    "therock-src-7-15-gfx1151-base-rocm-cmake-ec512d84".follows =
-      "therock-src-10-0-gfx1151-base-rocm-cmake-ec512d84";
-
-    "therock-src-7-15-gfx1151-compiler-amd-llvm-1e702164" = {
-      url = "github:ROCm/llvm-project/92fe31231dd83aedaedd822daa2079ca8a445547";
-      flake = false;
-    };
-
-    "therock-src-7-15-gfx1151-compiler-hipify-ea979a85" = {
-      url = "github:ROCm/HIPIFY/c917282dbc1fe85d3814807a2c77d4288cff112d";
-      flake = false;
-    };
-
-    "therock-src-7-15-gfx1151-compiler-spirv-llvm-translator-b9250448".follows =
-      "therock-src-10-0-gfx1151-compiler-spirv-llvm-translator-b9250448";
-
-    "therock-src-7-15-gfx1151-math-libs-libhipcxx-10b48ff4" = {
-      url = "github:ROCm/libhipcxx/3ea4c70920e0cdd1bab79d1897043090a93372b6";
-      flake = false;
-    };
-
-    "therock-src-7-15-gfx1151-debug-tools-rocgdb-source-e3322990" = {
-      url = "github:ROCm/rocgdb/1b5ded2e8e4239e9dc94b7c77c1b753cc7f68e26";
-      flake = false;
-    };
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-abseil-cpp-471579c4".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-abseil-cpp-471579c4";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-cereal-7f708e93".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-cereal-7f708e93";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-elfio-cf38c296".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-elfio-cf38c296";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-filesystem-807165f4".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-filesystem-807165f4";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-gotcha-10fa2c98".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-gotcha-10fa2c98";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-json-a3f85fd2".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-json-a3f85fd2";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-perfetto-9d309359".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-perfetto-9d309359";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-ptl-db721fa0".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-ptl-db721fa0";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-pybind11-6da66437".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-sdk-external-pybind11-6da66437";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-dyninst-5f477976" = {
-      url = "github:ROCm/dyninst/5dff47bf6fb53e51cdc5e98c8ef6656080931ede";
-      flake = false;
-    };
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-json-ef3d2b7e".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-json-ef3d2b7e";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-onetbb-9159eae3".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-onetbb-9159eae3";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-papi-ae8ec169".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-papi-ae8ec169";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-perfetto-c27c4344".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-perfetto-c27c4344";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-fb6426bf".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-fb6426bf";
-
-    "therock-src-7-15-gfx1151-third-party-sysdeps-linux-amd-mesa-mesa-fork-a692c85c" = {
-      url = "github:ROCm/mesa-fork/22abfc06d7cf4c115ca2e368505d75ba4af174b4";
-      flake = false;
-    };
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-compute-src-vendored-pyyaml-b64e5974".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-compute-src-vendored-pyyaml-b64e5974";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-fmt-db1fc275".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-fmt-db1fc275";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-json-c887b002".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-compute-src-lib-external-json-c887b002";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-811a2531".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-811a2531";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-742cff1f".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-742cff1f";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-d76a29fa".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-pybind11-92d9411d";
-
-    "therock-src-7-15-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-1cc6846c".follows =
-      "therock-src-10-0-gfx1151-rocm-systems-projects-rocprofiler-systems-external-timemory-exte-1cc6846c";
-
-    # END generated TheRock source inputs
   };
 
   outputs =
@@ -411,15 +112,6 @@
       defaultTherockSources = {
         rocm = builtins.fromJSON (builtins.readFile ./pkgs/therock/sources/rocm.json);
         pythonWheels = builtins.fromJSON (builtins.readFile ./pkgs/therock/sources/python-wheels.json);
-        rocmSourcePins = builtins.fromJSON (builtins.readFile ./pkgs/therock/sources/rocm-source.json);
-        rocmSourceTrees = import ./pkgs/therock/sources/source-tree.nix { inherit inputs; };
-      };
-
-      legacyTherockSources = {
-        rocm = builtins.fromJSON (builtins.readFile ./pkgs/therock/sources/rocm-7-15.json);
-        pythonWheels = builtins.fromJSON (builtins.readFile ./pkgs/therock/sources/python-wheels-7-15.json);
-        rocmSourcePins = builtins.fromJSON (builtins.readFile ./pkgs/therock/sources/rocm-source-7-15.json);
-        rocmSourceTrees = import ./pkgs/therock/sources/source-tree-7-15.nix { inherit inputs; };
       };
 
       thunderboltFor =
@@ -457,7 +149,7 @@
 
       # Compose the overlay list for a given (rocmTarget, providers, cpu).
       # The active rocm/python providers feed the locally-defined-packages
-      # overlay through `final.rocmPackages` / `final.python3Packages`.
+      # overlay through `final.therockRocmPackages` / `final.python3Packages`.
       mkOverlays =
         {
           rocmTarget,
@@ -468,14 +160,16 @@
           mediaRuntime ? false,
         }:
         let
-          sources = if legacyRuntime then legacyTherockSources else defaultTherockSources;
+          sources = defaultTherockSources;
         in
         [
           (thunderboltFor (legacyRuntime || mediaRuntime)).overlays.default
           (thunderboltRenamesOverlay (legacyRuntime || mediaRuntime))
           multikernelOverlay
           (import ./overlays/rocm.nix {
-            inherit lib therockPythonConfig mediaRuntime;
+            inherit lib therockPythonConfig;
+            # Share one SDK even when the host's USB4 packages use a different pin.
+            sdkRdmaFor = system: inputs.thunderbolt-ibverbs-glm.packages.${system}.rdma-core-usb4;
             provider = rocmProvider;
             inherit rocmTarget rocmTargets;
             inherit sources;
@@ -520,7 +214,7 @@
           legacyRuntime ? false,
           mediaRuntime ? false,
         }:
-        import (if legacyRuntime then inputs.nixpkgs-legacy else nixpkgs) {
+        import nixpkgs {
           inherit system;
           config = {
             allowUnfree = true;
@@ -537,8 +231,7 @@
           };
         };
 
-      # Composed targets (see pkgs/therock/targets.nix) use the default 10.x
-      # sources, unlike the legacy-runtime per-arch sets in legacyPackages.
+      # Composed and single-ISA targets use the same TheRock release.
       composedPackages = forAllSystems (
         system:
         lib.listToAttrs (
@@ -676,7 +369,7 @@
     }
     // {
       # Per-target pkgs sets. Use to escape-hatch to a non-default rocm
-      # target: `nix build .#legacyPackages.x86_64-linux.gfx1103.llama-cpp-rocm`.
+      # target: `nix build .#legacyPackages.x86_64-linux.gfx1030.llama-cpp-rocm`.
       mediaPackages = forAllSystems (
         system:
         lib.listToAttrs (
@@ -786,11 +479,6 @@
             "linux-multikernel"
             "mscclpp-rocm"
             "multikernel-demo-initrd"
-            "rocm-pm4-bootstrap"
-            "rocm-pm4-clr-split"
-            "rocm-pm4-prepared-source"
-            "rocm-pm4-rocr"
-            "rocm-pm4-rocr-split"
             "sglang-glm53-rocm"
             "sglang-rocm"
             "therock-python-wheels"
@@ -805,9 +493,9 @@
           genericPackages = {
             default = pkgs.llama-cpp;
             pi-wrap =
-              (pkgsFor {
+              (import inputs.nixpkgs-legacy {
                 inherit system;
-                legacyRuntime = true;
+                config.allowUnfree = true;
               }).callPackage
                 ./pkgs/pi-wrap
                 {
@@ -934,8 +622,6 @@
                 "therock-rocprofv3-${suffix}" = composedPkgs.therock-rocprofv3;
                 "therock-python-wheels-${suffix}" = composedPkgs.therock-python-wheels;
                 "torch-rocm-${suffix}" = composedPkgs.torch-rocm;
-                "clr-kpack-per-device-${suffix}" = composedPkgs."clr-kpack-per-device-${suffix}";
-                "torch-blas-per-device-${suffix}" = composedPkgs."torch-blas-per-device-${suffix}";
                 "sglang-rocm-${suffix}" = composedPkgs.sglang-rocm;
                 "sglang-glm53-rocm-${suffix}" = composedPkgs.sglang-glm53-rocm;
               }
