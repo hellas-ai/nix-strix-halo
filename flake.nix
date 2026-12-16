@@ -317,10 +317,22 @@
       };
 
       overlays = {
-        default = lib.composeManyExtensions (mkOverlays {
-          rocmTarget = defaultRocmTarget;
-          legacyRuntime = true;
-        });
+        default = lib.composeManyExtensions (
+          mkOverlays {
+            rocmTarget = defaultRocmTarget;
+            legacyRuntime = true;
+          }
+          ++ [
+            # A fleet overlay can run on a different nixpkgs commit. Keep
+            # system tools and OpenCL on the same SDK as the Halo packages.
+            (
+              _: prev:
+              lib.optionalAttrs (prev.stdenv.hostPlatform.system == "x86_64-linux") {
+                "therock-rocm-${defaultRocmTarget.packageSuffix}" = self.packages.x86_64-linux.therock-rocm;
+              }
+            )
+          ]
+        );
         python = self.lib.mkPythonOverlay {
           provider = "nixpkgs";
         };

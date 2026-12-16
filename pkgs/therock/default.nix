@@ -162,6 +162,7 @@ let
     "rocsolver"
     "rocsparse"
     "rocthrust"
+    "rocwmma"
   ] (_: sdk);
 in
 assert lib.assertMsg (
@@ -176,9 +177,32 @@ assert lib.assertMsg (
   # Keep the generic package name on the same prefix as the explicit SDK.
   rocmPackages = final.therockRocmPackages;
   therockRocmPackages = sdkPackages // {
+    # System profiles request these tools individually. Expose only their
+    # entry points so they do not put the SDK toolchain on the system PATH.
+    rocminfo = prev.linkFarm "therock-rocminfo-${target.packageSuffix}-${sdk.version}" {
+      "bin/rocminfo" = "${sdk}/bin/rocminfo";
+    };
+    rocm-smi = prev.writeShellScriptBin "rocm-smi" ''
+      exec ${prev.python3.interpreter} -B ${sdk}/libexec/rocm_smi/rocm_smi.py "$@"
+    '';
     clang = "${sdk}/llvm";
     clr = sdk // {
       hipClangPath = "${sdk}/llvm/bin";
+      # The vendor ICD is a bare soname. Its DSO sits in lib/opencl and lacks
+      # the SDK's C++ runtime search path. Keep the SDK immutable and install
+      # one loader-visible vendor file and a private copy of that DSO.
+      icd =
+        prev.runCommand "therock-opencl-icd-${target.packageSuffix}-${sdk.version}"
+          {
+            nativeBuildInputs = [ prev.patchelf ];
+          }
+          ''
+            lib="$out/lib/libamdocl64.so"
+            install -Dm755 ${sdk}/lib/opencl/libamdocl64.so "$lib"
+            patchelf --set-rpath "${sdk}/lib:${sdk}/lib/rocm_sysdeps/lib:${sdk}/lib/llvm/lib:${sdk}/lib/llvm/lib/x86_64-unknown-linux-gnu:${prev.stdenv.cc.cc.lib}/lib" "$lib"
+            mkdir -p "$out/etc/OpenCL/vendors"
+            printf '%s\n' "$lib" > "$out/etc/OpenCL/vendors/amdocl64.icd"
+          '';
     };
     composable_kernel = {
       src = ckHeaders;
