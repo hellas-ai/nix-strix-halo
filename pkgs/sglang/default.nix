@@ -18,6 +18,13 @@
   pythonPackages,
   rocmSdk,
   packageSuffix ? "rocm",
+  # Primary (native-kernel) GPU arch. Defaults to the package suffix; composed
+  # multi-GPU targets (e.g. gfx1151-gfx1030) pass their primary arch here.
+  gpuArch ? (if lib.hasPrefix "gfx" packageSuffix then packageSuffix else null),
+  # Archs torch/tvm JIT-compiled extensions target (PYTORCH_ROCM_ARCH list).
+  jitGpuArchs ? gpuArch,
+  # Libraries prepended to LD_PRELOAD in the wrapped entry points.
+  preloadLibs ? [ ],
   hsaOverrideGfxVersion ? null,
   mediaRuntime ? false,
   buildFromSource ? false,
@@ -50,7 +57,6 @@ let
   rocmSitePackages = pythonPackages.torch.passthru.sitePackages or null;
   rocmRuntimeLibraryPath =
     (pythonPackages.torch.passthru.rocmRuntimeEnv or { }).LD_LIBRARY_PATH or "";
-  gpuArch = if lib.hasPrefix "gfx" packageSuffix then packageSuffix else null;
   hasNativeKernels =
     if mediaRuntime then
       (
@@ -746,11 +752,13 @@ pythonPackages.buildPythonApplication (
           ${lib.optionalString (gpuArch != null) ''
             wrap_args+=(
               --set GPU_ARCHS ${lib.escapeShellArg gpuArch}
-              --set PYTORCH_ROCM_ARCH ${lib.escapeShellArg gpuArch}
+              --set PYTORCH_ROCM_ARCH ${lib.escapeShellArg jitGpuArchs}
             )
           ''}
           ${lib.optionalString (hsaOverrideGfxVersion != null) ''
             wrap_args+=(--set HSA_OVERRIDE_GFX_VERSION ${lib.escapeShellArg hsaOverrideGfxVersion})
+           '' + lib.optionalString (preloadLibs != [ ]) ''
+            wrap_args+=(--prefix LD_PRELOAD : ${lib.escapeShellArg (lib.concatStringsSep ":" preloadLibs)})
           ''}
 
           for bin in "$out/bin/sglang" "$out/bin/killall_sglang" "$out/bin/sglang-python"; do
@@ -791,12 +799,14 @@ pythonPackages.buildPythonApplication (
               ${lib.optionalString (gpuArch != null) ''
                 wrap_args+=(
                   --set GPU_ARCHS ${lib.escapeShellArg gpuArch}
-                  --set PYTORCH_ROCM_ARCH ${lib.escapeShellArg gpuArch}
-                  --set TVM_FFI_ROCM_ARCH_LIST ${lib.escapeShellArg gpuArch}
+                  --set PYTORCH_ROCM_ARCH ${lib.escapeShellArg jitGpuArchs}
+                  --set TVM_FFI_ROCM_ARCH_LIST ${lib.escapeShellArg jitGpuArchs}
                 )
               ''}
               ${lib.optionalString (hsaOverrideGfxVersion != null) ''
                 wrap_args+=(--set HSA_OVERRIDE_GFX_VERSION ${lib.escapeShellArg hsaOverrideGfxVersion})
+               '' + lib.optionalString (preloadLibs != [ ]) ''
+                wrap_args+=(--prefix LD_PRELOAD : ${lib.escapeShellArg (lib.concatStringsSep ":" preloadLibs)})
               ''}
 
               for bin in "$out/bin/sglang" "$out/bin/killall_sglang"; do
@@ -845,11 +855,13 @@ pythonPackages.buildPythonApplication (
               ${lib.optionalString (gpuArch != null) ''
                 wrap_args+=(
                   --set GPU_ARCHS ${lib.escapeShellArg gpuArch}
-                  --set PYTORCH_ROCM_ARCH ${lib.escapeShellArg gpuArch}
+                  --set PYTORCH_ROCM_ARCH ${lib.escapeShellArg jitGpuArchs}
                 )
               ''}
               ${lib.optionalString (hsaOverrideGfxVersion != null) ''
                 wrap_args+=(--set HSA_OVERRIDE_GFX_VERSION ${lib.escapeShellArg hsaOverrideGfxVersion})
+               '' + lib.optionalString (preloadLibs != [ ]) ''
+                wrap_args+=(--prefix LD_PRELOAD : ${lib.escapeShellArg (lib.concatStringsSep ":" preloadLibs)})
               ''}
 
               for bin in "$out/bin/sglang" "$out/bin/killall_sglang" "$out/bin/sglang-python"; do

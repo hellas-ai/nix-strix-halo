@@ -401,6 +401,7 @@
       inherit (therockTargetConfig)
         defaultRocmTarget
         rocmTargets
+        composedRocmTargets
         ;
 
       providers = import ./lib/providers.nix { inherit lib; };
@@ -535,6 +536,18 @@
               ;
           };
         };
+
+      # Composed targets (see pkgs/therock/targets.nix) use the default 10.x
+      # sources, unlike the legacy-runtime per-arch sets in legacyPackages.
+      composedPackages = forAllSystems (
+        system:
+        lib.listToAttrs (
+          map (rocmTarget: {
+            name = rocmTarget.packageSuffix;
+            value = pkgsFor { inherit system rocmTarget; };
+          }) composedRocmTargets
+        )
+      );
 
       defaultPkgsFor = system: pkgsFor { inherit system; };
       perSystem = f: forAllSystems (system: f (defaultPkgsFor system));
@@ -782,6 +795,7 @@
             "sglang-rocm"
             "therock-python-wheels"
             "therock-rocm"
+            "therock-rocprofv3"
             "tokenizers-cpp"
             "torch-rocm"
             "xrt"
@@ -905,6 +919,29 @@
         // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
           sglang-rocm-h3 = self.legacyPackages.${system}.gfx1151.sglang-rocm-h3;
         }
+        // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (
+          # Composed multi-GPU ROCm targets (one SDK/torch carrying device code
+          # for several archs), built from the same 10.x pins as the default set.
+          lib.foldl' (acc: x: acc // x) { } (
+            map (
+              rocmTarget:
+              let
+                composedPkgs = composedPackages.${system}.${rocmTarget.packageSuffix};
+                suffix = rocmTarget.packageSuffix;
+              in
+              {
+                "therock-rocm-${suffix}" = composedPkgs.therock-rocm;
+                "therock-rocprofv3-${suffix}" = composedPkgs.therock-rocprofv3;
+                "therock-python-wheels-${suffix}" = composedPkgs.therock-python-wheels;
+                "torch-rocm-${suffix}" = composedPkgs.torch-rocm;
+                "clr-kpack-per-device-${suffix}" = composedPkgs."clr-kpack-per-device-${suffix}";
+                "torch-blas-per-device-${suffix}" = composedPkgs."torch-blas-per-device-${suffix}";
+                "sglang-rocm-${suffix}" = composedPkgs.sglang-rocm;
+                "sglang-glm53-rocm-${suffix}" = composedPkgs.sglang-glm53-rocm;
+              }
+            ) composedRocmTargets
+          )
+        )
         // spacemitK3Packages
         // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux linuxPackages
         // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin darwinPackages

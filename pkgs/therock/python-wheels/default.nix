@@ -20,6 +20,16 @@
   ocl-icd,
   wheelSources,
   packageNames ? null,
+  # Replacement HIP runtime (CLR build) installed over _rocm_sdk_core's libamdhip64.
+  hipRuntime ? null,
+  # One-SDK mode: resolve _rocm_sdk_core/_rocm_sdk_libraries from this TheRock
+  # SDK tree instead of keeping the wheels' second copy of the same ROCm build.
+  # rocprofv3 --attach needs the profiler, its tool and the target's runtime to
+  # come from one tree (a mismatched librocprofiler-sdk path aborts the target).
+  rocmSdk ? null,
+  # ../triton-rdna2: libtriton.so (+ hip utils.py) rebuilt with gfx10 restored.
+  tritonLib ? null,
+  patchelf,
 }:
 
 let
@@ -110,7 +120,8 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
     therockPythonPackages.pip
     therockPythonPackages.setuptools
     therockPythonPackages.wheel
-  ];
+  ]
+  ++ lib.optional (hipRuntime != null) patchelf;
 
   buildInputs = runtimeLibraries;
 
@@ -176,6 +187,14 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
       done
     fi
 
+    ${lib.optionalString (tritonLib != null) ''
+      for f in _C/libtriton.so language/extra/hip/utils.py; do
+        [ -e "$site/triton/$f" ] || { echo "tritonLib: wheel lacks triton/$f" >&2; exit 1; }
+        rm -f "$site/triton/$f"
+        cp ${tritonLib}/triton/$f "$site/triton/$f"
+      done
+      rm -f "$site"/triton/language/extra/hip/__pycache__/utils.*.pyc
+    ''}
     find "$site" -path "*/_rocm_sdk_core/bin/rocgdb-py3.*" \
       ! -name "rocgdb-py${lib.versions.majorMinor therockPython.version}" -delete
 
@@ -214,4 +233,47 @@ therockPythonPackages.buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [ georgewhewell ];
     platforms = [ "x86_64-linux" ];
   };
+}
+// lib.optionalAttrs (rocmSdk != null) {
+  # The wheel trees and the SDK are the same TheRock build: every file the
+  # wheels ship has a byte- or .text-identical counterpart at the same relative
+  # path in the SDK (only RPATH/RUNPATH and shebangs differ), so this changes
+  # packaging, not the code torch loads. Fail if a counterpart goes missing.
+  postInstall = ''
+    site="$out/${therockPython.sitePackages}"
+    for module in _rocm_sdk_core _rocm_sdk_libraries; do
+      (
+        cd "$site/$module"
+        missing=$(find . \( -type f -o -type l \) ! -name '*.py' ! -name '*.pyc' \
+          ! -path './.devel_links/*' ! -path './__pycache__/*' \
+          -exec sh -c 'for rel; do [ -e "$0/$rel" ] || [ -L "$0/$rel" ] || echo "$rel"; done' \
+          ${rocmSdk} {} +)
+        if [ -n "$missing" ]; then
+          echo "one-SDK: ${rocmSdk} lacks $module files:" >&2
+          echo "$missing" >&2
+          exit 1
+        fi
+        shopt -s dotglob nullglob
+        for entry in *; do
+          case "$entry" in __init__.py|__pycache__|.devel_links) continue ;; esac
+          rm -rf "$entry"
+          ln -s "${rocmSdk}/$entry" "$entry"
+        done
+      )
+    done
+    # The devel tarball is a third copy of the toolchain; ROCM_PATH points
+    # consumers at the SDK, and the store is read-only so it never expands.
+    rm -rf "$site/rocm_sdk_devel"
+  '';
+}
+// lib.optionalAttrs (rocmSdk == null && hipRuntime != null) {
+  postInstall = ''
+    hip_lib="$out/${therockPython.sitePackages}/_rocm_sdk_core/lib/libamdhip64.so.7"
+    hip_real="$(readlink -f "$hip_lib")"
+    rm -f "$hip_real"
+    cp "$(readlink -f ${hipRuntime}/lib/libamdhip64.so.7)" "$hip_real"
+    chmod 755 "$hip_real"
+    strip --strip-debug "$hip_real"
+    patchelf --set-rpath '$ORIGIN/rocm_sysdeps/lib:$ORIGIN/llvm/lib:$ORIGIN:$ORIGIN/../../_rocm_sdk_core/lib/llvm/lib:$ORIGIN/../../_rocm_sdk_core/lib/rocm_sysdeps/lib:${stdenv.cc.cc.lib}/lib' "$hip_real"
+  '';
 })

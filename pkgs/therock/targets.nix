@@ -51,6 +51,32 @@ let
         "gfx90a"
       ];
     };
+
+    # One SDK + torch wheel set carrying device code for both the Strix Halo
+    # iGPU and the Radeon Pro V620. TheRock 10.x splits device code into
+    # per-arch kpacks/device wheels next to arch-neutral host libraries, so the
+    # composition merges the gfx1030 device payload into the gfx1151 set.
+    # Not part of `rocmTargets`; see `composedRocmTargets`.
+    "gfx1151-gfx1030" = mkRocmTarget {
+      packageSuffix = "gfx1151-gfx1030";
+      runtimeArch = "gfx1151";
+      buildTargets = [
+        "gfx1151"
+        "gfx1030"
+      ];
+      rocmGpuTargets = [
+        "gfx1151"
+        "gfx1030"
+        # gfx90a is a composable_kernel build workaround (see gfx1151).
+        "gfx90a"
+      ];
+      therockSourceTarget = "gfx1151";
+      composedOf = [
+        "gfx1151"
+        "gfx1030"
+      ];
+      description = "gfx1151 (Strix Halo) + gfx1030 (Radeon Pro V620) combined ROCm target";
+    };
   };
   defaultRocmTarget = rocmTargetsBySuffix.gfx1151;
 in
@@ -60,6 +86,7 @@ in
   inherit defaultRocmTarget;
 
   defaultRocmGpuTargets = defaultRocmTarget.rocmGpuTargets;
+  composedRocmTargets = [ rocmTargetsBySuffix."gfx1151-gfx1030" ];
   rocmTargets = [
     rocmTargetsBySuffix.gfx1010
     rocmTargetsBySuffix.gfx1030

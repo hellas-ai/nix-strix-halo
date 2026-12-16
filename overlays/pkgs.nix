@@ -27,16 +27,25 @@ final: prev:
 let
   suffix = rocmTarget.packageSuffix;
   sourceHas = path: sources != null && lib.hasAttrByPath path sources;
-  sourceHasTherockRocm = sourceHas [
-    "rocm"
-    "linux"
-    suffix
-  ];
-  sourceHasTherockPython = sourceHas [
-    "pythonWheels"
-    "targets"
-    suffix
-  ];
+  composed = rocmTarget.composedOf != [ ];
+  # A composed target is served by the pins of every component family.
+  sourceKeys = if composed then rocmTarget.composedOf else [ suffix ];
+  sourceHasTherockRocm = lib.all (
+    key:
+    sourceHas [
+      "rocm"
+      "linux"
+      key
+    ]
+  ) sourceKeys;
+  sourceHasTherockPython = lib.all (
+    key:
+    sourceHas [
+      "pythonWheels"
+      "targets"
+      key
+    ]
+  ) sourceKeys;
   finalHas = name: builtins.hasAttr name final;
 
   rocmProviderHasTherockAttrs = rocmProvider == "therock-bin";
@@ -160,26 +169,39 @@ let
       # `pkgs.therock-rocm` instead of `pkgs.therock-rocm-gfx1151` once the
       # package set's target is fixed (which it is per pkgsFor invocation).
       therock-rocm = final."therock-rocm-${suffix}";
+      therock-rocprofv3 = prev.callPackage ../pkgs/therock/rocprofv3 {
+        rocmSdk = final."therock-rocm-${suffix}";
+      };
     }
     // lib.optionalAttrs supportsTherockPython {
       therock-python-wheels = final."therock-python-wheels-${suffix}";
       torch-rocm = final."torch-rocm-${suffix}";
     }
     // lib.optionalAttrs (supportsTherockRocm && supportsTherockPython) {
-      sglang-rocm = prev.callPackage ../pkgs/sglang {
-        inherit mediaRuntime;
-        buildFromSource = legacyRuntime;
-        pythonPackages = final.${therockPythonConfig.packagesAttr};
-        rocmSdk = final."therock-rocm-${suffix}";
-        inherit (rocmTarget) packageSuffix;
-        hsaOverrideGfxVersion = rocmTarget.hsaOverride or null;
-      };
+      sglang-rocm = prev.callPackage ../pkgs/sglang (
+        {
+          inherit mediaRuntime;
+          buildFromSource = legacyRuntime;
+          pythonPackages = final.${therockPythonConfig.packagesAttr};
+          rocmSdk = final."therock-rocm-${suffix}";
+          inherit (rocmTarget) packageSuffix;
+          hsaOverrideGfxVersion = rocmTarget.hsaOverride or null;
+        }
+        // lib.optionalAttrs composed {
+          # Native kernels for the primary arch; JIT extensions for every arch.
+          gpuArch = rocmTarget.runtimeArch;
+          jitGpuArchs = lib.concatStringsSep ";" rocmTarget.buildTargets;
+          # torch falls back to rocBLAS for every device when one lacks
+          # hipBLASLt (gfx1030); answer the backend query per device instead.
+          preloadLibs = [ "${final."torch-blas-per-device-${suffix}"}/lib/libtorch_blas_per_device.so" ];
+        }
+      );
       sglang-rocm-h3 = prev.callPackage ../pkgs/sglang-h3 {
         pythonPackages = final.${therockPythonConfig.packagesAttr};
         sglangRocm = final.sglang-rocm;
       };
     }
-    // lib.optionalAttrs (supportsTherockRocm && supportsTherockPython && suffix == "gfx1151") {
+    // lib.optionalAttrs (supportsTherockRocm && supportsTherockPython && rocmTarget.runtimeArch == "gfx1151") {
       # GLM-5.3-Flash runtime with the retained compatibility patches and opt-in MoE prefill implementation.
       sglang-glm53-rocm = prev.callPackage ../pkgs/sglang/glm53 {
         pythonPackages = final.${therockPythonConfig.packagesAttr};
@@ -193,7 +215,7 @@ let
         rocmSdk = final."therock-rocm-${suffix}";
       };
     }
-    // lib.optionalAttrs (supportsTherockRocm && suffix == "gfx1151") (
+    // lib.optionalAttrs (supportsTherockRocm && rocmTarget.runtimeArch == "gfx1151") (
       let
         # Experimental retained-PM4 HIP/HSA runtimes (see pkgs/rocm-pm4-split). Nothing deployed
         # references them; they only build when asked for by name.
@@ -201,7 +223,7 @@ let
         rocmSystems =
           lib.findFirst (m: m.path == "rocm-systems")
             (throw "rocm-pm4-split: no rocm-systems entry in pkgs/therock/sources/source-tree.nix")
-            therockSourceTree.${suffix}.submodules;
+            therockSourceTree.${rocmTarget.therockSourceTarget}.submodules;
         rocmPm4 = prev.callPackage ../pkgs/rocm-pm4-split {
           rocmSdk = final."therock-rocm-${suffix}";
           baseSource = rocmSystems.source;

@@ -12,9 +12,27 @@
   version,
   url ? "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-linux-${target}-${version}.tar.gz",
   hash,
+  # Further per-family SDK tarballs (fetchurl results) whose files absent from
+  # the primary tarball are merged in. TheRock 10.x keeps device code in
+  # per-arch .kpack files and rocblas/miopen data files with arch-specific
+  # names, so this adds those archs without touching the primary's files.
+  extraDeviceSrcs ? [ ],
+  # Replacement HIP runtime (a CLR build, e.g. clr-kpack-per-device) whose
+  # libamdhip64.so.7 is installed in place of the stock one.
+  hipRuntime ? null,
 }:
 
-stdenvNoCC.mkDerivation {
+let
+  extractInPlace = hipRuntime == null && extraDeviceSrcs != [ ];
+  # AMD clang 24 (TheRock >= 10.2) defaults to -frtlib-add-rpath for HIP links and
+  # bakes $out/lib, lib/llvm/lib and the clang resource dir into every .so's RUNPATH.
+  # Earlier SDKs did not; consumers link libamdhip64.so.7 by soname only so the
+  # process keeps torch's single HIP runtime. Restore that default (callers can
+  # still pass -frtlib-add-rpath after it).
+  rtlibRpathFlag = lib.optionalString (lib.versionAtLeast version "10.2") "-fno-rtlib-add-rpath";
+in
+stdenvNoCC.mkDerivation (
+{
   pname = "therock-rocm-sdk-${target}";
   inherit version;
 
@@ -41,11 +59,20 @@ stdenvNoCC.mkDerivation {
   # move-lib64 hook cannot merge this split layout and leaves lib64 non-empty.
   dontMoveLib64 = true;
 
-  unpackPhase = ''
-    runHook preUnpack
-    tar -xzf "$src"
-    runHook postUnpack
-  '';
+  # A composed SDK (several device tarballs, stock CLR) extracts straight into
+  # $out: unpack-then-copy needs twice the ~11 GiB tree on the build host.
+  unpackPhase =
+    if extractInPlace then
+      ''
+        runHook preUnpack
+        runHook postUnpack
+      ''
+    else
+      ''
+        runHook preUnpack
+        tar -xzf "$src"
+        runHook postUnpack
+      '';
 
   installPhase = ''
         runHook preInstall
@@ -53,6 +80,22 @@ stdenvNoCC.mkDerivation {
         mkdir -p "$out"
         shopt -s dotglob nullglob
 
+        ${if extractInPlace then ''
+          extract_flat() {
+            local tarball="$1"; shift
+            local first
+            first="$( (tar -tzf "$tarball" 2>/dev/null || true) | head -n 1)"
+            case "$first" in
+              ./bin/*|./lib/*|./include/*|./share/*|./|bin/*|lib/*) tar -xzf "$tarball" -C "$out" "$@" ;;
+              *) echo "unexpected TheRock tarball layout: $first" >&2; exit 1 ;;
+            esac
+          }
+          extract_flat "$src"
+          ${lib.concatMapStringsSep "\n" (extra: ''
+            # Only files the primary tarball lacks (per-arch kpacks, arch-named data).
+            extract_flat ${extra} --skip-old-files
+          '') extraDeviceSrcs}
+        '' else ''
         if [ -d install ]; then
           cp -R install/* "$out/"
         else
@@ -64,7 +107,17 @@ stdenvNoCC.mkDerivation {
           fi
         fi
 
-        chmod -R u+w "$out"
+        ${lib.optionalString (extraDeviceSrcs != [ ]) (
+          lib.concatMapStringsSep "\n" (extra: ''
+            extra_dir="$(mktemp -d)"
+            tar -xzf ${extra} -C "$extra_dir"
+            if [ -d "$extra_dir/install" ]; then extra_dir="$extra_dir/install"; fi
+            chmod -R u+w "$extra_dir"
+            cp -a --no-clobber --reflink=auto "$extra_dir"/. "$out"/
+            rm -rf "$extra_dir"
+          '') extraDeviceSrcs
+          + "\n"
+        )}''}chmod -R u+w "$out"
         find "$out" -type f -name "*.so*" -exec chmod 755 {} \; 2>/dev/null || true
         find "$out/bin" "$out/llvm/bin" -type f -exec chmod 755 {} \; 2>/dev/null || true
 
@@ -130,6 +183,20 @@ stdenvNoCC.mkDerivation {
           done
         done
 
+        # TheRock 10.2's clang drives HIP compiles through the new offload driver,
+        # which spawns llvm-offload-binary / clang-linker-wrapper (and friends)
+        # from the same directory; leaving them on the FHS loader fails with
+        # "posix_spawn failed: No such file or directory".
+        for dir in "$out/lib/llvm/bin"; do
+          [ -d "$dir" ] || continue
+          while IFS= read -r -d "" elf; do
+            if [ "$(head -c 4 "$elf" | od -An -c | tr -d ' ')" = '177ELF' ] \
+              && [ "$(patchelf --print-interpreter "$elf" 2>/dev/null)" = /lib64/ld-linux-x86-64.so.2 ]; then
+              patch_elf "$elf"
+            fi
+          done < <(find "$dir" -maxdepth 1 -type f -print0)
+        done
+
         for dir in \
           "$out/lib" \
           "$out/lib/rocm_sysdeps/lib" \
@@ -163,6 +230,7 @@ stdenvNoCC.mkDerivation {
           $cc_cflags \\
           $libc_cflags \\
           $libc_crt1_cflags \\
+          ${rtlibRpathFlag} \\
           "\$@" \\
           -L$libc/lib \\
           -Wl,--dynamic-linker=$dynamic_linker \\
@@ -202,3 +270,23 @@ stdenvNoCC.mkDerivation {
     platforms = [ "x86_64-linux" ];
   };
 }
+// lib.optionalAttrs (hipRuntime == null && extraDeviceSrcs != [ ]) {
+  # The stdenv env dump lands in $out via `cp -R ./*` and would keep the
+  # extra device tarballs in the closure.
+  postInstall = ''
+    rm -f "$out/env-vars"
+  '';
+}
+// lib.optionalAttrs (hipRuntime != null) {
+  postInstall = ''
+    # The stdenv env dump lands in $out via `cp -R ./*` and would keep the
+    # build-only inputs (HIP runtime build, extra tarballs) in the closure.
+    rm -f "$out/env-vars"
+    hip_real="$(readlink -f "$out/lib/libamdhip64.so.7")"
+    rm -f "$hip_real"
+    cp "$(readlink -f ${hipRuntime}/lib/libamdhip64.so.7)" "$hip_real"
+    chmod 755 "$hip_real"
+    strip --strip-debug "$hip_real"
+    patchelf --set-rpath "\$ORIGIN/rocm_sysdeps/lib:\$ORIGIN/llvm/lib:\$ORIGIN:$(IFS=:; echo "''${runtime_paths[*]}")" "$hip_real"
+  '';
+})
