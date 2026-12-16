@@ -766,6 +766,10 @@
                 linux-thunderbolt-dev
                 linux-thunderbolt-modules
                 rdma-core-usb4
+                therock-python-wheels-gfx1151-gfx1030
+                therock-rocm-gfx1151-gfx1030
+                therock-rocprofv3-gfx1151-gfx1030
+                torch-rocm-gfx1151-gfx1030
                 thunderbolt-ibverbs
                 thunderbolt-ibverbs-linux-thunderbolt
                 ;
@@ -1017,6 +1021,8 @@
             packageSurface =
               let
                 plain = builtins.unsafeDiscardStringContext;
+                dualSdk = pkgs.therock-rocm-gfx1151-gfx1030;
+                dualWheels = pkgs.therock-python-wheels-gfx1151-gfx1030;
               in
               assert
                 self.packages.${system}.llama-cpp-rocm.drvPath
@@ -1032,6 +1038,16 @@
               assert !(self.legacyPackages.${system}.gfx1103 ? vllm-rocm);
               assert !(self.legacyPackages.${system}.gfx1030 ? ds4-rocm);
               assert self.legacyPackages.${system}.gfx1030 ? vllm-rocm;
+              assert dualSdk.version == dualWheels.version;
+              assert
+                dualWheels.gpuTargets == [
+                  "gfx1151"
+                  "gfx1030"
+                ];
+              assert dualWheels.wheelSources.packages ? rocm-sdk-device-gfx1151;
+              assert dualWheels.wheelSources.packages ? rocm-sdk-device-gfx1030;
+              assert pkgs.torch-rocm-gfx1151-gfx1030.drvPath == dualWheels.drvPath;
+              assert pkgs.therock-rocprofv3-gfx1151-gfx1030.rocmSdk.drvPath == dualSdk.drvPath;
               pkgs.runCommandLocal "ci-package-surface"
                 {
                   meta.maintainers = with lib.maintainers; [ georgewhewell ];

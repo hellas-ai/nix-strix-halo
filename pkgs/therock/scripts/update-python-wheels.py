@@ -22,7 +22,7 @@ from pathlib import Path
 
 BASE_URL = "https://stable.repo.amd.com/rocm/whl-next"
 DEFAULT_TARGET = "gfx1151"
-DEFAULT_SERIES = "10.0"
+DEFAULT_SERIES = "10.2"
 BASE_PACKAGES = [
     "rocm",
     "rocm-bootstrap",
