@@ -22,7 +22,8 @@
   stdenv,
   rocmSdk,
 }:
-runCommandLocal "therock-rocprofv3-${lib.removePrefix "therock-rocm-sdk-" rocmSdk.pname}-${rocmSdk.version}"
+runCommandLocal
+  "therock-rocprofv3-${lib.removePrefix "therock-rocm-sdk-" rocmSdk.pname}-${rocmSdk.version}"
   {
     nativeBuildInputs = [ makeWrapper ];
     passthru = { inherit rocmSdk; };

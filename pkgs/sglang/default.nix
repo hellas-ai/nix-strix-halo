@@ -303,10 +303,7 @@ let
   tvmFfiLibDir = "${pythonPackages.apache-tvm-ffi}/${pythonSitePackages}/tvm_ffi/lib";
   fromSource = packageSrc != null;
   version =
-    if mediaRuntime then
-      (packageVersion)
-    else
-      (if buildFromSource then (packageVersion) else ("0.5.20"));
+    if mediaRuntime then packageVersion else (if buildFromSource then packageVersion else "0.5.20");
 in
 assert lib.assertMsg (
   rocmSitePackages != null
@@ -315,19 +312,16 @@ pythonPackages.buildPythonApplication (
   rec {
     pname =
       if mediaRuntime then
-        ("sglang-rocm${lib.optionalString (packageVariant != null) "-${packageVariant}"}-${packageSuffix}")
+        "sglang-rocm${lib.optionalString (packageVariant != null) "-${packageVariant}"}-${packageSuffix}"
       else
         (
           if buildFromSource then
-            ("sglang-rocm${lib.optionalString (packageVariant != null) "-${packageVariant}"}-${packageSuffix}")
+            "sglang-rocm${lib.optionalString (packageVariant != null) "-${packageVariant}"}-${packageSuffix}"
           else
-            ("sglang-rocm-${packageSuffix}")
+            "sglang-rocm-${packageSuffix}"
         );
     version =
-      if mediaRuntime then
-        (packageVersion)
-      else
-        (if buildFromSource then (packageVersion) else ("0.5.20"));
+      if mediaRuntime then packageVersion else (if buildFromSource then packageVersion else "0.5.20");
     src =
       if mediaRuntime then
         (
@@ -342,7 +336,7 @@ pythonPackages.buildPythonApplication (
       else
         (
           if buildFromSource then
-            (resolvedSrc)
+            resolvedSrc
           else
             (fetchurl {
               url = "https://files.pythonhosted.org/packages/ec/49/bd2e0f7eac9d826cf02b04e64f9285f5c559440dc8ffe31927fe42c26cf1/sglang-${version}-cp313-cp313-manylinux_2_34_x86_64.whl";
@@ -351,23 +345,23 @@ pythonPackages.buildPythonApplication (
         );
     nativeBuildInputs =
       if mediaRuntime then
-        ([
+        [
           autoPatchelfHook
           makeWrapper
           writableTmpDirAsHomeHook
-        ])
+        ]
       else
         (
           if buildFromSource then
-            ([
+            [
               makeWrapper
-            ])
+            ]
           else
-            ([
+            [
               autoPatchelfHook
               makeWrapper
               writableTmpDirAsHomeHook
-            ])
+            ]
         );
     dependencies =
       if mediaRuntime then
@@ -600,7 +594,7 @@ pythonPackages.buildPythonApplication (
       else
         (
           if buildFromSource then
-            ([
+            [
               "cuda-python"
               "decord2"
               "flash-attn-4"
@@ -622,7 +616,7 @@ pythonPackages.buildPythonApplication (
               "torchcodec"
               "tokenspeed-mla"
               "tokenspeed_mla"
-            ])
+            ]
           else
             (
               [
@@ -654,7 +648,7 @@ pythonPackages.buildPythonApplication (
         );
     pythonRelaxDeps =
       if mediaRuntime then
-        ([
+        [
           "sglang-kernel"
           "apache-tvm-ffi"
           "blobfile"
@@ -672,11 +666,11 @@ pythonPackages.buildPythonApplication (
           "torchcodec"
           "transformers"
           "xgrammar"
-        ])
+        ]
       else
         (
           if buildFromSource then
-            ([
+            [
               "apache-tvm-ffi"
               "blobfile"
               "kernels"
@@ -693,9 +687,9 @@ pythonPackages.buildPythonApplication (
               "torchcodec"
               "transformers"
               "xgrammar"
-            ])
+            ]
           else
-            ([
+            [
               "sglang-kernel"
               "apache-tvm-ffi"
               "blobfile"
@@ -712,11 +706,11 @@ pythonPackages.buildPythonApplication (
               "torchcodec"
               "transformers"
               "xgrammar"
-            ])
+            ]
         );
     postFixup =
       if mediaRuntime then
-        (''
+        ''
           wrapPythonPrograms
 
           rocm_site=${lib.escapeShellArg rocmSitePackages}
@@ -753,21 +747,24 @@ pythonPackages.buildPythonApplication (
               --set PYTORCH_ROCM_ARCH ${lib.escapeShellArg jitGpuArchs}
             )
           ''}
-          ${lib.optionalString (hsaOverrideGfxVersion != null) ''
-            wrap_args+=(--set HSA_OVERRIDE_GFX_VERSION ${lib.escapeShellArg hsaOverrideGfxVersion})
-           '' + lib.optionalString (preloadLibs != [ ]) ''
-            wrap_args+=(--prefix LD_PRELOAD : ${lib.escapeShellArg (lib.concatStringsSep ":" preloadLibs)})
-          ''}
+          ${
+            lib.optionalString (hsaOverrideGfxVersion != null) ''
+              wrap_args+=(--set HSA_OVERRIDE_GFX_VERSION ${lib.escapeShellArg hsaOverrideGfxVersion})
+            ''
+            + lib.optionalString (preloadLibs != [ ]) ''
+              wrap_args+=(--prefix LD_PRELOAD : ${lib.escapeShellArg (lib.concatStringsSep ":" preloadLibs)})
+            ''
+          }
 
           for bin in "$out/bin/sglang" "$out/bin/killall_sglang" "$out/bin/sglang-python"; do
             [ -x "$bin" ] || continue
             wrapProgram "$bin" "''${wrap_args[@]}"
           done
-        '')
+        ''
       else
         (
           if buildFromSource then
-            (''
+            ''
               wrapPythonPrograms
 
               rocm_site=${lib.escapeShellArg rocmSitePackages}
@@ -801,19 +798,22 @@ pythonPackages.buildPythonApplication (
                   --set TVM_FFI_ROCM_ARCH_LIST ${lib.escapeShellArg jitGpuArchs}
                 )
               ''}
-              ${lib.optionalString (hsaOverrideGfxVersion != null) ''
-                wrap_args+=(--set HSA_OVERRIDE_GFX_VERSION ${lib.escapeShellArg hsaOverrideGfxVersion})
-               '' + lib.optionalString (preloadLibs != [ ]) ''
-                wrap_args+=(--prefix LD_PRELOAD : ${lib.escapeShellArg (lib.concatStringsSep ":" preloadLibs)})
-              ''}
+              ${
+                lib.optionalString (hsaOverrideGfxVersion != null) ''
+                  wrap_args+=(--set HSA_OVERRIDE_GFX_VERSION ${lib.escapeShellArg hsaOverrideGfxVersion})
+                ''
+                + lib.optionalString (preloadLibs != [ ]) ''
+                  wrap_args+=(--prefix LD_PRELOAD : ${lib.escapeShellArg (lib.concatStringsSep ":" preloadLibs)})
+                ''
+              }
 
               for bin in "$out/bin/sglang" "$out/bin/killall_sglang"; do
                 [ -x "$bin" ] || continue
                 wrapProgram "$bin" "''${wrap_args[@]}"
               done
-            '')
+            ''
           else
-            (''
+            ''
               wrapPythonPrograms
 
               rocm_site=${lib.escapeShellArg rocmSitePackages}
@@ -856,17 +856,20 @@ pythonPackages.buildPythonApplication (
                   --set PYTORCH_ROCM_ARCH ${lib.escapeShellArg jitGpuArchs}
                 )
               ''}
-              ${lib.optionalString (hsaOverrideGfxVersion != null) ''
-                wrap_args+=(--set HSA_OVERRIDE_GFX_VERSION ${lib.escapeShellArg hsaOverrideGfxVersion})
-               '' + lib.optionalString (preloadLibs != [ ]) ''
-                wrap_args+=(--prefix LD_PRELOAD : ${lib.escapeShellArg (lib.concatStringsSep ":" preloadLibs)})
-              ''}
+              ${
+                lib.optionalString (hsaOverrideGfxVersion != null) ''
+                  wrap_args+=(--set HSA_OVERRIDE_GFX_VERSION ${lib.escapeShellArg hsaOverrideGfxVersion})
+                ''
+                + lib.optionalString (preloadLibs != [ ]) ''
+                  wrap_args+=(--prefix LD_PRELOAD : ${lib.escapeShellArg (lib.concatStringsSep ":" preloadLibs)})
+                ''
+              }
 
               for bin in "$out/bin/sglang" "$out/bin/killall_sglang" "$out/bin/sglang-python"; do
                 [ -x "$bin" ] || continue
                 wrapProgram "$bin" "''${wrap_args[@]}"
               done
-            '')
+            ''
         );
     pythonImportsCheck =
       if mediaRuntime then
@@ -883,16 +886,16 @@ pythonPackages.buildPythonApplication (
       else
         (
           if buildFromSource then
-            ([
+            [
               "sglang"
-            ])
+            ]
           else
-            ([
+            [
               "sglang"
               "sglang.srt.configs.glm5_next"
               "sglang.srt.server_args"
               "sglang.srt.mem_cache.rust_tree_core.mem_cache"
-            ])
+            ]
         );
     meta = {
       description = "SGLang serving framework packaged against the TheRock ROCm Python stack";
@@ -954,7 +957,7 @@ pythonPackages.buildPythonApplication (
     doCheck = packageDoCheck;
     doInstallCheck = packageDoInstallCheck;
   }
-  // lib.optionalAttrs (mediaRuntime) {
+  // lib.optionalAttrs mediaRuntime {
     format = if fromSource then "pyproject" else "wheel";
     sourceRoot = if fromSource then "${packageSrc.name}/python" else null;
     env = lib.optionalAttrs fromSource {

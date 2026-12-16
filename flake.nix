@@ -501,7 +501,7 @@
                 {
                   inherit (aiTools) pi;
                 };
-            pi = aiTools.pi;
+            inherit (aiTools) pi;
             inherit (pkgs)
               llama-cpp
               thunderbolt-ibverbs-bench-tools

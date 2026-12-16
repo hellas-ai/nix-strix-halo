@@ -10,7 +10,6 @@
 # wheel (both backends, TritonRelBuildWithAsserts, same TRITON_VERSION) but offline:
 # the prebuilt LLVM triton pins in cmake/llvm-info.json, nanobind at pyproject's pin.
 {
-  lib,
   stdenv,
   fetchFromGitHub,
   fetchurl,
@@ -36,7 +35,13 @@ let
       hash = "sha256-qPKWb8jK/zyMe4Y32jQSMcQyugAFzp2WCwl8XgDnhCg=";
     };
     nativeBuildInputs = [ autoPatchelfHook ];
-    buildInputs = [ stdenv.cc.cc.lib zlib zstd libxml2 ncurses ];
+    buildInputs = [
+      stdenv.cc.cc.lib
+      zlib
+      zstd
+      libxml2
+      ncurses
+    ];
     autoPatchelfIgnoreMissingDeps = true;
     dontStrip = true;
     installPhase = "cp -a . $out";
@@ -59,8 +64,16 @@ stdenv.mkDerivation {
     hash = "sha256-IHip2Wy9DXfezMwY5GsNuNURKeZ74tRZq4M8Se4aIVk=";
   };
   patches = [ ./restore-rdna1-rdna2.patch ];
-  nativeBuildInputs = [ cmake ninja python ];
-  buildInputs = [ zlib zstd libxml2 ];
+  nativeBuildInputs = [
+    cmake
+    ninja
+    python
+  ];
+  buildInputs = [
+    zlib
+    zstd
+    libxml2
+  ];
   dontUseCmakeConfigure = true;
   dontStrip = true;
   buildPhase = ''

@@ -138,6 +138,12 @@ let
   # One binary prefix supplies the component names used by Hellas, llama.cpp
   # and AITER. Clang lives under llvm/, whereas hipcc and bitcode use the root.
   sdk = final."therock-rocm-${target.packageSuffix}";
+  # AITER stages its third-party dependencies under aiter_meta. Limit its
+  # Composable Kernel tree to the headers, even if packaging follows symlinks.
+  ckHeaders = prev.linkFarm "therock-ck-headers-${target.packageSuffix}-${sdk.version}" {
+    "include/ck" = "${sdk}/include/ck";
+    "include/ck_tile" = "${sdk}/include/ck_tile";
+  };
   sdkPackages = lib.genAttrs [
     "hip-common"
     "hipcc"
@@ -167,14 +173,16 @@ assert lib.assertMsg (
   ) (builtins.attrValues pythonWheelSourcesByTarget)
 ) "TheRock SDK and Python wheels must all be from ROCm 10.2.0";
 {
+  # Keep the generic package name on the same prefix as the explicit SDK.
+  rocmPackages = final.therockRocmPackages;
   therockRocmPackages = sdkPackages // {
     clang = "${sdk}/llvm";
     clr = sdk // {
       hipClangPath = "${sdk}/llvm/bin";
     };
     composable_kernel = {
-      src = sdk;
-      composable_kernel_src = sdk;
+      src = ckHeaders;
+      composable_kernel_src = ckHeaders;
     };
   };
 }
