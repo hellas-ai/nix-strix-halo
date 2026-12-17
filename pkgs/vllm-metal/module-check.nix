@@ -32,7 +32,12 @@ let
   defaults = evaluate { };
   custom = evaluate {
     stateDirectory = "/var/lib/vllm-test";
+    host = "0.0.0.0";
     revision = "test-revision";
+    maxNumBatchedTokens = 128;
+    kvCacheMemoryBytes = 2147483648;
+    enablePromptTokensDetails = true;
+    asyncScheduling = false;
     enablePrefixCaching = true;
     enableAutoToolChoice = true;
     toolCallParser = "qwen3_coder";
@@ -91,11 +96,18 @@ pkgs.runCommand "ci-vllm-metal-module" { nativeBuildInputs = [ pkgs.python3 ]; }
   assert args[args.index("--max-model-len") + 1] == "8192"
   assert "--no-enable-prefix-caching" in args
   assert "--speculative-config" not in args
+  for flag in ("--max-num-batched-tokens", "--kv-cache-memory-bytes", "--enable-prompt-tokens-details", "--no-async-scheduling", "--async-scheduling"):
+      assert flag not in args, flag
   assert default["home"] == "/var/lib/vllm-metal"
   args = custom["argv"]
+  assert args[args.index("--host") + 1] == "0.0.0.0"
   assert "--enable-prefix-caching" in args
   assert "--no-enable-prefix-caching" not in args
   assert args[args.index("--revision") + 1] == "test-revision"
+  assert args[args.index("--max-num-batched-tokens") + 1] == "128"
+  assert args[args.index("--kv-cache-memory-bytes") + 1] == "2147483648"
+  assert "--enable-prompt-tokens-details" in args
+  assert "--no-async-scheduling" in args
   assert json.loads(args[args.index("--speculative-config") + 1]) == {"method": "mtp", "num_speculative_tokens": 1}
   assert args[-2:] == ["--api-key", "test-only key; $(false)"]
   assert custom["home"] == "/var/lib/vllm-test"

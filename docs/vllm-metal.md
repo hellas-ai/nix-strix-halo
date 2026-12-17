@@ -81,6 +81,51 @@ Install the toolchain once with
 uses `__noChroot`; do not claim bit-reproducibility across different installed
 Apple Metal toolchains.
 
+## Inkling 2 Mini
+
+`packages.aarch64-darwin.vllm-metal-inkling` pairs vLLM 0.34.0 with the
+vLLM-Metal stack from PRs [#1390](https://github.com/vllm-project/vllm-metal/pull/1390),
+[#1391](https://github.com/vllm-project/vllm-metal/pull/1391), and
+[#1392](https://github.com/vllm-project/vllm-metal/pull/1392). It builds the
+patched Metal shaders and native launchers with the system Apple toolchain.
+The package also includes an MLX-VLM image adapter and scheduler-owned KV
+for the bundled Inkling DSpark draft. The default Darwin service selects
+`vllm-metal`.
+
+```zsh
+nix build -o result-inkling .#vllm-metal-inkling
+./result-inkling/bin/hf download thinkingmachines/Inkling-2-Mini \
+  --revision ed40e7da625f594fc9c4990f5f66be24873c22d7 \
+  --local-dir ./Inkling-2-Mini
+
+# Optional. Set this array to enable DSpark.
+draft_args=()
+# draft_args=(--speculative-config '{"method":"inkling_dspark","num_speculative_tokens":7}')
+
+./result-inkling/bin/vllm serve ./Inkling-2-Mini \
+  --served-model-name inkling-2-mini --host 127.0.0.1 --port 11501 \
+  --max-model-len 2048 --max-num-seqs 4 --max-num-batched-tokens 128 \
+  --kv-cache-memory-bytes 2147483648 --enable-prefix-caching --enable-prompt-tokens-details \
+  --reasoning-parser inkling --enable-auto-tool-choice --tool-call-parser inkling \
+  --no-async-scheduling "${draft_args[@]}"
+```
+
+The target uses the original mixed NVFP4/MXFP8 weights and runs all three
+loop passes on a single GPU, with independent paged KV and short-convolution
+histories per visit. Use OpenAI chat `image_url` content parts for images.
+The bundled `mtp.safetensors` serves as the greedy BF16 DSpark draft for both
+image and text requests. Request `temperature: 0` to use speculation.
+The adapter currently supports image media. LoRA, pipeline parallelism,
+KV transfer, and TurboQuant are outside its supported scope.
+
+In one paired M4 Max run with four concurrent mixed image and text requests,
+DSpark changed aggregate output throughput from 27.28 to 20.28 tokens/s and
+mean time to first token from 3.36 to 2.41 s. The two serial image requests
+went from 27.68 and 27.10 to 35.83 and 45.02 decode tokens/s. Each mode used the
+same prompts, 160-token output caps, and cold KV prefixes for the timed batch.
+
+## Multi-host Metal
+
 For two-host MLX tensor parallelism, assign IPv4 addresses to every direct
 Thunderbolt interface used by JACCL. JACCL selects the resulting IPv4-mapped
 GID dynamically and reports a clear error when none exists. A dual-link

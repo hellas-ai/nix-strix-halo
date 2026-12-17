@@ -1,0 +1,1243 @@
+diff --git a/tests/attention/test_inkling2.py b/tests/attention/test_inkling2.py
+index 392d2ce8a32ee7957f0aea1736a93de8dd8a8516..1b0caf8121564c1cd6f753e3565ec82c4c9e2e9f 100644
+--- a/tests/attention/test_inkling2.py
++++ b/tests/attention/test_inkling2.py
+@@ -8,14 +8,21 @@ import torch
+ from mlx.utils import tree_flatten
+ from mlx_vlm.models.inkling2.config import TextConfig
+ from mlx_vlm.models.inkling2.language import LanguageModel
++from mlx_vlm.speculative.drafters.inkling2_dspark.config import (
++    ModelConfig as DraftConfig,
++)
++from mlx_vlm.speculative.drafters.inkling2_dspark.dspark import Model as DraftModel
+ from vllm.v1.core.kv_cache_planning import (
+     get_kv_cache_config_from_groups,
+     get_kv_cache_groups,
+ )
++from vllm.v1.kv_cache_interface import FullAttentionSpec
+
+ from tests.stub_runner import _grouping_config
++from vllm_metal.attention.caches.storage import KVCacheStorage
+ from vllm_metal.attention.context import clear_context, prepare_grouped
+ from vllm_metal.attention.runtime.inkling2 import Inkling2Plan, Inkling2Runtime
++from vllm_metal.v1.inkling_dspark import InklingDSparkCache, _DraftAttention, _greedy
+ from vllm_metal.v1.model_adapter import DefaultModelAdapter
+
+
+@@ -74,7 +81,7 @@ def models():
+     clear_context()
+
+
+-def run_paged(model, runtime, requests):
++def run_paged(model, runtime, requests, *, verify=False):
+     """Requests are (tokens, absolute offset, physical block base)."""
+     prefill = []
+     tokens = []
+@@ -91,7 +98,11 @@ def run_paged(model, runtime, requests):
+         ]
+         prefill.append((tables, len(ids), offset))
+         tokens.extend(ids)
+-    prepare_grouped([], prefill, sizes)
++    if verify:
++        decode = [(tables, start, length) for tables, length, start in prefill]
++        prepare_grouped(decode, [], sizes, merge_verify_windows=True)
++    else:
++        prepare_grouped([], prefill, sizes)
+     try:
+         logits = model(mx.array([tokens])).logits
+         outputs = [logits]
+@@ -216,3 +227,126 @@ def test_cache_specs_reject_page_splitting_that_could_materialize_kv():
+     plan = Inkling2Plan((0,), (-1,), (2,), (64,), 64, 4)
+     with pytest.raises(ValueError, match="native kernel block size"):
+         plan.cache_specs(64, torch.float32)
++
++
++@pytest.mark.parametrize("accepted", [0, 1, 3])
++def test_rejected_verify_rows_do_not_advance_attention_or_convolutions(
++    models, accepted
++):
++    reference, paged, runtime = models
++    prefixes = [list(range(1, 8)), list(range(20, 33))]
++    windows = [[11, 12, 13, 14, 15], [40, 41, 42]]
++    bases = [1, 40]
++    run_paged(
++        paged,
++        runtime,
++        [(prefix, 0, base) for prefix, base in zip(prefixes, bases, strict=True)],
++    )
++    run_paged(
++        paged,
++        runtime,
++        [
++            (window, len(prefix), base)
++            for prefix, window, base in zip(prefixes, windows, bases, strict=True)
++        ],
++        verify=True,
++    )
++
++    # Each verification commits the anchor and accepted drafts only. The next
++    # decode overwrites a rejected row even when the span crossed a page edge.
++    committed = [prefixes[0] + windows[0][: accepted + 1], prefixes[1] + windows[1][:1]]
++    corrected = [[51, 52], [53, 54]]
++    actual = run_paged(
++        paged,
++        runtime,
++        [
++            (ids, len(prefix), base)
++            for prefix, ids, base in zip(committed, corrected, bases, strict=True)
++        ],
++        verify=True,
++    )
++    expected = [
++        reference(mx.array([prefix + ids]), cache=reference.make_cache()).logits[
++            :, -len(ids) :
++        ]
++        for prefix, ids in zip(committed, corrected, strict=True)
++    ]
++    np.testing.assert_allclose(
++        actual, np.array(mx.concatenate(expected, axis=1)), atol=2e-5, rtol=2e-5
++    )
++
++
++@pytest.mark.parametrize("width", [1, 3, 7])
++def test_native_draft_matches_paged_committed_context_across_windows(models, width):
++    target, _, _ = models
++    target.set_dtype(mx.bfloat16)
++    text_config = target.config.to_dict()
++    text_config["mtp_config"] = {
++        "hidden_size": 64,
++        "intermediate_size": 32,
++        "num_hidden_layers": 2,
++        "num_attention_heads": 4,
++        "num_key_value_heads": 2,
++        "head_dim": 64,
++        "markov_rank": 8,
++        "markov_head_type": "rnn_hidden",
++        "max_position_embeddings": 64,
++        "sliding_window_size": 8,
++        "rope_theta": 1000000.0,
++        "rms_norm_eps": 1e-6,
++        "target_layer_ids": [1, 4, len(target.config.layer_indices)],
++        "local_layer_ids": [0],
++        "block_size": 8,
++    }
++    drafter = DraftModel(DraftConfig(text_config=text_config))
++    drafter.load_weights(
++        [
++            (name, (mx.random.normal(value.shape) * 0.1).astype(mx.bfloat16))
++            for name, value in tree_flatten(drafter.parameters())
++        ]
++    )
++    drafter.bind(target)
++    native = [drafter.make_cache() for _ in range(2)]
++    for layer in drafter.layers:
++        layer.self_attn = _DraftAttention(layer.self_attn)
++    names = ("draft.0", "draft.1")
++    specs = {
++        name: FullAttentionSpec(
++            block_size=8, num_kv_heads=2, head_size=64, dtype=torch.bfloat16
++        )
++        for name in names
++    }
++    grouping = _grouping_config(8, 64)
++    config = get_kv_cache_config_from_groups(
++        grouping,
++        get_kv_cache_groups(grouping, specs),
++        64 * sum(spec.page_size_bytes for spec in specs.values()),
++    )
++    config.kv_cache_layout = "LBNHC"
++    storage = KVCacheStorage(config)
++    paged = InklingDSparkCache(drafter, storage, names, max_model_len=64)
++    tables = [[3, 11, 7], [21, 13, 17]]
++    ends = [0, 0]
++    for order, counts in (([0, 1], [9, 5]), ([1, 0], [2, 6])):
++        hidden = [
++            mx.random.normal((1, count, 3 * 64)).astype(mx.bfloat16) for count in counts
++        ]
++        spans = [
++            (tables[i], ends[i], count) for i, count in zip(order, counts, strict=True)
++        ]
++        anchors = mx.array([11, 22], dtype=mx.int32)
++        expected = drafter.draft_batch_greedy(
++            anchors,
++            hidden,
++            [native[i] for i in order],
++            width + 1,
++            _greedy,
++            mx.int32,
++        )
++        features = mx.split(mx.concatenate(hidden, axis=1)[0], 3, axis=-1)
++        paged.write_context(features, spans)
++        for i, count in zip(order, counts, strict=True):
++            ends[i] += count
++        actual = paged.draft(anchors, [(tables[i], ends[i]) for i in order], width)
++        mx.eval(actual, expected, *storage.buffers)
++        np.testing.assert_array_equal(np.array(actual), np.array(expected))
+diff --git a/tests/multimodal/test_inkling2_processor.py b/tests/multimodal/test_inkling2_processor.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d8413e4a681b3788cd9436387c120f9ce5ceaa6b
+--- /dev/null
++++ b/tests/multimodal/test_inkling2_processor.py
+@@ -0,0 +1,66 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Test Inkling's image patch order and placeholder ranges."""
++
++import io
++from types import SimpleNamespace
++
++import mlx.core as mx
++import numpy as np
++import torch
++from PIL import Image
++from tokenizers import Tokenizer
++from tokenizers.models import WordLevel
++from transformers import PreTrainedTokenizerFast
++from vllm.config import MultiModalConfig
++from vllm.multimodal.media import MediaWithBytes
++from vllm.multimodal.processing import InputProcessingContext
++from vllm.multimodal.processing.context import TimingContext
++from vllm.multimodal.processing.inputs import ProcessorInputs
++
++from vllm_metal.patches.inkling2_registry import (
++    IMAGE_PAD,
++    Inkling2DummyInputsBuilder,
++    Inkling2MultiModalProcessor,
++    Inkling2ProcessingInfo,
++)
++
++
++def test_image_grids_expand_in_place_and_retain_source_transparency():
++    tokenizer = PreTrainedTokenizerFast(
++        tokenizer_object=Tokenizer(WordLevel({"[UNK]": 0, IMAGE_PAD: 1})),
++        unk_token="[UNK]",
++        pad_token="[UNK]",
++        additional_special_tokens=[IMAGE_PAD],
++    )
++    mm_config = MultiModalConfig()
++    config = SimpleNamespace(
++        model="test-inkling",
++        dtype=torch.float32,
++        multimodal_config=mm_config,
++        get_multimodal_config=lambda: mm_config,
++        hf_image_processor_config={},
++    )
++    info = Inkling2ProcessingInfo(InputProcessingContext(config, tokenizer))
++    processor = Inkling2MultiModalProcessor(info, Inkling2DummyInputsBuilder(info))
++    rgb = Image.new("RGB", (81, 40), "red")
++    rgba = Image.new("RGBA", (41, 42), (255, 0, 0, 0))
++    rgba.putpixel((0, 0), (0, 0, 255, 255))
++    encoded = io.BytesIO()
++    rgba.save(encoded, format="PNG")
++    items = info.parse_mm_data(
++        {"image": [rgb, MediaWithBytes(rgba.convert("RGB"), encoded.getvalue())]}
++    )
++    output = processor.apply(
++        ProcessorInputs(prompt=[0, 1, 0, 1], mm_data_items=items),
++        TimingContext(enabled=False),
++    )
++    assert output["prompt_token_ids"] == [0, 1, 1, 1, 0, 1, 1, 1, 1]
++    assert [(r.offset, r.length) for r in output["mm_placeholders"]["image"]] == [
++        (1, 3),
++        (5, 4),
++    ]
++    features = output["mm_kwargs"]["image"]
++    with mx.stream(mx.cpu):
++        native = info.image_processor([rgb, rgba])
++    pixels = torch.cat([item["pixel_values"].data for item in features])
++    np.testing.assert_array_equal(pixels.numpy(), np.array(native["pixel_values"]))
+diff --git a/vllm_metal/compat.py b/vllm_metal/compat.py
+index 491913c272c79190d594d3b3c474612b84078e63..ba037a620c42cd36889e2a68daba34a1babc83fc 100644
+--- a/vllm_metal/compat.py
++++ b/vllm_metal/compat.py
+@@ -51,8 +51,15 @@ def register_model_compat() -> None:
+     from transformers import AutoConfig
+     from transformers.models.auto.configuration_auto import CONFIG_MAPPING
+     from vllm.model_executor.models import ModelRegistry
++    from vllm.v1.worker.gpu.spec_decode.speculator_config import (
++        register_speculative_method,
++    )
+
+     from vllm_metal.patches.inkling2_config import Inkling2LoopConfig
++    from vllm_metal.patches.inkling_dspark_config import (
++        INKLING_DSPARK_METHOD,
++        InklingDSparkSpeculatorConfig,
++    )
+
+     if "inkling2_loop" not in CONFIG_MAPPING:
+         AutoConfig.register("inkling2_loop", Inkling2LoopConfig)
+@@ -60,6 +67,7 @@ def register_model_compat() -> None:
+         "Inkling2LoopForConditionalGeneration",
+         "vllm_metal.patches.inkling2_registry:Inkling2LoopForConditionalGeneration",
+     )
++    register_speculative_method(INKLING_DSPARK_METHOD, InklingDSparkSpeculatorConfig)
+
+     # SCAFFOLDING: remove when the MLX LFM3 adapters accept the placeholders and
+     # processor outputs of vLLM's native LFM3-VL and LFM3-Audio classes; until
+diff --git a/vllm_metal/multimodal/inkling2.py b/vllm_metal/multimodal/inkling2.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..44afd4e4f8bcd7a796308b10f3e2f6879ccc8b5c
+--- /dev/null
++++ b/vllm_metal/multimodal/inkling2.py
+@@ -0,0 +1,59 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Native Inkling 2 image encoder and language-model calls."""
++
++from dataclasses import dataclass
++
++import mlx.core as mx
++
++from vllm_metal.tensor_bridge import torch_to_mlx
++
++
++@dataclass(frozen=True)
++class Inkling2ImageFeatures:
++    hidden_states: mx.array
++    deepstack_visual_embeds: None = None
++
++
++class Inkling2MultimodalAdapter:
++    forward_ready = True
++    requires_explicit_positions = False
++    supplies_segment_positions = False
++    text_path_selective_logits_ok = True
++
++    def __init__(self, model):
++        self.model = model
++
++    def text_model(self):
++        return self.model.language_model
++
++    def embed_tokens(self, input_ids):
++        return self.text_model().model.embed(input_ids)
++
++    def get_mrope_input_positions(self, input_tokens, mm_features):
++        positions = mx.arange(len(input_tokens), dtype=mx.int32)[None, None, :]
++        return mx.broadcast_to(positions, (3, 1, len(input_tokens))), 0
++
++    def encode_multimodal(self, features):
++        outputs = []
++        for feature in features:
++            if feature.modality != "image" or feature.data is None:
++                raise ValueError("Inkling Mini requires image pixel data")
++            pixels = torch_to_mlx(feature.data["pixel_values"].data, copy=True)
++            grid = torch_to_mlx(feature.data["image_grid_thw"].data, copy=True)
++            hidden = self.model.vision_tower(pixels, image_grid_thw=grid.reshape(1, 3))
++            if hidden.shape[0] != feature.mm_position.get_num_embeds():
++                raise ValueError(
++                    "Inkling image embeddings do not match placeholder count"
++                )
++            outputs.append(Inkling2ImageFeatures(hidden))
++        return outputs
++
++    def call_lm(self, input_ids, inputs_embeds, cache, position_ids, **kwargs):
++        return self.text_model()(inputs_embeds=inputs_embeds, cache=cache)
++
++    def call_lm_hidden_states(
++        self, input_ids, inputs_embeds, cache, position_ids, **kwargs
++    ):
++        return self.text_model().model(
++            input_ids, input_embeddings=inputs_embeds, cache=cache
++        )
+diff --git a/vllm_metal/patches/inkling2_registry.py b/vllm_metal/patches/inkling2_registry.py
+index 7dabc7f7017e4730fe5ff9de16780d0dc07a83e6..dfe9ec278eb3a2a70e1604624bb7f6419f9dcc1f 100644
+--- a/vllm_metal/patches/inkling2_registry.py
++++ b/vllm_metal/patches/inkling2_registry.py
+@@ -1,11 +1,144 @@
+ # SPDX-License-Identifier: Apache-2.0
+-"""Text-serving metadata for Inkling Mini on vLLM versions before 0.35."""
++"""Image input processing and scheduler metadata for Inkling Mini."""
+
++import io
++import math
++from collections.abc import Sequence
++from functools import cached_property
++
++import mlx.core as mx
++import numpy as np
++import torch
++from PIL import Image
++from transformers.feature_extraction_utils import BatchFeature
++from vllm.model_executor.models.interfaces import SupportsMultiModal
+ from vllm.model_executor.models.llama import LlamaForCausalLM
++from vllm.multimodal import MULTIMODAL_REGISTRY
++from vllm.multimodal.inputs import MultiModalFieldConfig
++from vllm.multimodal.media import MediaWithBytes
++from vllm.multimodal.parse import ImageProcessorItems, MultiModalDataParser
++from vllm.multimodal.processing import (
++    BaseDummyInputsBuilder,
++    BaseMultiModalProcessor,
++    BaseProcessingInfo,
++    PromptReplacement,
++)
+
++IMAGE_PAD = "<|unused_200054|>"
+
+-class Inkling2LoopForConditionalGeneration(LlamaForCausalLM):
+-    """Expose the text generation interface; MLX-VLM executes the model."""
++
++class Inkling2DataParser(MultiModalDataParser):
++    def _parse_image_data(self, data):
++        if isinstance(data, Image.Image):
++            return ImageProcessorItems([data])
++        if (
++            isinstance(data, Sequence)
++            and data
++            and all(
++                item is None or isinstance(item, Image.Image | MediaWithBytes)
++                for item in data
++            )
++        ):
++            return ImageProcessorItems(data)
++        return super()._parse_image_data(data)
++
++
++class Inkling2ProcessingInfo(BaseProcessingInfo):
++    @cached_property
++    def image_processor(self):
++        from mlx_vlm.models.inkling2.processing_inkling2 import Inkling2ImageProcessor
++
++        config = self.ctx.get_hf_image_processor_config()
++        return Inkling2ImageProcessor(**(config.get("image_processor") or config))
++
++    def get_data_parser(self):
++        return Inkling2DataParser(
++            expected_hidden_size=self._get_expected_hidden_size(),
++            allow_missing_mm_embeddings=self.allow_missing_mm_embeddings,
++        )
++
++    def get_supported_mm_limits(self):
++        return {"image": None}
++
++    def get_supported_mm_processor_kwargs(self):
++        return {}
++
++
++class Inkling2DummyInputsBuilder(BaseDummyInputsBuilder[Inkling2ProcessingInfo]):
++    def get_dummy_text(self, mm_counts):
++        return IMAGE_PAD * mm_counts.get("image", 0)
++
++    def get_dummy_mm_data(self, seq_len, mm_counts, mm_options):
++        size = self.info.image_processor.size
++        cells = max(1, math.isqrt(seq_len))
++        return {
++            "image": self._get_dummy_images(
++                width=min(2048, size["width"] * cells),
++                height=min(2048, size["height"] * cells),
++                num_images=mm_counts.get("image", 0),
++                overrides=mm_options.get("image"),
++            )
++        }
++
++
++class Inkling2MultiModalProcessor(BaseMultiModalProcessor[Inkling2ProcessingInfo]):
++    def _apply_hf_processor_main(self, mm_items, hf_kwargs):
++        hf_data, hf_kwargs, passthrough = self._get_hf_mm_inputs(mm_items, hf_kwargs)
++        items = mm_items.get("image")
++        if not items:
++            return self._finalize_hf_mm_data(hf_data, hf_kwargs, passthrough)
++        images = []
++        for image in items.get_all_items_for_hash():
++            # Recover source alpha before the native processor composites it.
++            if isinstance(image, MediaWithBytes):
++                with Image.open(io.BytesIO(image.original_bytes)) as source:
++                    image = source.copy()
++            images.append(image)
++        with mx.stream(mx.cpu):
++            processed = self.info.image_processor(images)
++        fields = {
++            key: torch.from_numpy(np.array(value)) for key, value in processed.items()
++        }
++        return self._finalize_hf_mm_data(
++            hf_data, hf_kwargs, passthrough, BatchFeature(fields)
++        )
++
++    def _get_mm_fields_config(self, hf_inputs, hf_processor_mm_kwargs):
++        grid = hf_inputs.get("image_grid_thw", torch.empty((0, 3), dtype=torch.int32))
++        return {
++            "pixel_values": MultiModalFieldConfig.flat_from_sizes(
++                "image", grid.prod(-1)
++            ),
++            "image_grid_thw": MultiModalFieldConfig.batched("image", keep_on_cpu=True),
++        }
++
++    def _get_prompt_updates(self, mm_items, hf_processor_mm_kwargs, out_mm_kwargs):
++        pad = self.info.get_tokenizer().convert_tokens_to_ids(IMAGE_PAD)
++
++        def replacement(index):
++            grid = out_mm_kwargs["image"][index]["image_grid_thw"].data
++            return [pad] * int(grid.prod())
++
++        return [
++            PromptReplacement(modality="image", target=[pad], replacement=replacement)
++        ]
++
++
++@MULTIMODAL_REGISTRY.register_processor(
++    Inkling2MultiModalProcessor,
++    info=Inkling2ProcessingInfo,
++    dummy_inputs=Inkling2DummyInputsBuilder,
++)
++class Inkling2LoopForConditionalGeneration(LlamaForCausalLM, SupportsMultiModal):
++    """Expose scheduling and image metadata; MLX-VLM executes the model."""
++
++    supports_multimodal_raw_input_only = True
++
++    @classmethod
++    def get_placeholder_str(cls, modality: str, i: int) -> str:
++        if modality == "image":
++            return f"<|content_image|>{IMAGE_PAD}"
++        raise ValueError("Inkling Mini supports image input only")
+
+     def __init__(self, *, vllm_config, prefix=""):
+         raise NotImplementedError("Inkling Mini requires the Metal MLX model runner")
+diff --git a/vllm_metal/patches/inkling_dspark_config.py b/vllm_metal/patches/inkling_dspark_config.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6770b304434a00c2ddb6715b53f1c2b7bc2667e4
+--- /dev/null
++++ b/vllm_metal/patches/inkling_dspark_config.py
+@@ -0,0 +1,60 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Scheduler configuration for Inkling Mini's bundled DSpark draft."""
++
++from vllm.v1.worker.gpu.spec_decode.speculator_config import SpeculatorConfig
++
++INKLING_DSPARK_METHOD = "inkling_dspark"
++
++
++class InklingDSparkSpeculatorConfig(SpeculatorConfig):
++    base_method = "dspark"
++    speculator_class = "vllm_metal.v1.inkling_dspark.InklingDSparkProposer"
++    uses_target_hidden_states = True
++    parallel_drafting = True
++
++    @classmethod
++    def default_model(cls, spec):
++        return spec.target_model_config.model
++
++    @classmethod
++    def configure(cls, spec):
++        super().configure(spec)
++        target = spec.target_model_config
++        if target.hf_config.model_type != "inkling2_loop" or spec.model != target.model:
++            raise ValueError("Inkling DSpark requires the target's bundled draft")
++        mtp = getattr(target.hf_config, "mtp_config", None)
++        if not mtp:
++            raise ValueError(
++                "Inkling DSpark requires mtp_config in the target checkpoint"
++            )
++        depth = mtp["block_size"] - 1
++        if spec.num_speculative_tokens is None:
++            spec.num_speculative_tokens = depth
++        if not 1 <= spec.num_speculative_tokens <= depth:
++            raise ValueError(f"Inkling DSpark requires 1 to {depth} speculative tokens")
++        if (
++            spec.max_model_len is not None
++            and spec.max_model_len != target.max_model_len
++        ):
++            raise ValueError("Set Inkling DSpark context length on the target")
++        if (
++            spec.quantization is not None
++            or spec.draft_tensor_parallel_size not in (None, 1)
++            or spec.draft_decode_context_parallel_size not in (None, 1)
++            or spec.kv_cache_dtype not in (None, "auto", "bfloat16")
++            or spec.enable_adaptive_verification
++            or spec.draft_sample_method != "greedy"
++            or spec.rejection_sample_method != "standard"
++        ):
++            raise ValueError(
++                "Inkling DSpark requires single-GPU BF16 draft KV, greedy "
++                "drafting, and standard verification"
++            )
++
++    @property
++    def uses_aux_hidden_states(self):
++        return True
++
++    @property
++    def num_lookahead_tokens(self):
++        return self.num_speculative_tokens
+diff --git a/vllm_metal/platform.py b/vllm_metal/platform.py
+index eccd08fdf7e04438d37016910a6d71ab3cbcc0d5..7b5b9795ef56cf14535929f91e5c970c01d1f730 100644
+--- a/vllm_metal/platform.py
++++ b/vllm_metal/platform.py
+@@ -641,12 +641,15 @@ class MetalPlatform(Platform):
+             and speculative_config is not None
+             and speculative_config.custom_method is not None
+         ):
+-            raise NotImplementedError(
+-                "vllm-metal does not support custom speculative method "
+-                f"{speculative_config.custom_method!r}: the MLX backend runs only "
+-                "its own drafters, never a plugin's speculator. Use a built-in "
+-                "method such as ngram or draft_model."
+-            )
++            from vllm_metal.patches.inkling_dspark_config import INKLING_DSPARK_METHOD
++
++            if speculative_config.custom_method != INKLING_DSPARK_METHOD:
++                raise NotImplementedError(
++                    "vllm-metal does not support custom speculative method "
++                    f"{speculative_config.custom_method!r}: the MLX backend runs only "
++                    "its own drafters, never a plugin's speculator. Use a built-in "
++                    "method such as ngram or draft_model."
++                )
+
+         if model_config is not None and model_config.enable_sleep_mode:
+             cls._check_sleep_mode_config(vllm_config, backend)
+diff --git a/vllm_metal/v1/block_draft_proposer.py b/vllm_metal/v1/block_draft_proposer.py
+index 277d59cc9190fa53c610374d1c7b50447f81500c..0e25c2f0b2fb260117c2e48f39cae24d2f21451f 100644
+--- a/vllm_metal/v1/block_draft_proposer.py
++++ b/vllm_metal/v1/block_draft_proposer.py
+@@ -6,7 +6,7 @@ from __future__ import annotations
+ from abc import ABC, abstractmethod
+ from collections.abc import Callable, Sequence
+ from pathlib import Path
+-from typing import TYPE_CHECKING
++from typing import TYPE_CHECKING, Any, Protocol
+
+ import mlx.core as mx
+ import mlx.nn as nn
+@@ -17,7 +17,6 @@ from vllm_metal.attention.caches.storage import KVCacheStorage
+ from vllm_metal.metal.constants import KERNEL_BLOCK_SIZES
+ from vllm_metal.tensor_bridge import MLX_TO_TORCH_DTYPE
+ from vllm_metal.utils import get_model_download_path
+-from vllm_metal.v1.block_draft_paged import BlockDraftPagedCache
+ from vllm_metal.v1.dflash import DFlashModel, DFlashTargetCapture
+ from vllm_metal.v1.proposer import ProposeContext
+ from vllm_metal.v1.spec_decode import PagedDecodeSegment, SpeculativeDecodeController
+@@ -29,6 +28,17 @@ if TYPE_CHECKING:
+ DraftForward = Callable[[mx.array, Sequence[tuple[Sequence[int], int]]], mx.array]
+
+
++class CommittedDraftCache(Protocol):
++    storage: KVCacheStorage
++    max_model_len: int
++
++    def write_context(
++        self,
++        features: Sequence[mx.array],
++        spans: Sequence[tuple[Sequence[int], int, int]],
++    ) -> None: ...
++
++
+ class BlockDraftProposer(ABC):
+     """Commit target features, then draft one bidirectional anchor/mask block.
+
+@@ -51,9 +61,27 @@ class BlockDraftProposer(ABC):
+         enable_prefix_caching: bool = False,
+     ) -> None:
+         model._validate_num_draft_tokens(num_draft_tokens, extra_slots=self.extra_slots)
+-        if model.fc.weight.dtype not in (mx.float16, mx.bfloat16):
++        self._initialize(
++            model,
++            activation_dtype=model.fc.weight.dtype,
++            num_draft_tokens=num_draft_tokens,
++            controller=controller,
++            enable_prefix_caching=enable_prefix_caching,
++        )
++
++    def _initialize(
++        self,
++        model: Any,
++        *,
++        activation_dtype: mx.Dtype,
++        num_draft_tokens: int,
++        controller: SpeculativeDecodeController,
++        enable_prefix_caching: bool,
++    ) -> None:
++        if activation_dtype not in (mx.float16, mx.bfloat16):
+             raise ValueError(f"{self.name} serving requires an FP16 or BF16 checkpoint")
+         self.model = model
++        self.activation_dtype = activation_dtype
+         self.max_model_len = model.config.max_position_embeddings
+         self.num_draft_tokens = num_draft_tokens
+         self.controller = controller
+@@ -62,7 +90,7 @@ class BlockDraftProposer(ABC):
+             f"{self.name.lower()}_layers.{i}.self_attn"
+             for i in range(model.config.num_hidden_layers)
+         )
+-        self.cache: BlockDraftPagedCache | None = None
++        self.cache: CommittedDraftCache | None = None
+         self._drafts: dict[int, DraftForward] = {}
+         self._group_index = 0
+         self._valid_ends: dict[str, int] = {}
+@@ -121,7 +149,7 @@ class BlockDraftProposer(ABC):
+                 block_size=block_size,
+                 num_kv_heads=cfg.num_key_value_heads,
+                 head_size=cfg.head_dim,
+-                dtype=MLX_TO_TORCH_DTYPE[self.model.fc.weight.dtype],
++                dtype=MLX_TO_TORCH_DTYPE[self.activation_dtype],
+             )
+             for name in self.layer_names
+         }
+@@ -172,7 +200,7 @@ class BlockDraftProposer(ABC):
+     @abstractmethod
+     def _make_cache(
+         self, storage: KVCacheStorage, *, max_model_len: int
+-    ) -> BlockDraftPagedCache: ...
++    ) -> CommittedDraftCache: ...
+
+     @abstractmethod
+     def _compile_draft(self, width: int) -> DraftForward: ...
+diff --git a/vllm_metal/v1/cache_policy.py b/vllm_metal/v1/cache_policy.py
+index 6c0f5fcec130b17bcd2322c9819db4da9baa4e4a..f99ed9323d89cff1baf34ec81a031b12a475e9be 100644
+--- a/vllm_metal/v1/cache_policy.py
++++ b/vllm_metal/v1/cache_policy.py
+@@ -505,7 +505,11 @@ class ModelCachePolicy:
+         torch_dtype = MLX_TO_TORCH_DTYPE[self._require_kv_cache_dtype()]
+         inkling_plan = getattr(self._runner, "inkling2_plan", None)
+         if inkling_plan is not None:
+-            return inkling_plan.cache_specs(block_size, torch_dtype)
++            specs = inkling_plan.cache_specs(block_size, torch_dtype)
++            drafter = self._runner._drafter
++            if drafter is not None:
++                specs.update(drafter.kv_specs(block_size))
++            return specs
+         config = get_config()
+         use_turboquant = self._use_turboquant(config)
+
+@@ -700,6 +704,12 @@ class ModelCachePolicy:
+             self._runner.install_paged_attention_runtime(
+                 inkling_runtime, block_size=inkling_runtime.kv_group_block_sizes()[0]
+             )
++            self._bind_block_drafter(
++                inkling_runtime.storage,
++                kv_cache_config,
++                self._runner.cache_config.block_size,
++            )
++            self._runner.install_drafter()
+             return
+         if self._runner.is_hybrid:
+             runtime = self._build_hybrid_backend()
+@@ -733,19 +743,8 @@ class ModelCachePolicy:
+                 dtype=self._require_kv_cache_dtype(),
+                 target_max_model_len=self._runner.model_config.max_model_len,
+             )
+-        elif drafter is not None and (drafter_specs := drafter.kv_specs(block_size)):
+-            groups = self._scheduler_group_indices_for_layers(
+-                kv_cache_config, tuple(drafter_specs)
+-            )
+-            if len(groups) != 1:
+-                raise NotImplementedError(
+-                    f"{type(drafter).__name__} layers must share one scheduler KV group"
+-                )
+-            drafter.bind_cache(
+-                runtime.storage,
+-                group_index=groups[0],
+-                max_model_len=self._runner.model_config.max_model_len,
+-            )
++        else:
++            self._bind_block_drafter(runtime.storage, kv_cache_config, block_size)
+         self._runner.install_drafter()
+         try_enable_gemma4_yoco_fast_prefill(
+             self._runner.model,
+@@ -753,6 +752,21 @@ class ModelCachePolicy:
+             num_paged_layers=n_patched,
+         )
+
++    def _bind_block_drafter(self, storage, kv_cache_config, block_size):
++        drafter = self._runner._drafter
++        if drafter is None or not (specs := drafter.kv_specs(block_size)):
++            return
++        groups = self._scheduler_group_indices_for_layers(kv_cache_config, tuple(specs))
++        if len(groups) != 1:
++            raise NotImplementedError(
++                f"{type(drafter).__name__} layers must share one scheduler KV group"
++            )
++        drafter.bind_cache(
++            storage,
++            group_index=groups[0],
++            max_model_len=self._runner.model_config.max_model_len,
++        )
++
+     def _scheduler_group_indices_for_layers(
+         self,
+         kv_cache_config: KVCacheConfig,
+diff --git a/vllm_metal/v1/inkling_dspark.py b/vllm_metal/v1/inkling_dspark.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..91518759c152d50a4722daa3628cf969b0ced98c
+--- /dev/null
++++ b/vllm_metal/v1/inkling_dspark.py
+@@ -0,0 +1,236 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Inkling's native DSpark head over scheduler-owned committed target KV."""
++
++from dataclasses import dataclass
++from pathlib import Path
++
++import mlx.core as mx
++import mlx.nn as nn
++from mlx_vlm.speculative.drafters import load_drafter
++from mlx_vlm.speculative.drafters.inkling2_dspark.dspark import Model
++from vllm.logger import init_logger
++
++from vllm_metal.attention.caches.kv_cache import MetalPagedKVCache
++from vllm_metal.attention.impls.bidi_prefill import gather_kv, slot_indices
++from vllm_metal.metal import get_ops
++from vllm_metal.v1.block_draft_proposer import BlockDraftProposer
++from vllm_metal.v1.model_adapter import TargetModelForwardOutput
++from vllm_metal.v1.proposer import validate_scheduler_blocks
++
++logger = init_logger(__name__)
++
++
++def _greedy(logits):
++    return mx.argmax(logits, axis=-1)
++
++
++@dataclass(frozen=True)
++class _CommittedKV:
++    keys: mx.array
++    values: mx.array
++    end: int
++
++
++class _DraftAttention(nn.Module):
++    """Use committed KV with the native draft's full bidirectional canvas."""
++
++    def __init__(self, inner):
++        super().__init__()
++        self.inner = inner
++        self.window = inner.window
++
++    def __call__(self, x, context, cache):
++        attn = self.inner
++        if not isinstance(cache, _CommittedKV):
++            return attn(x, context, cache)
++        q = attn.q_norm(attn._heads(attn.q_proj(x), attn.heads))
++        k = attn.k_norm(attn._heads(attn.k_proj(x), attn.kv_heads))
++        v = attn._heads(attn.v_proj(x), attn.kv_heads)
++        output = mx.fast.scaled_dot_product_attention(
++            attn.rope(q, offset=cache.end),
++            mx.concatenate([cache.keys, attn.rope(k, offset=cache.end)], axis=2),
++            mx.concatenate([cache.values, v], axis=2),
++            scale=attn.head_dim**-0.5,
++            mask=None,
++        )
++        return attn.o_proj(output.transpose(0, 2, 1, 3).reshape(*x.shape[:2], -1))
++
++
++class InklingDSparkCache:
++    def __init__(self, model, storage, layer_names, *, max_model_len):
++        self.model = model
++        self.storage = storage
++        self.cache = MetalPagedKVCache.from_upstream(storage, layer_names)
++        self.block_size = self.cache.block_size
++        self.max_model_len = max_model_len
++        self._last_hidden = {}
++        if self.cache.dtype != mx.bfloat16:
++            raise ValueError("Inkling DSpark requires BF16 committed KV")
++
++    def _slot(self, blocks, position):
++        return (
++            blocks[position // self.block_size] * self.block_size
++            + position % self.block_size
++        )
++
++    def write_context(self, features, spans):
++        """Project accepted target features. Proposal canvas KV stays transient."""
++        hidden = mx.concatenate(features, axis=-1)[None]
++        slots, positions = [], []
++        self._last_hidden.clear()
++        for blocks, start, count in spans:
++            end = start + count
++            validate_scheduler_blocks(
++                "Inkling DSpark", blocks, self.block_size, total_positions=end
++            )
++            slots.extend(self._slot(blocks, p) for p in range(start, end))
++            positions.extend(range(start, end))
++            self._last_hidden[slots[-1]] = hidden[:, len(slots) - 1 : len(slots)]
++
++        slot_mapping = mx.array(slots, dtype=mx.int64)
++        offsets = mx.array(positions, dtype=mx.int32)
++        for index, layer in enumerate(self.model.layers):
++            attn = layer.self_attn.inner
++            context = self.model.mix(hidden, index, layer.dflare_norm).reshape(
++                len(slots), self.model.config.hidden_size
++            )
++            shape = (len(slots), attn.kv_heads, attn.head_dim)
++            keys = attn.k_norm_ctx(attn.k_proj_ctx(context).reshape(shape))
++            keys = attn.rope(keys[:, :, None, :], offset=offsets)[:, :, 0]
++            values = attn.v_proj_ctx(context).reshape(shape)
++            keys, values = get_ops().reshape_and_cache(
++                keys,
++                values,
++                self.cache.key_caches[index],
++                self.cache.value_caches[index],
++                slot_mapping,
++            )
++            self.cache.replace_layer_cache(index, keys, values)
++
++    def draft(self, anchors, rows, width):
++        hidden, caches = [], []
++        for blocks, end in rows:
++            hidden.append(self._last_hidden[self._slot(blocks, end - 1)])
++            block_table = mx.array(blocks, dtype=mx.int32)
++            req_caches = []
++            for index, layer in enumerate(self.model.layers):
++                attn = layer.self_attn.inner
++                window = attn.window
++                start = max(0, end - window) if window is not None else 0
++                slots = slot_indices(block_table, self.block_size, start, end)
++                stride = self.cache.block_stride_for_layer(index)
++                keys = gather_kv(
++                    self.cache.key_caches[index], slots, attn.head_dim, stride
++                )
++                values = gather_kv(
++                    self.cache.value_caches[index], slots, attn.head_dim, stride
++                )
++                req_caches.append(
++                    _CommittedKV(
++                        keys.transpose(1, 0, 2)[None],
++                        values.transpose(1, 0, 2)[None],
++                        end,
++                    )
++                )
++            caches.append(req_caches)
++        return self.model.draft_batch_greedy(
++            anchors, hidden, caches, width + 1, _greedy, mx.int32
++        )
++
++
++class InklingDSparkProposer(BlockDraftProposer):
++    name = "Inkling DSpark"
++    extra_slots = 0
++
++    def __init__(self, model, *, num_draft_tokens, controller, enable_prefix_caching):
++        self._initialize(
++            model,
++            activation_dtype=mx.bfloat16,
++            num_draft_tokens=num_draft_tokens,
++            controller=controller,
++            enable_prefix_caching=enable_prefix_caching,
++        )
++        logger.info(
++            "Loaded bundled Inkling DSpark with %d drafts and target visits %s",
++            self.num_draft_tokens,
++            model.config.target_layer_ids,
++        )
++
++    @classmethod
++    def build(cls, runner):
++        spec = runner.vllm_config.speculative_config
++        path = Path(runner._model_lifecycle._resolved_model_path)
++        if not (path / "mtp.safetensors").is_file():
++            raise FileNotFoundError(
++                f"Inkling DSpark requires {path / 'mtp.safetensors'}"
++            )
++        model, _ = load_drafter(str(path))
++        if not isinstance(model, Model):
++            raise ValueError("Expected Inkling's bundled DSpark draft")
++        if runner.kv_cache_dtype != mx.bfloat16:
++            raise ValueError("Inkling DSpark requires BF16 target KV")
++        model.bind(runner._forward_model)
++        for layer in model.layers:
++            layer.self_attn = _DraftAttention(layer.self_attn)
++        return cls(
++            model,
++            num_draft_tokens=spec.num_speculative_tokens,
++            controller=runner._spec_decode_controller,
++            enable_prefix_caching=runner.cache_config.enable_prefix_caching,
++        )
++
++    def capture_forward(
++        self, target, input_ids, *, cache, logits_indices, inputs_embeds=None
++    ):
++        if cache is None:
++            cache = target.make_cache()
++        hidden, captures = target.model(
++            input_ids,
++            cache=cache,
++            input_embeddings=inputs_embeds,
++            skip_final_norm=True,
++            capture_layer_ids=self.model.config.target_layer_ids,
++        )
++        if logits_indices is not None:
++            hidden = hidden[:, logits_indices]
++        logits = target._logits_from_norm(target.model.norm(hidden))
++        return TargetModelForwardOutput(
++            logits=logits,
++            hidden_states=None,
++            aux_hidden_states=tuple(
++                chunk.reshape(-1, chunk.shape[-1]) for chunk in captures
++            ),
++        )
++
++    def profile_warmup(self, runner, tokens):
++        output = self.capture_forward(
++            runner._forward_model,
++            tokens,
++            cache=None,
++            logits_indices=runner._profile_logits_indices(tokens),
++        )
++        mx.eval(output.logits, *output.aux_hidden_states)
++        hidden = mx.concatenate(output.aux_hidden_states, axis=-1)[None, -1:]
++        anchors = mx.zeros((runner.scheduler_config.max_num_seqs,), dtype=mx.int32)
++        self._profile_draft(anchors, hidden)
++
++    def _profile_draft(self, anchors, hidden):
++        mx.eval(
++            self.model.draft_batch_greedy(
++                anchors,
++                [hidden] * anchors.size,
++                [self.model.make_cache() for _ in range(anchors.size)],
++                self.num_draft_tokens + 1,
++                _greedy,
++                mx.int32,
++            )
++        )
++
++    def _make_cache(self, storage, *, max_model_len):
++        return InklingDSparkCache(
++            self.model, storage, self.layer_names, max_model_len=max_model_len
++        )
++
++    def _compile_draft(self, width):
++        assert isinstance(self.cache, InklingDSparkCache)
++        return lambda anchors, rows: self.cache.draft(anchors, rows, width)
+diff --git a/vllm_metal/v1/model_adapter.py b/vllm_metal/v1/model_adapter.py
+index db987e908d0af6faf696cab6afdb01a4207f069a..7626d959e60a34a709e4fb9db71412b8c4aa284e 100644
+--- a/vllm_metal/v1/model_adapter.py
++++ b/vllm_metal/v1/model_adapter.py
+@@ -443,7 +443,7 @@ _LFM2_VL_ARCHITECTURES: frozenset[str] = frozenset({"Lfm2VlForConditionalGenerat
+ _LFM3_VL_ARCHITECTURES: frozenset[str] = frozenset({"Lfm3VlForConditionalGeneration"})
+ # Families ``build_multimodal_adapter`` has a native adapter for.
+ _NativeMultimodalFamily = Literal[
+-    "qwen3_vl", "paddleocr_vl", "lfm3_audio", "lfm3_vl", "lfm2_vl"
++    "qwen3_vl", "paddleocr_vl", "lfm3_audio", "lfm3_vl", "lfm2_vl", "inkling2"
+ ]
+ _NATIVE_MM_RULES: dict[
+     _NativeMultimodalFamily,
+@@ -457,6 +457,7 @@ _NATIVE_MM_RULES: dict[
+     ),
+     "lfm3_vl": (frozenset(), _LFM3_VL_ARCHITECTURES),
+     "lfm2_vl": (_LFM2_VL_MODEL_TYPES, _LFM2_VL_ARCHITECTURES),
++    "inkling2": (frozenset({"inkling2_loop"}), frozenset()),
+ }
+
+
+@@ -1086,6 +1087,11 @@ validate_paged_attention_support` only when ``kv_heads_per_layer`` has
+                 ),
+             )
+         family = self._native_multimodal_family(hf_config)
++        if family == "inkling2":
++            from vllm_metal.multimodal.inkling2 import Inkling2MultimodalAdapter
++
++            return Inkling2MultimodalAdapter(model)
++
+         if family == "qwen3_vl":
+             from vllm_metal.multimodal.qwen3_vl import Qwen3VLMultimodalAdapter
+
+diff --git a/vllm_metal/v1/model_lifecycle.py b/vllm_metal/v1/model_lifecycle.py
+index 8d9cc2ae50c9ecec719e3ac462e742b48504d50e..7be096a70f4ee1f1328d3fe1cdec6b8d6b138143 100644
+--- a/vllm_metal/v1/model_lifecycle.py
++++ b/vllm_metal/v1/model_lifecycle.py
+@@ -28,6 +28,7 @@ from vllm_metal.config import get_config
+ from vllm_metal.gguf.source import GGUFLoadSource
+ from vllm_metal.moe_offload import ExpertStore
+ from vllm_metal.multimodal.gemma4 import Gemma4VisionSidecar
++from vllm_metal.patches.inkling_dspark_config import INKLING_DSPARK_METHOD
+ from vllm_metal.quant.awq_loader import AWQQuantLoader
+ from vllm_metal.tensor_bridge import TORCH_TO_MLX_DTYPE
+ from vllm_metal.utils import get_model_download_path, resolve_mlx_lm_model_path
+@@ -407,19 +408,22 @@ class ModelLifecycle:
+         elif use_mlx_vlm:
+             load_label = "MLX-VLM model"
+             model_path = mlx_vlm_model_path(model_name, revision=revision)
+-            inkling_text = (
+-                not is_vlm
+-                and getattr(model_config.hf_config, "model_type", None)
+-                == "inkling2_loop"
++            inkling = (
++                getattr(model_config.hf_config, "model_type", None) == "inkling2_loop"
+             )
+-            model = mlx_vlm_load_model(model_path, lazy=lazy_weights or inkling_text)
+-            if inkling_text:
+-                model = model.language_model
++            model = mlx_vlm_load_model(model_path, lazy=lazy_weights or inkling)
++            if inkling:
++                self._resolved_model_path = model_path
++                text = model.language_model
+                 if not lazy_weights:
+                     # Bound checkpoint conversion work per Metal command buffer.
+-                    for layer in model.model.layers:
++                    for layer in text.model.layers:
+                         mx.eval(layer.parameters())
+-                    mx.eval(model.parameters())
++                    mx.eval(text.parameters())
++                    if is_vlm:
++                        mx.eval(model.vision_tower.parameters())
++                if not is_vlm:
++                    model = text
+             ensure_lfm2_vl_torch_outputs(
+                 getattr(model_config.hf_config, "model_type", None)
+             )
+@@ -523,19 +527,23 @@ class ModelLifecycle:
+             from vllm_metal.attention.runtime.inkling2 import Inkling2Plan
+
+             config = runner.vllm_config
++            spec = config.speculative_config
+             if (
+-                config.speculative_config is not None
+-                or config.lora_config is not None
++                config.lora_config is not None
++                or config.parallel_config.tensor_parallel_size != 1
+                 or config.parallel_config.pipeline_parallel_size != 1
+                 or config.kv_transfer_config is not None
+                 or get_config().turboquant
++                or (spec is not None and spec.custom_method != INKLING_DSPARK_METHOD)
+             ):
+                 raise NotImplementedError(
+-                    "Inkling Mini currently requires single-GPU text generation "
+-                    "without speculation, LoRA, KV transfer, or TurboQuant."
++                    "Inkling Mini currently requires single-GPU generation "
++                    "without LoRA, KV transfer, TurboQuant, or drafters other "
++                    "than its bundled DSpark."
+                 )
+-            runner.inkling2_plan = Inkling2Plan.from_config(runner.model.config)
+-            runner.model_args["vocab_size"] = runner.model.config.unpadded_vocab_size
++            text_config = self._model_adapter.text_model(runner.model).config
++            runner.inkling2_plan = Inkling2Plan.from_config(text_config)
++            runner.model_args["vocab_size"] = text_config.unpadded_vocab_size
+         runner._vocab_size = int(loaded_model.model_args["vocab_size"])
+         logger.debug("Model args: %s", loaded_model.model_args)
+
+diff --git a/vllm_metal/v1/model_runner.py b/vllm_metal/v1/model_runner.py
+index 80a5c0ea755657fce1b75091a6a8116f0e500318..617a20413cbed5121b8bb0632b62f4b48da22bd3 100644
+--- a/vllm_metal/v1/model_runner.py
++++ b/vllm_metal/v1/model_runner.py
+@@ -143,6 +143,7 @@ if TYPE_CHECKING:
+     from vllm_metal.attention.runtime.inkling2 import Inkling2Plan
+     from vllm_metal.moe_offload import ExpertStore
+     from vllm_metal.patches.aux_hidden_states import AuxHiddenStateCapture
++    from vllm_metal.v1.inkling_dspark import InklingDSparkProposer
+     from vllm_metal.v1.kv_offload.connector import MetalOffloadingConnector
+
+ logger = init_logger(__name__)
+@@ -519,6 +520,7 @@ class MetalModelRunner:
+         # Resolved by ModelLifecycle at load; None for non-hybrid models.
+         self.hybrid_runtime_plan: HybridRuntimePlan | None = None
+         self.inkling2_plan: Inkling2Plan | None = None
++        self._inkling_dspark: InklingDSparkProposer | None = None
+
+         # Whether the adapter can run projection-free intermediate forwards
+         # for the loaded model; resolved once in load_model().
+@@ -566,6 +568,9 @@ class MetalModelRunner:
+
+     def _verify_window_mismatch(self) -> str | None:
+         """Why spec-verify windows stay expanded, or ``None`` when they merge."""
++        if getattr(self, "_inkling_dspark", None) is not None:
++            # Preserve per-request convolution history within a verify span.
++            return None
+         if self.is_hybrid and self.vllm_config.speculative_config is not None:
+             # Hybrid GDN speculative verification REQUIRES the window layout:
+             # the GDN state scan needs one segment per request (the expanded
+@@ -745,7 +750,12 @@ class MetalModelRunner:
+             self._model_lifecycle.install_pooling_backend()
+
+         spec = self.vllm_config.speculative_config
+-        if spec is not None and spec.method in ("dflash", "dspark"):
++        if spec is not None and self.inkling2_plan is not None:
++            from vllm_metal.v1.inkling_dspark import InklingDSparkProposer
++
++            self._inkling_dspark = InklingDSparkProposer.build(self)
++            self._drafter = self._inkling_dspark
++        elif spec is not None and spec.method in ("dflash", "dspark"):
+             from vllm_metal.v1.dflash_proposer import DFlashProposer
+             from vllm_metal.v1.dspark_proposer import DSparkProposer
+
+@@ -915,6 +925,14 @@ class MetalModelRunner:
+         collect_hidden_states: bool = False,
+         logits_indices: mx.array | None = None,
+     ) -> TargetModelForwardOutput:
++        drafter = getattr(self, "_inkling_dspark", None)
++        if drafter is not None:
++            return drafter.capture_forward(
++                self._forward_model,
++                input_ids,
++                cache=cache,
++                logits_indices=logits_indices,
++            )
+         capture: dict[str, Any] = (
+             {"aux_capture": self._aux_capture} if self._aux_capture is not None else {}
+         )
+@@ -1163,7 +1181,9 @@ class MetalModelRunner:
+         dummy_tokens = mx.zeros((1, warmup_len), dtype=mx.int32)
+         target_outputs = self._dummy_forward_outputs(dummy_tokens)
+         mx.eval(*target_outputs)
+-        retain_target_outputs = self._aux_capture is None
++        retain_target_outputs = (
++            self._aux_capture is None and getattr(self, "_inkling_dspark", None) is None
++        )
+         if not retain_target_outputs:
+             # DFlash profiles its captured target forward below.
+             del target_outputs
+@@ -1679,8 +1699,12 @@ class MetalModelRunner:
+                     prefill_reqs,
+                     decode_segments,
+                     hidden_states_only=logits_layout.indices is not None,
++                    logits_indices=logits_layout.indices,
+                 )
+-                if logits_layout.indices is None:
++                if isinstance(model_output, TargetModelForwardOutput):
++                    logits = model_output.logits
++                    target_aux_hidden_states = model_output.aux_hidden_states
++                elif logits_layout.indices is None:
+                     logits = self._extract_logits(model_output)
+                 else:
+                     logits = self._model_adapter.project_logits(
+@@ -2475,6 +2499,7 @@ class MetalModelRunner:
+         decode_segments: tuple[PagedDecodeSegment, ...],
+         *,
+         hidden_states_only: bool = False,
++        logits_indices: mx.array | None = None,
+     ) -> tuple[Any, dict[str, int]]:
+         """Run paged forward through ``adapter.call_lm`` with packed splice.
+
+@@ -2511,17 +2536,18 @@ class MetalModelRunner:
+         encoder_cache = self.encoder_cache
+         assert encoder_cache is not None
+
+-        for segment in decode_segments:
+-            if segment.num_query_tokens > 1:
+-                raise NotImplementedError(
+-                    "Speculative decode is not supported on the multimodal "
+-                    "paged path yet: M-RoPE positions for a multi-token "
+-                    "verification window have never been supplied or "
+-                    "validated on this path, and every segment in the batch "
+-                    "routes through it, including text-only spec decode "
+-                    "sharing the batch with an mm prefill. Tracked as a "
+-                    "follow-up to RFC #319."
+-                )
++        drafter = getattr(self, "_inkling_dspark", None)
++        # Inkling uses relative positions from grouped cache metadata.
++        if drafter is None and any(s.num_query_tokens > 1 for s in decode_segments):
++            raise NotImplementedError(
++                "Speculative decode is not supported on the multimodal "
++                "paged path yet: M-RoPE positions for a multi-token "
++                "verification window have never been supplied or "
++                "validated on this path, and every segment in the batch "
++                "routes through it, including text-only spec decode "
++                "sharing the batch with an mm prefill. Tracked as a "
++                "follow-up to RFC #319."
++            )
+
+         # Full-prompt M-RoPE positions per mm prefill request.
+         mm_request_meta: dict[
+@@ -2719,6 +2745,18 @@ class MetalModelRunner:
+             req_id: int(meta[1]) for req_id, meta in mm_request_meta.items()
+         }
+
++        if drafter is not None:
++            return (
++                drafter.capture_forward(
++                    self._forward_model,
++                    input_ids,
++                    cache=offset_caches,
++                    logits_indices=logits_indices,
++                    inputs_embeds=inputs_embeds,
++                ),
++                mm_prefill_deltas,
++            )
++
+         call_lm = (
+             cast(Any, adapter).call_lm_hidden_states
+             if hidden_states_only
