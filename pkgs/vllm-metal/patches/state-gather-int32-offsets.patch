@@ -1,0 +1,153 @@
+diff --git a/vllm_metal/attention/caches/state_cache.py b/vllm_metal/attention/caches/state_cache.py
+index 396e139b3..1721ec5dd 100644
+--- a/vllm_metal/attention/caches/state_cache.py
++++ b/vllm_metal/attention/caches/state_cache.py
+@@ -104,6 +104,14 @@ def layers_for_group_ordinal(self, ordinal: int) -> list[int]:
+         """Return the cache indices of layers in one mamba cache group."""
+         return [idx for idx, o in enumerate(self._layer_group_ordinals) if o == ordinal]
+
++    def gather_conv_rows(self, layer_idx: int, ids: mx.array) -> mx.array:
++        """Read selected rows from a layer's conv pool."""
++        return self.conv_states.gather_rows(layer_idx, ids)
++
++    def gather_recurrent_rows(self, layer_idx: int, ids: mx.array) -> mx.array:
++        """Read selected rows from a layer's recurrent pool."""
++        return self.recurrent_states.gather_rows(layer_idx, ids)
++
+     def copy_slots(
+         self, src_ids: list[int], dst_ids: list[int], layer_indices: list[int]
+     ) -> None:
+@@ -124,10 +132,10 @@ def copy_slots(
+             # Gather first (its output is O(rows)), then write the rows back.
+             # Reading the sources into their own array keeps the copy atomic
+             # when one pair's destination is another pair's source.
+-            self.write_conv_rows(layer_idx, self.conv_states[layer_idx][src], dst)
++            self.write_conv_rows(layer_idx, self.gather_conv_rows(layer_idx, src), dst)
+             if self.recurrent_states:
+                 self.write_recurrent_rows(
+-                    layer_idx, self.recurrent_states[layer_idx][src], dst
++                    layer_idx, self.gather_recurrent_rows(layer_idx, src), dst
+                 )
+
+     def zero_slots(self, slot_ids: list[int], layer_indices: list[int]) -> None:
+@@ -388,7 +396,7 @@ def __init__(
+         self._state_cache = state_cache
+         self._cache_idx = cache_idx
+         self._slot_ids = slot_ids
+-        packed_conv = state_cache.conv_states[cache_idx][slot_ids]
++        packed_conv = state_cache.gather_conv_rows(cache_idx, slot_ids)
+         if conv_widths is None:
+             self._conv_states = [packed_conv]
+         else:
+@@ -406,7 +414,7 @@ def __init__(
+                 offset += width
+                 split_points.append(offset)
+             self._conv_states = list(mx.split(packed_conv, split_points, axis=-1))
+-        self._recurrent_state = state_cache.recurrent_states[cache_idx][slot_ids]
++        self._recurrent_state = state_cache.gather_recurrent_rows(cache_idx, slot_ids)
+
+     def __getitem__(self, idx: int) -> mx.array:
+         if 0 <= idx < len(self._conv_states):
+diff --git a/vllm_metal/attention/caches/storage.py b/vllm_metal/attention/caches/storage.py
+index 3e91fab34..1aa60e364 100644
+--- a/vllm_metal/attention/caches/storage.py
++++ b/vllm_metal/attention/caches/storage.py
+@@ -24,6 +24,29 @@
+     torch_to_mlx,
+ )
+
++_INT32_MAX = 2**31 - 1
++
++
++def gather_cache_rows(cache: mx.array, ids: mx.array, block_stride: int) -> mx.array:
++    """Read rows from ``(blocks, rows_per_block, ...)``; stride is in elements."""
++    # MLX selects offset width from logical size, which misses wide pool strides
++    # (#1081). Slice before flattening so each gather's offsets fit in 32 bits.
++    blocks_per_take = max(_INT32_MAX // block_stride, 1)
++    row_shape = cache.shape[2:]
++    if cache.shape[0] <= blocks_per_take:
++        return cache.reshape(-1, *row_shape)[ids]
++
++    rows = None
++    for first in range(0, cache.shape[0], blocks_per_take):
++        part = cache[first : first + blocks_per_take].reshape(-1, *row_shape)
++        local = ids - first * cache.shape[1]
++        inside = (local >= 0) & (local < part.shape[0])
++        taken = mx.take(part, mx.where(inside, local, 0), axis=0)
++        mask = inside.reshape(-1, *([1] * len(row_shape)))
++        rows = taken if rows is None else mx.where(mask, taken, rows)
++    assert rows is not None
++    return rows
++
+
+ def allocate_kv_cache_lazily(
+     config: KVCacheConfig,
+@@ -111,6 +134,11 @@ def __setitem__(self, index: int, value: mx.array) -> None:
+         region = self.descriptors[index][0]
+         self.storage.buffers[region] = mx.depends(self.storage.buffers[region], [value])
+
++    def gather_rows(self, index: int, ids: mx.array) -> mx.array:
++        """Read selected rows from a layer's shared-pool view."""
++        _, _, strides, _, _ = self.descriptors[index]
++        return gather_cache_rows(self[index][:, None], ids, strides[0])
++
+
+ class KVCacheStorage:
+     """Consume vLLM's resolved cache layout and scheduler-owned block IDs."""
+diff --git a/vllm_metal/attention/impls/bidi_prefill.py b/vllm_metal/attention/impls/bidi_prefill.py
+index 002feab9e..ea9c6cdd1 100644
+--- a/vllm_metal/attention/impls/bidi_prefill.py
++++ b/vllm_metal/attention/impls/bidi_prefill.py
+@@ -25,9 +25,9 @@
+ import numpy as np
+ from vllm.logger import init_logger
+
+-logger = init_logger(__name__)
++from vllm_metal.attention.caches.storage import gather_cache_rows
+
+-_INT32_MAX = 2**31 - 1
++logger = init_logger(__name__)
+
+
+ def intersecting_ranges(
+@@ -87,22 +87,7 @@ def gather_kv(
+     ``(len(slots), kv_heads, head_dim)``: the cache's zero-padded tail beyond
+     the layer's real ``head_dim`` is sliced off.
+     """
+-    # MLX 0.32.1 gathers with 32-bit source offsets whenever the source holds
+-    # at most INT32_MAX elements, even if its strides reach further, as a view
+-    # of a pooled cache region does.  Past that offset the rows come back as
+-    # garbage, so gather from block ranges whose offsets fit in 32 bits.
+-    num_blocks, block_size = cache.shape[:2]
+-    blocks_per_take = max(_INT32_MAX // block_stride, 1)
+-    rows = None
+-    for first in range(0, num_blocks, blocks_per_take):
+-        part = cache[first : first + blocks_per_take]
+-        flat = part.reshape(-1, part.shape[-2], part.shape[-1])
+-        local = slots - first * block_size
+-        inside = (local >= 0) & (local < flat.shape[0])
+-        taken = mx.take(flat, mx.where(inside, local, 0), axis=0)
+-        rows = taken if rows is None else mx.where(inside[:, None, None], taken, rows)
+-    assert rows is not None
+-    return rows[:, :, :head_dim]
++    return gather_cache_rows(cache, slots, block_stride)[:, :, :head_dim]
+
+
+ def apply_bidirectional_segments(
+diff --git a/vllm_metal/attention/impls/shortconv.py b/vllm_metal/attention/impls/shortconv.py
+index ea082d4cc..42d26ad80 100644
+--- a/vllm_metal/attention/impls/shortconv.py
++++ b/vllm_metal/attention/impls/shortconv.py
+@@ -93,7 +93,11 @@ def __call__(
+         if boundaries == list(range(len(slots) + 1)):
+             # One token per request: a single batched convolution.
+             conv_input = mx.concatenate(
+-                [pool[ids], bx.reshape(len(slots), 1, -1)], axis=1
++                [
++                    state_cache.gather_conv_rows(cache_idx, ids),
++                    bx.reshape(len(slots), 1, -1),
++                ],
++                axis=1,
+             )
+             updates = conv_input[:, -n_keep:, :]
+             conv_out = inner.conv(conv_input).reshape(1, len(slots), -1)

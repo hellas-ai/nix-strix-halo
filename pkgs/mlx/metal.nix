@@ -102,13 +102,12 @@ mlx.overrideAttrs (old: {
       for root in \
         /private/var/run/com.apple.security.cryptexd/mnt \
         /var/run/com.apple.security.cryptexd/mnt; do
-        if [ -d "$root" ]; then
-          path="$(find "$root" -path "*/Metal.xctoolchain/usr/bin/$tool" 2>/dev/null | head -n 1 || true)"
-          if [ -n "$path" ] && [ -x "$path" ]; then
+        for path in "$root"/com.apple.MobileAsset.MetalToolchain-*/Metal.xctoolchain/usr/bin/"$tool"; do
+          if [ -x "$path" ]; then
             printf '%s\n' "$path"
             return 0
           fi
-        fi
+        done
       done
 
       path="$(/usr/bin/xcrun -sdk macosx -find "$tool" 2>/dev/null || true)"

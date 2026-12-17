@@ -1,0 +1,26 @@
+[project]
+name = "vllm-metal-inkling-environment"
+version = "0.34.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "ray",
+  "vllm @ https://github.com/vllm-project/vllm/releases/download/v0.34.0/vllm-0.34.0%2Bcpu-cp38-abi3-macosx_11_0_arm64.whl",
+  # vllm-metal #1390, #1391 and #1392 form one cumulative branch. Build its
+  # native launchers and Metal shaders against our source-built MLX.
+  "vllm-metal[build] @ git+https://github.com/vllm-project/vllm-metal@47ba5759112cb2a68dbb35a5240aa70f1a396563",
+]
+
+[dependency-groups]
+test = ["pytest>=9.0.2", "pytest-asyncio>=0.21.0"]
+
+[tool.uv]
+package = false
+environments = [
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+required-environments = [
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[tool.uv.extra-build-dependencies]
+mlx-lm = ["setuptools"]

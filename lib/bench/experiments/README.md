@@ -10,5 +10,4 @@ norms on four ranks. Nevertheless, the changed execution/allocation path alters
 full-model probabilities, including when the paired probe selects native output.
 The candidate remains unqualified and is not enabled in the package.
 
-See [the investigation results](../results/glm53-rmsnorm-investigation-2026-09-29.json)
-and [performance audit](../../../docs/glm53-performance-audit.md).
+See the [performance audit](../../docs/glm53-performance-audit.md).

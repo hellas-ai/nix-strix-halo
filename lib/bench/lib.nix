@@ -45,8 +45,8 @@ let
 
   # Every benchmark is gated on a `benchmark` system feature in addition to
   # whatever per-suite features it asks for (GPU/NPU/dataset paths). Hydra
-  # builders that don't advertise `benchmark` (general CI boxes like ax102,
-  # trex) don't end up running model-dependent jobs that would fail on a
+  # builders that don't advertise `benchmark` (general-purpose CI
+  # machines) don't end up running model-dependent jobs that would fail on a
   # missing /models tree. Suites that already include `benchmark` (Metal,
   # CUDA device smoke tests) stay idempotent via the `lib.unique` in mergeRequirements.
   normalizeRequirements =
@@ -186,7 +186,10 @@ let
     done
     if [ "$_hip_idx" -ge 0 ]; then
       echo "hipArchGuard: restricting to HIP device $_hip_idx (gfx_target_version=$_want)"
+      # HIP filters at the HIP runtime layer, ROCR at the thunk/KFD layer;
+      # which one a given runtime generation honors varies, so set both.
       export HIP_VISIBLE_DEVICES=$_hip_idx
+      export ROCR_VISIBLE_DEVICES=$_hip_idx
     fi
     unset _want _hip_idx _gpu_idx _props _ver
   '';

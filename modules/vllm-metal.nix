@@ -24,7 +24,19 @@ let
     "--gpu-memory-utilization"
     (toString cfg.gpuMemoryUtilization)
   ]
+  ++ lib.optionals (cfg.maxNumBatchedTokens != null) [
+    "--max-num-batched-tokens"
+    (toString cfg.maxNumBatchedTokens)
+  ]
+  ++ lib.optionals (cfg.kvCacheMemoryBytes != null) [
+    "--kv-cache-memory-bytes"
+    (toString cfg.kvCacheMemoryBytes)
+  ]
   ++ [ (if cfg.enablePrefixCaching then "--enable-prefix-caching" else "--no-enable-prefix-caching") ]
+  ++ lib.optional cfg.enablePromptTokensDetails "--enable-prompt-tokens-details"
+  ++ lib.optional (cfg.asyncScheduling != null) (
+    if cfg.asyncScheduling then "--async-scheduling" else "--no-async-scheduling"
+  )
   ++ lib.optionals (cfg.reasoningParser != null) [
     "--reasoning-parser"
     cfg.reasoningParser
@@ -109,6 +121,36 @@ in
       type = lib.types.numbers.between 0.0 1.0;
       default = 0.55;
       description = "Fraction of unified memory made available to vLLM-Metal.";
+    };
+
+    maxNumBatchedTokens = lib.mkOption {
+      type = lib.types.nullOr lib.types.ints.positive;
+      default = null;
+      example = 128;
+      description = "Token budget per scheduler step (chunked-prefill size), or null for vLLM's default.";
+    };
+
+    kvCacheMemoryBytes = lib.mkOption {
+      type = lib.types.nullOr lib.types.ints.positive;
+      default = null;
+      example = 2147483648;
+      description = ''
+        Fixed KV-cache size in bytes, or null to size it from
+        gpuMemoryUtilization. When set, vLLM-Metal ignores
+        gpuMemoryUtilization for the KV cache.
+      '';
+    };
+
+    enablePromptTokensDetails = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Report cached prompt tokens in OpenAI usage.prompt_tokens_details.";
+    };
+
+    asyncScheduling = lib.mkOption {
+      type = lib.types.nullOr lib.types.bool;
+      default = null;
+      description = "Force asynchronous scheduling on or off, or null for vLLM's default.";
     };
 
     enablePrefixCaching = lib.mkOption {

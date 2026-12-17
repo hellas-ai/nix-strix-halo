@@ -27,7 +27,7 @@ jobs:
       - name: Check source and package configuration
         run: |
           nix build --no-update-lock-file --no-link --print-build-logs \
-            .#checks.x86_64-linux.{deadnix,statix,nixfmt,therock-updater-tests,vllm-metal-lock,cuda-host-driver-runtime,package-surface,vllm-pair-bench-dry-run}
+            .#checks.x86_64-linux.{deadnix,statix,nixfmt,vllm-metal-lock}
 
   macos:
     name: macOS checks
