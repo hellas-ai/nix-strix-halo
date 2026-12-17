@@ -97,14 +97,88 @@ let
     lib.mapAttrsToList mkTherockRocmSdkAttrs therockRocmSources.linux
   );
 
+  mkWheels =
+    wheelSources: rocmSdk:
+    let
+      tritonVersion = wheelSources.packages.triton.packageVersion;
+      needsGfx10 = wheelSources.packages ? amd-torch-device-gfx1030;
+    in
+    prev.callPackage ./python-wheels {
+      inherit
+        therockPython
+        therockPythonPackages
+        wheelSources
+        rocmSdk
+        ;
+      # Triton dropped gfx10 in 3.9. Build the patched compiler only for
+      # packages targeting gfx1030, using the pinned wheel's upstream commit.
+      tritonLib =
+        if needsGfx10 && lib.hasPrefix "3.9.0+git0a6e13e6." tritonVersion then
+          prev.callPackage ./triton-rdna2 {
+            python = therockPython;
+            inherit tritonVersion;
+          }
+        else
+          null;
+    };
+
+  # A binary-only composition. Both GPUs share host libraries, while device
+  # payloads are disjoint. Reject inconsistent pins before creating a build.
+  combined =
+    let
+      suffix = "gfx1151-gfx1030";
+      primary = therockRocmSources.linux.gfx1151;
+      extra = therockRocmSources.linux.gfx1030;
+      primaryWheels = pythonWheelSourcesByTarget.gfx1151;
+      extraWheels = pythonWheelSourcesByTarget.gfx1030;
+      common = builtins.intersectAttrs primaryWheels.packages extraWheels.packages;
+      sdk =
+        assert lib.assertMsg (
+          primary.version == extra.version
+        ) "TheRock combined device payloads require one ROCm release";
+        prev.callPackage ./rocm-sdk {
+          target = suffix;
+          inherit (primary) version url hash;
+          extraDeviceSrcs = [ (prev.fetchurl { inherit (extra) url hash; }) ];
+        };
+      wheels =
+        assert lib.assertMsg (
+          primaryWheels.rocmVersion == sdk.version && extraWheels.rocmVersion == sdk.version
+        ) "TheRock combined SDK and wheels require one ROCm release";
+        assert lib.assertMsg (
+          primaryWheels.pythonTag == extraWheels.pythonTag
+          && primaryWheels.pythonTag == therockPythonConfig.pythonTag
+        ) "TheRock combined wheels require one Python ABI";
+        assert lib.assertMsg (
+          common == builtins.intersectAttrs extraWheels.packages primaryWheels.packages
+        ) "TheRock combined targets disagree on shared wheel pins";
+        mkWheels (
+          primaryWheels
+          // {
+            target = suffix;
+            gpuTargets = [
+              "gfx1151"
+              "gfx1030"
+            ];
+            packages = extraWheels.packages // primaryWheels.packages;
+          }
+        ) sdk;
+    in
+    {
+      "therock-rocm-${suffix}" = sdk;
+      "therock-python-wheels-${suffix}" = wheels;
+      "torch-rocm-${suffix}" = wheels;
+      "therock-rocprofv3-${suffix}" = prev.callPackage ./rocprofv3 {
+        rocmSdk = sdk;
+      };
+    };
+
   mkTherockPythonStack =
     rocmTarget:
     let
       suffix = rocmTarget.packageSuffix;
       wheelSources = pythonWheelSourcesFor rocmTarget;
-      wheels = prev.callPackage ./python-wheels {
-        inherit therockPython therockPythonPackages wheelSources;
-      };
+      wheels = mkWheels wheelSources null;
     in
     assert lib.assertMsg (wheelSources.pythonTag == therockPythonConfig.pythonTag)
       "TheRock wheel pin for ${suffix} uses ${wheelSources.pythonTag}, but Python config expects ${therockPythonConfig.pythonTag}";
@@ -289,3 +363,9 @@ in
 // therockRocmSdkPerArch
 // therockPythonPerArch
 // therockFromSourcePerArch
+// lib.optionalAttrs (
+  therockRocmSources.linux ? gfx1151
+  && therockRocmSources.linux ? gfx1030
+  && pythonWheelSourcesByTarget ? gfx1151
+  && pythonWheelSourcesByTarget ? gfx1030
+) combined

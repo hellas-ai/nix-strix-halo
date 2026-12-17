@@ -200,6 +200,17 @@ required feature: `ds4-rocm` requires rocWMMA and is not exposed for `gfx1030`.
 `llama-cpp-rocm` is available for every target listed in
 `pkgs/therock/targets.nix`.
 
+For a process using both Strix Halo and Radeon Pro V620, select the combined
+ROCm 10.2 binary packages. They share a single SDK and include device payloads
+for both GPUs. The Python package contains PyTorch 2.15 and an RDNA2-compatible
+Triton compiler. The profiler uses the same SDK in launch mode.
+
+```sh
+nix build .#therock-rocm-gfx1151-gfx1030
+nix build .#therock-python-wheels-gfx1151-gfx1030
+nix run .#therock-rocprofv3-gfx1151-gfx1030 -- --help
+```
+
 For non-default providers compose your own overlays with `lib.mkRocmOverlay`,
 `lib.mkPythonOverlay`, and `lib.mkPkgsOverlay`. Add a new target by
 appending to `pkgs/therock/targets.nix`; add a new provider by

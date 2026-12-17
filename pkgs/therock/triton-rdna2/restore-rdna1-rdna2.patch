@@ -1,0 +1,116 @@
+Revert of triton-lang/triton 4c398335e064 "[AMD] Remove RDNA1 and RDNA2 target support (#12042)"
+(source hunks only; tests dropped), rebased onto release/3.9.x 0a6e13e6.
+
+diff --git a/third_party/amd/include/Dialect/TritonAMDGPU/IR/TargetFeatures.h b/third_party/amd/include/Dialect/TritonAMDGPU/IR/TargetFeatures.h
+index 41f93b9..a17e2ae 100644
+--- a/third_party/amd/include/Dialect/TritonAMDGPU/IR/TargetFeatures.h
++++ b/third_party/amd/include/Dialect/TritonAMDGPU/IR/TargetFeatures.h
+@@ -19,6 +19,8 @@ enum class ISAFamily {
+   CDNA2,
+   CDNA3,
+   CDNA4,
++  RDNA1,
++  RDNA2,
+   RDNA3,
+   RDNA4m,
+   RDNA4,
+diff --git a/third_party/amd/language/hip/utils.py b/third_party/amd/language/hip/utils.py
+index 47bc19c..37168b3 100644
+--- a/third_party/amd/language/hip/utils.py
++++ b/third_party/amd/language/hip/utils.py
+@@ -35,7 +35,7 @@ def smid(_semantic=None):
+     (register 4) as a packed value.  On multi-XCC parts (gfx942/gfx950) the
+     XCC_ID is NOT included; values are unique only within a single XCC.
+ 
+-    RDNA (gfx11xx/gfx12xx): reads WGP_ID from HW_REG_HW_ID1
++    RDNA (gfx10xx/gfx11xx/gfx12xx): reads WGP_ID from HW_REG_HW_ID1
+     (register 23).  Values are unique only within a shader array.
+     """
+     target_arch = _semantic.builder.options.arch
+@@ -45,7 +45,7 @@ def smid(_semantic=None):
+         #   [12]    SH_ID  (1 bit)
+         #   [15:13] SE_ID  (2-3 bits depending on chip)
+         asm_str = "s_getreg_b32 $0, hwreg(4, 8, 8)"
+-    elif 'gfx11' in target_arch or 'gfx12' in target_arch:
++    elif 'gfx10' in target_arch or 'gfx11' in target_arch or 'gfx12' in target_arch:
+         # HW_REG_HW_ID1 (reg 23), bits [13:10]: WGP_ID (4 bits)
+         asm_str = "s_getreg_b32 $0, hwreg(23, 10, 4)"
+     else:
+diff --git a/third_party/amd/lib/Dialect/TritonAMDGPU/IR/TargetFeatures.cpp b/third_party/amd/lib/Dialect/TritonAMDGPU/IR/TargetFeatures.cpp
+index 47144d6..45e01f5 100644
+--- a/third_party/amd/lib/Dialect/TritonAMDGPU/IR/TargetFeatures.cpp
++++ b/third_party/amd/lib/Dialect/TritonAMDGPU/IR/TargetFeatures.cpp
+@@ -107,6 +107,10 @@ ISAFamily computeISAFamily(StringRef arch) {
+     return ISAFamily::RDNA4m;
+   if (major == 11)
+     return ISAFamily::RDNA3;
++  if (major == 10 && minor == 3)
++    return ISAFamily::RDNA2;
++  if (major == 10 && minor == 1)
++    return ISAFamily::RDNA1;
+ 
+   return ISAFamily::Unknown;
+ }
+@@ -293,13 +297,15 @@ bool TargetFeatures::supportsBufferAtomicFadd(Type elementType) const {
+ bool TargetFeatures::supportsBufferAtomicFMinMax(Type elementType) const {
+   auto isaFamily = getISAFamily();
+   if (elementType.isF32()) {
+-    return llvm::is_contained({ISAFamily::RDNA3, ISAFamily::RDNA4m,
++    return llvm::is_contained({ISAFamily::RDNA1, ISAFamily::RDNA2,
++                               ISAFamily::RDNA3, ISAFamily::RDNA4m,
+                                ISAFamily::RDNA4, ISAFamily::GFX1250},
+                               isaFamily);
+   }
+   if (elementType.isF64()) {
+     return llvm::is_contained({ISAFamily::CDNA2, ISAFamily::CDNA3,
+-                               ISAFamily::CDNA4, ISAFamily::GFX1250},
++                               ISAFamily::CDNA4, ISAFamily::RDNA1,
++                               ISAFamily::RDNA2, ISAFamily::GFX1250},
+                               isaFamily);
+   }
+   return false;
+@@ -400,6 +406,8 @@ bool isCDNA(ISAFamily isaFamily) {
+ 
+ bool isRDNA(ISAFamily isaFamily) {
+   switch (isaFamily) {
++  case ISAFamily::RDNA1:
++  case ISAFamily::RDNA2:
+   case ISAFamily::RDNA3:
+   case ISAFamily::RDNA4m:
+   case ISAFamily::RDNA4:
+diff --git a/third_party/amd/lib/TritonAMDGPUToLLVM/BufferOpsEmitter.cpp b/third_party/amd/lib/TritonAMDGPUToLLVM/BufferOpsEmitter.cpp
+index f660254..d9d40f2 100644
+--- a/third_party/amd/lib/TritonAMDGPUToLLVM/BufferOpsEmitter.cpp
++++ b/third_party/amd/lib/TritonAMDGPUToLLVM/BufferOpsEmitter.cpp
+@@ -67,8 +67,8 @@ Value BufferEmitter::createResourceDescriptor(Value basePtr) {
+   // The RDNA-style flags below have bits [3:0]=0, so they are effectively
+   // ignored on GFX12+ but we include GFX1250 in the check for consistency.
+   uint32_t flags = (7 << 12) | (4 << 15);
+-  if (llvm::is_contained({ISAFamily::RDNA3, ISAFamily::RDNA4m, ISAFamily::RDNA4,
+-                          ISAFamily::GFX1250},
++  if (llvm::is_contained({ISAFamily::RDNA2, ISAFamily::RDNA3, ISAFamily::RDNA4m,
++                          ISAFamily::RDNA4, ISAFamily::GFX1250},
+                          targetInfo.getISAFamily())) {
+     flags |= (1 << 24);
+     uint32_t oob = 3;
+diff --git a/third_party/amd/lib/TritonAMDGPUToLLVM/TargetInfo.cpp b/third_party/amd/lib/TritonAMDGPUToLLVM/TargetInfo.cpp
+index f938f9f..213c38a 100644
+--- a/third_party/amd/lib/TritonAMDGPUToLLVM/TargetInfo.cpp
++++ b/third_party/amd/lib/TritonAMDGPUToLLVM/TargetInfo.cpp
+@@ -481,7 +481,7 @@ bool TargetInfo::warpReduce(RewriterBase &rewriter, Location loc,
+   if (reduceLaneIdMask != (getWarpSize() - 1))
+     return false;
+   // DPP warp reduce requires gfx90a+ (CDNA2+) or gfx11+ (RDNA3+).
+-  // Pre-CDNA2 GFX9 (gfx906/gfx908) is excluded.
++  // Pre-CDNA2 GFX9 (gfx906/gfx908) and GFX10 (RDNA1/2) are excluded.
+   auto v = getIsaVersion();
+   if (!((v.Major == 9 && (v.Minor > 0 || v.Stepping >= 0xa)) || v.Major >= 11))
+     return false;
+@@ -883,6 +883,7 @@ std::pair<mlir::triton::gpu::LocalMemOpTile, mlir::triton::gpu::LocalMemOpTile>
+ TargetInfo::getSharedLdStTiles(int32_t vecBitwidth) const {
+   switch (getISAFamily()) {
+   case ISAFamily::CDNA3:
++  case ISAFamily::RDNA2:
+   case ISAFamily::RDNA3:
+   case ISAFamily::RDNA4m:
+     if (vecBitwidth == 128)
