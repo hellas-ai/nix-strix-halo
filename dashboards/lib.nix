@@ -329,10 +329,10 @@ rec {
                     // {
                       id = lacc.id + i;
                       gridPos = {
-                        h = h;
+                        inherit h;
                         w = lib.elemAt widths i;
                         x = lib.elemAt offsets i;
-                        y = lacc.y;
+                        inherit (lacc) y;
                       };
                     }
                   ) line.panels;
@@ -350,8 +350,7 @@ rec {
           } lines;
         in
         {
-          y = res.y;
-          id = res.id;
+          inherit (res) y id;
           panels = acc.panels ++ [ rowPanel ] ++ res.panels;
         }
       )

@@ -110,15 +110,16 @@ in
   packagePostPatch = h3PostPatch;
   packageDoCheck = false;
   packageDoInstallCheck = false;
-}).overrideAttrs (old: {
-  passthru = (old.passthru or { }) // {
-    inherit revision;
-    modelFamily = "MiniMax-H3";
-  };
+}).overrideAttrs
+  (old: {
+    passthru = (old.passthru or { }) // {
+      inherit revision;
+      modelFamily = "MiniMax-H3";
+    };
 
-  meta = (old.meta or { }) // {
-    description = "SGLang MiniMax-H3 server packaged against the target-specific TheRock ROCm stack";
-    homepage = "https://docs.sglang.io/cookbook/diffusion/MiniMax/MiniMax-H3";
-    license = lib.licenses.asl20;
-  };
-})
+    meta = (old.meta or { }) // {
+      description = "SGLang MiniMax-H3 server packaged against the target-specific TheRock ROCm stack";
+      homepage = "https://docs.sglang.io/cookbook/diffusion/MiniMax/MiniMax-H3";
+      license = lib.licenses.asl20;
+    };
+  })

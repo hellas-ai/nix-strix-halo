@@ -237,8 +237,7 @@ in
       }
       {
         assertion =
-          !cfg.curveOptimizer.enable
-          || (cfg.curveOptimizer.offset >= -50 && cfg.curveOptimizer.offset <= 30);
+          !cfg.curveOptimizer.enable || (cfg.curveOptimizer.offset >= -50 && cfg.curveOptimizer.offset <= 30);
         message = "services.ryzenadj.curveOptimizer.offset must be between -50 and 30";
       }
       {

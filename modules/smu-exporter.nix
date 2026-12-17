@@ -184,49 +184,51 @@ in
       extraFlags = [ "--collector.textfile.directory=${cfg.textfileDirectory}" ];
     };
 
-    systemd.tmpfiles.rules = [
-      "d ${cfg.textfileDirectory} 0750 node-exporter node-exporter - -"
-    ];
+    systemd = {
+      tmpfiles.rules = [
+        "d ${cfg.textfileDirectory} 0750 node-exporter node-exporter - -"
+      ];
 
-    systemd.services.amdgpu-smu-exporter = {
-      description = "Export Strix Halo SMU metrics for Prometheus";
-      wantedBy = [ "multi-user.target" ];
-      before = [ "prometheus-node-exporter.service" ];
-      serviceConfig = {
-        Type = "simple";
-        User = "node-exporter";
-        Group = "node-exporter";
-        ExecStart = ''
-          ${getExe cfg.package} \
-            --output ${cfg.textfileDirectory}/amdgpu-smu.prom \
-            --interval-ms ${toString cfg.intervalMs}
-        '';
-        Restart = "on-failure";
-        RestartSec = "1s";
-        ReadWritePaths = [ cfg.textfileDirectory ];
-        NoNewPrivileges = true;
-        ProtectSystem = "strict";
-        ProtectHome = true;
-        PrivateTmp = true;
+      services.amdgpu-smu-exporter = {
+        description = "Export Strix Halo SMU metrics for Prometheus";
+        wantedBy = [ "multi-user.target" ];
+        before = [ "prometheus-node-exporter.service" ];
+        serviceConfig = {
+          Type = "simple";
+          User = "node-exporter";
+          Group = "node-exporter";
+          ExecStart = ''
+            ${getExe cfg.package} \
+              --output ${cfg.textfileDirectory}/amdgpu-smu.prom \
+              --interval-ms ${toString cfg.intervalMs}
+          '';
+          Restart = "on-failure";
+          RestartSec = "1s";
+          ReadWritePaths = [ cfg.textfileDirectory ];
+          NoNewPrivileges = true;
+          ProtectSystem = "strict";
+          ProtectHome = true;
+          PrivateTmp = true;
+        };
       };
-    };
 
-    systemd.services.amdgpu-sysfs-exporter = {
-      description = "Export per-GPU AMD sysfs metrics for Prometheus";
-      wantedBy = [ "multi-user.target" ];
-      before = [ "prometheus-node-exporter.service" ];
-      serviceConfig = {
-        Type = "simple";
-        User = "node-exporter";
-        Group = "node-exporter";
-        ExecStart = getExe sysfsExporter;
-        Restart = "on-failure";
-        RestartSec = "1s";
-        ReadWritePaths = [ cfg.textfileDirectory ];
-        NoNewPrivileges = true;
-        ProtectSystem = "strict";
-        ProtectHome = true;
-        PrivateTmp = true;
+      services.amdgpu-sysfs-exporter = {
+        description = "Export per-GPU AMD sysfs metrics for Prometheus";
+        wantedBy = [ "multi-user.target" ];
+        before = [ "prometheus-node-exporter.service" ];
+        serviceConfig = {
+          Type = "simple";
+          User = "node-exporter";
+          Group = "node-exporter";
+          ExecStart = getExe sysfsExporter;
+          Restart = "on-failure";
+          RestartSec = "1s";
+          ReadWritePaths = [ cfg.textfileDirectory ];
+          NoNewPrivileges = true;
+          ProtectSystem = "strict";
+          ProtectHome = true;
+          PrivateTmp = true;
+        };
       };
     };
   };

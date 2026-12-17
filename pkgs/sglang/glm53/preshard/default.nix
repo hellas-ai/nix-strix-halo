@@ -28,8 +28,12 @@ in
 symlinkJoin {
   name = "glm53-preshard";
   paths = [
-    (entry "glm53-preshard" "preshard.py" "Write per-rank GLM-5.3 TP checkpoints for --load-format sharded_state")
-    (entry "glm53-preshard-verify" "verify.py" "Compare one rank's pre-sharded files with the stock loader, byte for byte")
+    (entry "glm53-preshard" "preshard.py"
+      "Write per-rank GLM-5.3 TP checkpoints for --load-format sharded_state"
+    )
+    (entry "glm53-preshard-verify" "verify.py"
+      "Compare one rank's pre-sharded files with the stock loader, byte for byte"
+    )
   ];
   meta.mainProgram = "glm53-preshard";
 }

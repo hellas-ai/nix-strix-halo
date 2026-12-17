@@ -77,7 +77,7 @@ let
         self.checks.x86_64-linux // { vllm-metal-module = self.checks.aarch64-darwin.vllm-metal-module; }
       );
 
-      buildJobs = lib.optionalAttrs isGateSystem ({
+      buildJobs = lib.optionalAttrs isGateSystem {
         inherit (x86Packages)
           default
           glm53-serve
@@ -110,7 +110,7 @@ let
         gfx1030-sglang-rocm = gfx1030Packages.sglang-rocm;
         gfx1030-therock-python-wheels = gfx1030Packages.therock-python-wheels;
         gfx1030-therock-rocm = gfx1030Packages.therock-rocm;
-      });
+      };
 
       smokeJobs = lib.optionalAttrs isGateSystem {
         mlx-metal = darwinBenchmarks.bench-mlx-metal-gemm-smoke;

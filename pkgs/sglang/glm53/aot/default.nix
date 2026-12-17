@@ -1,4 +1,8 @@
-{ runCommand, python3, sglang-glm53-rocm }:
+{
+  runCommand,
+  python3,
+  sglang-glm53-rocm,
+}:
 runCommand "glm53-wmma-gfx1151-aot-seed" { nativeBuildInputs = [ python3 ]; } ''
   export XDG_CACHE_HOME="$TMPDIR/cache"
   mkdir -p "$XDG_CACHE_HOME"

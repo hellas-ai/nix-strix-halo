@@ -1,4 +1,8 @@
-{ python3, runCommand, writeShellApplication }:
+{
+  python3,
+  runCommand,
+  writeShellApplication,
+}:
 let
   checked = runCommand "glm53-aot-stage-check" { nativeBuildInputs = [ python3 ]; } ''
     mkdir -p aot cache

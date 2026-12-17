@@ -17,7 +17,10 @@ let
 in
 sglang-glm53-rocm.overrideAttrs (old: {
   pname = "${old.pname}-${observerName}";
-  nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ patch gnugrep ];
+  nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
+    patch
+    gnugrep
+  ];
   postFixup = old.postFixup + ''
     observer_log="$TMPDIR/glm53-${observerName}-patch.log"
     ${patch}/bin/patch --batch --fuzz=0 -p1 -d "$out/${sitePackages}" \
