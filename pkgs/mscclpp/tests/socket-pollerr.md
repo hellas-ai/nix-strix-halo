@@ -1,0 +1,5 @@
+`0003-bootstrap-pollerr-so-error.patch` lets a POLLERR-only connect completion reach the existing SO_ERROR handling. It keeps the existing retry policy for ECONNREFUSED/ETIMEDOUT, fails on other errors, and leaves all unrelated poll branches unchanged.
+
+Run `python3 -B pkgs/mscclpp/tests/socket-pollerr-cpu.py`. The test pins the exact v0.9.0 source, applies the patch with zero fuzz/offset, and compiles the actual baseline and patched method with the real Socket declaration and host exception definitions. Constructor and poll/getsockopt/close/socket/usleep are CPU surrogates and make no network calls. Seventeen cases cover the early throw, retryable and fatal synthetic SO_ERRORs, read failure, IPv6 retry, and the unchanged writable/timeout/syscall/hangup/invalid-event branches. This is a method-level test, not a bootstrap, GPU, RDMA or package-build test.
+
+The patch changes no native ABI or collective arithmetic. 0004 fixes the remaining limitation that the retry branch recreated its socket without the constructor's nonblocking flags.

@@ -20,7 +20,8 @@
   packageNames ? null,
   # One-SDK mode: resolve _rocm_sdk_core/_rocm_sdk_libraries from this TheRock
   # SDK tree instead of keeping the wheels' second copy of the same ROCm build.
-  # Keep the profiler, its tool and the target runtime on the same SDK.
+  # rocprofv3 --attach needs the profiler, its tool and the target's runtime to
+  # come from one tree (a mismatched librocprofiler-sdk path aborts the target).
   rocmSdk ? null,
   # ../triton-rdna2: libtriton.so (+ hip utils.py) rebuilt with gfx10 restored.
   tritonLib ? null,
@@ -199,8 +200,8 @@ therockPythonPackages.buildPythonPackage (
       pythonModule = therockPython;
       sitePackages = "${finalAttrs.finalPackage}/${therockPython.sitePackages}";
       rocmtoolkit_joined = "${finalAttrs.finalPackage}/${therockPython.sitePackages}/_rocm_sdk_core";
-      gpuTargets = wheelSources.gpuTargets or [ wheelSources.target ];
-      gpuTargetString = lib.concatStringsSep ";" (wheelSources.gpuTargets or [ wheelSources.target ]);
+      gpuTargets = [ wheelSources.target ];
+      gpuTargetString = wheelSources.target;
       cudaSupport = false;
       rocmSupport = true;
       rocmRuntimeEnv.LD_LIBRARY_PATH = wheelRuntimeLibraryPath "${finalAttrs.finalPackage}/${therockPython.sitePackages}";

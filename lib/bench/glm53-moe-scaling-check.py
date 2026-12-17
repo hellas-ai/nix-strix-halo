@@ -27,7 +27,7 @@ from sglang.srt.server_args import ServerArgs
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "--model-path",
-    default="/mnt/glm53-fabric/GLM-5.3-Flash-AWQ-W4A16",
+    default="/models/GLM-5.3-Flash-AWQ-W4A16",
     help="Local model configuration; no checkpoint weights are loaded",
 )
 parser.add_argument(

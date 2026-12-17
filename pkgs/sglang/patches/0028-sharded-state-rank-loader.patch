@@ -1,0 +1,391 @@
+sharded_state: load one TP rank's pre-sharded load-time parameters, sequentially, once.
+
+<model_path>/rank<r>/<ModelClass>.safetensors holds exactly what the default
+loader leaves on rank r after load_weights (offline: glm53-preshard). It is
+pread straight into the parameters in file order; rank, parallel layout and
+every name/shape/dtype must match, else it fails. post_load_weights and
+process_weights_after_loading then run as in the default path. The old
+save-from-live-model export wrote post-processed state in another layout and
+is removed.
+
+diff -ru a/sglang/srt/entrypoints/engine.py b/sglang/srt/entrypoints/engine.py
+--- a/sglang/srt/entrypoints/engine.py	2026-11-21 09:46:51.214311053 +0100
++++ b/sglang/srt/entrypoints/engine.py	2026-11-21 09:47:24.831242852 +0100
+@@ -1658,9 +1658,6 @@
+     def save_remote_model(self, **kwargs):
+         self.collective_rpc("save_remote_model", **kwargs)
+ 
+-    def save_sharded_model(self, **kwargs):
+-        self.collective_rpc("save_sharded_model", **kwargs)
+-
+     # score() and async_score() are provided by EngineScoreMixin
+ 
+ 
+diff -ru a/sglang/srt/managers/scheduler_components/weight_updater.py b/sglang/srt/managers/scheduler_components/weight_updater.py
+--- a/sglang/srt/managers/scheduler_components/weight_updater.py	2026-11-21 09:46:51.203311082 +0100
++++ b/sglang/srt/managers/scheduler_components/weight_updater.py	2026-11-21 09:47:24.825877175 +0100
+@@ -344,13 +344,6 @@
+             )
+             self.draft_worker.model_runner.weight_exporter.save_remote_model(draft_url)
+ 
+-    def save_sharded_model(self, params):
+-        self.tp_worker.model_runner.weight_exporter.save_sharded_model(
+-            path=params["path"],
+-            pattern=params["pattern"],
+-            max_size=params["max_size"],
+-        )
+-
+ 
+ def _export_static_state(model):
+     return dict(
+diff -ru a/sglang/srt/managers/scheduler.py b/sglang/srt/managers/scheduler.py
+--- a/sglang/srt/managers/scheduler.py	2026-11-21 09:46:51.209311066 +0100
++++ b/sglang/srt/managers/scheduler.py	2026-11-21 09:47:24.829055295 +0100
+@@ -5187,9 +5187,6 @@
+     def save_remote_model(self, **kwargs):
+         self.weight_updater.save_remote_model(kwargs)
+ 
+-    def save_sharded_model(self, **kwargs):
+-        self.weight_updater.save_sharded_model(kwargs)
+-
+     def handle_rpc_request(self, recv_req: RpcReqInput):
+         # Handle RPC requests
+         logger.info(
+diff -ru a/sglang/srt/model_executor/model_runner_components/weight_exporter.py b/sglang/srt/model_executor/model_runner_components/weight_exporter.py
+--- a/sglang/srt/model_executor/model_runner_components/weight_exporter.py	2026-11-21 09:46:51.197311097 +0100
++++ b/sglang/srt/model_executor/model_runner_components/weight_exporter.py	2026-11-21 09:47:24.825560646 +0100
+@@ -126,19 +126,6 @@
+         logger.info(f"Saving model to {url}")
+         RemoteModelLoader.save_model(self.get_model(), self.get_model_path(), url)
+ 
+-    def save_sharded_model(
+-        self: WeightExporter,
+-        path: str,
+-        pattern: Optional[str] = None,
+-        max_size: Optional[int] = None,
+-    ):
+-        from sglang.srt.model_loader.loader import ShardedStateLoader
+-
+-        logger.info(
+-            f"Save sharded model to {path} with pattern {pattern} and max_size {max_size}"
+-        )
+-        ShardedStateLoader.save_model(self.get_model(), path, pattern, max_size)
+-
+     def get_weights_by_name(
+         self: WeightExporter, name: str, truncate_size: int = 100
+     ) -> Optional[torch.Tensor]:
+diff -ru a/sglang/srt/model_loader/loader.py b/sglang/srt/model_loader/loader.py
+--- a/sglang/srt/model_loader/loader.py	2026-11-21 09:46:51.189311118 +0100
++++ b/sglang/srt/model_loader/loader.py	2026-11-21 09:47:33.783189351 +0100
+@@ -16,9 +16,11 @@
+ import logging
+ import math
+ import os
++import queue
+ import re
+ import shutil
+ import socket
++import struct
+ import tempfile
+ import threading
+ import time
+@@ -1659,29 +1661,134 @@
+         return model.eval()
+ 
+ 
+-class ShardedStateLoader(BaseModelLoader):
+-    """
+-    Model loader that directly loads each worker's model state dict, which
+-    enables a fast load path for large tensor-parallel models where each worker
+-    only needs to read its own shard rather than the entire checkpoint. See
+-    `examples/runtime/engine/save_sharded_state.py` for creating a sharded checkpoint.
++_SAFETENSORS_DTYPES = {
++    torch.float8_e4m3fn: "F8_E4M3",
++    torch.float8_e5m2: "F8_E5M2",
++    torch.bfloat16: "BF16",
++    torch.float16: "F16",
++    torch.float32: "F32",
++    torch.int64: "I64",
++    torch.int32: "I32",
++    torch.int8: "I8",
++    torch.uint8: "U8",
++    torch.bool: "BOOL",
++}
++
++
++def load_rank_state(
++    model: nn.Module, path: str, expected: Dict[str, Any], chunk_bytes: int = 64 << 20
++) -> None:
++    """Read a rank state file sequentially, once, straight into the parameters.
++
++    The file's metadata must equal ``expected``. Its tensors are the model's
++    parameters with exact names, shapes and dtypes, packed back to back; every
++    other parameter must be listed in the ``unloaded`` metadata and keeps its
++    constructed value. Parameter storage is filled in place, never replaced.
+     """
++    fd = os.open(path, os.O_RDONLY)
++    try:
++        (header_len,) = struct.unpack("<Q", os.pread(fd, 8, 0))
++        header = json.loads(os.pread(fd, header_len, 8))
++        meta = header.pop("__metadata__", {})
++        wrong = {
++            k: (meta.get(k), str(v)) for k, v in expected.items() if meta.get(k) != str(v)
++        }
++        if wrong:
++            raise ValueError(f"{path} does not belong here (file, process): {wrong}")
++        params = dict(model.named_parameters())
++        unloaded = set(json.loads(meta["unloaded"]))
++        missing = params.keys() - header.keys() - unloaded
++        unknown = (header.keys() | unloaded) - params.keys()
++        if missing or unknown:
++            raise ValueError(
++                f"{path} does not match the model: missing {sorted(missing)[:8]}, "
++                f"unknown {sorted(unknown)[:8]}"
++            )
++        start = end = 8 + header_len
++        dests = []
++        for name, entry in sorted(header.items(), key=lambda kv: kv[1]["data_offsets"]):
++            param = params[name]
++            a, b = entry["data_offsets"]
++            if (
++                start + a != end
++                or entry["shape"] != list(param.shape)
++                or entry["dtype"] != _SAFETENSORS_DTYPES.get(param.dtype)
++                or b - a != param.numel() * param.element_size()
++                or not param.is_contiguous()
++            ):
++                raise ValueError(
++                    f"{path}: {name} {entry} does not match parameter "
++                    f"{tuple(param.shape)} {param.dtype} at offset {end - start}"
++                )
++            if b > a:
++                dests.append(param.data.view(-1).view(torch.uint8))
++            end = start + b
++        if os.fstat(fd).st_size != end:
++            raise ValueError(f"{path}: {os.fstat(fd).st_size} bytes, header covers {end}")
++
++        on_device = any(d.is_cuda for d in dests)
++        free, ready = queue.Queue(), queue.Queue()
++        for _ in range(2):
++            free.put(torch.empty(chunk_bytes, dtype=torch.uint8, pin_memory=on_device))
++
++        def read():
++            try:
++                os.posix_fadvise(fd, start, end - start, os.POSIX_FADV_SEQUENTIAL)
++                off = start
++                while off < end:
++                    buf, n = free.get(), min(chunk_bytes, end - off)
++                    view, got = memoryview(buf.numpy())[:n], 0
++                    while got < n:
++                        r = os.preadv(fd, [view[got:]], off + got)
++                        if r <= 0:
++                            raise EOFError(f"{path}: short read at {off + got}")
++                        got += r
++                    os.posix_fadvise(fd, off, n, os.POSIX_FADV_DONTNEED)
++                    ready.put((buf, n))
++                    off += n
++            except BaseException as e:
++                ready.put((e, 0))
++
++        reader = threading.Thread(target=read, name="rank-state-reader", daemon=True)
++        reader.start()
++        dest, filled = iter(dests), 0
++        current = next(dest, None)
++        while current is not None:
++            buf, n = ready.get()
++            if isinstance(buf, BaseException):
++                raise buf
++            pos = 0
++            while pos < n:
++                take = min(n - pos, current.numel() - filled)
++                current[filled : filled + take].copy_(buf[pos : pos + take], non_blocking=True)
++                pos, filled = pos + take, filled + take
++                while current is not None and filled == current.numel():
++                    current, filled = next(dest, None), 0
++            if on_device:
++                torch.cuda.current_stream().synchronize()
++            free.put(buf)
++        reader.join()
++    finally:
++        os.close(fd)
+ 
+-    DEFAULT_PATTERN = "model-rank-{rank}-part-{part}.safetensors"
++
++class ShardedStateLoader(BaseModelLoader):
++    """Load this rank's parameters from ``<model_path>/rank<r>/<ModelClass>.safetensors``.
++
++    The file holds exactly the parameters the default loader leaves on this
++    tensor-parallel rank after ``load_weights`` (before ``post_load_weights``
++    and ``process_weights_after_loading``), in parameter order, written offline
++    from the original checkpoint by the same weight loaders. It is read once,
++    sequentially, into the parameters: nothing is sliced. The file's rank,
++    parallel layout and every name, shape and dtype must match.
++    """
+ 
+     def __init__(self, load_config: LoadConfig):
+         super().__init__(load_config)
+-        extra_config = (
+-            {}
+-            if load_config.model_loader_extra_config is None
+-            else load_config.model_loader_extra_config.copy()
+-        )
+-        self.pattern = extra_config.pop("pattern", self.DEFAULT_PATTERN)
+-        if extra_config:
++        if load_config.model_loader_extra_config:
+             raise ValueError(
+-                f"Unexpected extra config keys for load format "
+-                f"{load_config.load_format}: "
+-                f"{load_config.model_loader_extra_config.keys()}"
++                f"Load format {load_config.load_format} takes no "
++                f"model_loader_extra_config, got {load_config.model_loader_extra_config}"
+             )
+ 
+     @staticmethod
+@@ -1729,21 +1836,8 @@
+                     result[k] = t
+         return result
+ 
+-    def _prepare_weights(self, model_name_or_path: str, revision: Optional[str]):
+-        if os.path.isdir(model_name_or_path):
+-            return model_name_or_path
+-        else:
+-            allow_patterns = ["*.safetensors"]
+-            return download_weights_from_hf(
+-                model_name_or_path,
+-                self.load_config.download_dir,
+-                allow_patterns,
+-                revision,
+-                ignore_patterns=self.load_config.ignore_patterns,
+-            )
+-
+     def download_model(self, model_config: ModelConfig) -> None:
+-        self._prepare_weights(model_config.model_path, model_config.revision)
++        pass
+ 
+     def load_model(
+         self,
+@@ -1751,99 +1845,36 @@
+         model_config: ModelConfig,
+         device_config: DeviceConfig,
+     ) -> nn.Module:
+-        from safetensors.torch import safe_open
+-
+-        local_model_path = self._prepare_weights(
+-            model_config.model_path, model_config.revision
+-        )
+-
++        target_device = torch.device(device_config.device)
+         quant_config = _get_quantization_config(model_config, self.load_config)
+-
+         with set_default_torch_dtype(model_config.dtype):
+-            with torch.device(device_config.device):
++            with target_device:
+                 model = _initialize_model(model_config, self.load_config, quant_config)
+-                for _, module in model.named_modules():
+-                    quant_method = getattr(module, "quant_method", None)
+-                    if quant_method is not None:
+-                        quant_method.process_weights_after_loading(module)
+-            rank = get_parallel().tp_rank
+-            pattern = os.path.join(
+-                local_model_path,
+-                self.pattern.format(rank=rank, part="*"),
+-            )
+-            filepaths = glob.glob(pattern)
+-            if not filepaths:
+-                # TODO: support un-sharded checkpoints too
+-                raise ValueError(
+-                    f"Could not find checkpoint files '{pattern}', only "
+-                    f"pre-sharded checkpoints are currently supported!"
+-                )
+-            state_dict = self._filter_subtensors(model.state_dict())
+-            for path in filepaths:
+-                with safe_open(path, framework="pt") as f:
+-                    for key in f.keys():  # noqa: SIM118
+-                        tensor = f.get_tensor(key)
+-                        # If loading with LoRA enabled, additional padding may
+-                        # be added to certain parameters. We only load into a
+-                        # narrowed view of the parameter data.
+-                        param_data = state_dict[key].data
+-                        param_shape = state_dict[key].shape
+-                        for dim, size in enumerate(tensor.shape):
+-                            if size < param_shape[dim]:
+-                                param_data = param_data.narrow(dim, 0, size)
+-                        if tensor.shape != param_shape:
+-                            logger.warning(
+-                                "loading tensor of shape %s into "
+-                                "parameter '%s' of shape %s",
+-                                tensor.shape,
+-                                key,
+-                                param_shape,
+-                            )
+-                        param_data.copy_(tensor)
+-                        state_dict.pop(key)
+-            if state_dict:
+-                raise ValueError(f"Missing keys {tuple(state_dict)} in loaded state!")
+-
++            parallel = get_parallel()
++            model_class = type(model).__name__
++            path = os.path.join(
++                model_config.model_path,
++                f"rank{parallel.tp_rank}",
++                f"{model_class}.safetensors",
++            )
++            logger.info("Loading rank state from %s", path)
++            load_rank_state(
++                model,
++                path,
++                dict(
++                    model_class=model_class,
++                    tp_size=parallel.tp_size,
++                    tp_rank=parallel.tp_rank,
++                    attn_tp_size=parallel.attn_tp_size,
++                    moe_tp_size=parallel.moe_tp_size,
++                    moe_ep_size=parallel.moe_ep_size,
++                    pp_size=parallel.pp_size,
++                ),
++            )
+             _post_load_weights(model)
+-
++            DefaultModelLoader.postprocess_weights(model, target_device)
+         return model.eval()
+ 
+-    @staticmethod
+-    def save_model(
+-        model: torch.nn.Module,
+-        path: str,
+-        pattern: Optional[str] = None,
+-        max_size: Optional[int] = None,
+-    ) -> None:
+-        from safetensors.torch import save_file
+-
+-        if pattern is None:
+-            pattern = ShardedStateLoader.DEFAULT_PATTERN
+-        rank = get_parallel().tp_rank
+-        part_idx = 0
+-        total_size = 0
+-        state_dict = ShardedStateLoader._filter_subtensors(model.state_dict())
+-        state_dict_part: Dict[str, torch.Tensor] = {}
+-        for key, tensor in state_dict.items():
+-            param_size = tensor.nelement() * tensor.element_size()
+-            if max_size is not None and total_size + param_size > max_size:
+-                filename = pattern.format(rank=rank, part=part_idx)
+-                save_file(
+-                    state_dict_part,
+-                    os.path.join(path, filename),
+-                )
+-                part_idx += 1
+-                total_size = 0
+-                state_dict_part = {}
+-            state_dict_part[key] = tensor
+-            total_size += param_size
+-        if len(state_dict_part) > 0:
+-            filename = pattern.format(rank=rank, part=part_idx)
+-            save_file(
+-                state_dict_part,
+-                os.path.join(path, filename),
+-            )
+-
+ 
+ class PreshardedModelLoader(DefaultModelLoader):
+     """Dump/reload post-process weights under ``<model_path>/presharded/<subdir>/``.
+Only in b/sglang/srt/model_loader: __pycache__
