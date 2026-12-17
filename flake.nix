@@ -44,7 +44,7 @@
     };
 
     llama-cpp-spacemit = {
-      url = "github:spacemit-com/llama.cpp/v0.2.5";
+      url = "github:spacemit-com/llama.cpp/v0.2.6";
       flake = false;
     };
 
